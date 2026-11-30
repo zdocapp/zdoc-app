@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "owner": "ai-boost",
+  "repo": "awesome-harness-engineering",
+  "default_branch": "main",
+  "stargazers_count": 5270,
+  "topics": [
+    "agent-harness",
+    "agent-memory",
+    "agent-orchestration",
+    "ai-agent-harness",
+    "ai-agents",
+    "awesome-list",
+    "context-engineering",
+    "harness-engineering",
+    "mcp"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+    "committed_at": "2026-11-30T09:12:48Z"
+  },
+  "descriptions": {
+    "en": "Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, permissions, observability, and orchestration.",
+    "de": "Kuratierte Liste zum KI-Agenten-Harness-Engineering: Tools, Muster, Evals, Gedächtnis, MCP, Berechtigungen, Observability und Orchestrierung.",
+    "es": "Lista awesome de ingeniería de harness para agentes IA: herramientas, patrones, evals, memoria, MCP, permisos, observabilidad y orquestación.",
+    "fr": "Liste awesome d'ingénierie des harness d'agents IA : outils, modèles, évaluations, mémoire, MCP, permissions, observabilité et orchestration.",
+    "ja": "AI エージェント harness 工学の Awesome リスト：ツール、パターン、評価、記憶、MCP、権限、可観測性、オーケストレーション。",
+    "ko": "AI 에이전트 harness 공학을 위한 Awesome 목록: 도구, 패턴, 평가, 메모리, MCP, 권한, 관찰 가능성, 오케스트레이션.",
+    "pt": "Lista awesome de engenharia de harness para agentes IA: ferramentas, padrões, avaliações, memória, MCP, permissões, observabilidade e orquestração.",
+    "ru": "Awesome-список по инженерии harness ИИ-агентов: инструменты, паттерны, оценки, память, MCP, разрешения, наблюдаемость и оркестрация.",
+    "zh": "面向 AI 智能体 Harness 工程的精选列表：工具、模式、评估、记忆、MCP、权限、可观测性与编排。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    },
+    "es": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    },
+    "fr": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    },
+    "ja": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    },
+    "ko": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    },
+    "pt": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    },
+    "ru": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    },
+    "zh": {
+      "source_sha": "dc1de7a85165771bcb00e4bfe323aa368d13b539",
+      "translated_at": "2026-11-30T19:19:05Z"
+    }
+  }
+}
