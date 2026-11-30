@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "owner": "agenticloops-ai",
+  "repo": "agentic-ai-engineering",
+  "default_branch": "main",
+  "stargazers_count": 402,
+  "topics": [
+    "agentic",
+    "agentic-ai",
+    "agentic-loop",
+    "agentic-patterns",
+    "agentic-rag",
+    "agentic-workflow",
+    "ai-agent-frameworks",
+    "ai-agent-tools",
+    "ai-agents",
+    "anthropic",
+    "claude",
+    "context-engineering",
+    "llm",
+    "loop-engineering",
+    "openai-api",
+    "prompt-engineering"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+    "committed_at": "2026-11-05T03:30:51Z"
+  },
+  "descriptions": {
+    "en": "Hands-on tutorials for building AI agents from scratch. Learn LLM APIs, prompt engineering, tool calling, and the agent loop through practical examples.",
+    "de": "Praxisnahe Tutorials zum Erstellen von KI-Agenten von Grund auf. Lernen Sie LLM-APIs, Prompt Engineering, Tool Calling und den Agent-Loop anhand praktischer Beispiele.",
+    "es": "Tutoriales prácticos para construir agentes de IA desde cero. Aprende APIs de LLM, ingeniería de prompts, llamada a herramientas y el bucle del agente mediante ejemplos prácticos.",
+    "fr": "Tutoriels pratiques pour construire des agents d'IA de zéro. Apprenez les API LLM, le prompt engineering, l'appel d'outils et la boucle d'agent à travers des exemples concrets.",
+    "ja": "AI エージェントをゼロから構築するためのハンズオンチュートリアル。実践的な例を通じて LLM API、プロンプトエンジニアリング、ツール呼び出し、エージェントループを学べます。",
+    "ko": "AI 에이전트를 처음부터 구축하기 위한 실습 튜토리얼입니다. 실용적인 예제를 통해 LLM API, 프롬프트 엔지니어링, 도구 호출, 에이전트 루프를 배울 수 있습니다.",
+    "pt": "Tutoriais práticos para construir agentes de IA do zero. Aprenda APIs de LLM, engenharia de prompts, chamada de ferramentas e o loop do agente por meio de exemplos práticos.",
+    "ru": "Практические руководства по созданию ИИ-агентов с нуля. Изучите API LLM, промпт-инжиниринг, вызов инструментов и цикл агента на практических примерах.",
+    "zh": "从零构建 AI 智能体的实战教程。通过实用示例学习 LLM API、提示词工程、工具调用与智能体循环。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    },
+    "es": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    },
+    "fr": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    },
+    "ja": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    },
+    "ko": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    },
+    "pt": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    },
+    "ru": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    },
+    "zh": {
+      "source_sha": "58f6bf5f1e41b307b5351ba4bf6fac818c51db91",
+      "translated_at": "2026-11-30T07:32:00Z"
+    }
+  }
+}

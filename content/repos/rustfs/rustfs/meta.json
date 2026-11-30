@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "owner": "rustfs",
+  "repo": "rustfs",
+  "default_branch": "main",
+  "stargazers_count": 36653,
+  "topics": [
+    "ai-native",
+    "ai-storage",
+    "amazon-s3",
+    "bigdata",
+    "cloud-native",
+    "filesystem",
+    "minio",
+    "multi-cloud",
+    "object-storage",
+    "objectstorage",
+    "rust",
+    "s3"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "ae25c0be3e3812915080072af992f104f027af3c",
+    "committed_at": "2026-11-29T03:50:24Z"
+  },
+  "descriptions": {
+    "de": "RustFS ist ein quelloffenes, S3-kompatibles Hochleistungs-Objektspeichersystem mit Unterstützung für Migration und Koexistenz mit anderen S3-kompatiblen Plattformen wie MinIO und Ceph.",
+    "en": "RustFS is an open-source, S3-compatible high-performance object storage system supporting migration and coexistence with other S3-compatible platforms such as MinIO and Ceph.",
+    "es": "RustFS es un sistema de almacenamiento de objetos de código abierto, compatible con S3 y de alto rendimiento, que admite la migración y coexistencia con otras plataformas compatibles con S3 como MinIO y Ceph.",
+    "fr": "RustFS est un système de stockage objet open source haute performance compatible S3, prenant en charge la migration et la coexistence avec d'autres plateformes compatibles S3 telles que MinIO et Ceph.",
+    "ja": "RustFS は、MinIO や Ceph など他の S3 互換プラットフォームとの移行・共存をサポートするオープンソースの S3 互換高性能オブジェクトストレージシステムです。",
+    "ko": "RustFS는 MinIO 및 Ceph 같은 다른 S3 호환 플랫폼과의 마이그레이션 및 공존을 지원하는 오픈소스 S3 호환 고성능 오브젝트 스토리지 시스템입니다.",
+    "pt": "RustFS é um sistema de armazenamento de objetos de código aberto, compatível com S3 e de alto desempenho, com suporte à migração e coexistência com outras plataformas compatíveis com S3, como MinIO e Ceph.",
+    "ru": "RustFS — это высокопроизводительная S3-совместимая система объектного хранилища с открытым исходным кодом, поддерживающая миграцию и совместную работу с другими S3-совместимыми платформами, такими как MinIO и Ceph.",
+    "zh": "RustFS 是一款开源、兼容 S3 协议的高性能对象存储系统，支持与 MinIO、Ceph 等其他 S3 兼容平台的迁移与共存。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    },
+    "es": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    },
+    "fr": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    },
+    "ja": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    },
+    "ko": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    },
+    "pt": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    },
+    "ru": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    },
+    "zh": {
+      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
+      "translated_at": "2026-11-30T03:38:00Z"
+    }
+  }
+}

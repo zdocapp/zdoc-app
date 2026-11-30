@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "shiyu-coder",
+  "repo": "Kronos",
+  "default_branch": "master",
+  "stargazers_count": 48308,
+  "topics": [],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+    "committed_at": "2025-12-20T19:52:32Z"
+  },
+  "descriptions": {
+    "de": "Kronos: Ein Foundation Model für die Sprache der Finanzmärkte",
+    "en": "Kronos: A Foundation Model for the Language of Financial Markets",
+    "es": "Kronos: Un modelo fundacional para el lenguaje de los mercados financieros",
+    "fr": "Kronos : Un modèle de fondation pour le langage des marchés financiers",
+    "ja": "Kronos：金融市場の言語のための基盤モデル",
+    "ko": "Kronos: 금융 시장의 언어를 위한 파운데이션 모델",
+    "pt": "Kronos: Um Modelo de Fundação para a Linguagem dos Mercados Financeiros",
+    "ru": "Kronos: базовая модель для языка финансовых рынков",
+    "zh": "Kronos：面向金融市场语言的基础模型"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    },
+    "es": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    },
+    "fr": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    },
+    "ja": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    },
+    "ko": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    },
+    "pt": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    },
+    "ru": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    },
+    "zh": {
+      "source_sha": "faffa1578cf0172f6b88f5db8a9b1205668ffef1",
+      "translated_at": "2026-11-30T03:45:00Z"
+    }
+  }
+}

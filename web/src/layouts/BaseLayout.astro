@@ -1,0 +1,70 @@
+---
+import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
+import "@/styles/github-markdown.css";
+import "@/styles/global.css";
+import "@/styles/highlight-github.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  keywords?: string[];
+  canonicalPath?: string;
+  alternatePathWithoutLocale?: string;
+  availableAlternateLocales?: Locale[];
+}
+
+const {
+  locale,
+  title,
+  description,
+  keywords = [],
+  canonicalPath,
+  alternatePathWithoutLocale,
+  availableAlternateLocales = [...SUPPORTED_LOCALES],
+} = Astro.props;
+
+const siteOrigin = (Astro.site?.toString() || "https://zdoc.app").replace(/\/$/, "");
+const canonicalUrl = canonicalPath ? `${siteOrigin}${canonicalPath}` : `${siteOrigin}${Astro.url.pathname}`;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="/icon.png" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
+    <link rel="canonical" href={canonicalUrl} />
+    {
+      alternatePathWithoutLocale !== undefined &&
+        availableAlternateLocales.map((altLocale) => (
+          <link
+            rel="alternate"
+            hreflang={altLocale}
+            href={`${siteOrigin}/${altLocale}${alternatePathWithoutLocale}`}
+          />
+        ))
+    }
+    {
+      alternatePathWithoutLocale !== undefined && (
+        <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/en${alternatePathWithoutLocale}`} />
+      )
+    }
+    <script is:inline>
+      (function () {
+        try {
+          const saved = localStorage.getItem("theme");
+          const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          const theme = saved || (prefersDark ? "dark" : "light");
+          document.documentElement.classList.toggle("dark", theme === "dark");
+        } catch {}
+      })();
+    </script>
+  </head>
+  <body class="bg-main min-h-screen antialiased">
+    <slot />
+  </body>
+</html>

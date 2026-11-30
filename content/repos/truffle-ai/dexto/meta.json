@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "owner": "truffle-ai",
+  "repo": "dexto",
+  "default_branch": "main",
+  "stargazers_count": 661,
+  "topics": [
+    "ai",
+    "ai-agent",
+    "ai-agents",
+    "ai-tools",
+    "contributions-welcome",
+    "function-calling",
+    "llm",
+    "mcp",
+    "mcp-client",
+    "modelcontextprotocol",
+    "typescript"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+    "committed_at": "2026-11-25T20:06:28Z"
+  },
+  "descriptions": {
+    "en": "Agent harness and tookit for building AI agents and agentic applications. CLI and SDKs included",
+    "de": "Agent-Harness und Toolkit zum Erstellen von KI-Agenten und agentischen Anwendungen. CLI und SDKs enthalten.",
+    "es": "Entorno de ejecución y kit de herramientas para construir agentes de IA y aplicaciones agénticas. Incluye CLI y SDKs.",
+    "fr": "Environnement d'exécution et boîte à outils pour créer des agents d'IA et des applications agentiques. CLI et SDK inclus.",
+    "ja": "AI エージェントおよびエージェンティックアプリケーションを構築するためのエージェントハーネスとツールキット。CLI と SDK を同梱。",
+    "ko": "AI 에이전트 및 에이전트 애플리케이션을 구축하기 위한 에이전트 하네스와 툴킷입니다. CLI 및 SDK가 포함되어 있습니다.",
+    "pt": "Harness de agentes e kit de ferramentas para construir agentes de IA e aplicações agênticas. CLI e SDKs incluídos.",
+    "ru": "Фреймворк-обвязка и набор инструментов для создания ИИ-агентов и агентных приложений. Включает CLI и SDK.",
+    "zh": "用于构建 AI 智能体及智能体应用的 Agent Harness 与工具包，内含 CLI 与 SDK。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    },
+    "es": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    },
+    "fr": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    },
+    "ja": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    },
+    "ko": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    },
+    "pt": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    },
+    "ru": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    },
+    "zh": {
+      "source_sha": "1645d01d26f1f5588ab3ca72ea030524f6965528",
+      "translated_at": "2026-11-30T07:25:00Z"
+    }
+  }
+}

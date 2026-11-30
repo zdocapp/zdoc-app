@@ -1,0 +1,357 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency contract & translation quality validator for zdoc-content.
+ *
+ * Usage:
+ *   node scripts/validate.mjs
+ *   node scripts/validate.mjs --repo onlook-dev/onlook
+ *   node scripts/validate.mjs --strict
+ */
+
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const REGISTRY_PATH = path.join(ROOT, "registry.json");
+const REPOS_DIR = path.join(ROOT, "repos");
+
+const VALID_LANGS = new Set(["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"]);
+const CALLOUT_REGEX = /^\s*>\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/gm;
+const FORBIDDEN_PATTERNS = [
+  { name: "legacy <x-sep> marker", regex: /<x-sep>/i },
+  { name: "legacy block comment marker", regex: /<!--\s*block[-_ ]/i },
+  { name: "AI preamble", regex: /^(?:here is the translat|sure,?\s+here|以下是翻译|好的，这是翻译)/i },
+];
+
+function parseArgs(argv) {
+  const args = { repos: [], strict: false };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--repo" && argv[i + 1]) {
+      args.repos.push(argv[++i]);
+    } else if (a === "--strict") {
+      args.strict = true;
+    }
+  }
+  return args;
+}
+
+function isIsoDate(val) {
+  return typeof val === "string" && !Number.isNaN(Date.parse(val)) && val.includes("T");
+}
+
+function countFencedCodeBlocks(md) {
+  const lines = md.split(/\r?\n/);
+  let inFence = false;
+  let fenceChar = "";
+  let fenceLen = 0;
+  let blockCount = 0;
+
+  for (const line of lines) {
+    const trimmed = line.replace(/^\s{0,3}/, "");
+    const match = trimmed.match(/^(`{3,}|~{3,})/);
+    if (!match) continue;
+    const marker = match[1];
+    if (!inFence) {
+      inFence = true;
+      fenceChar = marker[0];
+      fenceLen = marker.length;
+      blockCount++;
+    } else if (marker[0] === fenceChar && marker.length >= fenceLen && trimmed.slice(marker.length).trim() === "") {
+      inFence = false;
+      fenceChar = "";
+      fenceLen = 0;
+    }
+  }
+
+  return { blockCount, unclosed: inFence };
+}
+
+function countCallouts(md) {
+  const counts = {};
+  for (const m of md.matchAll(CALLOUT_REGEX)) {
+    const type = m[1];
+    counts[type] = (counts[type] || 0) + 1;
+  }
+  return counts;
+}
+
+function extractUrls(md) {
+  const urls = new Set();
+  const re = /https?:\/\/[^\s"'<>)\]]+/g;
+  for (const m of md.matchAll(re)) {
+    const normalized = m[0]
+      .replace(/&amp;/g, "&")
+      .replace(/[.,;!?。，、；：！？）》】]+$/, "");
+    if (normalized) urls.add(normalized);
+  }
+  return urls;
+}
+
+function discoverExistingRepos() {
+  if (!fs.existsSync(REPOS_DIR)) return [];
+  const found = [];
+  for (const owner of fs.readdirSync(REPOS_DIR)) {
+    const ownerDir = path.join(REPOS_DIR, owner);
+    if (!fs.statSync(ownerDir).isDirectory()) continue;
+    for (const repo of fs.readdirSync(ownerDir)) {
+      const repoDir = path.join(ownerDir, repo);
+      if (!fs.statSync(repoDir).isDirectory()) continue;
+      found.push({ owner, repo });
+    }
+  }
+  return found;
+}
+
+function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
+  const errors = [];
+  const warnings = [];
+  const tag = `${owner}/${repo}`;
+  const repoDir = path.join(REPOS_DIR, owner, repo);
+  const metaPath = path.join(repoDir, "meta.json");
+  const sourcePath = path.join(repoDir, "source", "README.md");
+  const translationsDir = path.join(repoDir, "translations");
+
+  if (!fs.existsSync(metaPath)) {
+    errors.push(`${tag}: missing meta.json`);
+    return { errors, warnings };
+  }
+
+  let meta;
+  try {
+    meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+  } catch (e) {
+    errors.push(`${tag}: invalid JSON in meta.json (${e.message})`);
+    return { errors, warnings };
+  }
+
+  if (meta.schema_version !== 1) errors.push(`${tag}: meta.json schema_version must be 1`);
+  if (meta.owner !== owner) errors.push(`${tag}: meta.json owner "${meta.owner}" != directory "${owner}"`);
+  if (meta.repo !== repo) errors.push(`${tag}: meta.json repo "${meta.repo}" != directory "${repo}"`);
+  if (typeof meta.default_branch !== "string" || !meta.default_branch) errors.push(`${tag}: invalid default_branch`);
+  if (typeof meta.stargazers_count !== "number" || meta.stargazers_count < 0) errors.push(`${tag}: invalid stargazers_count`);
+  if (!Array.isArray(meta.topics)) errors.push(`${tag}: topics must be an array`);
+  if (typeof meta.featured !== "boolean") errors.push(`${tag}: featured must be boolean`);
+  if (typeof meta.has_zdoc_link !== "boolean") errors.push(`${tag}: has_zdoc_link must be boolean`);
+
+  const src = meta.source || {};
+  const validSourceLang = VALID_LANGS.has(src.lang) || src.lang === "und";
+  if (!validSourceLang) errors.push(`${tag}: invalid source.lang "${src.lang}"`);
+  if (typeof src.path !== "string" || !src.path) errors.push(`${tag}: missing source.path`);
+  if (typeof src.sha !== "string" || !src.sha) errors.push(`${tag}: missing source.sha`);
+  if (!isIsoDate(src.committed_at)) errors.push(`${tag}: invalid source.committed_at "${src.committed_at}"`);
+
+  let sourceMd = "";
+  if (!fs.existsSync(sourcePath)) {
+    errors.push(`${tag}: missing source/README.md`);
+  } else {
+    sourceMd = fs.readFileSync(sourcePath, "utf8");
+    if (!sourceMd.trim()) errors.push(`${tag}: source/README.md is empty`);
+  }
+
+  const sourceFences = sourceMd ? countFencedCodeBlocks(sourceMd) : { blockCount: 0, unclosed: false };
+  const sourceCallouts = sourceMd ? countCallouts(sourceMd) : {};
+  const sourceUrls = sourceMd ? extractUrls(sourceMd) : new Set();
+
+  // Expected target languages
+  const baseLangs =
+    Array.isArray(registryEntry?.target_langs) && registryEntry.target_langs.length > 0 ? registryEntry.target_langs : supportedLangs;
+  const expectedTargets = baseLangs.filter((l) => l !== src.lang).sort();
+
+  // Check descriptions
+  if (!meta.descriptions || typeof meta.descriptions !== "object") {
+    errors.push(`${tag}: missing descriptions object`);
+  } else {
+    if (src.lang && src.lang !== "und" && typeof meta.descriptions[src.lang] !== "string") {
+      errors.push(`${tag}: descriptions missing source lang "${src.lang}"`);
+    }
+    for (const lang of expectedTargets) {
+      if (typeof meta.descriptions[lang] !== "string") {
+        errors.push(`${tag}: descriptions missing target lang "${lang}"`);
+      }
+    }
+  }
+
+  // Check translations metadata vs filesystem
+  const transMeta = meta.translations && typeof meta.translations === "object" ? meta.translations : null;
+  if (!transMeta) {
+    errors.push(`${tag}: missing translations object`);
+    return { errors, warnings };
+  }
+
+  if (src.lang && transMeta[src.lang]) {
+    errors.push(`${tag}: translations must NOT contain source.lang "${src.lang}"`);
+  }
+
+  const diskFiles = fs.existsSync(translationsDir)
+    ? fs
+        .readdirSync(translationsDir)
+        .filter((f) => f.endsWith(".md"))
+        .map((f) => f.slice(0, -3))
+    : [];
+  const diskSet = new Set(diskFiles);
+  const metaKeys = Object.keys(transMeta);
+  const metaSet = new Set(metaKeys);
+
+  for (const lang of diskSet) {
+    if (!VALID_LANGS.has(lang)) errors.push(`${tag}: unsupported translation file translations/${lang}.md`);
+    if (lang === src.lang) errors.push(`${tag}: translations/${lang}.md should not exist for source.lang`);
+    if (!metaSet.has(lang)) errors.push(`${tag}: orphan file translations/${lang}.md not declared in meta.json`);
+  }
+
+  for (const lang of expectedTargets) {
+    if (!metaSet.has(lang)) {
+      errors.push(`${tag}: missing target language "${lang}" in meta.json.translations`);
+    }
+  }
+
+  for (const lang of metaKeys) {
+    if (!VALID_LANGS.has(lang)) {
+      errors.push(`${tag}: unsupported lang "${lang}" in meta.json.translations`);
+      continue;
+    }
+    const entryMeta = transMeta[lang];
+    if (!entryMeta || typeof entryMeta.source_sha !== "string" || !entryMeta.source_sha) {
+      errors.push(`${tag}[${lang}]: missing source_sha`);
+    } else if (src.sha && entryMeta.source_sha !== src.sha) {
+      errors.push(`${tag}[${lang}]: source_sha (${entryMeta.source_sha.slice(0, 7)}) != source.sha (${src.sha.slice(0, 7)})`);
+    }
+    if (!isIsoDate(entryMeta?.translated_at)) {
+      errors.push(`${tag}[${lang}]: invalid translated_at "${entryMeta?.translated_at}"`);
+    }
+
+    const mdPath = path.join(translationsDir, `${lang}.md`);
+    if (!fs.existsSync(mdPath)) {
+      errors.push(`${tag}[${lang}]: missing file translations/${lang}.md`);
+      continue;
+    }
+
+    const content = fs.readFileSync(mdPath, "utf8");
+    if (!content.trim()) {
+      errors.push(`${tag}[${lang}]: translations/${lang}.md is empty`);
+      continue;
+    }
+
+    // Forbidden patterns
+    for (const rule of FORBIDDEN_PATTERNS) {
+      if (rule.regex.test(content)) {
+        errors.push(`${tag}[${lang}]: contains forbidden ${rule.name}`);
+      }
+    }
+
+    // Fenced code block balance
+    const fences = countFencedCodeBlocks(content);
+    if (fences.unclosed) {
+      errors.push(`${tag}[${lang}]: unclosed fenced code block detected`);
+    } else if (sourceMd && fences.blockCount !== sourceFences.blockCount) {
+      warnings.push(
+        `${tag}[${lang}]: fenced code block count mismatch (source=${sourceFences.blockCount}, translated=${fences.blockCount})`
+      );
+    }
+
+    // GitHub Callout preservation
+    const callouts = countCallouts(content);
+    for (const [type, expectedCount] of Object.entries(sourceCallouts)) {
+      const actualCount = callouts[type] || 0;
+      if (actualCount !== expectedCount) {
+        errors.push(`${tag}[${lang}]: GitHub callout [!${type}] count mismatch (source=${expectedCount}, translated=${actualCount})`);
+      }
+    }
+
+    // Length truncation heuristic (warn if translated is < 25% of source char length on non-trivial READMEs)
+    if (sourceMd.length >= 400) {
+      const ratio = content.length / sourceMd.length;
+      if (ratio < 0.25) {
+        warnings.push(`${tag}[${lang}]: suspiciously short translation (${Math.round(ratio * 100)}% of source length)`);
+      }
+    }
+
+    // URL consistency check (warn on missing or altered/extra URLs compared to source)
+    if (sourceMd) {
+      const transUrls = extractUrls(content);
+      const missingUrls = [...sourceUrls].filter((u) => !transUrls.has(u));
+      const extraUrls = [...transUrls].filter((u) => !sourceUrls.has(u));
+      if (missingUrls.length > 0 || extraUrls.length > 0) {
+        const parts = [];
+        if (missingUrls.length > 0) {
+          const sample = missingUrls.slice(0, 3).join(", ");
+          parts.push(`missing(${missingUrls.length}): ${sample}${missingUrls.length > 3 ? " ..." : ""}`);
+        }
+        if (extraUrls.length > 0) {
+          const sample = extraUrls.slice(0, 3).join(", ");
+          parts.push(`extra(${extraUrls.length}): ${sample}${extraUrls.length > 3 ? " ..." : ""}`);
+        }
+        warnings.push(`${tag}[${lang}]: URL mismatch (${parts.join("; ")})`);
+      }
+    }
+  }
+
+  return { errors, warnings };
+}
+
+function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const errors = [];
+  const warnings = [];
+
+  if (!fs.existsSync(REGISTRY_PATH)) {
+    console.error("ERROR: registry.json not found.");
+    process.exit(1);
+  }
+
+  let registry;
+  try {
+    registry = JSON.parse(fs.readFileSync(REGISTRY_PATH, "utf8"));
+  } catch (e) {
+    console.error(`ERROR: invalid registry.json (${e.message})`);
+    process.exit(1);
+  }
+
+  if (registry.schema_version !== 1) errors.push("registry.json: schema_version must be 1");
+  const supportedLangs = registry.supported_langs;
+  if (!Array.isArray(supportedLangs) || supportedLangs.length === 0) {
+    errors.push("registry.json: supported_langs must be a non-empty array");
+  }
+
+  const registryMap = new Map();
+  for (const r of registry.repos || []) {
+    const key = `${r.owner}/${r.repo}`.toLowerCase();
+    if (registryMap.has(key)) errors.push(`registry.json: duplicate repo ${r.owner}/${r.repo}`);
+    registryMap.set(key, r);
+  }
+
+  let targets = [];
+  if (args.repos.length > 0) {
+    for (const raw of args.repos) {
+      const [owner, repo] = raw.split("/");
+      const entry = registryMap.get(raw.toLowerCase());
+      targets.push({ owner: entry?.owner || owner, repo: entry?.repo || repo });
+    }
+  } else if (args.strict) {
+    targets = (registry.repos || []).filter((r) => r.enabled !== false).map((r) => ({ owner: r.owner, repo: r.repo }));
+  } else {
+    targets = discoverExistingRepos();
+  }
+
+  for (const t of targets) {
+    const entry = registryMap.get(`${t.owner}/${t.repo}`.toLowerCase());
+    const res = validateRepo(t, entry, supportedLangs || [...VALID_LANGS]);
+    errors.push(...res.errors);
+    warnings.push(...res.warnings);
+  }
+
+  console.log(`Validated ${targets.length} repo(s): ${errors.length} error(s), ${warnings.length} warning(s).`);
+
+  if (warnings.length > 0) {
+    console.log("\nWarnings:");
+    for (const w of warnings) console.log(`  [WARN]  ${w}`);
+  }
+  if (errors.length > 0) {
+    console.log("\nErrors:");
+    for (const e of errors) console.log(`  [ERROR] ${e}`);
+    process.exit(1);
+  }
+}
+
+main();

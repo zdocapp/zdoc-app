@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "OpenHands",
+  "repo": "OpenHands-CLI",
+  "default_branch": "main",
+  "stargazers_count": 277,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+    "committed_at": "2026-08-11T12:57:52Z"
+  },
+  "descriptions": {
+    "en": "Lightweight OpenHands CLI in a binary executable",
+    "de": "Leichtgewichtige OpenHands-CLI als ausführbare Binärdatei.",
+    "es": "CLI ligera de OpenHands en un ejecutable binario.",
+    "fr": "CLI OpenHands légère sous forme d'exécutable binaire.",
+    "ja": "単一バイナリ実行ファイルとして提供される軽量な OpenHands CLI。",
+    "ko": "단일 바이너리 실행 파일 형태의 경량 OpenHands CLI입니다.",
+    "pt": "CLI leve do OpenHands em um executável binário.",
+    "ru": "Лёгкий OpenHands CLI в виде исполняемого бинарного файла.",
+    "zh": "以可执行二进制文件形式提供的轻量级 OpenHands CLI。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    },
+    "es": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    },
+    "fr": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    },
+    "ja": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    },
+    "ko": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    },
+    "pt": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    },
+    "ru": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    },
+    "zh": {
+      "source_sha": "fc3d4c19c2e1a159e484e4f69f524e1936bd49ae",
+      "translated_at": "2026-11-30T07:40:00Z"
+    }
+  }
+}

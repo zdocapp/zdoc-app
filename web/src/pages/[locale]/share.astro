@@ -1,0 +1,277 @@
+---
+import AppHeader from "@/components/AppHeader.astro";
+import { t } from "@/i18n";
+import { LANGUAGES, SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const locale = Astro.params.locale as Locale;
+const languagesJson = JSON.stringify(LANGUAGES.map((l) => ({ code: l.code, localName: l.localName })));
+const tipTemplate = t(locale, "SharePageClient.tip");
+const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, "SharePageClient.Add Translations to Your README")} | zdoc.app`}
+  description={t(locale, "SharePageClient.Once embedded, translations will auto-update when your README changes")}
+  canonicalPath={`/${locale}/share`}
+  alternatePathWithoutLocale="/share"
+>
+  <AppHeader locale={locale} pathSuffix="/share" />
+
+  <main class="container-wrapper" data-share-root data-languages={languagesJson}>
+    <div class="mx-auto flex w-full max-w-4xl flex-col items-center px-4 py-8">
+      <h1 class="text-text-main mb-4 text-3xl font-light">{t(locale, "SharePageClient.Add Translations to Your README")}</h1>
+      <p class="text-text-secondary mb-6 text-center text-base">
+        {t(locale, "SharePageClient.Once embedded, translations will auto-update when your README changes")}
+      </p>
+
+      <div class="mb-8 w-full">
+        <div class="text-text-secondary mb-2 block text-sm">
+          {t(locale, "SharePageClient.Enter a GitHub repository URL or zdoc link")}
+        </div>
+        <div class="flex gap-3">
+          <div class="relative flex-grow">
+            <div class="pointer-events-none absolute inset-y-0 left-3 flex items-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" class="text-secondary-gray">
+                <path
+                  d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"
+                ></path>
+              </svg>
+            </div>
+            <input
+              type="text"
+              data-share-input
+              placeholder="https://github.com/owner/repo or https://zdoc.app/owner/repo"
+              class="border-border bg-surface text-text-main h-[62px] w-full rounded-xl border px-4 py-3 !pl-10 pr-4 text-base font-light shadow-sm transition-shadow focus:outline-none focus:ring focus:ring-[#353535] md:px-6 md:py-4 md:text-lg"
+            />
+          </div>
+          <button
+            type="button"
+            data-share-submit
+            aria-label="Generate links"
+            class="aspect-square cursor-pointer rounded-md p-2 text-lg font-medium text-blue-500 transition-colors hover:text-blue-600"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256">
+              <path
+                d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"
+              ></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div data-share-output class="bg-main border-border hidden w-full rounded-md border p-6">
+        <div class="mb-6">
+          <h2 class="text-text-main mb-4 text-xl font-light">{t(locale, "SharePageClient.Links Preview")}</h2>
+          <div data-share-preview class="rounded-md bg-gray-100 p-4 text-center text-[#1f2328] dark:bg-[#1e1e1e] dark:text-[#f0f6fc]"></div>
+        </div>
+
+        <div class="mb-4">
+          <div class="mb-2 flex items-center justify-between">
+            <h2 class="text-text-main text-xl font-light">{t(locale, "SharePageClient.Links Code")}</h2>
+            <div class="flex overflow-hidden rounded-md border border-gray-300 dark:border-[#3a3a3a]">
+              <button type="button" data-code-type="markdown" class="cursor-pointer bg-blue-600 px-3 py-1 text-sm text-white">
+                Markdown
+              </button>
+              <button
+                type="button"
+                data-code-type="html"
+                class="cursor-pointer bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-[#1e1e1e] dark:text-gray-300"
+              >
+                HTML
+              </button>
+            </div>
+          </div>
+
+          <div class="relative rounded-md bg-gray-100 p-4 dark:bg-[#1e1e1e]">
+            <pre class="text-text-main overflow-x-auto font-mono text-sm"><code data-share-code></code></pre>
+            <button
+              type="button"
+              data-share-copy
+              aria-label="Copy code"
+              class="absolute right-2 top-2 cursor-pointer rounded-md bg-gray-300 p-2 text-gray-700 hover:bg-gray-400 dark:bg-[#333] dark:text-white dark:hover:bg-[#444]"
+            >
+              <svg
+                data-copy-idle
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+              <svg
+                data-copy-done
+                class="hidden text-[#3fb950]"
+                xmlns="http://www.w3.org/2000/svg"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m12 15 2 2 4-4"></path>
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+              </svg>
+            </button>
+          </div>
+
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
+            {tipBefore}<a data-share-repolink href="#" target="_blank" rel="noopener noreferrer" class="text-[#0969da] underline dark:text-[#4493f8]"
+            ></a>{tipAfter}
+          </p>
+        </div>
+
+        <div class="mt-6 rounded-md border border-blue-300 bg-blue-100 p-4 text-sm text-blue-800 dark:border-blue-800/30 dark:bg-blue-900/20 dark:text-blue-300">
+          <div class="text-text-main">
+            <p class="font-medium">{t(locale, "SharePageClient.What is zdoc")}</p>
+            <p class="mt-1">
+              {t(locale, "SharePageClient.A free tool to translate GitHub READMEs into multiple languages and keep them up to date")}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector("[data-share-root]");
+    if (!root) return;
+
+    const languages = JSON.parse(root.getAttribute("data-languages") || "[]");
+    const input = root.querySelector("[data-share-input]");
+    const submitBtn = root.querySelector("[data-share-submit]");
+    const outputBox = root.querySelector("[data-share-output]");
+    const previewEl = root.querySelector("[data-share-preview]");
+    const codeEl = root.querySelector("[data-share-code]");
+    const repoLinkEl = root.querySelector("[data-share-repolink]");
+    const copyBtn = root.querySelector("[data-share-copy]");
+    const copyIdle = root.querySelector("[data-copy-idle]");
+    const copyDone = root.querySelector("[data-copy-done]");
+    const typeBtns = root.querySelectorAll("[data-code-type]");
+
+    const HOST = "https://zdoc.app";
+    let currentRepo = "";
+    let codeType = "markdown";
+
+    function extractRepoSlug(raw) {
+      if (!raw) return "";
+      try {
+        const parsed = new URL(raw.trim());
+        const host = parsed.hostname.toLowerCase();
+        if (!["github.com", "www.github.com", "zdoc.app", "www.zdoc.app"].includes(host)) return "";
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        // Handle /locale/owner/repo on zdoc.app as well as /owner/repo
+        if (parts.length >= 3 && ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"].includes(parts[0])) {
+          return `${parts[1]}/${parts[2].replace(/\.git$/, "")}`;
+        }
+        if (parts.length >= 2) {
+          return `${parts[0]}/${parts[1].replace(/\.git$/, "")}`;
+        }
+      } catch {}
+      return "";
+    }
+
+    function render() {
+      if (!currentRepo) {
+        outputBox?.classList.add("hidden");
+        return;
+      }
+      outputBox?.classList.remove("hidden");
+
+      const items = languages.map((l) => ({
+        localeName: l.localName,
+        link: `${HOST}/${l.code}/${currentRepo}`,
+      }));
+
+      if (previewEl) {
+        previewEl.innerHTML = items
+          .map(
+            (item) =>
+              `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-[#0969da] hover:underline dark:text-[#4493f8]">${item.localeName}</a>`
+          )
+          .join(" | ");
+      }
+
+      const comment = "<!-- Keep these links. Translations will automatically update with the README. -->";
+      const lines =
+        codeType === "markdown"
+          ? items.map((i) => `[${i.localeName}](${i.link})`).join(" | \n")
+          : items.map((i) => `<a href="${i.link}">${i.localeName}</a>`).join(" | \n");
+
+      if (codeEl) codeEl.textContent = `${comment}\n${lines}`;
+      if (repoLinkEl) {
+        repoLinkEl.setAttribute("href", `https://github.com/${currentRepo}`);
+        repoLinkEl.textContent = currentRepo;
+      }
+    }
+
+    function applyUrl(raw) {
+      const slug = extractRepoSlug(raw);
+      if (slug) {
+        currentRepo = slug;
+        render();
+      }
+    }
+
+    submitBtn?.addEventListener("click", () => applyUrl(input.value));
+    input?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") applyUrl(input.value);
+    });
+    input?.addEventListener("paste", (e) => {
+      const pasted = e.clipboardData?.getData("text") || "";
+      setTimeout(() => applyUrl(pasted || input.value), 0);
+    });
+
+    typeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        codeType = btn.getAttribute("data-code-type") || "markdown";
+        typeBtns.forEach((b) => {
+          const active = b.getAttribute("data-code-type") === codeType;
+          b.className = active
+            ? "cursor-pointer bg-blue-600 px-3 py-1 text-sm text-white"
+            : "cursor-pointer bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-[#1e1e1e] dark:text-gray-300";
+        });
+        render();
+      });
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const text = codeEl?.textContent || "";
+      if (!text) return;
+      await navigator.clipboard.writeText(text);
+      copyIdle?.classList.add("hidden");
+      copyDone?.classList.remove("hidden");
+      setTimeout(() => {
+        copyDone?.classList.add("hidden");
+        copyIdle?.classList.remove("hidden");
+      }, 2500);
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialUrl = params.get("url");
+    if (initialUrl && input) {
+      input.value = initialUrl;
+      applyUrl(initialUrl);
+    }
+  })();
+</script>

@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "agentlang-ai",
+  "repo": "agentlang",
+  "default_branch": "main",
+  "stargazers_count": 59,
+  "topics": [
+    "agentic-framework",
+    "agents",
+    "ai",
+    "programming-languages"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "91df026b880125874ea577cb9252399e8cf93609",
+    "committed_at": "2026-10-24T23:14:57Z"
+  },
+  "descriptions": {
+    "de": "Zuverlässige KI-Agenten und agentische Apps entwickeln",
+    "en": "Build Reliable AI Agents and Agentic Apps",
+    "es": "Construye agentes de IA confiables y aplicaciones agénticas",
+    "fr": "Construisez des agents IA fiables et des applications agentiques",
+    "ja": "信頼性の高い AI エージェントとエージェンティックアプリを構築",
+    "ko": "신뢰할 수 있는 AI 에이전트 및 에이전틱 앱 구축",
+    "pt": "Construa Agentes de IA Confiáveis e Aplicações Agênticas",
+    "ru": "Создавайте надежных ИИ-агентов и агентные приложения",
+    "zh": "构建可靠的 AI 智能体和智能体应用"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "es": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "fr": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "ja": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "ko": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "pt": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "ru": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "zh": {
+      "source_sha": "91df026b880125874ea577cb9252399e8cf93609",
+      "translated_at": "2026-11-29T23:58:00Z"
+    }
+  }
+}

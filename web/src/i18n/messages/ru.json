@@ -1,0 +1,65 @@
+{
+  "global": {
+    "translation": "Перевод",
+    "languageName": "Русский",
+    "docTranslation": "Русская документация",
+    "manualTranslationDisabled": "Перевод, запускаемый вручную, временно отключён. Пожалуйста, дождитесь повторного включения этой функции."
+  },
+  "IndexPage": {
+    "What is zdoc": "Что такое zdoc?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "Бесплатный инструмент для перевода README-файлов GitHub на разные языки и их актуализации.",
+    "Recommended Projects": "Рекомендуемые проекты"
+  },
+  "Footer": {
+    "message": "Контент получен из <repolink></repolink>, переведено с помощью <readmei18nlink></readmei18nlink>."
+  },
+  "RepoURLInput": {
+    "Please enter a valid GitHub repository URL": "Пожалуйста, введите действительный URL репозитория GitHub.",
+    "Paste a github repo url": "Вставьте URL репозитория GitHub"
+  },
+  "AiCtaDropdown": {
+    "prompt": "Пожалуйста, проанализируйте эту страницу: {url}, чтобы я мог задавать вам вопросы по ней. После прочтения задайте мне любые соответствующие вопросы. Не публикуйте содержимое страницы в ответе. Все последующие вопросы должны ссылаться на предоставленный сайт.",
+    "Ask in ChatGPT": "Спросить в ChatGPT",
+    "Copy page for LLMs": "Скопировать страницу для LLM",
+    "Download md file": "Скачать файл .md"
+  },
+  "TranslatedFilesList": {
+    "Title": "Переведённые файлы",
+    "Explore Files": "Исследовать файлы"
+  },
+  "TranslationRequestSection": {
+    "Need a Translation?": "Нужен перевод?",
+    "message": "Вы хотите перевести README репозитория <reponame></reponame> на {localName}?",
+    "The first translation may take about a minute": "Первый перевод может занять около минуты.",
+    "Once done, the translation is available to everyone": "После завершения перевод будет доступен всем.",
+    "Updates to the README are auto-translated in the background": "Обновления README автоматически переводятся в фоновом режиме.",
+    "You can translate any public README with zdoc": "Вы можете перевести любой публичный README с помощью zdoc.",
+    "Just replace in the URL": "Просто замените github.com на zdoc.app в URL.",
+    "Translating": "Перевод...",
+    "Translate for Free": "Перевести бесплатно"
+  },
+  "UvCounter": {
+    "message": "Уникальных посетителей сегодня: {uv}"
+  },
+  "VersionInfo": {
+    "The translation is in sync with the README's latest commit": "Перевод соответствует последнему коммиту README.",
+    "Is latest": "Актуальный",
+    "The system will automatically sync once every 24 hours": "Система будет автоматически синхронизироваться один раз в день",
+    "The system will automatically sync once every week": "Система будет автоматически синхронизироваться раз в неделю",
+    "New commit": "Новый коммит, нажмите, чтобы синхронизировать",
+    "Commit at": "Коммит от: {date}",
+    "Translated at": "Переведено: {date}",
+    "Translating": "Перевод..."
+  },
+  "SharePageClient": {
+    "Add Translations to Your README": "Добавить переводы в ваш README",
+    "Once embedded, translations will auto-update when your README changes": "После вставки переводы будут автоматически обновляться при изменении README",
+    "Enter a GitHub repository URL or zdoc link": "Введите ссылку на репозиторий GitHub или ссылку zdoc",
+    "Links Preview": "Предпросмотр ссылок",
+    "Links Code": "Фрагмент кода",
+    "Unable to copy value": "Не удалось скопировать значение: {message}",
+    "tip": "Скопируйте и вставьте этот фрагмент кода в ваш README.md, чтобы отобразить ссылки на переводы. Перейдите на <repolink></repolink>, чтобы добавить его.",
+    "What is zdoc": "Что такое zdoc?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "Бесплатный инструмент для перевода README с GitHub на разные языки и поддержания их в актуальном состоянии."
+  }
+}

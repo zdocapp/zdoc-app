@@ -1,0 +1,16 @@
+{
+  "name": "zdoc-content",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Source-of-truth repository for zdoc multilingual README translations",
+  "scripts": {
+    "check": "node scripts/check-updates.mjs",
+    "sync": "node scripts/check-updates.mjs --sync-source",
+    "validate": "node scripts/validate.mjs",
+    "validate:strict": "node scripts/validate.mjs --strict"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "name": "zdoc-app",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Unified monorepo for zdoc.app — multilingual GitHub README content (content/) and Astro 5 static web app (web/)",
+  "scripts": {
+    "content:check": "node content/scripts/check-updates.mjs",
+    "content:sync": "node content/scripts/check-updates.mjs --sync-source",
+    "content:validate": "node content/scripts/validate.mjs",
+    "content:validate:strict": "node content/scripts/validate.mjs --strict",
+    "dev": "pnpm --dir web dev",
+    "check": "pnpm --dir web check",
+    "build": "pnpm --dir web build",
+    "preview": "pnpm --dir web preview"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

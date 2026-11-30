@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "owner": "mycrl",
+  "repo": "turn-rs",
+  "default_branch": "main",
+  "stargazers_count": 522,
+  "topics": [
+    "p2p",
+    "rust-lang",
+    "stun",
+    "turn",
+    "webrtc"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "520db706c36e1dddc06be32a17c4692798521992",
+    "committed_at": "2026-07-12T03:24:28Z"
+  },
+  "descriptions": {
+    "en": "A pure rust implemented turn server.",
+    "de": "Ein vollständig in Rust implementierter TURN-Server.",
+    "es": "Un servidor TURN implementado íntegramente en Rust.",
+    "fr": "Un serveur TURN entièrement implémenté en Rust.",
+    "ja": "純粋な Rust で実装された TURN サーバー。",
+    "ko": "순수 Rust로 구현된 TURN 서버입니다.",
+    "pt": "Um servidor TURN implementado puramente em Rust.",
+    "ru": "TURN-сервер, полностью реализованный на Rust.",
+    "zh": "纯 Rust 实现的 TURN 服务器。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    },
+    "es": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    },
+    "fr": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    },
+    "ja": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    },
+    "ko": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    },
+    "pt": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    },
+    "ru": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    },
+    "zh": {
+      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
+      "translated_at": "2026-11-30T07:28:00Z"
+    }
+  }
+}

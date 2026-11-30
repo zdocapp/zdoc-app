@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "dingyufei615",
+  "repo": "ai-code-review-helper",
+  "default_branch": "main",
+  "stargazers_count": 92,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+    "committed_at": "2025-06-26T07:12:25Z"
+  },
+  "descriptions": {
+    "de": "AI Code Review Helper ist ein Tool zur Automatisierung von Code-Review-Prozessen. Durch die Integration von Webhooks für Versionskontrollsysteme wie GitHub und GitLab analysiert es Codeänderungen mithilfe von Large Language Models (LLM) und gibt Review-Kommentare direkt in den entsprechenden Pull Requests oder Merge Requests zurück. Zudem unterstützt es Benachrichtigungen an Kommunikationstools wie WeCom.",
+    "en": "AI Code Review Helper is a tool designed to automate the code review process. By integrating webhooks from version control systems such as GitHub and GitLab, it uses Large Language Models (LLMs) to analyze code changes and post review feedback directly to the corresponding Pull Requests or Merge Requests. It also supports sending review notifications to communication tools such as WeCom.",
+    "es": "AI Code Review Helper es una herramienta diseñada para automatizar el proceso de revisión de código. Al integrar webhooks de sistemas de control de versiones como GitHub y GitLab, utiliza modelos de lenguaje grandes (LLM) para analizar los cambios de código y publicar comentarios de revisión en los Pull Requests o Merge Requests correspondientes. Además, admite el envío de notificaciones de resultados a herramientas de comunicación como WeCom.",
+    "fr": "AI Code Review Helper est un outil conçu pour automatiser le processus de revue de code. En intégrant les webhooks de systèmes de contrôle de version tels que GitHub et GitLab, il utilise de grands modèles de langage (LLM) pour analyser les modifications de code et publier les commentaires de revue dans les Pull Requests ou Merge Requests correspondants. Il prend également en charge l'envoi de notifications vers des outils de communication comme WeCom.",
+    "ja": "AI Code Review Helper は、コードレビューのプロセスを自動化するためのツールです。GitHub や GitLab などのバージョン管理システムの Webhook を統合し、大規模言語モデル（LLM）を用いてコード変更を分析し、対応する Pull Request や Merge Request にレビュー意見をフィードバックします。さらに、WeCom などのコミュニケーションツールへのレビュー結果通知もサポートしています。",
+    "ko": "AI Code Review Helper는 코드 리뷰 프로세스를 자동화하기 위해 설계된 도구입니다. GitHub 및 GitLab과 같은 버전 관리 시스템의 Webhook을 통합하여 대규모 언어 모델(LLM)로 코드 변경 사항을 분석하고, 해당 Pull Request 또는 Merge Request에 리뷰 의견을 피드백합니다. 또한 WeCom 등의 커뮤니케이션 도구로 리뷰 결과를 알리는 기능도 지원합니다.",
+    "pt": "AI Code Review Helper é uma ferramenta projetada para automatizar o processo de revisão de código. Ao integrar webhooks de sistemas de controle de versão como GitHub e GitLab, utiliza Modelos de Linguagem Grandes (LLM) para analisar alterações de código e enviar comentários de revisão para os respectivos Pull Requests ou Merge Requests. Além disso, suporta o envio de notificações de revisão para ferramentas de comunicação como o WeCom.",
+    "ru": "AI Code Review Helper — это инструмент для автоматизации процесса ревью кода. Интегрируясь с webhook-ами систем контроля версий, таких как GitHub и GitLab, он использует большие языковые модели (LLM) для анализа изменений кода и публикации замечаний в соответствующих Pull Request или Merge Request. Кроме того, поддерживается отправка уведомлений о результатах ревью в такие мессенджеры, как WeCom.",
+    "zh": "AI Code Review Helper 是一个旨在自动化代码审查流程的工具。它通过集成版本控制系统（如 GitHub 和 GitLab）的 Webhook，利用大型语言模型（LLM）对代码变更进行分析，并将审查意见反馈到相应的 Pull Request 或 Merge Request 中。此外，它还支持将审查结果通知到企业微信等通讯工具。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    },
+    "en": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    },
+    "es": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    },
+    "fr": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    },
+    "ja": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    },
+    "ko": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    },
+    "pt": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    },
+    "ru": {
+      "source_sha": "06d8b96574b5a583b0879b4a42bde9963ae86d91",
+      "translated_at": "2026-11-30T08:12:00Z"
+    }
+  }
+}

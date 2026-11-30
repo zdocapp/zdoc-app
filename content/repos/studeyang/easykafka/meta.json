@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "owner": "studeyang",
+  "repo": "easykafka",
+  "default_branch": "master",
+  "stargazers_count": 14,
+  "topics": [
+    "kafka",
+    "spring-kafka"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+    "committed_at": "2026-03-24T03:49:09Z"
+  },
+  "descriptions": {
+    "de": "Basierend auf Spring Kafka erweitert, um das Senden und Empfangen von Nachrichten zu vereinfachen",
+    "en": "Enhanced on top of Spring Kafka to make sending and receiving messages simpler",
+    "es": "Mejorado sobre Spring Kafka para simplificar el envío y la recepción de mensajes",
+    "fr": "Amélioré sur la base de Spring Kafka pour simplifier l'envoi et la réception de messages",
+    "ja": "Spring Kafka をベースに拡張し、メッセージの送受信をよりシンプルに",
+    "ko": "Spring Kafka를 기반으로 확장하여 메시지 송수신을 더욱 간편하게 지원",
+    "pt": "Aprimorado sobre o Spring Kafka para tornar o envio e o recebimento de mensagens mais simples",
+    "ru": "Расширение на базе Spring Kafka, упрощающее отправку и получение сообщений",
+    "zh": "基于 Spring Kafka 增强，让消息收发更简单"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    },
+    "en": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    },
+    "es": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    },
+    "fr": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    },
+    "ja": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    },
+    "ko": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    },
+    "pt": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    },
+    "ru": {
+      "source_sha": "619ba09dfd3320c3f5055290f717d756b2caef36",
+      "translated_at": "2026-11-30T08:22:00Z"
+    }
+  }
+}

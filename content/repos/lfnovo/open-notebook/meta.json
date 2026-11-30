@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "owner": "lfnovo",
+  "repo": "open-notebook",
+  "default_branch": "main",
+  "stargazers_count": 42343,
+  "topics": [
+    "assistant",
+    "learning",
+    "note-taking",
+    "notebook",
+    "notes-app",
+    "self-learning"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+    "committed_at": "2026-11-13T18:04:44Z"
+  },
+  "descriptions": {
+    "de": "Eine Open-Source-Implementierung von Notebook LM mit mehr Flexibilität und Funktionen",
+    "en": "An Open Source implementation of Notebook LM with more flexibility and features",
+    "es": "Una implementación de código abierto de Notebook LM con mayor flexibilidad y funciones",
+    "fr": "Une implémentation open source de Notebook LM avec plus de flexibilité et de fonctionnalités",
+    "ja": "より高い柔軟性と豊富な機能を備えたオープンソースの Notebook LM 実装",
+    "ko": "더 높은 유연성과 다양한 기능을 갖춘 오픈소스 Notebook LM 구현체",
+    "pt": "Uma implementação de código aberto do Notebook LM com mais flexibilidade e recursos",
+    "ru": "Реализация Notebook LM с открытым исходным кодом, большей гибкостью и расширенными возможностями",
+    "zh": "更具灵活性且功能更丰富的开源 Notebook LM 实现"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    },
+    "es": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    },
+    "fr": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    },
+    "ja": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    },
+    "ko": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    },
+    "pt": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    },
+    "ru": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    },
+    "zh": {
+      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
+      "translated_at": "2026-11-30T03:30:00Z"
+    }
+  }
+}

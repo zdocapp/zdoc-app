@@ -1,0 +1,65 @@
+{
+  "global": {
+    "translation": "번역",
+    "languageName": "한국어",
+    "docTranslation": "한국어 문서",
+    "manualTranslationDisabled": "수동으로 실행하는 번역은 일시적으로 비활성화되었습니다. 다시 제공될 때까지 기다려 주세요."
+  },
+  "IndexPage": {
+    "What is zdoc": "Readme i18n이란?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "GitHub README를 여러 언어로 번역하고 최신 상태로 유지하는 무료 도구입니다.",
+    "Recommended Projects": "추천 프로젝트"
+  },
+  "Footer": {
+    "message": "<repolink></repolink>의 콘텐츠를 기반으로 하며, <readmei18nlink></readmei18nlink>에서 번역되었습니다."
+  },
+  "RepoURLInput": {
+    "Please enter a valid GitHub repository URL": "유효한 GitHub 저장소 URL을 입력해주세요.",
+    "Paste a github repo url": "GitHub 저장소 URL을 붙여넣으세요"
+  },
+  "AiCtaDropdown": {
+    "prompt": "이 페이지({url})를 분석해 주세요. 이후 제가 질문을 할 수 있도록 하며, 페이지 내용을 그대로 표시하지 마세요. 이후 질문은 반드시 제가 제공한 사이트를 기준으로 해야 합니다.",
+    "Ask in ChatGPT": "ChatGPT에 질문하기",
+    "Copy page for LLMs": "LLM용 페이지 복사",
+    "Download md file": "MD 파일 다운로드"
+  },
+  "TranslatedFilesList": {
+    "Title": "번역된 파일",
+    "Explore Files": "파일 탐색"
+  },
+  "TranslationRequestSection": {
+    "Need a Translation?": "번역이 필요하신가요?",
+    "message": "<reponame></reponame>의 README를 {localName}(으)로 번역하시겠습니까?",
+    "The first translation may take about a minute": "첫 번째 번역은 약 1분 정도 소요될 수 있습니다.",
+    "Once done, the translation is available to everyone": "번역이 완료되면 누구나 사용할 수 있습니다.",
+    "Updates to the README are auto-translated in the background": "README의 업데이트는 백그라운드에서 자동으로 번역됩니다.",
+    "You can translate any public README with zdoc": "readme-i18n을 사용하면 모든 공개 README를 번역할 수 있습니다.",
+    "Just replace in the URL": "URL에서 github.com을 zdoc.com으로 바꾸기만 하면 됩니다.",
+    "Translating": "번역 중...",
+    "Translate for Free": "무료로 번역하기"
+  },
+  "UvCounter": {
+    "message": "오늘의 고유 방문자 수: {uv}"
+  },
+  "VersionInfo": {
+    "The translation is in sync with the README's latest commit": "이 번역은 README의 최신 커밋과 동기화되어 있습니다.",
+    "Is latest": "최신 상태",
+    "The system will automatically sync once every 24 hours": "시스템은 매일 한 번 자동으로 동기화됩니다",
+    "The system will automatically sync once every week": "시스템은 매주 한 번 자동으로 동기화됩니다",
+    "New commit": "새 커밋이 있습니다. 동기화하려면 클릭하세요",
+    "Commit at": "커밋 시각: {date}",
+    "Translated at": "번역 시각: {date}",
+    "Translating": "번역 중..."
+  },
+  "SharePageClient": {
+    "Add Translations to Your README": "README에 번역 추가하기",
+    "Once embedded, translations will auto-update when your README changes": "삽입되면 README가 변경될 때 번역이 자동으로 업데이트됩니다",
+    "Enter a GitHub repository URL or zdoc link": "GitHub 저장소 URL 또는 zdoc 링크를 입력하세요",
+    "Links Preview": "링크 미리보기",
+    "Links Code": "코드 스니펫",
+    "Unable to copy value": "값을 복사할 수 없습니다: {message}",
+    "tip": "이 코드 스니펫을 복사해서 README.md에 붙여 넣으면 번역 링크가 표시됩니다. <repolink></repolink>에서 추가할 수 있습니다.",
+    "What is zdoc": "Readme i18n이란?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "GitHub README를 여러 언어로 번역하고 최신 상태로 유지할 수 있는 무료 도구입니다."
+  }
+}

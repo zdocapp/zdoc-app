@@ -1,0 +1,65 @@
+{
+  "global": {
+    "translation": "翻訳",
+    "languageName": "日本語",
+    "docTranslation": "日本語ドキュメント",
+    "manualTranslationDisabled": "手動での翻訳は一時的に無効になっています。再開までお待ちください。"
+  },
+  "IndexPage": {
+    "What is zdoc": "Readme i18nとは？",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "GitHubのREADMEを複数の言語に翻訳し、最新の状態に保つための無料ツールです。",
+    "Recommended Projects": "おすすめのプロジェクト"
+  },
+  "Footer": {
+    "message": "<repolink></repolink> から取得されたコンテンツで、<readmei18nlink></readmei18nlink> によって翻訳されました。"
+  },
+  "RepoURLInput": {
+    "Please enter a valid GitHub repository URL": "有効なGitHubリポジトリのURLを入力してください。",
+    "Paste a github repo url": "GitHubリポジトリのURLを貼り付けてください"
+  },
+  "AiCtaDropdown": {
+    "prompt": "このページ（{url}）を調査・分析してください。その後、質問があれば私に投げかけてください。ページの内容をそのまま表示しないでください。以降の質問はすべて私が指定したページに関連するものでなければなりません。",
+    "Ask in ChatGPT": "ChatGPTで質問する",
+    "Copy page for LLMs": "LLM用にページをコピー",
+    "Download md file": "MDファイルをダウンロード"
+  },
+  "TranslatedFilesList": {
+    "Title": "翻訳済みファイル",
+    "Explore Files": "ファイルを閲覧"
+  },
+  "TranslationRequestSection": {
+    "Need a Translation?": "翻訳が必要ですか？",
+    "message": "<reponame></reponame> のREADMEを{localName}に翻訳しますか？",
+    "The first translation may take about a minute": "最初の翻訳には約1分かかる場合があります。",
+    "Once done, the translation is available to everyone": "完了すると、翻訳はすべての人に公開されます。",
+    "Updates to the README are auto-translated in the background": "READMEの更新はバックグラウンドで自動的に翻訳されます。",
+    "You can translate any public README with zdoc": "readme-i18nを使えば、任意の公開READMEを翻訳できます。",
+    "Just replace in the URL": "URLのgithub.comをreadme-i18n.comに置き換えるだけです。",
+    "Translating": "翻訳中...",
+    "Translate for Free": "無料で翻訳"
+  },
+  "UvCounter": {
+    "message": "本日のユニーク訪問者数：{uv}"
+  },
+  "VersionInfo": {
+    "The translation is in sync with the README's latest commit": "翻訳はREADMEの最新コミットと同期されています。",
+    "Is latest": "最新版",
+    "The system will automatically sync once every 24 hours": "システムは毎日1回自動的に同期されます",
+    "The system will automatically sync once every week": "システムは毎週1回自動的に同期されます",
+    "New commit": "新しいコミットがあります。同期するにはクリックしてください",
+    "Commit at": "コミット日時：{date}",
+    "Translated at": "翻訳日時：{date}",
+    "Translating": "翻訳中..."
+  },
+  "SharePageClient": {
+    "Add Translations to Your README": "README に翻訳を追加する",
+    "Once embedded, translations will auto-update when your README changes": "一度埋め込むと、README の変更に応じて翻訳が自動で更新されます",
+    "Enter a GitHub repository URL or zdoc link": "GitHub リポジトリの URL または zdoc のリンクを入力してください",
+    "Links Preview": "リンクのプレビュー",
+    "Links Code": "コードスニペット",
+    "Unable to copy value": "値をコピーできませんでした：{message}",
+    "tip": "このコードスニペットをコピーして README.md に貼り付けると、翻訳リンクを表示できます。追加するには <repolink></repolink> にアクセスしてください。",
+    "What is zdoc": "zdoc とは？",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "GitHub の README を多言語に翻訳し、常に最新の状態に保つための無料ツールです。"
+  }
+}

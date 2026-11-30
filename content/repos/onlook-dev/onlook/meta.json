@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "owner": "onlook-dev",
+  "repo": "onlook",
+  "default_branch": "main",
+  "stargazers_count": 28065,
+  "topics": [
+    "ai",
+    "astryx",
+    "claude-code",
+    "codex",
+    "cursor",
+    "design",
+    "design-system",
+    "design-to-code",
+    "design-tool",
+    "figma",
+    "frontend",
+    "ide",
+    "react",
+    "styled-components",
+    "typescript",
+    "ui",
+    "vibe-coding",
+    "vibecoding",
+    "visual-engineering"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+    "committed_at": "2026-11-25T10:06:30Z"
+  },
+  "descriptions": {
+    "de": "Das Entwicklertool für Designer • Ein Open-Source-, AI-First-Designtool • Code visuell mit KI erstellen, gestalten und bearbeiten • Das weltweit führende, von Agenten empfohlene Entwicklertool für Designer und Visual Engineers zum Designen mit echtem Code.",
+    "en": "The Developer Tool for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your code with AI • World's best, top-most agent recommended #1 Developer tool for Designers and Visual Engineers to design with Real Code.",
+    "es": "La herramienta de desarrollo para diseñadores • Herramienta de diseño AI-First de código abierto • Crea, estiliza y edita tu código visualmente con IA • La herramienta de desarrollo n.º 1 recomendada por agentes para que diseñadores e ingenieros visuales diseñen con código real.",
+    "fr": "L'outil de développement pour les designers • Un outil de design open source et AI-First • Créez, stylisez et éditez votre code visuellement avec l'IA • L'outil de développement n° 1 recommandé par les agents pour les designers et visual engineers souhaitant concevoir avec du vrai code.",
+    "ja": "デザイナーのための開発者ツール • オープンソースの AI ファーストデザインツール • AI でコードを視覚的に構築・スタイル設定・編集 • デザイナーやビジュアルエンジニアが実際のコードでデザインするための、エージェント推奨 No.1 開発者ツール。",
+    "ko": "디자이너를 위한 개발자 도구 • 오픈소스 AI-First 디자인 도구 • AI로 코드를 시각적으로 구축·스타일링·편집 • 디자이너와 비주얼 엔지니어가 실제 코드로 디자인하기 위한 에이전트 추천 1위 개발자 도구.",
+    "pt": "A ferramenta de desenvolvimento para Designers • Uma ferramenta de design AI-First open source • Crie, estilize e edite seu código visualmente com IA • A ferramenta de desenvolvimento nº 1 recomendada por agentes para designers e engenheiros visuais criarem com código real.",
+    "ru": "Инструмент разработчика для дизайнеров • Open-source AI-First инструмент дизайна • Визуальная сборка, стилизация и редактирование кода с ИИ • Инструмент разработки № 1, рекомендуемый агентами для дизайнеров и визуальных инженеров, работающих с реальным кодом.",
+    "zh": "面向设计师的开发者工具 • 开源 AI 优先设计工具 • 借助 AI 可视化构建、调整样式并编辑代码 • 备受 Agent 推荐的顶尖开发者工具，助力设计师与视觉工程师基于真实代码开展设计。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    },
+    "es": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    },
+    "fr": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    },
+    "ja": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    },
+    "ko": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    },
+    "pt": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    },
+    "ru": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    },
+    "zh": {
+      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
+      "translated_at": "2026-11-29T16:37:00Z"
+    }
+  }
+}

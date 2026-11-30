@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "owner": "droidrun",
+  "repo": "mobilerun",
+  "default_branch": "main",
+  "stargazers_count": 10156,
+  "topics": [
+    "ai-agents",
+    "android",
+    "android-automation",
+    "hacktoberfest",
+    "mobile-automation",
+    "mobile-use",
+    "mobile-use-agent"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+    "committed_at": "2026-10-27T16:52:15Z"
+  },
+  "descriptions": {
+    "de": "Automatisieren Sie Ihre Mobilgeräte mit Befehlen in natürlicher Sprache – ein LLM-agnostischer mobiler Agent 🤖",
+    "en": "Automate your mobile devices with natural language commands - an LLM agnostic mobile Agent 🤖",
+    "es": "Automatiza tus dispositivos móviles con comandos en lenguaje natural: un agente móvil agnóstico al LLM 🤖",
+    "fr": "Automatisez vos appareils mobiles avec des commandes en langage naturel — un agent mobile indépendant des LLM 🤖",
+    "ja": "自然言語コマンドでモバイルデバイスを自動化 — LLM に依存しないモバイルエージェント 🤖",
+    "ko": "자연어 명령으로 모바일 기기를 자동화하세요 — LLM에 구애받지 않는 모바일 에이전트 🤖",
+    "pt": "Automatize seus dispositivos móveis com comandos em linguagem natural - um agente móvel agnóstico a LLM 🤖",
+    "ru": "Автоматизируйте мобильные устройства командами на естественном языке — мобильный агент, не зависящий от LLM 🤖",
+    "zh": "用自然语言指令自动化操作你的移动设备——与 LLM 无关的移动端 Agent 🤖"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    },
+    "es": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    },
+    "fr": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    },
+    "ja": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    },
+    "ko": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    },
+    "pt": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    },
+    "ru": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    },
+    "zh": {
+      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
+      "translated_at": "2026-11-30T05:50:00Z"
+    }
+  }
+}

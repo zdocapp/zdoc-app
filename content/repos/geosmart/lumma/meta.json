@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "owner": "geosmart",
+  "repo": "lumma",
+  "default_branch": "master",
+  "stargazers_count": 172,
+  "topics": [
+    "ai-native",
+    "android-app",
+    "diary",
+    "diary-app",
+    "flutter-app",
+    "journal-app",
+    "obsidian-app",
+    "obsidian-client"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+    "committed_at": "2025-12-20T10:01:27Z"
+  },
+  "descriptions": {
+    "zh": "一款免费的 AI 原生问答式日记应用，用于记录内心思考。自由书写，深度反思，由 AI 驱动。",
+    "de": "Ein kostenloses KI-natives Tagebuch für Ihre inneren Reflexionen. Frei schreiben. Tief reflektieren. Angetrieben von KI.",
+    "en": "A free AI-native journal for your inner reflections. Journal freely. Reflect deeply. Powered by AI.",
+    "es": "Un diario gratuito nativo de IA para tus reflexiones interiores. Escribe libremente. Reflexiona profundamente. Impulsado por IA.",
+    "fr": "Un journal gratuit natif de l'IA pour vos réflexions intérieures. Écrivez librement. Réfléchissez en profondeur. Propulsé par l'IA.",
+    "ja": "内面の省察のための無料 AI ネイティブ日記アプリ。自由に書き、深く振り返る。AI 搭載。",
+    "ko": "내면의 성찰을 위한 무료 AI 네이티브 일기 앱입니다. 자유롭게 기록하고 깊이 성찰하세요. AI 기반.",
+    "pt": "Um diário gratuito nativo de IA para suas reflexões interiores. Escreva livremente. Reflita profundamente. Desenvolvido com IA.",
+    "ru": "Бесплатный ИИ-нативный дневник для ваших внутренних размышлений. Пишите свободно. Размышляйте глубоко. На базе ИИ."
+  },
+  "translations": {
+    "de": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    },
+    "en": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    },
+    "es": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    },
+    "fr": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    },
+    "ja": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    },
+    "ko": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    },
+    "pt": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    },
+    "ru": {
+      "source_sha": "c551ca18defbc30afab8637b35f46af5202a9f61",
+      "translated_at": "2026-11-30T07:52:00Z"
+    }
+  }
+}

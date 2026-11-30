@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "owner": "ai-forever",
+  "repo": "giga_agent",
+  "default_branch": "main",
+  "stargazers_count": 212,
+  "topics": [
+    "agent-orchestration",
+    "ai-orchestration",
+    "code-execution-agent",
+    "general-purpose-agent",
+    "gigaagent",
+    "gigachain",
+    "gigachat-agent",
+    "langgraph-agents",
+    "langgraph-orchestrator",
+    "open-source-agents",
+    "repl-agent",
+    "universal-agent"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "ru",
+    "path": "README.md",
+    "sha": "760e3e3762f5ea29209997924548ecd967668fad",
+    "committed_at": "2026-10-05T09:31:58Z"
+  },
+  "descriptions": {
+    "ru": "GigaAgent — это универсальный агент-оркестратор для решения широкого круга задач (ReAct + REPL)",
+    "de": "GigaAgent ist ein universeller Orchestrator-Agent zur Lösung eines breiten Aufgabenspektrums (ReAct + REPL).",
+    "en": "GigaAgent is a universal orchestrator agent for solving a wide range of tasks (ReAct + REPL).",
+    "es": "GigaAgent es un agente orquestador universal para resolver una amplia gama de tareas (ReAct + REPL).",
+    "fr": "GigaAgent est un agent orchestrateur universel conçu pour résoudre un large éventail de tâches (ReAct + REPL).",
+    "ja": "GigaAgent は幅広いタスクを解決するための汎用オーケストレーターエージェント（ReAct + REPL）です。",
+    "ko": "GigaAgent는 광범위한 작업을 해결하기 위한 범용 오케스트레이터 에이전트(ReAct + REPL)입니다.",
+    "pt": "GigaAgent é um agente orquestrador universal para resolver uma ampla gama de tarefas (ReAct + REPL).",
+    "zh": "GigaAgent 是一款用于解决广泛任务的通用编排智能体（ReAct + REPL）。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    },
+    "en": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    },
+    "es": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    },
+    "fr": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    },
+    "ja": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    },
+    "ko": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    },
+    "pt": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    },
+    "zh": {
+      "source_sha": "760e3e3762f5ea29209997924548ecd967668fad",
+      "translated_at": "2026-11-30T07:50:00Z"
+    }
+  }
+}

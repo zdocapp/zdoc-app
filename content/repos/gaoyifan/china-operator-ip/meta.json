@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "owner": "gaoyifan",
+  "repo": "china-operator-ip",
+  "default_branch": "master",
+  "stargazers_count": 3725,
+  "topics": [
+    "asn",
+    "bgp",
+    "daily",
+    "ip",
+    "ipv6",
+    "operator"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+    "committed_at": "2026-11-29T19:42:17Z"
+  },
+  "descriptions": {
+    "de": "IPv4/IPv6-Adressdatenbank chinesischer Netzbetreiber – täglich aktualisiert",
+    "en": "Chinese operator IPv4/IPv6 address database - updated daily",
+    "es": "Base de datos de direcciones IPv4/IPv6 de operadores de China - actualizada diariamente",
+    "fr": "Base de données d'adresses IPv4/IPv6 des opérateurs chinois - mise à jour quotidienne",
+    "ja": "中国通信事業者別 IPv4/IPv6 アドレスデータベース - 毎日更新",
+    "ko": "중국 통신사별 IPv4/IPv6 주소 데이터베이스 - 매일 업데이트",
+    "pt": "Banco de dados de endereços IPv4/IPv6 de operadoras da China - atualizado diariamente",
+    "ru": "База данных IPv4/IPv6-адресов китайских операторов связи — ежедневное обновление",
+    "zh": "中国运营商IPv4/IPv6地址库-每日更新"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    },
+    "en": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    },
+    "es": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    },
+    "fr": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    },
+    "ja": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    },
+    "ko": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    },
+    "pt": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    },
+    "ru": {
+      "source_sha": "60e6df1c146d94b1c2a89ee9457a2b1e22c62c1e",
+      "translated_at": "2026-11-30T06:21:00Z"
+    }
+  }
+}

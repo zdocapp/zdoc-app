@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "owner": "emcie-co",
+  "repo": "parlant",
+  "default_branch": "develop",
+  "stargazers_count": 18360,
+  "topics": [
+    "ai-agent",
+    "customer-experience",
+    "customer-service",
+    "customer-success",
+    "lead-generation",
+    "llm",
+    "python"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+    "committed_at": "2026-11-21T21:19:10Z"
+  },
+  "descriptions": {
+    "de": "Mit Parlant können Sie zuverlässige CX- und Support-Agenten direkt über Ihre eigenen KI-Coding-Agenten erstellen und betreiben.",
+    "en": "Parlant lets you build and operate reliable CX and support agents from your own AI coding agents.",
+    "es": "Parlant te permite construir y operar agentes confiables de CX y soporte desde tus propios agentes de programación de IA.",
+    "fr": "Parlant vous permet de construire et d'exploiter des agents CX et support fiables depuis vos propres agents de code IA.",
+    "ja": "Parlant を使うと、自身の AI コーディングエージェントから信頼性の高い CX・サポートエージェントを構築して運用できます。",
+    "ko": "Parlant를 사용하면 자체 AI 코딩 에이전트에서 신뢰할 수 있는 CX 및 지원 에이전트를 구축하고 운영할 수 있습니다.",
+    "pt": "O Parlant permite construir e operar agentes confiáveis de CX e suporte a partir dos seus próprios agentes de programação de IA.",
+    "ru": "Parlant позволяет создавать и эксплуатировать надёжных CX- и саппорт-агентов прямо из ваших собственных ИИ-агентов для программирования.",
+    "zh": "Parlant 让你直接通过自己的 AI 编程 Agent 构建和运营可靠的 CX 与客服支持 Agent。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    },
+    "es": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    },
+    "fr": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    },
+    "ja": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    },
+    "ko": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    },
+    "pt": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    },
+    "ru": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    },
+    "zh": {
+      "source_sha": "ad08f13f55a0353c29a7cde240f594239cb61490",
+      "translated_at": "2026-11-30T05:15:00Z"
+    }
+  }
+}

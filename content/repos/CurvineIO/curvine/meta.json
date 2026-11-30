@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "owner": "CurvineIO",
+  "repo": "curvine",
+  "default_branch": "main",
+  "stargazers_count": 1096,
+  "topics": [
+    "agent",
+    "ai",
+    "ai-infra",
+    "ai-native",
+    "cloud-native",
+    "distributed-cache",
+    "filesystem",
+    "fuse",
+    "kubernetes",
+    "lance",
+    "lancedb",
+    "llm",
+    "model-training",
+    "posix",
+    "rust",
+    "s3",
+    "sandbox-environment",
+    "vllm-plugins"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fe3588602977b85815818213ec287569172b00ef",
+    "committed_at": "2026-11-28T12:37:07Z"
+  },
+  "descriptions": {
+    "en": "AI-native, cloud-native file system in Rust. Full POSIX on object storage with a multi-tier distributed cache, for AI training, inference, and agents. CNCF Sandbox project.",
+    "de": "KI-natives, Cloud-natives Dateisystem in Rust. Vollständiges POSIX auf Objektspeicher mit mehrstufigem verteiltem Cache für KI-Training, Inferenz und Agenten. CNCF-Sandbox-Projekt.",
+    "es": "Sistema de archivos nativo de IA y nativo en la nube en Rust. POSIX completo sobre almacenamiento de objetos con caché distribuida multinivel, para entrenamiento de IA, inferencia y agentes. Proyecto Sandbox de la CNCF.",
+    "fr": "Système de fichiers natif pour l'IA et cloud-native en Rust. POSIX complet sur stockage objet avec cache distribué multi-niveaux, pour l'entraînement, l'inférence et les agents IA. Projet Sandbox de la CNCF.",
+    "ja": "Rust製のAIネイティブかつクラウドネイティブなファイルシステム。オブジェクトストレージ上で完全なPOSIXセマンティクスと多層分散キャッシュを提供し、AI学習・推論・エージェント向けに構築。CNCF Sandboxプロジェクト。",
+    "ko": "Rust로 구축된 AI 네이티브 및 클라우드 네이티브 파일 시스템. 객체 스토리지 위에서 완전한 POSIX와 다계층 분산 캐시를 제공하며, AI 학습, 추론, 에이전트를 위해 설계되었습니다. CNCF 샌드박스 프로젝트.",
+    "pt": "Sistema de arquivos nativo de IA e nativo em nuvem em Rust. POSIX completo sobre armazenamento de objetos com cache distribuído em múltiplas camadas, para treinamento de IA, inferência e agentes. Projeto Sandbox da CNCF.",
+    "ru": "ИИ-нативная и облачно-нативная файловая система на Rust. Полный POSIX поверх объектного хранилища с многоуровневым распределённым кэшем для обучения, инференса и ИИ-агентов. Проект CNCF Sandbox.",
+    "zh": "基于 Rust 构建的 AI 原生、云原生文件系统。在对象存储之上提供完整的 POSIX 语义与多级分布式缓存，面向 AI 训练、推理与智能体。CNCF 沙箱项目。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    },
+    "es": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    },
+    "fr": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    },
+    "ja": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    },
+    "ko": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    },
+    "pt": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    },
+    "ru": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    },
+    "zh": {
+      "source_sha": "fe3588602977b85815818213ec287569172b00ef",
+      "translated_at": "2026-11-30T07:15:00Z"
+    }
+  }
+}

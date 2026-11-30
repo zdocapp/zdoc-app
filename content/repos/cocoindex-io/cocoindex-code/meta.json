@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "owner": "cocoindex-io",
+  "repo": "cocoindex-code",
+  "default_branch": "main",
+  "stargazers_count": 3002,
+  "topics": [
+    "agents",
+    "ast",
+    "claude-code",
+    "cocoindex",
+    "code-search",
+    "codex",
+    "coding-agent",
+    "context-engineering",
+    "context-window",
+    "context-window-optimization",
+    "indexing",
+    "mcp",
+    "open-code",
+    "python",
+    "rust",
+    "tree-sitter"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "da66b689c513b1795efa759501be45142d56b6c8",
+    "committed_at": "2026-11-24T07:20:44Z"
+  },
+  "descriptions": {
+    "de": "Eine extrem leichtgewichtige, eingebettete Codesuch-Engine-CLI (AST-basiert), die einfach funktioniert – verbessert Geschwindigkeit und Effizienz für Coding-Agenten 🌟 Gib einen Stern, wenn sie dir gefällt!",
+    "en": "A super light-weight embedded code search engine CLI (AST based) that just works -  improves speed and efficiency for coding agent  🌟 Star if you like it!",
+    "es": "Una CLI de motor de búsqueda de código integrado superligera (basada en AST) que simplemente funciona: mejora la velocidad y la eficiencia para agentes de programación 🌟 ¡Dale una estrella si te gusta!",
+    "fr": "Une CLI de moteur de recherche de code embarqué ultralégère (basée sur l'AST) qui fonctionne tout simplement — améliore la vitesse et l'efficacité des agents de code 🌟 Mettez une étoile si vous l'aimez !",
+    "ja": "そのまま使える超軽量の組み込みコード検索エンジン CLI（AST ベース）— コーディングエージェントの速度と効率を向上 🌟 気に入ったらスターを付けてください！",
+    "ko": "그냥 바로 작동하는 초경량 임베디드 코드 검색 엔진 CLI(AST 기반) — 코딩 에이전트의 속도와 효율성을 높여줍니다 🌟 마음에 들면 스타를 눌러 주세요!",
+    "pt": "Uma CLI de mecanismo de busca de código embarcado superleve (baseada em AST) que simplesmente funciona — melhora a velocidade e a eficiência para agentes de codificação 🌟 Dê uma estrela se gostar!",
+    "ru": "Сверхлёгкий встроенный CLI-движок поиска по коду (на базе AST), который просто работает — повышает скорость и эффективность агентов программирования 🌟 Поставьте звезду, если нравится!",
+    "zh": "开箱即用的超轻量级嵌入式代码搜索引擎 CLI（基于 AST）— 提升编程智能体的速度与效率 🌟 喜欢的话请点个 Star！"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    },
+    "es": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    },
+    "fr": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    },
+    "ja": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    },
+    "ko": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    },
+    "pt": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    },
+    "ru": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    },
+    "zh": {
+      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
+      "translated_at": "2026-11-30T06:28:00Z"
+    }
+  }
+}

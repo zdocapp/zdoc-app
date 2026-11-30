@@ -1,0 +1,27 @@
+---
+const AD_CONFIG = {
+  imageUrl: "/ads/laojuelv-banner-2.jpg",
+  imageAlt: "Sponsor banner",
+  title: "老倔驴开户已帮助千人",
+  description: "最低万0.64, 两融2.6%, 低门槛miniqmt!",
+  href: "https://laojuelv.com/kh/?utm_source=zdoc&utm_medium=social&utm_campaign=AD",
+};
+---
+
+<div>
+  <p class="text-text-secondary mb-1.5 text-xs uppercase tracking-wide">赞助商</p>
+  <a
+    href={AD_CONFIG.href}
+    target="_blank"
+    rel="noopener noreferrer sponsored"
+    class="border-border-default hover:border-border-hover block overflow-hidden rounded-md border transition-colors"
+  >
+    <div class="relative h-[120px] w-full overflow-hidden">
+      <img src={AD_CONFIG.imageUrl} alt={AD_CONFIG.imageAlt} loading="lazy" class="h-full w-full object-cover" />
+    </div>
+    <div class="px-3.5 py-3">
+      <p class="text-text-main truncate text-sm font-medium">{AD_CONFIG.title}</p>
+      <p class="text-text-secondary mt-1 line-clamp-2 text-xs leading-relaxed">{AD_CONFIG.description}</p>
+    </div>
+  </a>
+</div>

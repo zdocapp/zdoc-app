@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "coderamp-labs",
+  "repo": "gitingest",
+  "default_branch": "main",
+  "stargazers_count": 16206,
+  "topics": [
+    "ai",
+    "code",
+    "developer-tool",
+    "ingestion"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+    "committed_at": "2025-08-09T13:24:30Z"
+  },
+  "descriptions": {
+    "de": "Ersetzen Sie in einer beliebigen GitHub-URL 'hub' durch 'ingest', um einen Prompt-freundlichen Auszug einer Codebasis zu erhalten",
+    "en": "Replace 'hub' with 'ingest' in any GitHub URL to get a prompt-friendly extract of a codebase ",
+    "es": "Reemplaza 'hub' por 'ingest' en cualquier URL de GitHub para obtener un extracto de código amigable para prompts",
+    "fr": "Remplacez 'hub' par 'ingest' dans n'importe quelle URL GitHub pour obtenir un extrait de base de code adapté aux prompts",
+    "ja": "任意の GitHub URL の 'hub' を 'ingest' に置き換えるだけで、プロンプトに適したコードベースの抽出テキストを取得できます",
+    "ko": "GitHub URL에서 'hub'를 'ingest'로 바꾸어 프롬프트에 친화적인 코드베이스 추출본을 얻으세요",
+    "pt": "Substitua 'hub' por 'ingest' em qualquer URL do GitHub para obter uma extração de base de código amigável para prompts",
+    "ru": "Замените 'hub' на 'ingest' в любом URL GitHub, чтобы получить удобную для промптов выжимку кодовой базы",
+    "zh": "只需将任意 GitHub URL 中的 'hub' 替换为 'ingest'，即可获取对提示词友好的代码库文本摘要"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    },
+    "es": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    },
+    "fr": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    },
+    "ja": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    },
+    "ko": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    },
+    "pt": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    },
+    "ru": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    },
+    "zh": {
+      "source_sha": "f16e612b026cd801b375a8e2d32460fa21611276",
+      "translated_at": "2026-11-30T05:25:00Z"
+    }
+  }
+}

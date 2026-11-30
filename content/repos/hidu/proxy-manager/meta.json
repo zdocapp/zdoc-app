@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "hidu",
+  "repo": "proxy-manager",
+  "default_branch": "master",
+  "stargazers_count": 132,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+    "committed_at": "2026-04-14T06:51:07Z"
+  },
+  "descriptions": {
+    "zh": "统一管理 http、socks4、socks4a、socks5、shadowsocks 代理的工具。",
+    "de": "Ein Tool zur einheitlichen Verwaltung von HTTP-, SOCKS4-, SOCKS4a-, SOCKS5- und Shadowsocks-Proxys.",
+    "en": "A unified manager for http, socks4, socks4a, socks5, and shadowsocks proxies.",
+    "es": "Una herramienta para gestionar de forma unificada proxies http, socks4, socks4a, socks5 y shadowsocks.",
+    "fr": "Un outil de gestion unifiée pour les proxys http, socks4, socks4a, socks5 et shadowsocks.",
+    "ja": "http、socks4、socks4a、socks5、shadowsocks プロキシを統合管理するツール。",
+    "ko": "http, socks4, socks4a, socks5, shadowsocks 프록시를 통합 관리하는 도구입니다.",
+    "pt": "Uma ferramenta para gerenciar de forma unificada proxies http, socks4, socks4a, socks5 e shadowsocks.",
+    "ru": "Инструмент для единого управления прокси http, socks4, socks4a, socks5 и shadowsocks."
+  },
+  "translations": {
+    "de": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    },
+    "en": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    },
+    "es": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    },
+    "fr": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    },
+    "ja": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    },
+    "ko": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    },
+    "pt": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    },
+    "ru": {
+      "source_sha": "cd394c0a79da253d7666890ad37709eaf635b051",
+      "translated_at": "2026-11-30T07:55:00Z"
+    }
+  }
+}

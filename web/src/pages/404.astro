@@ -1,0 +1,85 @@
+---
+import AppHeader from "@/components/AppHeader.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  locale="en"
+  title="Page Not Found | zdoc.app"
+  description="This repository or page is not indexed on zdoc.app yet."
+>
+  <AppHeader locale="en" pathSuffix="" />
+
+  <main class="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
+    <h1 class="text-text-main text-3xl font-bold" data-404-title>Repository Not Indexed Yet</h1>
+    <p class="text-text-secondary mt-4 text-base" data-404-desc>
+      The page or repository you are looking for is not currently indexed on zdoc.app.
+    </p>
+
+    <div class="mt-8 flex flex-wrap justify-center gap-3">
+      <a
+        data-404-github
+        href="https://github.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden rounded-md bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+      >
+        View on GitHub
+      </a>
+      <a
+        data-404-home
+        href="/en"
+        class="border-border hover:bg-component text-text-main rounded-md border px-5 py-2.5 text-sm font-medium transition-colors"
+      >
+        Back to Home
+      </a>
+    </div>
+  </main>
+
+  <script is:inline>
+    (function () {
+      const locales = ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"];
+      const parts = window.location.pathname.split("/").filter(Boolean);
+      let locale = "en";
+      let owner = "";
+      let repo = "";
+
+      if (parts.length >= 3 && locales.includes(parts[0])) {
+        locale = parts[0];
+        owner = parts[1];
+        repo = parts[2];
+      } else if (parts.length === 2 && !locales.includes(parts[0])) {
+        owner = parts[0];
+        repo = parts[1];
+      } else if (parts.length >= 1 && locales.includes(parts[0])) {
+        locale = parts[0];
+      }
+
+      const homeLink = document.querySelector("[data-404-home]");
+      const ghLink = document.querySelector("[data-404-github]");
+      const titleEl = document.querySelector("[data-404-title]");
+      const descEl = document.querySelector("[data-404-desc]");
+
+      if (homeLink) homeLink.setAttribute("href", `/${locale}`);
+
+      if (locale === "zh") {
+        if (titleEl) titleEl.textContent = owner && repo ? "该仓库暂未收录" : "页面未找到";
+        if (descEl) {
+          descEl.textContent =
+            owner && repo
+              ? `zdoc 暂未收录 ${owner}/${repo} 的多语言译文，你可以直接前往 GitHub 查看原仓库 README。`
+              : "你访问的页面不存在或暂未收录。";
+        }
+        if (homeLink) homeLink.textContent = "返回首页";
+        if (ghLink) ghLink.textContent = "前往 GitHub 查看原文";
+      } else if (owner && repo && descEl) {
+        descEl.textContent = `zdoc.app has not indexed ${owner}/${repo} yet. You can read the original README directly on GitHub.`;
+      }
+
+      if (owner && repo && ghLink) {
+        ghLink.setAttribute("href", `https://github.com/${owner}/${repo}`);
+        ghLink.classList.remove("hidden");
+      }
+    })();
+  </script>
+</BaseLayout>

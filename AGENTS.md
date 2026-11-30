@@ -1,0 +1,128 @@
+# zdoc 工作手册（Agent Guide）
+
+本仓库是 `zdoc.app` v2 的统一 Monorepo，由两个完全解耦的顶层目录组成：
+
+- `content/`：多语言 GitHub README 数据真源、更新探测脚本与严格校验门禁（契约见 [content/content-contract.md](./content/content-contract.md)）。
+- `web/`：纯静态 Astro 5 + Tailwind CSS v4 前端站点与 Cloudflare Pages Middleware（构建期通过 `ZDOC_CONTENT_DIR` 只读加载 `../content`）。
+
+> **安全红线**：**禁止读取、打印、修改或提交任何 `.env` 文件**——`content/scripts/check-updates.mjs` 会自动静默加载环境变量、`content/.env` 或根目录 `.env` 中的 `GITHUB_TOKEN`。
+
+---
+
+## 一、`content/` 翻译与内容维护规范
+
+### 1. 支持的 9 种语言
+
+固定使用 ISO 639-1 小写两位码（按字母序）：
+
+| 代码 | 目标语言 | 说明 |
+| :--- | :--- | :--- |
+| `de` | Deutsch（德语） | 技术表达自然严谨 |
+| `en` | English（英语） | 清晰地道的技术英语 |
+| `es` | Español（西班牙语） | 通用国际技术西班牙语 |
+| `fr` | Français（法语） | 规范技术法语 |
+| `ja` | 日本語（日语） | 礼貌自然的技术文档风格（です/ます 或常体保持全文一致） |
+| `ko` | 한국어（韩语） | 自然的技术韩语（합니다/해요 或简洁文档体全文一致） |
+| `pt` | Português（葡萄牙语） | 通用技术葡萄牙语 |
+| `ru` | Русский（俄语） | 规范技术俄语 |
+| `zh` | 简体中文 | 专业、流畅、符合中文技术社区习惯，中英文之间适度留白 |
+
+**语种覆盖原则**：每个启用（`enabled: true`）的仓库，除源语言 `source.lang` 外，必须完整产出其余 **8 种**目标语言的译文文件 `content/repos/{owner}/{repo}/translations/{lang}.md`，并补全 `meta.json` 中全部 9 种语言的 `descriptions`。
+
+### 2. 标准作业流程（SOP）
+
+> 核心原则：**确定性的事交给脚本，翻译与校验交给 Agent。不要手写 curl 调 GitHub API，也不要跳过 `validate.mjs`。**
+
+#### 阶段一：探测与拉取上游原文
+> **离线预拉取快捷路径**：若目标仓库的 `content/repos/{owner}/{repo}/source/README.md` 与 `meta.json` 已由上游流程预先拉取就绪（或指令明确说明“已预拉取”），请**跳过本阶段的 `check-updates.mjs` 联网步骤**，直接进入阶段二纯离线翻译，并在阶段三按 `git add content/repos/{owner}/{repo}` 单仓提交。
+
+1. 查看待处理仓库（只读探测）：
+   ```bash
+   node content/scripts/check-updates.mjs
+   # 或指定单个/多个仓库：
+   node content/scripts/check-updates.mjs --repo {owner}/{repo}
+   ```
+2. 拉取最新 `source/README.md` 及仓库基础元数据（写入 `source/README.md` 和 `meta.json` 基础字段，保留原有 `translations` 记录）：
+   ```bash
+   node content/scripts/check-updates.mjs --repo {owner}/{repo} --sync-source
+   ```
+   状态说明：
+   * `NEW`：首次收录，需翻译全部 8 种目标语言 + 补全 9 语种 `descriptions`。
+   * `OUTDATED`：上游 README 已更新，**必须走增量更新流程**。
+   * `INCOMPLETE`：上游未变，但缺少部分目标语言或部分语言的 `source_sha` 落后，只需补齐缺失/过期的语言。
+   * `UP_TO_DATE`：完全最新，直接跳过。
+
+#### 阶段二：执行翻译（区分首次 vs 增量）
+
+**场景 A：首次收录（`NEW`）或补齐缺失语言（`INCOMPLETE`）**
+1. 仔细核对 `content/repos/{owner}/{repo}/meta.json` 中的 `source.lang`（脚本给出的是启发式初判，若不准确请修正为真实源语言）。
+2. 阅读 `content/repos/{owner}/{repo}/source/README.md` 全文及 `content/registry.json` 中该仓库的 `preserve_terms`。
+3. 依次将正文翻译并写入 `content/repos/{owner}/{repo}/translations/{lang}.md`（除 `source.lang` 外的其余 8 种语言）。
+4. 将 `meta.json.descriptions[source.lang]` 翻译并补齐其余 8 种语言到 `meta.json.descriptions`（若原仓库描述为空字符串 `""`，则各语言也保持 `""`；若原仓库 GitHub 简介的语种与 `source.lang` 不一致——例如英文 README 但 GitHub 简介写的是中文——需同时将 `descriptions[source.lang]` 修正为 `source.lang` 对应语种）。
+5. 更新 `meta.json.translations[lang]`：
+   * `source_sha` 设为当前 `meta.json.source.sha`
+   * `translated_at` 设为真实当前 UTC ISO 8601 时间（如通过系统时间获取，禁止编造未来时间）
+
+**场景 B：增量更新（`OUTDATED`）**
+1. 运行 `git diff content/repos/{owner}/{repo}/source/README.md`，准确识别本次上游变更了哪些段落、标题、表格或链接。
+2. **优先做精准增量修改**：只修改各 `translations/{lang}.md` 中与 `git diff` 对应的部分，保留未改动段落的既有译文，避免不必要的全文重翻导致风格漂移。
+   * 例外：若上游 README 几乎全文重写（变更比例 > 60%）或旧译文存在明显格式损坏，则直接重新全文翻译。
+3. 若仓库原描述有变更或缺失译文，同步更新 `meta.json.descriptions`。
+4. 更新 `meta.json.translations[lang].source_sha` 与 `translated_at`。
+
+#### 阶段三：强制校验与提交
+1. 每完成一个仓库，**必须**运行自动校验门禁：
+   ```bash
+   node content/scripts/validate.mjs --repo {owner}/{repo}
+   ```
+   * 出现任何 `ERROR` 必须修复后重新校验直至 **0 errors**。
+   * 出现 `WARNING`（例如长度比例偏低、代码块数量差异或 URL 不一致）需人工复核，确认并非模型截断、漏翻或篡改链接。
+2. 按单仓库粒度提交（保持 Git 历史清晰、可随时单仓回滚）：
+   ```bash
+   git add content/repos/{owner}/{repo}
+   git commit -m "translation({owner}/{repo}): initial 8 languages"   # 首次
+   # 或
+   git commit -m "translation({owner}/{repo}): sync README update"     # 增量
+   ```
+3. 单个仓库失败（如原仓库 404/私有化/网络异常或底层策略拒绝）时，记录问题、清理半成品并跳过，**不要阻塞其他仓库的处理**。
+4. 整批翻译完成后，可运行全量构建验证页面渲染无误：
+   ```bash
+   npm run content:validate:strict
+   npm run build
+   ```
+
+### 3. 翻译质量与格式红线（严格遵守）
+
+#### 3.1 必须原样保留（禁止翻译或篡改）
+* **代码与技术符号**：所有围栏代码块（`` ``` `` / `~~~` 及其语言标识）、行内代码（`` `...` ``）、CLI 命令、环境变量名、配置键名、文件路径、版本号、API/函数/类名。
+  * 注：代码块内部的注释原则上**不翻译**，避免破坏代码或引入语法错误。
+* **链接、图片与相对路径**：所有 URL、相对路径（`./docs/...`、`assets/logo.png`）、图片 `src`、徽章（shields.io 等）URL、锚点 ID（`<a id="...">`）。前端构建时会自动重写相对路径，**严禁改写相对链接**。
+* **HTML 结构与属性**：所有 HTML 标签（`<p align="center">`、`<details>`、`<summary>`、`<table>`、`<img>`、`<picture>`、`<source>` 等）及其 `href`/`src`/`width`/`align`/`class` 属性必须保持完整且正确闭合；**仅翻译标签内面向读者的可见文本**（如 `<summary>` 标题、表格单元格文字、图片 `alt` 文本）。
+* **GitHub Callouts 语法**：块引用中的提示标签 `[!NOTE]`、`[!TIP]`、`[!IMPORTANT]`、`[!WARNING]`、`[!CAUTION]` **必须严格保持英文大写原样**，仅翻译其后的正文内容。
+* **多语言导航链接**：README 中的多语言切换栏（如 `English | 中文 | 日本語 | 한국어 | ...` 或指向 `zdoc.app` / `README_zh.md` 的语言名）保持各自语言自称和链接地址不变。
+* **术语保留**：
+  * `content/registry.json` 中该仓库 `preserve_terms` 列出的词汇严格保留原文；
+  * 产品名、品牌名、开源项目名、协议名（如 GitHub、Docker、MCP、LLM、MIT License）以及目标语言中没有广泛通用译法的技术术语保留原文，全文保持一致。
+
+#### 3.2 绝对禁止事项
+* **禁止输出多余内容**：`translations/{lang}.md` 必须是**纯净的译文 Markdown**。严禁在文件开头或结尾添加“以下是翻译结果”、“译者注”、“注：部分内容已省略”等任何原文不存在的文字。
+* **禁止附加自定义 Frontmatter**：不要在译文顶部添加原 README 中不存在的 `--- ... ---` YAML 头。
+* **禁止偷懒省略或截断**：无论 README 多长，必须完整翻译每一章节、每一表格行、每一列表项，严禁出现 `...（略）`、`<!-- rest omitted -->` 或中途截断。
+* **禁止残留旧标记**：绝不可出现 `<x-sep>`、`<!-- block-... -->` 等任何占位符。
+
+#### 3.3 语言质量标准
+* 避免逐词机械直译，按目标语言技术文档的自然语序重组句式。
+* 保持技术准确性和简洁度，不随意发挥、不增删原文事实。
+* 表格列数、标题层级（`#` 数量）、列表缩进层级与原文严格一致。
+
+---
+
+## 二、`web/` 前端开发与校验规范
+
+* 技术栈：**Astro 5 SSG + Tailwind CSS v4 + Cloudflare Pages Functions**。
+* 数据解耦边界：`web/` 仅在构建期通过 `web/src/lib/content.ts` 读取 `../content`（或 `ZDOC_CONTENT_DIR` 环境变量），不要在前端代码中引入 `content/scripts/` 或引入服务端数据库/动态运行时依赖。
+* 任何对 `web/` 的修改，提交前必须运行：
+  ```bash
+  pnpm --dir web build
+  ```
+  确保 `astro check`（0 errors / 0 warnings / 0 hints）与全量静态构建通过，且提交信息使用 `feat(web):` / `fix(web):` / `chore(web):` 前缀。

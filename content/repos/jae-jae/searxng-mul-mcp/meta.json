@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "jae-jae",
+  "repo": "searxng-mul-mcp",
+  "default_branch": "main",
+  "stargazers_count": 104,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+    "committed_at": "2025-08-25T01:49:02Z"
+  },
+  "descriptions": {
+    "de": "Ein Model Context Protocol (MCP)-Server für die SearXNG-Suchmaschine mit Unterstützung für parallele Mehrfachabfragen",
+    "en": "A Model Context Protocol (MCP) server for SearXNG search engine with multi-query parallel search support",
+    "es": "Un servidor de Model Context Protocol (MCP) para el motor de búsqueda SearXNG con soporte para búsqueda paralela de múltiples consultas",
+    "fr": "Un serveur Model Context Protocol (MCP) pour le moteur de recherche SearXNG prenant en charge la recherche parallèle multi-requêtes",
+    "ja": "複数クエリの並列検索に対応した SearXNG 検索エンジン用 Model Context Protocol (MCP) サーバー",
+    "ko": "다중 쿼리 병렬 검색을 지원하는 SearXNG 검색 엔진용 Model Context Protocol (MCP) 서버",
+    "pt": "Um servidor Model Context Protocol (MCP) para o mecanismo de busca SearXNG com suporte a pesquisa paralela de múltiplas consultas",
+    "ru": "Сервер Model Context Protocol (MCP) для поисковой системы SearXNG с поддержкой параллельного поиска по нескольким запросам",
+    "zh": "支持多查询并行搜索的 SearXNG 搜索引擎 Model Context Protocol (MCP) 服务器"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "es": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "fr": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "ja": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "ko": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "pt": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "ru": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "zh": {
+      "source_sha": "9c27fce7866e97e5bd3cd29d740f7fdea13a61ea",
+      "translated_at": "2026-11-29T23:55:00Z"
+    }
+  }
+}

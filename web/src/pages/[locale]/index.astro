@@ -1,0 +1,60 @@
+---
+import AppHeader from "@/components/AppHeader.astro";
+import RepoCard from "@/components/RepoCard.astro";
+import RepoURLInput from "@/components/RepoURLInput.astro";
+import { t } from "@/i18n";
+import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getFeaturedRepos, getRepoDescription } from "@/lib/content";
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const locale = Astro.params.locale as Locale;
+const featuredRepos = getFeaturedRepos();
+---
+
+<BaseLayout
+  locale={locale}
+  title={t(locale, "metadata.title")}
+  description={t(locale, "metadata.description")}
+  canonicalPath={`/${locale}`}
+  alternatePathWithoutLocale=""
+>
+  <AppHeader locale={locale} pathSuffix="" />
+
+  <main class="pb-24">
+    <div class="mx-auto w-full max-w-xl space-y-6 px-4 py-8 text-center">
+      <h1 class="text-text-main text-3xl font-bold md:text-4xl">{t(locale, "IndexPage.What is zdoc")}</h1>
+      <p class="text-text-secondary text-base md:text-lg">
+        {t(locale, "IndexPage.A free tool to translate GitHub READMEs into multiple languages and keep them up to date")}
+      </p>
+
+      <RepoURLInput locale={locale} />
+    </div>
+
+    {
+      featuredRepos.length > 0 && (
+        <section>
+          <h2 class="text-text-main mx-auto mb-3 mt-8 max-w-5xl px-4 text-left text-2xl font-bold">
+            {t(locale, "IndexPage.Recommended Projects")}
+          </h2>
+          <div class="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 lg:grid-cols-3">
+            {featuredRepos.map((item) => (
+              <RepoCard
+                locale={locale}
+                owner={item.meta.owner}
+                repo={item.meta.repo}
+                description={getRepoDescription(item.meta, locale)}
+                stargazersCount={item.meta.stargazers_count}
+              />
+            ))}
+          </div>
+        </section>
+      )
+    }
+  </main>
+</BaseLayout>

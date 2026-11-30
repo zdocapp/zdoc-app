@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "we-promise",
+  "repo": "sure",
+  "default_branch": "main",
+  "stargazers_count": 18480,
+  "topics": [],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+    "committed_at": "2026-10-09T15:43:11Z"
+  },
+  "descriptions": {
+    "de": "Die App für persönliche Finanzen für alle (von allen)",
+    "en": "The personal finance app for everyone (by everyone)",
+    "es": "La aplicación de finanzas personales para todos (hecha por todos)",
+    "fr": "L'application de finances personnelles pour tout le monde (par tout le monde)",
+    "ja": "すべての人のための（そしてすべての人による）個人向け家計・資産管理アプリ",
+    "ko": "모두를 위한(그리고 모두가 함께 만드는) 개인 금융 앱",
+    "pt": "O aplicativo de finanças pessoais para todos (por todos)",
+    "ru": "Приложение для личных финансов для каждого (и от каждого)",
+    "zh": "适合每个人的个人财务应用（由大家共同打造）"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    },
+    "es": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    },
+    "fr": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    },
+    "ja": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    },
+    "ko": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    },
+    "pt": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    },
+    "ru": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    },
+    "zh": {
+      "source_sha": "35f5c2e0681b8ef1c55545a5846535e8198ce4c8",
+      "translated_at": "2026-11-30T05:40:00Z"
+    }
+  }
+}

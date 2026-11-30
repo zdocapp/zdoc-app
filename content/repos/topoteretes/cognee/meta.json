@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "owner": "topoteretes",
+  "repo": "cognee",
+  "default_branch": "main",
+  "stargazers_count": 33727,
+  "topics": [
+    "agent-memory",
+    "agent-skills",
+    "ai",
+    "ai-agents",
+    "ai-memory",
+    "cognitive-architecture",
+    "cognitive-memory",
+    "context-engineering",
+    "contributions-welcome",
+    "good-first-issue",
+    "good-first-pr",
+    "graph-database",
+    "graph-rag",
+    "help-wanted",
+    "knowledge",
+    "knowledge-graph",
+    "memory-management",
+    "open-source",
+    "vector-database"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca",
+    "committed_at": "2026-10-19T10:05:40Z"
+  },
+  "descriptions": {
+    "de": "Cognee ist die Open-Source-KI-Speicherplattform für Agenten. Geben Sie Ihren KI-Agenten persistentes Langzeitgedächtnis mit kleinen Modellen – kostenlos.",
+    "en": "Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free",
+    "es": "Cognee es la plataforma de memoria de IA de código abierto para agentes. Dale a tus agentes de IA memoria persistente a largo plazo con modelos pequeños de forma gratuita.",
+    "fr": "Cognee est la plateforme de mémoire IA open source pour les agents. Offrez à vos agents IA une mémoire persistante à long terme avec de petits modèles, gratuitement.",
+    "ja": "Cognee はエージェント向けのオープンソース AI メモリプラットフォームです。小さなモデルで AI エージェントに永続的な長期メモリを無料で提供します。",
+    "ko": "Cognee는 에이전트를 위한 오픈소스 AI 메모리 플랫폼입니다. 소형 모델로 AI 에이전트에 영구적인 장기 메모리를 무료로 제공하세요.",
+    "pt": "O Cognee é a plataforma de memória de IA open source para agentes. Dê aos seus agentes de IA memória persistente de longo prazo com pequenos modelos gratuitamente.",
+    "ru": "Cognee — платформа ИИ-памяти с открытым исходным кодом для агентов. Дайте вашим ИИ-агентам постоянную долговременную память с помощью небольших моделей бесплатно.",
+    "zh": "Cognee 是面向 Agent 的开源 AI 记忆平台。使用小模型免费为你的 AI Agent 提供持久化长期记忆。"
+  },
+  "translations": {
+    "de": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
+    "es": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
+    "fr": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
+    "ja": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
+    "ko": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
+    "pt": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
+    "ru": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
+    "zh": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" }
+  }
+}

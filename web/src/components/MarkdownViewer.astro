@@ -1,0 +1,63 @@
+---
+interface Props {
+  html: string;
+}
+
+const { html } = Astro.props;
+---
+
+<div class="markdown-body !bg-[var(--bg-main)]" set:html={html} />
+
+<script is:inline>
+  (function () {
+    // 1. Code block copy button handler
+    document.addEventListener("click", (e) => {
+      const target = e.target;
+      if (!(target instanceof Element)) return;
+      const btn = target.closest("button.copy-button");
+      if (!btn) return;
+
+      const pre = btn.closest("pre");
+      const code = pre?.querySelector("code")?.textContent || "";
+      if (!code) return;
+
+      navigator.clipboard.writeText(code).then(() => {
+        btn.classList.add("copied");
+        setTimeout(() => btn.classList.remove("copied"), 2500);
+      });
+    });
+
+    // 2. GitHub user-attachments auto video/image embedder
+    const attachmentRegex =
+      /^https:\/\/github\.com\/user-attachments\/assets\/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    const links = document.querySelectorAll(".markdown-body a[href]");
+    links.forEach((aTag) => {
+      const href = aTag.getAttribute("href") || "";
+      if (!attachmentRegex.test(href)) return;
+
+      const video = document.createElement("video");
+      video.src = href;
+      video.controls = true;
+      video.autoplay = true;
+      video.muted = true;
+      video.playsInline = true;
+      video.style.maxWidth = "100%";
+      video.style.display = "none";
+
+      video.oncanplay = () => {
+        video.style.display = "block";
+        aTag.replaceWith(video);
+      };
+
+      video.onerror = () => {
+        video.remove();
+        const img = document.createElement("img");
+        img.src = href;
+        img.style.maxWidth = "100%";
+        img.onload = () => aTag.replaceWith(img);
+      };
+
+      document.body.appendChild(video);
+    });
+  })();
+</script>

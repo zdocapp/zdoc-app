@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "owner": "pyheight",
+  "repo": "ttk-file-explorer",
+  "default_branch": "main",
+  "stargazers_count": 60,
+  "topics": [
+    "chinese",
+    "desktop-app",
+    "file-explorer",
+    "file-manager",
+    "giscus",
+    "gui",
+    "mkdocs",
+    "mkdocs-material",
+    "mkdocs-material-theme",
+    "mkdocs-site",
+    "python",
+    "tkinter",
+    "tkinter-gui",
+    "tkinter-python",
+    "ttk",
+    "ttk-themes",
+    "ttkbootstrap",
+    "ttkbootstrap-python",
+    "windows",
+    "windows-app"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+    "committed_at": "2025-10-02T12:34:17Z"
+  },
+  "descriptions": {
+    "de": "📂 Schlanker Windows-Datei-Explorer (entwickelt mit ttkbootstrap · basierend auf tkinter · dokumentiert mit MkDocs)",
+    "en": "📂 Lightweight Windows File Explorer (ttkbootstrap-powered · tkinter-based · MkDocs-documented)",
+    "es": "📂 Explorador de archivos ligero para Windows (desarrollado con ttkbootstrap · basado en tkinter · documentado con MkDocs)",
+    "fr": "📂 Explorateur de fichiers léger pour Windows (propulsé par ttkbootstrap · basé sur tkinter · documenté avec MkDocs)",
+    "ja": "📂 軽量な Windows ファイルエクスプローラー（ttkbootstrap 製 · tkinter ベース · MkDocs ドキュメント）",
+    "ko": "📂 가벼운 Windows 파일 탐색기 (ttkbootstrap 기반 · tkinter 기반 · MkDocs 문서화)",
+    "pt": "📂 Explorador de arquivos leve para Windows (desenvolvido com ttkbootstrap · baseado em tkinter · documentado com MkDocs)",
+    "ru": "📂 Легковесный файловый менеджер для Windows (на базе ttkbootstrap · на основе tkinter · с документацией MkDocs)",
+    "zh": "📂 轻量级 Windows 文件管理器（ttkbootstrap 开发 · 基于 tkinter · MkDocs 文档系统）"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    },
+    "en": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    },
+    "es": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    },
+    "fr": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    },
+    "ja": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    },
+    "ko": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    },
+    "pt": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    },
+    "ru": {
+      "source_sha": "486de7d72c5b32572f14f12ea35b89ffcb5e9ac5",
+      "translated_at": "2026-11-30T08:13:00Z"
+    }
+  }
+}

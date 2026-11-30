@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "owner": "cocoindex-io",
+  "repo": "cocoindex",
+  "default_branch": "main",
+  "stargazers_count": 11950,
+  "topics": [
+    "agentic-data-framework",
+    "ai",
+    "ai-agents",
+    "change-data-capture",
+    "codebase-intelligence",
+    "context-engineering",
+    "data-engineering",
+    "data-indexing",
+    "data-processing",
+    "etl",
+    "help-wanted",
+    "indexing",
+    "knowledge-graph",
+    "llm",
+    "long-horizon-agent",
+    "python",
+    "rag",
+    "real-time",
+    "rust",
+    "semantic-search"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+    "committed_at": "2026-06-11T00:47:13Z"
+  },
+  "descriptions": {
+    "de": "Inkrementelle Engine für Long-Horizon-Agenten 🌟 Geben Sie uns einen Stern, wenn es Ihnen gefällt!",
+    "en": "Incremental engine for long horizon agents 🌟 Star if you like it!",
+    "es": "Motor incremental para agentes de largo horizonte 🌟 ¡Danos una estrella si te gusta!",
+    "fr": "Moteur incrémental pour agents à long horizon 🌟 Ajoutez une étoile si vous aimez !",
+    "ja": "長期タスクエージェント向け増分エンジン 🌟 気に入ったらスターをお願いします！",
+    "ko": "장기 실행 에이전트를 위한 증분 엔진 🌟 마음에 드시면 스타를 눌러주세요!",
+    "pt": "Motor incremental para agentes de longo horizonte 🌟 Dê uma estrela se gostar!",
+    "ru": "Инкрементальный движок для долгосрочных агентов 🌟 Поставьте звезду, если нравится!",
+    "zh": "面向长程 Agent 的增量引擎 🌟 喜欢的话请点个 Star！"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    },
+    "es": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    },
+    "fr": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    },
+    "ja": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    },
+    "ko": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    },
+    "pt": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    },
+    "ru": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    },
+    "zh": {
+      "source_sha": "0c6499fc447ba7c8320994a1502712b11ae6f4db",
+      "translated_at": "2026-11-30T05:45:00Z"
+    }
+  }
+}

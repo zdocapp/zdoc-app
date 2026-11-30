@@ -1,0 +1,65 @@
+{
+  "global": {
+    "translation": "Traduction",
+    "languageName": "Français",
+    "docTranslation": "Documentation française",
+    "manualTranslationDisabled": "Les traductions déclenchées manuellement sont temporairement désactivées. Veuillez attendre que cette fonctionnalité soit de nouveau disponible."
+  },
+  "IndexPage": {
+    "What is zdoc": "Qu'est-ce que zdoc ?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "Un outil gratuit pour traduire les README GitHub dans plusieurs langues et les garder à jour.",
+    "Recommended Projects": "Projets recommandés"
+  },
+  "Footer": {
+    "message": "Contenu provenant de <repolink></repolink>, traduit par <readmei18nlink></readmei18nlink>."
+  },
+  "RepoURLInput": {
+    "Please enter a valid GitHub repository URL": "Veuillez entrer une URL valide de dépôt GitHub.",
+    "Paste a github repo url": "Collez une URL de dépôt GitHub"
+  },
+  "AiCtaDropdown": {
+    "prompt": "Veuillez analyser cette page : {url} afin que je puisse vous poser des questions à son sujet. Une fois l'analyse faite, posez-moi toutes les questions que vous avez. Ne publiez pas le contenu de la page dans votre réponse. Toutes mes questions ultérieures doivent faire référence au site que je vous ai fourni.",
+    "Ask in ChatGPT": "Demander dans ChatGPT",
+    "Copy page for LLMs": "Copier la page pour les LLMs",
+    "Download md file": "Télécharger le fichier MD"
+  },
+  "TranslatedFilesList": {
+    "Title": "Fichiers traduits",
+    "Explore Files": "Explorer les fichiers"
+  },
+  "TranslationRequestSection": {
+    "Need a Translation?": "Besoin d'une traduction ?",
+    "message": "Souhaitez-vous traduire le README de <reponame></reponame> en {localName} ?",
+    "The first translation may take about a minute": "La première traduction peut prendre environ une minute.",
+    "Once done, the translation is available to everyone": "Une fois terminée, la traduction est disponible pour tout le monde.",
+    "Updates to the README are auto-translated in the background": "Les mises à jour du README sont traduites automatiquement en arrière-plan.",
+    "You can translate any public README with zdoc": "Vous pouvez traduire n'importe quel README public avec zdoc.",
+    "Just replace in the URL": "Il suffit de remplacer github.com par zdoc.app dans l'URL.",
+    "Translating": "Traduction en cours...",
+    "Translate for Free": "Traduire gratuitement"
+  },
+  "UvCounter": {
+    "message": "Visiteurs uniques aujourd'hui : {uv}"
+  },
+  "VersionInfo": {
+    "The translation is in sync with the README's latest commit": "La traduction est synchronisée avec le dernier commit du README.",
+    "Is latest": "À jour",
+    "The system will automatically sync once every 24 hours": "Le système se synchronisera automatiquement une fois par jour",
+    "The system will automatically sync once every week": "Le système se synchronisera automatiquement une fois par semaine",
+    "New commit": "Nouveau commit, cliquez pour synchroniser",
+    "Commit at": "Commit à : {date}",
+    "Translated at": "Traduit à : {date}",
+    "Translating": "Traduction en cours..."
+  },
+  "SharePageClient": {
+    "Add Translations to Your README": "Ajouter des traductions à votre README",
+    "Once embedded, translations will auto-update when your README changes": "Une fois intégrées, les traductions se mettront à jour automatiquement lorsque votre README changera",
+    "Enter a GitHub repository URL or zdoc link": "Entrez l'URL d'un dépôt GitHub ou un lien zdoc",
+    "Links Preview": "Aperçu des liens",
+    "Links Code": "Extrait de code",
+    "Unable to copy value": "Impossible de copier la valeur : {message}",
+    "tip": "Copiez et collez cet extrait de code dans votre README.md pour afficher les liens de traduction. Allez sur <repolink></repolink> pour l'ajouter.",
+    "What is zdoc": "Qu'est-ce que zdoc ?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "Un outil gratuit pour traduire les README GitHub en plusieurs langues et les maintenir à jour."
+  }
+}

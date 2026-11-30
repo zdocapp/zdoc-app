@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "owner": "Snouzy",
+  "repo": "workout-cool",
+  "default_branch": "main",
+  "stargazers_count": 8710,
+  "topics": [
+    "coach",
+    "exercise",
+    "feature-sliced-design",
+    "fitness",
+    "gym",
+    "health",
+    "nextjs",
+    "open-source",
+    "postgresql",
+    "prisma",
+    "radix-ui",
+    "react",
+    "shadcn-ui",
+    "tailwindcss",
+    "training",
+    "typescript",
+    "webapp",
+    "workout"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+    "committed_at": "2025-10-10T17:16:31Z"
+  },
+  "descriptions": {
+    "de": "🏋 Moderne Open-Source-Fitness-Coaching-Plattform. Erstelle Trainingspläne, verfolge Fortschritte und greife auf eine umfassende Übungsdatenbank zu.",
+    "en": "🏋 Modern open-source fitness coaching platform. Create workout plans, track progress, and access a comprehensive exercise database.",
+    "es": "🏋 Plataforma de coaching fitness de código abierto moderna. Crea planes de entrenamiento, sigue el progreso y accede a una completa base de datos de ejercicios.",
+    "fr": "🏋 Plateforme de coaching fitness open source moderne. Créez des programmes d'entraînement, suivez vos progrès et accédez à une base de données d'exercices complète.",
+    "ja": "🏋 モダンなオープンソースのフィットネスコーチングプラットフォーム。トレーニングプランを作成し、進捗を追跡し、包括的なエクササイズデータベースにアクセスできます。",
+    "ko": "🏋 현대적인 오픈소스 피트니스 코칭 플랫폼. 운동 계획을 만들고, 진행 상황을 추적하며, 포괄적인 운동 데이터베이스에 접근하세요.",
+    "pt": "🏋 Plataforma moderna de coaching fitness open source. Crie planos de treino, acompanhe o progresso e acesse um banco de dados de exercícios abrangente.",
+    "ru": "🏋 Современная открытая платформа фитнес-коучинга. Создавайте планы тренировок, отслеживайте прогресс и получайте доступ к обширной базе упражнений.",
+    "zh": "🏋 现代开源健身指导平台。创建训练计划、追踪进度，并访问全面的运动数据库。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    },
+    "es": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    },
+    "fr": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    },
+    "ja": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    },
+    "ko": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    },
+    "pt": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    },
+    "ru": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    },
+    "zh": {
+      "source_sha": "19313191d2d8c38404f72e1c5f03277c5a78afec",
+      "translated_at": "2026-11-30T09:35:00Z"
+    }
+  }
+}

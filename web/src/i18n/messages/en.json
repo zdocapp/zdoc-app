@@ -1,0 +1,82 @@
+{
+  "global": {
+    "translation": "Translation",
+    "languageName": "English",
+    "docTranslation": "English Documentation",
+    "manualTranslationDisabled": "Manually triggered translations are temporarily disabled. Please wait until the feature is available again."
+  },
+  "metadata": {
+    "title": "zdoc | A free tool to translate GitHub READMEs into multiple languages and keep them up to date.",
+    "description": "A free tool to translate GitHub READMEs into multiple languages and keep them up to date."
+  },
+  "IndexPage": {
+    "What is zdoc": "What is zdoc?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "A free tool to translate GitHub READMEs into multiple languages and keep them up to date.",
+    "Recommended Projects": "Recommended Projects",
+    "translatedDocs": "English Documentation"
+  },
+  "Footer": {
+    "message": "Content sourced from <repolink></repolink>, translated by <readmei18nlink></readmei18nlink>."
+  },
+  "RepoURLInput": {
+    "Please enter a valid GitHub repository URL": "Please enter a valid GitHub repository URL.",
+    "Paste a github repo url": "Paste a github repo url"
+  },
+  "AiCtaDropdown": {
+    "prompt": "Please research and analyze this page: {url} so I can ask you questions about it. Once you have read it, prompt me with any questions I have. Do not post content from the page in your response. Any of my follow up questions must reference the site I gave you.",
+    "Ask in ChatGPT": "Ask in ChatGPT",
+    "Copy page for LLMs": "Copy page for LLMs",
+    "Download md file": "Download md file"
+  },
+  "TranslatedFilesList": {
+    "Title": "Translated Files",
+    "Explore Files": "Explore files"
+  },
+  "TranslationRequestSection": {
+    "Need a Translation?": "Need a Translation?",
+    "message": "Would you like to translate the README of <reponame></reponame> into {localName}",
+    "The first translation may take about a minute": "The first translation may take about a minute.",
+    "Once done, the translation is available to everyone": "Once done, the translation is available to everyone.",
+    "Updates to the README are auto-translated in the background": "Updates to the README are auto-translated in the background.",
+    "You can translate any public README with zdoc": "You can translate any public README with zdoc.",
+    "Just replace in the URL": "Just replace github.com with zdoc.app in the URL.",
+    "Translating": "Translating...",
+    "Translate for Free": "Translate for Free"
+  },
+  "UvCounter": {
+    "message": "Unique visitors today: {uv}"
+  },
+  "VersionInfo": {
+    "The translation is in sync with the README's latest commit": "The translation is in sync with the latest commit",
+    "Is latest": "Is latest",
+    "The system will automatically sync once every 24 hours": "The system will automatically sync once every day",
+    "The system will automatically sync once every week": "The system will automatically sync once every week",
+    "New commit": "New commit available, click to sync",
+    "Commit at": "Commit at: {date}",
+    "Translated at": "Translated at: {date}",
+    "Translating": "Translating..."
+  },
+  "SharePageClient": {
+    "Add Translations to Your README": "Add Translations to Your README",
+    "Once embedded, translations will auto-update when your README changes": "Once embedded, translations will auto-update when your README changes",
+    "Enter a GitHub repository URL or zdoc link": "Enter a GitHub repository URL or zdoc link",
+    "Links Preview": "Links Preview",
+    "Links Code": "Links Code",
+    "Unable to copy value": "Unable to copy value: {message}",
+    "tip": "Copy and paste this code snippet into your README.md to display translation links. Go to <repolink></repolink> to add it.",
+    "What is zdoc": "What is zdoc?",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "A free tool to translate GitHub READMEs into multiple languages and keep them up to date."
+  },
+  "DocUrl": {
+    "title": "Docs"
+  },
+  "trending": {
+    "title": "Trending",
+    "description": "See what the GitHub community is most excited about today.",
+    "todayStars": "{count} stars today",
+    "BuiltBy": "Built by",
+    "metadata": {
+      "title": "Trending  repositories on GitHub today"
+    }
+  }
+}

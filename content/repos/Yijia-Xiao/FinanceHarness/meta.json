@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "owner": "Yijia-Xiao",
+  "repo": "FinanceHarness",
+  "default_branch": "main",
+  "stargazers_count": 235,
+  "topics": [
+    "agentic-framework",
+    "finance",
+    "harness"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+    "committed_at": "2026-11-18T01:24:15Z"
+  },
+  "descriptions": {
+    "en": "FinanceHarness: Autonomous Financial Deep Research Framework",
+    "de": "FinanceHarness: Autonomes Framework für tiefgehende Finanzanalysen.",
+    "es": "FinanceHarness: Framework autónomo de investigación financiera profunda.",
+    "fr": "FinanceHarness : Framework autonome de recherche financière approfondie.",
+    "ja": "FinanceHarness：自律型金融ディープリサーチフレームワーク。",
+    "ko": "FinanceHarness: 자율형 금융 심층 리서치 프레임워크입니다.",
+    "pt": "FinanceHarness: Framework autônomo de pesquisa financeira profunda.",
+    "ru": "FinanceHarness: Автономный фреймворк для глубоких финансовых исследований.",
+    "zh": "FinanceHarness：自主金融深度研究框架。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    },
+    "es": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    },
+    "fr": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    },
+    "ja": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    },
+    "ko": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    },
+    "pt": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    },
+    "ru": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    },
+    "zh": {
+      "source_sha": "46bd19fe515d24e40570ebf148a77d9f027049db",
+      "translated_at": "2026-11-30T07:45:00Z"
+    }
+  }
+}

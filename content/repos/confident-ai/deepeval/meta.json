@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "owner": "confident-ai",
+  "repo": "deepeval",
+  "default_branch": "main",
+  "stargazers_count": 19734,
+  "topics": [
+    "evaluation-framework",
+    "evaluation-metrics",
+    "llm-evaluation",
+    "llm-evaluation-framework",
+    "llm-evaluation-metrics",
+    "python"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+    "committed_at": "2026-11-03T20:34:28Z"
+  },
+  "descriptions": {
+    "de": "Das LLM-Evaluierungsframework",
+    "en": "The LLM Evaluation Framework",
+    "es": "El framework de evaluación de LLMs",
+    "fr": "Le framework d'évaluation des LLMs",
+    "ja": "LLM 評価フレームワーク",
+    "ko": "LLM 평가 프레임워크",
+    "pt": "O framework de avaliação de LLMs",
+    "ru": "Фреймворк оценки LLM",
+    "zh": "LLM 评估框架"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    },
+    "es": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    },
+    "fr": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    },
+    "ja": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    },
+    "ko": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    },
+    "pt": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    },
+    "ru": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    },
+    "zh": {
+      "source_sha": "f2efc9d0c81cb34bbe92a40d4d0dd1462e2c6e48",
+      "translated_at": "2026-11-30T05:12:00Z"
+    }
+  }
+}

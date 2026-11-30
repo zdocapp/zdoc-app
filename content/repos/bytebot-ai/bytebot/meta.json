@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "owner": "bytebot-ai",
+  "repo": "bytebot",
+  "default_branch": "main",
+  "stargazers_count": 11076,
+  "topics": [
+    "agent",
+    "agentic-ai",
+    "agents",
+    "ai",
+    "ai-agents",
+    "ai-tools",
+    "anthropic",
+    "automation",
+    "bytebot",
+    "computer-use",
+    "computer-use-agent",
+    "cua",
+    "desktop",
+    "desktop-automation",
+    "docker",
+    "gemini",
+    "llm",
+    "mcp",
+    "openai"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+    "committed_at": "2025-09-05T02:39:34Z"
+  },
+  "descriptions": {
+    "de": "Bytebot ist ein selbst gehosteter KI-Desktop-Agent, der Computeraufgaben über Befehle in natürlicher Sprache in einer containerisierten Linux-Desktop-Umgebung automatisiert.",
+    "en": "Bytebot is a self-hosted AI desktop agent that automates computer tasks through natural language commands, operating within a containerized Linux desktop environment.",
+    "es": "Bytebot es un agente de escritorio de IA autoalojado que automatiza tareas informáticas mediante comandos en lenguaje natural, operando dentro de un entorno de escritorio Linux en contenedores.",
+    "fr": "Bytebot est un agent de bureau IA auto-hébergé qui automatise les tâches informatiques par des commandes en langage naturel, fonctionnant dans un environnement de bureau Linux conteneurisé.",
+    "ja": "Bytebot は、コンテナ化された Linux デスクトップ環境内で動作し、自然言語コマンドによってコンピュータ作業を自動化するセルフホスト型 AI デスクトップエージェントです。",
+    "ko": "Bytebot은 컨테이너화된 Linux 데스크톱 환경 내에서 작동하며 자연어 명령으로 컴퓨터 작업을 자동화하는 셀프 호스팅 AI 데스크톱 에이전트입니다.",
+    "pt": "Bytebot é um agente de desktop de IA auto-hospedado que automatiza tarefas de computador por meio de comandos em linguagem natural, operando em um ambiente de desktop Linux em contêiner.",
+    "ru": "Bytebot — это самостоятельно размещаемый десктопный ИИ-агент, который автоматизирует компьютерные задачи с помощью команд на естественном языке, работая в контейнеризованной среде рабочего стола Linux.",
+    "zh": "Bytebot 是一个自托管的 AI 桌面 Agent，运行在容器化的 Linux 桌面环境中，通过自然语言指令自动完成计算机任务。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    },
+    "es": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    },
+    "fr": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    },
+    "ja": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    },
+    "ko": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    },
+    "pt": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    },
+    "ru": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    },
+    "zh": {
+      "source_sha": "35d33811777baf882a5dda901785cfa0a72c5cd7",
+      "translated_at": "2026-11-30T05:55:00Z"
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "owner": "ling-drag0n",
+  "repo": "CloudPaste",
+  "default_branch": "main",
+  "stargazers_count": 2737,
+  "topics": [
+    "cloudflare",
+    "cloudflare-workers",
+    "docker",
+    "file-browser",
+    "huggingface",
+    "markdown",
+    "onedrive",
+    "s3",
+    "telegram",
+    "telegrambot",
+    "webdav"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+    "committed_at": "2026-01-03T13:19:53Z"
+  },
+  "descriptions": {
+    "de": "🌩️ Serverless selbstgehostetes Tool für Dateiverwaltung und Text-Sharing / Cloud-Laufwerk, unterstützt Multi-Storage-Aggregation und WebDAV-Einbindung. Kompatibel mit S3, WebDAV, OneDrive, Google Drive, Telegram, HF, GitHub usw. Integrierter Markdown-Editor, Vorschau für 30+ Dateiformate. Unterstützt Bereitstellung über Cloudflare Workers oder Docker.",
+    "en": "🌩️ Serverless self-hosted file management and text-sharing tool / cloud drive supporting multi-storage aggregation and WebDAV mounting. Compatible with S3, WebDAV, OneDrive, Google Drive, Telegram, HF, GitHub, and more. Built-in Markdown editor with previews for 30+ file formats. Supports Cloudflare Workers or Docker deployment.",
+    "es": "🌩️ Herramienta serverless autoalojada para gestión de archivos y compartición de texto/disco en la nube; admite gestión agregada de múltiples almacenamientos y montaje de servicio WebDAV. Compatible con S3, WebDAV, OneDrive, Google Drive, Telegram, HF, GitHub, etc. Incluye editor Markdown integrado y vista previa de más de 30 formatos de archivo. Admite despliegue en Cloudflare Workers o Docker.",
+    "fr": "🌩️ Outil serverless auto-hébergé de gestion de fichiers et de partage de texte / disque cloud, prenant en charge l'agrégation multi-stockage et le montage de service WebDAV. Compatible avec S3, WebDAV, OneDrive, Google Drive, Telegram, HF, GitHub, etc. Éditeur Markdown intégré, aperçu de plus de 30 formats de fichiers. Prend en charge le déploiement sur Cloudflare Workers ou Docker.",
+    "ja": "🌩️ サーバーレスのセルフホスト型ファイル管理・テキスト共有ツール／クラウドドライブ。マルチストレージ統合管理と WebDAV サービスマウントに対応。S3、WebDAV、OneDrive、Google Drive、Telegram、HF、GitHub などに互換。Markdown エディター内蔵、30 種類以上のファイル形式プレビュー対応。Cloudflare Workers または Docker デプロイをサポート。",
+    "ko": "🌩️ 다중 스토리지 통합 관리 및 WebDAV 서비스 마운트를 지원하는 서버리스 셀프 호스팅 파일 관리 및 텍스트 공유 도구/클라우드 드라이브. S3, WebDAV, OneDrive, Google Drive, Telegram, HF, GitHub 등과 호환. 내장 Markdown 에디터 및 30종 이상 파일 형식 미리보기 제공. Cloudflare Workers 또는 Docker 배포 지원.",
+    "pt": "🌩️ Ferramenta serverless auto-hospedada de gerenciamento de arquivos e compartilhamento de texto/nuvem, com suporte a gerenciamento agregado de múltiplos armazenamentos e montagem de serviço WebDAV. Compatível com S3, WebDAV, OneDrive, Google Drive, Telegram, HF, GitHub, etc. Editor Markdown integrado, visualização de mais de 30 formatos de arquivo. Suporta implantação em Cloudflare Workers ou Docker.",
+    "ru": "🌩️ Серверлесс-инструмент с самостоятельным хостингом для управления файлами и обмена текстом / облачный диск, поддерживающий агрегированное управление несколькими хранилищами и монтирование сервиса WebDAV. Совместим с S3, WebDAV, OneDrive, Google Drive, Telegram, HF, GitHub и др. Встроенный редактор Markdown, предпросмотр 30+ форматов файлов. Поддержка развёртывания в Cloudflare Workers или Docker.",
+    "zh": "🌩️ Serverless 自托管的文件管理与文本分享工具/网盘，支持多存储聚合管理和WebDAV 服务挂载。兼容 S3、WebDAV、OneDrive、Google Drive、Telegram、HF、GitHub 等。内置 Markdown 编辑器、30+文件格式预览。支持 Cloudflare Workers 或 Docker 部署。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    },
+    "es": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    },
+    "fr": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    },
+    "ja": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    },
+    "ko": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    },
+    "pt": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    },
+    "ru": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    },
+    "zh": {
+      "source_sha": "5582b8e3f976eb6a2fc95ad699406bd66f36bc88",
+      "translated_at": "2026-11-30T06:34:00Z"
+    }
+  }
+}

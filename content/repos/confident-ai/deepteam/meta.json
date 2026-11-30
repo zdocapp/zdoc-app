@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "owner": "confident-ai",
+  "repo": "deepteam",
+  "default_branch": "main",
+  "stargazers_count": 3132,
+  "topics": [
+    "llm-guardrails",
+    "llm-red-teaming",
+    "llm-safety",
+    "llm-seecurity",
+    "python"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+    "committed_at": "2026-11-25T16:32:06Z"
+  },
+  "descriptions": {
+    "de": "DeepTeam ist ein Framework für das Red Teaming von LLMs und KI-Agenten.",
+    "en": "DeepTeam is a framework to red team LLMs and AI agents.",
+    "es": "DeepTeam es un framework para hacer red teaming a LLMs y agentes de IA.",
+    "fr": "DeepTeam est un framework pour effectuer du red teaming sur des LLM et des agents IA.",
+    "ja": "DeepTeam は LLM と AI エージェントのレッドチーミングを行うためのフレームワークです。",
+    "ko": "DeepTeam은 LLM과 AI 에이전트를 레드티밍하기 위한 프레임워크입니다.",
+    "pt": "DeepTeam é um framework para fazer red teaming em LLMs e agentes de IA.",
+    "ru": "DeepTeam — это фреймворк для ред-тиминга LLM и ИИ-агентов.",
+    "zh": "DeepTeam 是一个用于对 LLM 和 AI 智能体进行红队测试的框架。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    },
+    "es": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    },
+    "fr": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    },
+    "ja": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    },
+    "ko": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    },
+    "pt": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    },
+    "ru": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    },
+    "zh": {
+      "source_sha": "1081a60fd2d072873e0e5fc2c0498807ccc1502a",
+      "translated_at": "2026-11-30T06:24:00Z"
+    }
+  }
+}

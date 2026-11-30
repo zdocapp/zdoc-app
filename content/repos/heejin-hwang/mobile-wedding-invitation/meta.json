@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "heejin-hwang",
+  "repo": "mobile-wedding-invitation",
+  "default_branch": "main",
+  "stargazers_count": 442,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "ko",
+    "path": "README.md",
+    "sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+    "committed_at": "2025-08-11T07:25:50Z"
+  },
+  "descriptions": {
+    "de": "Eine farbenfrohe mobile Hochzeitseinladung voller Frühlingsstimmung.",
+    "en": "A colorful mobile wedding invitation brimming with springtime charm.",
+    "es": "Una colorida invitación de boda móvil llena de aire primaveral.",
+    "fr": "Un faire-part de mariage mobile coloré aux douces notes printanières.",
+    "ja": "色とりどりの春の雰囲気が広がるモバイル結婚式招待状です。",
+    "ko": "알록달록 봄 느낌이 물씬 나는 모바일 청첩장입니다.",
+    "pt": "Um convite de casamento móvel colorido e cheio de clima primaveril.",
+    "ru": "Красочное мобильное свадебное приглашение с ярким весенним настроением.",
+    "zh": "一款色彩缤纷、充满春日气息的移动端电子婚礼请柬。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    },
+    "en": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    },
+    "es": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    },
+    "fr": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    },
+    "ja": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    },
+    "pt": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    },
+    "ru": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    },
+    "zh": {
+      "source_sha": "74d1f029f375e15d88a489bd2a3eca3578142716",
+      "translated_at": "2026-11-29T16:36:00Z"
+    }
+  }
+}

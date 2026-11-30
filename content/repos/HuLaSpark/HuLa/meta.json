@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "owner": "HuLaSpark",
+  "repo": "HuLa",
+  "default_branch": "master",
+  "stargazers_count": 7885,
+  "topics": [
+    "chatbot",
+    "cross-platform",
+    "cross-platform-app",
+    "macos",
+    "mobile",
+    "rust",
+    "tauri",
+    "tsx",
+    "vue3",
+    "webview",
+    "windows",
+    "windows-10",
+    "windows-11"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+    "committed_at": "2026-11-20T17:23:57Z"
+  },
+  "descriptions": {
+    "de": "🍀 Eine leistungsstarke plattformübergreifende Instant-Messaging-Desktop-Anwendung auf Basis von Rust + Vue3, kompatibel mit Windows, macOS, Linux, Android und iOS.",
+    "en": "🍀 A high-performance cross-platform instant messaging desktop application built on Rust + Vue3, compatible with Windows, macOS, Linux, Android and iOS.",
+    "es": "🍀 Una aplicación de escritorio de mensajería instantánea multiplataforma de alto rendimiento construida con Rust + Vue3, compatible con Windows, macOS, Linux, Android e iOS.",
+    "fr": "🍀 Une application de bureau de messagerie instantanée multiplateforme hautes performances construite avec Rust + Vue3, compatible avec Windows, macOS, Linux, Android et iOS.",
+    "ja": "🍀 Rust + Vue3 で構築された高性能なクロスプラットフォームインスタントメッセージングデスクトップアプリ。Windows、macOS、Linux、Android、iOS に対応。",
+    "ko": "🍀 Rust + Vue3로 구축된 고성능 크로스플랫폼 인스턴트 메시징 데스크톱 앱으로 Windows, macOS, Linux, Android, iOS를 지원합니다.",
+    "pt": "🍀 Um aplicativo de desktop de mensagens instantâneas multiplataforma de alto desempenho construído com Rust + Vue3, compatível com Windows, macOS, Linux, Android e iOS.",
+    "ru": "🍀 Высокопроизводительное кроссплатформенное настольное приложение для обмена мгновенными сообщениями, построенное на Rust + Vue3, совместимое с Windows, macOS, Linux, Android и iOS.",
+    "zh": "🍀 A cross-platform instant messaging desktop application with exceptional performance built on Rust + Vue3, compatible with Windows, macOS, Linux, Android, and iOS（一款基于Rust+Vue3极致性能的跨平台即时通讯桌面应用，兼容Windows、MacOS、Linux、Android、IOS）"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    },
+    "en": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    },
+    "es": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    },
+    "fr": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    },
+    "ja": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    },
+    "ko": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    },
+    "pt": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    },
+    "ru": {
+      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
+      "translated_at": "2026-11-29T17:14:35Z"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "owner": "whisper-money",
+  "repo": "whisper-money",
+  "default_branch": "main",
+  "stargazers_count": 1159,
+  "topics": [
+    "budgeting",
+    "money-management",
+    "open-source",
+    "personal-finance",
+    "privacy",
+    "react",
+    "self-hosted"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+    "committed_at": "2026-11-22T23:41:28Z"
+  },
+  "descriptions": {
+    "de": "Verstehe deine persönlichen Finanzen. Vergiss Excel, probiere Whisper Money.",
+    "en": "Understand your personal finances. Forget Excels, try Whisper Money.",
+    "es": "Comprende tus finanzas personales. Olvida los Excel, prueba Whisper Money.",
+    "fr": "Comprenez vos finances personnelles. Oubliez Excel, essayez Whisper Money.",
+    "ja": "個人の財務を理解しましょう。Excel は忘れて、Whisper Money を試してください。",
+    "ko": "개인 재무를 이해하세요. Excel은 잊고 Whisper Money를 사용해 보세요.",
+    "pt": "Entenda suas finanças pessoais. Esqueça os Excels, experimente o Whisper Money.",
+    "ru": "Разберитесь в личных финансах. Забудьте про Excel — попробуйте Whisper Money.",
+    "zh": "了解你的个人财务。忘掉 Excel，试试 Whisper Money。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    },
+    "es": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    },
+    "fr": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    },
+    "ja": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    },
+    "ko": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    },
+    "pt": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    },
+    "ru": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    },
+    "zh": {
+      "source_sha": "22732cde36bacc18805bc9b31f864edfbf131fa8",
+      "translated_at": "2026-11-30T09:38:00Z"
+    }
+  }
+}

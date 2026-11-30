@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "jiangxincode",
+  "repo": "CacheSim",
+  "default_branch": "master",
+  "stargazers_count": 87,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+    "committed_at": "2025-08-29T14:12:36Z"
+  },
+  "descriptions": {
+    "de": "Ein Cache-Simulator",
+    "en": "A simulator of Cache",
+    "es": "Un simulador de caché",
+    "fr": "Un simulateur de cache",
+    "ja": "キャッシュシミュレーター",
+    "ko": "캐시 시뮬레이터",
+    "pt": "Um simulador de cache",
+    "ru": "Симулятор кэша",
+    "zh": "一个 Cache 模拟器"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "en": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "es": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "fr": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "ja": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "ko": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "pt": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    },
+    "ru": {
+      "source_sha": "0974036c25f4d79c912516f90c877a8da5e23d22",
+      "translated_at": "2026-11-29T23:58:00Z"
+    }
+  }
+}

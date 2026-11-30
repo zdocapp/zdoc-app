@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "owner": "PlakarKorp",
+  "repo": "plakar",
+  "default_branch": "main",
+  "stargazers_count": 2193,
+  "topics": [
+    "backups",
+    "deduplication",
+    "deduption"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+    "committed_at": "2026-10-30T12:59:18Z"
+  },
+  "descriptions": {
+    "de": "plakar ist eine Backup-Lösung auf Basis von Kloset und ptar",
+    "en": "plakar is a backup solution powered by Kloset and ptar",
+    "es": "plakar es una solución de copias de seguridad impulsada por Kloset y ptar",
+    "fr": "plakar est une solution de sauvegarde propulsée par Kloset et ptar",
+    "ja": "plakar は Kloset と ptar を基盤としたバックアップソリューションです",
+    "ko": "plakar는 Kloset과 ptar로 구동되는 백업 솔루션입니다",
+    "pt": "plakar é uma solução de backup alimentada por Kloset e ptar",
+    "ru": "plakar — это решение для резервного копирования на базе Kloset и ptar",
+    "zh": "plakar 是一款基于 Kloset 与 ptar 构建的备份解决方案"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    },
+    "es": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    },
+    "fr": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    },
+    "ja": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    },
+    "ko": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    },
+    "pt": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    },
+    "ru": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    },
+    "zh": {
+      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
+      "translated_at": "2026-11-30T07:06:00Z"
+    }
+  }
+}

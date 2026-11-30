@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "owner": "OpenHands",
+  "repo": "software-agent-sdk",
+  "default_branch": "main",
+  "stargazers_count": 1438,
+  "topics": [
+    "agent",
+    "sdk"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+    "committed_at": "2026-08-30T19:24:44Z"
+  },
+  "descriptions": {
+    "en": "A clean, modular SDK for building AI agents with OpenHands V1.",
+    "de": "Ein klares, modulares SDK zum Erstellen von KI-Agenten mit OpenHands V1.",
+    "es": "Un SDK limpio y modular para construir agentes de IA con OpenHands V1.",
+    "fr": "Un SDK clair et modulaire pour créer des agents d'IA avec OpenHands V1.",
+    "ja": "OpenHands V1 で AI エージェントを構築するためのクリーンでモジュール式の SDK。",
+    "ko": "OpenHands V1으로 AI 에이전트를 구축하기 위한 깔끔하고 모듈식인 SDK입니다.",
+    "pt": "Um SDK limpo e modular para construir agentes de IA com OpenHands V1.",
+    "ru": "Чистый, модульный SDK для создания ИИ-агентов с помощью OpenHands V1.",
+    "zh": "用于基于 OpenHands V1 构建 AI 智能体的简洁、模块化 SDK。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    },
+    "es": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    },
+    "fr": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    },
+    "ja": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    },
+    "ko": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    },
+    "pt": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    },
+    "ru": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    },
+    "zh": {
+      "source_sha": "386dc8945133cb51969192b0b29c8396719cbff6",
+      "translated_at": "2026-11-30T07:20:00Z"
+    }
+  }
+}

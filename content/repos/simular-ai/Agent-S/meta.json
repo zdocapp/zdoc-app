@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "owner": "simular-ai",
+  "repo": "Agent-S",
+  "default_branch": "main",
+  "stargazers_count": 13084,
+  "topics": [
+    "agent-computer-interface",
+    "ai-agents",
+    "computer-automation",
+    "computer-use",
+    "computer-use-agent",
+    "cua",
+    "grounding",
+    "gui-agents",
+    "in-context-reinforcement-learning",
+    "memory",
+    "mllm",
+    "planning",
+    "retrieval-augmented-generation"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+    "committed_at": "2026-11-28T04:15:35Z"
+  },
+  "descriptions": {
+    "de": "Agent S: hochmoderne Open-Source-Agenten für die Computer-Nutzung",
+    "en": "Agent S: the state-of-the-art open source computer use agents",
+    "es": "Agent S: agentes de uso de computadora de código abierto de última generación",
+    "fr": "Agent S : des agents open source de pointe pour l'utilisation d'ordinateur",
+    "ja": "Agent S：最先端のオープンソースコンピュータ操作エージェント",
+    "ko": "Agent S: 최첨단 오픈소스 컴퓨터 사용 에이전트",
+    "pt": "Agent S: agentes de uso de computador open source de última geração",
+    "ru": "Agent S: передовые открытые агенты для работы с компьютером",
+    "zh": "Agent S：最先进的开源计算机操作智能体"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    },
+    "es": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    },
+    "fr": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    },
+    "ja": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    },
+    "ko": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    },
+    "pt": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    },
+    "ru": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    },
+    "zh": {
+      "source_sha": "32869b05ddeb438cf8b4e34b927750ef8c69dd16",
+      "translated_at": "2026-11-30T09:12:00Z"
+    }
+  }
+}

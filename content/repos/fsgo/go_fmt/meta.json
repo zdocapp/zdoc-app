@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "fsgo",
+  "repo": "go_fmt",
+  "default_branch": "master",
+  "stargazers_count": 111,
+  "topics": [
+    "go",
+    "gofmt",
+    "goimports",
+    "golang"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+    "committed_at": "2026-11-10T07:13:46Z"
+  },
+  "descriptions": {
+    "de": "Ein besseres Tool zur Formatierung von Go-Code",
+    "en": "A better Go code formatting tool",
+    "es": "Una mejor herramienta de formateo de código Go",
+    "fr": "Un meilleur outil de formatage de code Go",
+    "ja": "より使いやすい Go コードフォーマットツール",
+    "ko": "더 나은 Go 코드 포맷팅 도구",
+    "pt": "Uma ferramenta melhor de formatação de código Go",
+    "ru": "Более удобный инструмент форматирования кода Go",
+    "zh": "更好用的 go代码格式化工具"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "en": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "es": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "fr": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "ja": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "ko": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "pt": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    },
+    "ru": {
+      "source_sha": "85d2c7e7d7165b7c2a3e50c8b7e320b57bdbe4e8",
+      "translated_at": "2026-11-29T23:55:00Z"
+    }
+  }
+}

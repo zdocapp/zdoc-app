@@ -1,0 +1,166 @@
+---
+import AdBanner from "@/components/AdBanner.astro";
+import AiCtaDropdown from "@/components/AiCtaDropdown.astro";
+import AppHeader from "@/components/AppHeader.astro";
+import MarkdownViewer from "@/components/MarkdownViewer.astro";
+import { formatDate, t } from "@/i18n";
+import { getLanguageLocalName, isSupportedLocale, type Locale } from "@/i18n/config";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getAllRepos, getRepoDescription, getRepoMarkdown, type RepoRecord } from "@/lib/content";
+import { renderMarkdown } from "@/lib/markdown/render";
+
+export function getStaticPaths() {
+  const repos = getAllRepos();
+  const paths: Array<{
+    params: { locale: Locale; owner: string; repo: string };
+    props: { record: RepoRecord };
+  }> = [];
+
+  for (const record of repos) {
+    for (const locale of record.allRenderableLangs) {
+      paths.push({
+        params: {
+          locale,
+          owner: record.meta.owner,
+          repo: record.meta.repo,
+        },
+        props: { record },
+      });
+    }
+  }
+  return paths;
+}
+
+const locale = Astro.params.locale as Locale;
+const { record } = Astro.props;
+const { meta, availableLangs, allRenderableLangs } = record;
+const { owner, repo, default_branch, source, topics, has_zdoc_link, translations } = meta;
+
+const mdResult = getRepoMarkdown(record, locale);
+if (!mdResult) {
+  return Astro.redirect(`/${locale}`);
+}
+
+const renderedHtml = await renderMarkdown({
+  content: mdResult.content,
+  owner,
+  repo,
+  branch: default_branch,
+});
+
+const isOriginal = mdResult.isOriginal;
+const transMeta = !isOriginal ? translations[locale] : null;
+const isLatest = isOriginal || transMeta?.source_sha === source.sha;
+
+const description = getRepoDescription(meta, locale) || t(locale, "metadata.description");
+const keywords = [
+  owner,
+  repo,
+  `${owner}/${repo}`,
+  `${repo} readme`,
+  t(locale, "global.translation"),
+  t(locale, "global.languageName"),
+  t(locale, "global.docTranslation"),
+  ...(topics || []),
+  "zdoc",
+  "zdoc.app",
+];
+
+const sourceLangValid = isSupportedLocale(source.lang);
+const rawUrl = `/raw/${locale}/${owner}/${repo}.md`;
+const footerTemplate = t(locale, "Footer.message");
+const [footerBeforeRepo, footerAfterRepo = ""] = footerTemplate.split("<repolink></repolink>");
+const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink></readmei18nlink>");
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${owner}/${repo} | zdoc.app`}
+  description={description}
+  keywords={keywords}
+  canonicalPath={`/en/${owner}/${repo}`}
+  alternatePathWithoutLocale={`/${owner}/${repo}`}
+  availableAlternateLocales={allRenderableLangs}
+>
+  <AppHeader locale={locale} repoName={`${owner}/${repo}`} pathSuffix={`/${owner}/${repo}`} />
+
+  <main class="bg-main mx-auto flex max-w-7xl justify-between pb-8 md:px-8 md:py-8">
+    <section class="w-full max-w-[896px]">
+      <div class="border-border-default rounded-md px-4 md:border md:px-8">
+        <!-- Language Switch Bar + Sync Metadata -->
+        <div class="bg-main border-border-default min-h-12 w-full py-3 md:border-b">
+          <div class="flex flex-wrap items-center justify-center gap-2 text-sm sm:gap-3 sm:text-base">
+            {
+              sourceLangValid && (
+                <a
+                  href={`/${source.lang}/${owner}/${repo}`}
+                  class:list={["px-1 hover:underline sm:px-2", source.lang === locale && "font-semibold underline"]}
+                >
+                  {`${getLanguageLocalName(source.lang)}(original)`}
+                </a>
+              )
+            }
+            {
+              availableLangs.map((lang) => (
+                <a
+                  href={`/${lang}/${owner}/${repo}`}
+                  class:list={["px-1 hover:underline sm:px-2", lang === locale && "font-semibold underline"]}
+                >
+                  {getLanguageLocalName(lang)}
+                </a>
+              ))
+            }
+          </div>
+
+          <div class="mt-2 flex flex-row justify-center gap-2 text-xs text-gray-400">
+            {
+              isOriginal ? (
+                <span>{t(locale, "VersionInfo.Commit at", { date: formatDate(source.committed_at, locale) })}</span>
+              ) : (
+                <span>{t(locale, "VersionInfo.Translated at", { date: formatDate(transMeta?.translated_at, locale) })}</span>
+              )
+            }
+            {
+              isLatest && (
+                <span
+                  class={isOriginal ? "cursor-auto" : "cursor-help"}
+                  title={isOriginal ? undefined : t(locale, "VersionInfo.The translation is in sync with the README's latest commit")}
+                >
+                  {t(locale, "VersionInfo.Is latest")}
+                </span>
+              )
+            }
+          </div>
+        </div>
+
+        <!-- Rendered Markdown -->
+        <div class="py-6 md:py-8">
+          <MarkdownViewer html={renderedHtml} />
+        </div>
+      </div>
+
+      <!-- Mobile AI CTA -->
+      <div class="mt-4 flex justify-center px-4 lg:hidden">
+        <AiCtaDropdown locale={locale} owner={owner} repo={repo} rawUrl={rawUrl} />
+      </div>
+
+      <!-- Footer -->
+      <footer class="border-border-default mt-6 flex flex-col items-center gap-2 border-t px-3 pt-4 text-center text-sm md:mt-0 md:border-none md:pt-8">
+        <p class="text-text-secondary">
+          {footerBeforeRepo}<a
+            href={`https://github.com/${owner}/${repo}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-[#4493f8] hover:underline">{owner}/{repo}</a
+          >{footerMid}<a href={`/${locale}`} class="text-[#4493f8] hover:underline">zdoc</a>{footerAfterZdoc}
+        </p>
+      </footer>
+    </section>
+
+    <!-- Desktop Sidebar -->
+    <aside class="sticky top-24 hidden h-fit w-[296px] shrink-0 space-y-6 lg:block">
+      <AiCtaDropdown locale={locale} owner={owner} repo={repo} rawUrl={rawUrl} />
+      {locale === "zh" && has_zdoc_link && <AdBanner />}
+    </aside>
+  </main>
+</BaseLayout>

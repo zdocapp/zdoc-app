@@ -1,0 +1,76 @@
+---
+import { t } from "@/i18n";
+import type { Locale } from "@/i18n/config";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const placeholder = t(locale, "RepoURLInput.Paste a github repo url");
+const invalidMsg = t(locale, "RepoURLInput.Please enter a valid GitHub repository URL");
+---
+
+<div class="relative overflow-hidden rounded-xl" data-repo-url-wrapper data-locale={locale} data-invalid-msg={invalidMsg}>
+  <input
+    type="text"
+    data-repo-url-input
+    placeholder={placeholder}
+    class="border-border text-text-main w-full rounded-xl border bg-transparent px-4 py-3 text-base shadow-sm focus:outline-none md:px-6 md:py-4 md:text-lg"
+  />
+  <div data-repo-url-loading class="absolute bottom-0 left-0 hidden h-[2px] w-full overflow-hidden rounded-b-md">
+    <div
+      class="absolute h-full bg-gradient-to-r from-[#3969CB] via-[#0295DF] to-[#21C29B]"
+      style="width: 30%; animation: 2s ease-in-out 0s infinite normal none running loading; left: 0;"
+    >
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const wrapper = document.querySelector("[data-repo-url-wrapper]");
+    const input = wrapper?.querySelector("[data-repo-url-input]");
+    const loader = wrapper?.querySelector("[data-repo-url-loading]");
+    if (!wrapper || !input) return;
+
+    const locale = wrapper.getAttribute("data-locale") || "en";
+    const invalidMsg = wrapper.getAttribute("data-invalid-msg") || "Please enter a valid GitHub repository URL.";
+
+    function parseGithubRepo(raw) {
+      try {
+        const parsed = new URL(raw.trim());
+        const host = parsed.hostname.toLowerCase();
+        if (host !== "github.com" && host !== "www.github.com") return null;
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        if (parts.length < 2) return null;
+        return { owner: parts[0], repo: parts[1].replace(/\.git$/, "") };
+      } catch {
+        return null;
+      }
+    }
+
+    function navigate(raw) {
+      const parsed = parseGithubRepo(raw);
+      if (!parsed) {
+        alert(invalidMsg);
+        return;
+      }
+      loader?.classList.remove("hidden");
+      window.location.href = `/${locale}/${parsed.owner}/${parsed.repo}`;
+    }
+
+    input.addEventListener("paste", (e) => {
+      const text = e.clipboardData?.getData("text") || "";
+      if (parseGithubRepo(text)) {
+        setTimeout(() => navigate(text), 0);
+      }
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        navigate(input.value);
+      }
+    });
+  })();
+</script>

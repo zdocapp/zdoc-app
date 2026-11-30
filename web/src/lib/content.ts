@@ -1,0 +1,159 @@
+import fs from "node:fs";
+import path from "node:path";
+import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
+
+export interface TranslationMeta {
+  source_sha: string;
+  translated_at: string;
+}
+
+export interface RepoMeta {
+  schema_version: number;
+  owner: string;
+  repo: string;
+  default_branch: string;
+  stargazers_count: number;
+  topics: string[];
+  featured: boolean;
+  has_zdoc_link: boolean;
+  source: {
+    lang: string;
+    path: string;
+    sha: string;
+    committed_at: string;
+  };
+  descriptions: Record<string, string>;
+  translations: Record<string, TranslationMeta>;
+}
+
+export interface RepoRecord {
+  meta: RepoMeta;
+  availableLangs: Locale[];
+  allRenderableLangs: Locale[];
+  dirPath: string;
+}
+
+interface RegistryFile {
+  schema_version: number;
+  supported_langs?: string[];
+  repos?: Array<{
+    owner: string;
+    repo: string;
+    enabled?: boolean;
+    featured?: boolean;
+    has_zdoc_link?: boolean;
+  }>;
+}
+
+let cachedRepos: RepoRecord[] | null = null;
+
+export function getContentRoot(): string {
+  const configured = process.env.ZDOC_CONTENT_DIR;
+  if (configured) {
+    return path.resolve(process.cwd(), configured);
+  }
+  return path.resolve(process.cwd(), "../content");
+}
+
+function readRegistryDisabledSet(contentRoot: string): Set<string> {
+  const disabled = new Set<string>();
+  const registryPath = path.join(contentRoot, "registry.json");
+  if (!fs.existsSync(registryPath)) return disabled;
+  try {
+    const reg = JSON.parse(fs.readFileSync(registryPath, "utf8")) as RegistryFile;
+    for (const item of reg.repos || []) {
+      if (item.enabled === false) {
+        disabled.add(`${item.owner}/${item.repo}`.toLowerCase());
+      }
+    }
+  } catch {
+    // Ignore malformed registry here; validator enforces it in zdoc-content
+  }
+  return disabled;
+}
+
+export function getAllRepos(): RepoRecord[] {
+  if (cachedRepos) return cachedRepos;
+
+  const contentRoot = getContentRoot();
+  const reposDir = path.join(contentRoot, "repos");
+  if (!fs.existsSync(reposDir)) {
+    throw new Error(`zdoc content repos directory not found at: ${reposDir}. Set ZDOC_CONTENT_DIR to override.`);
+  }
+
+  const disabledSet = readRegistryDisabledSet(contentRoot);
+  const records: RepoRecord[] = [];
+
+  for (const owner of fs.readdirSync(reposDir)) {
+    const ownerDir = path.join(reposDir, owner);
+    if (!fs.statSync(ownerDir).isDirectory()) continue;
+
+    for (const repo of fs.readdirSync(ownerDir)) {
+      const repoDir = path.join(ownerDir, repo);
+      if (!fs.statSync(repoDir).isDirectory()) continue;
+      if (disabledSet.has(`${owner}/${repo}`.toLowerCase())) continue;
+
+      const metaPath = path.join(repoDir, "meta.json");
+      const sourcePath = path.join(repoDir, "source", "README.md");
+      if (!fs.existsSync(metaPath) || !fs.existsSync(sourcePath)) continue;
+
+      const meta = JSON.parse(fs.readFileSync(metaPath, "utf8")) as RepoMeta;
+      const availableLangs = Object.keys(meta.translations || {})
+        .filter((l): l is Locale => (SUPPORTED_LOCALES as readonly string[]).includes(l))
+        .filter((l) => fs.existsSync(path.join(repoDir, "translations", `${l}.md`)))
+        .sort();
+
+      const renderSet = new Set<Locale>(availableLangs);
+      if ((SUPPORTED_LOCALES as readonly string[]).includes(meta.source.lang)) {
+        renderSet.add(meta.source.lang as Locale);
+      }
+
+      records.push({
+        meta,
+        availableLangs,
+        allRenderableLangs: [...renderSet].sort(),
+        dirPath: repoDir,
+      });
+    }
+  }
+
+  records.sort((a, b) => b.meta.stargazers_count - a.meta.stargazers_count);
+  cachedRepos = records;
+  return records;
+}
+
+export function getFeaturedRepos(): RepoRecord[] {
+  return getAllRepos().filter((r) => r.meta.featured);
+}
+
+export function getRepoBySlug(owner: string, repo: string): RepoRecord | undefined {
+  return getAllRepos().find((r) => r.meta.owner === owner && r.meta.repo === repo);
+}
+
+export function getRepoMarkdown(record: RepoRecord, locale: Locale): { content: string; isOriginal: boolean } | null {
+  if (record.meta.source.lang === locale) {
+    const srcPath = path.join(record.dirPath, "source", "README.md");
+    if (!fs.existsSync(srcPath)) return null;
+    return { content: fs.readFileSync(srcPath, "utf8"), isOriginal: true };
+  }
+
+  const transPath = path.join(record.dirPath, "translations", `${locale}.md`);
+  if (!fs.existsSync(transPath)) return null;
+  return { content: fs.readFileSync(transPath, "utf8"), isOriginal: false };
+}
+
+export function getRepoDescription(meta: RepoMeta, locale: Locale): string {
+  return meta.descriptions?.[locale] || meta.descriptions?.[meta.source.lang] || meta.descriptions?.en || "";
+}
+
+export function getRepoCaseMap(): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const r of getAllRepos()) {
+    const canonical = `${r.meta.owner}/${r.meta.repo}`;
+    const lower = canonical.toLowerCase();
+    if (lower !== canonical) {
+      map[lower] = canonical;
+    }
+  }
+  return map;
+}

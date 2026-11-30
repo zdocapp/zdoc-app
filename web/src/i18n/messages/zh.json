@@ -1,0 +1,83 @@
+{
+  "global": {
+    "translation": "翻译",
+    "languageName": "中文",
+    "docTranslation": "中文文档",
+    "manualTranslationDisabled": "手动触发翻译已临时关闭，请等待重新开放。"
+  },
+
+  "metadata": {
+    "title": "zdoc | 一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。",
+    "description": "一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。"
+  },
+
+  "IndexPage": {
+    "What is zdoc": "什么是 zdoc？",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。",
+    "Recommended Projects": "推荐项目",
+    "translatedDocs": "中文文档"
+  },
+  "Footer": {
+    "message": "内容来自 <repolink></repolink>，由 <readmei18nlink></readmei18nlink> 翻译。"
+  },
+  "RepoURLInput": {
+    "Please enter a valid GitHub repository URL": "请输入有效的 GitHub 仓库链接。",
+    "Paste a github repo url": "粘贴一个 GitHub 仓库链接"
+  },
+  "AiCtaDropdown": {
+    "prompt": "请研究并分析此页面：{url}，这样我可以就其内容向你提问。阅读完后，请向我提出我可能有的问题。不要在回答中粘贴页面内容。后续问题必须引用我提供的链接。",
+    "Ask in ChatGPT": "在 ChatGPT 提问",
+    "Copy page for LLMs": "为大语言模型复制页面",
+    "Download md file": "下载 Markdown 文件"
+  },
+  "TranslatedFilesList": {
+    "Title": "已翻译文档",
+    "Explore Files": "浏览文件"
+  },
+  "TranslationRequestSection": {
+    "Need a Translation?": "需要翻译吗？",
+    "message": "你想将 <reponame></reponame> 的 README 翻译成 {localName} 吗？",
+    "The first translation may take about a minute": "首次翻译大约需要一分钟。",
+    "Once done, the translation is available to everyone": "完成后, 所有人都可以访问翻译版本。",
+    "Updates to the README are auto-translated in the background": "之后, README 的同步将自动进行。",
+    "You can translate any public README with zdoc": "你可以使用 zdoc 翻译任何公开的 README。",
+    "Just replace in the URL": "只需将网址中的 github.com 替换为 zdoc.app。",
+    "Translating": "正在翻译...",
+    "Translate for Free": "免费翻译"
+  },
+  "UvCounter": {
+    "message": "今日独立访问者：{uv}"
+  },
+  "VersionInfo": {
+    "The translation is in sync with the README's latest commit": "当前翻译已与最新提交保持同步",
+    "Is latest": "已是最新",
+    "The system will automatically sync once every 24 hours": "系统会每天自动同步一次",
+    "The system will automatically sync once every week": "系统会每周自动同步一次",
+    "New commit": "有新提交, 点击同步",
+    "Commit at": "提交时间：{date}",
+    "Translated at": "翻译时间：{date}"
+  },
+  "SharePageClient": {
+    "Add Translations to Your README": "将译文添加到 README",
+    "Once embedded, translations will auto-update when your README changes": "添加后，译文将自动和 README 保持同步",
+    "Enter a GitHub repository URL or zdoc link": "输入 GitHub 仓库链接或 zdoc 链接",
+    "Links Preview": "预览效果",
+    "Links Code": "代码片段",
+    "Unable to copy value": "无法复制内容：{message}",
+    "tip": "将此代码片段复制并粘贴到你的 README.md 中，即可展示译文链接。前往 <repolink></repolink> 添加。",
+    "What is zdoc": "什么是 zdoc？",
+    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。"
+  },
+  "DocUrl": {
+    "title": "中文文档"
+  },
+  "trending": {
+    "title": "热门趋势",
+    "description": "看看今天 GitHub 社区最关注的内容。",
+    "todayStars": "今日获星 {count}",
+    "BuiltBy": "构建者",
+    "metadata": {
+      "title": "今日 GitHub 热门仓库"
+    }
+  }
+}

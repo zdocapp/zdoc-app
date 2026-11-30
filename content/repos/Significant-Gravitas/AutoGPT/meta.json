@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "owner": "Significant-Gravitas",
+  "repo": "AutoGPT",
+  "default_branch": "master",
+  "stargazers_count": 188233,
+  "topics": [
+    "agentic-ai",
+    "agents",
+    "ai",
+    "artificial-intelligence",
+    "autonomous-agents",
+    "claude",
+    "gpt",
+    "llama-api",
+    "llm",
+    "openai",
+    "python"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34",
+    "committed_at": "2026-10-27T15:18:45Z"
+  },
+  "descriptions": {
+    "de": "AutoGPT ist die Vision von zugänglicher KI für alle – zum Nutzen und zum Weiterentwickeln. Unsere Mission ist es, die Werkzeuge bereitzustellen, damit du dich auf das konzentrieren kannst, was wichtig ist.",
+    "en": "AutoGPT is the vision of accessible AI for everyone, to use and to build on. Our mission is to provide the tools, so that you can focus on what matters.",
+    "es": "AutoGPT es la visión de una IA accesible para todos, para usar y construir sobre ella. Nuestra misión es proporcionar las herramientas para que puedas centrarte en lo que importa.",
+    "fr": "AutoGPT est la vision d'une IA accessible à tous, à utiliser et à faire évoluer. Notre mission est de fournir les outils pour que vous puissiez vous concentrer sur l'essentiel.",
+    "ja": "AutoGPT は、誰もが利用し、その上に構築できるアクセシブルな AI のビジョンです。私たちのミッションは、ツールを提供し、皆さんが本当に重要なことに集中できるようにすることです。",
+    "ko": "AutoGPT는 누구나 사용하고 그 위에 구축할 수 있는 접근 가능한 AI라는 비전입니다. 우리의 미션은 도구를 제공하여 여러분이 중요한 일에 집중할 수 있도록 하는 것입니다.",
+    "pt": "O AutoGPT é a visão de uma IA acessível para todos, para usar e construir. Nossa missão é fornecer as ferramentas para que você possa se concentrar no que importa.",
+    "ru": "AutoGPT — это видение доступного ИИ для каждого, который можно использовать и развивать. Наша миссия — предоставить инструменты, чтобы вы могли сосредоточиться на главном.",
+    "zh": "AutoGPT 致力于让每个人都能轻松使用 AI，并在其基础上构建。我们的使命是提供工具，让你专注于真正重要的事情。"
+  },
+  "translations": {
+    "de": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" },
+    "es": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" },
+    "fr": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" },
+    "ja": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" },
+    "ko": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" },
+    "pt": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" },
+    "ru": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" },
+    "zh": { "source_sha": "951eda9dfd4c43e0cab092796e67acd9ad0daf34", "translated_at": "2026-11-30T04:55:52Z" }
+  }
+}

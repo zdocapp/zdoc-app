@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "Shubhamsaboo",
+  "repo": "awesome-llm-apps",
+  "default_branch": "main",
+  "stargazers_count": 146245,
+  "topics": [
+    "agents",
+    "llms",
+    "python",
+    "rag"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+    "committed_at": "2026-11-29T20:01:36Z"
+  },
+  "descriptions": {
+    "de": "Über 100 KI-Agenten, Agent Skills und RAG-Apps – kostenlos und Open Source.",
+    "en": "100+ AI Agents, Agent Skills and RAG Apps - Free and Open Source.",
+    "es": "Más de 100 agentes de IA, Agent Skills y aplicaciones RAG — gratuito y de código abierto.",
+    "fr": "Plus de 100 agents IA, Agent Skills et applications RAG — gratuit et open source.",
+    "ja": "100 以上の AI エージェント、Agent Skills、RAG アプリ — 無料かつオープンソース。",
+    "ko": "100개 이상의 AI 에이전트, Agent Skills 및 RAG 앱 — 무료 오픈소스.",
+    "pt": "Mais de 100 agentes de IA, Agent Skills e aplicativos RAG — gratuito e de código aberto.",
+    "ru": "Более 100 ИИ-агентов, Agent Skills и RAG-приложений — бесплатно и с открытым исходным кодом.",
+    "zh": "100+ AI Agent、Agent Skills 与 RAG 应用 — 免费且开源。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    },
+    "es": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    },
+    "fr": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    },
+    "ja": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    },
+    "ko": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    },
+    "pt": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    },
+    "ru": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    },
+    "zh": {
+      "source_sha": "38345f3ff7cdbba40660d15056ba725d7a980db4",
+      "translated_at": "2026-11-30T03:25:00Z"
+    }
+  }
+}
