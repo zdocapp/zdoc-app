@@ -13,9 +13,10 @@ zdoc-app/
 │   ├── registry.json         # 收录仓库注册表
 │   ├── scripts/              # check-updates.mjs（探测/同步）、validate.mjs（严格校验）
 │   └── repos/{owner}/{repo}/ # meta.json + source/README.md + translations/{lang}.md
-└── web/                      # Astro 5 SSG + Tailwind CSS v4 + Cloudflare Pages
-    ├── functions/            # Cloudflare Pages _middleware.ts（语言跳转、旧路由兼容、大小写 301）
-    ├── public/               # 静态资源、_routes.json、robots.txt
+└── web/                      # Astro 5 SSG + Tailwind CSS v4 + Cloudflare Workers (Static Assets)
+    ├── wrangler.jsonc        # Workers + Static Assets 配置（静态直出优先，未命中回退 Worker）
+    ├── worker/               # 边缘路由 Worker（语言跳转、旧路由兼容、大小写 301、404 兜底）
+    ├── public/               # 静态资源、robots.txt
     └── src/                  # 静态页面、组件、9 语种 UI 文案、构建期 Markdown 渲染管线
 ```
 
@@ -29,21 +30,22 @@ pnpm --dir web install
 npm run content:check
 npm run content:validate:strict
 
-# 前端层：本地开发 / 类型检查 + 全量静态构建 / 本地预览产物
+# 前端层：本地开发 / 类型检查 + 全量静态构建 / 本地 Worker 预览
 npm run dev
 npm run build
 npm run preview
 ```
 
-## Cloudflare Pages 部署配置
+## Cloudflare Workers 部署配置
 
-直接连接本仓库即可，无需跨仓拉取脚本或 Deploy Hook：
+在 Cloudflare 控制台 **Workers & Pages → Create → Import a repository** 直接连接本仓库：
 
-- **Root directory**：`web`
-- **Build command**：`pnpm build`
-- **Build output directory**：`dist`
-- **Environment variables**：
+- **Root directory（根目录）**：`web`
+- **Build command（构建命令）**：`pnpm build`
+- **Deploy command（部署命令）**：`npx wrangler deploy`
+- **Non-production branch deploy command（预览命令）**：`npx wrangler versions upload`
+- **Environment variables（环境变量）**：
   - `NODE_VERSION=22`
   - `SITE_URL=https://zdoc.app`
 
-> 提示：批量翻译完成后建议按批次 `git push`，每次 push 只触发一次全量构建（约 10 秒）。
+> 说明：`web/wrangler.jsonc` 配置了 `assets.directory = "./dist"` 与 `run_worker_first = ["/"]`。所有已收录的静态页面与 `/raw/*.md` 均由边缘免费静态直出，不消耗 Worker 调用额度；仅根路径 `/`、旧链重定向、大小写纠偏与 404 会进入 Worker。

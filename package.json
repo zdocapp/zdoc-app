@@ -9,6 +9,7 @@
     "content:validate": "node content/scripts/validate.mjs",
     "content:validate:strict": "node content/scripts/validate.mjs --strict",
     "dev": "pnpm --dir web dev",
+    "dev:worker": "pnpm --dir web dev:worker",
     "check": "pnpm --dir web check",
     "build": "pnpm --dir web build",
     "preview": "pnpm --dir web preview"

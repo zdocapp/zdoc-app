@@ -3,7 +3,7 @@
 本仓库是 `zdoc.app` v2 的统一 Monorepo，由两个完全解耦的顶层目录组成：
 
 - `content/`：多语言 GitHub README 数据真源、更新探测脚本与严格校验门禁（契约见 [content/content-contract.md](./content/content-contract.md)）。
-- `web/`：纯静态 Astro 5 + Tailwind CSS v4 前端站点与 Cloudflare Pages Middleware（构建期通过 `ZDOC_CONTENT_DIR` 只读加载 `../content`）。
+- `web/`：纯静态 Astro 5 + Tailwind CSS v4 前端站点与 Cloudflare Workers Static Assets 边缘路由（构建期通过 `ZDOC_CONTENT_DIR` 只读加载 `../content`）。
 
 > **安全红线**：**禁止读取、打印、修改或提交任何 `.env` 文件**——`content/scripts/check-updates.mjs` 会自动静默加载环境变量、`content/.env` 或根目录 `.env` 中的 `GITHUB_TOKEN`。
 
@@ -119,7 +119,7 @@
 
 ## 二、`web/` 前端开发与校验规范
 
-* 技术栈：**Astro 5 SSG + Tailwind CSS v4 + Cloudflare Pages Functions**。
+* 技术栈：**Astro 5 SSG + Tailwind CSS v4 + Cloudflare Workers (Static Assets)**。
 * 数据解耦边界：`web/` 仅在构建期通过 `web/src/lib/content.ts` 读取 `../content`（或 `ZDOC_CONTENT_DIR` 环境变量），不要在前端代码中引入 `content/scripts/` 或引入服务端数据库/动态运行时依赖。
 * 任何对 `web/` 的修改，提交前必须运行：
   ```bash

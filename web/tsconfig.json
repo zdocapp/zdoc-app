@@ -7,6 +7,6 @@
     },
     "types": ["@cloudflare/workers-types", "node"]
   },
-  "include": [".astro/types.d.ts", "src/**/*", "functions/**/*"],
+  "include": [".astro/types.d.ts", "src/**/*", "worker/**/*"],
   "exclude": ["dist", "node_modules"]
 }
