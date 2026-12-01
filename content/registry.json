@@ -52,6 +52,7 @@
     { "owner": "jae-jae", "repo": "traefik-route-manager", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "lihowfun", "repo": "O-ALL-WANT", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "ishandutta2007", "repo": "Awesome-AI-Agents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "studeyang", "repo": "easykafka", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
+    { "owner": "studeyang", "repo": "easykafka", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "ai-boost", "repo": "awesome-a2a", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
   ]
 }

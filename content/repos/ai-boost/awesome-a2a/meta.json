@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "owner": "ai-boost",
+  "repo": "awesome-a2a",
+  "default_branch": "main",
+  "stargazers_count": 714,
+  "topics": [
+    "a2a",
+    "a2a-cli",
+    "a2a-mcp",
+    "a2a-protocol",
+    "a2a-server",
+    "agent",
+    "agent2agent",
+    "mcp"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+    "committed_at": "2026-12-01T08:54:29Z"
+  },
+  "descriptions": {
+    "en": "Agent2Agent (A2A) – awesome A2A agents, tools, servers & clients, all in one place.",
+    "de": "Agent2Agent (A2A) – großartige A2A-Agenten, Tools, Server & Clients, alles an einem Ort.",
+    "es": "Agent2Agent (A2A): agentes, herramientas, servidores y clientes A2A increíbles, todo en un solo lugar.",
+    "fr": "Agent2Agent (A2A) – d'excellents agents, outils, serveurs et clients A2A, tous au même endroit.",
+    "ja": "Agent2Agent (A2A) — 優れた A2A エージェント、ツール、サーバー、クライアントを一か所に。",
+    "ko": "Agent2Agent(A2A) — 훌륭한 A2A 에이전트, 도구, 서버, 클라이언트를 한곳에서.",
+    "pt": "Agent2Agent (A2A) – agentes, ferramentas, servidores e clientes A2A incríveis, tudo em um só lugar.",
+    "ru": "Agent2Agent (A2A) — отличные A2A-агенты, инструменты, серверы и клиенты в одном месте.",
+    "zh": "Agent2Agent（A2A）——优秀 A2A 智能体、工具、服务器与客户端，一站汇聚。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    },
+    "es": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    },
+    "fr": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    },
+    "ja": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    },
+    "ko": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    },
+    "pt": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    },
+    "ru": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    },
+    "zh": {
+      "source_sha": "f43c723c5106a9578acb5a6e9786dfe5ca4725bb",
+      "translated_at": "2026-12-01T14:37:50Z"
+    }
+  }
+}
