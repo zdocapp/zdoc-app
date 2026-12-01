@@ -11,7 +11,8 @@ zdoc-app/
 ├── content/                  # 多语言 GitHub README 数据真源
 │   ├── content-contract.md   # 目录结构与 meta.json 数据契约
 │   ├── registry.json         # 收录仓库注册表
-│   ├── scripts/              # check-updates.mjs（探测/同步）、validate.mjs（严格校验）
+│   ├── scripts/              # check-updates.mjs、validate.mjs、daily-agent-sync.mjs、sync-trending.mjs
+│   ├── trending/YYYY/MM/     # 每日 GitHub Trending 9 语种归档快照（YYYY-MM-DD.json，单一真源）
 │   └── repos/{owner}/{repo}/ # meta.json + source/README.md + translations/{lang}.md
 └── web/                      # Astro 5 SSG + Tailwind CSS v4 + Cloudflare Workers (Static Assets)
     ├── wrangler.jsonc        # Workers + Static Assets 配置（静态直出优先，未命中回退 Worker）

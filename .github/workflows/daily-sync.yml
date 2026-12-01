@@ -212,7 +212,7 @@ jobs:
               "",
             ];
             if (trendingFailed) {
-              lines.push("### Trending Sync Failed", "", "- `content/trending.json` update failed (previous snapshot preserved).", "");
+              lines.push("### Trending Sync Failed", "", "- Daily `content/trending/YYYY/MM/YYYY-MM-DD.json` update failed (previous snapshots preserved).", "");
             }
             if (report.failed.length > 0) {
               lines.push("### Failed READMEs (recommend Doubao / manual fallback)", "");

@@ -203,10 +203,46 @@ export interface TrendingData {
 
 let cachedTrending: TrendingData | null | undefined = undefined;
 
+function findLatestTrendingPath(contentRoot: string): string | null {
+  const trendingDir = path.join(contentRoot, "trending");
+  if (!fs.existsSync(trendingDir)) return null;
+
+  const years = fs
+    .readdirSync(trendingDir)
+    .filter((d) => /^\d{4}$/.test(d))
+    .sort()
+    .reverse();
+
+  for (const year of years) {
+    const yearDir = path.join(trendingDir, year);
+    if (!fs.statSync(yearDir).isDirectory()) continue;
+    const months = fs
+      .readdirSync(yearDir)
+      .filter((d) => /^\d{2}$/.test(d))
+      .sort()
+      .reverse();
+
+    for (const month of months) {
+      const monthDir = path.join(yearDir, month);
+      if (!fs.statSync(monthDir).isDirectory()) continue;
+      const days = fs
+        .readdirSync(monthDir)
+        .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+        .sort()
+        .reverse();
+
+      if (days.length > 0) {
+        return path.join(monthDir, days[0]);
+      }
+    }
+  }
+  return null;
+}
+
 export function getTrendingData(): TrendingData | null {
   if (cachedTrending !== undefined) return cachedTrending;
-  const trendingPath = path.join(getContentRoot(), "trending.json");
-  if (!fs.existsSync(trendingPath)) {
+  const trendingPath = findLatestTrendingPath(getContentRoot());
+  if (!trendingPath) {
     cachedTrending = null;
     return null;
   }

@@ -2,9 +2,9 @@
 /**
  * Zero-dependency GitHub Trending fetcher + Gemini CLI 9-language description translator.
  *
- * Writes `content/trending.json` with:
- *   - Latest GitHub Trending repositories (~25/day)
- *   - Reuses existing 9-language translations from previous trending.json when description is unchanged
+ * Writes `content/trending/YYYY/MM/YYYY-MM-DD.json` (single source of truth, append-only daily archive):
+ *   - Latest GitHub Trending repositories (~16-25/day)
+ *   - Reuses existing 9-language translations from the most recent 7 daily archive files when description is unchanged
  *   - Invokes headless Gemini CLI (`gemini -p ... --yolo`) only for new/changed descriptions
  *
  * Usage:
@@ -19,7 +19,7 @@ import { fileURLToPath } from "node:url";
 
 const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
-const TRENDING_PATH = path.join(CONTENT_ROOT, "trending.json");
+const TRENDING_DIR = path.join(CONTENT_ROOT, "trending");
 const SUPPORTED_LANGS = ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"];
 
 function parseArgs(argv) {
@@ -28,6 +28,7 @@ function parseArgs(argv) {
     commit: false,
     model: process.env.GEMINI_MODEL?.trim() || "",
     timeoutMs: 300000,
+    cacheDays: 7,
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -71,34 +72,28 @@ function parseTrendingHtml(html) {
   while ((match = articleRegex.exec(html)) !== null) {
     const block = match[1];
 
-    // 1. owner/repo from <h2 ...><a href="/owner/repo">
     const h2Match = block.match(/<h2\b[^>]*>[\s\S]*?<a\b[^>]*href="\/([^/"\s]+)\/([^/"\s#?]+)"[^>]*>/i);
     if (!h2Match) continue;
     const owner = decodeHtmlEntities(h2Match[1]);
     const repo = decodeHtmlEntities(h2Match[2]);
 
-    // 2. description from <p class="col-9 ...">...</p>
     const descMatch = block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
     const description = descMatch ? stripTags(descMatch[1]) : "";
 
-    // 3. language & color
     const langMatch = block.match(/itemprop="programmingLanguage"[^>]*>([\s\S]*?)<\/span>/i);
     const language = langMatch ? stripTags(langMatch[1]) : "";
     const colorMatch = block.match(/repo-language-color[^>]*style="[^"]*background-color:\s*(#[0-9a-fA-F]{3,6})/i);
     const language_color = colorMatch ? colorMatch[1] : "";
 
-    // 4. stars & forks
     const starsMatch = block.match(/<a\b[^>]*href="\/[^"]+\/stargazers"[^>]*>([\s\S]*?)<\/a>/i);
     const stars = starsMatch ? parseCount(stripTags(starsMatch[1])) : 0;
 
     const forksMatch = block.match(/<a\b[^>]*href="\/[^"]+\/forks"[^>]*>([\s\S]*?)<\/a>/i);
     const forks = forksMatch ? parseCount(stripTags(forksMatch[1])) : 0;
 
-    // 5. today stars
     const todayMatch = block.match(/<span\b[^>]*class="[^"]*float-sm-right[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
     const today_stars = todayMatch ? parseCount(stripTags(todayMatch[1])) : 0;
 
-    // 6. built by avatars
     const built_by = [];
     const builtBySection = block.match(/Built by[\s\S]*?<\/span>/i);
     if (builtBySection) {
@@ -132,29 +127,69 @@ function parseTrendingHtml(html) {
   return repos;
 }
 
-function readExistingCache() {
-  const cache = new Map();
-  if (!fs.existsSync(TRENDING_PATH)) return cache;
-  try {
-    const prev = JSON.parse(fs.readFileSync(TRENDING_PATH, "utf8"));
-    for (const item of prev.repos || []) {
-      const key = `${item.owner}/${item.repo}`.toLowerCase();
-      if (item.description && item.descriptions && typeof item.descriptions === "object") {
-        const hasAll = SUPPORTED_LANGS.every((l) => typeof item.descriptions[l] === "string" && item.descriptions[l].trim().length > 0);
-        if (hasAll) {
-          cache.set(key, { description: item.description, descriptions: item.descriptions });
-        }
+function listRecentTrendingFiles(limit) {
+  if (!fs.existsSync(TRENDING_DIR)) return [];
+  const files = [];
+  const years = fs
+    .readdirSync(TRENDING_DIR)
+    .filter((d) => /^\d{4}$/.test(d))
+    .sort()
+    .reverse();
+
+  for (const year of years) {
+    const yearDir = path.join(TRENDING_DIR, year);
+    if (!fs.statSync(yearDir).isDirectory()) continue;
+    const months = fs
+      .readdirSync(yearDir)
+      .filter((d) => /^\d{2}$/.test(d))
+      .sort()
+      .reverse();
+
+    for (const month of months) {
+      const monthDir = path.join(yearDir, month);
+      if (!fs.statSync(monthDir).isDirectory()) continue;
+      const days = fs
+        .readdirSync(monthDir)
+        .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+        .sort()
+        .reverse();
+
+      for (const day of days) {
+        files.push(path.join(monthDir, day));
+        if (files.length >= limit) return files;
       }
     }
-  } catch {
-    // Ignore invalid previous file
+  }
+  return files;
+}
+
+function readExistingCache(cacheDays) {
+  const cache = new Map();
+  for (const filePath of listRecentTrendingFiles(cacheDays)) {
+    try {
+      const prev = JSON.parse(fs.readFileSync(filePath, "utf8"));
+      for (const item of prev.repos || []) {
+        const key = `${item.owner}/${item.repo}`.toLowerCase();
+        if (cache.has(key)) continue;
+        if (item.description && item.descriptions && typeof item.descriptions === "object") {
+          const hasAll = SUPPORTED_LANGS.every(
+            (l) => typeof item.descriptions[l] === "string" && item.descriptions[l].trim().length > 0
+          );
+          if (hasAll) {
+            cache.set(key, { description: item.description, descriptions: item.descriptions });
+          }
+        }
+      }
+    } catch {
+      // Ignore unreadable archive file
+    }
   }
   return cache;
 }
 
 function validateTrendingData(data) {
   if (!data || !Array.isArray(data.repos) || data.repos.length === 0) {
-    return "trending.json has empty or missing repos array";
+    return "trending file has empty or missing repos array";
   }
   for (const item of data.repos) {
     if (!item.owner || !item.repo || !item.url) {
@@ -199,10 +234,23 @@ function run(cmd, cmdArgs, options = {}) {
   });
 }
 
+function restoreTarget(targetPath, prevRaw) {
+  if (prevRaw !== null) {
+    fs.writeFileSync(targetPath, prevRaw, "utf8");
+  } else if (fs.existsSync(targetPath)) {
+    fs.unlinkSync(targetPath);
+  }
+}
+
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  const prevRaw = fs.existsSync(TRENDING_PATH) ? fs.readFileSync(TRENDING_PATH, "utf8") : null;
-  const cache = readExistingCache();
+  const now = new Date();
+  const bjtDate = new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const [year, month] = bjtDate.split("-");
+  const relTarget = `content/trending/${year}/${month}/${bjtDate}.json`;
+  const targetPath = path.join(REPO_ROOT, relTarget);
+  const prevRaw = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, "utf8") : null;
+  const cache = readExistingCache(args.cacheDays);
 
   console.log("[trending] Fetching https://github.com/trending ...");
   const repos = await fetchTrendingRepos();
@@ -226,10 +274,6 @@ async function main() {
     }
   }
 
-  // Date in Beijing Time (UTC+8) so 00:05 BJT maps cleanly to the new day
-  const now = new Date();
-  const bjtDate = new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
-
   const payload = {
     schema_version: 1,
     date: bjtDate,
@@ -237,9 +281,10 @@ async function main() {
     repos,
   };
 
-  fs.writeFileSync(TRENDING_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  fs.writeFileSync(targetPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
   console.log(
-    `[trending] Fetched ${repos.length} repos (reused ${reusedCount} cached translations, ${needTranslation.length} need translation).`
+    `[trending] Wrote ${relTarget}: ${repos.length} repos (reused ${reusedCount} cached translations, ${needTranslation.length} need translation).`
   );
 
   if (args.fetchOnly) {
@@ -250,16 +295,16 @@ async function main() {
   if (needTranslation.length > 0) {
     if (!process.env.GEMINI_API_KEY?.trim()) {
       console.error("[trending] Missing GEMINI_API_KEY; cannot invoke Gemini CLI.");
-      if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+      restoreTarget(targetPath, prevRaw);
       process.exit(1);
     }
 
     const prompt = [
-      "请补全 `content/trending.json` 中尚未翻译完整的仓库 `descriptions` 字段，将其补全为全部 9 种语种（`de, en, es, fr, ja, ko, pt, ru, zh`）。",
+      `请补全 \`${relTarget}\` 中尚未翻译完整的仓库 \`descriptions\` 字段，将其补全为全部 9 种语种（\`de, en, es, fr, ja, ko, pt, ru, zh\`）。`,
       "",
       "严格要求：",
-      "- **仅允许修改 `content/trending.json` 文件中的 `repos[].descriptions` 字段**，严禁改动 `rank`、`owner`、`repo`、`url`、`description`、`language`、`stars`、`forks`、`today_stars`、`built_by`、`date`、`updated_at` 等其他任何字段，也不要修改其他文件，不要执行 git commit 或 git push。",
-      "- 对于 `description` 非空但 `descriptions` 缺少语种的仓库（本次待补全：" + needTranslation.join(", ") + "），将 `description` 准确、简洁、自然地翻译为 `de, en, es, fr, ja, ko, pt, ru, zh` 共 9 种语言（若原文非英文，请把 `en` 也规范为对应英文；专有名词、产品名、技术术语保持原样）。",
+      `- **仅允许修改 \`${relTarget}\` 文件中的 \`repos[].descriptions\` 字段**，严禁改动 \`rank\`、\`owner\`、\`repo\`、\`url\`、\`description\`、\`language\`、\`stars\`、\`forks\`、\`today_stars\`、\`built_by\`、\`date\`、\`updated_at\` 等其他任何字段，也不要修改其他文件，不要执行 git commit 或 git push。`,
+      `- 对于 \`description\` 非空但 \`descriptions\` 缺少语种的仓库（本次待补全：${needTranslation.join(", ")}），将 \`description\` 准确、简洁、自然地翻译为 \`de, en, es, fr, ja, ko, pt, ru, zh\` 共 9 种语言（若原文非英文，请把 \`en\` 也规范为对应英文；专有名词、产品名、技术术语保持原样）。`,
       "- 已有完整 9 语种的条目保持原样不动。",
       "- 写入合法的格式化 JSON（2 空格缩进）后直接结束。",
     ].join("\n");
@@ -278,41 +323,40 @@ async function main() {
         "[trending] Gemini CLI failed:",
         agentRes.error?.message || (agentRes.stderr || agentRes.stdout || "").slice(-400)
       );
-      if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+      restoreTarget(targetPath, prevRaw);
       process.exit(1);
     }
   }
 
-  // Validate final content/trending.json
   let finalData;
   try {
-    finalData = JSON.parse(fs.readFileSync(TRENDING_PATH, "utf8"));
+    finalData = JSON.parse(fs.readFileSync(targetPath, "utf8"));
   } catch (err) {
     console.error("[trending] Invalid JSON after translation:", err.message);
-    if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+    restoreTarget(targetPath, prevRaw);
     process.exit(1);
   }
 
   const errMsg = validateTrendingData(finalData);
   if (errMsg) {
     console.error(`[trending] Validation failed: ${errMsg}`);
-    if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+    restoreTarget(targetPath, prevRaw);
     process.exit(1);
   }
 
-  console.log(`[trending] Validated content/trending.json (${finalData.repos.length} repos, all 9 languages).`);
+  console.log(`[trending] Validated ${relTarget} (${finalData.repos.length} repos, all 9 languages).`);
 
   if (args.commit) {
-    const diffCheck = run("git", ["status", "--porcelain", "content/trending.json"]);
+    const diffCheck = run("git", ["status", "--porcelain", relTarget]);
     if (diffCheck.stdout.trim()) {
-      run("git", ["add", "content/trending.json"]);
+      run("git", ["add", relTarget]);
       const commitRes = run("git", ["commit", "-m", `chore(trending): sync GitHub Trending ${bjtDate}`]);
       if (commitRes.status !== 0) {
         console.error("[trending] git commit failed:", commitRes.stderr || commitRes.stdout);
         process.exit(1);
       }
       const hash = run("git", ["rev-parse", "--short", "HEAD"]).stdout.trim();
-      console.log(`[trending] Committed content/trending.json -> ${hash}`);
+      console.log(`[trending] Committed ${relTarget} -> ${hash}`);
     } else {
       console.log("[trending] No changes to commit.");
     }
