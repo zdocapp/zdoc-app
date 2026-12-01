@@ -295,7 +295,10 @@ function main() {
     if (args.model) geminiArgs.unshift("-m", args.model);
 
     console.log(`[daily-sync] Launching Gemini CLI for ${slug}${args.model ? ` (model=${args.model})` : ""}...`);
-    const agentRes = run("gemini", geminiArgs, { timeout: args.timeoutMs });
+    const agentRes = run("gemini", geminiArgs, {
+      timeout: args.timeoutMs,
+      env: { ...process.env, GEMINI_CLI_TRUST_WORKSPACE: "true" },
+    });
 
     // Revert any stray files touched outside this repo directory
     const reverted = revertStrayChangesOutside(`${relDir}/`);

@@ -87,6 +87,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
           INPUT_REPO: ${{ inputs.repo }}
           INPUT_MAX_REPOS: ${{ inputs.max_repos }}
           INPUT_MAX_BYTES: ${{ inputs.max_bytes }}
