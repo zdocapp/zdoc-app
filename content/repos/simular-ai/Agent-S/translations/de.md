@@ -9,11 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.8/Agent-S-macOS-0.3.8-arm64.dmg">
-    <img src="https://img.shields.io/badge/Download%20Agent%20S-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Agent S für Mac herunterladen">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.12/Agent-S-macOS-0.3.12-arm64.dmg">
+    <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Agent S für macOS herunterladen">
+  </a>
+  &nbsp;
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.12/AgentS-Windows-x64-Setup-v0.3.12.exe">
+    <img src="https://img.shields.io/badge/Download%20for%20Windows-0969da?style=for-the-badge" alt="Agent S für Windows herunterladen">
   </a>
   <br>
-  Apple Silicon · macOS 14 oder neuer
+  Apple Silicon · macOS 14 oder neuer &nbsp;·&nbsp; Windows 10/11 x64 — Installer <code>.exe</code> oder die <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.12/AgentS-Windows-x64-Portable-v0.3.12.zip">portable <code>.zip</code></a>
 </p>
 
 <p align="center">
@@ -83,7 +87,7 @@
 
 ## 🚀 Schnellstart
 
-- **[Agent-S-Desktop-Apps](./app/README.md)** führen Computer-Use-Agenten auf deinem eigenen Rechner oder auf einem Cloud-Computer aus. Auf Apple-Silicon-Macs mit macOS 14 oder neuer installierst du Agent S über [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) oder [baust es aus dem Quellcode](./app/macos/README.md).
+- **[Agent-S-Desktop-Apps](./app/README.md)** führen Computer-Use-Agenten auf deinem eigenen Rechner oder auf einem Cloud-Computer aus. Installiere die signierte Desktop-App über [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.12/Agent-S-macOS-0.3.12-arm64.dmg) für Apple Silicon (macOS 14 oder neuer) oder die [Windows x64 Installer `.exe`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.12/AgentS-Windows-x64-Setup-v0.3.12.exe) — oder [baue die Mac-App aus dem Quellcode](./app/macos/README.md).
   - **Sandbox auf diesem Mac** führt Tools in einer Linux-VM aus. Wähle Ollama für On-Device-Inferenz mit einem lokalen Modell oder OpenRouter für gehostete Inferenz.
   - **Dieser Mac** arbeitet in deinen Apps, im Terminal und in deinen Dateien, wobei Aktionen genehmigt werden müssen. Wähle Claude Code oder DeepSeek mit einem lokalen Ollama-Modell für On-Device-Inferenz.
   - **Cloud-Computer** arbeitet auf einem Sai-Computer oder Simular Box.
