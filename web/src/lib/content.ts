@@ -172,3 +172,65 @@ export function getRepoCaseMap(): Record<string, string> {
   }
   return map;
 }
+
+export interface TrendingBuilder {
+  username: string;
+  profile_url: string;
+  avatar: string;
+}
+
+export interface TrendingRepoItem {
+  rank: number;
+  owner: string;
+  repo: string;
+  url: string;
+  description: string;
+  descriptions: Record<string, string>;
+  language: string;
+  language_color: string;
+  stars: number;
+  forks: number;
+  today_stars: number;
+  built_by: TrendingBuilder[];
+}
+
+export interface TrendingData {
+  schema_version: number;
+  date: string;
+  updated_at: string;
+  repos: TrendingRepoItem[];
+}
+
+let cachedTrending: TrendingData | null | undefined = undefined;
+
+export function getTrendingData(): TrendingData | null {
+  if (cachedTrending !== undefined) return cachedTrending;
+  const trendingPath = path.join(getContentRoot(), "trending.json");
+  if (!fs.existsSync(trendingPath)) {
+    cachedTrending = null;
+    return null;
+  }
+  try {
+    cachedTrending = JSON.parse(fs.readFileSync(trendingPath, "utf8")) as TrendingData;
+    return cachedTrending;
+  } catch {
+    cachedTrending = null;
+    return null;
+  }
+}
+
+export function getTrendingDescription(item: TrendingRepoItem, locale: Locale): string {
+  return item.descriptions?.[locale] || item.descriptions?.en || item.description || "";
+}
+
+export function getIndexedRepoMap(): Map<string, { owner: string; repo: string; langs: Set<Locale> }> {
+  const map = new Map<string, { owner: string; repo: string; langs: Set<Locale> }>();
+  for (const r of getAllRepos()) {
+    map.set(`${r.meta.owner}/${r.meta.repo}`.toLowerCase(), {
+      owner: r.meta.owner,
+      repo: r.meta.repo,
+      langs: new Set(r.allRenderableLangs),
+    });
+  }
+  return map;
+}

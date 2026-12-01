@@ -1,0 +1,325 @@
+#!/usr/bin/env node
+/**
+ * Zero-dependency GitHub Trending fetcher + Gemini CLI 9-language description translator.
+ *
+ * Writes `content/trending.json` with:
+ *   - Latest GitHub Trending repositories (~25/day)
+ *   - Reuses existing 9-language translations from previous trending.json when description is unchanged
+ *   - Invokes headless Gemini CLI (`gemini -p ... --yolo`) only for new/changed descriptions
+ *
+ * Usage:
+ *   node content/scripts/sync-trending.mjs --fetch-only
+ *   node content/scripts/sync-trending.mjs [--model <model>] [--commit]
+ */
+
+import { spawnSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
+const TRENDING_PATH = path.join(CONTENT_ROOT, "trending.json");
+const SUPPORTED_LANGS = ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"];
+
+function parseArgs(argv) {
+  const args = {
+    fetchOnly: false,
+    commit: false,
+    model: process.env.GEMINI_MODEL?.trim() || "",
+    timeoutMs: 300000,
+  };
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--fetch-only") args.fetchOnly = true;
+    else if (a === "--commit") args.commit = true;
+    else if (a === "--model" && argv[i + 1]) args.model = argv[++i].trim();
+    else if (a === "--timeout-ms" && argv[i + 1]) args.timeoutMs = Math.max(30000, Number(argv[++i]) || 300000);
+  }
+  return args;
+}
+
+function decodeHtmlEntities(str) {
+  return str
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&nbsp;/g, " ");
+}
+
+function stripTags(html) {
+  return decodeHtmlEntities(html.replace(/<[^>]+>/g, " "))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function parseCount(raw) {
+  if (!raw) return 0;
+  const digits = raw.replace(/[^\d]/g, "");
+  return digits ? parseInt(digits, 10) : 0;
+}
+
+function parseTrendingHtml(html) {
+  const articleRegex = /<article\b[^>]*class="[^"]*\bBox-row\b[^"]*"[^>]*>([\s\S]*?)<\/article>/gi;
+  const repos = [];
+  let match;
+
+  while ((match = articleRegex.exec(html)) !== null) {
+    const block = match[1];
+
+    // 1. owner/repo from <h2 ...><a href="/owner/repo">
+    const h2Match = block.match(/<h2\b[^>]*>[\s\S]*?<a\b[^>]*href="\/([^/"\s]+)\/([^/"\s#?]+)"[^>]*>/i);
+    if (!h2Match) continue;
+    const owner = decodeHtmlEntities(h2Match[1]);
+    const repo = decodeHtmlEntities(h2Match[2]);
+
+    // 2. description from <p class="col-9 ...">...</p>
+    const descMatch = block.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i);
+    const description = descMatch ? stripTags(descMatch[1]) : "";
+
+    // 3. language & color
+    const langMatch = block.match(/itemprop="programmingLanguage"[^>]*>([\s\S]*?)<\/span>/i);
+    const language = langMatch ? stripTags(langMatch[1]) : "";
+    const colorMatch = block.match(/repo-language-color[^>]*style="[^"]*background-color:\s*(#[0-9a-fA-F]{3,6})/i);
+    const language_color = colorMatch ? colorMatch[1] : "";
+
+    // 4. stars & forks
+    const starsMatch = block.match(/<a\b[^>]*href="\/[^"]+\/stargazers"[^>]*>([\s\S]*?)<\/a>/i);
+    const stars = starsMatch ? parseCount(stripTags(starsMatch[1])) : 0;
+
+    const forksMatch = block.match(/<a\b[^>]*href="\/[^"]+\/forks"[^>]*>([\s\S]*?)<\/a>/i);
+    const forks = forksMatch ? parseCount(stripTags(forksMatch[1])) : 0;
+
+    // 5. today stars
+    const todayMatch = block.match(/<span\b[^>]*class="[^"]*float-sm-right[^"]*"[^>]*>([\s\S]*?)<\/span>/i);
+    const today_stars = todayMatch ? parseCount(stripTags(todayMatch[1])) : 0;
+
+    // 6. built by avatars
+    const built_by = [];
+    const builtBySection = block.match(/Built by[\s\S]*?<\/span>/i);
+    if (builtBySection) {
+      const aRegex = /<a\b[^>]*href="\/([^/"\s]+)"[^>]*>[\s\S]*?<img\b[^>]*src="([^"]+)"[^>]*>/gi;
+      let am;
+      while ((am = aRegex.exec(builtBySection[0])) !== null) {
+        built_by.push({
+          username: decodeHtmlEntities(am[1]),
+          profile_url: `https://github.com/${decodeHtmlEntities(am[1])}`,
+          avatar: decodeHtmlEntities(am[2]),
+        });
+      }
+    }
+
+    repos.push({
+      rank: repos.length + 1,
+      owner,
+      repo,
+      url: `https://github.com/${owner}/${repo}`,
+      description,
+      descriptions: {},
+      language,
+      language_color,
+      stars,
+      forks,
+      today_stars,
+      built_by,
+    });
+  }
+
+  return repos;
+}
+
+function readExistingCache() {
+  const cache = new Map();
+  if (!fs.existsSync(TRENDING_PATH)) return cache;
+  try {
+    const prev = JSON.parse(fs.readFileSync(TRENDING_PATH, "utf8"));
+    for (const item of prev.repos || []) {
+      const key = `${item.owner}/${item.repo}`.toLowerCase();
+      if (item.description && item.descriptions && typeof item.descriptions === "object") {
+        const hasAll = SUPPORTED_LANGS.every((l) => typeof item.descriptions[l] === "string" && item.descriptions[l].trim().length > 0);
+        if (hasAll) {
+          cache.set(key, { description: item.description, descriptions: item.descriptions });
+        }
+      }
+    }
+  } catch {
+    // Ignore invalid previous file
+  }
+  return cache;
+}
+
+function validateTrendingData(data) {
+  if (!data || !Array.isArray(data.repos) || data.repos.length === 0) {
+    return "trending.json has empty or missing repos array";
+  }
+  for (const item of data.repos) {
+    if (!item.owner || !item.repo || !item.url) {
+      return `Invalid repo item at rank ${item.rank}`;
+    }
+    if (item.description && item.description.trim().length > 0) {
+      for (const lang of SUPPORTED_LANGS) {
+        if (typeof item.descriptions?.[lang] !== "string" || !item.descriptions[lang].trim()) {
+          return `Missing descriptions.${lang} for ${item.owner}/${item.repo}`;
+        }
+      }
+    }
+  }
+  return null;
+}
+
+async function fetchTrendingRepos() {
+  const res = await fetch("https://github.com/trending", {
+    headers: {
+      "User-Agent": "Mozilla/5.0 (compatible; zdoc-trending-bot/2.0)",
+      Accept: "text/html,application/xhtml+xml",
+      "Accept-Language": "en-US,en;q=0.9",
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`GitHub Trending returned HTTP ${res.status}`);
+  }
+  const html = await res.text();
+  const repos = parseTrendingHtml(html);
+  if (repos.length === 0) {
+    throw new Error("Parsed 0 repositories from https://github.com/trending (HTML structure may have changed)");
+  }
+  return repos;
+}
+
+function run(cmd, cmdArgs, options = {}) {
+  return spawnSync(cmd, cmdArgs, {
+    cwd: REPO_ROOT,
+    encoding: "utf8",
+    maxBuffer: 20 * 1024 * 1024,
+    ...options,
+  });
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  const prevRaw = fs.existsSync(TRENDING_PATH) ? fs.readFileSync(TRENDING_PATH, "utf8") : null;
+  const cache = readExistingCache();
+
+  console.log("[trending] Fetching https://github.com/trending ...");
+  const repos = await fetchTrendingRepos();
+
+  let reusedCount = 0;
+  const needTranslation = [];
+
+  for (const item of repos) {
+    const key = `${item.owner}/${item.repo}`.toLowerCase();
+    if (!item.description) {
+      for (const l of SUPPORTED_LANGS) item.descriptions[l] = "";
+      continue;
+    }
+    const cached = cache.get(key);
+    if (cached && cached.description === item.description) {
+      item.descriptions = { ...cached.descriptions };
+      reusedCount++;
+    } else {
+      item.descriptions = { en: item.description };
+      needTranslation.push(`${item.owner}/${item.repo}`);
+    }
+  }
+
+  // Date in Beijing Time (UTC+8) so 00:05 BJT maps cleanly to the new day
+  const now = new Date();
+  const bjtDate = new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+  const payload = {
+    schema_version: 1,
+    date: bjtDate,
+    updated_at: now.toISOString(),
+    repos,
+  };
+
+  fs.writeFileSync(TRENDING_PATH, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+  console.log(
+    `[trending] Fetched ${repos.length} repos (reused ${reusedCount} cached translations, ${needTranslation.length} need translation).`
+  );
+
+  if (args.fetchOnly) {
+    console.log("[trending] --fetch-only complete.");
+    return;
+  }
+
+  if (needTranslation.length > 0) {
+    if (!process.env.GEMINI_API_KEY?.trim()) {
+      console.error("[trending] Missing GEMINI_API_KEY; cannot invoke Gemini CLI.");
+      if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+      process.exit(1);
+    }
+
+    const prompt = [
+      "请补全 `content/trending.json` 中尚未翻译完整的仓库 `descriptions` 字段，将其补全为全部 9 种语种（`de, en, es, fr, ja, ko, pt, ru, zh`）。",
+      "",
+      "严格要求：",
+      "- **仅允许修改 `content/trending.json` 文件中的 `repos[].descriptions` 字段**，严禁改动 `rank`、`owner`、`repo`、`url`、`description`、`language`、`stars`、`forks`、`today_stars`、`built_by`、`date`、`updated_at` 等其他任何字段，也不要修改其他文件，不要执行 git commit 或 git push。",
+      "- 对于 `description` 非空但 `descriptions` 缺少语种的仓库（本次待补全：" + needTranslation.join(", ") + "），将 `description` 准确、简洁、自然地翻译为 `de, en, es, fr, ja, ko, pt, ru, zh` 共 9 种语言（若原文非英文，请把 `en` 也规范为对应英文；专有名词、产品名、技术术语保持原样）。",
+      "- 已有完整 9 语种的条目保持原样不动。",
+      "- 写入合法的格式化 JSON（2 空格缩进）后直接结束。",
+    ].join("\n");
+
+    const geminiArgs = ["-p", prompt, "--yolo"];
+    if (args.model) geminiArgs.unshift("-m", args.model);
+
+    console.log(`[trending] Launching Gemini CLI to translate ${needTranslation.length} description(s)...`);
+    const agentRes = run("gemini", geminiArgs, {
+      timeout: args.timeoutMs,
+      env: { ...process.env, GEMINI_CLI_TRUST_WORKSPACE: "true" },
+    });
+
+    if (agentRes.error || agentRes.status !== 0) {
+      console.error(
+        "[trending] Gemini CLI failed:",
+        agentRes.error?.message || (agentRes.stderr || agentRes.stdout || "").slice(-400)
+      );
+      if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+      process.exit(1);
+    }
+  }
+
+  // Validate final content/trending.json
+  let finalData;
+  try {
+    finalData = JSON.parse(fs.readFileSync(TRENDING_PATH, "utf8"));
+  } catch (err) {
+    console.error("[trending] Invalid JSON after translation:", err.message);
+    if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+    process.exit(1);
+  }
+
+  const errMsg = validateTrendingData(finalData);
+  if (errMsg) {
+    console.error(`[trending] Validation failed: ${errMsg}`);
+    if (prevRaw !== null) fs.writeFileSync(TRENDING_PATH, prevRaw, "utf8");
+    process.exit(1);
+  }
+
+  console.log(`[trending] Validated content/trending.json (${finalData.repos.length} repos, all 9 languages).`);
+
+  if (args.commit) {
+    const diffCheck = run("git", ["status", "--porcelain", "content/trending.json"]);
+    if (diffCheck.stdout.trim()) {
+      run("git", ["add", "content/trending.json"]);
+      const commitRes = run("git", ["commit", "-m", `chore(trending): sync GitHub Trending ${bjtDate}`]);
+      if (commitRes.status !== 0) {
+        console.error("[trending] git commit failed:", commitRes.stderr || commitRes.stdout);
+        process.exit(1);
+      }
+      const hash = run("git", ["rev-parse", "--short", "HEAD"]).stdout.trim();
+      console.log(`[trending] Committed content/trending.json -> ${hash}`);
+    } else {
+      console.log("[trending] No changes to commit.");
+    }
+  }
+}
+
+main().catch((err) => {
+  console.error("[trending] Fatal:", err.message);
+  process.exit(1);
+});

@@ -54,6 +54,15 @@ const shareHref = repoName ? `/${locale}/share?url=${encodeURIComponent(repoUrl)
         )
       }
 
+      <nav class="ml-2 shrink-0 md:ml-8">
+        <a
+          class="text-text-main flex items-center py-2 text-xs font-semibold hover:underline md:px-2 md:text-sm"
+          href={`/${locale}/trending`}
+        >
+          GitHub Trending
+        </a>
+      </nav>
+
       <div class="ml-auto flex items-center gap-2 md:gap-4">
         {
           repoName && (

@@ -62,5 +62,15 @@
     "tip": "이 코드 스니펫을 복사해서 README.md에 붙여 넣으면 번역 링크가 표시됩니다. <repolink></repolink>에서 추가할 수 있습니다.",
     "What is zdoc": "Readme i18n이란?",
     "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "GitHub README를 여러 언어로 번역하고 최신 상태로 유지할 수 있는 무료 도구입니다."
+  },
+  "trending": {
+    "title": "트렌딩",
+    "description": "오늘 GitHub 커뮤니티에서 가장 주목받는 저장소를 확인해 보세요.",
+    "todayStars": "오늘 스타 {count}개",
+    "BuiltBy": "기여자",
+    "readTranslation": "zdoc 번역 보기",
+    "metadata": {
+      "title": "오늘의 GitHub 트렌딩 저장소"
+    }
   }
 }

@@ -77,6 +77,7 @@
     "description": "看看今天 GitHub 社区最关注的内容。",
     "todayStars": "今日获星 {count}",
     "BuiltBy": "构建者",
+    "readTranslation": "查看 zdoc 译文",
     "metadata": {
       "title": "今日 GitHub 热门仓库"
     }

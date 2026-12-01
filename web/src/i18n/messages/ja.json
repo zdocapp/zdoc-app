@@ -62,5 +62,15 @@
     "tip": "このコードスニペットをコピーして README.md に貼り付けると、翻訳リンクを表示できます。追加するには <repolink></repolink> にアクセスしてください。",
     "What is zdoc": "zdoc とは？",
     "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "GitHub の README を多言語に翻訳し、常に最新の状態に保つための無料ツールです。"
+  },
+  "trending": {
+    "title": "トレンド",
+    "description": "今日 GitHub コミュニティで最も注目されているリポジトリをチェック。",
+    "todayStars": "本日 +{count} スター",
+    "BuiltBy": "開発者",
+    "readTranslation": "zdoc で翻訳を読む",
+    "metadata": {
+      "title": "今日の GitHub トレンドリポジトリ"
+    }
   }
 }

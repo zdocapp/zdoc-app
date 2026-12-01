@@ -62,5 +62,15 @@
     "tip": "Copia y pega este fragmento de código en tu README.md para mostrar los enlaces de traducción. Ve a <repolink></repolink> para agregarlo.",
     "What is zdoc": "¿Qué es zdoc?",
     "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "Una herramienta gratuita para traducir los README de GitHub a varios idiomas y mantenerlos actualizados."
+  },
+  "trending": {
+    "title": "Tendencias",
+    "description": "Descubre qué entusiasma más hoy a la comunidad de GitHub.",
+    "todayStars": "{count} estrellas hoy",
+    "BuiltBy": "Creado por",
+    "readTranslation": "Leer traducción en zdoc",
+    "metadata": {
+      "title": "Repositorios en tendencia en GitHub hoy"
+    }
   }
 }

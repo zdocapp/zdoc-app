@@ -1,13 +1,15 @@
 import type { APIRoute } from "astro";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
-import { getAllRepos } from "@/lib/content";
+import { getAllRepos, getTrendingData } from "@/lib/content";
 
 export const GET: APIRoute = ({ site }) => {
   const origin = (site?.toString() || "https://zdoc.app").replace(/\/$/, "");
   const urls: Array<{ loc: string; lastmod?: string }> = [];
+  const trending = getTrendingData();
 
   for (const locale of SUPPORTED_LOCALES) {
     urls.push({ loc: `${origin}/${locale}` });
+    urls.push({ loc: `${origin}/${locale}/trending`, lastmod: trending?.updated_at });
     urls.push({ loc: `${origin}/${locale}/share` });
   }
 

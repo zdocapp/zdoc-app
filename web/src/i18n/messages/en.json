@@ -76,6 +76,7 @@
     "description": "See what the GitHub community is most excited about today.",
     "todayStars": "{count} stars today",
     "BuiltBy": "Built by",
+    "readTranslation": "Read on zdoc",
     "metadata": {
       "title": "Trending  repositories on GitHub today"
     }

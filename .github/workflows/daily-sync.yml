@@ -1,17 +1,22 @@
-name: Daily README Auto Sync
+name: Daily README & Trending Auto Sync
 
 on:
   schedule:
-    # Daily at 22:00 UTC (06:00 Beijing Time)
-    - cron: "0 22 * * *"
+    # Daily at 16:05 UTC (00:05 Beijing Time)
+    - cron: "5 16 * * *"
   workflow_dispatch:
     inputs:
       repo:
         description: "Optional specific repo (owner/repo) to sync; leave empty to check all"
         required: false
         default: ""
+      skip_trending:
+        description: "Skip GitHub Trending sync for this run"
+        type: boolean
+        required: false
+        default: false
       max_repos:
-        description: "Max repos to translate in a single run"
+        description: "Max README repos to translate in a single run"
         required: false
         default: "5"
       max_bytes:
@@ -23,7 +28,7 @@ on:
         required: false
         default: ""
       dry_run:
-        description: "Check only without invoking Gemini CLI or pushing"
+        description: "Check READMEs only without invoking Gemini CLI or pushing"
         type: boolean
         required: false
         default: false
@@ -57,6 +62,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           INPUT_REPO: ${{ inputs.repo }}
+          INPUT_SKIP_TRENDING: ${{ inputs.skip_trending }}
         run: |
           ARGS=("content/scripts/check-updates.mjs" "--json")
           if [ -n "$INPUT_REPO" ]; then
@@ -67,21 +73,55 @@ jobs:
           set -e
           COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0));' "$OUT")
           ERRS=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.summary||{}).ERROR||0);' "$OUT")
+          RUN_TRENDING="true"
+          if [ "$INPUT_SKIP_TRENDING" = "true" ] || [ -n "$INPUT_REPO" ]; then
+            RUN_TRENDING="false"
+          fi
           echo "actionable=$COUNT" >> "$GITHUB_OUTPUT"
           echo "errors=$ERRS" >> "$GITHUB_OUTPUT"
-          echo "Found $COUNT actionable repo(s), $ERRS check error(s)."
+          echo "run_trending=$RUN_TRENDING" >> "$GITHUB_OUTPUT"
+          echo "Found $COUNT actionable repo(s), $ERRS check error(s), run_trending=$RUN_TRENDING."
 
       - name: Install Gemini CLI
-        if: steps.precheck.outputs.actionable != '0' && inputs.dry_run != true
+        if: (steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.run_trending == 'true') && inputs.dry_run != true
         run: npm install -g @google/gemini-cli
 
       - name: Configure Git identity
-        if: steps.precheck.outputs.actionable != '0'
+        if: (steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.run_trending == 'true') && inputs.dry_run != true
         run: |
           git config user.name "neo"
           git config user.email "neo.dowithless@gmail.com"
 
-      - name: Run daily Agent sync
+      - name: Sync GitHub Trending (9 languages)
+        id: trending
+        if: steps.precheck.outputs.run_trending == 'true' && inputs.dry_run != true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          INPUT_MODEL: ${{ inputs.model }}
+        run: |
+          BEFORE=$(git rev-parse HEAD)
+          ARGS=("content/scripts/sync-trending.mjs" "--commit")
+          if [ -n "$INPUT_MODEL" ]; then
+            ARGS+=("--model" "$INPUT_MODEL")
+          fi
+          set +e
+          node "${ARGS[@]}"
+          STATUS=$?
+          set -e
+          AFTER=$(git rev-parse HEAD)
+          if [ "$STATUS" -ne 0 ]; then
+            echo "failed=true" >> "$GITHUB_OUTPUT"
+            echo "updated=0" >> "$GITHUB_OUTPUT"
+          elif [ "$BEFORE" != "$AFTER" ]; then
+            echo "failed=false" >> "$GITHUB_OUTPUT"
+            echo "updated=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "failed=false" >> "$GITHUB_OUTPUT"
+            echo "updated=0" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run daily README Agent sync
         id: sync
         if: steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.errors != '0'
         env:
@@ -116,53 +156,73 @@ jobs:
           echo "updated=$UPDATED" >> "$GITHUB_OUTPUT"
           echo "attention=$ATTENTION" >> "$GITHUB_OUTPUT"
 
+      - name: Determine whether commits need push
+        id: publish_check
+        run: |
+          README_UPDATED="${{ steps.sync.outputs.updated || '0' }}"
+          TRENDING_UPDATED="${{ steps.trending.outputs.updated || '0' }}"
+          if [ "$README_UPDATED" != "0" ] || [ "$TRENDING_UPDATED" != "0" ]; then
+            echo "should_push=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_push=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Full content strict validation gate
-        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+        if: steps.publish_check.outputs.should_push == 'true'
         run: npm run content:validate:strict
 
       - name: Setup pnpm
-        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+        if: steps.publish_check.outputs.should_push == 'true'
         uses: pnpm/action-setup@v6
         with:
           version: 9
 
       - name: Verify full Astro SSG web build
-        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+        if: steps.publish_check.outputs.should_push == 'true'
         run: |
           pnpm --dir web install --frozen-lockfile
           pnpm --dir web build
 
-      - name: Push verified translation commits to main
-        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+      - name: Push verified commits to main
+        if: steps.publish_check.outputs.should_push == 'true'
         run: |
           git pull --rebase origin main
           git push origin HEAD:main
 
-      - name: Open issue when any repo failed or was skipped
-        if: steps.sync.outputs.attention != '' && steps.sync.outputs.attention != '0'
+      - name: Open issue when any repo or trending sync needs attention
+        if: (steps.sync.outputs.attention != '' && steps.sync.outputs.attention != '0') || steps.trending.outputs.failed == 'true'
         uses: actions/github-script@v9
         with:
           script: |
             const fs = require("node:fs");
-            const report = JSON.parse(fs.readFileSync(".tmp/daily-sync-report.json", "utf8"));
             const date = new Date().toISOString().slice(0, 10);
+            const hasReport = fs.existsSync(".tmp/daily-sync-report.json");
+            const report = hasReport
+              ? JSON.parse(fs.readFileSync(".tmp/daily-sync-report.json", "utf8"))
+              : { updated: [], skipped: [], failed: [] };
+            const trendingFailed = "${{ steps.trending.outputs.failed }}" === "true";
+
             const lines = [
               `Automated daily sync on **${date}** completed with items requiring attention:`,
               "",
-              `- Updated & pushed: **${report.updated.length}**`,
-              `- Skipped: **${report.skipped.length}**`,
-              `- Failed: **${report.failed.length}**`,
+              `- READMEs updated & pushed: **${report.updated.length}**`,
+              `- READMEs skipped: **${report.skipped.length}**`,
+              `- READMEs failed: **${report.failed.length}**`,
+              `- GitHub Trending sync: **${trendingFailed ? "FAILED" : "OK"}**`,
               "",
             ];
+            if (trendingFailed) {
+              lines.push("### Trending Sync Failed", "", "- `content/trending.json` update failed (previous snapshot preserved).", "");
+            }
             if (report.failed.length > 0) {
-              lines.push("### Failed (recommend Doubao / manual fallback)", "");
+              lines.push("### Failed READMEs (recommend Doubao / manual fallback)", "");
               for (const f of report.failed) {
                 lines.push(`- \`${f.repo}\`: ${f.reason}`);
               }
               lines.push("");
             }
             if (report.skipped.length > 0) {
-              lines.push("### Skipped", "");
+              lines.push("### Skipped READMEs", "");
               for (const s of report.skipped) {
                 lines.push(`- \`${s.repo}\`: ${s.reason}`);
               }
@@ -173,6 +233,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `[Daily Sync] ${date} — ${report.failed.length} failed, ${report.skipped.length} skipped`,
+              title: `[Daily Sync] ${date} — ${report.failed.length} failed, ${report.skipped.length} skipped${trendingFailed ? ", trending failed" : ""}`,
               body: lines.join("\n"),
             });
