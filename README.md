@@ -43,7 +43,7 @@ npm run preview
 - **Root directory（根目录）**：`web`
 - **Build command（构建命令）**：`pnpm build`
 - **Deploy command（部署命令）**：`npx wrangler deploy`
-- **Non-production branch deploy command（预览命令）**：`npx wrangler versions upload`
+- **Non-production branch deploy command（预览命令）**：`npx wrangler preview`
 - **Environment variables（环境变量）**：
   - `NODE_VERSION=22`
   - `SITE_URL=https://zdoc.app`

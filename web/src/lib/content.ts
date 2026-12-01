@@ -55,21 +55,29 @@ export function getContentRoot(): string {
   return path.resolve(process.cwd(), "../content");
 }
 
-function readRegistryDisabledSet(contentRoot: string): Set<string> {
-  const disabled = new Set<string>();
+function readRegistryIndex(contentRoot: string): {
+  disabledSet: Set<string>;
+  orderMap: Map<string, number>;
+} {
+  const disabledSet = new Set<string>();
+  const orderMap = new Map<string, number>();
   const registryPath = path.join(contentRoot, "registry.json");
-  if (!fs.existsSync(registryPath)) return disabled;
+  if (!fs.existsSync(registryPath)) return { disabledSet, orderMap };
   try {
     const reg = JSON.parse(fs.readFileSync(registryPath, "utf8")) as RegistryFile;
-    for (const item of reg.repos || []) {
-      if (item.enabled === false) {
-        disabled.add(`${item.owner}/${item.repo}`.toLowerCase());
+    (reg.repos || []).forEach((item, index) => {
+      const key = `${item.owner}/${item.repo}`.toLowerCase();
+      if (!orderMap.has(key)) {
+        orderMap.set(key, index);
       }
-    }
+      if (item.enabled === false) {
+        disabledSet.add(key);
+      }
+    });
   } catch {
-    // Ignore malformed registry here; validator enforces it in zdoc-content
+    // Ignore malformed registry here; validator enforces it in content/
   }
-  return disabled;
+  return { disabledSet, orderMap };
 }
 
 export function getAllRepos(): RepoRecord[] {
@@ -81,7 +89,7 @@ export function getAllRepos(): RepoRecord[] {
     throw new Error(`zdoc content repos directory not found at: ${reposDir}. Set ZDOC_CONTENT_DIR to override.`);
   }
 
-  const disabledSet = readRegistryDisabledSet(contentRoot);
+  const { disabledSet, orderMap } = readRegistryIndex(contentRoot);
   const records: RepoRecord[] = [];
 
   for (const owner of fs.readdirSync(reposDir)) {
@@ -117,7 +125,14 @@ export function getAllRepos(): RepoRecord[] {
     }
   }
 
-  records.sort((a, b) => b.meta.stargazers_count - a.meta.stargazers_count);
+  records.sort((a, b) => {
+    const idxA = orderMap.get(`${a.meta.owner}/${a.meta.repo}`.toLowerCase());
+    const idxB = orderMap.get(`${b.meta.owner}/${b.meta.repo}`.toLowerCase());
+    if (idxA !== undefined && idxB !== undefined) return idxA - idxB;
+    if (idxA !== undefined) return -1;
+    if (idxB !== undefined) return 1;
+    return b.meta.stargazers_count - a.meta.stargazers_count;
+  });
   cachedRepos = records;
   return records;
 }

@@ -38,7 +38,7 @@ pnpm preview  # 预览静态构建产物
 1. **Root directory**：`web`
 2. **Build command**：`pnpm build`
 3. **Deploy command**：`npx wrangler deploy`
-4. **Preview command**：`npx wrangler versions upload`
+4. **Preview command**：`npx wrangler preview`
 5. **环境变量**：
    * `NODE_VERSION=22`
    * `SITE_URL=https://zdoc.app`
