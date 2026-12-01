@@ -3,6 +3,7 @@
   "name": "zdoc-app",
   "main": "worker/index.ts",
   "compatibility_date": "2025-11-01",
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
