@@ -79,6 +79,8 @@ zdoc-content/
 | `repos[].preserve_terms` | `string[]` | 是 | 翻译时强制保留不翻译的专有名词列表（默认 `[]`） |
 | `repos[].target_langs` | `string[]` | 否 | 可选覆盖项；缺省时默认覆盖 `supported_langs` 中除 `source.lang` 外的全部语种 |
 
+> **排序约定**：`repos` 数组的先后顺序即首页「推荐项目（`featured: true`）」的展示顺序（按收录时间依次向下排）。**后续新增收录仓库必须追加到 `repos` 数组末尾**，不要插在中间或按星标/字母顺序重排。
+
 ---
 
 ### 3.2 `repos/{owner}/{repo}/meta.json`（仓库元数据）

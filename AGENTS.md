@@ -29,6 +29,8 @@
 
 **语种覆盖原则**：每个启用（`enabled: true`）的仓库，除源语言 `source.lang` 外，必须完整产出其余 **8 种**目标语言的译文文件 `content/repos/{owner}/{repo}/translations/{lang}.md`，并补全 `meta.json` 中全部 9 种语言的 `descriptions`。
 
+**收录排序原则**：首页「推荐项目」严格按 `content/registry.json` 中 `repos` 数组的顺序展示（对应老站按收录时间依次向下排列的逻辑）。**后续新增仓库必须追加到 `content/registry.json` 的 `repos` 数组末尾**，严禁插入顶部/中间或按星标、字母顺序重排既有条目。
+
 ### 2. 标准作业流程（SOP）
 
 > 核心原则：**确定性的事交给脚本，翻译与校验交给 Agent。不要手写 curl 调 GitHub API，也不要跳过 `validate.mjs`。**
