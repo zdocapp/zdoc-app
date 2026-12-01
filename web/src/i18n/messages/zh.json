@@ -46,7 +46,7 @@
     "Translate for Free": "免费翻译"
   },
   "UvCounter": {
-    "message": "今日独立访问者：{uv}",
+    "message": "今日独立访客：{uv}",
     "online": "{count} 人正在阅读",
     "onlineShort": "{count} 在线",
     "viewTrends": "查看多语言趋势",
@@ -63,8 +63,7 @@
     "visitorsUnit": "访客",
     "loading": "加载统计数据中...",
     "noData": "暂无历史统计数据",
-    "error": "暂时无法加载统计数据",
-    "footnote": "按 UTC 自然日统计 · 历史永久保留（GitHub 仅保留 14 天）"
+    "error": "暂时无法加载统计数据"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "当前翻译已与最新提交保持同步",

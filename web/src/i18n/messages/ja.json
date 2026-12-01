@@ -56,8 +56,7 @@
     "visitorsUnit": "人",
     "loading": "統計データを読み込み中...",
     "noData": "統計データはまだありません",
-    "error": "統計データの読み込みに失敗しました",
-    "footnote": "UTC基準の日次集計・履歴は永久保存（GitHubは14日間のみ）"
+    "error": "統計データの読み込みに失敗しました"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "翻訳はREADMEの最新コミットと同期されています。",

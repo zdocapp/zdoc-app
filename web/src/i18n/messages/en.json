@@ -61,8 +61,7 @@
     "visitorsUnit": "visitors",
     "loading": "Loading analytics...",
     "noData": "No analytics data yet",
-    "error": "Failed to load analytics",
-    "footnote": "UTC daily stats · Retained permanently (GitHub only keeps 14 days)"
+    "error": "Failed to load analytics"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "The translation is in sync with the latest commit",

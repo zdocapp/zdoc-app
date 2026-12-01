@@ -56,8 +56,7 @@
     "visitorsUnit": "visiteurs",
     "loading": "Chargement des statistiques...",
     "noData": "Aucune donnée pour le moment",
-    "error": "Impossible de charger les statistiques",
-    "footnote": "Statistiques quotidiennes UTC · Conservation permanente (GitHub ne garde que 14 jours)"
+    "error": "Impossible de charger les statistiques"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "La traduction est synchronisée avec le dernier commit du README.",

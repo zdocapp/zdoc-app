@@ -56,8 +56,7 @@
     "visitorsUnit": "посет.",
     "loading": "Загрузка статистики...",
     "noData": "Пока нет данных",
-    "error": "Не удалось загрузить статистику",
-    "footnote": "Дневная статистика UTC · Вечное хранение (GitHub хранит только 14 дней)"
+    "error": "Не удалось загрузить статистику"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "Перевод соответствует последнему коммиту README.",

@@ -56,8 +56,7 @@
     "visitorsUnit": "visitantes",
     "loading": "Cargando analíticas...",
     "noData": "Aún no hay datos",
-    "error": "No se pudieron cargar las analíticas",
-    "footnote": "Estadísticas diarias UTC · Retención permanente (GitHub solo guarda 14 días)"
+    "error": "No se pudieron cargar las analíticas"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "La traducción está sincronizada con el último commit del README.",

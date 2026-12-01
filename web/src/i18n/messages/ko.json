@@ -56,8 +56,7 @@
     "visitorsUnit": "방문자",
     "loading": "통계 불러오는 중...",
     "noData": "아직 통계 데이터가 없습니다",
-    "error": "통계를 불러오지 못했습니다",
-    "footnote": "UTC 일별 집계 · 영구 보관 (GitHub는 14일만 보관)"
+    "error": "통계를 불러오지 못했습니다"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "이 번역은 README의 최신 커밋과 동기화되어 있습니다.",

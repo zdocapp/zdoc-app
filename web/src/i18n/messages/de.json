@@ -56,8 +56,7 @@
     "visitorsUnit": "Besucher",
     "loading": "Statistiken werden geladen...",
     "noData": "Noch keine Daten vorhanden",
-    "error": "Statistiken konnten nicht geladen werden",
-    "footnote": "Tägliche UTC-Statistik · Dauerhaft gespeichert (GitHub speichert nur 14 Tage)"
+    "error": "Statistiken konnten nicht geladen werden"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "Die Übersetzung ist mit dem neuesten Commit des READMEs synchron.",
