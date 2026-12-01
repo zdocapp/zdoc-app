@@ -299,8 +299,9 @@ async function main() {
   for (const r of results) counts[r.status] = (counts[r.status] || 0) + 1;
 
   if (args.json) {
-    console.log(JSON.stringify({ summary: counts, results }, null, 2));
-    process.exit(counts.ERROR > 0 ? 1 : 0);
+    process.stdout.write(`${JSON.stringify({ summary: counts, results }, null, 2)}\n`);
+    if (counts.ERROR > 0) process.exitCode = 1;
+    return;
   }
 
   console.log("=== zdoc-content Update Check ===");

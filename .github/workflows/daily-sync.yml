@@ -1,0 +1,177 @@
+name: Daily README Auto Sync
+
+on:
+  schedule:
+    # Daily at 22:00 UTC (06:00 Beijing Time)
+    - cron: "0 22 * * *"
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Optional specific repo (owner/repo) to sync; leave empty to check all"
+        required: false
+        default: ""
+      max_repos:
+        description: "Max repos to translate in a single run"
+        required: false
+        default: "5"
+      max_bytes:
+        description: "Skip READMEs larger than this size in bytes (default 102400 = 100 KB)"
+        required: false
+        default: "102400"
+      model:
+        description: "Optional Gemini model override (leave empty for Gemini CLI default)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Check only without invoking Gemini CLI or pushing"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: zdoc-daily-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Fast read-only check for upstream README updates
+        id: precheck
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_REPO: ${{ inputs.repo }}
+        run: |
+          ARGS=("content/scripts/check-updates.mjs" "--json")
+          if [ -n "$INPUT_REPO" ]; then
+            ARGS+=("--repo" "$INPUT_REPO")
+          fi
+          set +e
+          OUT=$(node "${ARGS[@]}")
+          set -e
+          COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0));' "$OUT")
+          ERRS=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.summary||{}).ERROR||0);' "$OUT")
+          echo "actionable=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "errors=$ERRS" >> "$GITHUB_OUTPUT"
+          echo "Found $COUNT actionable repo(s), $ERRS check error(s)."
+
+      - name: Install Gemini CLI
+        if: steps.precheck.outputs.actionable != '0' && inputs.dry_run != true
+        run: npm install -g @google/gemini-cli
+
+      - name: Configure Git identity
+        if: steps.precheck.outputs.actionable != '0'
+        run: |
+          git config user.name "neo"
+          git config user.email "neo.dowithless@gmail.com"
+
+      - name: Run daily Agent sync
+        id: sync
+        if: steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.errors != '0'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INPUT_REPO: ${{ inputs.repo }}
+          INPUT_MAX_REPOS: ${{ inputs.max_repos }}
+          INPUT_MAX_BYTES: ${{ inputs.max_bytes }}
+          INPUT_MODEL: ${{ inputs.model }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=("content/scripts/daily-agent-sync.mjs" "--report" ".tmp/daily-sync-report.json")
+          if [ -n "$INPUT_REPO" ]; then
+            ARGS+=("--repo" "$INPUT_REPO")
+          fi
+          if [ -n "$INPUT_MAX_REPOS" ]; then
+            ARGS+=("--max-repos" "$INPUT_MAX_REPOS")
+          fi
+          if [ -n "$INPUT_MAX_BYTES" ]; then
+            ARGS+=("--max-bytes" "$INPUT_MAX_BYTES")
+          fi
+          if [ -n "$INPUT_MODEL" ]; then
+            ARGS+=("--model" "$INPUT_MODEL")
+          fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then
+            ARGS+=("--dry-run")
+          fi
+          node "${ARGS[@]}"
+          UPDATED=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log(r.updated.length);')
+          ATTENTION=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log(r.failed.length + (r.dry_run ? 0 : r.skipped.length));')
+          echo "updated=$UPDATED" >> "$GITHUB_OUTPUT"
+          echo "attention=$ATTENTION" >> "$GITHUB_OUTPUT"
+
+      - name: Full content strict validation gate
+        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+        run: npm run content:validate:strict
+
+      - name: Setup pnpm
+        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Verify full Astro SSG web build
+        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+        run: |
+          pnpm --dir web install --frozen-lockfile
+          pnpm --dir web build
+
+      - name: Push verified translation commits to main
+        if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
+        run: |
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Open issue when any repo failed or was skipped
+        if: steps.sync.outputs.attention != '' && steps.sync.outputs.attention != '0'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const report = JSON.parse(fs.readFileSync(".tmp/daily-sync-report.json", "utf8"));
+            const date = new Date().toISOString().slice(0, 10);
+            const lines = [
+              `Automated daily sync on **${date}** completed with items requiring attention:`,
+              "",
+              `- Updated & pushed: **${report.updated.length}**`,
+              `- Skipped: **${report.skipped.length}**`,
+              `- Failed: **${report.failed.length}**`,
+              "",
+            ];
+            if (report.failed.length > 0) {
+              lines.push("### Failed (recommend Doubao / manual fallback)", "");
+              for (const f of report.failed) {
+                lines.push(`- \`${f.repo}\`: ${f.reason}`);
+              }
+              lines.push("");
+            }
+            if (report.skipped.length > 0) {
+              lines.push("### Skipped", "");
+              for (const s of report.skipped) {
+                lines.push(`- \`${s.repo}\`: ${s.reason}`);
+              }
+              lines.push("");
+            }
+            lines.push(`Workflow run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`);
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `[Daily Sync] ${date} — ${report.failed.length} failed, ${report.skipped.length} skipped`,
+              body: lines.join("\n"),
+            });

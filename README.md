@@ -29,6 +29,7 @@ pnpm --dir web install
 # 内容层：探测上游 README 更新 / 校验全部仓库
 npm run content:check
 npm run content:validate:strict
+npm run content:auto-sync -- --dry-run
 
 # 前端层：本地开发 / 类型检查 + 全量静态构建 / 本地 Worker 预览
 npm run dev
@@ -49,3 +50,17 @@ npm run preview
   - `SITE_URL=https://zdoc.app`
 
 > 说明：`web/wrangler.jsonc` 配置了 `assets.directory = "./dist"` 与 `run_worker_first = ["/"]`。所有已收录的静态页面与 `/raw/*.md` 均由边缘免费静态直出，不消耗 Worker 调用额度；仅根路径 `/`、旧链重定向、大小写纠偏与 404 会进入 Worker。
+
+## 每日全自动同步（GitHub Actions + Gemini CLI）
+
+仓库内置 [.github/workflows/daily-sync.yml](./.github/workflows/daily-sync.yml) 与 [content/scripts/daily-agent-sync.mjs](./content/scripts/daily-agent-sync.mjs)，每天北京时间 **06:00**（`22:00 UTC`）自动巡检并完成增量更新：
+
+1. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中新增 1 个 Secret：
+   - `GEMINI_API_KEY`：来自 Google AI Studio 的 API Key
+2. 工作流执行流程：
+   - 无上游更新时约 15 秒直接退出（不装依赖、0 Token 消耗）；
+   - 有更新时按仓隔离调用无头 `gemini` Agent 执行增量翻译；
+   - 默认跳过超过 `100 KB` 的超大型 README（防止消耗异常）并自动提 Issue 提醒；
+   - 单仓通过 `validate.mjs --strict`（0 error, 0 warning）才提交，失败自动回滚不阻塞其他仓；
+   - 全部通过全量 `validate:strict` 与 `pnpm --dir web build` 后自动 `git push main`，触发 Cloudflare Workers 自动上线。
+3. 支持在 GitHub **Actions → Daily README Auto Sync → Run workflow** 手动触发单仓测试或 `--dry-run` 演练。
