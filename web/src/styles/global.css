@@ -34,9 +34,16 @@ body {
   color: var(--color-text-primary);
 }
 
-.markdown-body img,
-.markdown-body video {
-  height: revert-layer;
+@layer base {
+  .markdown-body img,
+  .markdown-body video {
+    height: revert-layer;
+  }
+
+  .markdown-body img {
+    display: inline-block;
+    vertical-align: middle;
+  }
 }
 
 .bg-main {
@@ -239,11 +246,6 @@ pre:hover .copy-button {
   align-items: center;
   justify-content: center;
   gap: 6px;
-}
-
-.markdown-body :is(p, h1, h2, h3, h4, h5, h6, div) :is(a > img, img) {
-  display: inline-block;
-  vertical-align: middle;
 }
 
 p[align="center"] {
