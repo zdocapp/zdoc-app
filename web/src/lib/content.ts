@@ -42,6 +42,7 @@ interface RegistryFile {
     enabled?: boolean;
     featured?: boolean;
     has_zdoc_link?: boolean;
+    aliases?: string[];
   }>;
 }
 
@@ -167,6 +168,29 @@ export function getRepoCaseMap(): Record<string, string> {
     const canonical = `${r.meta.owner}/${r.meta.repo}`;
     map[canonical.toLowerCase()] = canonical;
   }
+
+  // Include historical repo rename/transfer aliases declared in content/registry.json
+  const registryPath = path.join(getContentRoot(), "registry.json");
+  if (fs.existsSync(registryPath)) {
+    try {
+      const reg = JSON.parse(fs.readFileSync(registryPath, "utf8")) as RegistryFile;
+      for (const item of reg.repos || []) {
+        if (item.enabled === false || !Array.isArray(item.aliases)) continue;
+        const canonical = map[`${item.owner}/${item.repo}`.toLowerCase()];
+        if (!canonical) continue;
+        for (const alias of item.aliases) {
+          if (typeof alias !== "string") continue;
+          const aliasKey = alias.trim().toLowerCase();
+          if (aliasKey && !map[aliasKey]) {
+            map[aliasKey] = canonical;
+          }
+        }
+      }
+    } catch {
+      // Ignore malformed registry here; validator enforces it in content/
+    }
+  }
+
   return map;
 }
 

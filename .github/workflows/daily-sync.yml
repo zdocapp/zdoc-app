@@ -71,19 +71,21 @@ jobs:
           set +e
           OUT=$(node "${ARGS[@]}")
           set -e
-          COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0));' "$OUT")
+          COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0)+(s.RENAMED||0));' "$OUT")
+          TRANSLATE_COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0));' "$OUT")
           ERRS=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.summary||{}).ERROR||0);' "$OUT")
           RUN_TRENDING="true"
           if [ "$INPUT_SKIP_TRENDING" = "true" ] || [ -n "$INPUT_REPO" ]; then
             RUN_TRENDING="false"
           fi
           echo "actionable=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "translate_count=$TRANSLATE_COUNT" >> "$GITHUB_OUTPUT"
           echo "errors=$ERRS" >> "$GITHUB_OUTPUT"
           echo "run_trending=$RUN_TRENDING" >> "$GITHUB_OUTPUT"
-          echo "Found $COUNT actionable repo(s), $ERRS check error(s), run_trending=$RUN_TRENDING."
+          echo "Found $COUNT actionable repo(s) ($TRANSLATE_COUNT need translation), $ERRS check error(s), run_trending=$RUN_TRENDING."
 
       - name: Install Gemini CLI
-        if: (steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.run_trending == 'true') && inputs.dry_run != true
+        if: (steps.precheck.outputs.translate_count != '0' || steps.precheck.outputs.run_trending == 'true') && inputs.dry_run != true
         run: npm install -g @google/gemini-cli
 
       - name: Configure Git identity

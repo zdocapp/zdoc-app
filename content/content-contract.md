@@ -77,6 +77,7 @@ zdoc-content/
 | `repos[].featured` | `boolean` | 是 | 是否展示在首页「推荐项目」列表 |
 | `repos[].has_zdoc_link` | `boolean` | 是 | 是否已嵌入 zdoc 外链（用于决定中文页是否展示赞助商横幅等运营策略） |
 | `repos[].preserve_terms` | `string[]` | 是 | 翻译时强制保留不翻译的专有名词列表（默认 `[]`） |
+| `repos[].aliases` | `string[]` | 否 | 历史仓库名/旧组织名列表（如 `["old-org/old-repo"]`）；由 `check-updates.mjs` 在探测到上游改名/迁组时自动写入，构建期并入 `repo-case-map.json` 自动触发 301 重定向 |
 | `repos[].target_langs` | `string[]` | 否 | 可选覆盖项；缺省时默认覆盖 `supported_langs` 中除 `source.lang` 外的全部语种 |
 
 > **排序约定**：`repos` 数组的先后顺序即首页「推荐项目（`featured: true`）」的展示顺序（按收录时间依次向下排）。**后续新增收录仓库必须追加到 `repos` 数组末尾**，不要插在中间或按星标/字母顺序重排。

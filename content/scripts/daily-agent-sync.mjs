@@ -67,13 +67,20 @@ function run(cmd, cmdArgs, options = {}) {
   });
 }
 
-function rollbackRepo(slug) {
-  const relDir = `content/repos/${slug}`;
-  run("git", ["checkout", "--", relDir]);
-  run("git", ["clean", "-fd", relDir]);
+function rollbackRepo(oldSlug, newSlug = oldSlug, touchedRegistry = false) {
+  if (touchedRegistry) {
+    run("git", ["checkout", "--", "content/registry.json"]);
+  }
+  const slugs = [...new Set([oldSlug, newSlug].filter(Boolean))];
+  for (const slug of slugs) {
+    const relDir = `content/repos/${slug}`;
+    run("git", ["checkout", "--", relDir]);
+    run("git", ["clean", "-fd", relDir]);
+  }
 }
 
-function revertStrayChangesOutside(allowedPrefix) {
+function revertStrayChangesOutside(allowedPrefixes) {
+  const prefixes = Array.isArray(allowedPrefixes) ? allowedPrefixes : [allowedPrefixes];
   const st = run("git", ["status", "--porcelain"]);
   if (st.status !== 0 || !st.stdout) return [];
   const reverted = [];
@@ -81,7 +88,7 @@ function revertStrayChangesOutside(allowedPrefix) {
     if (!rawLine.trim()) continue;
     const filePath = rawLine.slice(3).trim().replace(/^"|"$/g, "");
     if (!filePath || filePath.startsWith(".tmp/")) continue;
-    if (!filePath.startsWith(allowedPrefix)) {
+    if (!prefixes.some((p) => filePath === p || filePath.startsWith(p))) {
       reverted.push(filePath);
       const tracked = run("git", ["ls-files", "--error-unmatch", filePath]).status === 0;
       if (tracked) {
@@ -94,8 +101,8 @@ function revertStrayChangesOutside(allowedPrefix) {
   return reverted;
 }
 
-function buildAgentPrompt(item, diffStat) {
-  const slug = item.repo;
+function buildAgentPrompt(item, diffStat, effectiveSlug = item.repo) {
+  const slug = effectiveSlug;
   const relDir = `content/repos/${slug}`;
   const isOutdated = item.status === "OUTDATED";
   const targetLangs = [...new Set([...(item.missing_langs || []), ...(item.stale_langs || [])])].sort();
@@ -111,10 +118,14 @@ function buildAgentPrompt(item, diffStat) {
   ];
 
   if (isOutdated) {
+    const diffCmd =
+      item.renamed_from && item.renamed_from !== slug
+        ? `git diff HEAD:content/repos/${item.renamed_from}/source/README.md ${relDir}/source/README.md`
+        : `git diff ${relDir}/source/README.md`;
     lines.push(
       "",
       `任务类型：增量更新（需要更新语种：${targetLangs.join(", ")}）。`,
-      `- 请先运行 \`git diff ${relDir}/source/README.md\` 查看本次上游变更内容。`,
+      `- 请先运行 \`${diffCmd}\` 查看本次上游变更内容。`,
       diffStat ? `- 本次原文变更统计：\n${diffStat}` : "",
       "- 优先对每个目标语种译文做精准增量修改，保留未改动段落的既有译文；若上游重写比例超过 60%，则重新完整翻译。"
     );
@@ -213,12 +224,13 @@ function main() {
     }
   }
 
+  const pureRenames = results.filter((r) => r.status === "RENAMED");
   const actionable = results.filter((r) => ["NEW", "OUTDATED", "INCOMPLETE"].includes(r.status));
   console.log(
-    `[daily-sync] Checked ${results.length} repo(s): ${actionable.length} actionable, ${report.failed.length} check error(s).`
+    `[daily-sync] Checked ${results.length} repo(s): ${pureRenames.length} pure rename(s), ${actionable.length} translation update(s), ${report.failed.length} check error(s).`
   );
 
-  if (actionable.length === 0) {
+  if (pureRenames.length === 0 && actionable.length === 0) {
     writeReport(args.reportPath, report);
     appendStepSummary(report);
     console.log("[daily-sync] All repositories are up to date.");
@@ -237,12 +249,78 @@ function main() {
   const batch = actionable.slice(0, args.maxRepos);
 
   if (args.dryRun) {
+    for (const item of pureRenames) {
+      console.log(`[dry-run] Would migrate renamed repo ${item.repo} -> ${item.renamed_to}`);
+      report.skipped.push({ repo: item.repo, reason: `dry-run (RENAMED -> ${item.renamed_to})` });
+    }
     for (const item of batch) {
-      console.log(`[dry-run] Would sync ${item.repo} (${item.status})`);
-      report.skipped.push({ repo: item.repo, reason: `dry-run (${item.status})` });
+      const renameNote = item.renamed_to ? `, renamed -> ${item.renamed_to}` : "";
+      console.log(`[dry-run] Would sync ${item.repo} (${item.status}${renameNote})`);
+      report.skipped.push({ repo: item.repo, reason: `dry-run (${item.status}${renameNote})` });
     }
     writeReport(args.reportPath, report);
     appendStepSummary(report);
+    return;
+  }
+
+  // 2a. Process pure renames deterministically (0 LLM tokens, no size cap)
+  for (const item of pureRenames) {
+    const oldSlug = item.repo;
+    let newSlug = item.renamed_to || oldSlug;
+    console.log(`\n[daily-sync] === Migrating renamed repo ${oldSlug} -> ${newSlug} ===`);
+
+    const syncRes = run(process.execPath, [CHECK_SCRIPT, "--repo", oldSlug, "--sync-source", "--json"]);
+    if (syncRes.status !== 0) {
+      rollbackRepo(oldSlug, newSlug, true);
+      report.failed.push({
+        repo: oldSlug,
+        reason: `rename sync failed: ${(syncRes.stderr || syncRes.stdout || "").trim().slice(0, 200)}`,
+      });
+      continue;
+    }
+
+    try {
+      const syncJson = JSON.parse(syncRes.stdout);
+      const syncedItem = syncJson.results?.[0];
+      if (syncedItem?.renamed_to) newSlug = syncedItem.renamed_to;
+    } catch {
+      // Fallback to pre-detected newSlug
+    }
+
+    const valRes = run(process.execPath, [VALIDATE_SCRIPT, "--repo", newSlug, "--strict"]);
+    if (valRes.status !== 0) {
+      rollbackRepo(oldSlug, newSlug, true);
+      report.failed.push({
+        repo: newSlug,
+        reason: `rename validate --strict failed: ${(valRes.stdout || valRes.stderr || "").trim().slice(0, 240)}`,
+      });
+      continue;
+    }
+
+    const addPaths = ["content/registry.json", `content/repos/${oldSlug}`, `content/repos/${newSlug}`];
+    const addRes = run("git", ["add", "-A", "--", ...new Set(addPaths)]);
+    const commitRes = run("git", ["commit", "-m", `chore(content): migrate ${oldSlug} -> ${newSlug}`]);
+    if (addRes.status !== 0 || commitRes.status !== 0) {
+      rollbackRepo(oldSlug, newSlug, true);
+      report.failed.push({
+        repo: newSlug,
+        reason: `rename git commit failed: ${(commitRes.stderr || commitRes.stdout || "").trim().slice(0, 200)}`,
+      });
+      continue;
+    }
+
+    const hash = run("git", ["rev-parse", "--short", "HEAD"]).stdout.trim();
+    console.log(`[daily-sync] SUCCESS migrated ${oldSlug} -> ${newSlug} (commit ${hash})`);
+    report.updated.push({ repo: newSlug, status: "RENAMED", commit: hash });
+  }
+
+  if (batch.length === 0) {
+    report.finished_at = new Date().toISOString();
+    writeReport(args.reportPath, report);
+    appendStepSummary(report);
+    console.log(
+      `\n[daily-sync] Done: ${report.updated.length} updated, ${report.skipped.length} skipped, ${report.failed.length} failed.`
+    );
     return;
   }
 
@@ -251,35 +329,49 @@ function main() {
     process.exit(1);
   }
 
-  // 2. Process each repo in isolation
+  // 2b. Process each translation repo in isolation
   for (const item of batch) {
-    const slug = item.repo;
-    const relDir = `content/repos/${slug}`;
-    const srcPath = path.join(REPO_ROOT, relDir, "source", "README.md");
+    const oldSlug = item.repo;
+    let newSlug = item.renamed_to || oldSlug;
+    let isRenamed = Boolean(item.renamed_to && item.renamed_to !== oldSlug);
 
-    console.log(`\n[daily-sync] === Processing ${slug} (${item.status}) ===`);
+    console.log(`\n[daily-sync] === Processing ${oldSlug} (${item.status}${isRenamed ? ` + RENAMED -> ${newSlug}` : ""}) ===`);
 
-    // 2a. Sync upstream source
-    const syncRes = run(process.execPath, [CHECK_SCRIPT, "--repo", slug, "--sync-source"]);
+    // Sync upstream source (also applies directory & registry migration if renamed)
+    const syncRes = run(process.execPath, [CHECK_SCRIPT, "--repo", oldSlug, "--sync-source", "--json"]);
     if (syncRes.status !== 0) {
-      rollbackRepo(slug);
+      rollbackRepo(oldSlug, newSlug, isRenamed);
       report.failed.push({
-        repo: slug,
+        repo: oldSlug,
         reason: `source sync failed: ${(syncRes.stderr || syncRes.stdout || "").trim().slice(0, 200)}`,
       });
       continue;
     }
 
-    // 2b. Size guard
+    try {
+      const syncJson = JSON.parse(syncRes.stdout);
+      const syncedItem = syncJson.results?.[0];
+      if (syncedItem?.renamed_to) {
+        newSlug = syncedItem.renamed_to;
+        isRenamed = newSlug !== oldSlug;
+      }
+    } catch {
+      // Fallback to pre-detected newSlug
+    }
+
+    const relDir = `content/repos/${newSlug}`;
+    const srcPath = path.join(REPO_ROOT, relDir, "source", "README.md");
+
+    // Size guard
     if (fs.existsSync(srcPath)) {
       const bytes = fs.statSync(srcPath).size;
       if (bytes > args.maxBytes) {
         const kb = (bytes / 1024).toFixed(1);
         const limitKb = (args.maxBytes / 1024).toFixed(0);
-        console.log(`[daily-sync] Skipping ${slug}: source/README.md is ${kb} KB (> ${limitKb} KB limit).`);
-        rollbackRepo(slug);
+        console.log(`[daily-sync] Skipping ${newSlug}: source/README.md is ${kb} KB (> ${limitKb} KB limit).`);
+        rollbackRepo(oldSlug, newSlug, isRenamed);
         report.skipped.push({
-          repo: slug,
+          repo: newSlug,
           reason: `README size ${kb} KB exceeds auto-sync limit (${limitKb} KB); recommend manual Agent sync`,
         });
         continue;
@@ -287,37 +379,45 @@ function main() {
     }
 
     const diffStat =
-      item.status === "OUTDATED" ? run("git", ["diff", "--stat", `${relDir}/source/README.md`]).stdout.trim() : "";
+      item.status === "OUTDATED"
+        ? (isRenamed
+            ? run("git", ["diff", "--stat", `HEAD:content/repos/${oldSlug}/source/README.md`, `${relDir}/source/README.md`])
+            : run("git", ["diff", "--stat", `${relDir}/source/README.md`])
+          ).stdout.trim()
+        : "";
 
-    // 2c. Invoke Gemini CLI in headless mode
-    const prompt = buildAgentPrompt(item, diffStat);
+    // Invoke Gemini CLI in headless mode
+    const prompt = buildAgentPrompt(item, diffStat, newSlug);
     const geminiArgs = ["-p", prompt, "--yolo"];
     if (args.model) geminiArgs.unshift("-m", args.model);
 
-    console.log(`[daily-sync] Launching Gemini CLI for ${slug}${args.model ? ` (model=${args.model})` : ""}...`);
+    console.log(`[daily-sync] Launching Gemini CLI for ${newSlug}${args.model ? ` (model=${args.model})` : ""}...`);
     const agentRes = run("gemini", geminiArgs, {
       timeout: args.timeoutMs,
       env: { ...process.env, GEMINI_CLI_TRUST_WORKSPACE: "true" },
     });
 
-    // Revert any stray files touched outside this repo directory
-    const reverted = revertStrayChangesOutside(`${relDir}/`);
+    // Revert any stray files touched outside this repo directory (allow registry/old dir when renamed)
+    const allowedPrefixes = isRenamed
+      ? ["content/registry.json", `content/repos/${oldSlug}/`, `${relDir}/`]
+      : [`${relDir}/`];
+    const reverted = revertStrayChangesOutside(allowedPrefixes);
     if (reverted.length > 0) {
       console.warn(`[daily-sync] Reverted stray edits outside ${relDir}: ${reverted.join(", ")}`);
     }
 
     if (agentRes.error) {
-      rollbackRepo(slug);
-      report.failed.push({ repo: slug, reason: `gemini CLI error: ${agentRes.error.message}` });
+      rollbackRepo(oldSlug, newSlug, isRenamed);
+      report.failed.push({ repo: newSlug, reason: `gemini CLI error: ${agentRes.error.message}` });
       continue;
     }
 
     if (agentRes.status !== 0) {
       const combined = `${agentRes.stderr || ""}\n${agentRes.stdout || ""}`;
       const isPolicy = /POLICY_DECISION_DENY|safety|blocked/i.test(combined);
-      rollbackRepo(slug);
+      rollbackRepo(oldSlug, newSlug, isRenamed);
       report.failed.push({
-        repo: slug,
+        repo: newSlug,
         reason: isPolicy
           ? "Gemini policy/safety refusal (use Doubao/Codex manual fallback)"
           : `gemini CLI exited ${agentRes.status}: ${combined.trim().slice(-240)}`,
@@ -325,36 +425,41 @@ function main() {
       continue;
     }
 
-    // 2d. Strict validation gate (0 errors, 0 warnings)
-    const valRes = run(process.execPath, [VALIDATE_SCRIPT, "--repo", slug, "--strict"]);
+    // Strict validation gate (0 errors, 0 warnings)
+    const valRes = run(process.execPath, [VALIDATE_SCRIPT, "--repo", newSlug, "--strict"]);
     if (valRes.status !== 0) {
-      rollbackRepo(slug);
+      rollbackRepo(oldSlug, newSlug, isRenamed);
       report.failed.push({
-        repo: slug,
+        repo: newSlug,
         reason: `validate --strict failed: ${(valRes.stdout || valRes.stderr || "").trim().slice(0, 240)}`,
       });
       continue;
     }
 
-    // 2e. Commit single repo
-    const addRes = run("git", ["add", relDir]);
+    // Commit single repo (include registry & old path removal if renamed)
+    const addPaths = isRenamed
+      ? ["content/registry.json", `content/repos/${oldSlug}`, relDir]
+      : [relDir];
+    const addRes = run("git", ["add", "-A", "--", ...new Set(addPaths)]);
     const commitMsg =
       item.status === "NEW"
-        ? `translation(${slug}): initial 8 languages`
-        : `translation(${slug}): sync README update`;
+        ? `translation(${newSlug}): initial 8 languages`
+        : isRenamed
+          ? `translation(${newSlug}): migrate from ${oldSlug} and sync README update`
+          : `translation(${newSlug}): sync README update`;
     const commitRes = run("git", ["commit", "-m", commitMsg]);
     if (addRes.status !== 0 || commitRes.status !== 0) {
-      rollbackRepo(slug);
+      rollbackRepo(oldSlug, newSlug, isRenamed);
       report.failed.push({
-        repo: slug,
+        repo: newSlug,
         reason: `git commit failed: ${(commitRes.stderr || commitRes.stdout || "").trim().slice(0, 200)}`,
       });
       continue;
     }
 
     const hash = run("git", ["rev-parse", "--short", "HEAD"]).stdout.trim();
-    console.log(`[daily-sync] SUCCESS ${slug} -> commit ${hash}`);
-    report.updated.push({ repo: slug, status: item.status, commit: hash });
+    console.log(`[daily-sync] SUCCESS ${newSlug} -> commit ${hash}`);
+    report.updated.push({ repo: newSlug, status: isRenamed ? `${item.status}+RENAMED` : item.status, commit: hash });
   }
 
   report.finished_at = new Date().toISOString();

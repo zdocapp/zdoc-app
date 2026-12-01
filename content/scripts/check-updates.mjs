@@ -132,8 +132,135 @@ function getExpectedTargetLangs(entry, supportedLangs, sourceLang) {
   return base.filter((l) => l !== sourceLang).sort();
 }
 
-async function processRepo(entry, supportedLangs, syncSource) {
+function extractCanonicalSlugFromReadme(readmeInfo) {
+  const apiUrl = typeof readmeInfo?.url === "string" ? readmeInfo.url : "";
+  const apiMatch = apiUrl.match(/^https:\/\/api\.github\.com\/repos\/([^/]+)\/([^/]+)\/contents\//);
+  if (apiMatch) {
+    return { owner: decodeURIComponent(apiMatch[1]), repo: decodeURIComponent(apiMatch[2]) };
+  }
+  const htmlUrl = typeof readmeInfo?.html_url === "string" ? readmeInfo.html_url : "";
+  const htmlMatch = htmlUrl.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/blob\//);
+  if (htmlMatch) {
+    return { owner: decodeURIComponent(htmlMatch[1]), repo: decodeURIComponent(htmlMatch[2]) };
+  }
+  return null;
+}
+
+function moveRepoDirectory(oldDir, newDir) {
+  if (!fs.existsSync(oldDir) || oldDir === newDir) return;
+  const oldOwnerDir = path.dirname(oldDir);
+  const newOwnerDir = path.dirname(newDir);
+
+  if (oldDir.toLowerCase() === newDir.toLowerCase()) {
+    // Safe two-step rename on case-insensitive filesystems (macOS/Windows)
+    const tmpDir = `${oldDir}.__rename_tmp_${Date.now()}`;
+    fs.renameSync(oldDir, tmpDir);
+    fs.mkdirSync(newOwnerDir, { recursive: true });
+    fs.renameSync(tmpDir, newDir);
+  } else {
+    if (fs.existsSync(newDir)) {
+      throw new Error(`Cannot migrate directory: target already exists at ${newDir}`);
+    }
+    fs.mkdirSync(newOwnerDir, { recursive: true });
+    fs.renameSync(oldDir, newDir);
+  }
+
+  // Remove old owner directory only if it is now completely empty
+  if (oldOwnerDir !== newOwnerDir && fs.existsSync(oldOwnerDir)) {
+    try {
+      if (fs.readdirSync(oldOwnerDir).length === 0) {
+        fs.rmdirSync(oldOwnerDir);
+      }
+    } catch {
+      // Non-fatal cleanup failure
+    }
+  }
+}
+
+function formatRegistry(registry) {
+  const repoLines = (registry.repos || []).map((entry) => {
+    const ordered = {
+      owner: entry.owner,
+      repo: entry.repo,
+      enabled: entry.enabled,
+      featured: entry.featured,
+      has_zdoc_link: entry.has_zdoc_link,
+      preserve_terms: entry.preserve_terms || [],
+    };
+    if (Array.isArray(entry.aliases) && entry.aliases.length > 0) {
+      ordered.aliases = entry.aliases;
+    }
+    if (Array.isArray(entry.target_langs) && entry.target_langs.length > 0) {
+      ordered.target_langs = entry.target_langs;
+    }
+    // Preserve any additional custom fields if present
+    for (const [k, v] of Object.entries(entry)) {
+      if (!(k in ordered)) ordered[k] = v;
+    }
+    const pairs = Object.entries(ordered).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`);
+    return `    { ${pairs.join(", ")} }`;
+  });
+
+  return [
+    "{",
+    `  "schema_version": ${JSON.stringify(registry.schema_version ?? 1)},`,
+    `  "supported_langs": ${JSON.stringify(registry.supported_langs || ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"])},`,
+    '  "repos": [',
+    repoLines.join(",\n"),
+    "  ]",
+    "}",
+    "",
+  ].join("\n");
+}
+
+function applyRegistryRenames(registry, renames) {
+  if (renames.length === 0) return false;
+  let changed = false;
+
+  for (const r of renames) {
+    const entry = (registry.repos || []).find(
+      (item) => item.owner === r.oldOwner && item.repo === r.oldRepo
+    );
+    if (!entry) continue;
+
+    const oldSlug = `${r.oldOwner}/${r.oldRepo}`;
+    const newSlug = `${r.newOwner}/${r.newRepo}`;
+    entry.owner = r.newOwner;
+    entry.repo = r.newRepo;
+
+    const existingAliases = Array.isArray(entry.aliases) ? entry.aliases : [];
+    const seen = new Set([newSlug.toLowerCase()]);
+    const nextAliases = [];
+
+    for (const alias of existingAliases) {
+      const key = String(alias).toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        nextAliases.push(alias);
+      }
+    }
+    if (!seen.has(oldSlug.toLowerCase())) {
+      seen.add(oldSlug.toLowerCase());
+      nextAliases.push(oldSlug);
+    }
+
+    if (nextAliases.length > 0) {
+      entry.aliases = nextAliases;
+    } else {
+      delete entry.aliases;
+    }
+    changed = true;
+  }
+
+  if (changed) {
+    fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
+  }
+  return changed;
+}
+
+async function processRepo(entry, supportedLangs, syncSource, pendingRenames) {
   const { owner, repo } = entry;
+  const oldSlug = `${owner}/${repo}`;
   const repoDir = path.join(REPOS_DIR, owner, repo);
   const metaPath = path.join(repoDir, "meta.json");
   const sourcePath = path.join(repoDir, "source", "README.md");
@@ -143,11 +270,14 @@ async function processRepo(entry, supportedLangs, syncSource) {
   const hasLocalSource = fs.existsSync(sourcePath);
 
   try {
-    // Step 1: Always start with a single lightweight /readme request to compare SHA
+    // Step 1: Always start with a single lightweight /readme request to compare SHA & detect renames
     const readmeInfo = await ghFetch(`/repos/${owner}/${repo}/readme`);
     const remoteSha = readmeInfo.sha;
     const remotePath = readmeInfo.path || "README.md";
     const readmeRaw = Buffer.from(readmeInfo.content || "", "base64").toString("utf8");
+
+    const detected = extractCanonicalSlugFromReadme(readmeInfo);
+    const isRenamed = Boolean(detected && (detected.owner !== owner || detected.repo !== repo));
 
     const sourceLang = localMeta?.source?.lang || guessSourceLang(readmeRaw);
     const expectedLangs = getExpectedTargetLangs(entry, supportedLangs, sourceLang);
@@ -172,9 +302,14 @@ async function processRepo(entry, supportedLangs, syncSource) {
       status = "OUTDATED";
     } else if (missingLangs.length > 0 || staleLangs.length > 0) {
       status = "INCOMPLETE";
+    } else if (isRenamed) {
+      status = "RENAMED";
     }
 
-    // Step 2: Only fetch /repos and /commits when actually syncing a NEW or OUTDATED repo
+    let finalOwner = isRenamed ? detected.owner : owner;
+    let finalRepo = isRenamed ? detected.repo : repo;
+
+    // Step 2: Only fetch /repos and /commits when actually syncing a NEW, OUTDATED, or RENAMED repo
     let synced = false;
     if (syncSource && status !== "UP_TO_DATE") {
       let defaultBranch = localMeta?.default_branch || "main";
@@ -183,36 +318,56 @@ async function processRepo(entry, supportedLangs, syncSource) {
       let repoDescription = localMeta?.descriptions?.[sourceLang] ?? "";
       let committedAt = localMeta?.source?.committed_at || new Date().toISOString();
 
-      if (status === "NEW" || status === "OUTDATED") {
+      if (status === "NEW" || status === "OUTDATED" || isRenamed) {
         const repoInfo = await ghFetch(`/repos/${owner}/${repo}`);
+        if (isRenamed) {
+          finalOwner = repoInfo.owner?.login || finalOwner;
+          finalRepo = repoInfo.name || finalRepo;
+        }
         defaultBranch = repoInfo.default_branch || defaultBranch;
         stargazersCount = repoInfo.stargazers_count ?? stargazersCount;
         topics = Array.isArray(repoInfo.topics) ? repoInfo.topics : topics;
-        repoDescription = repoInfo.description ?? "";
-        committedAt = repoInfo.pushed_at || committedAt;
+        if (status === "NEW" || status === "OUTDATED") {
+          repoDescription = repoInfo.description ?? "";
+          committedAt = repoInfo.pushed_at || committedAt;
 
-        try {
-          const commits = await ghFetch(
-            `/repos/${owner}/${repo}/commits?path=${encodeURIComponent(remotePath)}&sha=${encodeURIComponent(defaultBranch)}&per_page=1`
-          );
-          const ts = commits?.[0]?.commit?.committer?.date || commits?.[0]?.commit?.author?.date;
-          if (ts) committedAt = ts;
-        } catch {
-          // Non-fatal: fallback to pushed_at
+          try {
+            const commits = await ghFetch(
+              `/repos/${finalOwner}/${finalRepo}/commits?path=${encodeURIComponent(remotePath)}&sha=${encodeURIComponent(defaultBranch)}&per_page=1`
+            );
+            const ts = commits?.[0]?.commit?.committer?.date || commits?.[0]?.commit?.author?.date;
+            if (ts) committedAt = ts;
+          } catch {
+            // Non-fatal: fallback to pushed_at
+          }
         }
       }
 
-      fs.mkdirSync(path.dirname(sourcePath), { recursive: true });
-      fs.mkdirSync(translationsDir, { recursive: true });
-      fs.writeFileSync(sourcePath, readmeRaw, "utf8");
+      const targetRepoDir = path.join(REPOS_DIR, finalOwner, finalRepo);
+      const targetMetaPath = path.join(targetRepoDir, "meta.json");
+      const targetSourcePath = path.join(targetRepoDir, "source", "README.md");
+      const targetTranslationsDir = path.join(targetRepoDir, "translations");
+
+      if (isRenamed && (finalOwner !== owner || finalRepo !== repo)) {
+        moveRepoDirectory(repoDir, targetRepoDir);
+        pendingRenames.push({ oldOwner: owner, oldRepo: repo, newOwner: finalOwner, newRepo: finalRepo });
+      }
+
+      fs.mkdirSync(path.dirname(targetSourcePath), { recursive: true });
+      fs.mkdirSync(targetTranslationsDir, { recursive: true });
+      if (status !== "RENAMED" || !fs.existsSync(targetSourcePath)) {
+        fs.writeFileSync(targetSourcePath, readmeRaw, "utf8");
+      }
 
       const existingDescriptions = localMeta?.descriptions && typeof localMeta.descriptions === "object" ? { ...localMeta.descriptions } : {};
-      existingDescriptions[sourceLang] = repoDescription;
+      if (status === "NEW" || status === "OUTDATED" || typeof existingDescriptions[sourceLang] !== "string") {
+        existingDescriptions[sourceLang] = repoDescription;
+      }
 
       const nextMeta = {
         schema_version: 1,
-        owner,
-        repo,
+        owner: finalOwner,
+        repo: finalRepo,
         default_branch: defaultBranch,
         stargazers_count: stargazersCount,
         topics,
@@ -228,12 +383,13 @@ async function processRepo(entry, supportedLangs, syncSource) {
         translations: localMeta?.translations && typeof localMeta.translations === "object" ? localMeta.translations : {},
       };
 
-      fs.writeFileSync(metaPath, JSON.stringify(nextMeta, null, 2) + "\n", "utf8");
+      fs.writeFileSync(targetMetaPath, JSON.stringify(nextMeta, null, 2) + "\n", "utf8");
       synced = true;
     }
 
-    return {
-      repo: `${owner}/${repo}`,
+    const finalSlug = `${finalOwner}/${finalRepo}`;
+    const result = {
+      repo: synced && isRenamed ? finalSlug : oldSlug,
       status,
       source_lang: sourceLang,
       source_lang_guessed: !localMeta?.source?.lang,
@@ -243,9 +399,14 @@ async function processRepo(entry, supportedLangs, syncSource) {
       stale_langs: staleLangs,
       synced,
     };
+    if (isRenamed) {
+      result.renamed_from = oldSlug;
+      result.renamed_to = finalSlug;
+    }
+    return result;
   } catch (error) {
     return {
-      repo: `${owner}/${repo}`,
+      repo: oldSlug,
       status: "ERROR",
       error: error.message,
       http_status: error.status || null,
@@ -293,20 +454,28 @@ async function main() {
     console.warn("[warn] No GITHUB_TOKEN or gh auth token detected; using unauthenticated GitHub API (60 req/hr limit).\n");
   }
 
-  const results = await runPool(entries, args.concurrency, (entry) => processRepo(entry, supportedLangs, args.syncSource));
+  const pendingRenames = [];
+  const results = await runPool(entries, args.concurrency, (entry) =>
+    processRepo(entry, supportedLangs, args.syncSource, pendingRenames)
+  );
 
-  const counts = { NEW: 0, OUTDATED: 0, INCOMPLETE: 0, UP_TO_DATE: 0, ERROR: 0 };
+  let registryUpdated = false;
+  if (args.syncSource && pendingRenames.length > 0) {
+    registryUpdated = applyRegistryRenames(registry, pendingRenames);
+  }
+
+  const counts = { NEW: 0, OUTDATED: 0, INCOMPLETE: 0, RENAMED: 0, UP_TO_DATE: 0, ERROR: 0 };
   for (const r of results) counts[r.status] = (counts[r.status] || 0) + 1;
 
   if (args.json) {
-    process.stdout.write(`${JSON.stringify({ summary: counts, results }, null, 2)}\n`);
+    process.stdout.write(`${JSON.stringify({ summary: counts, registry_updated: registryUpdated, results }, null, 2)}\n`);
     if (counts.ERROR > 0) process.exitCode = 1;
     return;
   }
 
   console.log("=== zdoc-content Update Check ===");
   console.log(
-    `Checked: ${results.length} | NEW: ${counts.NEW} | OUTDATED: ${counts.OUTDATED} | INCOMPLETE: ${counts.INCOMPLETE} | UP_TO_DATE: ${counts.UP_TO_DATE} | ERROR: ${counts.ERROR}\n`
+    `Checked: ${results.length} | NEW: ${counts.NEW} | OUTDATED: ${counts.OUTDATED} | INCOMPLETE: ${counts.INCOMPLETE} | RENAMED: ${counts.RENAMED} | UP_TO_DATE: ${counts.UP_TO_DATE} | ERROR: ${counts.ERROR}\n`
   );
 
   for (const r of results) {
@@ -316,6 +485,7 @@ async function main() {
       continue;
     }
     const details = [];
+    if (r.renamed_from && r.renamed_to) details.push(`renamed=${r.renamed_from}->${r.renamed_to}`);
     details.push(`src=${r.source_lang}${r.source_lang_guessed ? "(guessed)" : ""}`);
     if (r.missing_langs.length > 0) details.push(`missing=[${r.missing_langs.join(",")}]`);
     if (r.stale_langs.length > 0) details.push(`stale=[${r.stale_langs.join(",")}]`);
@@ -323,7 +493,11 @@ async function main() {
     console.log(`[${r.status.padEnd(10)}] ${r.repo} | ${details.join(" | ")}`);
   }
 
-  if (counts.NEW + counts.OUTDATED + counts.INCOMPLETE === 0 && counts.ERROR === 0) {
+  if (registryUpdated) {
+    console.log(`\nUpdated content/registry.json for ${pendingRenames.length} renamed repo(s).`);
+  }
+
+  if (counts.NEW + counts.OUTDATED + counts.INCOMPLETE + counts.RENAMED === 0 && counts.ERROR === 0) {
     console.log("All checked repositories are up to date.");
   }
 

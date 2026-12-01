@@ -315,10 +315,37 @@ function main() {
   }
 
   const registryMap = new Map();
+  const aliasMap = new Map();
   for (const r of registry.repos || []) {
-    const key = `${r.owner}/${r.repo}`.toLowerCase();
-    if (registryMap.has(key)) errors.push(`registry.json: duplicate repo ${r.owner}/${r.repo}`);
+    const slug = `${r.owner}/${r.repo}`;
+    const key = slug.toLowerCase();
+    if (registryMap.has(key)) errors.push(`registry.json: duplicate repo ${slug}`);
     registryMap.set(key, r);
+  }
+  for (const r of registry.repos || []) {
+    if (r.aliases === undefined) continue;
+    const slug = `${r.owner}/${r.repo}`;
+    const canonicalKey = slug.toLowerCase();
+    if (!Array.isArray(r.aliases)) {
+      errors.push(`registry.json: ${slug} aliases must be an array of "owner/repo" strings`);
+      continue;
+    }
+    for (const rawAlias of r.aliases) {
+      if (typeof rawAlias !== "string" || !/^[^/\s]+\/[^/\s]+$/.test(rawAlias)) {
+        errors.push(`registry.json: ${slug} has invalid alias "${rawAlias}"`);
+        continue;
+      }
+      const aliasKey = rawAlias.toLowerCase();
+      if (aliasKey === canonicalKey) {
+        errors.push(`registry.json: ${slug} alias "${rawAlias}" duplicates its own canonical name`);
+      } else if (registryMap.has(aliasKey)) {
+        errors.push(`registry.json: ${slug} alias "${rawAlias}" collides with an existing repo`);
+      } else if (aliasMap.has(aliasKey)) {
+        errors.push(`registry.json: duplicate alias "${rawAlias}" (also declared on ${aliasMap.get(aliasKey)})`);
+      } else {
+        aliasMap.set(aliasKey, slug);
+      }
+    }
   }
 
   let targets = [];
