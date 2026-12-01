@@ -44,6 +44,7 @@
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "翻訳はREADMEの最新コミットと同期されています。",
     "Is latest": "最新版",
+    "Update pending": "新しいコミットあり・毎日自動同期",
     "The system will automatically sync once every 24 hours": "システムは毎日1回自動的に同期されます",
     "The system will automatically sync once every week": "システムは毎週1回自動的に同期されます",
     "New commit": "新しいコミットがあります。同期するにはクリックしてください",

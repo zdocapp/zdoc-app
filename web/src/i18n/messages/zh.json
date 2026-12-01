@@ -51,6 +51,7 @@
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "当前翻译已与最新提交保持同步",
     "Is latest": "已是最新",
+    "Update pending": "上游有新提交 · 每日自动同步",
     "The system will automatically sync once every 24 hours": "系统会每天自动同步一次",
     "The system will automatically sync once every week": "系统会每周自动同步一次",
     "New commit": "有新提交, 点击同步",

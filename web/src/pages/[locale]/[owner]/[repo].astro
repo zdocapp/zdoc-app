@@ -112,7 +112,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             }
           </div>
 
-          <div class="mt-2 flex flex-row justify-center gap-2 text-xs text-gray-400">
+          <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-400">
             {
               isOriginal ? (
                 <span>{t(locale, "VersionInfo.Commit at", { date: formatDate(source.committed_at, locale) })}</span>
@@ -120,18 +120,112 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
                 <span>{t(locale, "VersionInfo.Translated at", { date: formatDate(transMeta?.translated_at, locale) })}</span>
               )
             }
-            {
-              isLatest && (
-                <span
-                  class={isOriginal ? "cursor-auto" : "cursor-help"}
-                  title={isOriginal ? undefined : t(locale, "VersionInfo.The translation is in sync with the README's latest commit")}
-                >
-                  {t(locale, "VersionInfo.Is latest")}
-                </span>
-              )
-            }
+            <span>·</span>
+            <span
+              data-sync-status
+              data-owner={owner}
+              data-repo={repo}
+              data-branch={default_branch}
+              data-source-path={source.path}
+              data-committed-at={source.committed_at}
+              data-snapshot-synced={isLatest ? "1" : "0"}
+              data-label-latest={t(locale, "VersionInfo.Is latest")}
+              data-title-latest={t(locale, "VersionInfo.The translation is in sync with the README's latest commit")}
+              data-label-pending={t(locale, "VersionInfo.Update pending")}
+              data-title-pending={t(locale, "VersionInfo.The system will automatically sync once every 24 hours")}
+              title={t(locale, "VersionInfo.The system will automatically sync once every 24 hours")}
+            >
+              {t(locale, "VersionInfo.The system will automatically sync once every 24 hours")}
+            </span>
           </div>
         </div>
+
+        <script is:inline>
+          (function () {
+            const el = document.querySelector("[data-sync-status]");
+            if (!el) return;
+
+            const owner = el.getAttribute("data-owner") || "";
+            const repo = el.getAttribute("data-repo") || "";
+            const branch = el.getAttribute("data-branch") || "main";
+            const sourcePath = el.getAttribute("data-source-path") || "README.md";
+            const committedAt = el.getAttribute("data-committed-at") || "";
+            const snapshotSynced = el.getAttribute("data-snapshot-synced") === "1";
+
+            const labelLatest = el.getAttribute("data-label-latest") || "Is latest";
+            const titleLatest = el.getAttribute("data-title-latest") || "";
+            const labelPending = el.getAttribute("data-label-pending") || "New commit";
+            const titlePending = el.getAttribute("data-title-pending") || "";
+
+            const applyStatus = (status) => {
+              if (status === "latest") {
+                el.textContent = labelLatest;
+                el.setAttribute("title", titleLatest);
+                el.classList.add("cursor-help");
+              } else if (status === "outdated") {
+                el.textContent = labelPending;
+                el.setAttribute("title", titlePending);
+                el.classList.add("cursor-help", "text-amber-600", "dark:text-amber-400");
+              }
+            };
+
+            if (!snapshotSynced) {
+              applyStatus("outdated");
+              return;
+            }
+
+            const localTs = Date.parse(committedAt);
+            if (!owner || !repo || Number.isNaN(localTs)) return;
+
+            const cacheKey = `zdoc:freshness:${owner}/${repo}:${sourcePath}:${committedAt}`;
+            const TTL_MS = 10 * 60 * 1000;
+
+            try {
+              const raw = sessionStorage.getItem(cacheKey);
+              if (raw) {
+                const cached = JSON.parse(raw);
+                if (cached && typeof cached.status === "string" && Date.now() - cached.checkedAt < TTL_MS) {
+                  applyStatus(cached.status);
+                  return;
+                }
+              }
+            } catch {
+              // Ignore storage access failures
+            }
+
+            const apiUrl =
+              "https://api.github.com/repos/" +
+              encodeURIComponent(owner) +
+              "/" +
+              encodeURIComponent(repo) +
+              "/commits?path=" +
+              encodeURIComponent(sourcePath) +
+              "&sha=" +
+              encodeURIComponent(branch) +
+              "&per_page=1";
+
+            fetch(apiUrl, { headers: { Accept: "application/vnd.github+json" } })
+              .then((res) => (res.ok ? res.json() : null))
+              .then((commits) => {
+                if (!Array.isArray(commits) || !commits[0]) return;
+                const remoteDate = commits[0].commit?.committer?.date || commits[0].commit?.author?.date;
+                const remoteTs = Date.parse(remoteDate || "");
+                if (Number.isNaN(remoteTs)) return;
+
+                const status = remoteTs > localTs + 1000 ? "outdated" : "latest";
+                applyStatus(status);
+
+                try {
+                  sessionStorage.setItem(cacheKey, JSON.stringify({ status, checkedAt: Date.now() }));
+                } catch {
+                  // Ignore storage quota errors
+                }
+              })
+              .catch(() => {
+                // Silent fallback: keep default daily auto-sync text
+              });
+          })();
+        </script>
 
         <!-- Rendered Markdown -->
         <div class="py-6 md:py-8">

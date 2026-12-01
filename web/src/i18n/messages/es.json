@@ -44,6 +44,7 @@
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "La traducción está sincronizada con el último commit del README.",
     "Is latest": "Es la última",
+    "Update pending": "Nuevo commit · Sincronización diaria",
     "The system will automatically sync once every 24 hours": "El sistema se sincronizará automáticamente una vez al día",
     "The system will automatically sync once every week": "El sistema se sincronizará automáticamente una vez por semana",
     "New commit": "Nuevo commit, haz clic para sincronizar",

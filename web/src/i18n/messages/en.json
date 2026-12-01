@@ -49,6 +49,7 @@
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "The translation is in sync with the latest commit",
     "Is latest": "Is latest",
+    "Update pending": "New commit · Daily auto-sync",
     "The system will automatically sync once every 24 hours": "The system will automatically sync once every day",
     "The system will automatically sync once every week": "The system will automatically sync once every week",
     "New commit": "New commit available, click to sync",
