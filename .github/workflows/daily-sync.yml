@@ -43,12 +43,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
@@ -122,7 +122,7 @@ jobs:
 
       - name: Setup pnpm
         if: steps.sync.outputs.updated != '' && steps.sync.outputs.updated != '0'
-        uses: pnpm/action-setup@v4
+        uses: pnpm/action-setup@v6
         with:
           version: 9
 
@@ -140,7 +140,7 @@ jobs:
 
       - name: Open issue when any repo failed or was skipped
         if: steps.sync.outputs.attention != '' && steps.sync.outputs.attention != '0'
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require("node:fs");
