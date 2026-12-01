@@ -44,7 +44,25 @@
     "Translate for Free": "Translate for Free"
   },
   "UvCounter": {
-    "message": "Unique visitors today: {uv}"
+    "message": "Unique visitors today: {uv}",
+    "online": "{count} reading now",
+    "onlineShort": "{count} online",
+    "viewTrends": "View trends",
+    "modalTitle": "Reader Analytics",
+    "last7Days": "7D",
+    "last30Days": "30D",
+    "todayAllLangs": "Today (all langs)",
+    "periodVisitors": "{days}d Visitors",
+    "periodViews": "{days}d Views",
+    "topLanguage": "Top Language",
+    "dailyTrend": "Daily Trend by Language",
+    "allLanguages": "All",
+    "languageBreakdown": "Language Breakdown",
+    "visitorsUnit": "visitors",
+    "loading": "Loading analytics...",
+    "noData": "No analytics data yet",
+    "error": "Failed to load analytics",
+    "footnote": "UTC daily stats · Retained permanently (GitHub only keeps 14 days)"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "The translation is in sync with the latest commit",

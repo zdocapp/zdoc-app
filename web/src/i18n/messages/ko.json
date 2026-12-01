@@ -39,7 +39,25 @@
     "Translate for Free": "무료로 번역하기"
   },
   "UvCounter": {
-    "message": "오늘의 고유 방문자 수: {uv}"
+    "message": "오늘의 고유 방문자 수: {uv}",
+    "online": "{count}명 읽는 중",
+    "onlineShort": "{count}명 온라인",
+    "viewTrends": "다국어 추이 보기",
+    "modalTitle": "다국어 방문 통계",
+    "last7Days": "7일",
+    "last30Days": "30일",
+    "todayAllLangs": "오늘 (전체 언어)",
+    "periodVisitors": "{days}일 방문자",
+    "periodViews": "{days}일 조회수",
+    "topLanguage": "최다 언어",
+    "dailyTrend": "언어별 일일 방문 추이",
+    "allLanguages": "전체",
+    "languageBreakdown": "언어별 분포",
+    "visitorsUnit": "방문자",
+    "loading": "통계 불러오는 중...",
+    "noData": "아직 통계 데이터가 없습니다",
+    "error": "통계를 불러오지 못했습니다",
+    "footnote": "UTC 일별 집계 · 영구 보관 (GitHub는 14일만 보관)"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "이 번역은 README의 최신 커밋과 동기화되어 있습니다.",

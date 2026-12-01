@@ -39,7 +39,25 @@
     "Translate for Free": "Traduire gratuitement"
   },
   "UvCounter": {
-    "message": "Visiteurs uniques aujourd'hui : {uv}"
+    "message": "Visiteurs uniques aujourd'hui : {uv}",
+    "online": "{count} en lecture",
+    "onlineShort": "{count} en ligne",
+    "viewTrends": "Voir les tendances",
+    "modalTitle": "Statistiques de lecture",
+    "last7Days": "7J",
+    "last30Days": "30J",
+    "todayAllLangs": "Aujourd'hui (toutes langues)",
+    "periodVisitors": "Visiteurs ({days}j)",
+    "periodViews": "Vues ({days}j)",
+    "topLanguage": "Langue principale",
+    "dailyTrend": "Tendance quotidienne par langue",
+    "allLanguages": "Toutes",
+    "languageBreakdown": "Répartition par langue",
+    "visitorsUnit": "visiteurs",
+    "loading": "Chargement des statistiques...",
+    "noData": "Aucune donnée pour le moment",
+    "error": "Impossible de charger les statistiques",
+    "footnote": "Statistiques quotidiennes UTC · Conservation permanente (GitHub ne garde que 14 jours)"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "La traduction est synchronisée avec le dernier commit du README.",

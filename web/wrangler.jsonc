@@ -8,8 +8,16 @@
     "binding": "ASSETS",
     "not_found_handling": "none",
     "html_handling": "drop-trailing-slash",
-    "run_worker_first": ["/"]
+    "run_worker_first": ["/", "/api/*"]
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "zdoc-uv",
+      "database_id": "c83ca630-e0be-4d7f-bb44-f3fec61ab5ef",
+      "migrations_dir": "migrations"
+    }
+  ],
   "observability": {
     "enabled": true
   }

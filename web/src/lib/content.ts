@@ -165,10 +165,7 @@ export function getRepoCaseMap(): Record<string, string> {
   const map: Record<string, string> = {};
   for (const r of getAllRepos()) {
     const canonical = `${r.meta.owner}/${r.meta.repo}`;
-    const lower = canonical.toLowerCase();
-    if (lower !== canonical) {
-      map[lower] = canonical;
-    }
+    map[canonical.toLowerCase()] = canonical;
   }
   return map;
 }

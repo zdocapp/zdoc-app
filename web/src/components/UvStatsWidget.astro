@@ -1,0 +1,805 @@
+---
+import { LANGUAGES, type Locale } from "@/i18n/config";
+import { t } from "@/i18n";
+
+interface Props {
+  locale: Locale;
+  owner: string;
+  repo: string;
+}
+
+const { locale, owner, repo } = Astro.props;
+const repoSlug = `${owner}/${repo}`;
+
+const localeNames: Record<string, string> = {};
+for (const lang of LANGUAGES) {
+  localeNames[lang.code] = lang.localName;
+}
+
+const config = {
+  repo: repoSlug,
+  locale,
+  localeNames,
+  labels: {
+    message: t(locale, "UvCounter.message"),
+    online: t(locale, "UvCounter.online"),
+    onlineShort: t(locale, "UvCounter.onlineShort"),
+    viewTrends: t(locale, "UvCounter.viewTrends"),
+    modalTitle: t(locale, "UvCounter.modalTitle"),
+    last7Days: t(locale, "UvCounter.last7Days"),
+    last30Days: t(locale, "UvCounter.last30Days"),
+    todayAllLangs: t(locale, "UvCounter.todayAllLangs"),
+    periodVisitors: t(locale, "UvCounter.periodVisitors"),
+    periodViews: t(locale, "UvCounter.periodViews"),
+    topLanguage: t(locale, "UvCounter.topLanguage"),
+    dailyTrend: t(locale, "UvCounter.dailyTrend"),
+    allLanguages: t(locale, "UvCounter.allLanguages"),
+    languageBreakdown: t(locale, "UvCounter.languageBreakdown"),
+    visitorsUnit: t(locale, "UvCounter.visitorsUnit"),
+    loading: t(locale, "UvCounter.loading"),
+    noData: t(locale, "UvCounter.noData"),
+    error: t(locale, "UvCounter.error"),
+    footnote: t(locale, "UvCounter.footnote"),
+  },
+};
+---
+
+<div data-uv-widget data-config={JSON.stringify(config)} class="w-full">
+  <!-- Footer trigger bar (revealed silently only when /api/uv succeeds) -->
+  <div data-uv-bar class="mb-2 hidden justify-center">
+    <button
+      type="button"
+      data-uv-open
+      class="border-border bg-surface/60 hover:border-border-hover hover:bg-component text-text-secondary inline-flex cursor-pointer flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border px-3.5 py-1 text-xs transition-colors"
+    >
+      <span data-uv-online-wrap class="hidden items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
+        <span class="relative flex h-2 w-2">
+          <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+        </span>
+        <span data-uv-online-text></span>
+      </span>
+      <span data-uv-online-sep class="hidden opacity-40">·</span>
+      <span data-uv-today-text class="text-text-main font-medium"></span>
+      <span class="opacity-40">·</span>
+      <span class="inline-flex items-center gap-1 text-[#0969da] dark:text-[#4493f8]">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="13"
+          height="13"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M3 3v18h18"></path>
+          <path d="M18 17V9"></path>
+          <path d="M13 17V5"></path>
+          <path d="M8 17v-3"></path>
+        </svg>
+        <span>{config.labels.viewTrends}</span>
+      </span>
+    </button>
+  </div>
+
+  <!-- Analytics Modal -->
+  <div
+    data-uv-modal
+    role="dialog"
+    aria-modal="true"
+    aria-label={config.labels.modalTitle}
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-3 backdrop-blur-[2px] sm:p-4"
+  >
+    <div
+      data-uv-panel
+      class="bg-main border-border text-text-main relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border p-4 text-left shadow-2xl sm:p-6"
+    >
+      <!-- Header -->
+      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b pb-3.5">
+        <div class="min-w-0">
+          <div class="text-text-secondary truncate text-xs font-medium">{repoSlug}</div>
+          <h2 class="text-text-main text-base font-semibold sm:text-lg">{config.labels.modalTitle}</h2>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="border-border bg-surface inline-flex rounded-md border p-0.5 text-xs">
+            <button
+              type="button"
+              data-uv-range="7"
+              class="cursor-pointer rounded px-2.5 py-1 font-medium transition-colors"
+            >
+              {config.labels.last7Days}
+            </button>
+            <button
+              type="button"
+              data-uv-range="30"
+              class="cursor-pointer rounded px-2.5 py-1 font-medium transition-colors"
+            >
+              {config.labels.last30Days}
+            </button>
+          </div>
+          <button
+            type="button"
+            data-uv-close
+            aria-label="Close"
+            class="hover:bg-component text-text-secondary hover:text-text-main flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Loading / Error / Empty State -->
+      <div data-uv-status class="text-text-secondary py-12 text-center text-sm"></div>
+
+      <!-- Content -->
+      <div data-uv-content class="hidden space-y-5 pt-4">
+        <!-- Metric Cards -->
+        <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4 sm:gap-3">
+          <div class="border-border bg-surface/50 rounded-lg border p-3">
+            <div class="text-text-secondary text-[11px]">{config.labels.todayAllLangs}</div>
+            <div class="mt-1 flex items-baseline gap-1.5">
+              <span data-metric-today class="text-text-main text-xl font-bold tabular-nums">0</span>
+              <span
+                data-metric-online
+                class="hidden items-center gap-1 rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-medium text-emerald-600 dark:text-emerald-400"
+              ></span>
+            </div>
+          </div>
+
+          <div class="border-border bg-surface/50 rounded-lg border p-3">
+            <div data-metric-visitors-label class="text-text-secondary text-[11px]"></div>
+            <div data-metric-visitors class="text-text-main mt-1 text-xl font-bold tabular-nums">0</div>
+          </div>
+
+          <div class="border-border bg-surface/50 rounded-lg border p-3">
+            <div data-metric-views-label class="text-text-secondary text-[11px]"></div>
+            <div data-metric-views class="text-text-main mt-1 text-xl font-bold tabular-nums">0</div>
+          </div>
+
+          <div class="border-border bg-surface/50 rounded-lg border p-3">
+            <div class="text-text-secondary text-[11px]">{config.labels.topLanguage}</div>
+            <div class="mt-1 flex items-baseline gap-1.5 truncate">
+              <span data-metric-top-lang class="text-text-main truncate text-base font-bold">—</span>
+              <span data-metric-top-share class="text-text-secondary text-xs tabular-nums"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Trend Chart -->
+        <div>
+          <div class="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-text-main text-xs font-semibold uppercase tracking-wide">
+              {config.labels.dailyTrend}
+            </h3>
+            <div data-uv-filters class="flex flex-wrap items-center gap-1.5"></div>
+          </div>
+
+          <div class="border-border bg-surface/30 relative rounded-lg border p-3">
+            <div data-uv-chart class="w-full"></div>
+            <div
+              data-uv-tooltip
+              class="border-border bg-main text-text-main pointer-events-none absolute z-10 hidden min-w-[140px] rounded-md border px-2.5 py-2 text-xs shadow-lg"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Language Breakdown -->
+        <div>
+          <h3 class="text-text-main mb-2.5 text-xs font-semibold uppercase tracking-wide">
+            {config.labels.languageBreakdown}
+          </h3>
+          <div data-uv-breakdown class="space-y-2"></div>
+        </div>
+
+        <!-- Footnote -->
+        <p class="border-border text-text-secondary border-t pt-3 text-[11px]">
+          {config.labels.footnote}
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  interface UvConfig {
+    repo: string;
+    locale: string;
+    localeNames: Record<string, string>;
+    labels: Record<string, string>;
+  }
+
+  interface UvResponse {
+    repo: string;
+    locale: string;
+    date: string;
+    localeUv: number;
+    repoUv: number;
+    localeOnline: number;
+    repoOnline: number;
+  }
+
+  interface DayPoint {
+    date: string;
+    totalUv: number;
+    totalPv: number;
+    byLocale: Record<string, number>;
+  }
+
+  interface StatsResponse {
+    repo: string;
+    days: number;
+    today: string;
+    historyDays: number;
+    repoOnline: number;
+    todayRepoUv: number;
+    totals: { uv: number; pv: number };
+    locales: Array<{ locale: string; uv: number; pv: number }>;
+    series: DayPoint[];
+  }
+
+  const LOCALE_COLORS: Record<string, string> = {
+    zh: "#3b82f6",
+    en: "#10b981",
+    ja: "#f59e0b",
+    ko: "#8b5cf6",
+    es: "#ef4444",
+    de: "#06b6d4",
+    fr: "#ec4899",
+    pt: "#84cc16",
+    ru: "#f97316",
+  };
+
+  function fmt(template: string, vars: Record<string, string | number>): string {
+    return template.replace(/\{(\w+)\}/g, (_, key) => (vars[key] !== undefined ? String(vars[key]) : `{${key}}`));
+  }
+
+  function formatNumber(n: number): string {
+    return new Intl.NumberFormat().format(n);
+  }
+
+  function niceCeiling(maxVal: number): number {
+    if (maxVal <= 4) return Math.max(4, maxVal);
+    const exp = Math.pow(10, Math.floor(Math.log10(maxVal)));
+    const frac = maxVal / exp;
+    let niceFrac = 10;
+    if (frac <= 1.2) niceFrac = 1.2;
+    else if (frac <= 1.5) niceFrac = 1.5;
+    else if (frac <= 2) niceFrac = 2;
+    else if (frac <= 3) niceFrac = 3;
+    else if (frac <= 5) niceFrac = 5;
+    else if (frac <= 8) niceFrac = 8;
+    return Math.ceil(niceFrac * exp);
+  }
+
+  function initUvWidget(root: HTMLElement) {
+    const rawConfig = root.getAttribute("data-config");
+    if (!rawConfig) return;
+
+    let config: UvConfig;
+    try {
+      config = JSON.parse(rawConfig) as UvConfig;
+    } catch {
+      return;
+    }
+
+    const bar = root.querySelector<HTMLElement>("[data-uv-bar]");
+    const openBtn = root.querySelector<HTMLButtonElement>("[data-uv-open]");
+    const onlineWrap = root.querySelector<HTMLElement>("[data-uv-online-wrap]");
+    const onlineText = root.querySelector<HTMLElement>("[data-uv-online-text]");
+    const onlineSep = root.querySelector<HTMLElement>("[data-uv-online-sep]");
+    const todayText = root.querySelector<HTMLElement>("[data-uv-today-text]");
+
+    const modal = root.querySelector<HTMLElement>("[data-uv-modal]");
+    const panel = root.querySelector<HTMLElement>("[data-uv-panel]");
+    const closeBtn = root.querySelector<HTMLButtonElement>("[data-uv-close]");
+    const rangeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>("[data-uv-range]"));
+    const statusEl = root.querySelector<HTMLElement>("[data-uv-status]");
+    const contentEl = root.querySelector<HTMLElement>("[data-uv-content]");
+
+    const metricToday = root.querySelector<HTMLElement>("[data-metric-today]");
+    const metricOnline = root.querySelector<HTMLElement>("[data-metric-online]");
+    const metricVisitorsLabel = root.querySelector<HTMLElement>("[data-metric-visitors-label]");
+    const metricVisitors = root.querySelector<HTMLElement>("[data-metric-visitors]");
+    const metricViewsLabel = root.querySelector<HTMLElement>("[data-metric-views-label]");
+    const metricViews = root.querySelector<HTMLElement>("[data-metric-views]");
+    const metricTopLang = root.querySelector<HTMLElement>("[data-metric-top-lang]");
+    const metricTopShare = root.querySelector<HTMLElement>("[data-metric-top-share]");
+
+    const filtersEl = root.querySelector<HTMLElement>("[data-uv-filters]");
+    const chartEl = root.querySelector<HTMLElement>("[data-uv-chart]");
+    const tooltipEl = root.querySelector<HTMLElement>("[data-uv-tooltip]");
+    const breakdownEl = root.querySelector<HTMLElement>("[data-uv-breakdown]");
+
+    if (!bar || !openBtn || !modal || !panel) return;
+
+    let cachedStats: StatsResponse | null = null;
+    let activeDays: 7 | 30 = 30;
+    let activeLocaleFilter: string | null = null; // null = all locales
+
+    const applyBarState = (data: UvResponse) => {
+      if (!data || typeof data.localeUv !== "number" || data.localeUv <= 0) return;
+
+      if (todayText) {
+        todayText.textContent = fmt(config.labels.message, { uv: formatNumber(data.localeUv) });
+      }
+
+      const showOnline = typeof data.localeOnline === "number" && data.localeOnline >= 2;
+      if (onlineWrap && onlineText && onlineSep) {
+        if (showOnline) {
+          onlineText.textContent = fmt(config.labels.online, { count: formatNumber(data.localeOnline) });
+          onlineWrap.classList.remove("hidden");
+          onlineWrap.classList.add("inline-flex");
+          onlineSep.classList.remove("hidden");
+        } else {
+          onlineWrap.classList.add("hidden");
+          onlineWrap.classList.remove("inline-flex");
+          onlineSep.classList.add("hidden");
+        }
+      }
+
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+    };
+
+    // 1. Report initial view on page load
+    fetch("/api/uv", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ repo: config.repo, locale: config.locale, mode: "view" }),
+    })
+      .then((res) => (res.ok ? (res.json() as Promise<UvResponse>) : null))
+      .then((data) => {
+        if (!data) return;
+        applyBarState(data);
+
+        // Optional single keepalive ping at 4 min if tab is still visible (does not bump PV)
+        window.setTimeout(() => {
+          if (document.visibilityState !== "visible") return;
+          fetch("/api/uv", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ repo: config.repo, locale: config.locale, mode: "ping" }),
+          })
+            .then((r) => (r.ok ? (r.json() as Promise<UvResponse>) : null))
+            .then((pingData) => {
+              if (pingData) applyBarState(pingData);
+            })
+            .catch(() => {});
+        }, 4 * 60 * 1000);
+      })
+      .catch(() => {
+        // Silent fallback: hide widget when API/D1 is unavailable (e.g., local astro dev)
+      });
+
+    // 2. Render modal view from cached 30-day dataset
+    const updateRangeButtons = () => {
+      for (const btn of rangeBtns) {
+        const isActive = Number(btn.getAttribute("data-uv-range")) === activeDays;
+        btn.classList.toggle("bg-main", isActive);
+        btn.classList.toggle("text-text-main", isActive);
+        btn.classList.toggle("shadow-xs", isActive);
+        btn.classList.toggle("text-text-secondary", !isActive);
+      }
+    };
+
+    const renderModal = () => {
+      if (!cachedStats || !contentEl || !statusEl || !filtersEl || !chartEl || !breakdownEl) return;
+
+      updateRangeButtons();
+
+      const slice = activeDays === 7 ? cachedStats.series.slice(-7) : cachedStats.series;
+      const localeSumMap = new Map<string, number>();
+      let periodUv = 0;
+      let periodPv = 0;
+
+      for (const day of slice) {
+        periodUv += day.totalUv;
+        periodPv += day.totalPv;
+        for (const [loc, uv] of Object.entries(day.byLocale)) {
+          localeSumMap.set(loc, (localeSumMap.get(loc) || 0) + uv);
+        }
+      }
+
+      const sortedLocales = Array.from(localeSumMap.entries())
+        .map(([locale, uv]) => ({ locale, uv }))
+        .filter((x) => x.uv > 0)
+        .sort((a, b) => b.uv - a.uv);
+
+      // Reset filter if selected locale has no data in current window
+      if (activeLocaleFilter && !sortedLocales.some((l) => l.locale === activeLocaleFilter)) {
+        activeLocaleFilter = null;
+      }
+
+      if (periodUv === 0) {
+        contentEl.classList.add("hidden");
+        statusEl.textContent = config.labels.noData;
+        statusEl.classList.remove("hidden");
+        return;
+      }
+
+      statusEl.classList.add("hidden");
+      contentEl.classList.remove("hidden");
+
+      // Summary cards
+      if (metricToday) metricToday.textContent = formatNumber(cachedStats.todayRepoUv);
+      if (metricOnline) {
+        if (cachedStats.repoOnline >= 2) {
+          metricOnline.textContent = `● ${fmt(config.labels.onlineShort, { count: formatNumber(cachedStats.repoOnline) })}`;
+          metricOnline.classList.remove("hidden");
+          metricOnline.classList.add("inline-flex");
+        } else {
+          metricOnline.classList.add("hidden");
+          metricOnline.classList.remove("inline-flex");
+        }
+      }
+      if (metricVisitorsLabel) metricVisitorsLabel.textContent = fmt(config.labels.periodVisitors, { days: activeDays });
+      if (metricVisitors) metricVisitors.textContent = formatNumber(periodUv);
+      if (metricViewsLabel) metricViewsLabel.textContent = fmt(config.labels.periodViews, { days: activeDays });
+      if (metricViews) metricViews.textContent = formatNumber(periodPv);
+
+      const top = sortedLocales[0];
+      if (metricTopLang && metricTopShare) {
+        if (top) {
+          metricTopLang.textContent = config.localeNames[top.locale] || top.locale;
+          const pct = Math.round((top.uv / periodUv) * 100);
+          metricTopShare.textContent = `${pct}%`;
+        } else {
+          metricTopLang.textContent = "—";
+          metricTopShare.textContent = "";
+        }
+      }
+
+      // Filter pills
+      filtersEl.replaceChildren();
+      const createPill = (label: string, locKey: string | null, color?: string) => {
+        const isSelected = activeLocaleFilter === locKey;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "border-[#0969da] bg-[#0969da]/10 text-[#0969da] dark:border-[#4493f8] dark:bg-[#4493f8]/15 dark:text-[#4493f8] inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors"
+          : "border-border text-text-secondary hover:border-border-hover hover:text-text-main inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-colors";
+        if (color) {
+          const dot = document.createElement("span");
+          dot.className = "inline-block h-2 w-2 rounded-full";
+          dot.style.backgroundColor = color;
+          btn.appendChild(dot);
+        }
+        const span = document.createElement("span");
+        span.textContent = label;
+        btn.appendChild(span);
+        btn.addEventListener("click", () => {
+          activeLocaleFilter = activeLocaleFilter === locKey ? null : locKey;
+          renderModal();
+        });
+        return btn;
+      };
+
+      filtersEl.appendChild(createPill(config.labels.allLanguages, null));
+      for (const item of sortedLocales) {
+        filtersEl.appendChild(
+          createPill(config.localeNames[item.locale] || item.locale, item.locale, LOCALE_COLORS[item.locale] || "#64748b"),
+        );
+      }
+
+      // Render native SVG stacked bar chart
+      renderChart(slice, sortedLocales.map((l) => l.locale));
+
+      // Render language breakdown bars
+      breakdownEl.replaceChildren();
+      for (const item of sortedLocales) {
+        const pct = Math.max(1, Math.round((item.uv / periodUv) * 100));
+        const color = LOCALE_COLORS[item.locale] || "#64748b";
+        const isSelected = activeLocaleFilter === item.locale;
+
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = isSelected
+          ? "bg-surface flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-left text-xs transition-colors"
+          : "hover:bg-surface/60 flex w-full cursor-pointer items-center gap-3 rounded-md px-2 py-1.5 text-left text-xs transition-colors";
+
+        const labelWrap = document.createElement("div");
+        labelWrap.className = "flex w-24 shrink-0 items-center gap-1.5 truncate";
+        const dot = document.createElement("span");
+        dot.className = "inline-block h-2.5 w-2.5 shrink-0 rounded-full";
+        dot.style.backgroundColor = color;
+        const nameEl = document.createElement("span");
+        nameEl.className = "text-text-main truncate font-medium";
+        nameEl.textContent = config.localeNames[item.locale] || item.locale;
+        labelWrap.appendChild(dot);
+        labelWrap.appendChild(nameEl);
+
+        const barTrack = document.createElement("div");
+        barTrack.className = "bg-component/70 h-2 flex-1 overflow-hidden rounded-full";
+        const barFill = document.createElement("div");
+        barFill.className = "h-full rounded-full transition-all";
+        barFill.style.width = `${pct}%`;
+        barFill.style.backgroundColor = color;
+        barTrack.appendChild(barFill);
+
+        const countEl = document.createElement("div");
+        countEl.className = "text-text-secondary w-20 shrink-0 text-right tabular-nums";
+        countEl.textContent = `${formatNumber(item.uv)} (${Math.round((item.uv / periodUv) * 100)}%)`;
+
+        row.appendChild(labelWrap);
+        row.appendChild(barTrack);
+        row.appendChild(countEl);
+        row.addEventListener("click", () => {
+          activeLocaleFilter = activeLocaleFilter === item.locale ? null : item.locale;
+          renderModal();
+        });
+        breakdownEl.appendChild(row);
+      }
+    };
+
+    const renderChart = (slice: DayPoint[], localeOrder: string[]) => {
+      if (!chartEl || !tooltipEl) return;
+      chartEl.replaceChildren();
+      tooltipEl.classList.add("hidden");
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const W = 600;
+      const H = 190;
+      const padL = 34;
+      const padR = 10;
+      const padT = 14;
+      const padB = 26;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const dayValues = slice.map((d) =>
+        activeLocaleFilter ? d.byLocale[activeLocaleFilter] || 0 : d.totalUv,
+      );
+      const rawMax = Math.max(0, ...dayValues);
+      const yMax = niceCeiling(rawMax);
+
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("class", "w-full h-auto select-none overflow-visible");
+
+      // Horizontal gridlines & Y ticks (0, 50%, 100%)
+      const ticks = [0, Math.round(yMax / 2), yMax];
+      for (const tickVal of ticks) {
+        const y = padT + plotH - (tickVal / yMax) * plotH;
+
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", String(padL));
+        line.setAttribute("x2", String(W - padR));
+        line.setAttribute("y1", String(y));
+        line.setAttribute("y2", String(y));
+        line.setAttribute("stroke", "currentColor");
+        line.setAttribute("stroke-opacity", tickVal === 0 ? "0.2" : "0.1");
+        if (tickVal !== 0) line.setAttribute("stroke-dasharray", "3 3");
+        svg.appendChild(line);
+
+        const label = document.createElementNS(svgNS, "text");
+        label.setAttribute("x", String(padL - 6));
+        label.setAttribute("y", String(y + 3.5));
+        label.setAttribute("text-anchor", "end");
+        label.setAttribute("font-size", "10");
+        label.setAttribute("fill", "currentColor");
+        label.setAttribute("opacity", "0.55");
+        label.textContent = String(tickVal);
+        svg.appendChild(label);
+      }
+
+      const n = slice.length;
+      const slotW = plotW / n;
+      const barW = Math.max(4, Math.min(28, slotW * 0.64));
+      const barOffset = (slotW - barW) / 2;
+
+      const showTooltip = (day: DayPoint, colIndex: number) => {
+        const val = activeLocaleFilter ? day.byLocale[activeLocaleFilter] || 0 : day.totalUv;
+        tooltipEl.replaceChildren();
+
+        const header = document.createElement("div");
+        header.className = "font-semibold mb-1 flex items-center justify-between gap-3";
+        const dateSpan = document.createElement("span");
+        dateSpan.textContent = day.date;
+        const totalSpan = document.createElement("span");
+        totalSpan.className = "tabular-nums";
+        totalSpan.textContent = `${formatNumber(val)} ${config.labels.visitorsUnit}`;
+        header.appendChild(dateSpan);
+        header.appendChild(totalSpan);
+        tooltipEl.appendChild(header);
+
+        const entries = activeLocaleFilter
+          ? [[activeLocaleFilter, val] as const]
+          : Object.entries(day.byLocale)
+              .filter(([, v]) => v > 0)
+              .sort((a, b) => b[1] - a[1]);
+
+        if (entries.length > 0 && val > 0) {
+          const list = document.createElement("div");
+          list.className = "space-y-0.5 text-[11px] text-text-secondary";
+          for (const [loc, uv] of entries) {
+            const line = document.createElement("div");
+            line.className = "flex items-center justify-between gap-3";
+            const left = document.createElement("span");
+            left.className = "inline-flex items-center gap-1.5";
+            const dot = document.createElement("span");
+            dot.className = "inline-block h-2 w-2 rounded-full";
+            dot.style.backgroundColor = LOCALE_COLORS[loc] || "#64748b";
+            const name = document.createElement("span");
+            name.textContent = config.localeNames[loc] || loc;
+            left.appendChild(dot);
+            left.appendChild(name);
+            const count = document.createElement("span");
+            count.className = "tabular-nums text-text-main font-medium";
+            count.textContent = formatNumber(uv);
+            line.appendChild(left);
+            line.appendChild(count);
+            list.appendChild(line);
+          }
+          tooltipEl.appendChild(list);
+        }
+
+        tooltipEl.classList.remove("hidden");
+
+        // Position tooltip cleanly inside container
+        const pctX = (padL + colIndex * slotW + slotW / 2) / W;
+        const containerW = chartEl.clientWidth || W;
+        const tipW = tooltipEl.offsetWidth || 150;
+        let leftPx = pctX * containerW - tipW / 2 + 12;
+        leftPx = Math.max(8, Math.min(containerW - tipW + 16, leftPx));
+        tooltipEl.style.left = `${leftPx}px`;
+        tooltipEl.style.top = "8px";
+      };
+
+      const hideTooltip = () => {
+        tooltipEl.classList.add("hidden");
+      };
+
+      // Stacked bars + hover hit targets
+      const localesToStack = activeLocaleFilter ? [activeLocaleFilter] : localeOrder;
+
+      slice.forEach((day, idx) => {
+        const x = padL + idx * slotW + barOffset;
+        let accY = padT + plotH;
+
+        const g = document.createElementNS(svgNS, "g");
+        g.setAttribute("class", "cursor-pointer");
+
+        // Hover highlight column background
+        const hoverBg = document.createElementNS(svgNS, "rect");
+        hoverBg.setAttribute("x", String(padL + idx * slotW));
+        hoverBg.setAttribute("y", String(padT));
+        hoverBg.setAttribute("width", String(slotW));
+        hoverBg.setAttribute("height", String(plotH));
+        hoverBg.setAttribute("fill", "currentColor");
+        hoverBg.setAttribute("opacity", "0");
+        hoverBg.setAttribute("rx", "3");
+        g.appendChild(hoverBg);
+
+        // Draw segments bottom-up
+        const nonZeroLocs = localesToStack.filter((loc) => (day.byLocale[loc] || 0) > 0);
+        nonZeroLocs.forEach((loc, segIdx) => {
+          const uv = day.byLocale[loc] || 0;
+          const segH = Math.max(2, (uv / yMax) * plotH);
+          accY -= segH;
+
+          const rect = document.createElementNS(svgNS, "rect");
+          rect.setAttribute("x", String(x));
+          rect.setAttribute("y", String(accY));
+          rect.setAttribute("width", String(barW));
+          rect.setAttribute("height", String(segH));
+          rect.setAttribute("fill", LOCALE_COLORS[loc] || "#64748b");
+          if (segIdx === nonZeroLocs.length - 1) {
+            rect.setAttribute("rx", "2");
+          }
+          g.appendChild(rect);
+        });
+
+        g.addEventListener("mouseenter", () => {
+          hoverBg.setAttribute("opacity", "0.06");
+          showTooltip(day, idx);
+        });
+        g.addEventListener("mouseleave", () => {
+          hoverBg.setAttribute("opacity", "0");
+          hideTooltip();
+        });
+        g.addEventListener("click", () => {
+          showTooltip(day, idx);
+        });
+
+        svg.appendChild(g);
+
+        // X-axis date ticks (all for 7D, ~6 evenly spaced for 30D)
+        const shouldShowLabel =
+          n <= 7 || idx === 0 || idx === n - 1 || idx % 6 === 0;
+        if (shouldShowLabel) {
+          const xLabel = document.createElementNS(svgNS, "text");
+          xLabel.setAttribute("x", String(padL + idx * slotW + slotW / 2));
+          xLabel.setAttribute("y", String(H - 6));
+          xLabel.setAttribute("text-anchor", "middle");
+          xLabel.setAttribute("font-size", "10");
+          xLabel.setAttribute("fill", "currentColor");
+          xLabel.setAttribute("opacity", "0.55");
+          xLabel.textContent = day.date.slice(5); // MM-DD
+          svg.appendChild(xLabel);
+        }
+      });
+
+      chartEl.appendChild(svg);
+    };
+
+    // 3. Modal open / close & lazy fetch
+    const openModal = () => {
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+
+      if (cachedStats) {
+        renderModal();
+        return;
+      }
+
+      if (statusEl && contentEl) {
+        contentEl.classList.add("hidden");
+        statusEl.textContent = config.labels.loading;
+        statusEl.classList.remove("hidden");
+      }
+
+      fetch(`/api/stats?repo=${encodeURIComponent(config.repo)}&days=30`)
+        .then((res) => (res.ok ? (res.json() as Promise<StatsResponse>) : null))
+        .then((data) => {
+          if (!data) {
+            if (statusEl) statusEl.textContent = config.labels.error;
+            return;
+          }
+          cachedStats = data;
+          // Auto-default to 7D when history is still fresh (<= 7 days), otherwise 30D
+          activeDays = data.historyDays <= 7 ? 7 : 30;
+          renderModal();
+        })
+        .catch(() => {
+          if (statusEl) statusEl.textContent = config.labels.error;
+        });
+    };
+
+    const closeModal = () => {
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    };
+
+    openBtn.addEventListener("click", openModal);
+    closeBtn?.addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !modal.classList.contains("hidden")) {
+        closeModal();
+      }
+    });
+
+    for (const btn of rangeBtns) {
+      btn.addEventListener("click", () => {
+        const nextDays = Number(btn.getAttribute("data-uv-range")) === 7 ? 7 : 30;
+        if (nextDays !== activeDays) {
+          activeDays = nextDays;
+          renderModal();
+        }
+      });
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>("[data-uv-widget]").forEach(initUvWidget);
+</script>

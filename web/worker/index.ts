@@ -1,4 +1,6 @@
-interface Env {
+import { handleStatsRequest, handleUvRequest, type AnalyticsEnv } from "./analytics";
+
+interface Env extends AnalyticsEnv {
   ASSETS: Fetcher;
 }
 
@@ -54,9 +56,27 @@ async function serveNotFound(origin: string, env: Env): Promise<Response> {
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     const segments = url.pathname.split("/").filter(Boolean);
+
+    // 0. Analytics API routes (/api/uv, /api/stats)
+    if (segments[0] === "api") {
+      const resolveCanonicalRepo = async (slug: string): Promise<string | null> => {
+        const caseMap = await getCaseMap(url.origin, env);
+        return caseMap[slug.toLowerCase()] || null;
+      };
+      if (url.pathname === "/api/uv") {
+        return handleUvRequest(request, url, env, ctx, SUPPORTED_LOCALES, resolveCanonicalRepo);
+      }
+      if (url.pathname === "/api/stats") {
+        return handleStatsRequest(request, url, env, resolveCanonicalRepo);
+      }
+      return new Response(JSON.stringify({ error: "Not Found" }), {
+        status: 404,
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+      });
+    }
 
     // 1. Root path "/" -> redirect based on ?lang= or Accept-Language
     if (segments.length === 0) {

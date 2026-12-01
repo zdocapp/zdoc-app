@@ -39,7 +39,25 @@
     "Translate for Free": "無料で翻訳"
   },
   "UvCounter": {
-    "message": "本日のユニーク訪問者数：{uv}"
+    "message": "本日のユニーク訪問者数：{uv}",
+    "online": "{count} 人が閲覧中",
+    "onlineShort": "{count} 人オンライン",
+    "viewTrends": "多言語トレンドを見る",
+    "modalTitle": "多言語アクセス統計",
+    "last7Days": "7日間",
+    "last30Days": "30日間",
+    "todayAllLangs": "本日（全言語）",
+    "periodVisitors": "{days}日間の訪問者",
+    "periodViews": "{days}日間の閲覧数",
+    "topLanguage": "最多言語",
+    "dailyTrend": "日別アクセス推移（言語別）",
+    "allLanguages": "すべて",
+    "languageBreakdown": "言語別分布",
+    "visitorsUnit": "人",
+    "loading": "統計データを読み込み中...",
+    "noData": "統計データはまだありません",
+    "error": "統計データの読み込みに失敗しました",
+    "footnote": "UTC基準の日次集計・履歴は永久保存（GitHubは14日間のみ）"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "翻訳はREADMEの最新コミットと同期されています。",

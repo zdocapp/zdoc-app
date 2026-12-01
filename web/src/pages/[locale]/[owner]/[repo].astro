@@ -3,6 +3,7 @@ import AdBanner from "@/components/AdBanner.astro";
 import AiCtaDropdown from "@/components/AiCtaDropdown.astro";
 import AppHeader from "@/components/AppHeader.astro";
 import MarkdownViewer from "@/components/MarkdownViewer.astro";
+import UvStatsWidget from "@/components/UvStatsWidget.astro";
 import { formatDate, t } from "@/i18n";
 import { getLanguageLocalName, isSupportedLocale, type Locale } from "@/i18n/config";
 import BaseLayout from "@/layouts/BaseLayout.astro";
@@ -240,6 +241,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
 
       <!-- Footer -->
       <footer class="border-border-default mt-6 flex flex-col items-center gap-2 border-t px-3 pt-4 text-center text-sm md:mt-0 md:border-none md:pt-8">
+        <UvStatsWidget locale={locale} owner={owner} repo={repo} />
         <p class="text-text-secondary">
           {footerBeforeRepo}<a
             href={`https://github.com/${owner}/${repo}`}

@@ -39,7 +39,25 @@
     "Translate for Free": "Перевести бесплатно"
   },
   "UvCounter": {
-    "message": "Уникальных посетителей сегодня: {uv}"
+    "message": "Уникальных посетителей сегодня: {uv}",
+    "online": "Читают сейчас: {count}",
+    "onlineShort": "Онлайн: {count}",
+    "viewTrends": "Тренды по языкам",
+    "modalTitle": "Статистика чтения",
+    "last7Days": "7 дн.",
+    "last30Days": "30 дн.",
+    "todayAllLangs": "Сегодня (все языки)",
+    "periodVisitors": "Посетители ({days}д)",
+    "periodViews": "Просмотры ({days}д)",
+    "topLanguage": "Топ язык",
+    "dailyTrend": "Дневная динамика по языкам",
+    "allLanguages": "Все",
+    "languageBreakdown": "Распределение по языкам",
+    "visitorsUnit": "посет.",
+    "loading": "Загрузка статистики...",
+    "noData": "Пока нет данных",
+    "error": "Не удалось загрузить статистику",
+    "footnote": "Дневная статистика UTC · Вечное хранение (GitHub хранит только 14 дней)"
   },
   "VersionInfo": {
     "The translation is in sync with the README's latest commit": "Перевод соответствует последнему коммиту README.",
