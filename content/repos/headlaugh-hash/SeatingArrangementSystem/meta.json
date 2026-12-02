@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "headlaugh-hash",
+  "repo": "SeatingArrangementSystem",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+    "committed_at": "2026-01-24T12:02:27Z"
+  },
+  "descriptions": {
+    "zh": "一款轻量的座位随机分配工具，支持 Excel/CSV 导入学生名单，灵活设置行列与座位大小，点击禁用座位，一键随机分配并导出 PNG 或直接打印。纯前端实现，打开即用，适合班级与活动现场快速排座。",
+    "en": "A lightweight random seating arrangement tool supporting Excel/CSV import, one-click allocation and PNG export or printing; pure frontend.",
+    "de": "Ein leichtgewichtiges Zufalls-Tool zur Sitzplatzverteilung mit Excel/CSV-Import, One-Click-Zuteilung und PNG-Export oder Druck; reines Frontend.",
+    "es": "Herramienta ligera de asignación aleatoria de asientos con importación Excel/CSV, asignación con un clic y exportación PNG o impresión; solo frontend.",
+    "fr": "Outil léger d'attribution aléatoire des sièges avec import Excel/CSV, attribution en un clic et export PNG ou impression ; côté frontend uniquement.",
+    "ja": "軽量な席のランダム割り当てツール。Excel/CSV インポート、ワンクリック割り当て、PNG 出力または印刷対応。純フロントエンド。",
+    "ko": "가벼운 임의 좌석 배정 도구. Excel/CSV 가져오기, 한 번의 클릭 배정, PNG 내보내기 또는 인쇄. 순수 프론트엔드.",
+    "pt": "Ferramenta leve de distribuição aleatória de lugares com importação Excel/CSV, alocação com um clique e exportação PNG ou impressão; só frontend.",
+    "ru": "Лёгкий инструмент случайного распределения мест с импортом Excel/CSV, распределением в один клик, экспортом PNG или печатью; только фронтенд."
+  },
+  "translations": {
+    "de": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    },
+    "en": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    },
+    "es": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    },
+    "fr": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    },
+    "ja": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    },
+    "ko": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    },
+    "pt": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    },
+    "ru": {
+      "source_sha": "d307f0b9f98c20aa8ee2dd1f913c8c033f853c38",
+      "translated_at": "2026-12-02T03:19:39Z"
+    }
+  }
+}
