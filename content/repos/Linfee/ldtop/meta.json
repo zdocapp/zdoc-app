@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "Linfee",
+  "repo": "ldtop",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f",
+    "committed_at": "2025-10-12T07:57:12Z"
+  },
+  "descriptions": {
+    "de": "macOS-launchd-TUI, erstellt mit Textual",
+    "en": "MacOS launchd TUI build with Textual",
+    "es": "TUI para launchd de macOS construida con Textual",
+    "fr": "TUI launchd pour macOS conçue avec Textual",
+    "ja": "Textual で構築された macOS launchd 用 TUI",
+    "ko": "Textual로 구축된 macOS launchd TUI",
+    "pt": "TUI para launchd do macOS construída com Textual",
+    "ru": "TUI для macOS launchd, созданный с помощью Textual",
+    "zh": "基于 Textual 构建的 macOS launchd TUI 工具"
+  },
+  "translations": {
+    "de": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" },
+    "zh": { "source_sha": "e4723679cdf70b8d39fbc3e24e2eec8ce7deb50f", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
