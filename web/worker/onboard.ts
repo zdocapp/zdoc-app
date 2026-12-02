@@ -5,15 +5,22 @@ export interface OnboardEnv extends AnalyticsEnv {
   ONBOARD_API_SECRET?: string;
   ONBOARD_MIN_STARS?: string;
   ONBOARD_DAILY_CAP?: string;
+  ONBOARD_DAILY_ISSUE_CAP?: string;
+  ONBOARD_OWNER_DAILY_ISSUES?: string;
 }
 
 const DEFAULT_MIN_AUTO_STARS = 100;
 const DEFAULT_DAILY_AUTO_CAP = 25;
+const DEFAULT_DAILY_ISSUE_CAP = 50;
+const DEFAULT_OWNER_DAILY_ISSUES = 5;
 const MIN_README_BYTES = 500;
-const MAX_README_BYTES = 81_920; // 80 KB
+const MAX_README_BYTES = 81_920; // 80 KB for instant auto-onboard
 const NEGATIVE_CACHE_TTL_SEC = 600; // 10 minutes
 const REDISPATCH_STALE_SEC = 1800; // 30 minutes
 const PROCESSING_STALE_SEC = 3600; // 1 hour
+const CREATING_ISSUE_STALE_SEC = 60; // 1 minute lease for concurrent issue creation
+const OWNER_WINDOW_SEC = 86_400; // 24 hours
+const REPO_INFO_CACHE_TTL_SEC = 600; // 10 minutes
 
 const GITHUB_WORKFLOW_OWNER = "zdocapp";
 const GITHUB_WORKFLOW_REPO = "zdoc-app";
@@ -22,12 +29,36 @@ const GITHUB_WORKFLOW_FILE = "onboard-repos.yml";
 const VALID_OWNER_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
 const VALID_REPO_RE = /^[A-Za-z0-9._-]{1,100}$/;
 
-function jsonResponse(data: unknown, status = 200): Response {
+const LATIN_STOPWORDS: Record<"en" | "de" | "fr" | "es" | "pt", Set<string>> = {
+  en: new Set([
+    "the", "and", "for", "with", "this", "that", "from", "your", "are", "you",
+    "can", "use", "using", "install", "run", "build", "how", "more", "all", "into",
+  ]),
+  de: new Set([
+    "und", "der", "die", "das", "für", "mit", "ist", "ein", "eine", "nicht",
+    "oder", "auf", "aus", "wird", "werden", "sind", "kann", "über", "auch", "zum",
+  ]),
+  fr: new Set([
+    "les", "des", "pour", "avec", "dans", "une", "est", "vous", "sur", "par",
+    "nous", "sont", "plus", "tout", "cette", "être", "faire", "peut", "aux", "qui",
+  ]),
+  es: new Set([
+    "los", "las", "para", "con", "una", "por", "del", "que", "como", "más",
+    "este", "esta", "son", "puede", "desde", "sobre", "entre", "todos", "hacer", "usar",
+  ]),
+  pt: new Set([
+    "não", "para", "com", "uma", "por", "dos", "das", "que", "como", "mais",
+    "você", "este", "esta", "são", "pode", "sobre", "também", "entre", "todos", "usar",
+  ]),
+};
+
+function jsonResponse(data: unknown, status = 200, extraHeaders?: Record<string, string>): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
+      ...extraHeaders,
     },
   });
 }
@@ -60,6 +91,12 @@ function utcDateString(): string {
   return new Date().toISOString().slice(0, 10);
 }
 
+function parsePositiveInt(raw: string | undefined, fallback: number, min = 1): number {
+  const n = Number.parseInt(raw || "", 10);
+  if (!Number.isFinite(n)) return fallback;
+  return Math.max(min, n);
+}
+
 function timingSafeEqual(a: string, b: string): boolean {
   if (a.length !== b.length) return false;
   let diff = 0;
@@ -76,6 +113,28 @@ function isAuthorizedInternal(request: Request, env: OnboardEnv): boolean {
   if (!auth.startsWith("Bearer ")) return false;
   const provided = auth.slice(7).trim();
   return timingSafeEqual(provided, secret);
+}
+
+function isAllowedSameOriginBrowserRequest(request: Request, url: URL): boolean {
+  const ua = request.headers.get("user-agent") || "";
+  if (!ua || BOT_UA_RE.test(ua)) return false;
+
+  const fetchSite = request.headers.get("sec-fetch-site");
+  if (fetchSite && !["same-origin", "same-site", "none"].includes(fetchSite)) {
+    return false;
+  }
+
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) {
+    return false;
+  }
+
+  const referer = request.headers.get("referer");
+  if (!origin && referer && !referer.startsWith(`${url.origin}/`) && referer !== url.origin) {
+    return false;
+  }
+
+  return true;
 }
 
 function decodeBase64Utf8(b64: string): string {
@@ -106,6 +165,87 @@ export function readmeContainsRepoZdocLink(readmeText: string, owner: string, re
   return pattern.test(readmeText);
 }
 
+/**
+ * Lightweight 9-language heuristic detector for README markdown content.
+ * Strips fenced code, inline code, URLs, and HTML tags before script & stopword scoring.
+ */
+export function detectReadmeLang(markdown: string): string {
+  const cleaned = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\]\([^)]*\)/g, " ");
+
+  const kana = (cleaned.match(/[\u3040-\u30ff]/g) || []).length;
+  const hangul = (cleaned.match(/[\uac00-\ud7af]/g) || []).length;
+  const cyrillic = (cleaned.match(/[\u0400-\u04ff]/g) || []).length;
+  const han = (cleaned.match(/[\u4e00-\u9fff]/g) || []).length;
+  const latin = (cleaned.match(/[A-Za-z]/g) || []).length;
+
+  if (kana >= 20) return "ja";
+  if (hangul >= 20) return "ko";
+  if (cyrillic >= 40) return "ru";
+  if (han >= 40 && han * 3 >= latin) return "zh";
+
+  const words = cleaned.toLowerCase().match(/\p{L}+/gu) || [];
+  if (words.length < 15) return "en";
+
+  const scores: Record<"en" | "de" | "fr" | "es" | "pt", number> = {
+    en: 0,
+    de: 0,
+    fr: 0,
+    es: 0,
+    pt: 0,
+  };
+
+  for (const w of words) {
+    if (LATIN_STOPWORDS.en.has(w)) scores.en++;
+    if (LATIN_STOPWORDS.de.has(w)) scores.de++;
+    if (LATIN_STOPWORDS.fr.has(w)) scores.fr++;
+    if (LATIN_STOPWORDS.es.has(w)) scores.es++;
+    if (LATIN_STOPWORDS.pt.has(w)) scores.pt++;
+  }
+
+  // Distinctive diacritic boosts for non-English Latin languages
+  scores.de += Math.min(8, (cleaned.match(/[äöüßÄÖÜ]/g) || []).length);
+  scores.es += Math.min(8, (cleaned.match(/[ñÑ¿¡]/g) || []).length * 2);
+  scores.pt += Math.min(8, (cleaned.match(/[ãõÃÕ]/g) || []).length * 2);
+  scores.fr += Math.min(6, (cleaned.match(/[œŒêëîïûùàè]/g) || []).length);
+
+  let bestNonEn: "de" | "fr" | "es" | "pt" = "de";
+  for (const lang of ["de", "fr", "es", "pt"] as const) {
+    if (scores[lang] > scores[bestNonEn]) bestNonEn = lang;
+  }
+
+  if (scores[bestNonEn] >= 6 && scores[bestNonEn] > scores.en * 1.15) {
+    return bestNonEn;
+  }
+  return "en";
+}
+
+function extractCanonicalSlugFromReadmeUrl(apiUrl: string | undefined, fallback: string): string {
+  if (!apiUrl) return fallback;
+  const m = apiUrl.match(/\/repos\/([^/]+)\/([^/]+)\/contents\//i);
+  if (m && isValidRepoSlugParts(m[1], m[2])) {
+    return `${m[1]}/${m[2]}`;
+  }
+  return fallback;
+}
+
+function parseIssueNumber(reason: string | null | undefined): number | null {
+  if (!reason) return null;
+  const m = reason.match(/^issue:(\d+)$/);
+  if (!m) return null;
+  const num = Number.parseInt(m[1], 10);
+  return Number.isFinite(num) && num > 0 ? num : null;
+}
+
+function buildIssueHtmlUrl(issueNumber: number): string {
+  return `https://github.com/${GITHUB_WORKFLOW_OWNER}/${GITHUB_WORKFLOW_REPO}/issues/${issueNumber}`;
+}
+
 function buildSubmitIssueUrl(slug: string, stars?: number): string {
   const params = new URLSearchParams({
     template: "submit-repo.yml",
@@ -116,6 +256,16 @@ function buildSubmitIssueUrl(slug: string, stars?: number): string {
     params.set("notes", `Official README already includes a zdoc.app link (${stars} stars).`);
   }
   return `https://github.com/${GITHUB_WORKFLOW_OWNER}/${GITHUB_WORKFLOW_REPO}/issues/new?${params.toString()}`;
+}
+
+function githubHeaders(token: string, extra?: Record<string, string>): Record<string, string> {
+  return {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "zdoc-edge-onboard/1.0",
+    "X-GitHub-Api-Version": "2022-11-28",
+    Authorization: `Bearer ${token}`,
+    ...extra,
+  };
 }
 
 interface OnboardQueueRow {
@@ -130,12 +280,28 @@ interface OnboardQueueRow {
 }
 
 interface GithubInspection {
-  ok: boolean;
-  status: "eligible" | "not_found" | "not_linked" | "below_stars" | "ineligible" | "api_error";
+  status: "eligible_auto" | "eligible_review" | "not_found" | "not_linked" | "ineligible" | "api_error";
+  canonicalOwner: string;
+  canonicalRepo: string;
   canonicalSlug: string;
   stars: number;
+  isFork: boolean;
+  parentSlug: string;
+  readmeBytes: number;
+  detectedLang: string;
   reason: string;
 }
+
+export type OnboardOutcome =
+  | { kind: "ready"; canonicalSlug: string }
+  | { kind: "queued"; canonicalSlug: string; stars: number }
+  | { kind: "processing"; canonicalSlug: string; stars: number }
+  | { kind: "issue_created"; canonicalSlug: string; stars: number; issueNumber: number; issueUrl: string; reason: string }
+  | { kind: "not_linked"; canonicalSlug: string; stars: number; reason: string }
+  | { kind: "not_found"; canonicalSlug: string; reason: string }
+  | { kind: "ineligible"; canonicalSlug: string; stars: number; reason: string }
+  | { kind: "manual_fallback"; canonicalSlug: string; stars: number; issueUrl: string; reason: string }
+  | { kind: "api_error"; canonicalSlug: string; reason: string };
 
 async function inspectGithubRepo(
   owner: string,
@@ -143,12 +309,8 @@ async function inspectGithubRepo(
   token: string,
   minAutoStars: number,
 ): Promise<GithubInspection> {
-  const headers = {
-    Accept: "application/vnd.github+json",
-    "User-Agent": "zdoc-edge-onboard/1.0",
-    "X-GitHub-Api-Version": "2022-11-28",
-    Authorization: `Bearer ${token}`,
-  };
+  const headers = githubHeaders(token);
+  const fallbackSlug = `${owner}/${repo}`;
 
   try {
     const repoRes = await fetch(
@@ -156,14 +318,30 @@ async function inspectGithubRepo(
       { headers },
     );
     if (repoRes.status === 404) {
-      return { ok: false, status: "not_found", canonicalSlug: `${owner}/${repo}`, stars: 0, reason: "Repository not found" };
+      return {
+        status: "not_found",
+        canonicalOwner: owner,
+        canonicalRepo: repo,
+        canonicalSlug: fallbackSlug,
+        stars: 0,
+        isFork: false,
+        parentSlug: "",
+        readmeBytes: 0,
+        detectedLang: "en",
+        reason: "Repository not found",
+      };
     }
     if (!repoRes.ok) {
       return {
-        ok: false,
         status: "api_error",
-        canonicalSlug: `${owner}/${repo}`,
+        canonicalOwner: owner,
+        canonicalRepo: repo,
+        canonicalSlug: fallbackSlug,
         stars: 0,
+        isFork: false,
+        parentSlug: "",
+        readmeBytes: 0,
+        detectedLang: "en",
         reason: `GitHub API returned ${repoRes.status}`,
       };
     }
@@ -173,6 +351,7 @@ async function inspectGithubRepo(
       name?: string;
       private?: boolean;
       fork?: boolean;
+      parent?: { full_name?: string };
       archived?: boolean;
       disabled?: boolean;
       stargazers_count?: number;
@@ -182,14 +361,21 @@ async function inspectGithubRepo(
     const canonicalRepo = repoData.name || repo;
     const canonicalSlug = `${canonicalOwner}/${canonicalRepo}`;
     const stars = Number(repoData.stargazers_count) || 0;
+    const isFork = Boolean(repoData.fork);
+    const parentSlug = typeof repoData.parent?.full_name === "string" ? repoData.parent.full_name : "";
 
-    if (repoData.private || repoData.fork || repoData.archived || repoData.disabled) {
+    if (repoData.private || repoData.archived || repoData.disabled) {
       return {
-        ok: false,
         status: "ineligible",
+        canonicalOwner,
+        canonicalRepo,
         canonicalSlug,
         stars,
-        reason: "Repository is private, forked, archived, or disabled",
+        isFork,
+        parentSlug,
+        readmeBytes: 0,
+        detectedLang: "en",
+        reason: "Repository is private, archived, or disabled",
       };
     }
 
@@ -199,10 +385,15 @@ async function inspectGithubRepo(
     );
     if (!readmeRes.ok) {
       return {
-        ok: false,
         status: "not_linked",
+        canonicalOwner,
+        canonicalRepo,
         canonicalSlug,
         stars,
+        isFork,
+        parentSlug,
+        readmeBytes: 0,
+        detectedLang: "en",
         reason: "No readable README found",
       };
     }
@@ -210,6 +401,7 @@ async function inspectGithubRepo(
     const readmeData = (await readmeRes.json()) as { content?: string; size?: number };
     const readmeText = decodeBase64Utf8(readmeData.content || "");
     const readmeBytes = new TextEncoder().encode(readmeText).byteLength;
+    const detectedLang = detectReadmeLang(readmeText);
 
     const hasOwnLink =
       readmeContainsRepoZdocLink(readmeText, canonicalOwner, canonicalRepo) ||
@@ -217,41 +409,87 @@ async function inspectGithubRepo(
 
     if (!hasOwnLink) {
       return {
-        ok: false,
         status: "not_linked",
+        canonicalOwner,
+        canonicalRepo,
         canonicalSlug,
         stars,
+        isFork,
+        parentSlug,
+        readmeBytes,
+        detectedLang,
         reason: "README does not contain a zdoc.app link pointing to this repository",
       };
     }
 
-    if (readmeBytes < MIN_README_BYTES || readmeBytes > MAX_README_BYTES) {
+    if (readmeBytes < MIN_README_BYTES) {
       return {
-        ok: false,
         status: "ineligible",
+        canonicalOwner,
+        canonicalRepo,
         canonicalSlug,
         stars,
-        reason: `README size ${(readmeBytes / 1024).toFixed(1)} KB is outside auto-onboard bounds (0.5–80 KB)`,
+        isFork,
+        parentSlug,
+        readmeBytes,
+        detectedLang,
+        reason: `README is too short (${readmeBytes} bytes; minimum is ${MIN_README_BYTES} bytes)`,
+      };
+    }
+
+    if (readmeBytes > MAX_README_BYTES) {
+      return {
+        status: "eligible_review",
+        canonicalOwner,
+        canonicalRepo,
+        canonicalSlug,
+        stars,
+        isFork,
+        parentSlug,
+        readmeBytes,
+        detectedLang,
+        reason: `Large README (${(readmeBytes / 1024).toFixed(1)} KB > 80 KB)`,
       };
     }
 
     if (stars < minAutoStars) {
       return {
-        ok: false,
-        status: "below_stars",
+        status: "eligible_review",
+        canonicalOwner,
+        canonicalRepo,
         canonicalSlug,
         stars,
-        reason: `Repository has ${stars} stars (auto-onboard requires ${minAutoStars}+ stars)`,
+        isFork,
+        parentSlug,
+        readmeBytes,
+        detectedLang,
+        reason: `Under ${minAutoStars} stars (${stars}★)`,
       };
     }
 
-    return { ok: true, status: "eligible", canonicalSlug, stars, reason: "" };
+    return {
+      status: "eligible_auto",
+      canonicalOwner,
+      canonicalRepo,
+      canonicalSlug,
+      stars,
+      isFork,
+      parentSlug,
+      readmeBytes,
+      detectedLang,
+      reason: "",
+    };
   } catch (err) {
     return {
-      ok: false,
       status: "api_error",
-      canonicalSlug: `${owner}/${repo}`,
+      canonicalOwner: owner,
+      canonicalRepo: repo,
+      canonicalSlug: fallbackSlug,
       stars: 0,
+      isFork: false,
+      parentSlug: "",
+      readmeBytes: 0,
+      detectedLang: "en",
       reason: err instanceof Error ? err.message : "Network error",
     };
   }
@@ -263,13 +501,7 @@ async function dispatchOnboardWorkflow(token: string): Promise<boolean> {
       `https://api.github.com/repos/${GITHUB_WORKFLOW_OWNER}/${GITHUB_WORKFLOW_REPO}/actions/workflows/${GITHUB_WORKFLOW_FILE}/dispatches`,
       {
         method: "POST",
-        headers: {
-          Accept: "application/vnd.github+json",
-          "Content-Type": "application/json",
-          "User-Agent": "zdoc-edge-onboard/1.0",
-          "X-GitHub-Api-Version": "2022-11-28",
-          Authorization: `Bearer ${token}`,
-        },
+        headers: githubHeaders(token, { "Content-Type": "application/json" }),
         body: JSON.stringify({ ref: "main" }),
       },
     );
@@ -279,14 +511,495 @@ async function dispatchOnboardWorkflow(token: string): Promise<boolean> {
   }
 }
 
-async function consumeDailyQuota(db: D1Database, dailyCap: number): Promise<boolean> {
-  const today = utcDateString();
-  await db.prepare("INSERT OR IGNORE INTO onboard_daily_quota (date, count) VALUES (?, 0)").bind(today).run();
+async function consumeQuotaKey(db: D1Database, key: string, cap: number): Promise<boolean> {
+  await db.prepare("INSERT OR IGNORE INTO onboard_daily_quota (date, count) VALUES (?, 0)").bind(key).run();
   const updateRes = await db
     .prepare("UPDATE onboard_daily_quota SET count = count + 1 WHERE date = ? AND count < ?")
-    .bind(today, dailyCap)
+    .bind(key, cap)
     .run();
   return (updateRes.meta?.changes ?? 0) > 0;
+}
+
+async function releaseQuotaKey(db: D1Database, key: string): Promise<void> {
+  try {
+    await db
+      .prepare("UPDATE onboard_daily_quota SET count = CASE WHEN count > 0 THEN count - 1 ELSE 0 END WHERE date = ?")
+      .bind(key)
+      .run();
+  } catch {
+    // Non-fatal rollback
+  }
+}
+
+async function findExistingOpenReviewIssue(
+  canonicalSlug: string,
+  token: string,
+): Promise<{ number: number; htmlUrl: string; createdAtSec: number | null } | null> {
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB_WORKFLOW_OWNER}/${GITHUB_WORKFLOW_REPO}/issues?state=open&labels=repo-request&per_page=100`,
+      { headers: githubHeaders(token) },
+    );
+    if (!res.ok) return null;
+    const issues = (await res.json()) as Array<{
+      number?: number;
+      html_url?: string;
+      title?: string;
+      body?: string;
+      created_at?: string;
+      pull_request?: unknown;
+    }>;
+
+    const escSlug = escapeRegex(canonicalSlug);
+    const exactSlugRe = new RegExp(`(?:^|[\\s\`\\[])${escSlug}(?:$|[\\s\`\\]/?#)"'>])`, "i");
+    const exactUrlRe = new RegExp(`github\\.com\\/${escSlug}(?:[/?#)\\]"'\\s>]|$)`, "i");
+
+    for (const issue of issues) {
+      if (issue.pull_request || !issue.number) continue;
+      const title = issue.title || "";
+      const body = issue.body || "";
+      if (exactSlugRe.test(title) || exactUrlRe.test(body)) {
+        const parsedTs = issue.created_at ? Math.floor(Date.parse(issue.created_at) / 1000) : NaN;
+        return {
+          number: issue.number,
+          htmlUrl: issue.html_url || buildIssueHtmlUrl(issue.number),
+          createdAtSec: Number.isFinite(parsedTs) && parsedTs > 0 ? parsedTs : null,
+        };
+      }
+    }
+  } catch {
+    // Non-fatal; proceed to creation
+  }
+  return null;
+}
+
+async function createAutoReviewIssue(
+  inspection: GithubInspection,
+  triggerReason: string,
+  token: string,
+): Promise<{ number: number; htmlUrl: string } | null> {
+  const sizeKb = (inspection.readmeBytes / 1024).toFixed(1);
+  const sizeNote = inspection.readmeBytes > MAX_README_BYTES ? `${sizeKb} KB (>80 KB)` : `${sizeKb} KB`;
+  const forkNote = inspection.isFork
+    ? `Yes (parent: \`${inspection.parentSlug || "unknown"}\`)`
+    : "No";
+
+  // Keep the target repo URL as the very first URL in the body so onboard-repos.yml always extracts it accurately.
+  const body = [
+    `https://github.com/${inspection.canonicalSlug}`,
+    "",
+    "Auto-submitted via zdoc.app after verifying that the official README embeds a `zdoc.app` link.",
+    "",
+    "| Field | Value |",
+    "| :--- | :--- |",
+    `| Repository | \`${inspection.canonicalSlug}\` |`,
+    `| Stars | ${inspection.stars} |`,
+    `| Fork | ${forkNote} |`,
+    `| README Size | ${sizeNote} |`,
+    `| Detected Source Language | \`${inspection.detectedLang}\` |`,
+    `| Review Reason | ${triggerReason || "Standard review"} |`,
+    "",
+    "---",
+    "_Maintainer action: add the `approved` label to automatically translate, validate, and publish this repository._",
+  ].join("\n");
+
+  try {
+    const res = await fetch(
+      `https://api.github.com/repos/${GITHUB_WORKFLOW_OWNER}/${GITHUB_WORKFLOW_REPO}/issues`,
+      {
+        method: "POST",
+        headers: githubHeaders(token, { "Content-Type": "application/json" }),
+        body: JSON.stringify({
+          title: `[Add Repo] ${inspection.canonicalSlug}`,
+          body,
+          labels: ["repo-request"],
+        }),
+      },
+    );
+    if (!res.ok) {
+      console.warn(`[onboard] Failed to create GitHub issue (${res.status}) for ${inspection.canonicalSlug}`);
+      return null;
+    }
+    const created = (await res.json()) as { number?: number; html_url?: string };
+    if (!created.number) return null;
+    return {
+      number: created.number,
+      htmlUrl: created.html_url || buildIssueHtmlUrl(created.number),
+    };
+  } catch (err) {
+    console.warn("[onboard] Exception creating GitHub issue:", err);
+    return null;
+  }
+}
+
+async function ensureAutoReviewIssue(
+  db: D1Database,
+  inspection: GithubInspection,
+  triggerReason: string,
+  token: string,
+  nowSec: number,
+  dailyIssueCap: number,
+  ownerDailyLimit: number,
+): Promise<OnboardOutcome> {
+  const canonicalKey = inspection.canonicalSlug.toLowerCase();
+
+  // 1. Check D1 for an already-created issue for the canonical slug
+  const existingCanonical = await db
+    .prepare("SELECT canonical_slug, status, stars, reason FROM onboard_queue WHERE slug = ?")
+    .bind(canonicalKey)
+    .first<Pick<OnboardQueueRow, "canonical_slug" | "status" | "stars" | "reason">>();
+
+  if (existingCanonical?.status === "issue_created") {
+    const existingNum = parseIssueNumber(existingCanonical.reason);
+    if (existingNum) {
+      return {
+        kind: "issue_created",
+        canonicalSlug: existingCanonical.canonical_slug,
+        stars: inspection.stars,
+        issueNumber: existingNum,
+        issueUrl: buildIssueHtmlUrl(existingNum),
+        reason: triggerReason,
+      };
+    }
+  }
+
+  // 2. Check GitHub open repo-request issues to avoid duplicate submissions
+  const existingGhIssue = await findExistingOpenReviewIssue(inspection.canonicalSlug, token);
+  if (existingGhIssue) {
+    const recordedCreatedAt = existingGhIssue.createdAtSec ?? nowSec;
+    await db
+      .prepare(
+        `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
+         VALUES (?, ?, 'issue_created', ?, ?, 1, ?, ?)
+         ON CONFLICT(slug) DO UPDATE SET
+           canonical_slug = excluded.canonical_slug,
+           status = 'issue_created',
+           stars = excluded.stars,
+           reason = excluded.reason,
+           created_at = CASE WHEN onboard_queue.status = 'issue_created' THEN onboard_queue.created_at ELSE excluded.created_at END,
+           updated_at = excluded.updated_at`,
+      )
+      .bind(canonicalKey, inspection.canonicalSlug, inspection.stars, `issue:${existingGhIssue.number}`, recordedCreatedAt, nowSec)
+      .run();
+
+    return {
+      kind: "issue_created",
+      canonicalSlug: inspection.canonicalSlug,
+      stars: inspection.stars,
+      issueNumber: existingGhIssue.number,
+      issueUrl: existingGhIssue.htmlUrl,
+      reason: triggerReason,
+    };
+  }
+
+  // 3. Per-owner 24h auto-issue limit (zero schema change using exact prefix match on slug)
+  const ownerPrefix = `${inspection.canonicalOwner.toLowerCase()}/`;
+  const ownerWindowStart = nowSec - OWNER_WINDOW_SEC;
+  const ownerCountRow = await db
+    .prepare(
+      `SELECT COUNT(*) AS cnt FROM onboard_queue
+       WHERE substr(slug, 1, ?) = ? AND status = 'issue_created' AND created_at >= ?`,
+    )
+    .bind(ownerPrefix.length, ownerPrefix, ownerWindowStart)
+    .first<{ cnt: number }>();
+
+  if ((ownerCountRow?.cnt ?? 0) >= ownerDailyLimit) {
+    return {
+      kind: "manual_fallback",
+      canonicalSlug: inspection.canonicalSlug,
+      stars: inspection.stars,
+      issueUrl: buildSubmitIssueUrl(inspection.canonicalSlug, inspection.stars),
+      reason: `Owner auto-submission limit (${ownerDailyLimit}/24h) reached; please submit directly via GitHub Issue.`,
+    };
+  }
+
+  // 4. Atomically acquire a short-lived D1 lock so concurrent requests never create duplicate Issues
+  const lockStaleCutoff = nowSec - CREATING_ISSUE_STALE_SEC;
+  const lockRes = await db
+    .prepare(
+      `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
+       VALUES (?, ?, 'creating_issue', ?, '', 1, ?, ?)
+       ON CONFLICT(slug) DO UPDATE SET
+         canonical_slug = excluded.canonical_slug,
+         status = 'creating_issue',
+         stars = excluded.stars,
+         updated_at = excluded.updated_at
+       WHERE onboard_queue.status NOT IN ('queued', 'processing', 'issue_created', 'creating_issue')
+          OR (onboard_queue.status = 'creating_issue' AND onboard_queue.updated_at < ?)`,
+    )
+    .bind(canonicalKey, inspection.canonicalSlug, inspection.stars, nowSec, nowSec, lockStaleCutoff)
+    .run();
+
+  if ((lockRes.meta?.changes ?? 0) === 0) {
+    // Another concurrent request owns the lock or already created the Issue; wait briefly and re-read
+    await new Promise((resolve) => setTimeout(resolve, 700));
+    const latest = await db
+      .prepare("SELECT canonical_slug, status, stars, reason FROM onboard_queue WHERE slug = ?")
+      .bind(canonicalKey)
+      .first<Pick<OnboardQueueRow, "canonical_slug" | "status" | "stars" | "reason">>();
+    if (latest?.status === "issue_created") {
+      const existingNum = parseIssueNumber(latest.reason);
+      if (existingNum) {
+        return {
+          kind: "issue_created",
+          canonicalSlug: latest.canonical_slug,
+          stars: latest.stars,
+          issueNumber: existingNum,
+          issueUrl: buildIssueHtmlUrl(existingNum),
+          reason: triggerReason,
+        };
+      }
+    }
+    if (latest?.status === "queued" || latest?.status === "processing") {
+      return { kind: latest.status, canonicalSlug: latest.canonical_slug, stars: latest.stars };
+    }
+    return {
+      kind: "api_error",
+      canonicalSlug: inspection.canonicalSlug,
+      reason: "Submission is already in progress; please retry in a few seconds.",
+    };
+  }
+
+  // 5. Global daily auto-issue cap (reuses onboard_daily_quota with 'issue:YYYY-MM-DD' key)
+  const issueQuotaKey = `issue:${utcDateString()}`;
+  const hasIssueQuota = await consumeQuotaKey(db, issueQuotaKey, dailyIssueCap);
+  if (!hasIssueQuota) {
+    await db
+      .prepare("UPDATE onboard_queue SET status = 'failed', reason = 'daily issue cap reached', updated_at = ? WHERE slug = ? AND status = 'creating_issue'")
+      .bind(nowSec, canonicalKey)
+      .run();
+    return {
+      kind: "manual_fallback",
+      canonicalSlug: inspection.canonicalSlug,
+      stars: inspection.stars,
+      issueUrl: buildSubmitIssueUrl(inspection.canonicalSlug, inspection.stars),
+      reason: `Daily auto-submission capacity (${dailyIssueCap}/day) reached; please submit directly via GitHub Issue.`,
+    };
+  }
+
+  // 6. Create the GitHub Issue automatically
+  const created = await createAutoReviewIssue(inspection, triggerReason, token);
+  if (!created) {
+    await releaseQuotaKey(db, issueQuotaKey);
+    await db
+      .prepare("UPDATE onboard_queue SET status = 'failed', reason = 'issue creation failed', updated_at = ? WHERE slug = ? AND status = 'creating_issue'")
+      .bind(nowSec, canonicalKey)
+      .run();
+    return {
+      kind: "manual_fallback",
+      canonicalSlug: inspection.canonicalSlug,
+      stars: inspection.stars,
+      issueUrl: buildSubmitIssueUrl(inspection.canonicalSlug, inspection.stars),
+      reason: "Automatic issue submission is temporarily unavailable; please submit via the pre-filled GitHub Issue link.",
+    };
+  }
+
+  await db
+    .prepare(
+      `UPDATE onboard_queue
+       SET canonical_slug = ?, status = 'issue_created', stars = ?, reason = ?, created_at = ?, updated_at = ?
+       WHERE slug = ?`,
+    )
+    .bind(inspection.canonicalSlug, inspection.stars, `issue:${created.number}`, nowSec, nowSec, canonicalKey)
+    .run();
+
+  return {
+    kind: "issue_created",
+    canonicalSlug: inspection.canonicalSlug,
+    stars: inspection.stars,
+    issueNumber: created.number,
+    issueUrl: created.htmlUrl,
+    reason: triggerReason,
+  };
+}
+
+/**
+ * Core link verification, auto-onboarding (100★+), and automatic review Issue creation (<100★ or >80KB).
+ * Shared by both POST /api/activate and GET /{locale}/{owner}/{repo}.
+ */
+async function evaluateAndTriggerOnboard(
+  owner: string,
+  repo: string,
+  forceRetry: boolean,
+  env: OnboardEnv,
+  ctx: ExecutionContext,
+): Promise<OnboardOutcome> {
+  const fallbackSlug = `${owner}/${repo}`;
+  if (!env.DB || !env.GITHUB_DISPATCH_TOKEN?.trim()) {
+    return { kind: "api_error", canonicalSlug: fallbackSlug, reason: "Onboarding service is not configured" };
+  }
+
+  const minAutoStars = parsePositiveInt(env.ONBOARD_MIN_STARS, DEFAULT_MIN_AUTO_STARS, 0);
+  const dailyCap = parsePositiveInt(env.ONBOARD_DAILY_CAP, DEFAULT_DAILY_AUTO_CAP, 1);
+  const dailyIssueCap = parsePositiveInt(env.ONBOARD_DAILY_ISSUE_CAP, DEFAULT_DAILY_ISSUE_CAP, 1);
+  const ownerDailyLimit = parsePositiveInt(env.ONBOARD_OWNER_DAILY_ISSUES, DEFAULT_OWNER_DAILY_ISSUES, 1);
+
+  const slugKey = fallbackSlug.toLowerCase();
+  const nowSec = Math.floor(Date.now() / 1000);
+  const token = env.GITHUB_DISPATCH_TOKEN.trim();
+
+  try {
+    const existing = await env.DB.prepare("SELECT * FROM onboard_queue WHERE slug = ?")
+      .bind(slugKey)
+      .first<OnboardQueueRow>();
+
+    if (existing) {
+      if (existing.status === "queued") {
+        if (nowSec - existing.updated_at >= REDISPATCH_STALE_SEC) {
+          ctx.waitUntil(
+            (async () => {
+              await env.DB!.prepare("UPDATE onboard_queue SET updated_at = ? WHERE slug = ?").bind(nowSec, slugKey).run();
+              await dispatchOnboardWorkflow(token);
+            })(),
+          );
+        }
+        return { kind: "queued", canonicalSlug: existing.canonical_slug, stars: existing.stars };
+      }
+
+      if (existing.status === "processing" && nowSec - existing.updated_at < PROCESSING_STALE_SEC) {
+        return { kind: "processing", canonicalSlug: existing.canonical_slug, stars: existing.stars };
+      }
+
+      if (existing.status === "issue_created") {
+        const issueNum = parseIssueNumber(existing.reason);
+        if (issueNum) {
+          return {
+            kind: "issue_created",
+            canonicalSlug: existing.canonical_slug,
+            stars: existing.stars,
+            issueNumber: issueNum,
+            issueUrl: buildIssueHtmlUrl(issueNum),
+            reason: "",
+          };
+        }
+      }
+
+      if (!forceRetry && nowSec - existing.updated_at < NEGATIVE_CACHE_TTL_SEC) {
+        if (existing.status === "not_linked") {
+          return { kind: "not_linked", canonicalSlug: existing.canonical_slug, stars: existing.stars, reason: existing.reason };
+        }
+        if (existing.status === "ineligible" || existing.status === "failed") {
+          return { kind: "ineligible", canonicalSlug: existing.canonical_slug, stars: existing.stars, reason: existing.reason };
+        }
+      }
+    }
+
+    const inspection = await inspectGithubRepo(owner, repo, token, minAutoStars);
+    if (inspection.status === "api_error") {
+      return { kind: "api_error", canonicalSlug: inspection.canonicalSlug, reason: inspection.reason };
+    }
+    if (inspection.status === "not_found") {
+      return { kind: "not_found", canonicalSlug: inspection.canonicalSlug, reason: inspection.reason };
+    }
+
+    if (inspection.status === "not_linked" || inspection.status === "ineligible") {
+      await env.DB.prepare(
+        `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
+         VALUES (?, ?, ?, ?, ?, 0, ?, ?)
+         ON CONFLICT(slug) DO UPDATE SET
+           canonical_slug = excluded.canonical_slug,
+           status = excluded.status,
+           stars = excluded.stars,
+           reason = excluded.reason,
+           updated_at = excluded.updated_at`,
+      )
+        .bind(slugKey, inspection.canonicalSlug, inspection.status, inspection.stars, inspection.reason, nowSec, nowSec)
+        .run();
+
+      if (inspection.status === "not_linked") {
+        return {
+          kind: "not_linked",
+          canonicalSlug: inspection.canonicalSlug,
+          stars: inspection.stars,
+          reason: inspection.reason,
+        };
+      }
+      return {
+        kind: "ineligible",
+        canonicalSlug: inspection.canonicalSlug,
+        stars: inspection.stars,
+        reason: inspection.reason,
+      };
+    }
+
+    const canonicalKey = inspection.canonicalSlug.toLowerCase();
+    if (canonicalKey !== slugKey) {
+      const existingCanonical = await env.DB.prepare("SELECT * FROM onboard_queue WHERE slug = ?")
+        .bind(canonicalKey)
+        .first<OnboardQueueRow>();
+      if (existingCanonical?.status === "queued") {
+        return { kind: "queued", canonicalSlug: existingCanonical.canonical_slug, stars: existingCanonical.stars };
+      }
+      if (existingCanonical?.status === "processing" && nowSec - existingCanonical.updated_at < PROCESSING_STALE_SEC) {
+        return { kind: "processing", canonicalSlug: existingCanonical.canonical_slug, stars: existingCanonical.stars };
+      }
+      if (existingCanonical?.status === "issue_created") {
+        const issueNum = parseIssueNumber(existingCanonical.reason);
+        if (issueNum) {
+          return {
+            kind: "issue_created",
+            canonicalSlug: existingCanonical.canonical_slug,
+            stars: existingCanonical.stars,
+            issueNumber: issueNum,
+            issueUrl: buildIssueHtmlUrl(issueNum),
+            reason: "",
+          };
+        }
+      }
+    }
+
+    // Channel A: 100★+ and README <= 80 KB -> Instant automatic translation
+    if (inspection.status === "eligible_auto") {
+      const hasQuota = await consumeQuotaKey(env.DB, utcDateString(), dailyCap);
+      if (hasQuota) {
+        await env.DB.prepare(
+          `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
+           VALUES (?, ?, 'queued', ?, '', 1, ?, ?)
+           ON CONFLICT(slug) DO UPDATE SET
+             canonical_slug = excluded.canonical_slug,
+             status = 'queued',
+             stars = excluded.stars,
+             reason = '',
+             attempts = onboard_queue.attempts + 1,
+             updated_at = excluded.updated_at`,
+        )
+          .bind(canonicalKey, inspection.canonicalSlug, inspection.stars, nowSec, nowSec)
+          .run();
+
+        ctx.waitUntil(dispatchOnboardWorkflow(token));
+        return { kind: "queued", canonicalSlug: inspection.canonicalSlug, stars: inspection.stars };
+      }
+
+      // Daily auto-onboard cap reached -> gracefully route to automatic review Issue
+      return ensureAutoReviewIssue(
+        env.DB,
+        inspection,
+        `Daily instant auto-onboard cap (${dailyCap}/day) reached`,
+        token,
+        nowSec,
+        dailyIssueCap,
+        ownerDailyLimit,
+      );
+    }
+
+    // Channel B: Under 100★ or Large README (>80 KB) -> Automatic GitHub Issue creation
+    return ensureAutoReviewIssue(
+      env.DB,
+      inspection,
+      inspection.reason,
+      token,
+      nowSec,
+      dailyIssueCap,
+      ownerDailyLimit,
+    );
+  } catch (err) {
+    console.error("[onboard] Edge onboard error:", err);
+    return {
+      kind: "api_error",
+      canonicalSlug: fallbackSlug,
+      reason: err instanceof Error ? err.message : "Unexpected error",
+    };
+  }
 }
 
 function renderWaitingPage(locale: string, canonicalSlug: string): Response {
@@ -360,16 +1073,65 @@ function renderWaitingPage(locale: string, canonicalSlug: string): Response {
   return htmlResponse(html, 202);
 }
 
-function renderManualReviewPage(locale: string, canonicalSlug: string, stars: number, minStars: number, reason: string): Response {
+function renderReviewSubmittedPage(locale: string, canonicalSlug: string, issueNumber: number, issueUrl: string): Response {
   const isZh = locale === "zh";
   const safeSlug = escapeHtml(canonicalSlug);
   const safeLocale = escapeHtml(locale);
-  const issueUrl = escapeHtml(buildSubmitIssueUrl(canonicalSlug, stars));
-  const title = isZh ? `申请收录 ${safeSlug} | zdoc.app` : `Submit ${safeSlug} to zdoc.app`;
-  const heading = isZh ? "已检测到 README 链接，提交 Issue 即可快速收录" : "zdoc Link Detected — Request Quick Review";
+  const safeIssueUrl = escapeHtml(issueUrl);
+  const title = isZh ? `已提交收录 ${safeSlug} | zdoc.app` : `Submitted ${safeSlug} | zdoc.app`;
+  const heading = isZh ? "已检测到 README 链接，已自动进入收录队列" : "zdoc Link Verified — Queued for Publishing";
   const body = isZh
-    ? `我们已检测到 <strong>${safeSlug}</strong>（当前 ${stars}★）的官方 README 包含 zdoc.app 链接。目前 <strong>${minStars}★ 以上</strong>仓库支持全自动秒收，${minStars}★ 以下仓库请点击下方按钮在公开仓库一键提交申请（已自动预填信息），审核打标后即自动上线。`
-    : `We detected a zdoc.app link in <strong>${safeSlug}</strong> (${stars}★). Repositories with <strong>${minStars}+ stars</strong> are onboarded automatically; for projects under ${minStars} stars, click below to submit a pre-filled request on GitHub for quick approval.`;
+    ? `我们已确认 <strong>${safeSlug}</strong> 的官方 README 包含 zdoc.app 链接，并为你自动创建了收录追踪记录（<strong>Issue #${issueNumber}</strong>）。人工确认后会立即自动生成 9 语种译文并上线（通常 24 小时内），你无需进行任何其他操作。`
+    : `We verified the zdoc.app link in <strong>${safeSlug}</strong>'s official README and automatically queued it for publishing (<strong>Issue #${issueNumber}</strong>). Once confirmed, 9-language translations will publish automatically (typically within 24 hours) with no further action needed.`;
+  const trackLabel = isZh ? `查看收录进度 (Issue #${issueNumber})` : `Track Progress (Issue #${issueNumber})`;
+  const ghLabel = isZh ? "返回 GitHub 原仓库" : "View on GitHub";
+
+  const html = `<!doctype html>
+<html lang="${safeLocale}">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow" />
+  <title>${title}</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #fff; color: #111827; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 24px; }
+    @media (prefers-color-scheme: dark) { body { background: #0d1117; color: #e6edf3; } .card { border-color: #30363d; background: #161b22; } .btn-sec { border-color: #30363d; color: #e6edf3; } .badge { background: rgba(34,197,94,0.16); color: #4ade80; } }
+    .card { max-width: 560px; width: 100%; border: 1px solid #e5e7eb; border-radius: 14px; padding: 32px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.04); }
+    .badge { width: 40px; height: 40px; border-radius: 9999px; background: #dcfce7; color: #15803d; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 16px; font-size: 20px; font-weight: 700; }
+    h1 { font-size: 21px; margin: 0 0 12px; font-weight: 600; }
+    p { font-size: 15px; line-height: 1.65; margin: 0 0 20px; }
+    .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 22px; }
+    a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 8px; }
+    .btn-pri { background: #2563eb; color: #fff; }
+    .btn-sec { border: 1px solid #d1d5db; color: #111827; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge" aria-hidden="true">✓</div>
+    <h1>${heading}</h1>
+    <p>${body}</p>
+    <div class="actions">
+      <a class="btn-pri" href="${safeIssueUrl}" target="_blank" rel="noopener noreferrer">${trackLabel}</a>
+      <a class="btn-sec" href="https://github.com/${safeSlug}" target="_blank" rel="noopener noreferrer">${ghLabel}</a>
+    </div>
+  </main>
+</body>
+</html>`;
+  return htmlResponse(html, 202);
+}
+
+function renderManualFallbackPage(locale: string, canonicalSlug: string, issueUrl: string, reason: string): Response {
+  const isZh = locale === "zh";
+  const safeSlug = escapeHtml(canonicalSlug);
+  const safeLocale = escapeHtml(locale);
+  const safeIssueUrl = escapeHtml(issueUrl);
+  const title = isZh ? `申请收录 ${safeSlug} | zdoc.app` : `Submit ${safeSlug} to zdoc.app`;
+  const heading = isZh ? "已检测到 README 链接，点击完成收录提交" : "zdoc Link Verified — Complete Submission";
+  const body = isZh
+    ? `我们已检测到 <strong>${safeSlug}</strong> 的官方 README 包含 zdoc.app 链接。请点击下方按钮打开已自动填好的 GitHub Issue 完成提交，确认后即自动翻译上线。`
+    : `We verified the zdoc.app link in <strong>${safeSlug}</strong>'s official README. Click below to open a pre-filled GitHub Issue and complete your submission.`;
   const submitLabel = isZh ? "一键提交收录申请（GitHub Issue）" : "Submit Onboarding Request (GitHub Issue)";
   const ghLabel = isZh ? "返回 GitHub 原仓库" : "View on GitHub";
 
@@ -400,18 +1162,18 @@ function renderManualReviewPage(locale: string, canonicalSlug: string, stars: nu
     <p>${body}</p>
     ${reason ? `<p class="muted">${escapeHtml(reason)}</p>` : ""}
     <div class="actions">
-      <a class="btn-pri" href="${issueUrl}" target="_blank" rel="noopener noreferrer">${submitLabel}</a>
+      <a class="btn-pri" href="${safeIssueUrl}" target="_blank" rel="noopener noreferrer">${submitLabel}</a>
       <a class="btn-sec" href="https://github.com/${safeSlug}" target="_blank" rel="noopener noreferrer">${ghLabel}</a>
     </div>
   </main>
 </body>
 </html>`;
-  return htmlResponse(html, 404);
+  return htmlResponse(html, 202);
 }
 
 /**
  * Edge self-healing auto-onboarding check for unindexed localized repo requests.
- * Returns a Response (202 waiting page or tailored 404 guide) when handled, or null to fall back to default 404.
+ * Returns a Response (202 waiting / review-submitted page) when handled, or null to fall back to default 404.
  */
 export async function maybeHandleAutoOnboard(
   request: Request,
@@ -429,127 +1191,246 @@ export async function maybeHandleAutoOnboard(
   const ua = request.headers.get("user-agent") || "";
   if (!ua || BOT_UA_RE.test(ua)) return null;
 
-  const minAutoStars = Math.max(0, Number.parseInt(env.ONBOARD_MIN_STARS || "", 10) || DEFAULT_MIN_AUTO_STARS);
-  const dailyCap = Math.max(1, Number.parseInt(env.ONBOARD_DAILY_CAP || "", 10) || DEFAULT_DAILY_AUTO_CAP);
-  const slugKey = `${owner}/${repo}`.toLowerCase();
-  const nowSec = Math.floor(Date.now() / 1000);
   const forceRetry = url.searchParams.get("retry") === "1";
-  const token = env.GITHUB_DISPATCH_TOKEN.trim();
+  const outcome = await evaluateAndTriggerOnboard(owner, repo, forceRetry, env, ctx);
+
+  if (outcome.kind === "queued" || outcome.kind === "processing") {
+    return renderWaitingPage(locale, outcome.canonicalSlug);
+  }
+  if (outcome.kind === "issue_created") {
+    return renderReviewSubmittedPage(locale, outcome.canonicalSlug, outcome.issueNumber, outcome.issueUrl);
+  }
+  if (outcome.kind === "manual_fallback") {
+    return renderManualFallbackPage(locale, outcome.canonicalSlug, outcome.issueUrl, outcome.reason);
+  }
+  return null;
+}
+
+/**
+ * Lightweight edge lookup for /add page: detects canonical casing, source language, and indexed state.
+ * Uses only 1 GitHub API call (/readme) + 10-min Edge Cache; zero API calls for indexed repos.
+ */
+export async function handleRepoInfoRequest(
+  request: Request,
+  url: URL,
+  env: OnboardEnv,
+  ctx: ExecutionContext,
+  resolveCanonicalRepo: (slug: string) => Promise<string | null>,
+  resolveSourceLang: (canonicalSlug: string) => Promise<string | null>,
+): Promise<Response> {
+  if (request.method !== "GET") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!isAllowedSameOriginBrowserRequest(request, url)) {
+    return jsonResponse({ error: "Forbidden" }, 403);
+  }
+
+  const rawRepo = url.searchParams.get("repo")?.trim() || "";
+  const parts = rawRepo.split("/").filter(Boolean);
+  if (parts.length !== 2 || !isValidRepoSlugParts(parts[0], parts[1])) {
+    return jsonResponse({ error: "Invalid repo parameter" }, 400);
+  }
+
+  const [owner, repo] = parts;
+  const fallbackSlug = `${owner}/${repo}`;
+
+  // 1. Fast path: already indexed in static site maps
+  const indexedCanonical = await resolveCanonicalRepo(fallbackSlug);
+  if (indexedCanonical) {
+    const sourceLang = (await resolveSourceLang(indexedCanonical)) || "en";
+    return jsonResponse(
+      {
+        indexed: true,
+        exists: true,
+        canonicalSlug: indexedCanonical,
+        sourceLang,
+        hasZdocLink: null,
+      },
+      200,
+      { "Cache-Control": "public, max-age=60, s-maxage=300" },
+    );
+  }
+
+  // 2. Check Cloudflare Edge Cache
+  const cache = (caches as unknown as { default?: Cache }).default;
+  const cacheKey = new Request(`${url.origin}/api/repo-info?repo=${encodeURIComponent(fallbackSlug.toLowerCase())}`, {
+    method: "GET",
+  });
+  if (cache) {
+    const cached = await cache.match(cacheKey);
+    if (cached) return cached;
+  }
+
+  const token = env.GITHUB_DISPATCH_TOKEN?.trim();
+  if (!token) {
+    return jsonResponse({
+      indexed: false,
+      exists: null,
+      canonicalSlug: fallbackSlug,
+      sourceLang: "en",
+      hasZdocLink: null,
+    });
+  }
 
   try {
-    const existing = await env.DB.prepare("SELECT * FROM onboard_queue WHERE slug = ?")
-      .bind(slugKey)
-      .first<OnboardQueueRow>();
+    const readmeRes = await fetch(
+      `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/readme`,
+      { headers: githubHeaders(token) },
+    );
 
-    if (existing) {
-      if (existing.status === "queued") {
-        if (nowSec - existing.updated_at >= REDISPATCH_STALE_SEC) {
-          ctx.waitUntil(
-            (async () => {
-              await env.DB!.prepare("UPDATE onboard_queue SET updated_at = ? WHERE slug = ?").bind(nowSec, slugKey).run();
-              await dispatchOnboardWorkflow(token);
-            })(),
-          );
-        }
-        return renderWaitingPage(locale, existing.canonical_slug);
-      }
-
-      if (existing.status === "processing" && nowSec - existing.updated_at < PROCESSING_STALE_SEC) {
-        return renderWaitingPage(locale, existing.canonical_slug);
-      }
-
-      if (!forceRetry && nowSec - existing.updated_at < NEGATIVE_CACHE_TTL_SEC) {
-        if (existing.status === "below_stars") {
-          return renderManualReviewPage(locale, existing.canonical_slug, existing.stars, minAutoStars, "");
-        }
-        if (existing.status === "not_linked" || existing.status === "ineligible" || existing.status === "failed") {
-          return null;
-        }
-      }
-    }
-
-    const inspection = await inspectGithubRepo(owner, repo, token, minAutoStars);
-    if (inspection.status === "api_error" || inspection.status === "not_found") {
-      return null;
-    }
-
-    if (inspection.status === "not_linked" || inspection.status === "ineligible") {
-      await env.DB.prepare(
-        `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
-         VALUES (?, ?, ?, ?, ?, 0, ?, ?)
-         ON CONFLICT(slug) DO UPDATE SET
-           canonical_slug = excluded.canonical_slug,
-           status = excluded.status,
-           stars = excluded.stars,
-           reason = excluded.reason,
-           updated_at = excluded.updated_at`,
-      )
-        .bind(slugKey, inspection.canonicalSlug, inspection.status, inspection.stars, inspection.reason, nowSec, nowSec)
-        .run();
-
-      if (inspection.status === "ineligible" && inspection.reason.includes("README size")) {
-        return renderManualReviewPage(locale, inspection.canonicalSlug, inspection.stars, minAutoStars, inspection.reason);
-      }
-      return null;
-    }
-
-    if (inspection.status === "below_stars") {
-      await env.DB.prepare(
-        `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
-         VALUES (?, ?, 'below_stars', ?, ?, 0, ?, ?)
-         ON CONFLICT(slug) DO UPDATE SET
-           canonical_slug = excluded.canonical_slug,
-           status = 'below_stars',
-           stars = excluded.stars,
-           reason = excluded.reason,
-           updated_at = excluded.updated_at`,
-      )
-        .bind(slugKey, inspection.canonicalSlug, inspection.stars, inspection.reason, nowSec, nowSec)
-        .run();
-      return renderManualReviewPage(locale, inspection.canonicalSlug, inspection.stars, minAutoStars, "");
-    }
-
-    const canonicalKey = inspection.canonicalSlug.toLowerCase();
-    if (canonicalKey !== slugKey) {
-      const existingCanonical = await env.DB.prepare("SELECT * FROM onboard_queue WHERE slug = ?")
-        .bind(canonicalKey)
-        .first<OnboardQueueRow>();
-      if (existingCanonical && (existingCanonical.status === "queued" || existingCanonical.status === "processing")) {
-        return renderWaitingPage(locale, existingCanonical.canonical_slug);
-      }
-    }
-
-    // All 5 gates passed! Consume daily cap atomically and enqueue in D1
-    const hasQuota = await consumeDailyQuota(env.DB, dailyCap);
-    if (!hasQuota) {
-      return renderManualReviewPage(
-        locale,
-        inspection.canonicalSlug,
-        inspection.stars,
-        minAutoStars,
-        `Daily auto-onboarding capacity (${dailyCap}/day) reached; please retry tomorrow or submit an Issue.`,
+    if (readmeRes.status === 404) {
+      const res = jsonResponse(
+        {
+          indexed: false,
+          exists: false,
+          canonicalSlug: fallbackSlug,
+          sourceLang: "en",
+          hasZdocLink: false,
+        },
+        200,
+        { "Cache-Control": "public, max-age=30, s-maxage=120" },
       );
+      if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()));
+      return res;
     }
 
-    await env.DB.prepare(
-      `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
-       VALUES (?, ?, 'queued', ?, '', 1, ?, ?)
-       ON CONFLICT(slug) DO UPDATE SET
-         canonical_slug = excluded.canonical_slug,
-         status = 'queued',
-         stars = excluded.stars,
-         reason = '',
-         attempts = onboard_queue.attempts + 1,
-         updated_at = excluded.updated_at`,
-    )
-      .bind(canonicalKey, inspection.canonicalSlug, inspection.stars, nowSec, nowSec)
-      .run();
+    if (!readmeRes.ok) {
+      return jsonResponse({
+        indexed: false,
+        exists: null,
+        canonicalSlug: fallbackSlug,
+        sourceLang: "en",
+        hasZdocLink: null,
+      });
+    }
 
-    ctx.waitUntil(dispatchOnboardWorkflow(token));
-    return renderWaitingPage(locale, inspection.canonicalSlug);
-  } catch (err) {
-    console.error("[onboard] Edge auto-onboard error:", err);
-    return null;
+    const readmeData = (await readmeRes.json()) as { url?: string; content?: string };
+    const canonicalSlug = extractCanonicalSlugFromReadmeUrl(readmeData.url, fallbackSlug);
+    const [canonicalOwner, canonicalRepo] = canonicalSlug.split("/");
+    const readmeText = decodeBase64Utf8(readmeData.content || "");
+    const sourceLang = detectReadmeLang(readmeText);
+    const hasZdocLink =
+      readmeContainsRepoZdocLink(readmeText, canonicalOwner, canonicalRepo) ||
+      readmeContainsRepoZdocLink(readmeText, owner, repo);
+
+    const res = jsonResponse(
+      {
+        indexed: false,
+        exists: true,
+        canonicalSlug,
+        sourceLang,
+        hasZdocLink,
+      },
+      200,
+      { "Cache-Control": `public, max-age=30, s-maxage=${REPO_INFO_CACHE_TTL_SEC}` },
+    );
+    if (cache) ctx.waitUntil(cache.put(cacheKey, res.clone()));
+    return res;
+  } catch {
+    return jsonResponse({
+      indexed: false,
+      exists: null,
+      canonicalSlug: fallbackSlug,
+      sourceLang: "en",
+      hasZdocLink: null,
+    });
+  }
+}
+
+/**
+ * In-place activation API called by /{locale}/add when the maintainer clicks "Verify & Activate".
+ */
+export async function handleActivateRequest(
+  request: Request,
+  url: URL,
+  env: OnboardEnv,
+  ctx: ExecutionContext,
+  resolveCanonicalRepo: (slug: string) => Promise<string | null>,
+): Promise<Response> {
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!isAllowedSameOriginBrowserRequest(request, url)) {
+    return jsonResponse({ error: "Forbidden" }, 403);
+  }
+
+  let body: { repo?: string };
+  try {
+    body = (await request.json()) as { repo?: string };
+  } catch {
+    return jsonResponse({ error: "Invalid JSON body" }, 400);
+  }
+
+  const rawRepo = typeof body.repo === "string" ? body.repo.trim() : "";
+  const parts = rawRepo.split("/").filter(Boolean);
+  if (parts.length !== 2 || !isValidRepoSlugParts(parts[0], parts[1])) {
+    return jsonResponse({ error: "Invalid repo parameter" }, 400);
+  }
+
+  const [owner, repo] = parts;
+  const indexedCanonical = await resolveCanonicalRepo(`${owner}/${repo}`);
+  if (indexedCanonical) {
+    return jsonResponse({ status: "ready", canonicalSlug: indexedCanonical });
+  }
+
+  // Always force fresh README inspection when the maintainer explicitly clicks Activate
+  const outcome = await evaluateAndTriggerOnboard(owner, repo, true, env, ctx);
+  switch (outcome.kind) {
+    case "ready":
+      return jsonResponse({ status: "ready", canonicalSlug: outcome.canonicalSlug });
+    case "queued":
+    case "processing":
+      return jsonResponse({
+        status: outcome.kind,
+        canonicalSlug: outcome.canonicalSlug,
+        stars: outcome.stars,
+      });
+    case "issue_created":
+      return jsonResponse({
+        status: "issue_created",
+        canonicalSlug: outcome.canonicalSlug,
+        stars: outcome.stars,
+        issueNumber: outcome.issueNumber,
+        issueUrl: outcome.issueUrl,
+      });
+    case "not_linked":
+      return jsonResponse({
+        status: "not_linked",
+        canonicalSlug: outcome.canonicalSlug,
+        stars: outcome.stars,
+        reason: outcome.reason,
+      });
+    case "not_found":
+      return jsonResponse({
+        status: "not_found",
+        canonicalSlug: outcome.canonicalSlug,
+        reason: outcome.reason,
+      });
+    case "ineligible":
+      return jsonResponse({
+        status: "ineligible",
+        canonicalSlug: outcome.canonicalSlug,
+        stars: outcome.stars,
+        reason: outcome.reason,
+      });
+    case "manual_fallback":
+      return jsonResponse({
+        status: "manual_fallback",
+        canonicalSlug: outcome.canonicalSlug,
+        stars: outcome.stars,
+        issueUrl: outcome.issueUrl,
+        reason: outcome.reason,
+      });
+    case "api_error":
+    default:
+      return jsonResponse(
+        {
+          status: "api_error",
+          canonicalSlug: outcome.canonicalSlug,
+          reason: outcome.reason,
+        },
+        502,
+      );
   }
 }
 
@@ -585,11 +1466,14 @@ export async function handleOnboardStatusRequest(
     if (!row) {
       return jsonResponse({ status: "not_indexed" });
     }
+    const issueNumber = row.status === "issue_created" ? parseIssueNumber(row.reason) : null;
     return jsonResponse({
       status: row.status,
       canonical: row.canonical_slug,
       stars: row.stars,
-      reason: row.reason,
+      reason: issueNumber ? "" : row.reason,
+      issueNumber: issueNumber || undefined,
+      issueUrl: issueNumber ? buildIssueHtmlUrl(issueNumber) : undefined,
       updatedAt: row.updated_at,
     });
   } catch (err) {

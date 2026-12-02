@@ -4,7 +4,7 @@
 
 **Free, zero-clutter 9-language README translations for open-source GitHub repositories — automatically synced daily.**
 
-[Website](https://zdoc.app) · [Add Your Repo (30s)](https://zdoc.app/en/share) · [GitHub Trending](https://zdoc.app/en/trending) · [Submit via Issue](https://github.com/zdocapp/zdoc-app/issues/new?template=submit-repo.yml)
+[Website](https://zdoc.app) · [Add Your Repo (30s)](https://zdoc.app/en/add) · [GitHub Trending](https://zdoc.app/en/trending) · [Submit via Issue](https://github.com/zdocapp/zdoc-app/issues/new?template=submit-repo.yml)
 
 </div>
 
@@ -36,11 +36,9 @@
 
 ## Add Your Repository in 30 Seconds
 
-1. Open **[zdoc.app/en/share](https://zdoc.app/en/share)** (or **[zdoc.app/zh/share](https://zdoc.app/zh/share)**) and enter `owner/repo`.
-2. Copy the generated Markdown or HTML language bar into the top of your `README.md`.
-3. **Activate**:
-   - **100+ stars**: Click any language link you just added — our edge verifier confirms the link and publishes all 9 languages automatically in ~2–4 minutes.
-   - **Under 100 stars**: Submit a pre-filled [Onboarding Issue](https://github.com/zdocapp/zdoc-app/issues/new?template=submit-repo.yml). Once approved, translations publish automatically.
+1. Open **[zdoc.app/en/add](https://zdoc.app/en/add)** (or **[zdoc.app/zh/add](https://zdoc.app/zh/add)**) and enter `owner/repo` — your source README language is auto-excluded from the snippet.
+2. Copy the generated Markdown or HTML language bar into the top of your `README.md` and push.
+3. Click **Verify Link & Activate** (or simply click any zdoc link you just added) — repos with 100+ stars publish all 9 languages automatically in ~2–4 minutes, and smaller repos are automatically queued for quick confirmation with no manual Issue form required.
 
 ---
 
@@ -98,7 +96,7 @@ Connect this repository in Cloudflare **Workers & Pages**:
 - **Build command**: `pnpm build`
 - **Deploy command**: `npx wrangler deploy`
 - **Environment variables**: `NODE_VERSION=22`, `SITE_URL=https://zdoc.app`
-- **Worker Secrets** (set in Dashboard as `Secret`, never in `wrangler.jsonc`): `GITHUB_DISPATCH_TOKEN`, `ONBOARD_API_SECRET`
+- **Worker Secrets** (set in Dashboard as `Secret`, never in `wrangler.jsonc`): `GITHUB_DISPATCH_TOKEN` (Fine-grained PAT with `Actions: write` + `Issues: write` on `zdocapp/zdoc-app`), `ONBOARD_API_SECRET`
 - **D1 Migrations**: `pnpm --dir web exec wrangler d1 migrations apply zdoc-uv --remote`
 
 </details>

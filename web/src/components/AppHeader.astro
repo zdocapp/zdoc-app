@@ -5,7 +5,7 @@ import { LANGUAGES, type Locale } from "@/i18n/config";
 interface Props {
   locale: Locale;
   repoName?: string;
-  /** Path suffix after /{locale}, e.g. "" or "/share" or "/owner/repo" */
+  /** Path suffix after /{locale}, e.g. "" or "/add" or "/owner/repo" */
   pathSuffix?: string;
   /** Optional list of locales available for the current repo page */
   availableLocales?: Locale[];
@@ -16,7 +16,7 @@ interface Props {
 const { locale, repoName, pathSuffix = "", availableLocales, fallbackLocale } = Astro.props;
 const currentLang = LANGUAGES.find((l) => l.code === locale) || LANGUAGES[1];
 const repoUrl = repoName ? `https://github.com/${repoName}` : "";
-const shareHref = repoName ? `/${locale}/share?url=${encodeURIComponent(repoUrl)}` : "";
+const isAddPage = pathSuffix === "/add";
 const availableSet = availableLocales ? new Set(availableLocales) : null;
 const resolvedFallback = fallbackLocale || "en";
 ---
@@ -68,45 +68,35 @@ const resolvedFallback = fallbackLocale || "en";
         >
           GitHub Trending
         </a>
-        <a
-          class="text-text-secondary hover:text-text-main flex items-center py-2 text-xs font-medium transition-colors hover:underline md:px-1 md:text-sm"
-          href={`/${locale}/share`}
-        >
-          {t(locale, "AddRepo.navLabel")}
-        </a>
       </nav>
 
-      <div class="ml-auto flex items-center gap-2 md:gap-4">
-        {
-          repoName && (
-            <a
-              target="_blank"
-              href={shareHref}
-              class="border-border hover:border-border-hover hover:bg-component text-text-main hidden cursor-pointer items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-all md:flex md:gap-1.5 md:px-3 md:py-1.5 md:text-sm"
-              aria-label="Share"
-            >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="h-3 w-3 md:h-4 md:w-4"
-              >
-                <circle cx="18" cy="5" r="3" />
-                <circle cx="6" cy="12" r="3" />
-                <circle cx="18" cy="19" r="3" />
-                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
-                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
-              </svg>
-              <span>Share</span>
-            </a>
-          )
-        }
+      <div class="ml-auto flex shrink-0 items-center gap-2 md:gap-3">
+        <a
+          href={`/${locale}/add`}
+          aria-label={t(locale, "AddRepo.navLabel")}
+          class:list={[
+            "border-border hover:border-border-hover hover:bg-component text-text-main inline-flex cursor-pointer items-center gap-1 rounded-md border px-2 py-1 text-xs font-medium transition-all md:gap-1.5 md:px-3 md:py-1.5 md:text-sm",
+            isAddPage && "bg-component border-border-hover",
+          ]}
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="14"
+            height="14"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+            class="h-3.5 w-3.5 shrink-0"
+          >
+            <path d="M5 12h14" />
+            <path d="M12 5v14" />
+          </svg>
+          <span class={repoName ? "hidden sm:inline" : ""}>{t(locale, "AddRepo.navLabel")}</span>
+        </a>
 
         <!-- Language Switcher -->
         <div class="relative inline-block text-left" data-lang-switcher>

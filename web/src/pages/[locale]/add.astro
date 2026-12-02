@@ -1,0 +1,763 @@
+---
+import AppHeader from "@/components/AppHeader.astro";
+import { t } from "@/i18n";
+import { LANGUAGES, SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const locale = Astro.params.locale as Locale;
+const languagesJson = JSON.stringify(LANGUAGES.map((l) => ({ code: l.code, localName: l.localName })));
+const uiStringsJson = JSON.stringify({
+  copyBtn: t(locale, "AddRepo.copyBtn"),
+  copiedBtn: t(locale, "AddRepo.copiedBtn"),
+  openGithubRepo: t(locale, "AddRepo.openGithubRepo"),
+  detectingLang: t(locale, "AddRepo.detectingLang"),
+  autoExcludedHint: t(locale, "AddRepo.autoExcludedHint"),
+  indexedBanner: t(locale, "AddRepo.indexedBanner"),
+  viewLiveBtn: t(locale, "AddRepo.viewLiveBtn"),
+  repoNotFoundHint: t(locale, "AddRepo.repoNotFoundHint"),
+  activateBtn: t(locale, "AddRepo.activateBtn"),
+  activatingBtn: t(locale, "AddRepo.activatingBtn"),
+  statusReady: t(locale, "AddRepo.statusReady"),
+  statusQueued: t(locale, "AddRepo.statusQueued"),
+  statusIssueCreated: t(locale, "AddRepo.statusIssueCreated"),
+  statusTrackIssue: t(locale, "AddRepo.statusTrackIssue"),
+  statusNotLinked: t(locale, "AddRepo.statusNotLinked"),
+  statusIneligible: t(locale, "AddRepo.statusIneligible"),
+  statusManualFallback: t(locale, "AddRepo.statusManualFallback"),
+  statusManualBtn: t(locale, "AddRepo.statusManualBtn"),
+  statusError: t(locale, "AddRepo.statusError"),
+});
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, "AddRepo.title")} | zdoc.app`}
+  description={t(locale, "AddRepo.subtitle")}
+  canonicalPath={`/${locale}/add`}
+  alternatePathWithoutLocale="/add"
+>
+  <AppHeader locale={locale} pathSuffix="/add" />
+
+  <main
+    class="container-wrapper"
+    data-add-repo-root
+    data-locale={locale}
+    data-languages={languagesJson}
+    data-strings={uiStringsJson}
+  >
+    <div class="mx-auto flex w-full max-w-4xl flex-col px-4 py-10 md:py-14">
+      <!-- Hero -->
+      <div class="text-center">
+        <h1 class="text-text-main text-2xl font-semibold tracking-tight md:text-4xl">
+          {t(locale, "AddRepo.title")}
+        </h1>
+        <p class="text-text-secondary mx-auto mt-3 max-w-2xl text-sm leading-relaxed md:text-base">
+          {t(locale, "AddRepo.subtitle")}
+        </p>
+      </div>
+
+      <!-- 3 Core Value Pillars -->
+      <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="border-border bg-surface/60 rounded-xl border p-4">
+          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar1Title")}</h2>
+          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar1Desc")}</p>
+        </div>
+        <div class="border-border bg-surface/60 rounded-xl border p-4">
+          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar2Title")}</h2>
+          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar2Desc")}</p>
+        </div>
+        <div class="border-border bg-surface/60 rounded-xl border p-4">
+          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar3Title")}</h2>
+          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar3Desc")}</p>
+        </div>
+      </div>
+
+      <!-- Repository Input (Real-time, no redundant Generate button) -->
+      <div class="mt-8 w-full">
+        <label for="add-repo-input" class="text-text-secondary mb-2 block text-sm font-medium">
+          {t(locale, "AddRepo.inputLabel")}
+        </label>
+        <div class="relative">
+          <input
+            id="add-repo-input"
+            type="text"
+            data-add-repo-input
+            placeholder={t(locale, "AddRepo.inputPlaceholder")}
+            autocomplete="off"
+            spellcheck="false"
+            class="border-border bg-surface text-text-main h-12 w-full rounded-xl border pl-4 pr-11 text-sm shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500/40 md:text-base"
+          />
+          <button
+            type="button"
+            data-clear-btn
+            aria-label={t(locale, "AddRepo.clearBtn")}
+            class="text-text-secondary hover:text-text-main hover:bg-component absolute right-2.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <p data-add-repo-error class="mt-2 hidden text-xs text-red-600 dark:text-red-400">
+          {t(locale, "AddRepo.invalidInput")}
+        </p>
+        <p data-repo-not-found class="mt-2 hidden text-xs text-amber-700 dark:text-amber-400">
+          {t(locale, "AddRepo.repoNotFoundHint")}
+        </p>
+      </div>
+
+      <!-- Generated Output & Unified Activation Flow -->
+      <div data-add-repo-output class="mt-8 hidden space-y-6">
+        <!-- Already Indexed Banner -->
+        <div
+          data-indexed-banner
+          class="hidden flex-col items-start justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 sm:flex-row sm:items-center"
+        >
+          <p class="text-sm font-medium text-emerald-800 dark:text-emerald-300">
+            {t(locale, "AddRepo.indexedBanner")}
+          </p>
+          <a
+            data-view-live-link
+            href="#"
+            class="shrink-0 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
+          >
+            {t(locale, "AddRepo.viewLiveBtn")}
+          </a>
+        </div>
+
+        <!-- Step 1: Embed Snippet -->
+        <section class="border-border bg-surface/40 rounded-xl border p-5 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-text-main text-base font-semibold">{t(locale, "AddRepo.step1Title")}</h2>
+            <div class="flex items-center gap-2">
+              <div class="border-border flex overflow-hidden rounded-lg border text-xs font-medium">
+                <button
+                  type="button"
+                  data-code-type="markdown"
+                  class="cursor-pointer bg-blue-600 px-3 py-1.5 text-white transition-colors"
+                >
+                  Markdown
+                </button>
+                <button
+                  type="button"
+                  data-code-type="html"
+                  class="bg-surface text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors"
+                >
+                  HTML
+                </button>
+              </div>
+              <button
+                type="button"
+                data-copy-btn
+                class="border-border bg-surface hover:bg-component text-text-main cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors"
+              >
+                {t(locale, "AddRepo.copyBtn")}
+              </button>
+            </div>
+          </div>
+
+          <!-- Language Filter Chips (auto-excludes detected source language, user-adjustable) -->
+          <div class="mt-4">
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+              <span class="text-text-secondary text-xs font-medium">{t(locale, "AddRepo.languagesLabel")}</span>
+              <span data-lang-detect-hint class="text-text-secondary text-xs"></span>
+            </div>
+            <div data-lang-chips class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="mt-4">
+            <div class="text-text-secondary mb-1.5 text-xs font-medium">{t(locale, "AddRepo.previewLabel")}</div>
+            <div
+              data-add-repo-preview
+              class="border-border bg-main rounded-lg border px-4 py-3 text-center text-sm leading-relaxed"
+            >
+            </div>
+          </div>
+
+          <div class="bg-main border-border mt-4 rounded-lg border p-4">
+            <pre class="text-text-main overflow-x-auto font-mono text-xs leading-relaxed md:text-sm"><code data-add-repo-code></code></pre>
+          </div>
+
+          <div class="mt-3 text-right">
+            <a
+              data-open-github
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-medium text-[#0969da] hover:underline dark:text-[#4493f8]"
+            ></a>
+          </div>
+        </section>
+
+        <!-- Step 2: Unified Single Activation Section (hidden if already indexed) -->
+        <section data-activate-section class="border-border bg-surface/40 rounded-xl border p-5 md:p-6">
+          <h2 class="text-text-main text-base font-semibold">{t(locale, "AddRepo.step2Title")}</h2>
+          <p class="text-text-secondary mt-2 text-sm leading-relaxed">
+            {t(locale, "AddRepo.activateDesc")}
+          </p>
+
+          <div class="mt-4 flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              data-activate-btn
+              class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {t(locale, "AddRepo.activateBtn")}
+            </button>
+          </div>
+
+          <!-- In-place Activation Feedback Box -->
+          <div data-activate-feedback class="mt-4 hidden rounded-xl border p-4 text-sm leading-relaxed"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const root = document.querySelector("[data-add-repo-root]");
+    if (!root) return;
+
+    const locale = root.getAttribute("data-locale") || "en";
+    const languages = JSON.parse(root.getAttribute("data-languages") || "[]");
+    const ui = JSON.parse(root.getAttribute("data-strings") || "{}");
+
+    const input = root.querySelector("[data-add-repo-input]");
+    const clearBtn = root.querySelector("[data-clear-btn]");
+    const errorEl = root.querySelector("[data-add-repo-error]");
+    const notFoundEl = root.querySelector("[data-repo-not-found]");
+    const outputBox = root.querySelector("[data-add-repo-output]");
+    const indexedBanner = root.querySelector("[data-indexed-banner]");
+    const viewLiveLink = root.querySelector("[data-view-live-link]");
+    const langChipsEl = root.querySelector("[data-lang-chips]");
+    const langDetectHintEl = root.querySelector("[data-lang-detect-hint]");
+    const previewEl = root.querySelector("[data-add-repo-preview]");
+    const codeEl = root.querySelector("[data-add-repo-code]");
+    const copyBtn = root.querySelector("[data-copy-btn]");
+    const openGhEl = root.querySelector("[data-open-github]");
+    const activateSection = root.querySelector("[data-activate-section]");
+    const activateBtn = root.querySelector("[data-activate-btn]");
+    const feedbackEl = root.querySelector("[data-activate-feedback]");
+    const typeBtns = root.querySelectorAll("[data-code-type]");
+
+    const HOST = "https://zdoc.app";
+    const VALID_OWNER = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+    const VALID_REPO = /^[A-Za-z0-9._-]{1,100}$/;
+    const LOCALES = new Set(["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"]);
+    const LANG_NAME_BY_CODE = new Map(languages.map((l) => [l.code, l.localName]));
+
+    let currentRepo = "";
+    let canonicalRepo = "";
+    let codeType = "markdown";
+    let selectedLangs = new Set(languages.map((l) => l.code).filter((c) => c !== "en"));
+    let userTouchedLangs = false;
+    let isIndexed = false;
+
+    let inputDebounceTimer = null;
+    let lookupDebounceTimer = null;
+    let lookupSeq = 0;
+    let activateSeq = 0;
+    let pollTimer = null;
+    let staticMapsPromise = null;
+
+    function getStaticMaps() {
+      if (!staticMapsPromise) {
+        staticMapsPromise = Promise.all([
+          fetch("/repo-case-map.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+          fetch("/repo-source-map.json").then((r) => (r.ok ? r.json() : {})).catch(() => ({})),
+        ]).then(([caseMap, sourceMap]) => ({ caseMap, sourceMap }));
+      }
+      return staticMapsPromise;
+    }
+
+    function stopPolling() {
+      if (pollTimer) {
+        clearInterval(pollTimer);
+        pollTimer = null;
+      }
+    }
+
+    function clearFeedback() {
+      activateSeq++;
+      stopPolling();
+      if (activateBtn) {
+        activateBtn.disabled = false;
+        activateBtn.textContent = ui.activateBtn || "Verify Link & Activate";
+      }
+      if (feedbackEl) {
+        feedbackEl.classList.add("hidden");
+        feedbackEl.textContent = "";
+      }
+    }
+
+    function isValidSlugParts(owner, repo) {
+      if (!VALID_OWNER.test(owner) || !VALID_REPO.test(repo)) return false;
+      if (repo === "." || repo === "..") return false;
+      if (/\.(?:png|jpe?g|gif|svg|ico|webp|css|js|json|xml|txt|map|woff2?)$/i.test(repo)) return false;
+      return true;
+    }
+
+    function extractRepoSlug(raw) {
+      if (!raw) return "";
+      const trimmed = raw.trim().replace(/\/+$/, "");
+      if (!trimmed) return "";
+
+      const directParts = trimmed.split("/").filter(Boolean);
+      if (directParts.length === 2 && !trimmed.includes(":") && !directParts[0].includes(".")) {
+        const owner = directParts[0];
+        const repo = directParts[1].replace(/\.git$/, "");
+        if (isValidSlugParts(owner, repo)) return `${owner}/${repo}`;
+      }
+
+      try {
+        const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        const parsed = new URL(withScheme);
+        const host = parsed.hostname.toLowerCase();
+        if (!["github.com", "www.github.com", "zdoc.app", "www.zdoc.app", "readme-i18n.com", "www.readme-i18n.com"].includes(host)) {
+          return "";
+        }
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        let owner = "";
+        let repo = "";
+        if (parts.length >= 3 && LOCALES.has(parts[0].toLowerCase())) {
+          owner = parts[1];
+          repo = parts[2].replace(/\.git$/, "");
+        } else if (parts.length >= 2) {
+          owner = parts[0];
+          repo = parts[1].replace(/\.git$/, "");
+        }
+        if (isValidSlugParts(owner, repo)) {
+          return `${owner}/${repo}`;
+        }
+      } catch {}
+      return "";
+    }
+
+    function applySourceLangExclusion(sourceLang) {
+      if (userTouchedLangs) return;
+      if (sourceLang && LANG_NAME_BY_CODE.has(sourceLang)) {
+        selectedLangs = new Set(languages.map((l) => l.code).filter((c) => c !== sourceLang));
+        if (langDetectHintEl) {
+          langDetectHintEl.textContent = (ui.autoExcludedHint || "Auto-excluded source language: {lang}").replace(
+            "{lang}",
+            LANG_NAME_BY_CODE.get(sourceLang) || sourceLang,
+          );
+        }
+      } else {
+        selectedLangs = new Set(languages.map((l) => l.code));
+        if (langDetectHintEl) langDetectHintEl.textContent = "";
+      }
+    }
+
+    function renderChips() {
+      if (!langChipsEl) return;
+      langChipsEl.textContent = "";
+      languages.forEach((lang) => {
+        const active = selectedLangs.has(lang.code);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("aria-pressed", String(active));
+        btn.className = active
+          ? "cursor-pointer rounded-full border border-blue-500/40 bg-blue-600/10 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-600/20 dark:text-blue-300"
+          : "border-border bg-main text-text-secondary hover:text-text-main cursor-pointer rounded-full border px-2.5 py-1 text-xs font-medium opacity-60 transition-colors hover:opacity-100";
+        btn.textContent = active ? `✓ ${lang.localName}` : lang.localName;
+        btn.addEventListener("click", () => {
+          if (selectedLangs.has(lang.code)) {
+            if (selectedLangs.size <= 1) return; // Always keep at least 1 language selected
+            selectedLangs.delete(lang.code);
+          } else {
+            selectedLangs.add(lang.code);
+          }
+          userTouchedLangs = true;
+          renderSnippet();
+        });
+        langChipsEl.appendChild(btn);
+      });
+    }
+
+    function renderSnippet() {
+      const slug = canonicalRepo || currentRepo;
+      if (!slug) {
+        outputBox?.classList.add("hidden");
+        return;
+      }
+
+      errorEl?.classList.add("hidden");
+      outputBox?.classList.remove("hidden");
+      renderChips();
+
+      const items = languages
+        .filter((l) => selectedLangs.has(l.code))
+        .map((l) => ({
+          localeName: l.localName,
+          link: `${HOST}/${l.code}/${slug}`,
+        }));
+
+      if (previewEl) {
+        previewEl.textContent = "";
+        items.forEach((item, idx) => {
+          if (idx > 0) previewEl.appendChild(document.createTextNode(" | "));
+          const a = document.createElement("a");
+          a.href = item.link;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "text-[#0969da] hover:underline dark:text-[#4493f8]";
+          a.textContent = item.localeName;
+          previewEl.appendChild(a);
+        });
+      }
+
+      const comment = "<!-- Keep these links. Translations will automatically update with the README. -->";
+      const lines =
+        codeType === "markdown"
+          ? items.map((i) => `[${i.localeName}](${i.link})`).join(" | \n")
+          : items.map((i) => `<a href="${i.link}">${i.localeName}</a>`).join(" | \n");
+
+      if (codeEl) codeEl.textContent = `${comment}\n${lines}`;
+
+      if (openGhEl) {
+        openGhEl.setAttribute("href", `https://github.com/${slug}`);
+        openGhEl.textContent = (ui.openGithubRepo || "Open {repo} on GitHub").replace("{repo}", slug);
+      }
+
+      if (indexedBanner && activateSection) {
+        if (isIndexed) {
+          indexedBanner.classList.remove("hidden");
+          indexedBanner.classList.add("flex");
+          if (viewLiveLink) viewLiveLink.setAttribute("href", `/${locale}/${slug}`);
+          activateSection.classList.add("hidden");
+        } else {
+          indexedBanner.classList.add("hidden");
+          indexedBanner.classList.remove("flex");
+          activateSection.classList.remove("hidden");
+        }
+      }
+    }
+
+    async function lookupRepoMetadata(slug, seq) {
+      notFoundEl?.classList.add("hidden");
+      if (langDetectHintEl) langDetectHintEl.textContent = ui.detectingLang || "Detecting source language...";
+
+      // 1. Check build-time static maps first (instant, zero GitHub API calls)
+      const { caseMap, sourceMap } = await getStaticMaps();
+      if (seq !== lookupSeq) return;
+
+      const staticCanonical = caseMap[slug.toLowerCase()];
+      if (staticCanonical) {
+        canonicalRepo = staticCanonical;
+        isIndexed = true;
+        applySourceLangExclusion(sourceMap[staticCanonical] || "en");
+        renderSnippet();
+        return;
+      }
+
+      // 2. Edge lightweight lookup for unindexed repos
+      try {
+        const res = await fetch(`/api/repo-info?repo=${encodeURIComponent(slug)}`, {
+          headers: { Accept: "application/json" },
+        });
+        if (seq !== lookupSeq) return;
+        if (!res.ok) {
+          applySourceLangExclusion("en");
+          renderSnippet();
+          return;
+        }
+        const data = await res.json();
+        if (seq !== lookupSeq) return;
+
+        if (data.exists === false) {
+          notFoundEl?.classList.remove("hidden");
+          if (langDetectHintEl) langDetectHintEl.textContent = "";
+          return;
+        }
+
+        if (data.canonicalSlug) {
+          canonicalRepo = data.canonicalSlug;
+        }
+        isIndexed = Boolean(data.indexed);
+        applySourceLangExclusion(data.sourceLang || "en");
+        renderSnippet();
+      } catch {
+        if (seq !== lookupSeq) return;
+        applySourceLangExclusion("en");
+        renderSnippet();
+      }
+    }
+
+    function applyValue(raw, showError) {
+      const hasRaw = Boolean(raw && raw.trim());
+      if (clearBtn) {
+        clearBtn.classList.toggle("hidden", !hasRaw);
+        clearBtn.classList.toggle("inline-flex", hasRaw);
+      }
+
+      const slug = extractRepoSlug(raw);
+      if (!slug) {
+        currentRepo = "";
+        canonicalRepo = "";
+        isIndexed = false;
+        lookupSeq++;
+        clearTimeout(lookupDebounceTimer);
+        clearFeedback();
+        notFoundEl?.classList.add("hidden");
+        outputBox?.classList.add("hidden");
+        if (showError && hasRaw) {
+          errorEl?.classList.remove("hidden");
+        } else {
+          errorEl?.classList.add("hidden");
+        }
+        return;
+      }
+
+      const changed = slug.toLowerCase() !== currentRepo.toLowerCase();
+      currentRepo = slug;
+
+      if (changed) {
+        canonicalRepo = slug;
+        isIndexed = false;
+        userTouchedLangs = false;
+        selectedLangs = new Set(languages.map((l) => l.code).filter((c) => c !== "en"));
+        clearFeedback();
+        notFoundEl?.classList.add("hidden");
+        renderSnippet();
+
+        const seq = ++lookupSeq;
+        clearTimeout(lookupDebounceTimer);
+        lookupDebounceTimer = setTimeout(() => {
+          lookupRepoMetadata(slug, seq);
+        }, 400);
+      } else {
+        renderSnippet();
+      }
+    }
+
+    function showFeedback(tone, message, action) {
+      if (!feedbackEl) return;
+      const toneClasses = {
+        success: "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:text-emerald-300",
+        info: "border-blue-500/30 bg-blue-500/10 text-blue-800 dark:text-blue-300",
+        warn: "border-amber-500/30 bg-amber-500/10 text-amber-800 dark:text-amber-300",
+        error: "border-red-500/30 bg-red-500/10 text-red-700 dark:text-red-300",
+      };
+      feedbackEl.className = `mt-4 rounded-xl border p-4 text-sm leading-relaxed ${toneClasses[tone] || toneClasses.info}`;
+      feedbackEl.textContent = "";
+
+      const p = document.createElement("p");
+      p.textContent = message;
+      feedbackEl.appendChild(p);
+
+      if (action && action.href && action.label) {
+        const wrap = document.createElement("div");
+        wrap.className = "mt-3";
+        const a = document.createElement("a");
+        a.href = action.href;
+        if (action.external) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        a.className =
+          "inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700";
+        a.textContent = action.label;
+        wrap.appendChild(a);
+        feedbackEl.appendChild(wrap);
+      }
+    }
+
+    function startLivePolling(slug) {
+      stopPolling();
+      let attempts = 0;
+      pollTimer = setInterval(async () => {
+        attempts++;
+        if (attempts > 40) {
+          stopPolling();
+          return;
+        }
+        try {
+          const res = await fetch(`/api/onboard-status?repo=${encodeURIComponent(slug)}`, { cache: "no-store" });
+          if (!res.ok) return;
+          const d = await res.json();
+          if (d.status === "ready") {
+            stopPolling();
+            const liveSlug = d.canonical || slug;
+            isIndexed = true;
+            canonicalRepo = liveSlug;
+            renderSnippet();
+            showFeedback("success", ui.statusReady || "Live!", {
+              href: `/${locale}/${liveSlug}`,
+              label: ui.viewLiveBtn || "View Live Page",
+              external: false,
+            });
+          }
+        } catch {}
+      }, 15000);
+    }
+
+    activateBtn?.addEventListener("click", async () => {
+      const slug = canonicalRepo || currentRepo;
+      if (!slug) return;
+
+      const reqSeq = ++activateSeq;
+      stopPolling();
+      activateBtn.disabled = true;
+      activateBtn.textContent = ui.activatingBtn || "Verifying...";
+
+      try {
+        const res = await fetch("/api/activate", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({ repo: slug }),
+        });
+        if (reqSeq !== activateSeq) return;
+        const data = await res.json().catch(() => ({}));
+        if (reqSeq !== activateSeq) return;
+        const resolvedSlug = data.canonicalSlug || slug;
+        if (data.canonicalSlug) {
+          canonicalRepo = data.canonicalSlug;
+          renderSnippet();
+        }
+
+        if (data.status === "ready") {
+          isIndexed = true;
+          renderSnippet();
+          showFeedback("success", ui.statusReady || "This repository is live on zdoc.app!", {
+            href: `/${locale}/${resolvedSlug}`,
+            label: ui.viewLiveBtn || "View Live Page",
+            external: false,
+          });
+        } else if (data.status === "queued" || data.status === "processing") {
+          showFeedback("info", ui.statusQueued || "Generating translations...", {
+            href: `/${locale}/${resolvedSlug}`,
+            label: `${HOST}/${locale}/${resolvedSlug}`,
+            external: true,
+          });
+          startLivePolling(resolvedSlug);
+        } else if (data.status === "issue_created") {
+          const num = String(data.issueNumber || "");
+          showFeedback(
+            "success",
+            (ui.statusIssueCreated || "Queued for publishing (Issue #{issue}).").replace("{issue}", num),
+            data.issueUrl
+              ? {
+                  href: data.issueUrl,
+                  label: (ui.statusTrackIssue || "Track Progress (Issue #{issue})").replace("{issue}", num),
+                  external: true,
+                }
+              : null,
+          );
+        } else if (data.status === "not_linked") {
+          showFeedback(
+            "warn",
+            (ui.statusNotLinked || "No zdoc.app link detected in {repo} yet.").replace("{repo}", resolvedSlug),
+            {
+              href: `https://github.com/${resolvedSlug}`,
+              label: (ui.openGithubRepo || "Open {repo} on GitHub").replace("{repo}", resolvedSlug),
+              external: true,
+            },
+          );
+        } else if (data.status === "not_found") {
+          showFeedback("error", ui.repoNotFoundHint || "Repository not found on GitHub.");
+        } else if (data.status === "ineligible") {
+          showFeedback(
+            "warn",
+            (ui.statusIneligible || "Cannot onboard: {reason}").replace("{reason}", data.reason || ""),
+          );
+        } else if (data.status === "manual_fallback" && data.issueUrl) {
+          showFeedback("warn", ui.statusManualFallback || "Click below to submit a pre-filled GitHub Issue.", {
+            href: data.issueUrl,
+            label: ui.statusManualBtn || "Open Pre-filled GitHub Issue",
+            external: true,
+          });
+        } else {
+          showFeedback("error", ui.statusError || "Verification failed temporarily.");
+        }
+      } catch {
+        if (reqSeq !== activateSeq) return;
+        showFeedback("error", ui.statusError || "Verification failed temporarily.");
+      } finally {
+        if (reqSeq === activateSeq) {
+          activateBtn.disabled = false;
+          activateBtn.textContent = ui.activateBtn || "Verify Link & Activate";
+        }
+      }
+    });
+
+    input?.addEventListener("input", () => {
+      clearTimeout(inputDebounceTimer);
+      const val = input.value;
+      if (!val.trim()) {
+        applyValue("", false);
+        return;
+      }
+      inputDebounceTimer = setTimeout(() => applyValue(val, false), 150);
+    });
+
+    input?.addEventListener("blur", () => {
+      clearTimeout(inputDebounceTimer);
+      applyValue(input.value, true);
+    });
+
+    input?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        clearTimeout(inputDebounceTimer);
+        applyValue(input.value, true);
+      }
+    });
+
+    input?.addEventListener("paste", (e) => {
+      clearTimeout(inputDebounceTimer);
+      const pasted = e.clipboardData?.getData("text") || "";
+      setTimeout(() => applyValue(pasted || input.value, false), 0);
+    });
+
+    clearBtn?.addEventListener("click", () => {
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      applyValue("", false);
+    });
+
+    typeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        codeType = btn.getAttribute("data-code-type") || "markdown";
+        typeBtns.forEach((b) => {
+          const active = b.getAttribute("data-code-type") === codeType;
+          b.className = active
+            ? "cursor-pointer bg-blue-600 px-3 py-1.5 text-white transition-colors"
+            : "bg-surface text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors";
+        });
+        renderSnippet();
+      });
+    });
+
+    copyBtn?.addEventListener("click", async () => {
+      const text = codeEl?.textContent || "";
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = ui.copiedBtn || "Copied";
+        setTimeout(() => {
+          copyBtn.textContent = ui.copyBtn || "Copy";
+        }, 2000);
+      } catch {}
+    });
+
+    const params = new URLSearchParams(window.location.search);
+    const initialUrl = params.get("repo") || params.get("url");
+    if (initialUrl && input) {
+      input.value = initialUrl;
+      applyValue(initialUrl, false);
+    }
+  })();
+</script>

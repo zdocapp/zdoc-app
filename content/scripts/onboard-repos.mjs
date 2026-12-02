@@ -28,7 +28,8 @@ const DAILY_SYNC_SCRIPT = path.join(CONTENT_ROOT, "scripts", "daily-agent-sync.m
 const VALIDATE_SCRIPT = path.join(CONTENT_ROOT, "scripts", "validate.mjs");
 
 const MIN_README_BYTES = 500;
-const DEFAULT_MAX_BYTES = 81920; // 80 KB
+const DEFAULT_QUEUE_MAX_BYTES = 81920; // 80 KB for instant auto-onboard
+const DEFAULT_EXPLICIT_MAX_BYTES = 204800; // 200 KB for maintainer-approved issues / manual dispatch
 const DEFAULT_MIN_QUEUE_STARS = 100;
 
 export function parseArgs(argv) {
@@ -36,7 +37,7 @@ export function parseArgs(argv) {
     fromQueue: false,
     repos: [],
     limit: 5,
-    maxBytes: DEFAULT_MAX_BYTES,
+    maxBytes: null,
     minQueueStars: DEFAULT_MIN_QUEUE_STARS,
     requireLink: false,
     preview: false,
@@ -53,7 +54,7 @@ export function parseArgs(argv) {
     } else if (a === "--limit" && argv[i + 1]) {
       args.limit = Math.min(10, Math.max(1, Number(argv[++i]) || 5));
     } else if (a === "--max-bytes" && argv[i + 1]) {
-      args.maxBytes = Math.max(1024, Number(argv[++i]) || DEFAULT_MAX_BYTES);
+      args.maxBytes = Math.max(1024, Number(argv[++i]) || DEFAULT_QUEUE_MAX_BYTES);
     } else if (a === "--min-queue-stars" && argv[i + 1]) {
       args.minQueueStars = Math.max(0, Number(argv[++i]) || DEFAULT_MIN_QUEUE_STARS);
     } else if (a === "--require-link") {
@@ -169,8 +170,8 @@ async function inspectCandidate(rawSlug, { maxBytes, requireLink, minStars }) {
   const [reqOwner, reqRepo] = normalized.split("/");
   const repoInfo = await ghFetch(`/repos/${encodeURIComponent(reqOwner)}/${encodeURIComponent(reqRepo)}`);
 
-  if (repoInfo.private || repoInfo.fork || repoInfo.archived || repoInfo.disabled) {
-    return { ok: false, reason: "Repository is private, forked, archived, or disabled" };
+  if (repoInfo.private || repoInfo.archived || repoInfo.disabled) {
+    return { ok: false, reason: "Repository is private, archived, or disabled" };
   }
 
   const canonicalOwner = repoInfo.owner?.login || reqOwner;
@@ -308,14 +309,23 @@ async function main() {
     return;
   }
 
+  const effectiveMaxBytes =
+    args.maxBytes ?? (args.fromQueue ? DEFAULT_QUEUE_MAX_BYTES : DEFAULT_EXPLICIT_MAX_BYTES);
+
   const queueCallbacks = [];
+  const pushDoneCallback = (cand, canonicalSlug, reason) => {
+    const slugs = new Set([cand.queueSlug, canonicalSlug.toLowerCase()].filter(Boolean));
+    for (const s of slugs) {
+      queueCallbacks.push({ slug: s, status: "done", reason });
+    }
+  };
 
   for (const cand of candidates) {
     console.log(`\n[onboard] === Evaluating ${cand.requestedSlug} ===`);
     let info;
     try {
       info = await inspectCandidate(cand.requestedSlug, {
-        maxBytes: args.maxBytes,
+        maxBytes: effectiveMaxBytes,
         requireLink: cand.fromQueue || args.requireLink,
         minStars: cand.fromQueue ? args.minQueueStars : 0,
       });
@@ -349,7 +359,7 @@ async function main() {
         run("git", ["commit", "-m", `chore(registry): mark has_zdoc_link=true for ${info.canonicalSlug}`]);
       }
       report.already_indexed.push({ repo: info.canonicalSlug, updated_link_flag: registryTouched });
-      if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "done", reason: "already indexed" });
+      pushDoneCallback(cand, info.canonicalSlug, "already indexed");
       continue;
     }
 
@@ -387,7 +397,7 @@ async function main() {
       "--repo",
       info.canonicalSlug,
       "--max-bytes",
-      String(args.maxBytes),
+      String(effectiveMaxBytes),
       "--report",
       subReportPath,
     ];
@@ -428,7 +438,7 @@ async function main() {
           has_zdoc_link: info.hasZdocLink,
           commit,
         });
-        if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "done", reason: `re-enabled ${commit}` });
+        pushDoneCallback(cand, info.canonicalSlug, `re-enabled ${commit}`);
         continue;
       }
     }
@@ -475,10 +485,10 @@ async function main() {
       has_zdoc_link: info.hasZdocLink,
       commit,
     });
-    if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "done", reason: `commit ${commit}` });
+    pushDoneCallback(cand, info.canonicalSlug, `commit ${commit}`);
   }
 
-  if (args.fromQueue && queueCallbacks.length > 0) {
+  if (queueCallbacks.length > 0) {
     await reportEdgeCompletion(args.apiBase, queueCallbacks);
   }
 

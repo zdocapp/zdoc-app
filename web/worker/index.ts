@@ -1,8 +1,10 @@
 import { handleStatsRequest, handleUvRequest } from "./analytics";
 import {
+  handleActivateRequest,
   handleInternalQueueComplete,
   handleInternalQueueFetch,
   handleOnboardStatusRequest,
+  handleRepoInfoRequest,
   maybeHandleAutoOnboard,
   type OnboardEnv,
 } from "./onboard";
@@ -91,17 +93,27 @@ export default {
     const url = new URL(request.url);
     const segments = url.pathname.split("/").filter(Boolean);
 
-    // 0. Analytics API routes (/api/uv, /api/stats)
+    // 0. API routes (/api/uv, /api/stats, /api/repo-info, /api/activate, /api/onboard-status, internal queue)
     if (segments[0] === "api") {
       const resolveCanonicalRepo = async (slug: string): Promise<string | null> => {
         const caseMap = await getCaseMap(url.origin, env);
         return caseMap[slug.toLowerCase()] || null;
+      };
+      const resolveSourceLang = async (canonicalSlug: string): Promise<string | null> => {
+        const sourceMap = await getSourceMap(url.origin, env);
+        return sourceMap[canonicalSlug] || null;
       };
       if (url.pathname === "/api/uv") {
         return handleUvRequest(request, url, env, ctx, SUPPORTED_LOCALES, resolveCanonicalRepo);
       }
       if (url.pathname === "/api/stats") {
         return handleStatsRequest(request, url, env, resolveCanonicalRepo);
+      }
+      if (url.pathname === "/api/repo-info") {
+        return handleRepoInfoRequest(request, url, env, ctx, resolveCanonicalRepo, resolveSourceLang);
+      }
+      if (url.pathname === "/api/activate") {
+        return handleActivateRequest(request, url, env, ctx, resolveCanonicalRepo);
       }
       if (url.pathname === "/api/onboard-status") {
         return handleOnboardStatusRequest(request, url, env, resolveCanonicalRepo);
@@ -144,7 +156,7 @@ export default {
       return Response.redirect(`https://github.com/${owner}/${repo}/${rest}`, 302);
     }
 
-    // 3. Unlocalized paths (including legacy ?lang=xx links like /owner/repo?lang=zh or /share)
+    // 3. Unlocalized paths (including legacy ?lang=xx links like /owner/repo?lang=zh or /add)
     if (!hasLocalePrefix) {
       if (segments[segments.length - 1]?.includes(".")) {
         const assetRes = await env.ASSETS.fetch(request);

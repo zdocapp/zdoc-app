@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
   for (const locale of SUPPORTED_LOCALES) {
     urls.push({ loc: `${origin}/${locale}` });
     urls.push({ loc: `${origin}/${locale}/trending`, lastmod: trending?.updated_at });
-    urls.push({ loc: `${origin}/${locale}/share` });
+    urls.push({ loc: `${origin}/${locale}/add` });
   }
 
   for (const record of getAllRepos()) {

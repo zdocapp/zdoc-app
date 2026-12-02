@@ -7,8 +7,8 @@ body:
     attributes:
       value: |
         Thanks for submitting your repository to **zdoc.app**!
-        - **100+ stars**: Simply embed the links from [zdoc.app/en/share](https://zdoc.app/en/share) in your README and open any language link — our edge verifier will onboard your repo automatically in 2–4 minutes (no Issue needed).
-        - **Under 100 stars**: Embed the links in your README first, then submit this form. Once a maintainer adds the `approved` label, translations will publish automatically.
+        - **Fastest way (all repos)**: Embed the links from [zdoc.app/en/add](https://zdoc.app/en/add) in your README and click **Verify Link & Activate** — repos with 100+ stars onboard automatically in 2–4 minutes, and smaller repos are queued automatically without filling out this form.
+        - **Manual submission**: If you prefer submitting manually, embed the links in your README first and submit this form. Once a maintainer adds the `approved` label, translations publish automatically.
   - type: input
     id: repo
     attributes:
@@ -22,7 +22,7 @@ body:
     attributes:
       label: Pre-submission Checklist
       options:
-        - label: This is a public, non-fork, non-archived repository with a README under 80 KB.
+        - label: This is a public, non-archived repository with a README.md.
           required: true
         - label: I have already embedded zdoc.app translation links in the official README.md.
           required: true

@@ -73,17 +73,6 @@
     "Commit at": "提交时间：{date}",
     "Translated at": "翻译时间：{date}"
   },
-  "SharePageClient": {
-    "Add Translations to Your README": "将译文添加到 README",
-    "Once embedded, translations will auto-update when your README changes": "添加后，译文将自动和 README 保持同步",
-    "Enter a GitHub repository URL or zdoc link": "输入 GitHub 仓库链接或 zdoc 链接",
-    "Links Preview": "预览效果",
-    "Links Code": "代码片段",
-    "Unable to copy value": "无法复制内容：{message}",
-    "tip": "将此代码片段复制并粘贴到你的 README.md 中，即可展示译文链接。前往 <repolink></repolink> 添加。",
-    "What is zdoc": "什么是 zdoc？",
-    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。"
-  },
   "DocUrl": {
     "title": "中文文档"
   },
@@ -101,13 +90,14 @@
     "message": "当前仓库暂未接入中文译文，已为你展示原文。"
   },
   "AddRepo": {
-    "navLabel": "接入仓库",
+    "navLabel": "接入我的仓库",
     "footerCta": "开源项目维护者？30 秒为你的仓库免费接入 9 语种自动同步 README →",
+    "footerCtaCurrentRepo": "你是 {repo} 的维护者？30 秒免费接入 9 语种自动同步 README →",
     "title": "为你的仓库免费接入 9 语种 README",
     "subtitle": "零仓库文件污染，每日自动增量同步上游提交，并附带各语种实时读者统计看板。",
     "inputLabel": "输入仓库名或 GitHub 链接",
     "inputPlaceholder": "owner/repo 或 https://github.com/owner/repo",
-    "generateBtn": "生成代码",
+    "clearBtn": "清除",
     "invalidInput": "请输入有效的 GitHub 仓库（如 owner/repo 或 https://github.com/owner/repo）。",
     "pillar1Title": "零文件污染",
     "pillar1Desc": "无需往仓库塞入 8 个难维护的 README_xx.md 文件。",
@@ -116,16 +106,28 @@
     "pillar3Title": "多语言读者统计",
     "pillar3Desc": "免费查看中文、日文、英文等 9 语种实时 UV 与阅读趋势。",
     "step1Title": "1. 复制并粘贴到你的 README.md 顶部",
+    "languagesLabel": "包含语言",
+    "detectingLang": "正在识别仓库原文语言...",
+    "autoExcludedHint": "已自动排除原文语言：{lang}（点击标签可随时调整）",
+    "indexedBanner": "该仓库已在 zdoc.app 上线！直接复制上方链接贴入 README 即可。",
+    "viewLiveBtn": "查看已上线页面",
+    "repoNotFoundHint": "未在 GitHub 上找到该公开仓库，请检查仓库名或确认仓库已公开。",
     "previewLabel": "展示预览",
     "copyBtn": "复制代码",
     "copiedBtn": "已复制",
-    "step2Title": "2. 激活上线（两种通道）",
-    "autoTierTitle": "100★ 及以上 — 贴链即全自动秒收",
-    "autoTierDesc": "将上方链接提交到你的 README.md 后点击下方按钮，系统自动核验链接并在 2–4 分钟内生成 9 语种译文上线。",
-    "autoTierBtn": "立即检测并自动激活",
-    "manualTierTitle": "100★ 以下 — 公开仓库一键申请",
-    "manualTierDesc": "在 README 中贴上链接后，点击下方按钮在公开仓库提交预填好的 Issue，审核打标后即自动翻译上线。",
-    "manualTierBtn": "一键提交 GitHub Issue",
-    "openGithubRepo": "前往 GitHub 编辑 {repo}"
+    "openGithubRepo": "前往 GitHub 编辑 {repo}",
+    "step2Title": "2. 提交 README 后一键激活",
+    "activateDesc": "将上方链接提交并推送到默认分支的 README.md 后，点击下方按钮。系统会自动检测链接并启动 9 语种翻译上线（直接点击 README 中刚贴入的任意 zdoc 链接同样会自动触发）。",
+    "activateBtn": "我已贴入 README，立即检测并激活",
+    "activatingBtn": "正在检测 README 链接...",
+    "statusReady": "该仓库已在 zdoc.app 上线！",
+    "statusQueued": "已检测到 README 链接！后台正在生成 9 语种译文并部署上线（通常 2–4 分钟），页面正在自动检测上线状态...",
+    "statusIssueCreated": "已检测到 README 链接，并已自动提交收录队列（Issue #{issue}）！确认后将自动翻译并上线（通常 24 小时内），无需任何其他操作。",
+    "statusTrackIssue": "查看收录进度 (Issue #{issue})",
+    "statusNotLinked": "暂未在 {repo} 默认分支的 README.md 中检测到 zdoc.app 链接。请确认已提交并推送后，再点一次检测。",
+    "statusIneligible": "当前仓库暂不符合收录条件：{reason}",
+    "statusManualFallback": "已检测到 README 链接，请点击下方按钮打开预填好的 GitHub Issue 完成提交。",
+    "statusManualBtn": "打开预填 GitHub Issue",
+    "statusError": "检测请求暂时失败，请稍后重试。"
   }
 }

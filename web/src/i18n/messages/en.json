@@ -74,17 +74,6 @@
     "Translated at": "Translated at: {date}",
     "Translating": "Translating..."
   },
-  "SharePageClient": {
-    "Add Translations to Your README": "Add Translations to Your README",
-    "Once embedded, translations will auto-update when your README changes": "Once embedded, translations will auto-update when your README changes",
-    "Enter a GitHub repository URL or zdoc link": "Enter a GitHub repository URL or zdoc link",
-    "Links Preview": "Links Preview",
-    "Links Code": "Links Code",
-    "Unable to copy value": "Unable to copy value: {message}",
-    "tip": "Copy and paste this code snippet into your README.md to display translation links. Go to <repolink></repolink> to add it.",
-    "What is zdoc": "What is zdoc?",
-    "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "A free tool to translate GitHub READMEs into multiple languages and keep them up to date."
-  },
   "DocUrl": {
     "title": "Docs"
   },
@@ -102,13 +91,14 @@
     "message": "This repository does not have an English translation yet — showing the original README."
   },
   "AddRepo": {
-    "navLabel": "Add Repo",
+    "navLabel": "Add Your Repo",
     "footerCta": "Maintain a GitHub repo? Add auto-synced 9-language README links in 30s →",
+    "footerCtaCurrentRepo": "Maintain {repo}? Embed auto-synced 9-language README links in 30s →",
     "title": "Add 9-Language README to Your Repo",
     "subtitle": "Zero repository clutter. Auto-synced daily with upstream commits, plus live per-language reader analytics.",
     "inputLabel": "Repository slug or GitHub URL",
     "inputPlaceholder": "owner/repo or https://github.com/owner/repo",
-    "generateBtn": "Generate",
+    "clearBtn": "Clear",
     "invalidInput": "Please enter a valid GitHub repository (e.g. owner/repo or https://github.com/owner/repo).",
     "pillar1Title": "Zero File Clutter",
     "pillar1Desc": "No README_xx.md files polluting your repo or git history.",
@@ -117,16 +107,28 @@
     "pillar3Title": "Reader Analytics",
     "pillar3Desc": "Track real-time multi-language readers across 9 locales.",
     "step1Title": "1. Copy & paste into your README.md",
+    "languagesLabel": "Included languages",
+    "detectingLang": "Detecting source README language...",
+    "autoExcludedHint": "Auto-excluded source language: {lang} (click chips to adjust)",
+    "indexedBanner": "This repository is already live on zdoc.app! Just copy the links above into your README.",
+    "viewLiveBtn": "View Live Page",
+    "repoNotFoundHint": "Public repository not found on GitHub. Check the slug or make sure it is public.",
     "previewLabel": "Preview",
     "copyBtn": "Copy",
     "copiedBtn": "Copied",
-    "step2Title": "2. Activate your translations",
-    "autoTierTitle": "100+ Stars — Instant Auto-Activation",
-    "autoTierDesc": "After committing the links to your README, click below. Our edge verifier detects your link and publishes all 9 languages in ~2–4 minutes.",
-    "autoTierBtn": "Verify & Activate Now",
-    "manualTierTitle": "Under 100 Stars — Quick GitHub Review",
-    "manualTierDesc": "After adding the links to your README, submit a pre-filled request on our public repo. Once approved, translations publish automatically.",
-    "manualTierBtn": "Submit via GitHub Issue",
-    "openGithubRepo": "Open {repo} on GitHub"
+    "openGithubRepo": "Open {repo} on GitHub",
+    "step2Title": "2. Activate after committing to README",
+    "activateDesc": "After committing and pushing the links to your default branch README.md, click below. We will verify the link and queue 9-language translations automatically (clicking any zdoc link in your README also activates it).",
+    "activateBtn": "Verify Link & Activate",
+    "activatingBtn": "Verifying README link...",
+    "statusReady": "This repository is live on zdoc.app!",
+    "statusQueued": "README link verified! Generating 9-language translations now (~2–4 minutes). Checking live status automatically...",
+    "statusIssueCreated": "README link verified and automatically queued for publishing (Issue #{issue})! Once confirmed, translations publish automatically (typically within 24 hours) with no further action needed.",
+    "statusTrackIssue": "Track Progress (Issue #{issue})",
+    "statusNotLinked": "No zdoc.app link detected in {repo}'s default branch README.md yet. Please commit and push first, then try again.",
+    "statusIneligible": "This repository cannot be onboarded yet: {reason}",
+    "statusManualFallback": "README link verified! Click below to open the pre-filled GitHub Issue and finish submission.",
+    "statusManualBtn": "Open Pre-filled GitHub Issue",
+    "statusError": "Verification request failed temporarily. Please try again in a moment."
   }
 }

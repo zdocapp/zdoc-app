@@ -58,16 +58,36 @@ jobs:
         run: |
           if [ "$EVENT_NAME" = "issues" ]; then
             SLUG=$(node -e '
-              const text = `${process.env.ISSUE_TITLE || ""}\n${process.env.ISSUE_BODY || ""}`;
-              const urlMatch = text.match(/https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/i);
-              if (urlMatch) {
-                console.log(`${urlMatch[1]}/${urlMatch[2].replace(/\.git$/, "")}`);
+              const title = (process.env.ISSUE_TITLE || "").trim();
+              const body = process.env.ISSUE_BODY || "";
+              const slugRe = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
+              const isValid = (s) => {
+                const lower = s.toLowerCase();
+                return slugRe.test(s) && lower !== "owner/repo" && lower !== "zdocapp/zdoc-app";
+              };
+
+              // 1. Prefer explicit [Add Repo] owner/repo in title
+              const cleanedTitle = title.replace(/^\[Add Repo\]\s*/i, "").trim().replace(/\.git$/, "");
+              if (isValid(cleanedTitle)) {
+                console.log(cleanedTitle);
                 process.exit(0);
               }
-              const lines = text.split(/\r?\n/).map(l => l.trim());
-              for (const line of lines) {
-                const cleaned = line.replace(/^\[Add Repo\]\s*/i, "").trim();
-                if (/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?\/[A-Za-z0-9._-]{1,100}$/.test(cleaned) && cleaned.toLowerCase() !== "owner/repo") {
+
+              // 2. Match GitHub or zdoc URLs in title/body (excluding zdocapp/zdoc-app)
+              const text = `${title}\n${body}`;
+              const urlRe = /https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/gi;
+              for (const m of text.matchAll(urlRe)) {
+                const candidate = `${m[1]}/${m[2].replace(/\.git$/, "")}`;
+                if (isValid(candidate)) {
+                  console.log(candidate);
+                  process.exit(0);
+                }
+              }
+
+              // 3. Fallback to standalone owner/repo lines
+              for (const line of text.split(/\r?\n/).map(l => l.trim())) {
+                const cleaned = line.replace(/^\[Add Repo\]\s*/i, "").trim().replace(/\.git$/, "");
+                if (isValid(cleaned)) {
                   console.log(cleaned);
                   process.exit(0);
                 }
@@ -175,7 +195,7 @@ jobs:
                 `- 简体中文: https://zdoc.app/zh/${slug}`,
                 `- 日本語: https://zdoc.app/ja/${slug}`,
                 `- 한국어: https://zdoc.app/ko/${slug}`,
-                `- Badge snippet & all 9 languages: https://zdoc.app/en/share?url=${encodeURIComponent(`https://github.com/${slug}`)}`,
+                `- Badge snippet & all 9 languages: https://zdoc.app/en/add?repo=${encodeURIComponent(slug)}`,
                 "",
                 "Translations will automatically stay in sync with your upstream README every day.",
               ].join("\n");

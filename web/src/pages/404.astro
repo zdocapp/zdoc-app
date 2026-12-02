@@ -19,7 +19,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a
         data-404-add
-        href="/en/share"
+        href="/en/add"
         class="hidden rounded-md bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
       >
         Add This Repo to zdoc (Free)
@@ -88,7 +88,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
       if (owner && repo) {
         const ghUrl = `https://github.com/${owner}/${repo}`;
         if (addLink) {
-          addLink.setAttribute("href", `/${locale}/share?url=${encodeURIComponent(ghUrl)}`);
+          addLink.setAttribute("href", `/${locale}/add?repo=${encodeURIComponent(`${owner}/${repo}`)}`);
           addLink.classList.remove("hidden");
         }
         if (ghLink) {
