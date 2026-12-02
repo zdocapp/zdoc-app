@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "owner": "MrLYC",
+  "repo": "upcast",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [
+    "python"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "9ed89d4c69bda187bf335b206b471c0713e28e74",
+    "committed_at": "2026-08-25T01:49:41Z"
+  },
+  "descriptions": {
+    "en": "This project provides a series of tools to analyze Python projects. It does not actually execute code but only uses static analysis methods",
+    "zh": "本项目提供一系列用于分析 Python 项目的工具，不实际执行代码，仅采用静态分析方法"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "9ed89d4c69bda187bf335b206b471c0713e28e74",
+      "translated_at": "2026-12-02T01:48:00Z"
+    }
+  }
+}
