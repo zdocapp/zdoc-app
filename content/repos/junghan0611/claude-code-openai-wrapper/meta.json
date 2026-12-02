@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "junghan0611",
+  "repo": "claude-code-openai-wrapper",
+  "default_branch": "ko",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+    "committed_at": "2026-02-18T00:54:26Z"
+  },
+  "descriptions": {
+    "de": "OpenAI-API-kompatibler Wrapper für Claude Code",
+    "en": "OpenAI API-compatible wrapper for Claude Code",
+    "es": "Wrapper compatible con la API de OpenAI para Claude Code",
+    "fr": "Wrapper compatible avec l'API OpenAI pour Claude Code",
+    "ja": "Claude Code 向けの OpenAI API 互換ラッパー",
+    "ko": "Claude Code용 OpenAI API 호환 래퍼",
+    "pt": "Wrapper compatível com a API OpenAI para o Claude Code",
+    "ru": "Обёртка для Claude Code, совместимая с OpenAI API",
+    "zh": "兼容 OpenAI API 的 Claude Code 封装器"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "es": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "fr": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "ja": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "ko": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "pt": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "ru": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "zh": {
+      "source_sha": "ff8fec17f9a57aadf7371465a3bcec53c8781fc5",
+      "translated_at": "2026-12-02T02:32:00Z"
+    }
+  }
+}
