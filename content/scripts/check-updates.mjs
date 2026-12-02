@@ -97,17 +97,42 @@ async function ghFetch(apiPath) {
   return res.json();
 }
 
+const LATIN_STOPWORDS = {
+  en: new Set([
+    "the", "and", "for", "with", "this", "that", "from", "your", "are", "you",
+    "can", "use", "using", "install", "run", "build", "how", "more", "all", "into",
+  ]),
+  de: new Set([
+    "und", "der", "die", "das", "für", "mit", "ist", "ein", "eine", "nicht",
+    "oder", "auf", "aus", "wird", "werden", "sind", "kann", "über", "auch", "zum",
+  ]),
+  fr: new Set([
+    "les", "des", "pour", "avec", "dans", "une", "est", "vous", "sur", "par",
+    "nous", "sont", "plus", "tout", "cette", "être", "faire", "peut", "aux", "qui",
+  ]),
+  es: new Set([
+    "los", "las", "para", "con", "una", "por", "del", "que", "como", "más",
+    "este", "esta", "son", "puede", "desde", "sobre", "entre", "todos", "hacer", "usar",
+  ]),
+  pt: new Set([
+    "não", "para", "com", "uma", "por", "dos", "das", "que", "como", "mais",
+    "você", "este", "esta", "são", "pode", "sobre", "também", "entre", "todos", "usar",
+  ]),
+};
+
 /**
- * Simple heuristic for initial source.lang detection on brand-new repos.
+ * Heuristic for initial source.lang detection on brand-new repos across all 9 supported languages.
  * Agent should still verify source.lang on first ingest.
  */
 function guessSourceLang(markdown) {
-  // Strip fenced code blocks and URLs before counting scripts
+  // Strip fenced code blocks, inline code, URLs, HTML tags, and markdown link targets before scoring
   const cleaned = markdown
     .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
     .replace(/`[^`]*`/g, " ")
     .replace(/https?:\/\/\S+/g, " ")
-    .replace(/<[^>]+>/g, " ");
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\]\([^)]*\)/g, " ");
 
   const kana = (cleaned.match(/[\u3040-\u30ff]/g) || []).length;
   const hangul = (cleaned.match(/[\uac00-\ud7af]/g) || []).length;
@@ -119,6 +144,32 @@ function guessSourceLang(markdown) {
   if (hangul >= 20) return "ko";
   if (cyrillic >= 40) return "ru";
   if (han >= 40 && han * 3 >= latin) return "zh";
+
+  const words = cleaned.toLowerCase().match(/\p{L}+/gu) || [];
+  if (words.length < 15) return "en";
+
+  const scores = { en: 0, de: 0, fr: 0, es: 0, pt: 0 };
+  for (const w of words) {
+    if (LATIN_STOPWORDS.en.has(w)) scores.en++;
+    if (LATIN_STOPWORDS.de.has(w)) scores.de++;
+    if (LATIN_STOPWORDS.fr.has(w)) scores.fr++;
+    if (LATIN_STOPWORDS.es.has(w)) scores.es++;
+    if (LATIN_STOPWORDS.pt.has(w)) scores.pt++;
+  }
+
+  scores.de += Math.min(8, (cleaned.match(/[äöüßÄÖÜ]/g) || []).length);
+  scores.es += Math.min(8, (cleaned.match(/[ñÑ¿¡]/g) || []).length * 2);
+  scores.pt += Math.min(8, (cleaned.match(/[ãõÃÕ]/g) || []).length * 2);
+  scores.fr += Math.min(6, (cleaned.match(/[œŒêëîïûùàè]/g) || []).length);
+
+  let bestNonEn = "de";
+  for (const lang of ["de", "fr", "es", "pt"]) {
+    if (scores[lang] > scores[bestNonEn]) bestNonEn = lang;
+  }
+
+  if (scores[bestNonEn] >= 6 && scores[bestNonEn] > scores.en * 1.15) {
+    return bestNonEn;
+  }
   return "en";
 }
 

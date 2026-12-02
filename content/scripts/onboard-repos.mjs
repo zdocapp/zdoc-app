@@ -4,16 +4,18 @@
  *
  * Modes:
  *   1. Edge queue batch mode (triggered by Worker when 100★+ repos embed zdoc.app links):
- *      node content/scripts/onboard-repos.mjs --from-queue --limit 5
+ *      node content/scripts/onboard-repos.mjs --from-queue --limit 2 --defer-done-callbacks
  *   2. Explicit approved-repo mode (triggered by Issue `approved` label or manual workflow_dispatch):
- *      node content/scripts/onboard-repos.mjs --repo owner/repo [--require-link]
+ *      node content/scripts/onboard-repos.mjs --repo owner/repo [--require-link] [--preview]
+ *   3. Post-push callback flush mode (called by CI only after git push succeeds):
+ *      node content/scripts/onboard-repos.mjs --flush-callbacks .tmp/onboard-report.json
  *
  * Flow per repository:
- *   1. Inspect repository via GitHub API (public, non-fork, non-archived, README size, zdoc link check)
+ *   1. Inspect repository via GitHub API (public, non-archived, README size, zdoc link check)
  *   2. Upsert entry into content/registry.json (or re-enable if previously disabled)
- *   3. Delegate source sync + 8-lang translation + strict validation + commit to daily-agent-sync.mjs
+ *   3. Delegate source sync + 8-way parallel translation + strict validation + commit to daily-agent-sync.mjs
  *   4. Amend content/registry.json into the repo's atomic commit (or cleanly revert on failure)
- *   5. In --from-queue mode, report completion back to Worker D1 queue
+ *   5. Persist incremental report checkpoints and reliably sync completion/failure/defer status to Worker D1
  */
 
 import { spawnSync } from "node:child_process";
@@ -31,14 +33,22 @@ const MIN_README_BYTES = 500;
 const DEFAULT_QUEUE_MAX_BYTES = 81920; // 80 KB for instant auto-onboard
 const DEFAULT_EXPLICIT_MAX_BYTES = 204800; // 200 KB for maintainer-approved issues / manual dispatch
 const DEFAULT_MIN_QUEUE_STARS = 100;
+const DEFAULT_TIME_BUDGET_MS = 40 * 60 * 1000; // 40 min soft budget before deferring remaining queued repos
+const DEFAULT_LANG_CONCURRENCY = 8;
+const DEFAULT_LANG_TIMEOUT_MS = 1200000; // 20 min per language
 
 export function parseArgs(argv) {
   const args = {
     fromQueue: false,
+    flushCallbacksPath: "",
+    deferDoneCallbacks: false,
     repos: [],
-    limit: 5,
+    limit: 2,
     maxBytes: null,
     minQueueStars: DEFAULT_MIN_QUEUE_STARS,
+    timeBudgetMs: DEFAULT_TIME_BUDGET_MS,
+    langConcurrency: DEFAULT_LANG_CONCURRENCY,
+    langTimeoutMs: DEFAULT_LANG_TIMEOUT_MS,
     requireLink: false,
     preview: false,
     apiBase: (process.env.ONBOARD_API_BASE || "https://zdoc.app").replace(/\/+$/, ""),
@@ -49,14 +59,24 @@ export function parseArgs(argv) {
     const a = argv[i];
     if (a === "--from-queue") {
       args.fromQueue = true;
+    } else if (a === "--flush-callbacks" && argv[i + 1]) {
+      args.flushCallbacksPath = path.resolve(REPO_ROOT, argv[++i]);
+    } else if (a === "--defer-done-callbacks") {
+      args.deferDoneCallbacks = true;
     } else if (a === "--repo" && argv[i + 1]) {
       args.repos.push(argv[++i].trim());
     } else if (a === "--limit" && argv[i + 1]) {
-      args.limit = Math.min(10, Math.max(1, Number(argv[++i]) || 5));
+      args.limit = Math.min(10, Math.max(1, Number(argv[++i]) || 2));
     } else if (a === "--max-bytes" && argv[i + 1]) {
       args.maxBytes = Math.max(1024, Number(argv[++i]) || DEFAULT_QUEUE_MAX_BYTES);
     } else if (a === "--min-queue-stars" && argv[i + 1]) {
       args.minQueueStars = Math.max(0, Number(argv[++i]) || DEFAULT_MIN_QUEUE_STARS);
+    } else if (a === "--time-budget-ms" && argv[i + 1]) {
+      args.timeBudgetMs = Math.max(60000, Number(argv[++i]) || DEFAULT_TIME_BUDGET_MS);
+    } else if (a === "--lang-concurrency" && argv[i + 1]) {
+      args.langConcurrency = Math.min(8, Math.max(1, Number(argv[++i]) || DEFAULT_LANG_CONCURRENCY));
+    } else if (a === "--lang-timeout-ms" && argv[i + 1]) {
+      args.langTimeoutMs = Math.max(60000, Number(argv[++i]) || DEFAULT_LANG_TIMEOUT_MS);
     } else if (a === "--require-link") {
       args.requireLink = true;
     } else if (a === "--preview") {
@@ -74,6 +94,10 @@ export function parseArgs(argv) {
 
 function escapeRegex(str) {
   return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
 export function extractRepoSlug(raw) {
@@ -154,7 +178,10 @@ async function ghFetch(apiPath) {
   };
   const token = process.env.GITHUB_TOKEN?.trim();
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(`https://api.github.com${apiPath}`, { headers });
+  const res = await fetch(`https://api.github.com${apiPath}`, {
+    headers,
+    signal: AbortSignal.timeout(20000),
+  });
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`GitHub API ${apiPath} failed (${res.status}): ${text.slice(0, 180)}`);
@@ -194,6 +221,7 @@ async function inspectCandidate(rawSlug, { maxBytes, requireLink, minStars }) {
       ok: false,
       canonicalSlug,
       stars,
+      readmeBytes,
       reason: `README size ${(readmeBytes / 1024).toFixed(1)} KB outside allowed bounds (0.5–${(maxBytes / 1024).toFixed(0)} KB)`,
     };
   }
@@ -207,6 +235,7 @@ async function inspectCandidate(rawSlug, { maxBytes, requireLink, minStars }) {
       ok: false,
       canonicalSlug,
       stars,
+      readmeBytes,
       reason: "README does not contain a zdoc.app link pointing to this repository",
     };
   }
@@ -236,38 +265,81 @@ async function fetchEdgeQueue(apiBase, limit) {
   if (!secret) {
     throw new Error("Missing ONBOARD_API_SECRET environment variable for --from-queue mode.");
   }
-  const res = await fetch(`${apiBase}/api/internal/onboard-queue?limit=${limit}`, {
-    headers: {
-      Authorization: `Bearer ${secret}`,
-      Accept: "application/json",
-    },
-  });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Failed to fetch edge queue (${res.status}): ${text.slice(0, 200)}`);
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(`${apiBase}/api/internal/onboard-queue?limit=${limit}`, {
+        headers: {
+          Authorization: `Bearer ${secret}`,
+          Accept: "application/json",
+          Connection: "close",
+        },
+        signal: AbortSignal.timeout(15000),
+      });
+      if (!res.ok) {
+        const text = await res.text();
+        if (res.status >= 500 && attempt < 3) {
+          lastErr = new Error(`Failed to fetch edge queue (${res.status}): ${text.slice(0, 200)}`);
+          await sleep(attempt * 2000);
+          continue;
+        }
+        throw new Error(`Failed to fetch edge queue (${res.status}): ${text.slice(0, 200)}`);
+      }
+      const data = await res.json();
+      return {
+        items: Array.isArray(data.items) ? data.items : [],
+        hasMore: Boolean(data.hasMore),
+      };
+    } catch (err) {
+      lastErr = err;
+      if (attempt < 3) {
+        console.warn(`[onboard] Edge queue fetch attempt ${attempt} failed (${err.message}); retrying...`);
+        await sleep(attempt * 2000);
+      }
+    }
   }
-  const data = await res.json();
-  return Array.isArray(data.items) ? data.items : [];
+  throw lastErr || new Error("Failed to fetch edge queue");
 }
 
-async function reportEdgeCompletion(apiBase, results) {
+export async function reportEdgeCompletion(apiBase, results) {
   const secret = process.env.ONBOARD_API_SECRET?.trim();
-  if (!secret || results.length === 0) return;
-  try {
-    const res = await fetch(`${apiBase}/api/internal/onboard-complete`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${secret}`,
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ results }),
-    });
-    if (!res.ok) {
-      console.warn(`[onboard] Failed to report completion (${res.status}): ${await res.text()}`);
-    }
-  } catch (err) {
-    console.warn(`[onboard] Callback error: ${err.message}`);
+  if (!secret || !Array.isArray(results) || results.length === 0) return true;
+
+  // Deduplicate by slug keeping the latest status
+  const bySlug = new Map();
+  for (const r of results) {
+    if (r?.slug) bySlug.set(String(r.slug).toLowerCase(), { ...r, slug: String(r.slug).toLowerCase() });
   }
+  const deduped = [...bySlug.values()];
+  if (deduped.length === 0) return true;
+
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const res = await fetch(`${apiBase}/api/internal/onboard-complete`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${secret}`,
+          "Content-Type": "application/json",
+          Connection: "close",
+        },
+        body: JSON.stringify({ results: deduped }),
+        signal: AbortSignal.timeout(15000),
+      });
+      if (res.ok) {
+        return true;
+      }
+      const text = await res.text();
+      console.warn(`[onboard] Callback attempt ${attempt}/3 failed (${res.status}): ${text.slice(0, 200)}`);
+      if (res.status < 500 && res.status !== 429) return false;
+    } catch (err) {
+      console.warn(`[onboard] Callback attempt ${attempt}/3 error: ${err.message}`);
+    }
+    if (attempt < 3) {
+      await sleep(attempt * 2500);
+    }
+  }
+  console.error(`[onboard] Exhausted retries reporting ${deduped.length} callback(s) to ${apiBase}.`);
+  return false;
 }
 
 function writeReport(reportPath, report) {
@@ -275,20 +347,132 @@ function writeReport(reportPath, report) {
   fs.writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`, "utf8");
 }
 
+function appendStepSummary(report) {
+  const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+  if (!summaryFile) return;
+  const lines = [
+    "## zdoc Auto Onboard Summary",
+    "",
+    `- **Mode**: \`${report.mode}\``,
+    `- **Onboarded**: ${report.onboarded.length}`,
+    `- **Already Indexed**: ${report.already_indexed.length}`,
+    `- **Deferred (Next Run)**: ${report.deferred.length}`,
+    `- **Rejected (Ineligible)**: ${report.rejected.length}`,
+    `- **Failed (Needs Attention)**: ${report.failed.length}`,
+    "",
+  ];
+  if (report.onboarded.length > 0) {
+    lines.push("### Onboarded", "| Repo | Stars | Commit |", "| --- | --- | --- |");
+    for (const o of report.onboarded) {
+      lines.push(`| \`${o.repo}\` | ${o.stars ?? "-"} | \`${o.commit}\` |`);
+    }
+    lines.push("");
+  }
+  if (report.already_indexed.length > 0) {
+    lines.push("### Already Indexed", "| Repo | Link Flag Updated |", "| --- | --- |");
+    for (const a of report.already_indexed) {
+      lines.push(`| \`${a.repo}\` | ${a.updated_link_flag ? "yes" : "no"} |`);
+    }
+    lines.push("");
+  }
+  if (report.deferred.length > 0) {
+    lines.push("### Deferred (Re-queued)", "| Repo | Reason |", "| --- | --- |");
+    for (const d of report.deferred) {
+      lines.push(`| \`${d.repo}\` | ${d.reason} |`);
+    }
+    lines.push("");
+  }
+  if (report.rejected.length > 0) {
+    lines.push("### Rejected (Ineligible)", "| Repo | Reason |", "| --- | --- |");
+    for (const r of report.rejected) {
+      lines.push(`| \`${r.repo}\` | ${r.reason.replace(/\n+/g, " ").slice(0, 240)} |`);
+    }
+    lines.push("");
+  }
+  if (report.failed.length > 0) {
+    lines.push("### Failed (Alert Issue Triggered)", "| Repo | Reason |", "| --- | --- |");
+    for (const f of report.failed) {
+      lines.push(`| \`${f.repo}\` | ${f.reason.replace(/\n+/g, " ").slice(0, 260)} |`);
+    }
+    lines.push("");
+  }
+  fs.appendFileSync(summaryFile, `${lines.join("\n")}\n`, "utf8");
+}
+
+async function flushCallbacksFromReport(reportPath, apiBase) {
+  if (!fs.existsSync(reportPath)) {
+    console.log(`[onboard] No report file at ${reportPath}; nothing to flush.`);
+    return;
+  }
+  const report = JSON.parse(fs.readFileSync(reportPath, "utf8"));
+  const pending = Array.isArray(report.pending_done_callbacks) ? report.pending_done_callbacks : [];
+  if (pending.length === 0) {
+    console.log("[onboard] No pending done callbacks to flush.");
+    return;
+  }
+  console.log(`[onboard] Flushing ${pending.length} post-push done callback(s) to ${apiBase}...`);
+  const ok = await reportEdgeCompletion(apiBase, pending);
+  if (!ok) {
+    console.warn("[onboard] Post-push done callback flush did not succeed (non-fatal).");
+  }
+}
+
+function runStrictValidate(slug) {
+  const res = run(process.execPath, [VALIDATE_SCRIPT, "--repo", slug, "--strict", "--json"]);
+  if (res.stdout?.trim()) {
+    try {
+      const parsed = JSON.parse(res.stdout);
+      const errors = Array.isArray(parsed.errors) ? parsed.errors : [];
+      const warnings = Array.isArray(parsed.warnings) ? parsed.warnings : [];
+      return {
+        ok: errors.length === 0 && warnings.length === 0,
+        detail: [...errors, ...warnings].join("; ").slice(0, 240),
+      };
+    } catch {
+      // Fallback below
+    }
+  }
+  return {
+    ok: res.status === 0,
+    detail: (res.stdout || res.stderr || `validate exited ${res.status}`).trim().slice(0, 240),
+  };
+}
+
 async function main() {
+  const startedAtMs = Date.now();
   const args = parseArgs(process.argv.slice(2));
+
+  if (args.flushCallbacksPath) {
+    await flushCallbacksFromReport(args.flushCallbacksPath, args.apiBase);
+    return;
+  }
+
   const report = {
-    started_at: new Date().toISOString(),
+    started_at: new Date(startedAtMs).toISOString(),
+    finished_at: null,
     mode: args.fromQueue ? "queue" : "explicit",
+    pulled_count: 0,
+    limit: args.limit,
+    has_more_queue: false,
+    in_progress: null,
+    remaining_queue_slugs: [],
     onboarded: [],
     already_indexed: [],
+    deferred: [],
+    rejected: [],
     failed: [],
+    pending_done_callbacks: [],
   };
 
   let candidates = [];
   if (args.fromQueue) {
-    const items = await fetchEdgeQueue(args.apiBase, args.limit);
-    console.log(`[onboard] Pulled ${items.length} queued repo(s) from ${args.apiBase}.`);
+    const queueRes = await fetchEdgeQueue(args.apiBase, args.limit);
+    const items = queueRes.items;
+    report.pulled_count = items.length;
+    report.has_more_queue = Boolean(queueRes.hasMore);
+    console.log(
+      `[onboard] Pulled ${items.length} queued repo(s) from ${args.apiBase} (limit=${args.limit}, hasMore=${report.has_more_queue}).`
+    );
     candidates = items.map((i) => ({
       queueSlug: i.slug,
       requestedSlug: i.canonical_slug || i.slug,
@@ -305,22 +489,63 @@ async function main() {
   if (candidates.length === 0) {
     report.finished_at = new Date().toISOString();
     writeReport(args.reportPath, report);
+    appendStepSummary(report);
     console.log("[onboard] No repositories to onboard.");
     return;
   }
 
+  report.remaining_queue_slugs = candidates.filter((c) => c.fromQueue).map((c) => c.queueSlug);
+  writeReport(args.reportPath, report);
+
   const effectiveMaxBytes =
     args.maxBytes ?? (args.fromQueue ? DEFAULT_QUEUE_MAX_BYTES : DEFAULT_EXPLICIT_MAX_BYTES);
 
-  const queueCallbacks = [];
-  const pushDoneCallback = (cand, canonicalSlug, reason) => {
+  const immediateCallbacks = [];
+  const recordDoneCallback = (cand, canonicalSlug, reason, requiresPush) => {
     const slugs = new Set([cand.queueSlug, canonicalSlug.toLowerCase()].filter(Boolean));
+    const targetList = args.deferDoneCallbacks && requiresPush ? report.pending_done_callbacks : immediateCallbacks;
     for (const s of slugs) {
-      queueCallbacks.push({ slug: s, status: "done", reason });
+      targetList.push({ slug: s, status: "done", reason });
     }
   };
 
-  for (const cand of candidates) {
+  let attemptedTranslations = 0;
+  for (let idx = 0; idx < candidates.length; idx++) {
+    const cand = candidates[idx];
+
+    // Enforce soft time budget after at least 1 translation attempt so completed repos can build & push cleanly
+    const elapsedMs = Date.now() - startedAtMs;
+    if (cand.fromQueue && attemptedTranslations > 0 && elapsedMs >= args.timeBudgetMs) {
+      const elapsedMin = (elapsedMs / 60000).toFixed(1);
+      const budgetMin = (args.timeBudgetMs / 60000).toFixed(0);
+      const remaining = candidates.slice(idx);
+      for (const rem of remaining) {
+        const reason = `Deferred by time budget (${elapsedMin}m >= ${budgetMin}m); returned to queue`;
+        report.deferred.push({ repo: rem.requestedSlug, queue_slug: rem.queueSlug, reason });
+        if (rem.fromQueue) {
+          immediateCallbacks.push({ slug: rem.queueSlug, status: "queued", reason: "deferred by time budget" });
+        }
+      }
+      report.remaining_queue_slugs = [];
+      writeReport(args.reportPath, report);
+      console.log(
+        `[onboard] Soft time budget reached (${elapsedMin}m >= ${budgetMin}m); re-queued ${remaining.length} remaining repo(s).`
+      );
+      break;
+    }
+
+    report.in_progress = {
+      repo: cand.requestedSlug,
+      queue_slug: cand.queueSlug,
+      from_queue: cand.fromQueue,
+      started_at: new Date().toISOString(),
+    };
+    report.remaining_queue_slugs = candidates
+      .slice(idx + 1)
+      .filter((c) => c.fromQueue)
+      .map((c) => c.queueSlug);
+    writeReport(args.reportPath, report);
+
     console.log(`\n[onboard] === Evaluating ${cand.requestedSlug} ===`);
     let info;
     try {
@@ -332,15 +557,30 @@ async function main() {
     } catch (err) {
       const reason = `GitHub inspection failed: ${err.message}`;
       console.error(`[onboard] ${cand.requestedSlug}: ${reason}`);
-      report.failed.push({ repo: cand.requestedSlug, reason });
-      if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.failed.push({
+        repo: cand.requestedSlug,
+        queue_slug: cand.queueSlug,
+        from_queue: cand.fromQueue,
+        reason,
+      });
+      if (cand.fromQueue) immediateCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.in_progress = null;
+      writeReport(args.reportPath, report);
       continue;
     }
 
     if (!info.ok) {
       console.log(`[onboard] Rejected ${cand.requestedSlug}: ${info.reason}`);
-      report.failed.push({ repo: info.canonicalSlug || cand.requestedSlug, reason: info.reason });
-      if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "failed", reason: info.reason });
+      report.rejected.push({
+        repo: info.canonicalSlug || cand.requestedSlug,
+        queue_slug: cand.queueSlug,
+        stars: info.stars ?? null,
+        readme_bytes: info.readmeBytes ?? null,
+        reason: info.reason,
+      });
+      if (cand.fromQueue) immediateCallbacks.push({ slug: cand.queueSlug, status: "failed", reason: info.reason });
+      report.in_progress = null;
+      writeReport(args.reportPath, report);
       continue;
     }
 
@@ -359,7 +599,9 @@ async function main() {
         run("git", ["commit", "-m", `chore(registry): mark has_zdoc_link=true for ${info.canonicalSlug}`]);
       }
       report.already_indexed.push({ repo: info.canonicalSlug, updated_link_flag: registryTouched });
-      pushDoneCallback(cand, info.canonicalSlug, "already indexed");
+      recordDoneCallback(cand, info.canonicalSlug, "already indexed", registryTouched);
+      report.in_progress = null;
+      writeReport(args.reportPath, report);
       continue;
     }
 
@@ -390,7 +632,9 @@ async function main() {
     }
     fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
 
-    // Delegate translation + strict validation + commit to daily-agent-sync.mjs
+    attemptedTranslations++;
+
+    // Delegate translation + strict validation + commit to daily-agent-sync.mjs (8-way parallel, 20m/lang)
     const subReportPath = path.join(REPO_ROOT, ".tmp", `onboard-sub-${Date.now()}.json`);
     const syncArgs = [
       DAILY_SYNC_SCRIPT,
@@ -398,6 +642,11 @@ async function main() {
       info.canonicalSlug,
       "--max-bytes",
       String(effectiveMaxBytes),
+      "--lang-concurrency",
+      String(args.langConcurrency),
+      "--lang-timeout-ms",
+      String(args.langTimeoutMs),
+      "--preserve-registry",
       "--report",
       subReportPath,
     ];
@@ -426,8 +675,8 @@ async function main() {
       subReport.skipped?.length === 0;
 
     if (revivedAlreadyUpToDate) {
-      const valRes = run(process.execPath, [VALIDATE_SCRIPT, "--repo", info.canonicalSlug, "--strict"]);
-      if (valRes.status === 0) {
+      const val = runStrictValidate(info.canonicalSlug);
+      if (val.ok) {
         run("git", ["add", "content/registry.json"]);
         run("git", ["commit", "-m", `chore(registry): re-enable ${info.canonicalSlug}`]);
         const commit = run("git", ["rev-parse", "--short", "HEAD"]).stdout.trim();
@@ -435,10 +684,13 @@ async function main() {
         report.onboarded.push({
           repo: info.canonicalSlug,
           stars: info.stars,
+          readme_bytes: info.readmeBytes,
           has_zdoc_link: info.hasZdocLink,
           commit,
         });
-        pushDoneCallback(cand, info.canonicalSlug, `re-enabled ${commit}`);
+        recordDoneCallback(cand, info.canonicalSlug, `re-enabled ${commit}`, true);
+        report.in_progress = null;
+        writeReport(args.reportPath, report);
         continue;
       }
     }
@@ -451,19 +703,37 @@ async function main() {
       console.error(`[onboard] Failed ${info.canonicalSlug}: ${reason}`);
       // Revert registry.json so no broken orphan entry remains
       run("git", ["checkout", "--", "content/registry.json"]);
-      report.failed.push({ repo: info.canonicalSlug, reason });
-      if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.failed.push({
+        repo: info.canonicalSlug,
+        queue_slug: cand.queueSlug,
+        from_queue: cand.fromQueue,
+        stars: info.stars,
+        readme_bytes: info.readmeBytes,
+        reason,
+      });
+      if (cand.fromQueue) immediateCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.in_progress = null;
+      writeReport(args.reportPath, report);
       continue;
     }
 
-    // Validate registry + repo strictly and fold content/registry.json into the repo commit
-    const valRes = run(process.execPath, [VALIDATE_SCRIPT, "--repo", info.canonicalSlug, "--strict"]);
-    if (valRes.status !== 0) {
-      const reason = `post-onboard validate failed: ${(valRes.stdout || valRes.stderr || "").trim().slice(0, 200)}`;
+    // Validate registry + repo strictly (0 errors & 0 warnings) and fold content/registry.json into the repo commit
+    const val = runStrictValidate(info.canonicalSlug);
+    if (!val.ok) {
+      const reason = `post-onboard validate failed: ${val.detail}`;
       console.error(`[onboard] ${reason}`);
       run("git", ["reset", "--hard", "HEAD~1"]);
-      report.failed.push({ repo: info.canonicalSlug, reason });
-      if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.failed.push({
+        repo: info.canonicalSlug,
+        queue_slug: cand.queueSlug,
+        from_queue: cand.fromQueue,
+        stars: info.stars,
+        readme_bytes: info.readmeBytes,
+        reason,
+      });
+      if (cand.fromQueue) immediateCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.in_progress = null;
+      writeReport(args.reportPath, report);
       continue;
     }
 
@@ -472,8 +742,17 @@ async function main() {
     if (addRes.status !== 0 || amendRes.status !== 0) {
       const reason = `git commit --amend failed: ${(amendRes.stderr || amendRes.stdout || "").trim().slice(0, 200)}`;
       run("git", ["reset", "--hard", "HEAD~1"]);
-      report.failed.push({ repo: info.canonicalSlug, reason });
-      if (cand.fromQueue) queueCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.failed.push({
+        repo: info.canonicalSlug,
+        queue_slug: cand.queueSlug,
+        from_queue: cand.fromQueue,
+        stars: info.stars,
+        readme_bytes: info.readmeBytes,
+        reason,
+      });
+      if (cand.fromQueue) immediateCallbacks.push({ slug: cand.queueSlug, status: "failed", reason });
+      report.in_progress = null;
+      writeReport(args.reportPath, report);
       continue;
     }
 
@@ -482,20 +761,25 @@ async function main() {
     report.onboarded.push({
       repo: info.canonicalSlug,
       stars: info.stars,
+      readme_bytes: info.readmeBytes,
       has_zdoc_link: info.hasZdocLink,
       commit,
     });
-    pushDoneCallback(cand, info.canonicalSlug, `commit ${commit}`);
+    recordDoneCallback(cand, info.canonicalSlug, `commit ${commit}`, true);
+    report.in_progress = null;
+    writeReport(args.reportPath, report);
   }
 
-  if (queueCallbacks.length > 0) {
-    await reportEdgeCompletion(args.apiBase, queueCallbacks);
+  if (immediateCallbacks.length > 0) {
+    await reportEdgeCompletion(args.apiBase, immediateCallbacks);
   }
 
+  report.in_progress = null;
   report.finished_at = new Date().toISOString();
   writeReport(args.reportPath, report);
+  appendStepSummary(report);
   console.log(
-    `\n[onboard] Done: ${report.onboarded.length} onboarded, ${report.already_indexed.length} already indexed, ${report.failed.length} failed.`
+    `\n[onboard] Done: ${report.onboarded.length} onboarded, ${report.already_indexed.length} already indexed, ${report.deferred.length} deferred, ${report.rejected.length} rejected, ${report.failed.length} failed.`
   );
 }
 

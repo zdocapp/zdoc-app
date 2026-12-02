@@ -25,13 +25,15 @@ const FORBIDDEN_PATTERNS = [
 ];
 
 function parseArgs(argv) {
-  const args = { repos: [], strict: false };
+  const args = { repos: [], strict: false, json: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--repo" && argv[i + 1]) {
       args.repos.push(argv[++i]);
     } else if (a === "--strict") {
       args.strict = true;
+    } else if (a === "--json") {
+      args.json = true;
     }
   }
   return args;
@@ -452,6 +454,23 @@ function main() {
     const res = validateRepo(t, entry, supportedLangs || [...VALID_LANGS]);
     errors.push(...res.errors);
     warnings.push(...res.warnings);
+  }
+
+  if (args.json) {
+    console.log(
+      JSON.stringify(
+        {
+          validated: targets.length,
+          errors,
+          warnings,
+          ok: errors.length === 0,
+        },
+        null,
+        2
+      )
+    );
+    if (errors.length > 0) process.exit(1);
+    return;
   }
 
   console.log(`Validated ${targets.length} repo(s): ${errors.length} error(s), ${warnings.length} warning(s).`);

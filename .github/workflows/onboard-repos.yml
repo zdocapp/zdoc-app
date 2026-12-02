@@ -10,12 +10,24 @@ on:
       limit:
         description: "Max queued repos to process from edge D1 queue per run (1-10)"
         required: false
-        default: "5"
+        default: "2"
       preview:
         description: "Register as preview (auto-pauses daily sync after 14d unless README embeds zdoc.app link)"
         type: boolean
         required: false
         default: false
+      lang_concurrency:
+        description: "Parallel language translation workers per repo (1-8, default 8)"
+        required: false
+        default: "8"
+      lang_timeout_minutes:
+        description: "Timeout in minutes per single-language worker (default 20)"
+        required: false
+        default: "20"
+      time_budget_minutes:
+        description: "Soft time budget in minutes before deferring remaining queued repos (default 40)"
+        required: false
+        default: "40"
       model:
         description: "Optional Gemini model override"
         required: false
@@ -30,12 +42,13 @@ concurrency:
 permissions:
   contents: write
   issues: write
+  actions: write
 
 jobs:
   onboard:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && github.event.label.name == 'approved')
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 75
 
     steps:
       - name: Checkout repository
@@ -66,8 +79,8 @@ jobs:
                 return slugRe.test(s) && lower !== "owner/repo" && lower !== "zdocapp/zdoc-app";
               };
 
-              // 1. Prefer explicit [Add Repo] owner/repo in title
-              const cleanedTitle = title.replace(/^\[Add Repo\]\s*/i, "").trim().replace(/\.git$/, "");
+              // 1. Prefer explicit [Add Repo] or [Onboard Failed] owner/repo in title
+              const cleanedTitle = title.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
               if (isValid(cleanedTitle)) {
                 console.log(cleanedTitle);
                 process.exit(0);
@@ -86,7 +99,7 @@ jobs:
 
               // 3. Fallback to standalone owner/repo lines
               for (const line of text.split(/\r?\n/).map(l => l.trim())) {
-                const cleaned = line.replace(/^\[Add Repo\]\s*/i, "").trim().replace(/\.git$/, "");
+                const cleaned = line.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
                 if (isValid(cleaned)) {
                   console.log(cleaned);
                   process.exit(0);
@@ -126,10 +139,13 @@ jobs:
           TARGET_REPO: ${{ steps.target.outputs.repo }}
           INPUT_LIMIT: ${{ inputs.limit }}
           INPUT_PREVIEW: ${{ inputs.preview }}
+          INPUT_LANG_CONCURRENCY: ${{ inputs.lang_concurrency }}
+          INPUT_LANG_TIMEOUT_MINUTES: ${{ inputs.lang_timeout_minutes }}
+          INPUT_TIME_BUDGET_MINUTES: ${{ inputs.time_budget_minutes }}
           INPUT_MODEL: ${{ inputs.model }}
         run: |
           BEFORE=$(git rev-parse HEAD)
-          ARGS=("content/scripts/onboard-repos.mjs" "--report" ".tmp/onboard-report.json")
+          ARGS=("content/scripts/onboard-repos.mjs" "--report" ".tmp/onboard-report.json" "--defer-done-callbacks")
           if [ "$TARGET_MODE" = "queue" ]; then
             ARGS+=("--from-queue")
             if [ -n "$INPUT_LIMIT" ]; then
@@ -141,6 +157,21 @@ jobs:
               ARGS+=("--preview")
             fi
           fi
+          if [ -n "$INPUT_LANG_CONCURRENCY" ]; then
+            ARGS+=("--lang-concurrency" "$INPUT_LANG_CONCURRENCY")
+          fi
+          if [ -n "$INPUT_LANG_TIMEOUT_MINUTES" ]; then
+            LANG_TIMEOUT_MS=$(node -e 'const m = Number(process.argv[1]); if (Number.isFinite(m) && m > 0) console.log(Math.round(m * 60000));' "$INPUT_LANG_TIMEOUT_MINUTES")
+            if [ -n "$LANG_TIMEOUT_MS" ]; then
+              ARGS+=("--lang-timeout-ms" "$LANG_TIMEOUT_MS")
+            fi
+          fi
+          if [ -n "$INPUT_TIME_BUDGET_MINUTES" ]; then
+            BUDGET_MS=$(node -e 'const m = Number(process.argv[1]); if (Number.isFinite(m) && m > 0) console.log(Math.round(m * 60000));' "$INPUT_TIME_BUDGET_MINUTES")
+            if [ -n "$BUDGET_MS" ]; then
+              ARGS+=("--time-budget-ms" "$BUDGET_MS")
+            fi
+          fi
           if [ -n "$INPUT_MODEL" ]; then
             ARGS+=("--model" "$INPUT_MODEL")
           fi
@@ -150,6 +181,21 @@ jobs:
             echo "should_push=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_push=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -f ".tmp/onboard-report.json" ]; then
+            node -e '
+              const fs = require("node:fs");
+              const r = JSON.parse(fs.readFileSync(".tmp/onboard-report.json", "utf8"));
+              const out = process.env.GITHUB_OUTPUT;
+              const onboarded = (r.onboarded || []).length;
+              const deferred = (r.deferred || []).length;
+              const failed = (r.failed || []).length;
+              const hasMore = r.mode === "queue" && Boolean(r.has_more_queue);
+              fs.appendFileSync(out, `onboarded_count=${onboarded}\n`);
+              fs.appendFileSync(out, `deferred_count=${deferred}\n`);
+              fs.appendFileSync(out, `failed_count=${failed}\n`);
+              fs.appendFileSync(out, `has_more_queue=${hasMore}\n`);
+            '
           fi
 
       - name: Full content strict validation gate
@@ -169,13 +215,33 @@ jobs:
           pnpm --dir web build
 
       - name: Push verified commits to main
+        id: push
         if: steps.onboard.outputs.should_push == 'true'
         run: |
           git pull --rebase origin main
           git push origin HEAD:main
 
+      - name: Confirm pushed repos as done in Edge D1
+        if: steps.onboard.outputs.should_push == 'true' && steps.push.outcome == 'success'
+        env:
+          ONBOARD_API_SECRET: ${{ secrets.ONBOARD_API_SECRET }}
+        run: node content/scripts/onboard-repos.mjs --flush-callbacks .tmp/onboard-report.json
+
+      - name: Re-dispatch workflow when more queued repos remain
+        if: steps.target.outputs.mode == 'queue' && steps.onboard.outputs.onboarded_count != '0' && steps.onboard.outputs.onboarded_count != '' && (steps.onboard.outputs.deferred_count != '0' || steps.onboard.outputs.has_more_queue == 'true')
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.actions.createWorkflowDispatch({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              workflow_id: "onboard-repos.yml",
+              ref: "main",
+            });
+            core.info("Dispatched follow-up onboard-repos.yml run to drain remaining queue items.");
+
       - name: Comment and close approved Issue
-        if: always() && github.event_name == 'issues'
+        if: always() && !cancelled() && github.event_name == 'issues'
         uses: actions/github-script@v9
         with:
           script: |
@@ -183,9 +249,10 @@ jobs:
             const hasReport = fs.existsSync(".tmp/onboard-report.json");
             const report = hasReport
               ? JSON.parse(fs.readFileSync(".tmp/onboard-report.json", "utf8"))
-              : { onboarded: [], already_indexed: [], failed: [] };
+              : { onboarded: [], already_indexed: [], rejected: [], failed: [] };
 
-            const done = report.onboarded[0] || report.already_indexed[0];
+            const pushFailed = "${{ steps.onboard.outputs.should_push }}" === "true" && "${{ steps.push.outcome }}" !== "success";
+            const done = !pushFailed && (report.onboarded[0] || report.already_indexed[0]);
             if (done) {
               const slug = done.repo;
               const body = [
@@ -212,7 +279,12 @@ jobs:
                 state: "closed",
               });
             } else {
-              const reason = report.failed[0]?.reason || "Onboarding workflow failed; please check the Actions log.";
+              const reason =
+                (pushFailed ? "Build/validation or git push to main failed after translation; please check the Actions log." : "") ||
+                report.failed?.[0]?.reason ||
+                report.rejected?.[0]?.reason ||
+                (report.in_progress ? `Timed out or aborted while processing ${report.in_progress.repo}` : "") ||
+                "Onboarding workflow failed; please check the Actions log.";
               await github.rest.issues.createComment({
                 owner: context.repo.owner,
                 repo: context.repo.repo,
@@ -220,3 +292,202 @@ jobs:
                 body: `⚠️ Automatic onboarding could not complete for this repository:\n\n> ${reason}\n\nWorkflow run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
               });
             }
+
+      - name: Open or update alert Issue on onboarding failure
+        if: always() && !cancelled() && github.event_name != 'issues'
+        env:
+          ONBOARD_API_SECRET: ${{ secrets.ONBOARD_API_SECRET }}
+          JOB_STATUS: ${{ job.status }}
+          PUSH_OUTCOME: ${{ steps.push.outcome }}
+          SHOULD_PUSH: ${{ steps.onboard.outputs.should_push }}
+          TARGET_MODE: ${{ steps.target.outputs.mode }}
+          TARGET_REPO: ${{ steps.target.outputs.repo }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require("node:fs");
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const hasReport = fs.existsSync(".tmp/onboard-report.json");
+            const report = hasReport
+              ? JSON.parse(fs.readFileSync(".tmp/onboard-report.json", "utf8"))
+              : { mode: process.env.TARGET_MODE || "queue", failed: [], onboarded: [], in_progress: null, remaining_queue_slugs: [] };
+
+            const failures = [...(report.failed || [])];
+            if (report.in_progress?.repo) {
+              failures.push({
+                repo: report.in_progress.repo,
+                queue_slug: report.in_progress.queue_slug,
+                from_queue: Boolean(report.in_progress.from_queue),
+                reason: "Workflow aborted or hit timeout while processing this repository",
+              });
+            }
+
+            const pushFailed = process.env.SHOULD_PUSH === "true" && process.env.PUSH_OUTCOME !== "success";
+            const unexpectedJobFailure = process.env.JOB_STATUS === "failure" && failures.length === 0;
+
+            const d1Callbacks = [];
+            // Return any unstarted queued repos back to `queued` if the job aborted mid-run
+            for (const remSlug of report.remaining_queue_slugs || []) {
+              d1Callbacks.push({ slug: remSlug, status: "queued", reason: "re-queued after workflow abort" });
+            }
+
+            async function postD1Callbacks(results) {
+              const secret = (process.env.ONBOARD_API_SECRET || "").trim();
+              if (!secret || results.length === 0) return;
+              for (let attempt = 1; attempt <= 3; attempt++) {
+                try {
+                  const res = await fetch("https://zdoc.app/api/internal/onboard-complete", {
+                    method: "POST",
+                    headers: {
+                      Authorization: `Bearer ${secret}`,
+                      "Content-Type": "application/json",
+                      Connection: "close",
+                    },
+                    body: JSON.stringify({ results }),
+                    signal: AbortSignal.timeout(15000),
+                  });
+                  if (res.ok) return;
+                  core.warning(`D1 callback attempt ${attempt}/3 failed (${res.status})`);
+                } catch (err) {
+                  core.warning(`D1 callback attempt ${attempt}/3 error: ${err.message}`);
+                }
+                if (attempt < 3) await new Promise((r) => setTimeout(r, attempt * 2500));
+              }
+            }
+
+            if (failures.length === 0 && !pushFailed && !unexpectedJobFailure) {
+              if (d1Callbacks.length > 0) await postD1Callbacks(d1Callbacks);
+              return;
+            }
+
+            // Load open onboard-failed / repo-request issues for deduplication
+            const openIssues = [];
+            for (const label of ["onboard-failed", "repo-request"]) {
+              try {
+                const { data } = await github.rest.issues.listForRepo({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  state: "open",
+                  labels: label,
+                  per_page: 100,
+                });
+                for (const iss of data) {
+                  if (!iss.pull_request && !openIssues.some((x) => x.number === iss.number)) {
+                    openIssues.push(iss);
+                  }
+                }
+              } catch (err) {
+                core.warning(`Failed to list open issues for label ${label}: ${err.message}`);
+              }
+            }
+
+            const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const findExistingIssue = (repoSlug) => {
+              const esc = escapeRe(repoSlug);
+              const titleRe = new RegExp(`(?:^|[\\s\`\\[])${esc}(?:$|[\\s\`\\]])`, "i");
+              const urlRe = new RegExp(`github\\.com\\/${esc}(?:[/?#)\\]"'\\s>]|$)`, "i");
+              return openIssues.find((iss) => titleRe.test(iss.title || "") || urlRe.test(iss.body || "")) || null;
+            };
+
+            if (failures.length > 0) {
+              for (const f of failures) {
+                const repoSlug = f.repo || process.env.TARGET_REPO || "unknown";
+                const sizeNote = typeof f.readme_bytes === "number" ? `${(f.readme_bytes / 1024).toFixed(1)} KB` : "Unknown";
+                const starsNote = typeof f.stars === "number" ? String(f.stars) : "Unknown";
+                const existing = repoSlug !== "unknown" ? findExistingIssue(repoSlug) : null;
+
+                let issueNumber = null;
+                if (existing) {
+                  issueNumber = existing.number;
+                  await github.rest.issues.createComment({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    issue_number: existing.number,
+                    body: [
+                      `⚠️ Automatic onboarding failed again for \`${repoSlug}\`:`,
+                      "",
+                      `> ${f.reason}`,
+                      "",
+                      `- Workflow run: ${runUrl}`,
+                    ].join("\n"),
+                  });
+                } else {
+                  const body = [
+                    repoSlug !== "unknown" ? `https://github.com/${repoSlug}` : "",
+                    "",
+                    `Automatic onboarding failed for \`${repoSlug}\` (mode: \`${report.mode || process.env.TARGET_MODE || "queue"}\`).`,
+                    "",
+                    "| Field | Value |",
+                    "| :--- | :--- |",
+                    `| Repository | \`${repoSlug}\` |`,
+                    `| Stars | ${starsNote} |`,
+                    `| README Size | ${sizeNote} |`,
+                    `| Failure Reason | ${String(f.reason || "Unknown error").replace(/\|/g, "\\|").replace(/\n+/g, " ")} |`,
+                    `| Workflow Run | ${runUrl} |`,
+                    "",
+                    "---",
+                    "_Maintainer action: add the `approved` label to retry automatic onboarding, or translate locally with an Agent / Doubao fallback and close this issue._",
+                  ]
+                    .filter((l, idx) => !(idx === 0 && !l))
+                    .join("\n");
+
+                  const created = await github.rest.issues.create({
+                    owner: context.repo.owner,
+                    repo: context.repo.repo,
+                    title: `[Onboard Failed] ${repoSlug}`,
+                    body,
+                    labels: ["onboard-failed"],
+                  });
+                  issueNumber = created.data.number;
+                  openIssues.push(created.data);
+                }
+
+                if (issueNumber && (f.from_queue || report.mode === "queue")) {
+                  const slugs = new Set([f.queue_slug, repoSlug.toLowerCase()].filter((s) => s && s.includes("/")));
+                  for (const s of slugs) {
+                    d1Callbacks.push({ slug: s, status: "issue_created", reason: `issue:${issueNumber}` });
+                  }
+                }
+              }
+            }
+
+            if (pushFailed || unexpectedJobFailure) {
+              // Workflow-level failure (e.g. build / validation / push failure after onboarding)
+              const affected = (report.onboarded || []).map((o) => o.repo);
+              const title = `[Onboard Failed] Workflow failure (${new Date().toISOString().slice(0, 10)})`;
+              const body = [
+                pushFailed
+                  ? "Automatic onboarding translated repo(s) successfully, but post-translation validation, Astro build, or `git push` failed."
+                  : "Automatic onboarding workflow failed unexpectedly before producing a repo report.",
+                "",
+                affected.length > 0 ? `- Affected repos: ${affected.map((r) => `\`${r}\``).join(", ")}` : "",
+                `- Workflow run: ${runUrl}`,
+              ]
+                .filter(Boolean)
+                .join("\n");
+
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ["onboard-failed"],
+              });
+
+              // Mark affected repos from queue mode as failed if push never completed
+              if (pushFailed && report.mode === "queue") {
+                for (const cb of report.pending_done_callbacks || []) {
+                  if (cb.slug) d1Callbacks.push({ slug: cb.slug, status: "failed", reason: "build or push failed" });
+                }
+              }
+            }
+
+            if (d1Callbacks.length > 0) {
+              await postD1Callbacks(d1Callbacks);
+            }
+
+      - name: Fail job if any repository failed onboarding
+        if: "!cancelled() && steps.onboard.outputs.failed_count != '' && steps.onboard.outputs.failed_count != '0'"
+        run: |
+          echo "::error::${{ steps.onboard.outputs.failed_count }} repository onboarding(s) failed; see Step Summary and created alert Issue(s)."
+          exit 1
