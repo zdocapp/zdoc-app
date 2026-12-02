@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "owner": "DBinK",
+  "repo": "rose",
+  "default_branch": "main",
+  "stargazers_count": 12,
+  "topics": [
+    "python",
+    "robot",
+    "robotics",
+    "ros",
+    "ros2",
+    "zenoh"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+    "committed_at": "2026-05-02T21:03:22Z"
+  },
+  "descriptions": {
+    "de": "Ein leichtgewichtiges ROS2-ähnliches Pub/Sub- und RPC-Kommunikationsframework auf Basis von Zenoh — plattformunabhängig, ohne Kompilierung, ohne .msg-Dateien.",
+    "en": "A lightweight ROS2-like Pub/Sub and RPC communication framework based on Zenoh — cross-platform, no compilation needed, no .msg files.",
+    "es": "Un framework ligero de comunicación Pub/Sub y RPC similar a ROS2 basado en Zenoh: multiplataforma, sin compilación y sin archivos .msg.",
+    "fr": "Un framework léger de communication Pub/Sub et RPC inspiré de ROS2 et basé sur Zenoh — multiplateforme, sans compilation, sans fichiers .msg.",
+    "ja": "Zenoh をベースに構築された軽量な ROS2 風 Pub/Sub・RPC 通信フレームワーク。プラットフォームを選ばず、コンパイル不要、.msg ファイル不要。",
+    "ko": "Zenoh를 기반으로 구축된 경량 ROS2 스타일 Pub/Sub 및 RPC 통신 프레임워크 — 플랫폼 무관, 컴파일 불필요, .msg 파일 없음.",
+    "pt": "Um framework leve de comunicação Pub/Sub e RPC semelhante ao ROS2 baseado em Zenoh — multiplataforma, sem compilação e sem arquivos .msg.",
+    "ru": "Лёгкий ROS2-подобный фреймворк для Pub/Sub и RPC-коммуникации на базе Zenoh — кроссплатформенный, без компиляции и без файлов .msg.",
+    "zh": "一个类似 ROS 的轻量级 发布/订阅 与 RPC 通信框架，基于 Zenoh 构建，不挑平台、无需编译、没有 .msg 文件。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    },
+    "en": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    },
+    "es": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    },
+    "fr": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    },
+    "ja": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    },
+    "ko": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    },
+    "pt": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    },
+    "ru": {
+      "source_sha": "606f9b77ea62b38fed63f9ca6ef1b82c4e1ec86d",
+      "translated_at": "2026-12-02T02:42:00Z"
+    }
+  }
+}
