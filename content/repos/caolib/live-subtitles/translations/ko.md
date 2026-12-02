@@ -13,13 +13,13 @@
 </p>
 
 <p align="center">
-  <a href="https://zdoc.app/zh/caolib/live-subtitles">简体中文</a> |
+  简体中文 |
   <a href="https://zdoc.app/en/caolib/live-subtitles">English</a> | 
   <a href="https://zdoc.app/de/caolib/live-subtitles">Deutsch</a> | 
   <a href="https://zdoc.app/es/caolib/live-subtitles">Español</a> | 
   <a href="https://zdoc.app/fr/caolib/live-subtitles">français</a> | 
   <a href="https://zdoc.app/ja/caolib/live-subtitles">日本語</a> | 
-  한국어 | 
+  <a href="https://zdoc.app/ko/caolib/live-subtitles">한국어</a> | 
   <a href="https://zdoc.app/pt/caolib/live-subtitles">Português</a> | 
   <a href="https://zdoc.app/ru/caolib/live-subtitles">Русский</a> 
 </p>

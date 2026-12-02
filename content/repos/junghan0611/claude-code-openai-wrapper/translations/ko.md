@@ -183,7 +183,7 @@ poetry run uvicorn src.main:app --reload --port 8000
 poetry run python test_endpoints.py
 ```
 
-🎉 **완료되었습니다!** OpenAI 호환 Claude Code API가 `http://localhost:8000`에서 실행 중입니다
+🎉 **완료되었습니다!** OpenAI 호환 Claude Code API가 `http://localhost:8000` 에서 실행 중입니다
 
 ## 사전 요구 사항
 
