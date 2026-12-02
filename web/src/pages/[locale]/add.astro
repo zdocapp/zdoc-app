@@ -576,7 +576,7 @@ const uiStringsJson = JSON.stringify({
       let attempts = 0;
       pollTimer = setInterval(async () => {
         attempts++;
-        if (attempts > 40) {
+        if (attempts > 100) {
           stopPolling();
           return;
         }
@@ -595,6 +595,26 @@ const uiStringsJson = JSON.stringify({
               label: ui.viewLiveBtn || "View Live Page",
               external: false,
             });
+          } else if (d.status === "issue_created") {
+            stopPolling();
+            const num = String(d.issueNumber || "");
+            showFeedback(
+              "warn",
+              (ui.statusIssueCreated || "Queued for publishing (Issue #{issue}).").replace("{issue}", num),
+              d.issueUrl
+                ? {
+                    href: d.issueUrl,
+                    label: (ui.statusTrackIssue || "Track Progress (Issue #{issue})").replace("{issue}", num),
+                    external: true,
+                  }
+                : null,
+            );
+          } else if (d.status === "failed" || d.status === "ineligible") {
+            stopPolling();
+            showFeedback(
+              "warn",
+              (ui.statusIneligible || "Cannot onboard: {reason}").replace("{reason}", d.reason || ui.statusError || ""),
+            );
           }
         } catch {}
       }, 15000);

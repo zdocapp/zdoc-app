@@ -18,6 +18,8 @@ const MAX_README_BYTES = 81_920; // 80 KB for instant auto-onboard
 const NEGATIVE_CACHE_TTL_SEC = 600; // 10 minutes
 const REDISPATCH_STALE_SEC = 1800; // 30 minutes
 const PROCESSING_STALE_SEC = 3600; // 1 hour
+const DONE_DEPLOY_GRACE_SEC = 900; // 15 minutes grace window after push while Cloudflare deploys
+const MAX_ONBOARD_ATTEMPTS = 3;
 const CREATING_ISSUE_STALE_SEC = 60; // 1 minute lease for concurrent issue creation
 const OWNER_WINDOW_SEC = 86_400; // 24 hours
 const REPO_INFO_CACHE_TTL_SEC = 600; // 10 minutes
@@ -823,6 +825,7 @@ async function evaluateAndTriggerOnboard(
   forceRetry: boolean,
   env: OnboardEnv,
   ctx: ExecutionContext,
+  resolveCanonicalRepo: (slug: string) => Promise<string | null>,
 ): Promise<OnboardOutcome> {
   const fallbackSlug = `${owner}/${repo}`;
   if (!env.DB || !env.GITHUB_DISPATCH_TOKEN?.trim()) {
@@ -844,8 +847,26 @@ async function evaluateAndTriggerOnboard(
       .first<OnboardQueueRow>();
 
     if (existing) {
+      if (existing.status === "done") {
+        const indexed = await resolveCanonicalRepo(existing.canonical_slug);
+        if (indexed) {
+          return { kind: "ready", canonicalSlug: indexed };
+        }
+        if (nowSec - existing.updated_at < DONE_DEPLOY_GRACE_SEC) {
+          return { kind: "processing", canonicalSlug: existing.canonical_slug, stars: existing.stars };
+        }
+        if (!forceRetry && existing.attempts >= MAX_ONBOARD_ATTEMPTS) {
+          return {
+            kind: "ineligible",
+            canonicalSlug: existing.canonical_slug,
+            stars: existing.stars,
+            reason: existing.reason || "Onboarding completed previously; deployment pending",
+          };
+        }
+      }
+
       if (existing.status === "queued") {
-        if (nowSec - existing.updated_at >= REDISPATCH_STALE_SEC) {
+        if (nowSec - existing.updated_at >= REDISPATCH_STALE_SEC && existing.attempts <= MAX_ONBOARD_ATTEMPTS) {
           ctx.waitUntil(
             (async () => {
               await env.DB!.prepare("UPDATE onboard_queue SET updated_at = ? WHERE slug = ?").bind(nowSec, slugKey).run();
@@ -892,6 +913,29 @@ async function evaluateAndTriggerOnboard(
       return { kind: "not_found", canonicalSlug: inspection.canonicalSlug, reason: inspection.reason };
     }
 
+    // Re-check static index after GitHub resolves canonical owner/repo (catches historical renames/transfers)
+    const indexedCanonical = await resolveCanonicalRepo(inspection.canonicalSlug);
+    if (indexedCanonical) {
+      if (slugKey !== indexedCanonical.toLowerCase()) {
+        ctx.waitUntil(
+          env.DB.prepare(
+            `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
+             VALUES (?, ?, 'done', ?, 'redirect', 0, ?, ?)
+             ON CONFLICT(slug) DO UPDATE SET
+               canonical_slug = excluded.canonical_slug,
+               status = 'done',
+               stars = excluded.stars,
+               reason = 'redirect',
+               updated_at = excluded.updated_at`,
+          )
+            .bind(slugKey, indexedCanonical, inspection.stars, nowSec, nowSec)
+            .run()
+            .catch(() => {}),
+        );
+      }
+      return { kind: "ready", canonicalSlug: indexedCanonical };
+    }
+
     if (inspection.status === "not_linked" || inspection.status === "ineligible") {
       await env.DB.prepare(
         `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
@@ -933,6 +977,9 @@ async function evaluateAndTriggerOnboard(
       if (existingCanonical?.status === "processing" && nowSec - existingCanonical.updated_at < PROCESSING_STALE_SEC) {
         return { kind: "processing", canonicalSlug: existingCanonical.canonical_slug, stars: existingCanonical.stars };
       }
+      if (existingCanonical?.status === "done" && nowSec - existingCanonical.updated_at < DONE_DEPLOY_GRACE_SEC) {
+        return { kind: "processing", canonicalSlug: existingCanonical.canonical_slug, stars: existingCanonical.stars };
+      }
       if (existingCanonical?.status === "issue_created") {
         const issueNum = parseIssueNumber(existingCanonical.reason);
         if (issueNum) {
@@ -948,29 +995,99 @@ async function evaluateAndTriggerOnboard(
       }
     }
 
-    // Channel A: 100★+ and README <= 80 KB -> Instant automatic translation
+    // Channel A: 100★+ and README <= 80 KB -> Instant automatic translation (atomic D1 lock before quota consumption)
     if (inspection.status === "eligible_auto") {
+      const staleProcessingCutoff = nowSec - PROCESSING_STALE_SEC;
+      const staleDoneCutoff = nowSec - DONE_DEPLOY_GRACE_SEC;
+      const enqueueRes = await env.DB.prepare(
+        `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
+         VALUES (?, ?, 'queued', ?, '', 1, ?, ?)
+         ON CONFLICT(slug) DO UPDATE SET
+           canonical_slug = excluded.canonical_slug,
+           status = 'queued',
+           stars = excluded.stars,
+           reason = '',
+           attempts = onboard_queue.attempts + 1,
+           updated_at = excluded.updated_at
+         WHERE (
+             onboard_queue.status NOT IN ('queued', 'processing', 'done', 'issue_created', 'creating_issue')
+             OR (onboard_queue.status = 'processing' AND onboard_queue.updated_at < ?)
+             OR (onboard_queue.status = 'done' AND onboard_queue.updated_at < ?)
+           )
+           AND onboard_queue.attempts < ?`,
+      )
+        .bind(
+          canonicalKey,
+          inspection.canonicalSlug,
+          inspection.stars,
+          nowSec,
+          nowSec,
+          staleProcessingCutoff,
+          staleDoneCutoff,
+          MAX_ONBOARD_ATTEMPTS,
+        )
+        .run();
+
+      if ((enqueueRes.meta?.changes ?? 0) === 0) {
+        const latest = await env.DB.prepare("SELECT * FROM onboard_queue WHERE slug = ?")
+          .bind(canonicalKey)
+          .first<OnboardQueueRow>();
+        if (latest) {
+          if (latest.status === "queued" && latest.attempts <= MAX_ONBOARD_ATTEMPTS) {
+            return { kind: "queued", canonicalSlug: latest.canonical_slug, stars: latest.stars };
+          }
+          if (latest.status === "processing" && nowSec - latest.updated_at < PROCESSING_STALE_SEC) {
+            return { kind: "processing", canonicalSlug: latest.canonical_slug, stars: latest.stars };
+          }
+          if (latest.status === "done" && nowSec - latest.updated_at < DONE_DEPLOY_GRACE_SEC) {
+            return { kind: "processing", canonicalSlug: latest.canonical_slug, stars: latest.stars };
+          }
+          if (latest.status === "issue_created") {
+            const issueNum = parseIssueNumber(latest.reason);
+            if (issueNum) {
+              return {
+                kind: "issue_created",
+                canonicalSlug: latest.canonical_slug,
+                stars: latest.stars,
+                issueNumber: issueNum,
+                issueUrl: buildIssueHtmlUrl(issueNum),
+                reason: "",
+              };
+            }
+          }
+          if (latest.attempts >= MAX_ONBOARD_ATTEMPTS) {
+            return ensureAutoReviewIssue(
+              env.DB,
+              inspection,
+              `Automatic onboarding reached retry limit (${MAX_ONBOARD_ATTEMPTS} attempts)`,
+              token,
+              nowSec,
+              dailyIssueCap,
+              ownerDailyLimit,
+            );
+          }
+        }
+        return { kind: "queued", canonicalSlug: inspection.canonicalSlug, stars: inspection.stars };
+      }
+
       const hasQuota = await consumeQuotaKey(env.DB, utcDateString(), dailyCap);
       if (hasQuota) {
-        await env.DB.prepare(
-          `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
-           VALUES (?, ?, 'queued', ?, '', 1, ?, ?)
-           ON CONFLICT(slug) DO UPDATE SET
-             canonical_slug = excluded.canonical_slug,
-             status = 'queued',
-             stars = excluded.stars,
-             reason = '',
-             attempts = onboard_queue.attempts + 1,
-             updated_at = excluded.updated_at`,
-        )
-          .bind(canonicalKey, inspection.canonicalSlug, inspection.stars, nowSec, nowSec)
-          .run();
-
         ctx.waitUntil(dispatchOnboardWorkflow(token));
         return { kind: "queued", canonicalSlug: inspection.canonicalSlug, stars: inspection.stars };
       }
 
-      // Daily auto-onboard cap reached -> gracefully route to automatic review Issue
+      // Daily auto-onboard cap reached -> release queued lock and gracefully route to automatic review Issue
+      await env.DB.prepare(
+        `UPDATE onboard_queue
+         SET status = 'failed',
+             reason = 'daily cap reached',
+             attempts = CASE WHEN attempts > 0 THEN attempts - 1 ELSE 0 END,
+             updated_at = ?
+         WHERE slug = ? AND status = 'queued'`,
+      )
+        .bind(nowSec, canonicalKey)
+        .run();
+
       return ensureAutoReviewIssue(
         env.DB,
         inspection,
@@ -1033,16 +1150,17 @@ function renderWaitingPage(locale: string, canonicalSlug: string): Response {
     .muted { color: #6b7280; font-size: 13px; }
     .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
     a { text-decoration: none; font-size: 14px; font-weight: 500; padding: 10px 18px; border-radius: 8px; }
+    .btn-pri { background: #2563eb; color: #fff; }
     .btn-sec { border: 1px solid #d1d5db; color: #111827; }
   </style>
 </head>
 <body>
   <main class="card">
-    <div class="spinner" aria-hidden="true"></div>
-    <h1>${heading}</h1>
-    <p>${body}</p>
+    <div class="spinner" id="spinner" aria-hidden="true"></div>
+    <h1 id="heading">${heading}</h1>
+    <p id="body-text">${body}</p>
     <p class="muted" id="status-text">${statusLabel}</p>
-    <div class="actions">
+    <div class="actions" id="actions">
       <a class="btn-sec" href="https://github.com/${safeSlug}" target="_blank" rel="noopener noreferrer">${ghLabel}</a>
       <a class="btn-sec" href="/${safeLocale}">zdoc.app</a>
     </div>
@@ -1051,21 +1169,58 @@ function renderWaitingPage(locale: string, canonicalSlug: string): Response {
     (function () {
       var slug = ${JSON.stringify(canonicalSlug)};
       var locale = ${JSON.stringify(locale)};
+      var isZh = ${JSON.stringify(isZh)};
       var attempts = 0;
+      var timer = null;
+      function stop() {
+        if (timer) { clearInterval(timer); timer = null; }
+        var sp = document.getElementById("spinner");
+        if (sp) sp.style.display = "none";
+      }
       function poll() {
         attempts++;
-        if (attempts > 40) return;
+        if (attempts > 100) {
+          stop();
+          var st = document.getElementById("status-text");
+          if (st) st.textContent = isZh ? "后台仍在处理中，请稍后刷新页面查看。" : "Still processing in the background. Please refresh later.";
+          return;
+        }
         fetch("/api/onboard-status?repo=" + encodeURIComponent(slug), { cache: "no-store" })
           .then(function (r) { return r.ok ? r.json() : null; })
           .then(function (d) {
             if (!d) return;
             if (d.status === "ready") {
+              stop();
               window.location.replace("/" + locale + "/" + (d.canonical || slug));
+            } else if (d.status === "issue_created") {
+              stop();
+              var h = document.getElementById("heading");
+              var b = document.getElementById("body-text");
+              var st = document.getElementById("status-text");
+              var acts = document.getElementById("actions");
+              if (h) h.textContent = isZh ? "已转入人工处理队列" : "Moved to Manual Review Queue";
+              if (b) b.textContent = isZh
+                ? "自动翻译遇到异常，系统已自动创建追踪记录（Issue #" + (d.issueNumber || "") + "），维护者处理完成后将自动上线。"
+                : "Automatic translation hit an issue and was moved to maintainer review (Issue #" + (d.issueNumber || "") + "). It will go live once processed.";
+              if (st) st.textContent = "";
+              if (acts && d.issueUrl) {
+                var a = document.createElement("a");
+                a.className = "btn-pri";
+                a.href = d.issueUrl;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.textContent = isZh ? ("查看处理进度 (Issue #" + (d.issueNumber || "") + ")") : ("Track Progress (Issue #" + (d.issueNumber || "") + ")");
+                acts.insertBefore(a, acts.firstChild);
+              }
+            } else if (d.status === "failed" || d.status === "ineligible") {
+              stop();
+              var st2 = document.getElementById("status-text");
+              if (st2) st2.textContent = (isZh ? "自动收录未能完成：" : "Automatic onboarding could not complete: ") + (d.reason || "");
             }
           })
           .catch(function () {});
       }
-      setInterval(poll, 15000);
+      timer = setInterval(poll, 15000);
     })();
   </script>
 </body>
@@ -1183,6 +1338,7 @@ export async function maybeHandleAutoOnboard(
   repo: string,
   env: OnboardEnv,
   ctx: ExecutionContext,
+  resolveCanonicalRepo: (slug: string) => Promise<string | null>,
 ): Promise<Response | null> {
   if (request.method !== "GET") return null;
   if (!env.DB || !env.GITHUB_DISPATCH_TOKEN?.trim()) return null;
@@ -1192,8 +1348,12 @@ export async function maybeHandleAutoOnboard(
   if (!ua || BOT_UA_RE.test(ua)) return null;
 
   const forceRetry = url.searchParams.get("retry") === "1";
-  const outcome = await evaluateAndTriggerOnboard(owner, repo, forceRetry, env, ctx);
+  const outcome = await evaluateAndTriggerOnboard(owner, repo, forceRetry, env, ctx, resolveCanonicalRepo);
 
+  if (outcome.kind === "ready") {
+    const dest = new URL(`/${locale}/${outcome.canonicalSlug}${url.search}`, url.origin);
+    return Response.redirect(dest.toString(), 301);
+  }
   if (outcome.kind === "queued" || outcome.kind === "processing") {
     return renderWaitingPage(locale, outcome.canonicalSlug);
   }
@@ -1374,7 +1534,7 @@ export async function handleActivateRequest(
   }
 
   // Always force fresh README inspection when the maintainer explicitly clicks Activate
-  const outcome = await evaluateAndTriggerOnboard(owner, repo, true, env, ctx);
+  const outcome = await evaluateAndTriggerOnboard(owner, repo, true, env, ctx, resolveCanonicalRepo);
   switch (outcome.kind) {
     case "ready":
       return jsonResponse({ status: "ready", canonicalSlug: outcome.canonicalSlug });
@@ -1500,28 +1660,38 @@ export async function handleInternalQueueFetch(request: Request, url: URL, env: 
 
   try {
     const res = await env.DB.prepare(
-      `SELECT slug, canonical_slug, stars
+      `SELECT slug, canonical_slug, stars, status, attempts
        FROM onboard_queue
-       WHERE status = 'queued' OR (status = 'processing' AND updated_at < ?)
+       WHERE (status = 'queued' AND attempts <= ?)
+          OR (status = 'processing' AND updated_at < ? AND attempts < ?)
        ORDER BY created_at ASC
        LIMIT ?`,
     )
-      .bind(staleCutoff, limit)
-      .all<{ slug: string; canonical_slug: string; stars: number }>();
+      .bind(MAX_ONBOARD_ATTEMPTS, staleCutoff, MAX_ONBOARD_ATTEMPTS, limit + 1)
+      .all<{ slug: string; canonical_slug: string; stars: number; status: string; attempts: number }>();
 
-    const items = res.results || [];
+    const rows = res.results || [];
+    const hasMore = rows.length > limit;
+    const items = rows.slice(0, limit);
     if (items.length > 0) {
       await env.DB.batch(
         items.map((item) =>
-          env.DB!.prepare("UPDATE onboard_queue SET status = 'processing', updated_at = ? WHERE slug = ?").bind(
-            nowSec,
-            item.slug,
-          ),
+          item.status === "processing"
+            ? env.DB!.prepare(
+                "UPDATE onboard_queue SET status = 'processing', attempts = attempts + 1, updated_at = ? WHERE slug = ?",
+              ).bind(nowSec, item.slug)
+            : env.DB!.prepare("UPDATE onboard_queue SET status = 'processing', updated_at = ? WHERE slug = ?").bind(
+                nowSec,
+                item.slug,
+              ),
         ),
       );
     }
 
-    return jsonResponse({ items });
+    return jsonResponse({
+      items: items.map(({ slug, canonical_slug, stars }) => ({ slug, canonical_slug, stars })),
+      hasMore,
+    });
   } catch (err) {
     console.error("[api/internal/onboard-queue] D1 error:", err);
     return jsonResponse({ error: "Queue fetch failed" }, 500);
@@ -1546,7 +1716,7 @@ export async function handleInternalQueueComplete(request: Request, env: Onboard
     return jsonResponse({ error: "Invalid JSON body" }, 400);
   }
 
-  const allowedStatuses = new Set(["done", "failed", "queued"]);
+  const allowedStatuses = new Set(["done", "failed", "queued", "issue_created"]);
   const updates = (body.results || []).filter(
     (r) => typeof r.slug === "string" && r.slug.includes("/") && typeof r.status === "string" && allowedStatuses.has(r.status),
   );

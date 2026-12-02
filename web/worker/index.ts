@@ -226,7 +226,20 @@ export default {
           return Response.redirect(dest.toString(), 302);
         }
       } else {
-        const onboardRes = await maybeHandleAutoOnboard(request, url, first, segments[1], segments[2], env, ctx);
+        const resolveCanonicalRepo = async (slug: string): Promise<string | null> => {
+          const map = await getCaseMap(url.origin, env);
+          return map[slug.toLowerCase()] || null;
+        };
+        const onboardRes = await maybeHandleAutoOnboard(
+          request,
+          url,
+          first,
+          segments[1],
+          segments[2],
+          env,
+          ctx,
+          resolveCanonicalRepo,
+        );
         if (onboardRes) {
           return onboardRes;
         }
