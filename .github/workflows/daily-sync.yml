@@ -2,8 +2,10 @@ name: Daily README & Trending Auto Sync
 
 on:
   schedule:
-    # Daily at 16:05 UTC (00:05 Beijing Time)
-    - cron: "5 16 * * *"
+    # Primary: daily at 16:23 UTC (00:23 Beijing Time, off top-of-hour peak)
+    - cron: "23 16 * * *"
+    # Backup: daily at 18:37 UTC (02:37 Beijing Time, no-op if primary already synced today)
+    - cron: "37 18 * * *"
   workflow_dispatch:
     inputs:
       repo:
@@ -61,6 +63,7 @@ jobs:
         id: precheck
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EVENT_NAME: ${{ github.event_name }}
           INPUT_REPO: ${{ inputs.repo }}
           INPUT_SKIP_TRENDING: ${{ inputs.skip_trending }}
         run: |
@@ -74,8 +77,12 @@ jobs:
           COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0)+(s.RENAMED||0));' "$OUT")
           TRANSLATE_COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0));' "$OUT")
           ERRS=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.summary||{}).ERROR||0);' "$OUT")
+          TODAY_TRENDING=$(node -e 'const d = new Date(Date.now() + 8*3600*1000).toISOString().slice(0,10); const [y,m] = d.split("-"); console.log(`content/trending/${y}/${m}/${d}.json`);')
           RUN_TRENDING="true"
           if [ "$INPUT_SKIP_TRENDING" = "true" ] || [ -n "$INPUT_REPO" ]; then
+            RUN_TRENDING="false"
+          elif [ "$EVENT_NAME" = "schedule" ] && [ -f "$TODAY_TRENDING" ]; then
+            echo "Today's trending snapshot already exists ($TODAY_TRENDING); skipping on backup schedule."
             RUN_TRENDING="false"
           fi
           echo "actionable=$COUNT" >> "$GITHUB_OUTPUT"

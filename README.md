@@ -54,7 +54,7 @@ npm run preview
 
 ## 每日全自动同步（GitHub Actions + Gemini CLI）
 
-仓库内置 [.github/workflows/daily-sync.yml](./.github/workflows/daily-sync.yml)、[content/scripts/daily-agent-sync.mjs](./content/scripts/daily-agent-sync.mjs) 与 [content/scripts/sync-trending.mjs](./content/scripts/sync-trending.mjs)，每天北京时间 **00:05**（`16:05 UTC`）自动完成 README 增量更新与 GitHub Trending 9 语种同步：
+仓库内置 [.github/workflows/daily-sync.yml](./.github/workflows/daily-sync.yml)、[content/scripts/daily-agent-sync.mjs](./content/scripts/daily-agent-sync.mjs) 与 [content/scripts/sync-trending.mjs](./content/scripts/sync-trending.mjs)，每天北京时间 **00:23**（`16:23 UTC` 错峰主触发，并在 **02:37** / `18:37 UTC` 设幂等兜底补偿）自动完成 README 增量更新与 GitHub Trending 9 语种同步：
 
 1. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中新增 1 个 Secret：
    - `GEMINI_API_KEY`：来自 Google AI Studio 的 API Key
