@@ -17,6 +17,14 @@ Servidor MCP para obtener contenido de páginas web usando el navegador headless
 
 > 🌟 **Recomendado**: [OllaMan](https://ollaman.com/) - Potente gestor de modelos de IA Ollama.
 
+## Patrocinadores
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships"><img src="byteful-banner.png" alt="Byteful — Ethical Residential, Mobile, ISP & Datacenter Proxies" width="100%"></a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships) suministra proxies éticos residenciales, móviles, de ISP y de centros de datos, además de herramientas de scraping y automatización con IA.
+
+Usa el código `JAEJAE`: 10% de descuento en proxies residenciales. [Consigue tus proxies ahora →](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)
+
 ## Ventajas
 
 - **Compatibilidad con JavaScript**: A diferencia de los scrapers web tradicionales, Fetcher MCP utiliza Playwright para ejecutar JavaScript, lo que le permite manejar contenido web dinámico y aplicaciones web modernas.

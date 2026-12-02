@@ -17,6 +17,14 @@ Playwright 헤드리스 브라우저를 사용하여 웹 페이지 콘텐츠를 
 
 > 🌟 **추천**: [OllaMan](https://ollaman.com/) - 강력한 Ollama AI 모델 관리자.
 
+## 스폰서
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships"><img src="byteful-banner.png" alt="Byteful — Ethical Residential, Mobile, ISP & Datacenter Proxies" width="100%"></a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)은 윤리적인 주거용, 모바일, ISP 및 데이터센터 프록시와 함께 스크래핑 및 AI 자동화 도구를 제공합니다.
+
+코드 `JAEJAE` 사용 시: 주거용 프록시 10% 할인. [지금 프록시 구매하기 →](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)
+
 ## 장점
 
 - **JavaScript 지원**: 기존 웹 스크래퍼와 달리 Fetcher MCP는 Playwright를 사용하여 JavaScript를 실행하므로 동적 웹 콘텐츠와 최신 웹 애플리케이션을 처리할 수 있습니다.

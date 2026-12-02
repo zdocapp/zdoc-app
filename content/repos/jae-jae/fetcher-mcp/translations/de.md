@@ -17,6 +17,14 @@ MCP-Server zum Abrufen von Webseiteninhalten mit dem Headless-Browser Playwright
 
 > 🌟 **Empfohlen**: [OllaMan](https://ollaman.com/) – Leistungsstarker Ollama-KI-Modellmanager.
 
+## Sponsoren
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships"><img src="byteful-banner.png" alt="Byteful — Ethical Residential, Mobile, ISP & Datacenter Proxies" width="100%"></a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships) bietet ethische Residential-, Mobil-, ISP- und Rechenzentrum-Proxies sowie Scraping- und KI-Automatisierungstools.
+
+Verwenden Sie den Code `JAEJAE`: 10% Rabatt auf Residential-Proxies. [Holen Sie sich jetzt Ihre Proxies →](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)
+
 ## Vorteile
 
 - **JavaScript-Unterstützung**: Im Gegensatz zu herkömmlichen Web-Scrapern verwendet Fetcher MCP Playwright zur Ausführung von JavaScript und kann so dynamische Webinhalte und moderne Webanwendungen verarbeiten.

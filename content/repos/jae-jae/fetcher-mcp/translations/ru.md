@@ -17,6 +17,14 @@ MCP-сервер для получения содержимого веб-стр�
 
 > 🌟 **Рекомендуем**: [OllaMan](https://ollaman.com/) — мощный менеджер ИИ-моделей Ollama.
 
+## Спонсоры
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships"><img src="byteful-banner.png" alt="Byteful — Ethical Residential, Mobile, ISP & Datacenter Proxies" width="100%"></a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships) предоставляет этичные резидентские, мобильные, ISP и серверные прокси, а также инструменты для веб-скрейпинга и автоматизации с помощью ИИ.
+
+Используйте промокод `JAEJAE`: скидка 10% на резидентские прокси. [Получите свои прокси прямо сейчас →](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)
+
 ## Преимущества
 
 - **Поддержка JavaScript**: В отличие от традиционных веб-скраперов, Fetcher MCP использует Playwright для выполнения JavaScript, что позволяет обрабатывать динамический веб-контент и современные веб-приложения.

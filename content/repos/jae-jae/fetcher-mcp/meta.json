@@ -14,8 +14,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-    "committed_at": "2026-11-03T02:21:29Z"
+    "sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+    "committed_at": "2026-12-01T10:47:48Z"
   },
   "descriptions": {
     "en": "MCP server for fetch web page content using Playwright headless browser.",
@@ -30,36 +30,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     },
     "es": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     },
     "fr": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     },
     "ja": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     },
     "ko": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     },
     "pt": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     },
     "ru": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     },
     "zh": {
-      "source_sha": "70e04b12616836d7932a77972977d6a96c6c8b27",
-      "translated_at": "2026-11-30T07:18:00Z"
+      "source_sha": "850b4c137646c58a0da6ce5f23c3a346b9df297c",
+      "translated_at": "2026-12-02T03:55:00Z"
     }
   }
 }

@@ -17,6 +17,14 @@ Playwright ヘッドレスブラウザを使用して Web ページのコンテ�
 
 > 🌟 **おすすめ**: [OllaMan](https://ollaman.com/) - 強力な Ollama AI モデルマネージャー。
 
+## スポンサー
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships"><img src="byteful-banner.png" alt="Byteful — Ethical Residential, Mobile, ISP & Datacenter Proxies" width="100%"></a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships) は、倫理的なレジデンシャル、モバイル、ISP、データセンタープロキシに加え、スクレイピングや AI 自動化ツールを提供しています。
+
+コード `JAEJAE` を使用すると、レジデンシャルプロキシが 10% オフになります。[今すぐプロキシを入手 →](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)
+
 ## 主な特長
 
 - **JavaScript 対応**: 従来の Web スクレイパーとは異なり、Fetcher MCP は Playwright を使用して JavaScript を実行するため、動的な Web コンテンツや最新の Web アプリケーションにも対応できます。

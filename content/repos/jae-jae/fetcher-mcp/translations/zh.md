@@ -17,6 +17,14 @@
 
 > 🌟 **推荐**：[OllaMan](https://ollaman.com/) - 强大的 Ollama AI 模型管理器。
 
+## 赞助商
+
+<a href="https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships"><img src="byteful-banner.png" alt="Byteful — Ethical Residential, Mobile, ISP & Datacenter Proxies" width="100%"></a>
+
+[Byteful](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships) 提供合规的住宅、移动、ISP 和数据中心代理，以及网页抓取与 AI 自动化工具。
+
+使用优惠码 `JAEJAE`：住宅代理立享 10% 折扣。[立即获取代理 →](https://byteful.com/?utm_source=github&utm_medium=github-sponsor&utm_campaign=jaejae_github_sponsorships)
+
 ## 优势
 
 - **支持 JavaScript**：与传统网页爬虫不同，Fetcher MCP 使用 Playwright 执行 JavaScript，能够处理动态网页内容和现代 Web 应用。
