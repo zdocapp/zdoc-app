@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "owner": "MrLYC",
+  "repo": "cmdr",
+  "default_branch": "master",
+  "stargazers_count": 6,
+  "topics": [
+    "command-line-tool",
+    "version-manager"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "967e955e6dff2e7f888a872789c480ae0a02e95b",
+    "committed_at": "2026-02-12T07:32:17Z"
+  },
+  "descriptions": {
+    "en": "CMDR is a simple command version manager",
+    "zh": "CMDR 是一个简单的命令版本管理器"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "967e955e6dff2e7f888a872789c480ae0a02e95b",
+      "translated_at": "2026-12-02T01:48:00Z"
+    }
+  }
+}
