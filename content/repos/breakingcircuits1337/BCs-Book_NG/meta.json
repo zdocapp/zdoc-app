@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "breakingcircuits1337",
+  "repo": "BCs-Book_NG",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+    "committed_at": "2026-05-23T09:59:52Z"
+  },
+  "descriptions": {
+    "de": "Eine Open-Source-Implementierung von Notebook LM mit mehr Flexibilität und Funktionen",
+    "en": "An Open Source implementation of Notebook LM with more flexibility and features",
+    "es": "Una implementación de código abierto de Notebook LM con mayor flexibilidad y funciones",
+    "fr": "Une implémentation open source de Notebook LM offrant plus de flexibilité et de fonctionnalités",
+    "ja": "より高い柔軟性と機能を備えた Notebook LM のオープンソース実装",
+    "ko": "더 높은 유연성과 다양한 기능을 갖춘 Notebook LM의 오픈소스 구현",
+    "pt": "Uma implementação de código aberto do Notebook LM com mais flexibilidade e recursos",
+    "ru": "Реализация Notebook LM с открытым исходным кодом, большей гибкостью и расширенными возможностями",
+    "zh": "具备更高灵活性与更丰富功能的 Notebook LM 开源实现"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    },
+    "es": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    },
+    "fr": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    },
+    "ja": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    },
+    "ko": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    },
+    "pt": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    },
+    "ru": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    },
+    "zh": {
+      "source_sha": "64f5231c1f6186ae3b552c1258e05e4b1657699c",
+      "translated_at": "2026-12-02T13:14:00Z"
+    }
+  }
+}
