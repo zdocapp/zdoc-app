@@ -70,6 +70,21 @@
     { "owner": "ecator", "repo": "cs-office-mcp-server", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "jae-jae", "repo": "cronx", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "DBinK", "repo": "pydamiao", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "BV003", "repo": "LilRag", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
+    { "owner": "BV003", "repo": "LilRag", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "jack1ey", "repo": "NotOnlyQuanX", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["jackeyzzz12138/NotOnlyQuanX"] },
+    { "owner": "Mofesto", "repo": "fubon-cli", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "caolib", "repo": "live-subtitles", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "junghan0611", "repo": "claude-code-openai-wrapper", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "itrys", "repo": "autoscan-spring-boot-starter", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "noahbenjamin1994", "repo": "winwin-trainer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "tsunhua", "repo": "langmap", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "DBinK", "repo": "rose", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "ecator", "repo": "agent-excel", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "gaoyifan", "repo": "zsh-codex-mode", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "baimengshi", "repo": "TapMePlus1", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "cracker999999", "repo": "SimplifiedChineseConverter", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "cracker999999", "repo": "sol_meme_risk_score", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "gaoyifan", "repo": "wlt", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "luispla3", "repo": "tennisAgents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
   ]
 }

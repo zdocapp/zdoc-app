@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "jack1ey",
+  "repo": "NotOnlyQuanX",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+    "committed_at": "2025-10-03T05:45:20Z"
+  },
+  "descriptions": {
+    "de": "Ein normales Skript-Repository.",
+    "en": "A normal script repository.",
+    "es": "Un repositorio de scripts normal.",
+    "fr": "Un dépôt de scripts ordinaire.",
+    "ja": "一般的なスクリプトリポジトリ。",
+    "ko": "평범한 스크립트 저장소입니다.",
+    "pt": "Um repositório de scripts comum.",
+    "ru": "Обычный репозиторий со скриптами.",
+    "zh": "一个普通的脚本仓库。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    },
+    "es": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    },
+    "fr": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    },
+    "ja": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    },
+    "ko": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    },
+    "pt": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    },
+    "ru": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    },
+    "zh": {
+      "source_sha": "b8fa759e4e6684b830dead326a6b09b296e94bef",
+      "translated_at": "2026-12-02T02:29:00Z"
+    }
+  }
+}
