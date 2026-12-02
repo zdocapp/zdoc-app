@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "Smartuil",
+  "repo": "awesome-websites",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+    "committed_at": "2025-12-28T05:59:47Z"
+  },
+  "descriptions": {
+    "de": "Awesome Websites - Kuratierte Sammlung weltweiter Top-Websites",
+    "en": "Awesome Websites - Curated Global Website Directory",
+    "es": "Awesome Websites - Colección global de sitios web imprescindibles",
+    "fr": "Awesome Websites - Annuaire mondial de sites web incontournables",
+    "ja": "Awesome Websites - 世界の厳選ウェブサイト大集合",
+    "ko": "Awesome Websites - 전 세계 엄선 웹사이트 모음집",
+    "pt": "Awesome Websites - Coleção Global de Sites Incríveis",
+    "ru": "Awesome Websites - Коллекция лучших сайтов со всего мира",
+    "zh": "Awesome Websites - 全球宝藏网站大合集"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    },
+    "en": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    },
+    "es": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    },
+    "fr": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    },
+    "ja": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    },
+    "ko": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    },
+    "pt": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    },
+    "ru": {
+      "source_sha": "9b3d1fb2851ee74ac17fd63330071d72e8bd85b4",
+      "translated_at": "2026-12-02T04:28:19Z"
+    }
+  }
+}
