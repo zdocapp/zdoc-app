@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "noahbenjamin1994",
+  "repo": "winwin-trainer",
+  "default_branch": "main",
+  "stargazers_count": 8,
+  "topics": [
+    "backtesting",
+    "fintech",
+    "trading-simulator",
+    "xauusd"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+    "committed_at": "2026-03-13T05:44:04Z"
+  },
+  "descriptions": {
+    "de": "Replay-basierter XAUUSD-Handelssimulator für Ausführungs-, Risikokontroll- und Anti-Cheat-Training.",
+    "en": "Replay-based XAUUSD trading simulator for execution, risk control, and anti-cheat practice.",
+    "es": "Simulador de trading XAUUSD basado en repetición para practicar ejecución, control de riesgos y anti-trampas.",
+    "fr": "Simulateur de trading XAUUSD basé sur la relecture pour l'entraînement à l'exécution, au contrôle des risques et à l'anti-triche.",
+    "ja": "執行、リスク管理、アンチチート練習のためのリプレイ型 XAUUSD トレードシミュレーター。",
+    "ko": "실행, 리스크 관리 및 안티 치트 연습을 위한 리플레이 기반 XAUUSD 트레이딩 시뮬레이터입니다.",
+    "pt": "Simulador de trading XAUUSD baseado em replay para prática de execução, controle de risco e anti-trapaça.",
+    "ru": "Симулятор торговли XAUUSD на основе воспроизведения истории для отработки исполнения, контроля рисков и защиты от подглядывания.",
+    "zh": "基于历史回放的 XAUUSD 交易模拟器，用于训练执行力、风险控制与防作弊实践。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    },
+    "es": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    },
+    "fr": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    },
+    "ja": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    },
+    "ko": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    },
+    "pt": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    },
+    "ru": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    },
+    "zh": {
+      "source_sha": "09e8c123aacbee3463e53a9b67902add3fa3b79b",
+      "translated_at": "2026-12-02T02:38:00Z"
+    }
+  }
+}
