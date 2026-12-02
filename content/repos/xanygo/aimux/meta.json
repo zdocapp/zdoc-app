@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "xanygo",
+  "repo": "aimux",
+  "default_branch": "master",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+    "committed_at": "2026-04-10T01:55:46Z"
+  },
+  "descriptions": {
+    "zh": "API 网关",
+    "en": "API Gateway",
+    "de": "API-Gateway",
+    "es": "API Gateway",
+    "fr": "API Gateway",
+    "ja": "API ゲートウェイ",
+    "ko": "API 게이트웨이",
+    "pt": "API Gateway",
+    "ru": "API-шлюз"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    },
+    "en": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    },
+    "es": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    },
+    "fr": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    },
+    "ja": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    },
+    "ko": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    },
+    "pt": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    },
+    "ru": {
+      "source_sha": "01981d079c8610c2c330c915be7c7beac43584a5",
+      "translated_at": "2026-12-02T03:25:47Z"
+    }
+  }
+}
