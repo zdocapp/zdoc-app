@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "owner": "semantica-agi",
+  "repo": "semantica",
+  "default_branch": "main",
+  "stargazers_count": 14916,
+  "topics": [
+    "agent-memory",
+    "ai",
+    "ai-governance",
+    "ai-infrastructure",
+    "artificial-intelligence",
+    "context-engineering",
+    "context-graphs",
+    "data-engineering",
+    "decision-intelligence",
+    "developer-tools",
+    "explainable-ai",
+    "generative-ai",
+    "graph-rag",
+    "knowledge-graph",
+    "llm",
+    "ontology",
+    "provenance",
+    "python",
+    "semantic-layer",
+    "semantic-search"
+  ],
+  "featured": true,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+    "committed_at": "2026-11-23T12:24:45Z"
+  },
+  "descriptions": {
+    "en": "Graph-Native Semantic Layer for Trustworthy Enterprise AI ",
+    "de": "Graph-native semantische Schicht für vertrauenswürdige Unternehmens-KI",
+    "es": "Capa semántica nativa de grafos para una IA empresarial fiable",
+    "fr": "Couche sémantique native graphe pour une IA d'entreprise digne de confiance",
+    "ja": "信頼できるエンタープライズ AI のためのグラフネイティブなセマンティックレイヤー",
+    "ko": "신뢰할 수 있는 엔터프라이즈 AI를 위한 그래프 네이티브 시맨틱 레이어",
+    "pt": "Camada semântica nativa de grafos para IA empresarial confiável",
+    "ru": "Графо-нативный семантический слой для надёжного корпоративного ИИ",
+    "zh": "面向可信企业 AI 的图原生语义层"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    },
+    "es": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    },
+    "fr": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    },
+    "ja": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    },
+    "ko": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    },
+    "pt": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    },
+    "ru": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    },
+    "zh": {
+      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
+      "translated_at": "2026-12-02T01:33:44Z"
+    }
+  }
+}
