@@ -3,22 +3,28 @@
  * Automated daily sync orchestrator powered by Gemini CLI (headless Agent).
  *
  * Flow per repository:
- *   1. Detect NEW / OUTDATED / INCOMPLETE repos via check-updates.mjs --json
- *   2. Sync upstream source/README.md + meta.json (--sync-source)
- *   3. Enforce size guard (skip giant READMEs > --max-bytes to protect budget & CI time)
- *   4. Invoke `gemini -p ... --yolo` in headless mode to perform surgical incremental translation
- *   5. Enforce path scope guard (revert any stray edits outside content/repos/<slug>)
- *   6. Enforce strict contract gate (`validate.mjs --repo <slug> --strict`, 0 errors & 0 warnings)
- *   7. Commit per-repo on pass, or roll back cleanly on failure without blocking other repos
+ *   1. Detect NEW / OUTDATED / INCOMPLETE / RENAMED repos via check-updates.mjs --json
+ *   2. Process pure RENAMED repos deterministically (0 LLM tokens, no cap)
+ *   3. Enforce dynamic --max-repos and --time-budget-ms soft stop (deferring remainder cleanly)
+ *   4. Sync upstream source/README.md + meta.json (--sync-source)
+ *   5. Enforce size/diff guard:
+ *      - Normal repos (<= --max-bytes): always allowed
+ *      - Giant repos (> --max-bytes): allowed for pure OUTDATED incremental updates (no missing_langs)
+ *        when upstream diff content <= --max-diff-bytes, using surgical large-file prompt
+ *   6. Invoke `gemini -p ... --yolo` in headless mode to perform incremental translation
+ *   7. Enforce path scope guard (revert any stray edits outside content/repos/<slug>)
+ *   8. Enforce strict contract gate (`validate.mjs --repo <slug> --strict`, 0 errors & 0 warnings)
+ *   9. Commit per-repo on pass, or roll back cleanly on failure without blocking other repos
  *
  * Usage:
  *   node content/scripts/daily-agent-sync.mjs --dry-run
  *   node content/scripts/daily-agent-sync.mjs --repo simular-ai/Agent-S
- *   node content/scripts/daily-agent-sync.mjs --max-repos 5 --max-bytes 102400
+ *   node content/scripts/daily-agent-sync.mjs --max-repos 25 --max-bytes 102400 --max-diff-bytes 40960 --time-budget-ms 2100000
  */
 
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,11 +33,13 @@ const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
 const CHECK_SCRIPT = path.join(CONTENT_ROOT, "scripts", "check-updates.mjs");
 const VALIDATE_SCRIPT = path.join(CONTENT_ROOT, "scripts", "validate.mjs");
 
-function parseArgs(argv) {
+export function parseArgs(argv) {
   const args = {
     repos: [],
-    maxRepos: 5,
-    maxBytes: 102400, // 100 KB default guard
+    maxRepos: 25,
+    maxBytes: 102400, // 100 KB full-translation guard
+    maxDiffBytes: 40960, // 40 KB incremental diff guard for giant READMEs
+    timeBudgetMs: 35 * 60 * 1000, // 35 min soft budget before deferring remaining repos
     timeoutMs: 600000, // 10 min per repo
     model: process.env.GEMINI_MODEL?.trim() || "",
     dryRun: false,
@@ -42,9 +50,13 @@ function parseArgs(argv) {
     if (a === "--repo" && argv[i + 1]) {
       args.repos.push(argv[++i]);
     } else if (a === "--max-repos" && argv[i + 1]) {
-      args.maxRepos = Math.max(1, Number(argv[++i]) || 5);
+      args.maxRepos = Math.max(1, Number(argv[++i]) || 25);
     } else if (a === "--max-bytes" && argv[i + 1]) {
       args.maxBytes = Math.max(1024, Number(argv[++i]) || 102400);
+    } else if (a === "--max-diff-bytes" && argv[i + 1]) {
+      args.maxDiffBytes = Math.max(1024, Number(argv[++i]) || 40960);
+    } else if (a === "--time-budget-ms" && argv[i + 1]) {
+      args.timeBudgetMs = Math.max(60000, Number(argv[++i]) || 35 * 60 * 1000);
     } else if (a === "--timeout-ms" && argv[i + 1]) {
       args.timeoutMs = Math.max(30000, Number(argv[++i]) || 600000);
     } else if (a === "--model" && argv[i + 1]) {
@@ -101,11 +113,108 @@ function revertStrayChangesOutside(allowedPrefixes) {
   return reverted;
 }
 
-function buildAgentPrompt(item, diffStat, effectiveSlug = item.repo) {
+export function measureDiffContentBytes(unifiedDiffText) {
+  let diffBytes = 0;
+  let addedLines = 0;
+  let removedLines = 0;
+  for (const line of String(unifiedDiffText || "").split(/\r?\n/)) {
+    if (line.startsWith("+") && !line.startsWith("+++")) {
+      addedLines++;
+      diffBytes += Buffer.byteLength(`${line.slice(1)}\n`, "utf8");
+    } else if (line.startsWith("-") && !line.startsWith("---")) {
+      removedLines++;
+      diffBytes += Buffer.byteLength(`${line.slice(1)}\n`, "utf8");
+    }
+  }
+  return { diffBytes, addedLines, removedLines };
+}
+
+function computeSourceDiff(oldSlug, newSlug, isRenamed, fallbackBytes = 0) {
+  const relDir = `content/repos/${newSlug}`;
+  const srcPath = path.join(REPO_ROOT, relDir, "source", "README.md");
+
+  if (!isRenamed) {
+    const statRes = run("git", ["diff", "--stat", "--", `${relDir}/source/README.md`]);
+    const unifiedRes = run("git", ["diff", "--unified=0", "--", `${relDir}/source/README.md`]);
+    const metrics = measureDiffContentBytes(unifiedRes.stdout || "");
+    return {
+      diffStat: (statRes.stdout || "").trim(),
+      ...metrics,
+      failed: unifiedRes.status !== 0 && !unifiedRes.stdout,
+    };
+  }
+
+  const oldRes = run("git", ["show", `HEAD:content/repos/${oldSlug}/source/README.md`]);
+  if (oldRes.status !== 0) {
+    return {
+      diffStat: "",
+      diffBytes: fallbackBytes,
+      addedLines: 0,
+      removedLines: 0,
+      failed: true,
+    };
+  }
+
+  const tmpOldPath = path.join(
+    os.tmpdir(),
+    `zdoc-old-readme-${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}.md`
+  );
+  try {
+    fs.writeFileSync(tmpOldPath, oldRes.stdout || "", "utf8");
+    const statRes = run("git", ["diff", "--no-index", "--stat", "--", tmpOldPath, srcPath]);
+    const unifiedRes = run("git", ["diff", "--no-index", "--unified=0", "--", tmpOldPath, srcPath]);
+    const metrics = measureDiffContentBytes(unifiedRes.stdout || "");
+    return {
+      diffStat: (statRes.stdout || "").trim(),
+      ...metrics,
+      failed: false,
+    };
+  } finally {
+    fs.rmSync(tmpOldPath, { force: true });
+  }
+}
+
+export function evaluateSizeGuard({ item, sourceBytes, diffInfo, maxBytes, maxDiffBytes }) {
+  if (sourceBytes <= maxBytes) {
+    return { allowed: true, isLargeFileIncremental: false, reason: "" };
+  }
+
+  const kb = (sourceBytes / 1024).toFixed(1);
+  const limitKb = (maxBytes / 1024).toFixed(0);
+  const missingLangs = item.missing_langs || [];
+  const isPureIncremental = item.status === "OUTDATED" && missingLangs.length === 0;
+
+  if (!isPureIncremental) {
+    const reason =
+      item.status === "OUTDATED"
+        ? `README size ${kb} KB exceeds full-translation limit (${limitKb} KB) and has missing languages [${missingLangs.join(", ")}]; recommend manual Agent sync`
+        : `README size ${kb} KB exceeds auto-sync limit (${limitKb} KB) for ${item.status}; recommend manual Agent sync`;
+    return { allowed: false, isLargeFileIncremental: false, reason };
+  }
+
+  const diffBytes = diffInfo ? diffInfo.diffBytes : sourceBytes;
+  if (diffInfo?.failed || diffBytes > maxDiffBytes) {
+    const diffKb = (diffBytes / 1024).toFixed(1);
+    const limitDiffKb = (maxDiffBytes / 1024).toFixed(0);
+    const lineSummary =
+      diffInfo && !diffInfo.failed ? ` (+${diffInfo.addedLines}/-${diffInfo.removedLines} lines)` : "";
+    return {
+      allowed: false,
+      isLargeFileIncremental: false,
+      reason: `Incremental diff size ${diffKb} KB${lineSummary} on ${kb} KB README exceeds auto-sync diff limit (${limitDiffKb} KB); recommend manual Agent sync`,
+    };
+  }
+
+  return { allowed: true, isLargeFileIncremental: true, reason: "" };
+}
+
+export function buildAgentPrompt(item, diffInfo, effectiveSlug = item.repo, options = {}) {
   const slug = effectiveSlug;
   const relDir = `content/repos/${slug}`;
   const isOutdated = item.status === "OUTDATED";
   const targetLangs = [...new Set([...(item.missing_langs || []), ...(item.stale_langs || [])])].sort();
+  const { isLargeFileIncremental = false, sourceBytes = 0 } = options;
+  const diffStat = typeof diffInfo === "string" ? diffInfo : diffInfo?.diffStat || "";
 
   const lines = [
     `请严格遵守仓库根目录的 AGENTS.md 和 content/content-contract.md 规范，处理仓库 ${slug}（当前状态：${item.status}，源语言：${item.source_lang}）。`,
@@ -120,15 +229,29 @@ function buildAgentPrompt(item, diffStat, effectiveSlug = item.repo) {
   if (isOutdated) {
     const diffCmd =
       item.renamed_from && item.renamed_from !== slug
-        ? `git diff HEAD:content/repos/${item.renamed_from}/source/README.md ${relDir}/source/README.md`
-        : `git diff ${relDir}/source/README.md`;
-    lines.push(
-      "",
-      `任务类型：增量更新（需要更新语种：${targetLangs.join(", ")}）。`,
-      `- 请先运行 \`${diffCmd}\` 查看本次上游变更内容。`,
-      diffStat ? `- 本次原文变更统计：\n${diffStat}` : "",
-      "- 优先对每个目标语种译文做精准增量修改，保留未改动段落的既有译文；若上游重写比例超过 60%，则重新完整翻译。"
-    );
+        ? `git show HEAD:content/repos/${item.renamed_from}/source/README.md | diff -u - ${relDir}/source/README.md`
+        : `git diff --unified=3 -- ${relDir}/source/README.md`;
+    if (isLargeFileIncremental) {
+      const kb = (sourceBytes / 1024).toFixed(1);
+      const diffKb = ((diffInfo?.diffBytes || 0) / 1024).toFixed(1);
+      const lineStat = `+${diffInfo?.addedLines || 0}/-${diffInfo?.removedLines || 0} 行`;
+      lines.push(
+        "",
+        `任务类型：大文件精准增量更新（原文 ${kb} KB，本次变更仅 ${diffKb} KB / ${lineStat}；需要更新语种：${targetLangs.join(", ")}）。`,
+        `- **大文件增量硬约束**：严禁整文件读取或整文件重写 \`${relDir}/source/README.md\` 或任何 \`${relDir}/translations/*.md\`（防止上下文溢出与输出截断）。`,
+        `- 请先运行 \`${diffCmd}\` 查看本次上游精确变更及前后上下文锚点。`,
+        diffStat ? `- 本次原文变更统计：\n${diffStat}` : "",
+        `- 对每个目标语种译文，仅通过关键字搜索或行号局部读取定位锚点附近少量上下文，使用精准局部替换（或短小的 Node/Python 定点 patch 脚本）同步新增/修改/删除的条目，确保其余未改动段落逐字节保持原样。`
+      );
+    } else {
+      lines.push(
+        "",
+        `任务类型：增量更新（需要更新语种：${targetLangs.join(", ")}）。`,
+        `- 请先运行 \`${diffCmd}\` 查看本次上游变更内容。`,
+        diffStat ? `- 本次原文变更统计：\n${diffStat}` : "",
+        "- 优先对每个目标语种译文做精准增量修改，保留未改动段落的既有译文；若上游重写比例超过 60%，则重新完整翻译。"
+      );
+    }
   } else {
     lines.push(
       "",
@@ -153,11 +276,13 @@ function writeReport(reportPath, report) {
 function appendStepSummary(report) {
   const summaryFile = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryFile) return;
+  const deferred = report.deferred || [];
   const lines = [
     "## zdoc Daily Agent Sync Summary",
     "",
     `- **Checked**: ${report.checked}`,
     `- **Updated**: ${report.updated.length}`,
+    `- **Deferred**: ${deferred.length}`,
     `- **Skipped**: ${report.skipped.length}`,
     `- **Failed**: ${report.failed.length}`,
     "",
@@ -169,8 +294,15 @@ function appendStepSummary(report) {
     }
     lines.push("");
   }
+  if (deferred.length > 0) {
+    lines.push("### Deferred (Next Slot)", "| Repo | Reason |", "| --- | --- |");
+    for (const d of deferred) {
+      lines.push(`| \`${d.repo}\` | ${d.reason} |`);
+    }
+    lines.push("");
+  }
   if (report.skipped.length > 0) {
-    lines.push("### Skipped", "| Repo | Reason |", "| --- | --- |");
+    lines.push("### Skipped (Needs Attention)", "| Repo | Reason |", "| --- | --- |");
     for (const s of report.skipped) {
       lines.push(`| \`${s.repo}\` | ${s.reason} |`);
     }
@@ -187,12 +319,14 @@ function appendStepSummary(report) {
 }
 
 function main() {
+  const startedAtMs = Date.now();
   const args = parseArgs(process.argv.slice(2));
   const report = {
-    started_at: new Date().toISOString(),
+    started_at: new Date(startedAtMs).toISOString(),
     dry_run: args.dryRun,
     checked: 0,
     updated: [],
+    deferred: [],
     skipped: [],
     failed: [],
   };
@@ -231,39 +365,39 @@ function main() {
   );
 
   if (pureRenames.length === 0 && actionable.length === 0) {
+    report.finished_at = new Date().toISOString();
     writeReport(args.reportPath, report);
     appendStepSummary(report);
     console.log("[daily-sync] All repositories are up to date.");
     return;
   }
 
-  if (actionable.length > args.maxRepos) {
-    for (const overflow of actionable.slice(args.maxRepos)) {
-      report.skipped.push({
-        repo: overflow.repo,
-        reason: `Deferred by --max-repos=${args.maxRepos} cap (will process on next run)`,
-      });
-    }
-  }
-
-  const batch = actionable.slice(0, args.maxRepos);
-
   if (args.dryRun) {
     for (const item of pureRenames) {
       console.log(`[dry-run] Would migrate renamed repo ${item.repo} -> ${item.renamed_to}`);
       report.skipped.push({ repo: item.repo, reason: `dry-run (RENAMED -> ${item.renamed_to})` });
     }
-    for (const item of batch) {
+    const previewBatch = actionable.slice(0, args.maxRepos);
+    const previewOverflow = actionable.slice(args.maxRepos);
+    for (const item of previewBatch) {
       const renameNote = item.renamed_to ? `, renamed -> ${item.renamed_to}` : "";
       console.log(`[dry-run] Would sync ${item.repo} (${item.status}${renameNote})`);
       report.skipped.push({ repo: item.repo, reason: `dry-run (${item.status}${renameNote})` });
     }
+    for (const overflow of previewOverflow) {
+      console.log(`[dry-run] Would defer ${overflow.repo} (--max-repos=${args.maxRepos})`);
+      report.deferred.push({
+        repo: overflow.repo,
+        reason: `Deferred by --max-repos=${args.maxRepos} cap (will process on next run)`,
+      });
+    }
+    report.finished_at = new Date().toISOString();
     writeReport(args.reportPath, report);
     appendStepSummary(report);
     return;
   }
 
-  // 2a. Process pure renames deterministically (0 LLM tokens, no size cap)
+  // 2a. Process pure renames deterministically (0 LLM tokens, no size/time cap)
   for (const item of pureRenames) {
     const oldSlug = item.repo;
     let newSlug = item.renamed_to || oldSlug;
@@ -314,12 +448,12 @@ function main() {
     report.updated.push({ repo: newSlug, status: "RENAMED", commit: hash });
   }
 
-  if (batch.length === 0) {
+  if (actionable.length === 0) {
     report.finished_at = new Date().toISOString();
     writeReport(args.reportPath, report);
     appendStepSummary(report);
     console.log(
-      `\n[daily-sync] Done: ${report.updated.length} updated, ${report.skipped.length} skipped, ${report.failed.length} failed.`
+      `\n[daily-sync] Done: ${report.updated.length} updated, ${report.deferred.length} deferred, ${report.skipped.length} skipped, ${report.failed.length} failed.`
     );
     return;
   }
@@ -329,8 +463,40 @@ function main() {
     process.exit(1);
   }
 
-  // 2b. Process each translation repo in isolation
-  for (const item of batch) {
+  // 2b. Process each translation repo in isolation with dynamic cap + time-budget soft stop
+  let translatedAttempted = 0;
+  for (let idx = 0; idx < actionable.length; idx++) {
+    const item = actionable[idx];
+
+    if (translatedAttempted >= args.maxRepos) {
+      for (const remaining of actionable.slice(idx)) {
+        report.deferred.push({
+          repo: remaining.repo,
+          reason: `Deferred by --max-repos=${args.maxRepos} cap (will process on next slot)`,
+        });
+      }
+      console.log(
+        `[daily-sync] Reached --max-repos=${args.maxRepos}; deferred ${actionable.length - idx} remaining repo(s).`
+      );
+      break;
+    }
+
+    const elapsedMs = Date.now() - startedAtMs;
+    if (translatedAttempted > 0 && elapsedMs >= args.timeBudgetMs) {
+      const elapsedMin = (elapsedMs / 60000).toFixed(1);
+      const budgetMin = (args.timeBudgetMs / 60000).toFixed(0);
+      for (const remaining of actionable.slice(idx)) {
+        report.deferred.push({
+          repo: remaining.repo,
+          reason: `Deferred by time budget (${elapsedMin}m >= ${budgetMin}m); will process on next slot`,
+        });
+      }
+      console.log(
+        `[daily-sync] Time budget reached (${elapsedMin}m >= ${budgetMin}m); gracefully deferring ${actionable.length - idx} remaining repo(s).`
+      );
+      break;
+    }
+
     const oldSlug = item.repo;
     let newSlug = item.renamed_to || oldSlug;
     let isRenamed = Boolean(item.renamed_to && item.renamed_to !== oldSlug);
@@ -361,33 +527,38 @@ function main() {
 
     const relDir = `content/repos/${newSlug}`;
     const srcPath = path.join(REPO_ROOT, relDir, "source", "README.md");
+    const sourceBytes = fs.existsSync(srcPath) ? fs.statSync(srcPath).size : 0;
 
-    // Size guard
-    if (fs.existsSync(srcPath)) {
-      const bytes = fs.statSync(srcPath).size;
-      if (bytes > args.maxBytes) {
-        const kb = (bytes / 1024).toFixed(1);
-        const limitKb = (args.maxBytes / 1024).toFixed(0);
-        console.log(`[daily-sync] Skipping ${newSlug}: source/README.md is ${kb} KB (> ${limitKb} KB limit).`);
-        rollbackRepo(oldSlug, newSlug, isRenamed);
-        report.skipped.push({
-          repo: newSlug,
-          reason: `README size ${kb} KB exceeds auto-sync limit (${limitKb} KB); recommend manual Agent sync`,
-        });
-        continue;
-      }
+    const diffInfo =
+      item.status === "OUTDATED" ? computeSourceDiff(oldSlug, newSlug, isRenamed, sourceBytes) : null;
+
+    // Size / incremental diff guard (skipped repos do NOT consume maxRepos quota)
+    const guard = evaluateSizeGuard({
+      item,
+      sourceBytes,
+      diffInfo,
+      maxBytes: args.maxBytes,
+      maxDiffBytes: args.maxDiffBytes,
+    });
+    if (!guard.allowed) {
+      console.log(`[daily-sync] Skipping ${newSlug}: ${guard.reason}`);
+      rollbackRepo(oldSlug, newSlug, isRenamed);
+      report.skipped.push({ repo: newSlug, reason: guard.reason });
+      continue;
     }
 
-    const diffStat =
-      item.status === "OUTDATED"
-        ? (isRenamed
-            ? run("git", ["diff", "--stat", `HEAD:content/repos/${oldSlug}/source/README.md`, `${relDir}/source/README.md`])
-            : run("git", ["diff", "--stat", `${relDir}/source/README.md`])
-          ).stdout.trim()
-        : "";
+    translatedAttempted++;
+    if (guard.isLargeFileIncremental) {
+      console.log(
+        `[daily-sync] Large-file surgical incremental mode for ${newSlug}: README ${(sourceBytes / 1024).toFixed(1)} KB, diff ${(diffInfo.diffBytes / 1024).toFixed(1)} KB (+${diffInfo.addedLines}/-${diffInfo.removedLines} lines).`
+      );
+    }
 
     // Invoke Gemini CLI in headless mode
-    const prompt = buildAgentPrompt(item, diffStat, newSlug);
+    const prompt = buildAgentPrompt(item, diffInfo, newSlug, {
+      isLargeFileIncremental: guard.isLargeFileIncremental,
+      sourceBytes,
+    });
     const geminiArgs = ["-p", prompt, "--yolo"];
     if (args.model) geminiArgs.unshift("-m", args.model);
 
@@ -467,8 +638,10 @@ function main() {
   appendStepSummary(report);
 
   console.log(
-    `\n[daily-sync] Done: ${report.updated.length} updated, ${report.skipped.length} skipped, ${report.failed.length} failed.`
+    `\n[daily-sync] Done: ${report.updated.length} updated, ${report.deferred.length} deferred, ${report.skipped.length} skipped, ${report.failed.length} failed.`
   );
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

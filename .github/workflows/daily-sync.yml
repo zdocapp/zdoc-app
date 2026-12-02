@@ -20,11 +20,19 @@ on:
       max_repos:
         description: "Max README repos to translate in a single run"
         required: false
-        default: "5"
+        default: "25"
       max_bytes:
-        description: "Skip READMEs larger than this size in bytes (default 102400 = 100 KB)"
+        description: "Full-translation size limit in bytes (default 102400 = 100 KB; giant OUTDATED repos use max_diff_bytes)"
         required: false
         default: "102400"
+      max_diff_bytes:
+        description: "Incremental diff size limit in bytes for giant READMEs > max_bytes (default 40960 = 40 KB)"
+        required: false
+        default: "40960"
+      time_budget_minutes:
+        description: "Soft time budget in minutes before deferring remaining repos to next slot (default 35)"
+        required: false
+        default: "35"
       model:
         description: "Optional Gemini model override (leave empty for Gemini CLI default)"
         required: false
@@ -46,7 +54,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
 
     steps:
       - name: Checkout repository
@@ -140,6 +148,8 @@ jobs:
           INPUT_REPO: ${{ inputs.repo }}
           INPUT_MAX_REPOS: ${{ inputs.max_repos }}
           INPUT_MAX_BYTES: ${{ inputs.max_bytes }}
+          INPUT_MAX_DIFF_BYTES: ${{ inputs.max_diff_bytes }}
+          INPUT_TIME_BUDGET_MINUTES: ${{ inputs.time_budget_minutes }}
           INPUT_MODEL: ${{ inputs.model }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -152,6 +162,15 @@ jobs:
           fi
           if [ -n "$INPUT_MAX_BYTES" ]; then
             ARGS+=("--max-bytes" "$INPUT_MAX_BYTES")
+          fi
+          if [ -n "$INPUT_MAX_DIFF_BYTES" ]; then
+            ARGS+=("--max-diff-bytes" "$INPUT_MAX_DIFF_BYTES")
+          fi
+          if [ -n "$INPUT_TIME_BUDGET_MINUTES" ]; then
+            BUDGET_MS=$(node -e 'const m = Number(process.argv[1]); if (Number.isFinite(m) && m > 0) console.log(Math.round(m * 60000));' "$INPUT_TIME_BUDGET_MINUTES")
+            if [ -n "$BUDGET_MS" ]; then
+              ARGS+=("--time-budget-ms" "$BUDGET_MS")
+            fi
           fi
           if [ -n "$INPUT_MODEL" ]; then
             ARGS+=("--model" "$INPUT_MODEL")
@@ -208,13 +227,15 @@ jobs:
             const hasReport = fs.existsSync(".tmp/daily-sync-report.json");
             const report = hasReport
               ? JSON.parse(fs.readFileSync(".tmp/daily-sync-report.json", "utf8"))
-              : { updated: [], skipped: [], failed: [] };
+              : { updated: [], deferred: [], skipped: [], failed: [] };
+            const deferred = report.deferred || [];
             const trendingFailed = "${{ steps.trending.outputs.failed }}" === "true";
 
             const lines = [
               `Automated daily sync on **${date}** completed with items requiring attention:`,
               "",
               `- READMEs updated & pushed: **${report.updated.length}**`,
+              `- READMEs deferred (next slot): **${deferred.length}**`,
               `- READMEs skipped: **${report.skipped.length}**`,
               `- READMEs failed: **${report.failed.length}**`,
               `- GitHub Trending sync: **${trendingFailed ? "FAILED" : "OK"}**`,

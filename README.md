@@ -60,8 +60,8 @@ npm run preview
    - `GEMINI_API_KEY`：来自 Google AI Studio 的 API Key
 2. 工作流执行流程：
    - 无上游更新时约 15 秒直接退出（不装依赖、0 Token 消耗）；
-   - 有更新时按仓隔离调用无头 `gemini` Agent 执行增量翻译；
-   - 默认跳过超过 `100 KB` 的超大型 README（防止消耗异常）并自动提 Issue 提醒；
+   - 有更新时按仓隔离调用无头 `gemini` Agent 执行增量翻译（单轮默认上限 `25` 仓 + `35` 分钟软时间预算，超出优雅顺延至兜底槽，不丢失已完成提交）；
+   - 体积护栏按任务类型区分：全量翻译（`NEW` / `INCOMPLETE`）默认拦截 `> 100 KB` 原文，已收录巨型仓库的纯增量更新（`OUTDATED`）改为按上游 diff 体积拦截（默认 `> 40 KB` 才跳过并提 Issue，常规小幅增量自动定点同步）；
    - 单仓通过 `validate.mjs --strict`（0 error, 0 warning）才提交，失败自动回滚不阻塞其他仓；
    - 全部通过全量 `validate:strict` 与 `pnpm --dir web build` 后自动 `git push main`，触发 Cloudflare Workers 自动上线。
 3. 支持在 GitHub **Actions → Daily README Auto Sync → Run workflow** 手动触发单仓测试或 `--dry-run` 演练。
