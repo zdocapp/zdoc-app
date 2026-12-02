@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "ecator",
+  "repo": "filereader-mcp-server",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1ca85258f423d151b4600e57074ade978e371994",
+    "committed_at": "2026-05-11T13:23:01Z"
+  },
+  "descriptions": {
+    "de": "Der MCP-Server zum Durchsuchen und Lesen von Excel-, Word-, PowerPoint-, PDF- und Textdateien.",
+    "en": "The MCP Server for search/read Excel, Word, PowerPoint, PDF, Text files.",
+    "es": "El servidor MCP para buscar y leer archivos Excel, Word, PowerPoint, PDF y de texto.",
+    "fr": "Le serveur MCP pour rechercher et lire des fichiers Excel, Word, PowerPoint, PDF et texte.",
+    "ja": "Excel、Word、PowerPoint、PDF、テキストファイルを検索・読み取りするための MCP サーバー。",
+    "ko": "Excel, Word, PowerPoint, PDF 및 텍스트 파일을 검색/읽기 위한 MCP 서버입니다.",
+    "pt": "O servidor MCP para pesquisar e ler arquivos Excel, Word, PowerPoint, PDF e de texto.",
+    "ru": "MCP-сервер для поиска и чтения файлов Excel, Word, PowerPoint, PDF и текстовых файлов.",
+    "zh": "用于搜索和读取 Excel、Word、PowerPoint、PDF 及文本文件的 MCP 服务器。"
+  },
+  "translations": {
+    "de": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" },
+    "zh": { "source_sha": "1ca85258f423d151b4600e57074ade978e371994", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
