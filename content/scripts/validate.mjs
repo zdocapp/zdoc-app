@@ -79,7 +79,7 @@ function countCallouts(md) {
 
 function extractUrls(md) {
   const urls = new Set();
-  const re = /https?:\/\/[^\s"'<>)\]]+/g;
+  const re = /https?:\/\/[^\s"'<>)\]`]+/g;
   for (const m of md.matchAll(re)) {
     const normalized = m[0]
       .replace(/&amp;/g, "&")
