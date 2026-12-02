@@ -89,6 +89,83 @@ function extractUrls(md) {
   return urls;
 }
 
+function stripNonProse(md) {
+  return md
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/https?:\/\/[^\s"'<>)\]]+/g, " ")
+    .replace(/<[^>]+>/g, " ");
+}
+
+function extractProseLines(md) {
+  const withoutFences = md.replace(/```[\s\S]*?```/g, "\n").replace(/~~~[\s\S]*?~~~/g, "\n");
+  const out = [];
+  for (const raw of withoutFences.split(/\r?\n/)) {
+    const t = raw.trim();
+    if (t.length < 40) continue;
+    if (/^[<|:\-\s]+$/.test(t)) continue;
+    if (/^(?:<|!\[|\[!\[|https?:\/\/|<!--)/.test(t)) continue;
+    // Strip markdown links so pure link lists with no prose don't skew overlap
+    const textOnly = t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/`[^`]*`/g, "").trim();
+    if (textOnly.length >= 30) out.push(t);
+  }
+  return out;
+}
+
+function checkTranslationSubstance(tag, lang, srcLang, sourceMd, content) {
+  const errs = [];
+  if (!sourceMd) return errs;
+
+  // 1. Exact verbatim copy of source/README.md
+  if (sourceMd.trim().length >= 80 && content.trim() === sourceMd.trim()) {
+    errs.push(`${tag}[${lang}]: translation is verbatim identical to source/README.md (untranslated)`);
+    return errs;
+  }
+
+  // 2. High prose-line overlap with source
+  const srcProseLines = extractProseLines(sourceMd);
+  if (srcProseLines.length >= 6) {
+    const srcLineSet = new Set(srcProseLines);
+    const transProseLines = extractProseLines(content);
+    let identical = 0;
+    for (const line of transProseLines) {
+      if (srcLineSet.has(line)) identical++;
+    }
+    const overlap = identical / srcProseLines.length;
+    if (overlap >= 0.8) {
+      errs.push(
+        `${tag}[${lang}]: ${Math.round(overlap * 100)}% of prose lines are identical to source/README.md (appears untranslated)`
+      );
+    }
+  }
+
+  // 3. Target script sanity check on non-trivial READMEs
+  const srcProseLen = stripNonProse(sourceMd).replace(/\s+/g, "").length;
+  if (srcProseLen >= 120) {
+    const cleaned = stripNonProse(content);
+    const han = (cleaned.match(/[\u4e00-\u9fff]/g) || []).length;
+    const kana = (cleaned.match(/[\u3040-\u30ff]/g) || []).length;
+    const hangul = (cleaned.match(/[\uac00-\ud7af]/g) || []).length;
+    const cyrillic = (cleaned.match(/[\u0400-\u04ff]/g) || []).length;
+    const latin = (cleaned.match(/[A-Za-z]/g) || []).length;
+
+    if (lang === "zh" && han < 10) {
+      errs.push(`${tag}[${lang}]: target "zh" lacks Chinese characters (han=${han})`);
+    } else if (lang === "ja" && kana < 5) {
+      errs.push(`${tag}[${lang}]: target "ja" lacks Japanese kana characters (kana=${kana})`);
+    } else if (lang === "ko" && hangul < 5) {
+      errs.push(`${tag}[${lang}]: target "ko" lacks Korean Hangul characters (hangul=${hangul})`);
+    } else if (lang === "ru" && cyrillic < 10) {
+      errs.push(`${tag}[${lang}]: target "ru" lacks Cyrillic characters (cyrillic=${cyrillic})`);
+    } else if (srcLang === "zh" && ["de", "en", "es", "fr", "pt"].includes(lang) && han >= 30 && han * 2 > latin) {
+      errs.push(`${tag}[${lang}]: target "${lang}" from "zh" source is still predominantly Chinese (han=${han}, latin=${latin})`);
+    }
+  }
+
+  return errs;
+}
+
 function discoverExistingRepos() {
   if (!fs.existsSync(REPOS_DIR)) return [];
   const found = [];
@@ -239,6 +316,9 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
         errors.push(`${tag}[${lang}]: contains forbidden ${rule.name}`);
       }
     }
+
+    // Untranslated copy & target script sanity check
+    errors.push(...checkTranslationSubstance(tag, lang, src.lang, sourceMd, content));
 
     // Fenced code block balance
     const fences = countFencedCodeBlocks(content);
