@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "owner": "bizdata2020",
+  "repo": "eZintegrations",
+  "default_branch": "main",
+  "stargazers_count": 2,
+  "topics": [
+    "api-integration",
+    "automation",
+    "automation-templates",
+    "ecommerce-integrations",
+    "ehr-integration",
+    "enterprise-integration",
+    "graphql-integration",
+    "integration",
+    "ipaas",
+    "netsuite-integration",
+    "no-code-ai",
+    "no-code-ai-tools",
+    "no-code-automation",
+    "no-code-platform",
+    "oracle-integration",
+    "sap-integration",
+    "webhook-integration",
+    "websocket",
+    "workflow-automation",
+    "workflow-engine"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+    "committed_at": "2025-11-21T10:27:58Z"
+  },
+  "descriptions": {
+    "de": "Beschleunigen Sie Ihre Workflow-Automatisierung und KI-Datenintegration mit eZintegrations™. Verbinden Sie Unternehmensanwendungen wie Oracle Fusion, Oracle Database, SAP S/4, NetSuite und mehr sofort mit einsatzbereiten, KI-gestützten Vorlagen.",
+    "en": "Supercharge your workflow automation and AI Data Integration with eZintegrations™. Instantly connect enterprise apps like Oracle Fusion, Oracle Database, SAP S/4, NetSuite, and more using ready-to-use, AI-powered templates. Save time, boost productivity, and unlock the full potential of your integration in just a few clicks",
+    "es": "Impulsa la automatización de flujos de trabajo y la integración de datos con IA mediante eZintegrations™. Conecta al instante aplicaciones empresariales como Oracle Fusion, Oracle Database, SAP S/4 y NetSuite con plantillas listas para usar.",
+    "fr": "Accélérez l'automatisation de vos workflows et l'intégration de données IA avec eZintegrations™. Connectez instantanément des applications d'entreprise telles qu'Oracle Fusion, Oracle Database, SAP S/4 et NetSuite grâce à des modèles prêts à l'emploi.",
+    "ja": "eZintegrations™ でワークフロー自動化と AI データ統合を加速しましょう。Oracle Fusion、Oracle Database、SAP S/4、NetSuite などのエンタープライズアプリをすぐに使える AI テンプレートで即座に接続できます。",
+    "ko": "eZintegrations™으로 워크플로 자동화와 AI 데이터 통합을 가속화하세요. 바로 사용할 수 있는 AI 기반 템플릿으로 Oracle Fusion, Oracle Database, SAP S/4, NetSuite 등의 엔터프라이즈 앱을 즉시 연결할 수 있습니다.",
+    "pt": "Acelere a automação de fluxos de trabalho e a integração de dados com IA usando o eZintegrations™. Conecte instantaneamente aplicativos corporativos como Oracle Fusion, Oracle Database, SAP S/4 e NetSuite com modelos prontos com IA.",
+    "ru": "Ускорьте автоматизацию рабочих процессов и интеграцию данных с помощью ИИ в eZintegrations™. Мгновенно подключайте корпоративные приложения, такие как Oracle Fusion, Oracle Database, SAP S/4 и NetSuite, используя готовые шаблоны.",
+    "zh": "借助 eZintegrations™ 全面提升工作流自动化与 AI 数据集成效率。通过开箱即用的 AI 驱动模板，在几次点击内即可连接 Oracle Fusion、Oracle Database、SAP S/4、NetSuite 等企业应用。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    },
+    "es": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    },
+    "fr": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    },
+    "ja": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    },
+    "ko": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    },
+    "pt": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    },
+    "ru": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    },
+    "zh": {
+      "source_sha": "fe82594f4a9dc0a33fe8445a6fbbd673d8b0fe01",
+      "translated_at": "2026-12-02T02:08:00Z"
+    }
+  }
+}
