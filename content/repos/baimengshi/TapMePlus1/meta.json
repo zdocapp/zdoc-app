@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "baimengshi",
+  "repo": "TapMePlus1",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+    "committed_at": "2025-10-16T05:44:16Z"
+  },
+  "descriptions": {
+    "de": "Dieses Skript automatisiert das Spielen von TapMePlus1 mithilfe intelligenter Algorithmen, um hohe Punktzahlen zu erzielen.",
+    "en": "This script automates TapMePlus1 gameplay using intelligent algorithms to achieve high scores.",
+    "es": "Este script automatiza el juego TapMePlus1 utilizando algoritmos inteligentes para lograr puntuaciones altas.",
+    "fr": "Ce script automatise le jeu TapMePlus1 à l'aide d'algorithmes intelligents pour obtenir des scores élevés.",
+    "ja": "このスクリプトはインテリジェントなアルゴリズムを使用して TapMePlus1 のプレイを自動化し、高スコアを達成します。",
+    "ko": "이 스크립트는 지능형 알고리즘을 사용하여 TapMePlus1 게임 플레이를 자동화하고 높은 점수를 달성합니다.",
+    "pt": "Este script automatiza a jogabilidade do TapMePlus1 usando algoritmos inteligentes para alcançar pontuações altas.",
+    "ru": "Этот скрипт автоматизирует игровой процесс TapMePlus1 с использованием интеллектуальных алгоритмов для достижения высоких результатов.",
+    "zh": "该脚本使用智能算法自动玩 TapMePlus1 游戏以获得高分。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    },
+    "es": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    },
+    "fr": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    },
+    "ja": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    },
+    "ko": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    },
+    "pt": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    },
+    "ru": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    },
+    "zh": {
+      "source_sha": "150f6c8908962278d50c92ab22c2ab79ec6083fc",
+      "translated_at": "2026-12-02T02:48:00Z"
+    }
+  }
+}
