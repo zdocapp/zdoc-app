@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "jae-jae",
+  "repo": "codex-opener",
+  "default_branch": "main",
+  "stargazers_count": 3,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+    "committed_at": "2026-03-27T07:04:48Z"
+  },
+  "descriptions": {
+    "de": "Eine VS Code-Erweiterung, mit der sich Projekte per Klick in der Codex-Desktop-App öffnen lassen",
+    "en": "A VS Code extension to open projects in Codex desktop app with one click",
+    "es": "Una extensión de VS Code para abrir proyectos en la aplicación de escritorio Codex con un clic",
+    "fr": "Une extension VS Code pour ouvrir des projets dans l'application de bureau Codex en un clic",
+    "ja": "ワンクリックで Codex デスクトップアプリでプロジェクトを開く VS Code 拡張機能",
+    "ko": "클릭 한 번으로 Codex 데스크톱 앱에서 프로젝트를 여는 VS Code 확장 프로그램",
+    "pt": "Uma extensão do VS Code para abrir projetos no aplicativo desktop Codex com um clique",
+    "ru": "Расширение VS Code для открытия проектов в десктопном приложении Codex в один клик",
+    "zh": "一键在 Codex 桌面应用中打开项目的 VS Code 扩展"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    },
+    "es": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    },
+    "fr": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    },
+    "ja": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    },
+    "ko": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    },
+    "pt": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    },
+    "ru": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    },
+    "zh": {
+      "source_sha": "3d6ac9290ada1adc24c6fb2b4c60cd1f18e89705",
+      "translated_at": "2026-12-02T12:53:30Z"
+    }
+  }
+}
