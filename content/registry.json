@@ -9,7 +9,7 @@
     { "owner": "Shubhamsaboo", "repo": "awesome-llm-apps", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "confident-ai", "repo": "deepeval", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "ai-boost", "repo": "awesome-prompts", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "coderamp-labs", "repo": "gitingest", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "coderamp-labs", "repo": "gitingest", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["cyclotruc/gitingest"] },
     { "owner": "jae-jae", "repo": "fetcher-mcp", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "Snouzy", "repo": "workout-cool", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "BuilderIO", "repo": "gpt-crawler", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
@@ -55,7 +55,7 @@
     { "owner": "studeyang", "repo": "easykafka", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "ai-boost", "repo": "awesome-a2a", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "ai4s-research", "repo": "awesome-ai-for-science", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["ai-boost/awesome-ai-for-science"] },
-    { "owner": "semantica-agi", "repo": "semantica", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "semantica-agi", "repo": "semantica", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["Hawksight-AI/semantica"] },
     { "owner": "MrLYC", "repo": "cmdr", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["zh"] },
     { "owner": "MrLYC", "repo": "upcast", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["zh"] },
     { "owner": "89607425", "repo": "SparrowDB", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["zh"] },
@@ -99,6 +99,18 @@
     { "owner": "ponyx05", "repo": "ai-chat", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "lzQ78", "repo": "ai-search-skill", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "mota-techlink", "repo": "dh_pipeline", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "densw", "repo": "github_repovault", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
+    { "owner": "densw", "repo": "github_repovault", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "lucianwhy", "repo": "final-review", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "laine001", "repo": "ikun-ui", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "victor-falcon", "repo": "plain-week", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "saineshnakra", "repo": "automated-data-analyst", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "wannabeyourfriend", "repo": "awesome-harness-evolution", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "CingZeoi", "repo": "AudioLoopbackRecorder", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "jae-jae", "repo": "codex-opener", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "sainabob", "repo": "relu", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "jeff1121", "repo": "TradingAgents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "Smartuil", "repo": "Github-Recap", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "breakingcircuits1337", "repo": "BCs-Book_NG", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "MrLYC", "repo": "steer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
   ]
 }
