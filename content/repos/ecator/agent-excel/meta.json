@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "ecator",
+  "repo": "agent-excel",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+    "committed_at": "2026-09-04T13:23:25Z"
+  },
+  "descriptions": {
+    "de": "Eine RESTful-HTTP-API und ein CLI zur Steuerung von Microsoft Excel für KI-Agenten.",
+    "en": "A RESTful HTTP API & CLI to control Microsoft Excel for AI Agents.",
+    "es": "Una API HTTP RESTful y CLI para controlar Microsoft Excel para agentes de IA.",
+    "fr": "Une API HTTP RESTful et une CLI pour contrôler Microsoft Excel destinées aux agents IA.",
+    "ja": "AI エージェント向けに Microsoft Excel を操作するための RESTful HTTP API および CLI。",
+    "ko": "AI 에이전트를 위해 Microsoft Excel을 제어하는 RESTful HTTP API 및 CLI입니다.",
+    "pt": "Uma API HTTP RESTful e CLI para controlar o Microsoft Excel para agentes de IA.",
+    "ru": "RESTful HTTP API и CLI для управления Microsoft Excel для ИИ-агентов.",
+    "zh": "面向 AI Agent 的 Microsoft Excel 控制用 RESTful HTTP API 与 CLI 工具。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    },
+    "es": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    },
+    "fr": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    },
+    "ja": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    },
+    "ko": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    },
+    "pt": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    },
+    "ru": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    },
+    "zh": {
+      "source_sha": "c01c9c4daeb64467737cb2ded1d4951007195bf0",
+      "translated_at": "2026-12-02T02:44:00Z"
+    }
+  }
+}
