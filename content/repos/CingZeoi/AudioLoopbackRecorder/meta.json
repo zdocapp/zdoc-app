@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "owner": "CingZeoi",
+  "repo": "AudioLoopbackRecorder",
+  "default_branch": "main",
+  "stargazers_count": 13,
+  "topics": [
+    "audio-recorder",
+    "cpp",
+    "loopback-application",
+    "wasapi",
+    "windows"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+    "committed_at": "2025-09-03T11:44:34Z"
+  },
+  "descriptions": {
+    "de": "Nutzt die native WASAPI-Schnittstelle für eine präzise, prozessisolierte Audio-Stream-Aufzeichnung",
+    "en": "Leverages the native WASAPI interface to achieve precise application-isolated audio stream capture",
+    "es": "Aprovecha la interfaz nativa WASAPI para lograr una captura precisa de flujos de audio aislada por aplicación",
+    "fr": "Exploite l'interface native WASAPI pour réaliser une capture précise de flux audio isolée par application",
+    "ja": "ネイティブの WASAPI インターフェースを活用し、アプリケーション単位で分離された高精度なオーディオストリームキャプチャを実現します",
+    "ko": "네이티브 WASAPI 인터페이스를 활용해 애플리케이션별로 격리된 정밀한 오디오 스트림 캡처를 구현합니다",
+    "pt": "Utiliza a interface nativa WASAPI para alcançar captura precisa de fluxo de áudio isolada por aplicativo",
+    "ru": "Использует нативный интерфейс WASAPI для точного захвата аудиопотока с изоляцией на уровне приложения",
+    "zh": "利用原生 WASAPI 接口实现精准的应用隔离音频流捕获"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    },
+    "en": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    },
+    "es": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    },
+    "fr": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    },
+    "ja": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    },
+    "ko": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    },
+    "pt": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    },
+    "ru": {
+      "source_sha": "6c623c7894aac997dcd194bf68d6f24eb465342b",
+      "translated_at": "2026-12-02T13:18:00Z"
+    }
+  }
+}
