@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "Smartuil",
+  "repo": "wai-news",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c",
+    "committed_at": "2025-12-31T17:00:46Z"
+  },
+  "descriptions": {
+    "de": "Eine Website zur Vorbeugung von Nackenbeschwerden, die gleichzeitig Trend-Nachrichten von mehreren Plattformen aggregiert",
+    "en": "A website that helps prevent cervical spondylosis while aggregating trending news from multiple platforms",
+    "es": "Un sitio web que ayuda a prevenir molestias cervicales mientras reúne noticias de tendencia de múltiples plataformas",
+    "fr": "Un site web qui aide à prévenir les troubles cervicaux tout en agrégeant les actualités tendance de plusieurs plateformes",
+    "ja": "頸椎症を予防しながら、複数プラットフォームのトレンドニュースを集約できる Web サイト",
+    "ko": "경추 질환을 예방하면서 여러 플랫폼의 인기 뉴스를 모아볼 수 있는 웹사이트",
+    "pt": "Um site que ajuda a prevenir problemas cervicais enquanto agrega notícias em alta de várias plataformas",
+    "ru": "Веб-сайт для профилактики шейного остеохондроза, который одновременно собирает популярные новости с разных платформ",
+    "zh": "一款可以预防颈椎病的网站，同时聚合多平台热点新闻"
+  },
+  "translations": {
+    "de": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" },
+    "en": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "5909e2af7c50feac3e3c8ce092fbe567e4e50b5c", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
