@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "DBinK",
+  "repo": "pydamiao",
+  "default_branch": "main",
+  "stargazers_count": 7,
+  "topics": [
+    "driver",
+    "motor",
+    "python",
+    "robotics"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+    "committed_at": "2026-05-01T14:14:34Z"
+  },
+  "descriptions": {
+    "de": "Damiao-Motorsteuerungsbibliothek – Eine Python-Bibliothek zur Steuerung von Damiao-Motoren über CAN.",
+    "en": "Damiao Motor Control Library – A Python library for controlling Damiao motors via CAN.",
+    "es": "Biblioteca de control de motores Damiao: una biblioteca de Python para controlar motores Damiao mediante CAN.",
+    "fr": "Bibliothèque de contrôle de moteurs Damiao – Une bibliothèque Python pour contrôler les moteurs Damiao via CAN.",
+    "ja": "Damiao モーター制御ライブラリ – CAN 経由で Damiao モーターを制御するための Python ライブラリ。",
+    "ko": "Damiao 모터 제어 라이브러리 – CAN을 통해 Damiao 모터를 제어하기 위한 Python 라이브러리입니다.",
+    "pt": "Biblioteca de controle de motores Damiao – Uma biblioteca Python para controlar motores Damiao via CAN.",
+    "ru": "Библиотека управления двигателями Damiao — Python-библиотека для управления двигателями Damiao по CAN.",
+    "zh": "达妙电机控制库 – 一个用于通过 CAN 控制达妙电机的 Python 库。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    },
+    "en": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    },
+    "es": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    },
+    "fr": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    },
+    "ja": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    },
+    "ko": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    },
+    "pt": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    },
+    "ru": {
+      "source_sha": "01dbfc04e2e14a37a2ae50395fd772736df34e7a",
+      "translated_at": "2026-12-02T02:18:00Z"
+    }
+  }
+}
