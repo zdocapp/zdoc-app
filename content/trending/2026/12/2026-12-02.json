@@ -1,0 +1,772 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-02",
+  "updated_at": "2026-12-02T03:46:51.957Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "elementalsouls",
+      "repo": "Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "description": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+      "descriptions": {
+        "de": "Ein Claude Code Skill-Paket für Bug Hunting und externes Red-Teaming – 85 Skills, 16 Slash-Befehle, 681 kuratierte Muster aus veröffentlichten Berichten über 24 Kern-Schwachstellenklassen sowie Angriffsmatrizen für Enterprise-Identität und Infrastruktur.",
+        "en": "A Claude Code skill bundle for bug hunting and external red-team work - 85 skills, 16 slash commands, 681 disclosed-report patterns curated across 24 core vulnerability classes, plus enterprise identity + infrastructure attack matrices.",
+        "es": "Un paquete de skills para Claude Code orientado a bug hunting y red teaming externo: 85 skills, 16 comandos slash, 681 patrones de informes divulgados en 24 clases clave de vulnerabilidades y matrices de ataque de identidad e infraestructura empresarial.",
+        "fr": "Un ensemble de skills Claude Code pour la chasse aux bugs et le red teaming externe : 85 skills, 16 commandes slash, 681 schémas issus de rapports publiés couvrant 24 classes de vulnérabilités, ainsi que des matrices d'attaque d'identité et d'infrastructure d'entreprise.",
+        "ja": "バグハンティングおよび外部レッドチーム業務向けの Claude Code スキル集。85 のスキル、16 のスラッシュコマンド、24 の主要脆弱性クラスにわたる 681 件の公開レポートパターン、さらに企業 ID・インフラ攻撃マトリクスを収録。",
+        "ko": "버그 헌팅과 외부 레드팀 작업을 위한 Claude Code 스킬 번들. 85개 스킬, 16개 슬래시 명령, 24개 핵심 취약점 유형에 걸친 681개 공개 리포트 패턴, 엔터프라이즈 ID 및 인프라 공격 매트릭스를 제공합니다.",
+        "pt": "Um pacote de skills para Claude Code voltado a bug hunting e red teaming externo: 85 skills, 16 comandos slash, 681 padrões de relatórios divulgados em 24 classes principais de vulnerabilidades, além de matrizes de ataque de identidade e infraestrutura corporativa.",
+        "ru": "Набор навыков Claude Code для поиска уязвимостей и внешнего red teaming: 85 навыков, 16 слэш-команд, 681 паттерн из раскрытых отчётов по 24 основным классам уязвимостей, а также матрицы атак на корпоративные идентификаторы и инфраструктуру.",
+        "zh": "面向漏洞挖掘与外部红队测试的 Claude Code 技能包——包含 85 个技能、16 个斜杠命令、覆盖 24 类核心漏洞的 681 个公开报告模式，以及企业身份与基础设施攻击矩阵。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 31924,
+      "forks": 3225,
+      "today_stars": 1587,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "elementalsouls",
+          "profile_url": "https://github.com/elementalsouls",
+          "avatar": "https://avatars.githubusercontent.com/u/49252733?s=40&v=4"
+        },
+        {
+          "username": "injectifytest",
+          "profile_url": "https://github.com/injectifytest",
+          "avatar": "https://avatars.githubusercontent.com/u/66463177?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "obra",
+      "repo": "superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "descriptions": {
+        "de": "Ein funktionierendes Framework für agentische Skills und eine praxistaugliche Softwareentwicklungsmethodik.",
+        "en": "An agentic skills framework & software development methodology that works.",
+        "es": "Un framework de skills agénticas y una metodología de desarrollo de software que realmente funciona.",
+        "fr": "Un framework de skills agentiques et une méthodologie de développement logiciel qui fonctionnent vraiment.",
+        "ja": "実用的なエージェンティック・スキルフレームワークおよびソフトウェア開発手法。",
+        "ko": "실제로 동작하는 에이전틱 스킬 프레임워크이자 소프트웨어 개발 방법론.",
+        "pt": "Um framework de skills agênticas e metodologia de desenvolvimento de software que funciona.",
+        "ru": "Фреймворк агентных навыков и методология разработки ПО, которые действительно работают.",
+        "zh": "一套真正行之有效的智能体技能框架与软件开发方法论。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 330695,
+      "forks": 29606,
+      "today_stars": 1022,
+      "built_by": [
+        {
+          "username": "obra",
+          "profile_url": "https://github.com/obra",
+          "avatar": "https://avatars.githubusercontent.com/u/45416?s=40&v=4"
+        },
+        {
+          "username": "arittr",
+          "profile_url": "https://github.com/arittr",
+          "avatar": "https://avatars.githubusercontent.com/u/5742859?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "clkao",
+          "profile_url": "https://github.com/clkao",
+          "avatar": "https://avatars.githubusercontent.com/u/69736?s=40&v=4"
+        },
+        {
+          "username": "arimu1",
+          "profile_url": "https://github.com/arimu1",
+          "avatar": "https://avatars.githubusercontent.com/u/19286898?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "HKUDS",
+      "repo": "CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+      "descriptions": {
+        "de": "„CLI-Anything: Alle Software agenten-nativ machen“ — CLI-Hub: https://clianything.cc/",
+        "en": "\"CLI-Anything: Making ALL Software Agent-Native\" -- CLI-Hub: https://clianything.cc/",
+        "es": "\"CLI-Anything: Haciendo TODO el software nativo para agentes\" — CLI-Hub: https://clianything.cc/",
+        "fr": "« CLI-Anything : rendre TOUS les logiciels natifs pour les agents » — CLI-Hub : https://clianything.cc/",
+        "ja": "「CLI-Anything：あらゆるソフトウェアをエージェントネイティブに」— CLI-Hub: https://clianything.cc/",
+        "ko": "\"CLI-Anything: 모든 소프트웨어를 에이전트 네이티브로\" — CLI-Hub: https://clianything.cc/",
+        "pt": "\"CLI-Anything: Tornando TODO software nativo para agentes\" — CLI-Hub: https://clianything.cc/",
+        "ru": "«CLI-Anything: делаем ВСЁ ПО нативным для агентов» — CLI-Hub: https://clianything.cc/",
+        "zh": "“CLI-Anything：让所有软件成为 Agent 原生”—— CLI-Hub：https://clianything.cc/"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 69513,
+      "forks": 6533,
+      "today_stars": 618,
+      "built_by": [
+        {
+          "username": "yuh-yang",
+          "profile_url": "https://github.com/yuh-yang",
+          "avatar": "https://avatars.githubusercontent.com/u/43330997?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "AiMiDi",
+          "profile_url": "https://github.com/AiMiDi",
+          "avatar": "https://avatars.githubusercontent.com/u/76622021?s=40&v=4"
+        },
+        {
+          "username": "omerarslan0",
+          "profile_url": "https://github.com/omerarslan0",
+          "avatar": "https://avatars.githubusercontent.com/u/76780961?s=40&v=4"
+        },
+        {
+          "username": "hito0512",
+          "profile_url": "https://github.com/hito0512",
+          "avatar": "https://avatars.githubusercontent.com/u/26110883?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "jingyaogong",
+      "repo": "minimind",
+      "url": "https://github.com/jingyaogong/minimind",
+      "description": "🧠 两小时从 0 训出你的 64M 大模型。Train your own 64M LLM from scratch in 2 hours.",
+      "descriptions": {
+        "de": "🧠 Trainiere dein eigenes 64M-LLM von Grund auf in 2 Stunden.",
+        "en": "🧠 Train your own 64M LLM from scratch in 2 hours.",
+        "es": "🧠 Entrena tu propio LLM de 64M desde cero en 2 horas.",
+        "fr": "🧠 Entraînez votre propre LLM de 64M de zéro en 2 heures.",
+        "ja": "🧠 2 時間でゼロから独自の 64M LLM をトレーニング。",
+        "ko": "🧠 2시간 만에 처음부터 나만의 64M LLM 학습하기.",
+        "pt": "🧠 Treine seu próprio LLM de 64M do zero em 2 horas.",
+        "ru": "🧠 Обучите собственную 64M LLM с нуля за 2 часа.",
+        "zh": "🧠 两小时从 0 训出你的 64M 大模型。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 74377,
+      "forks": 9869,
+      "today_stars": 699,
+      "built_by": [
+        {
+          "username": "jingyaogong",
+          "profile_url": "https://github.com/jingyaogong",
+          "avatar": "https://avatars.githubusercontent.com/u/62287848?s=40&v=4"
+        },
+        {
+          "username": "iomgaa-ycz",
+          "profile_url": "https://github.com/iomgaa-ycz",
+          "avatar": "https://avatars.githubusercontent.com/u/124225682?s=40&v=4"
+        },
+        {
+          "username": "Linxiushen",
+          "profile_url": "https://github.com/Linxiushen",
+          "avatar": "https://avatars.githubusercontent.com/u/142557582?s=40&v=4"
+        },
+        {
+          "username": "basil-k-aji-dev",
+          "profile_url": "https://github.com/basil-k-aji-dev",
+          "avatar": "https://avatars.githubusercontent.com/u/70605804?s=40&v=4"
+        },
+        {
+          "username": "readlnh",
+          "profile_url": "https://github.com/readlnh",
+          "avatar": "https://avatars.githubusercontent.com/u/16349082?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "cursor",
+      "repo": "plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "descriptions": {
+        "de": "Cursor-Plugin-Spezifikation und offizielle Plugins",
+        "en": "Cursor plugin specification and official plugins",
+        "es": "Especificación de plugins de Cursor y plugins oficiales",
+        "fr": "Spécification des plugins Cursor et plugins officiels",
+        "ja": "Cursor プラグイン仕様および公式プラグイン",
+        "ko": "Cursor 플러그인 사양 및 공식 플러그인",
+        "pt": "Especificação de plugins do Cursor e plugins oficiais",
+        "ru": "Спецификация плагинов Cursor и официальные плагины",
+        "zh": "Cursor 插件规范与官方插件集合"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 20884,
+      "forks": 2484,
+      "today_stars": 228,
+      "built_by": [
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "poteto",
+          "profile_url": "https://github.com/poteto",
+          "avatar": "https://avatars.githubusercontent.com/u/1390709?s=40&v=4"
+        },
+        {
+          "username": "djiang-jq",
+          "profile_url": "https://github.com/djiang-jq",
+          "avatar": "https://avatars.githubusercontent.com/u/257394719?s=40&v=4"
+        },
+        {
+          "username": "minupalaniappan",
+          "profile_url": "https://github.com/minupalaniappan",
+          "avatar": "https://avatars.githubusercontent.com/u/2145689?s=40&v=4"
+        },
+        {
+          "username": "ericzakariasson",
+          "profile_url": "https://github.com/ericzakariasson",
+          "avatar": "https://avatars.githubusercontent.com/u/25622412?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "firecrawl",
+      "repo": "firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "descriptions": {
+        "de": "Firecrawl ist die Wissensinfrastruktur, die deine Agenten intelligenter macht. Sie verbindet deine Agenten mit dem Web und mit Alexandria, unserer Bibliothek für alles Übrige.",
+        "en": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+        "es": "Firecrawl es la infraestructura de conocimiento para hacer más inteligentes a tus agentes. Conecta a tus agentes con la web y con Alexandria, nuestra biblioteca para todo lo demás.",
+        "fr": "Firecrawl est l'infrastructure de connaissances qui rend vos agents plus intelligents. Elle connecte vos agents au web et à Alexandria, notre bibliothèque pour tout le reste.",
+        "ja": "Firecrawl はエージェントをより賢くするための知識インフラストラクチャ。エージェントを Web や、あらゆる情報を収めたライブラリ Alexandria に接続します。",
+        "ko": "Firecrawl은 에이전트를 더 똑똑하게 만드는 지식 인프라입니다. 에이전트를 웹과 그 밖의 모든 것을 담은 라이브러리 Alexandria에 연결합니다.",
+        "pt": "Firecrawl é a infraestrutura de conhecimento para tornar seus agentes mais inteligentes. Ela conecta seus agentes à web e à Alexandria, nossa biblioteca de todo o resto.",
+        "ru": "Firecrawl — инфраструктура знаний, делающая ваших агентов умнее. Она подключает агентов к вебу и к Alexandria, нашей библиотеке всего остального.",
+        "zh": "Firecrawl 是让智能体更聪明的基础知识设施，将你的智能体连接到互联网以及包罗万象的知识库 Alexandria。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 214644,
+      "forks": 11442,
+      "today_stars": 814,
+      "built_by": [
+        {
+          "username": "nickscamara",
+          "profile_url": "https://github.com/nickscamara",
+          "avatar": "https://avatars.githubusercontent.com/u/20311743?s=40&v=4"
+        },
+        {
+          "username": "mogery",
+          "profile_url": "https://github.com/mogery",
+          "avatar": "https://avatars.githubusercontent.com/u/66118807?s=40&v=4"
+        },
+        {
+          "username": "rafaelsideguide",
+          "profile_url": "https://github.com/rafaelsideguide",
+          "avatar": "https://avatars.githubusercontent.com/u/150964962?s=40&v=4"
+        },
+        {
+          "username": "abimaelmartell",
+          "profile_url": "https://github.com/abimaelmartell",
+          "avatar": "https://avatars.githubusercontent.com/u/1450169?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "nginx",
+      "repo": "nginx",
+      "url": "https://github.com/nginx/nginx",
+      "description": "The official NGINX Open Source repository.",
+      "descriptions": {
+        "de": "Das offizielle Open-Source-Repository von NGINX.",
+        "en": "The official NGINX Open Source repository.",
+        "es": "El repositorio oficial de código abierto de NGINX.",
+        "fr": "Le dépôt open source officiel de NGINX.",
+        "ja": "公式の NGINX オープンソースリポジトリ。",
+        "ko": "공식 NGINX 오픈소스 저장소.",
+        "pt": "O repositório oficial open source do NGINX.",
+        "ru": "Официальный открытый репозиторий NGINX.",
+        "zh": "NGINX 官方开源代码仓库。"
+      },
+      "language": "C",
+      "language_color": "#555555",
+      "stars": 34167,
+      "forks": 8691,
+      "today_stars": 145,
+      "built_by": [
+        {
+          "username": "mdounin",
+          "profile_url": "https://github.com/mdounin",
+          "avatar": "https://avatars.githubusercontent.com/u/201187?s=40&v=4"
+        },
+        {
+          "username": "arut",
+          "profile_url": "https://github.com/arut",
+          "avatar": "https://avatars.githubusercontent.com/u/1236368?s=40&v=4"
+        },
+        {
+          "username": "vl-homutov",
+          "profile_url": "https://github.com/vl-homutov",
+          "avatar": "https://avatars.githubusercontent.com/u/11629712?s=40&v=4"
+        },
+        {
+          "username": "VBart",
+          "profile_url": "https://github.com/VBart",
+          "avatar": "https://avatars.githubusercontent.com/u/2750827?s=40&v=4"
+        },
+        {
+          "username": "pluknet",
+          "profile_url": "https://github.com/pluknet",
+          "avatar": "https://avatars.githubusercontent.com/u/105847909?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "openvinotoolkit",
+      "repo": "openvino",
+      "url": "https://github.com/openvinotoolkit/openvino",
+      "description": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+      "descriptions": {
+        "de": "OpenVINO™ ist ein Open-Source-Toolkit zur Optimierung und Bereitstellung von KI-Inferenz.",
+        "en": "OpenVINO™ is an open source toolkit for optimizing and deploying AI inference",
+        "es": "OpenVINO™ es un kit de herramientas de código abierto para optimizar y desplegar inferencia de IA.",
+        "fr": "OpenVINO™ est une boîte à outils open source pour optimiser et déployer l'inférence IA.",
+        "ja": "OpenVINO™ は AI 推論の最適化とデプロイのためのオープンソースツールキットです。",
+        "ko": "OpenVINO™는 AI 추론을 최적화하고 배포하기 위한 오픈소스 툴킷입니다.",
+        "pt": "OpenVINO™ é um kit de ferramentas open source para otimizar e implantar inferência de IA.",
+        "ru": "OpenVINO™ — открытый инструментарий для оптимизации и развёртывания ИИ-инференса.",
+        "zh": "OpenVINO™ 是一款用于优化与部署 AI 推理的开源工具套件。"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 13490,
+      "forks": 4027,
+      "today_stars": 164,
+      "built_by": [
+        {
+          "username": "ilya-lavrenov",
+          "profile_url": "https://github.com/ilya-lavrenov",
+          "avatar": "https://avatars.githubusercontent.com/u/2566854?s=40&v=4"
+        },
+        {
+          "username": "rkazants",
+          "profile_url": "https://github.com/rkazants",
+          "avatar": "https://avatars.githubusercontent.com/u/35459624?s=40&v=4"
+        },
+        {
+          "username": "ilyachur",
+          "profile_url": "https://github.com/ilyachur",
+          "avatar": "https://avatars.githubusercontent.com/u/4737252?s=40&v=4"
+        },
+        {
+          "username": "mvafin",
+          "profile_url": "https://github.com/mvafin",
+          "avatar": "https://avatars.githubusercontent.com/u/16835333?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "cathrynlavery",
+      "repo": "diagram-design",
+      "url": "https://github.com/cathrynlavery/diagram-design",
+      "description": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+      "descriptions": {
+        "de": "Redaktionelles Diagrammdesign für Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder und Pi. 54 Diagrammtypen. Eigenständiges HTML + SVG. Ohne Schatten. Kein Mermaid-Mittelmaß.",
+        "en": "Editorial diagram design for Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, and Pi. 54 diagram types. Self-contained HTML + SVG. No shadows. No Mermaid slop.",
+        "es": "Diseño editorial de diagramas para Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder y Pi. 54 tipos de diagramas en HTML + SVG autocontenidos. Sin sombras ni Mermaid genérico.",
+        "fr": "Conception éditoriale de diagrammes pour Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder et Pi. 54 types de diagrammes en HTML + SVG autonomes. Sans ombres, sans Mermaid bâclé.",
+        "ja": "Claude Code、Codex、GitHub Copilot、Cursor、Factory Droid、Qoder、Pi 向けのエディトリアル図表デザイン。54 種類の図表を単体 HTML + SVG で出力。影なし、粗雑な Mermaid なし。",
+        "ko": "Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder, Pi용 에디토리얼 다이어그램 디자인. 54종 다이어그램, 독립 실행형 HTML + SVG, 그림자 없음, 조잡한 Mermaid 없음.",
+        "pt": "Design editorial de diagramas para Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder e Pi. 54 tipos de diagramas em HTML + SVG autocontidos. Sem sombras e sem Mermaid genérico.",
+        "ru": "Редакционный дизайн диаграмм для Claude Code, Codex, GitHub Copilot, Cursor, Factory Droid, Qoder и Pi. 54 типа диаграмм в автономном HTML + SVG. Без теней и шаблонного Mermaid.",
+        "zh": "面向 Claude Code、Codex、GitHub Copilot、Cursor、Factory Droid、Qoder 与 Pi 的出版级图表设计。内置 54 种图表类型，输出独立 HTML + SVG，无阴影、告别粗糙 Mermaid。"
+      },
+      "language": "HTML",
+      "language_color": "#e34c26",
+      "stars": 77263,
+      "forks": 5392,
+      "today_stars": 897,
+      "built_by": [
+        {
+          "username": "cathrynlavery",
+          "profile_url": "https://github.com/cathrynlavery",
+          "avatar": "https://avatars.githubusercontent.com/u/50469282?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        },
+        {
+          "username": "mvanhorn",
+          "profile_url": "https://github.com/mvanhorn",
+          "avatar": "https://avatars.githubusercontent.com/u/455140?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "mvanhorn",
+      "repo": "last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+      "descriptions": {
+        "de": "Ein KI-Agenten-Skill, der jedes Thema über Reddit, X, YouTube, HN, Polymarket und das Web recherchiert und anschließend eine fundierte Zusammenfassung erstellt.",
+        "en": "AI agent skill that researches any topic across Reddit, X, YouTube, HN, Polymarket, and the web - then synthesizes a grounded summary",
+        "es": "Skill para agentes de IA que investiga cualquier tema en Reddit, X, YouTube, HN, Polymarket y la web, y luego sintetiza un resumen fundamentado.",
+        "fr": "Un skill d'agent IA qui recherche n'importe quel sujet sur Reddit, X, YouTube, HN, Polymarket et le web, puis synthétise un résumé sourcé.",
+        "ja": "Reddit、X、YouTube、HN、Polymarket、Web 全体からあらゆるトピックを調査し、根拠のある要約をまとめる AI エージェントスキル。",
+        "ko": "Reddit, X, YouTube, HN, Polymarket 및 웹 전반에서 모든 주제를 조사한 뒤 근거 있는 요약을 생성하는 AI 에이전트 스킬.",
+        "pt": "Skill para agentes de IA que pesquisa qualquer tema no Reddit, X, YouTube, HN, Polymarket e na web, sintetizando depois um resumo fundamentado.",
+        "ru": "Навык ИИ-агента, который исследует любую тему в Reddit, X, YouTube, HN, Polymarket и вебе, а затем формирует обоснованную сводку.",
+        "zh": "跨 Reddit、X、YouTube、HN、Polymarket 与全网调研任意主题，并综合生成有据可查摘要的 AI 智能体技能。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 79039,
+      "forks": 7150,
+      "today_stars": 757,
+      "built_by": [
+        {
+          "username": "mvanhorn",
+          "profile_url": "https://github.com/mvanhorn",
+          "avatar": "https://avatars.githubusercontent.com/u/455140?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "tmchow",
+          "profile_url": "https://github.com/tmchow",
+          "avatar": "https://avatars.githubusercontent.com/u/517103?s=40&v=4"
+        },
+        {
+          "username": "iliaal",
+          "profile_url": "https://github.com/iliaal",
+          "avatar": "https://avatars.githubusercontent.com/u/158724?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "google-labs-code",
+      "repo": "stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "description": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+      "descriptions": {
+        "de": "Eine Bibliothek von Agent Skills für den Stitch MCP-Server. Jeder Skill folgt dem offenen Agent-Skills-Standard für Kompatibilität mit Coding-Agenten wie Antigravity, Gemini CLI, Claude Code und Cursor.",
+        "en": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor.",
+        "es": "Una biblioteca de Agent Skills diseñada para funcionar con el servidor Stitch MCP. Cada skill sigue el estándar abierto Agent Skills, compatible con agentes de programación como Antigravity, Gemini CLI, Claude Code y Cursor.",
+        "fr": "Une bibliothèque d'Agent Skills conçue pour fonctionner avec le serveur Stitch MCP. Chaque skill suit le standard ouvert Agent Skills pour une compatibilité avec des agents tels qu'Antigravity, Gemini CLI, Claude Code et Cursor.",
+        "ja": "Stitch MCP サーバーと連携する Agent Skills ライブラリ。各スキルはオープン標準の Agent Skills に準拠し、Antigravity、Gemini CLI、Claude Code、Cursor などのコーディングエージェントと互換性があります。",
+        "ko": "Stitch MCP 서버와 함께 작동하도록 설계된 Agent Skills 라이브러리. 각 스킬은 Agent Skills 오픈 표준을 따라 Antigravity, Gemini CLI, Claude Code, Cursor 같은 코딩 에이전트와 호환됩니다.",
+        "pt": "Uma biblioteca de Agent Skills projetada para trabalhar com o servidor Stitch MCP. Cada skill segue o padrão aberto Agent Skills, compatível com agentes de código como Antigravity, Gemini CLI, Claude Code e Cursor.",
+        "ru": "Библиотека Agent Skills для работы с сервером Stitch MCP. Каждый навык соответствует открытому стандарту Agent Skills и совместим с такими агентами, как Antigravity, Gemini CLI, Claude Code и Cursor.",
+        "zh": "专为 Stitch MCP 服务器设计的 Agent Skills 技能库。每个技能均遵循 Agent Skills 开放标准，兼容 Antigravity、Gemini CLI、Claude Code、Cursor 等编码智能体。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 15326,
+      "forks": 1844,
+      "today_stars": 465,
+      "built_by": [
+        {
+          "username": "JLXIA",
+          "profile_url": "https://github.com/JLXIA",
+          "avatar": "https://avatars.githubusercontent.com/u/43076783?s=40&v=4"
+        },
+        {
+          "username": "davideast",
+          "profile_url": "https://github.com/davideast",
+          "avatar": "https://avatars.githubusercontent.com/u/4570265?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        },
+        {
+          "username": "Emp1500",
+          "profile_url": "https://github.com/Emp1500",
+          "avatar": "https://avatars.githubusercontent.com/u/201552351?s=40&v=4"
+        },
+        {
+          "username": "dalmaer",
+          "profile_url": "https://github.com/dalmaer",
+          "avatar": "https://avatars.githubusercontent.com/u/4770?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "mjmirza",
+      "repo": "app-store-compliance",
+      "url": "https://github.com/mjmirza/app-store-compliance",
+      "description": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+      "descriptions": {
+        "de": "Vermeide häufige Ablehnungen im App Store und bei Google Play. Offenes Playbook und Pre-Submission-Prüfung mit 128 dokumentierten Ablehnungsmustern und Lösungen, Privacy-Manifest- & Datensicherheitschecks, 117 verfolgten Fristen (EU AI Act, DSA, COPPA, Altersgesetze) sowie einem Skill für KI-Coding-Agenten.",
+        "en": "Avoid common App Store and Google Play rejections. Open playbook and pre-submission guard with 128 documented rejection patterns and fixes, privacy manifest and Data safety checks, 117 tracked deadlines (EU AI Act, DSA, COPPA, age laws), and a skill for AI coding agents.",
+        "es": "Evita rechazos frecuentes en App Store y Google Play. Manual abierto y verificador previo al envío con 128 patrones de rechazo documentados y soluciones, comprobaciones de manifiesto de privacidad y seguridad de datos, 117 plazos regulatorios (EU AI Act, DSA, COPPA, leyes de edad) y una skill para agentes de programación IA.",
+        "fr": "Évitez les rejets courants sur l'App Store et Google Play. Guide ouvert et contrôle avant soumission incluant 128 motifs de rejet documentés et leurs correctifs, vérifications du manifeste de confidentialité et de sécurité des données, 117 échéances suivies (EU AI Act, DSA, COPPA, lois sur l'âge) et un skill pour agents de code IA.",
+        "ja": "App Store や Google Play でよくあるリジェクトを回避。128 件のリジェクト事例と修正策、プライバシーマニフェスト・データ安全性チェック、117 件の法規制期限（EU AI 法、DSA、COPPA、年齢規制法）、AI コーディングエージェント向けスキルを備えたオープンプレイブック＆提出前ガード。",
+        "ko": "App Store와 Google Play의 흔한 리젝을 방지하세요. 128개의 리젝 패턴과 해결책, 개인정보 매니페스트 및 데이터 안전 점검, 117개 규제 마감일(EU AI Act, DSA, COPPA, 연령법) 추적, AI 코딩 에이전트용 스킬을 담은 오픈 플레이북 및 제출 전 점검 도구.",
+        "pt": "Evite rejeições comuns na App Store e Google Play. Playbook aberto e verificação pré-envio com 128 padrões de rejeição documentados e correções, checagens de manifesto de privacidade e segurança de dados, 117 prazos acompanhados (EU AI Act, DSA, COPPA, leis de idade) e uma skill para agentes de código IA.",
+        "ru": "Избегайте частых отказов в App Store и Google Play. Открытое руководство и проверка перед публикацией: 128 задокументированных причин отказа и исправлений, проверки манифеста конфиденциальности и безопасности данных, 117 отслеживаемых сроков (EU AI Act, DSA, COPPA, возрастные законы) и навык для ИИ-агентов.",
+        "zh": "规避 App Store 与 Google Play 常见拒审。开源指南与提审前护栏，涵盖 128 条拒审模式与修复方案、隐私清单与数据安全检查、117 项法规截止期追踪（EU AI Act、DSA、COPPA、年龄法）及 AI 编码智能体技能。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 10248,
+      "forks": 864,
+      "today_stars": 571,
+      "built_by": [
+        {
+          "username": "mjmirza",
+          "profile_url": "https://github.com/mjmirza",
+          "avatar": "https://avatars.githubusercontent.com/u/34001140?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        },
+        {
+          "username": "satanyakiv",
+          "profile_url": "https://github.com/satanyakiv",
+          "avatar": "https://avatars.githubusercontent.com/u/14197992?s=40&v=4"
+        },
+        {
+          "username": "harpreetkbadhan",
+          "profile_url": "https://github.com/harpreetkbadhan",
+          "avatar": "https://avatars.githubusercontent.com/u/17190925?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "Tracer-Cloud",
+      "repo": "opensre",
+      "url": "https://github.com/Tracer-Cloud/opensre",
+      "description": "The open-source agent for CI/CD reliability.",
+      "descriptions": {
+        "de": "Der Open-Source-Agent für zuverlässiges CI/CD.",
+        "en": "The open-source agent for CI/CD reliability.",
+        "es": "El agente de código abierto para la fiabilidad de CI/CD.",
+        "fr": "L'agent open source pour la fiabilité CI/CD.",
+        "ja": "CI/CD の信頼性を高めるオープンソースエージェント。",
+        "ko": "CI/CD 신뢰성을 위한 오픈소스 에이전트.",
+        "pt": "O agente open source para confiabilidade de CI/CD.",
+        "ru": "Открытый агент для обеспечения надёжности CI/CD.",
+        "zh": "面向 CI/CD 可靠性的开源智能体。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 17358,
+      "forks": 2380,
+      "today_stars": 314,
+      "built_by": [
+        {
+          "username": "davincios",
+          "profile_url": "https://github.com/davincios",
+          "avatar": "https://avatars.githubusercontent.com/u/33206282?s=40&v=4"
+        },
+        {
+          "username": "VaibhavUpreti",
+          "profile_url": "https://github.com/VaibhavUpreti",
+          "avatar": "https://avatars.githubusercontent.com/u/85568177?s=40&v=4"
+        },
+        {
+          "username": "muddlebee",
+          "profile_url": "https://github.com/muddlebee",
+          "avatar": "https://avatars.githubusercontent.com/u/8139783?s=40&v=4"
+        },
+        {
+          "username": "YauhenBichel",
+          "profile_url": "https://github.com/YauhenBichel",
+          "avatar": "https://avatars.githubusercontent.com/u/5603242?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "toeverything",
+      "repo": "AFFiNE",
+      "url": "https://github.com/toeverything/AFFiNE",
+      "description": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+      "descriptions": {
+        "de": "Es gibt mehr als nur Notion und Miro. AFFiNE (ausgesprochen [əˈfaɪn]) ist eine Wissensdatenbank der nächsten Generation, die Planen, Sortieren und Erstellen vereint – datenschutzorientiert, Open Source, anpassbar und sofort einsatzbereit.",
+        "en": "There can be more than Notion and Miro. AFFiNE(pronounced [ə‘fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
+        "es": "Puede haber más que Notion y Miro. AFFiNE (pronunciado [əˈfaɪn]) es una base de conocimiento de nueva generación que reúne planificación, organización y creación. Privacidad primero, código abierto, personalizable y listo para usar.",
+        "fr": "Il existe bien plus que Notion et Miro. AFFiNE (prononcé [əˈfaɪn]) est une base de connaissances nouvelle génération réunissant planification, organisation et création. Axée sur la confidentialité, open source, personnalisable et prête à l'emploi.",
+        "ja": "Notion や Miro 以上の選択肢。AFFiNE（発音 [əˈfaɪn]）は、計画・整理・創作をひとつに統合した次世代ナレッジベース。プライバシー重視、オープンソース、カスタマイズ可能ですぐに使えます。",
+        "ko": "Notion과 Miro 그 이상을 담았습니다. AFFiNE(발음 [əˈfaɪn])은 계획, 정리, 창작을 하나로 통합한 차세대 지식 베이스로, 프라이버시 우선, 오픈소스, 맞춤 설정을 지원하며 바로 사용할 수 있습니다.",
+        "pt": "Pode haver mais do que Notion e Miro. AFFiNE (pronunciado [əˈfaɪn]) é uma base de conhecimento de nova geração que reúne planejamento, organização e criação. Privacidade em primeiro lugar, open source, personalizável e pronta para uso.",
+        "ru": "Существует нечто большее, чем Notion и Miro. AFFiNE (произносится [əˈfaɪn]) — база знаний нового поколения, объединяющая планирование, систематизацию и творчество. Приватность прежде всего, открытый код, гибкая настройка и готовность к работе.",
+        "zh": "超越 Notion 与 Miro 的新一代知识库。AFFiNE（发音 [ə‘fain]）集规划、整理与创作于一体，隐私优先、开源、高度可定制且开箱即用。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 81357,
+      "forks": 6111,
+      "today_stars": 485,
+      "built_by": [
+        {
+          "username": "darkskygit",
+          "profile_url": "https://github.com/darkskygit",
+          "avatar": "https://avatars.githubusercontent.com/u/25152247?s=40&v=4"
+        },
+        {
+          "username": "pengx17",
+          "profile_url": "https://github.com/pengx17",
+          "avatar": "https://avatars.githubusercontent.com/u/584378?s=40&v=4"
+        },
+        {
+          "username": "JimmFly",
+          "profile_url": "https://github.com/JimmFly",
+          "avatar": "https://avatars.githubusercontent.com/u/102217452?s=40&v=4"
+        },
+        {
+          "username": "EYHN",
+          "profile_url": "https://github.com/EYHN",
+          "avatar": "https://avatars.githubusercontent.com/u/13579374?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "owner": "XiaoYouChR",
+      "repo": "Ghost-Downloader-3",
+      "url": "https://github.com/XiaoYouChR/Ghost-Downloader-3",
+      "description": "The only downloader you need. 下载器的集大成者。",
+      "descriptions": {
+        "de": "Der einzige Downloader, den du brauchst.",
+        "en": "The only downloader you need.",
+        "es": "El único gestor de descargas que necesitas.",
+        "fr": "Le seul gestionnaire de téléchargements dont vous avez besoin.",
+        "ja": "これひとつで完結するダウンローダー。",
+        "ko": "당신에게 필요한 단 하나의 다운로더.",
+        "pt": "O único gerenciador de downloads de que você precisa.",
+        "ru": "Единственный загрузчик, который вам нужен.",
+        "zh": "你唯一需要的下载器，下载器的集大成者。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 22846,
+      "forks": 1610,
+      "today_stars": 821,
+      "built_by": [
+        {
+          "username": "XiaoYouChR",
+          "profile_url": "https://github.com/XiaoYouChR",
+          "avatar": "https://avatars.githubusercontent.com/u/87308195?s=40&v=4"
+        },
+        {
+          "username": "i0ntempest",
+          "profile_url": "https://github.com/i0ntempest",
+          "avatar": "https://avatars.githubusercontent.com/u/16017904?s=40&v=4"
+        },
+        {
+          "username": "Alpha-Qian",
+          "profile_url": "https://github.com/Alpha-Qian",
+          "avatar": "https://avatars.githubusercontent.com/u/154665575?s=40&v=4"
+        },
+        {
+          "username": "LittleNightSong",
+          "profile_url": "https://github.com/LittleNightSong",
+          "avatar": "https://avatars.githubusercontent.com/u/142714722?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "owner": "zhouxiaoka",
+      "repo": "autoclip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "description": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。",
+      "descriptions": {
+        "de": "AutoClip｜Die Open-Source-Alternative zu OpusClip – lokales KI-Videoschnitt-Tool & MCP-Server ohne Abo. Schneidet Podcasts, Interviews und Kurse automatisch in Kurzvideos inkl. Untertitel, Cover und Post-Texten für TikTok, Reels und YouTube Shorts.",
+        "en": "AutoClip | The open-source OpusClip alternative — local-first AI video clipping desktop app & MCP server with zero subscriptions. Automatically turns podcasts, interviews, and courses into short clips with subtitles, thumbnails, and social copy for TikTok, Reels, and YouTube Shorts.",
+        "es": "AutoClip｜La alternativa open source a OpusClip: herramienta de escritorio local de recorte de video con IA y servidor MCP sin suscripciones. Convierte podcasts, entrevistas y cursos en clips cortos con subtítulos, portadas y copys para TikTok, Reels y YouTube Shorts.",
+        "fr": "AutoClip｜L'alternative open source à OpusClip : outil de montage vidéo IA local-first et serveur MCP sans abonnement. Transforme automatiquement podcasts, interviews et cours en clips courts avec sous-titres, miniatures et textes pour TikTok, Reels et YouTube Shorts.",
+        "ja": "AutoClip｜オープンソースの OpusClip 代替。サブスク不要のローカルファースト AI 動画切り抜きデスクトップツール＆MCP サーバー。ポッドキャストや講義などの長尺動画から字幕・サムネイル・投稿文付きのショート動画を自動生成。",
+        "ko": "AutoClip｜오픈소스 OpusClip 대안 — 구독 없는 로컬 우선 AI 영상 클리핑 데스크톱 도구 및 MCP 서버. 팟캐스트·인터뷰·강의 등 긴 영상을 자막·썸네일·게시 문구가 포함된 숏폼으로 자동 편집합니다.",
+        "pt": "AutoClip｜A alternativa open source ao OpusClip — app desktop local-first de cortes de vídeo com IA e servidor MCP sem assinaturas. Transforma podcasts, entrevistas e cursos em clipes curtos com legendas, capas e textos para TikTok, Reels e YouTube Shorts.",
+        "ru": "AutoClip｜Открытая альтернатива OpusClip — локальное десктоп-приложение для ИИ-нарезки видео и MCP-сервер без подписок. Автоматически превращает подкасты, интервью и курсы в короткие ролики с субтитрами, обложками и описаниями для TikTok, Reels и YouTube Shorts.",
+        "zh": "AutoClip｜开源 OpusClip 替代品——本地优先 AI 视频剪辑桌面工具与 MCP 服务器，零订阅。一个链接一键出片，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 20324,
+      "forks": 2887,
+      "today_stars": 799,
+      "built_by": [
+        {
+          "username": "zhouxiaoka",
+          "profile_url": "https://github.com/zhouxiaoka",
+          "avatar": "https://avatars.githubusercontent.com/u/78066887?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "codex",
+          "profile_url": "https://github.com/codex",
+          "avatar": "https://avatars.githubusercontent.com/u/267193182?s=40&v=4"
+        },
+        {
+          "username": "HEOJUNFO",
+          "profile_url": "https://github.com/HEOJUNFO",
+          "avatar": "https://avatars.githubusercontent.com/u/100739943?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
