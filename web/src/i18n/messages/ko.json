@@ -89,5 +89,8 @@
     "metadata": {
       "title": "오늘의 GitHub 트렌딩 저장소"
     }
+  },
+  "FallbackNotice": {
+    "message": "이 저장소는 아직 한국어 번역을 지원하지 않아 원문을 표시합니다."
   }
 }

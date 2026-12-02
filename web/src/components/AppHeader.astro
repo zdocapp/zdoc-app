@@ -6,12 +6,18 @@ interface Props {
   repoName?: string;
   /** Path suffix after /{locale}, e.g. "" or "/share" or "/owner/repo" */
   pathSuffix?: string;
+  /** Optional list of locales available for the current repo page */
+  availableLocales?: Locale[];
+  /** Fallback locale (typically repo source.lang) when selecting an untranslated locale */
+  fallbackLocale?: Locale;
 }
 
-const { locale, repoName, pathSuffix = "" } = Astro.props;
+const { locale, repoName, pathSuffix = "", availableLocales, fallbackLocale } = Astro.props;
 const currentLang = LANGUAGES.find((l) => l.code === locale) || LANGUAGES[1];
 const repoUrl = repoName ? `https://github.com/${repoName}` : "";
 const shareHref = repoName ? `/${locale}/share?url=${encodeURIComponent(repoUrl)}` : "";
+const availableSet = availableLocales ? new Set(availableLocales) : null;
+const resolvedFallback = fallbackLocale || "en";
 ---
 
 <header class="bg-main border-b-border sticky top-0 z-30 border-b border-dashed">
@@ -118,17 +124,24 @@ const shareHref = repoName ? `/${locale}/share?url=${encodeURIComponent(repoUrl)
             class="border-border bg-surface absolute right-0 z-20 mt-2 hidden w-28 overflow-hidden rounded border shadow-lg md:w-32"
           >
             {
-              LANGUAGES.map((l) => (
-                <a
-                  href={`/${l.code}${pathSuffix}`}
-                  class:list={[
-                    "hover:bg-component text-text-main flex items-center gap-2 px-3 py-2 text-xs transition-all hover:font-semibold md:text-sm",
-                    l.code === locale && "bg-component font-semibold",
-                  ]}
-                >
-                  <span>{l.localName}</span>
-                </a>
-              ))
+              LANGUAGES.map((l) => {
+                const isAvailable = !availableSet || availableSet.has(l.code);
+                const href = isAvailable
+                  ? `/${l.code}${pathSuffix}`
+                  : `/${resolvedFallback}${pathSuffix}?missing_lang=${l.code}`;
+                return (
+                  <a
+                    href={href}
+                    class:list={[
+                      "hover:bg-component text-text-main flex items-center justify-between gap-2 px-3 py-2 text-xs transition-all hover:font-semibold md:text-sm",
+                      l.code === locale && "bg-component font-semibold",
+                      !isAvailable && "opacity-60 hover:opacity-100",
+                    ]}
+                  >
+                    <span>{l.localName}</span>
+                  </a>
+                );
+              })
             }
           </div>
         </div>

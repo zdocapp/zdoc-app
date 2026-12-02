@@ -89,5 +89,8 @@
     "metadata": {
       "title": "今日の GitHub トレンドリポジトリ"
     }
+  },
+  "FallbackNotice": {
+    "message": "このリポジトリにはまだ日本語訳がないため、原文を表示しています。"
   }
 }

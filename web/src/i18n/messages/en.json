@@ -97,5 +97,8 @@
     "metadata": {
       "title": "Trending  repositories on GitHub today"
     }
+  },
+  "FallbackNotice": {
+    "message": "This repository does not have an English translation yet — showing the original README."
   }
 }

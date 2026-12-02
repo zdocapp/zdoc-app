@@ -8,6 +8,7 @@ const SUPPORTED_LOCALES = new Set(["de", "en", "es", "fr", "ja", "ko", "pt", "ru
 const DEFAULT_LOCALE = "en";
 
 let cachedCaseMap: Record<string, string> | null = null;
+let cachedSourceMap: Record<string, string> | null = null;
 
 function formatLangCode(raw: string | null | undefined): string | null {
   if (!raw || raw === "und") return null;
@@ -38,6 +39,29 @@ async function getCaseMap(origin: string, env: Env): Promise<Record<string, stri
     // Non-fatal fallback
   }
   return {};
+}
+
+async function getSourceMap(origin: string, env: Env): Promise<Record<string, string>> {
+  if (cachedSourceMap) return cachedSourceMap;
+  try {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/repo-source-map.json`));
+    if (res.ok) {
+      cachedSourceMap = (await res.json()) as Record<string, string>;
+      return cachedSourceMap;
+    }
+  } catch {
+    // Non-fatal fallback
+  }
+  return {};
+}
+
+async function hasStaticRepoPage(origin: string, locale: string, canonical: string, env: Env): Promise<boolean> {
+  try {
+    const res = await env.ASSETS.fetch(new Request(`${origin}/${locale}/${canonical}/index.html`, { method: "HEAD" }));
+    return res.status >= 200 && res.status < 400;
+  } catch {
+    return false;
+  }
 }
 
 async function serveNotFound(origin: string, env: Env): Promise<Response> {
@@ -114,16 +138,33 @@ export default {
       const targetLocale = langParam || detectLocaleFromHeader(request.headers.get("accept-language"));
 
       let restPath = `/${segments.join("/")}`;
+      let resolvedLocale = targetLocale;
+      let missingLang: string | null = null;
+
       if (segments.length === 2) {
         const caseMap = await getCaseMap(url.origin, env);
         const canonical = caseMap[`${segments[0]}/${segments[1]}`.toLowerCase()];
-        if (canonical) restPath = `/${canonical}`;
+        if (canonical) {
+          restPath = `/${canonical}`;
+          const exists = await hasStaticRepoPage(url.origin, targetLocale, canonical, env);
+          if (!exists) {
+            const sourceMap = await getSourceMap(url.origin, env);
+            const sourceLang = sourceMap[canonical];
+            if (sourceLang && sourceLang !== targetLocale) {
+              resolvedLocale = sourceLang;
+              missingLang = targetLocale;
+            }
+          }
+        }
       }
 
-      const dest = new URL(`/${targetLocale}${restPath}`, url.origin);
+      const dest = new URL(`/${resolvedLocale}${restPath}`, url.origin);
       url.searchParams.forEach((v, k) => {
         if (k !== "lang") dest.searchParams.set(k, v);
       });
+      if (missingLang) {
+        dest.searchParams.set("missing_lang", missingLang);
+      }
       return Response.redirect(dest.toString(), 302);
     }
 
@@ -138,11 +179,27 @@ export default {
       }
     }
 
-    // 5. Try static asset (in case a path fell through), otherwise render custom 404 page
+    // 5. Try static asset (in case a path fell through); for an indexed repo missing this locale, fall back to its original README
     const assetRes = await env.ASSETS.fetch(request);
     if (assetRes.status !== 404) {
       return assetRes;
     }
+
+    if (hasLocalePrefix && segments.length === 3) {
+      const caseMap = await getCaseMap(url.origin, env);
+      const canonical = caseMap[`${segments[1]}/${segments[2]}`.toLowerCase()];
+      if (canonical) {
+        const sourceMap = await getSourceMap(url.origin, env);
+        const sourceLang = sourceMap[canonical];
+        if (sourceLang && sourceLang !== first) {
+          const dest = new URL(`/${sourceLang}/${canonical}`, url.origin);
+          url.searchParams.forEach((v, k) => dest.searchParams.set(k, v));
+          dest.searchParams.set("missing_lang", first);
+          return Response.redirect(dest.toString(), 302);
+        }
+      }
+    }
+
     return serveNotFound(url.origin, env);
   },
 } satisfies ExportedHandler<Env>;

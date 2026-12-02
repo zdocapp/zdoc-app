@@ -5,7 +5,7 @@ import AppHeader from "@/components/AppHeader.astro";
 import MarkdownViewer from "@/components/MarkdownViewer.astro";
 import UvStatsWidget from "@/components/UvStatsWidget.astro";
 import { formatDate, t } from "@/i18n";
-import { getLanguageLocalName, isSupportedLocale, type Locale } from "@/i18n/config";
+import { SUPPORTED_LOCALES, getLanguageLocalName, isSupportedLocale, type Locale } from "@/i18n/config";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { getAllRepos, getRepoDescription, getRepoMarkdown, type RepoRecord } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown/render";
@@ -68,6 +68,11 @@ const keywords = [
 ];
 
 const sourceLangValid = isSupportedLocale(source.lang);
+const fallbackLocale: Locale = sourceLangValid ? (source.lang as Locale) : "en";
+const fallbackNotices: Record<string, string> = {};
+for (const lang of SUPPORTED_LOCALES) {
+  fallbackNotices[lang] = t(lang, "FallbackNotice.message");
+}
 const rawUrl = `/raw/${locale}/${owner}/${repo}.md`;
 const footerTemplate = t(locale, "Footer.message");
 const [footerBeforeRepo, footerAfterRepo = ""] = footerTemplate.split("<repolink></repolink>");
@@ -83,7 +88,13 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
   alternatePathWithoutLocale={`/${owner}/${repo}`}
   availableAlternateLocales={allRenderableLangs}
 >
-  <AppHeader locale={locale} repoName={`${owner}/${repo}`} pathSuffix={`/${owner}/${repo}`} />
+  <AppHeader
+    locale={locale}
+    repoName={`${owner}/${repo}`}
+    pathSuffix={`/${owner}/${repo}`}
+    availableLocales={allRenderableLangs}
+    fallbackLocale={fallbackLocale}
+  />
 
   <main class="bg-main mx-auto flex max-w-7xl justify-between pb-8 md:px-8 md:py-8">
     <section class="w-full max-w-[896px]">
@@ -225,6 +236,101 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
               .catch(() => {
                 // Silent fallback: keep default daily auto-sync text
               });
+          })();
+        </script>
+
+        <!-- Missing Translation Fallback Notice (shown only when redirected via ?missing_lang=xx) -->
+        <div
+          data-missing-lang-banner
+          data-current-locale={locale}
+          data-messages={JSON.stringify(fallbackNotices)}
+          role="status"
+          class="border-border bg-surface/70 text-text-secondary mt-4 hidden items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 text-xs sm:text-sm"
+        >
+          <div class="flex items-center gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="shrink-0 text-amber-600 dark:text-amber-400"
+            >
+              <circle cx="12" cy="12" r="10"></circle>
+              <path d="M12 16v-4"></path>
+              <path d="M12 8h.01"></path>
+            </svg>
+            <span data-missing-lang-text></span>
+          </div>
+          <button
+            type="button"
+            data-missing-lang-close
+            aria-label="Dismiss"
+            class="hover:bg-component text-text-secondary hover:text-text-main flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded transition-colors"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <script is:inline>
+          (function () {
+            const banner = document.querySelector("[data-missing-lang-banner]");
+            if (!banner) return;
+
+            const params = new URLSearchParams(window.location.search);
+            const missingLang = (params.get("missing_lang") || "").trim().toLowerCase();
+            const currentLocale = (banner.getAttribute("data-current-locale") || "").trim().toLowerCase();
+            if (!missingLang) return;
+
+            // Clean query parameter from address bar while keeping other params & hash
+            params.delete("missing_lang");
+            const nextQuery = params.toString();
+            const cleanUrl = window.location.pathname + (nextQuery ? "?" + nextQuery : "") + window.location.hash;
+            try {
+              window.history.replaceState(null, "", cleanUrl);
+            } catch {}
+
+            if (missingLang === currentLocale) return;
+
+            let messages = {};
+            try {
+              messages = JSON.parse(banner.getAttribute("data-messages") || "{}");
+            } catch {}
+
+            const text = messages[missingLang];
+            const textEl = banner.querySelector("[data-missing-lang-text]");
+            if (!text || !textEl) return;
+
+            textEl.textContent = text;
+            banner.classList.remove("hidden");
+            banner.classList.add("flex");
+
+            const closeBtn = banner.querySelector("[data-missing-lang-close]");
+            if (closeBtn) {
+              closeBtn.addEventListener("click", () => {
+                banner.classList.add("hidden");
+                banner.classList.remove("flex");
+              });
+            }
           })();
         </script>
 

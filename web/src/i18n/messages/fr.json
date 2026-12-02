@@ -89,5 +89,8 @@
     "metadata": {
       "title": "Dépôts tendance sur GitHub aujourd'hui"
     }
+  },
+  "FallbackNotice": {
+    "message": "Ce dépôt ne dispose pas encore de traduction en français — affichage du README original."
   }
 }

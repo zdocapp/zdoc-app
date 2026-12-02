@@ -194,6 +194,18 @@ export function getRepoCaseMap(): Record<string, string> {
   return map;
 }
 
+export function getRepoSourceLangMap(): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const r of getAllRepos()) {
+    const canonical = `${r.meta.owner}/${r.meta.repo}`;
+    const sourceLang = (SUPPORTED_LOCALES as readonly string[]).includes(r.meta.source.lang)
+      ? r.meta.source.lang
+      : r.allRenderableLangs[0] || "en";
+    map[canonical] = sourceLang;
+  }
+  return map;
+}
+
 export interface TrendingBuilder {
   username: string;
   profile_url: string;

@@ -89,5 +89,8 @@
     "metadata": {
       "title": "Repositórios em alta no GitHub hoje"
     }
+  },
+  "FallbackNotice": {
+    "message": "Este repositório ainda não possui tradução em português — exibindo o README original."
   }
 }

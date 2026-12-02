@@ -89,5 +89,8 @@
     "metadata": {
       "title": "Repositorios en tendencia en GitHub hoy"
     }
+  },
+  "FallbackNotice": {
+    "message": "Este repositorio aún no dispone de traducción al español; se muestra el README original."
   }
 }
