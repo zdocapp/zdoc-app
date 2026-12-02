@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "jiqinga",
+  "repo": "nacos-tpl",
+  "default_branch": "master",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "7aa09f8b28f4384e787e7691be889feb77c95e80",
+    "committed_at": "2025-12-01T01:53:53Z"
+  },
+  "descriptions": {
+    "de": "Nacos-Konfigurationstemplates & Import-CLI 🧰. Tera-Rendering + ${VAR}-kompatibel, Vorlagen aus Verzeichnis/ZIP initialisieren & Beispielvariablen erzeugen 🧩; lokaler↔entfernter Text-Diff (unified/side-by-side) 🔍; paralleles Veröffentlichen, Retries, Dry-Run & Überschreibungssteuerung 🚀; ZIP-Paketierung für den Konsolenimport 📦.",
+    "en": "Nacos configuration templating and import CLI 🧰. Supports Tera rendering + ${VAR} compatibility, initializing templates from directory/zip with example variables 🧩; local↔remote text-level diff (unified/side-by-side) 🔍; concurrent publishing, retries, dry-run & overwrite control 🚀; zip packaging for console import 📦.",
+    "es": "CLI para plantillas e importación de configuraciones Nacos 🧰. Admite renderizado Tera + compatibilidad ${VAR}, inicialización desde directorio/zip con variables de ejemplo 🧩; comparación texto local↔remoto (unificada/lado a lado) 🔍; publicación concurrente, reintentos, dry-run y control de sobrescritura 🚀; empaquetado zip para importar en consola 📦.",
+    "fr": "CLI de modèles et d'importation de configurations Nacos 🧰. Rendu Tera + compatibilité ${VAR}, initialisation depuis répertoire/zip avec variables d'exemple 🧩 ; diff texte local↔distant (unifié/côte à côte) 🔍 ; publication concurrente, reprises, dry-run et contrôle d'écrasement 🚀 ; empaquetage zip pour l'importation en console 📦.",
+    "ja": "Nacos 設定テンプレート化・インポート CLI 🧰。Tera レンダリング + ${VAR} 互換、ディレクトリ／zip からのテンプレート初期化とサンプル変数生成 🧩；ローカル↔リモートテキスト差分（ユニファイド／左右比較）🔍；並列公開、リトライ、ドライラン、上書き制御 🚀；コンソールインポート用 zip パッケージ化 📦。",
+    "ko": "Nacos 설정 템플릿화 및 가져오기 CLI 🧰. Tera 렌더링 + ${VAR} 호환, 디렉터리/zip에서 템플릿 초기화 및 예시 변수 생성 🧩; 로컬↔원격 텍스트 비교(통합/좌우 diff) 🔍; 동시 게시, 재시도, 드라이런 및 덮어쓰기 제어 🚀; 콘솔 가져오기용 zip 패키징 📦.",
+    "pt": "CLI para modelos e importação de configurações Nacos 🧰. Renderização Tera + compatibilidade ${VAR}, inicialização de modelos a partir de diretório/zip com variáveis de exemplo 🧩; diff de texto local↔remoto (unificado/lado a lado) 🔍; publicação concorrente, tentativas, dry-run e controle de sobrescrita 🚀; empacotamento zip para importação no console 📦.",
+    "ru": "CLI для шаблонизации и импорта конфигураций Nacos 🧰. Рендеринг Tera + совместимость с ${VAR}, инициализация шаблонов из каталога/zip и генерация примеров переменных 🧩; текстовое сравнение локальный↔удалённый (unified/side-by-side diff) 🔍; параллельная публикация, повторы, dry-run и контроль перезаписи 🚀; упаковка в zip для импорта в консоль 📦.",
+    "zh": "Nacos 配置模板化与导入 CLI 🧰。支持 Tera 渲染 + 兼容 ${VAR}，从目录/zip 初始化模板并生成示例变量 🧩；本地↔远 端文本级对比，统一/左右 diff 🔍；并发发布、重试、空跑与覆盖控制 🚀；zip 打包便于控制台导入 📦。"
+  },
+  "translations": {
+    "de": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" },
+    "en": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "7aa09f8b28f4384e787e7691be889feb77c95e80", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
