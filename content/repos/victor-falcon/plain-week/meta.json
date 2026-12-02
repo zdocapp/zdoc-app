@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "owner": "victor-falcon",
+  "repo": "plain-week",
+  "default_branch": "main",
+  "stargazers_count": 84,
+  "topics": [
+    "docker",
+    "inertiajs",
+    "laravel",
+    "local-first",
+    "offline-first",
+    "open-source",
+    "planner",
+    "productivity",
+    "pwa",
+    "react",
+    "self-hosted",
+    "selfhosted",
+    "sqlite",
+    "todo",
+    "todo-list",
+    "tweek-alternative",
+    "weekly-planner"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+    "committed_at": "2026-12-01T15:46:47Z"
+  },
+  "descriptions": {
+    "de": "Minimalistischer Open-Source-Wochenplaner mit Aufgabenliste. Kostenlos, MIT-Lizenz, selbst hostbar.",
+    "en": "Minimal open-source weekly planner and to-do list. Free, MIT, self-hostable.",
+    "es": "Planificador semanal y lista de tareas minimalista de código abierto. Gratis, MIT y autoalojable.",
+    "fr": "Agenda hebdomadaire et liste de tâches minimaliste open source. Gratuit, MIT, auto-hébergeable.",
+    "ja": "ミニマルなオープンソースの週間プランナー＆To-Doリスト。無料・MITライセンス・セルフホスト対応。",
+    "ko": "미니멀한 오픈소스 주간 플래너이자 할 일 목록. 무료, MIT 라이선스, 셀프 호스팅 가능.",
+    "pt": "Planejador semanal e lista de tarefas minimalista de código aberto. Gratuito, MIT e auto-hospedável.",
+    "ru": "Минималистичный открытый недельный планировщик и список дел. Бесплатный, под лицензией MIT, для self-hosting.",
+    "zh": "极简开源周计划与待办事项清单。免费、MIT 协议、支持自托管。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    },
+    "es": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    },
+    "fr": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    },
+    "ja": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    },
+    "ko": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    },
+    "pt": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    },
+    "ru": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    },
+    "zh": {
+      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
+      "translated_at": "2026-12-02T12:56:30Z"
+    }
+  }
+}
