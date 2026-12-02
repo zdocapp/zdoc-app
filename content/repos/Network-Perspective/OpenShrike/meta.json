@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "owner": "Network-Perspective",
+  "repo": "OpenShrike",
+  "default_branch": "main",
+  "stargazers_count": 5,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+    "committed_at": "2026-06-23T13:15:12Z"
+  },
+  "descriptions": {
+    "de": "Selbst gehosteter, sicherheitsorientierter agentischer Code-Reviewer und Best-Practice-Auditor.",
+    "en": "Self-hosted, security-first agentic code reviewer and best-practice auditor.",
+    "es": "Revisor de código agéntico y auditor de mejores prácticas autoalojado y centrado en la seguridad.",
+    "fr": "Outil de revue de code agentique et d'audit de bonnes pratiques auto-hébergé et axé sur la sécurité.",
+    "ja": "セルフホスト型・セキュリティ重視のエージェント型コードレビュアーおよびベストプラクティス監査ツール。",
+    "ko": "자체 호스팅 기반의 보안 우선 에이전트형 코드 리뷰어 및 모범 사례 감사 도구입니다.",
+    "pt": "Revisor de código agêntico e auditor de boas práticas auto-hospedado e focado em segurança.",
+    "zh": "自托管、安全优先的智能体代码审查与最佳实践审计工具。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+      "translated_at": "2026-12-02T01:52:00Z"
+    },
+    "es": {
+      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+      "translated_at": "2026-12-02T01:52:00Z"
+    },
+    "fr": {
+      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+      "translated_at": "2026-12-02T01:52:00Z"
+    },
+    "ja": {
+      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+      "translated_at": "2026-12-02T01:52:00Z"
+    },
+    "ko": {
+      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+      "translated_at": "2026-12-02T01:52:00Z"
+    },
+    "pt": {
+      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+      "translated_at": "2026-12-02T01:52:00Z"
+    },
+    "zh": {
+      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
+      "translated_at": "2026-12-02T01:52:00Z"
+    }
+  }
+}
