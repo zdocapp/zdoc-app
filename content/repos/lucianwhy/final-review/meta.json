@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "lucianwhy",
+  "repo": "final-review",
+  "default_branch": "master",
+  "stargazers_count": 116,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+    "committed_at": "2026-11-05T13:21:49Z"
+  },
+  "descriptions": {
+    "de": "Backend für einen Prüfungsvorbereitungs-Agent auf Basis von LangGraph, LangChain und SurrealDB: RAG-Q&A, Probeklausur-Generierung, automatische Bewertung und Schwachstellen-Feedback",
+    "en": "Final-exam review Agent backend built on LangGraph, LangChain, and SurrealDB: RAG Q&A, mock quiz generation, automatic grading, and weak-point feedback",
+    "es": "Backend de agente de repaso para exámenes finales basado en LangGraph, LangChain y SurrealDB: Q&A con RAG, generación de exámenes simulados, evaluación automática y retroalimentación de puntos débiles",
+    "fr": "Backend d'agent de révision pour examens finaux basé sur LangGraph, LangChain et SurrealDB : Q&R RAG, génération d'examens blancs, évaluation automatique et retour sur les points faibles",
+    "ja": "LangGraph、LangChain、SurrealDB をベースにした期末試験対策 Agent バックエンド：RAG Q&A、模擬試験出題、自動採点、弱点フィードバック",
+    "ko": "LangGraph, LangChain, SurrealDB 기반 기말고사 복습 Agent 백엔드: RAG 질의응답, 모의고사 출제, 자동 채점 및 취약점 피드백",
+    "pt": "Backend de agente de revisão para provas finais baseado em LangGraph, LangChain e SurrealDB: Q&A com RAG, geração de simulados, avaliação automática e feedback de pontos fracos",
+    "ru": "Бэкенд агента для подготовки к итоговым экзаменам на базе LangGraph, LangChain и SurrealDB: RAG Q&A, генерация пробных тестов, автоматическая оценка и обратная связь по слабым местам",
+    "zh": "基于 LangGraph、LangChain 和 SurrealDB 的期末复习 Agent 后端：RAG 问答、模拟出题、自动评测与薄弱点反馈"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    },
+    "en": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    },
+    "es": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    },
+    "fr": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    },
+    "ja": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    },
+    "ko": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    },
+    "pt": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    },
+    "ru": {
+      "source_sha": "81bba53f08b90780ea7985fede6bd7abb19e2c08",
+      "translated_at": "2026-12-02T13:10:00Z"
+    }
+  }
+}
