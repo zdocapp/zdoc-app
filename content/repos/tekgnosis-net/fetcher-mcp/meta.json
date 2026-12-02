@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "tekgnosis-net",
+  "repo": "fetcher-mcp",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286",
+    "committed_at": "2026-03-06T18:24:10Z"
+  },
+  "descriptions": {
+    "de": "MCP-Server zum Abrufen von Webseiteninhalten mit dem Headless-Browser Playwright.",
+    "en": "MCP server for fetch web page content using Playwright headless browser.",
+    "es": "Servidor MCP para obtener contenido de páginas web usando el navegador headless Playwright.",
+    "fr": "Serveur MCP pour récupérer le contenu de pages web à l'aide du navigateur headless Playwright.",
+    "ja": "Playwright ヘッドレスブラウザを使用して Web ページコンテンツを取得する MCP サーバー。",
+    "ko": "Playwright 헤드리스 브라우저를 사용하여 웹 페이지 콘텐츠를 가져오는 MCP 서버입니다.",
+    "pt": "Servidor MCP para buscar conteúdo de páginas web usando o navegador headless Playwright.",
+    "ru": "MCP-сервер для получения содержимого веб-страниц с помощью headless-браузера Playwright.",
+    "zh": "基于 Playwright 无头浏览器获取网页内容的 MCP 服务器。"
+  },
+  "translations": {
+    "de": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" },
+    "zh": { "source_sha": "5d360e3e0902375fcf017f57f3fa5237e9c45286", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
