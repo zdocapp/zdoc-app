@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "rootsli",
+  "repo": "claude-quickstart-cn",
+  "default_branch": "main",
+  "stargazers_count": 10,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+    "committed_at": "2026-07-28T11:43:52Z"
+  },
+  "descriptions": {
+    "de": "Chinesisches Einsteiger-Konfigurationskit für Claude mit globalen Claude-Vorlagen, Projektvorlagen und .claude-Vorlagen (Hooks, Rules, Skills usw.), um Claude-Regeln schnell von Grund auf einzurichten.",
+    "en": "Chinese starter configuration kit for Claude, including global Claude templates, project-level templates, and .claude templates (hooks, rules, skills, etc.) to quickly configure Claude rules from scratch.",
+    "es": "Kit de configuración inicial para Claude en chino con plantillas globales, plantillas de proyecto y plantillas .claude (hooks, rules, skills, etc.) para configurar rápidamente las reglas de Claude desde cero.",
+    "fr": "Kit de configuration de démarrage pour Claude en chinois, incluant des modèles globaux, de projet et .claude (hooks, rules, skills, etc.) pour configurer rapidement les règles Claude à partir de zéro.",
+    "ja": "Claude 中国語版スターター設定キット。グローバル設定、プロジェクト設定、.claude テンプレート（hooks、rules、skills など）を含み、ゼロから素早く Claude ルールを設定できます。",
+    "ko": "Claude 중국어판 입문 설정 키트로, 전역 설정 템플릿, 프로젝트 설정 템플릿, .claude 템플릿(hooks, rules, skills 등)을 포함해 프로젝트의 Claude 규칙을 처음부터 빠르게 구성할 수 있습니다.",
+    "pt": "Kit inicial de configuração do Claude em chinês com modelos globais, de projeto e .claude (hooks, rules, skills, etc.) para configurar rapidamente as regras do Claude do zero.",
+    "ru": "Стартовый набор конфигураций Claude на китайском языке с глобальными шаблонами, шаблонами проекта и шаблонами .claude (hooks, rules, skills и др.) для быстрой настройки правил Claude с нуля.",
+    "zh": "Claude 中文版入门配置套件，包含Claude全局配置模板、项目级配置模板、.claude配置模板（hooks、rules、skills等），让你从0开始快速配置项目的Claude规则"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    },
+    "en": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    },
+    "es": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    },
+    "fr": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    },
+    "ja": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    },
+    "ko": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    },
+    "pt": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    },
+    "ru": {
+      "source_sha": "fda5b1a1e3f6b98e344899d107fa5503cda36dd3",
+      "translated_at": "2026-12-02T02:02:00Z"
+    }
+  }
+}
