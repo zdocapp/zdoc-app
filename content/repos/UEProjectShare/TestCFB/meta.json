@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "UEProjectShare",
+  "repo": "TestCFB",
+  "default_branch": "master",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "cf1515c178fab7a9df984bea55a521f976cae030",
+    "committed_at": "2026-01-11T13:33:14Z"
+  },
+  "descriptions": {
+    "de": "ControlFlowsBlueprint-Dokumentation",
+    "en": "ControlFlowsBlueprint Doc",
+    "es": "Documentación de ControlFlowsBlueprint",
+    "fr": "Documentation ControlFlowsBlueprint",
+    "ja": "ControlFlowsBlueprint ドキュメント",
+    "ko": "ControlFlowsBlueprint 문서",
+    "pt": "Documentação do ControlFlowsBlueprint",
+    "ru": "Документация ControlFlowsBlueprint",
+    "zh": "ControlFlowsBlueprint 文档"
+  },
+  "translations": {
+    "de": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" },
+    "en": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "cf1515c178fab7a9df984bea55a521f976cae030", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
