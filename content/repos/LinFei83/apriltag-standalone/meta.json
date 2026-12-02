@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "LinFei83",
+  "repo": "apriltag-standalone",
+  "default_branch": "master",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+    "committed_at": "2025-06-26T06:38:01Z"
+  },
+  "descriptions": {
+    "de": "AprilTag-Erkennungsprojekt mit 1. Kamerakalibrierung und 2. relativer AprilTag-Positionserkennung",
+    "en": "AprilTag detection project including 1. camera calibration and 2. AprilTag relative position detection",
+    "es": "Proyecto de detección de AprilTag que incluye 1. calibración de cámara y 2. detección de posición relativa de AprilTag",
+    "fr": "Projet de détection AprilTag comprenant 1. la calibration de caméra et 2. la détection de position relative AprilTag",
+    "ja": "AprilTag 検出プロジェクト（1. カメラキャリブレーション、2. AprilTag 相対位置検出を含む）",
+    "ko": "1. 카메라 캘리브레이션 및 2. AprilTag 상대 위치 감지를 포함한 AprilTag 감지 프로젝트",
+    "pt": "Projeto de detecção AprilTag contendo 1. calibração de câmera e 2. detecção de posição relativa de AprilTag",
+    "ru": "Проект обнаружения AprilTag, включающий 1. калибровку камеры и 2. определение относительного положения AprilTag",
+    "zh": "apriltag检测工程 包含1.相机标定 2.apriltag相对位置检测"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    },
+    "en": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    },
+    "es": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    },
+    "fr": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    },
+    "ja": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    },
+    "ko": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    },
+    "pt": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    },
+    "ru": {
+      "source_sha": "69aad24c736c8d3b5c0d198fd79049e6552d6d8c",
+      "translated_at": "2026-12-02T01:58:00Z"
+    }
+  }
+}
