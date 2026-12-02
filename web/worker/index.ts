@@ -1,6 +1,13 @@
-import { handleStatsRequest, handleUvRequest, type AnalyticsEnv } from "./analytics";
+import { handleStatsRequest, handleUvRequest } from "./analytics";
+import {
+  handleInternalQueueComplete,
+  handleInternalQueueFetch,
+  handleOnboardStatusRequest,
+  maybeHandleAutoOnboard,
+  type OnboardEnv,
+} from "./onboard";
 
-interface Env extends AnalyticsEnv {
+interface Env extends OnboardEnv {
   ASSETS: Fetcher;
 }
 
@@ -95,6 +102,15 @@ export default {
       }
       if (url.pathname === "/api/stats") {
         return handleStatsRequest(request, url, env, resolveCanonicalRepo);
+      }
+      if (url.pathname === "/api/onboard-status") {
+        return handleOnboardStatusRequest(request, url, env, resolveCanonicalRepo);
+      }
+      if (url.pathname === "/api/internal/onboard-queue") {
+        return handleInternalQueueFetch(request, url, env);
+      }
+      if (url.pathname === "/api/internal/onboard-complete") {
+        return handleInternalQueueComplete(request, env);
       }
       return new Response(JSON.stringify({ error: "Not Found" }), {
         status: 404,
@@ -196,6 +212,11 @@ export default {
           url.searchParams.forEach((v, k) => dest.searchParams.set(k, v));
           dest.searchParams.set("missing_lang", first);
           return Response.redirect(dest.toString(), 302);
+        }
+      } else {
+        const onboardRes = await maybeHandleAutoOnboard(request, url, first, segments[1], segments[2], env, ctx);
+        if (onboardRes) {
+          return onboardRes;
         }
       }
     }

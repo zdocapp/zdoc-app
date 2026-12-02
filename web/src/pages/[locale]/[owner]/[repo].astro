@@ -372,6 +372,11 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             </svg></a
           >{footerMid}<a href={`/${locale}`} class="text-[#4493f8] hover:underline">zdoc</a>{footerAfterZdoc}
         </p>
+        <p class="text-text-secondary text-xs">
+          <a href={`/${locale}/share`} class="hover:text-text-main transition-colors hover:underline">
+            {t(locale, "AddRepo.footerCta")}
+          </a>
+        </p>
       </footer>
     </section>
 

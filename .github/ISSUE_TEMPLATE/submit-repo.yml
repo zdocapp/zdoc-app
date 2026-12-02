@@ -1,0 +1,36 @@
+name: Submit Repository to zdoc.app
+description: Request 9-language auto-synced README translations for a public GitHub repository (especially projects under 100 stars).
+title: "[Add Repo] owner/repo"
+labels: ["repo-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for submitting your repository to **zdoc.app**!
+        - **100+ stars**: Simply embed the links from [zdoc.app/en/share](https://zdoc.app/en/share) in your README and open any language link — our edge verifier will onboard your repo automatically in 2–4 minutes (no Issue needed).
+        - **Under 100 stars**: Embed the links in your README first, then submit this form. Once a maintainer adds the `approved` label, translations will publish automatically.
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository (`owner/repo`)
+      description: Enter the repository slug or full GitHub URL.
+      placeholder: owner/repo
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Pre-submission Checklist
+      options:
+        - label: This is a public, non-fork, non-archived repository with a README under 80 KB.
+          required: true
+        - label: I have already embedded zdoc.app translation links in the official README.md.
+          required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (Optional)
+      description: Any terms/brand names that should stay untranslated, or other notes.
+      placeholder: "Optional: preserve brand terms or additional context"
+    validations:
+      required: false

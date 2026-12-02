@@ -92,5 +92,33 @@
   },
   "FallbackNotice": {
     "message": "このリポジトリにはまだ日本語訳がないため、原文を表示しています。"
+  },
+  "AddRepo": {
+    "navLabel": "リポジトリ追加",
+    "footerCta": "OSSメンテナーですか？30秒で9言語自動同期READMEを導入 →",
+    "title": "リポジトリに9言語READMEを無料で追加",
+    "subtitle": "リポジトリを汚さず、毎日の自動増分同期と言語別のリアルタイム読者統計を提供します。",
+    "inputLabel": "リポジトリ名またはGitHub URL",
+    "inputPlaceholder": "owner/repo または https://github.com/owner/repo",
+    "generateBtn": "生成",
+    "invalidInput": "有効なGitHubリポジトリを入力してください（例: owner/repo）。",
+    "pillar1Title": "ファイル汚染ゼロ",
+    "pillar1Desc": "複数のREADME_xx.mdでリポジトリを肥大化させません。",
+    "pillar2Title": "毎日自動同期",
+    "pillar2Desc": "READMEの変更を検知し、増分で自動更新します。",
+    "pillar3Title": "読者アナリティクス",
+    "pillar3Desc": "9言語ごとのリアルタイムUV・閲覧推移を確認できます。",
+    "step1Title": "1. README.md にコピー＆ペースト",
+    "previewLabel": "プレビュー",
+    "copyBtn": "コピー",
+    "copiedBtn": "コピー済み",
+    "step2Title": "2. 翻訳を有効化",
+    "autoTierTitle": "100★以上 — 自動即時有効化",
+    "autoTierDesc": "READMEへリンクをコミット後、下のボタンを押すと自動検証し2〜4分で9言語を公開します。",
+    "autoTierBtn": "検証して今すぐ有効化",
+    "manualTierTitle": "100★未満 — GitHub Issue申請",
+    "manualTierDesc": "READMEへリンク追加後、事前入力済みのIssueを送信してください。承認後すぐに自動公開されます。",
+    "manualTierBtn": "GitHub Issueで申請",
+    "openGithubRepo": "GitHubで {repo} を開く"
   }
 }

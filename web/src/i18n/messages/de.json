@@ -92,5 +92,33 @@
   },
   "FallbackNotice": {
     "message": "Für dieses Repository ist noch keine deutsche Übersetzung verfügbar — es wird das Original angezeigt."
+  },
+  "AddRepo": {
+    "navLabel": "Repo hinzufügen",
+    "footerCta": "GitHub-Maintainer? In 30 Sek. 9-sprachige README-Links hinzufügen →",
+    "title": "9-sprachiges README für dein Repo",
+    "subtitle": "Kein Datei-Chaos im Repo. Tägliche automatische Synchronisation inkl. mehrsprachiger Leserstatistiken.",
+    "inputLabel": "Repository-Name oder GitHub-URL",
+    "inputPlaceholder": "owner/repo oder https://github.com/owner/repo",
+    "generateBtn": "Generieren",
+    "invalidInput": "Bitte gib ein gültiges GitHub-Repository an (z. B. owner/repo).",
+    "pillar1Title": "Kein Datei-Chaos",
+    "pillar1Desc": "Keine zusätzlichen README_xx.md-Dateien im Repository.",
+    "pillar2Title": "Täglicher Auto-Sync",
+    "pillar2Desc": "Erkennt README-Änderungen und aktualisiert inkrementell.",
+    "pillar3Title": "Leser-Analytik",
+    "pillar3Desc": "Echtzeit-Statistiken nach Sprache über 9 Locales.",
+    "step1Title": "1. In deine README.md kopieren",
+    "previewLabel": "Vorschau",
+    "copyBtn": "Kopieren",
+    "copiedBtn": "Kopiert",
+    "step2Title": "2. Übersetzungen aktivieren",
+    "autoTierTitle": "Ab 100★ — Sofortige Auto-Aktivierung",
+    "autoTierDesc": "Nachdem die Links im README committet sind, unten klicken. Nach Verifizierung gehen alle 9 Sprachen in ca. 2–4 Min. online.",
+    "autoTierBtn": "Prüfen & jetzt aktivieren",
+    "manualTierTitle": "Unter 100★ — Kurze Prüfung via Issue",
+    "manualTierDesc": "Füge die Links ins README ein und reiche ein vorausgefülltes GitHub-Issue ein.",
+    "manualTierBtn": "Per GitHub Issue einreichen",
+    "openGithubRepo": "{repo} auf GitHub öffnen"
   }
 }

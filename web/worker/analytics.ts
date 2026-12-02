@@ -7,7 +7,7 @@ const ONLINE_WINDOW_SECONDS = 300; // 5 minutes
 const DEDUP_RETENTION_DAYS = 2;
 const DEFAULT_SALT = "zdoc-uv-v1";
 
-const BOT_UA_RE =
+export const BOT_UA_RE =
   /bot|crawler|spider|slurp|bingpreview|lighthouse|headless|phantom|puppeteer|playwright|curl|wget|python-requests|go-http-client|axios|node-fetch|facebookexternalhit|twitterbot|slackbot|discordbot|whatsapp|telegrambot|bytespider|gptbot|claudebot|anthropic-ai|ccbot|semrush|ahrefs|mj12bot|dotbot/i;
 
 function jsonResponse(data: unknown, status = 200): Response {

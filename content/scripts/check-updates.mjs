@@ -132,6 +132,10 @@ function getExpectedTargetLangs(entry, supportedLangs, sourceLang) {
   return base.filter((l) => l !== sourceLang).sort();
 }
 
+function readmeHasZdocLink(readmeRaw) {
+  return /https?:\/\/(?:www\.)?(?:zdoc\.app|readme-i18n\.com)\//i.test(String(readmeRaw || ""));
+}
+
 function extractCanonicalSlugFromReadme(readmeInfo) {
   const apiUrl = typeof readmeInfo?.url === "string" ? readmeInfo.url : "";
   const apiMatch = apiUrl.match(/^https:\/\/api\.github\.com\/repos\/([^/]+)\/([^/]+)\/contents\//);
@@ -388,6 +392,8 @@ async function processRepo(entry, supportedLangs, syncSource, pendingRenames) {
     }
 
     const finalSlug = `${finalOwner}/${finalRepo}`;
+    const hasZdocLinkLive = readmeHasZdocLink(readmeRaw);
+    const linkLost = Boolean(entry.has_zdoc_link && !hasZdocLinkLive);
     const result = {
       repo: synced && isRenamed ? finalSlug : oldSlug,
       status,
@@ -397,6 +403,8 @@ async function processRepo(entry, supportedLangs, syncSource, pendingRenames) {
       remote_sha: remoteSha,
       missing_langs: missingLangs,
       stale_langs: staleLangs,
+      has_zdoc_link_live: hasZdocLinkLive,
+      link_lost: linkLost,
       synced,
     };
     if (isRenamed) {
@@ -479,6 +487,9 @@ async function main() {
   );
 
   for (const r of results) {
+    if (r.link_lost) {
+      console.log(`[LINK_LOST]  ${r.repo} -> upstream README no longer contains a zdoc.app/readme-i18n.com link`);
+    }
     if (r.status === "UP_TO_DATE") continue;
     if (r.status === "ERROR") {
       console.log(`[ERROR]      ${r.repo} -> ${r.error}`);

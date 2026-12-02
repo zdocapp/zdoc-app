@@ -277,6 +277,7 @@ function appendStepSummary(report) {
   const summaryFile = process.env.GITHUB_STEP_SUMMARY;
   if (!summaryFile) return;
   const deferred = report.deferred || [];
+  const linkLost = report.link_lost || [];
   const lines = [
     "## zdoc Daily Agent Sync Summary",
     "",
@@ -284,6 +285,7 @@ function appendStepSummary(report) {
     `- **Updated**: ${report.updated.length}`,
     `- **Deferred**: ${deferred.length}`,
     `- **Skipped**: ${report.skipped.length}`,
+    `- **Link Lost**: ${linkLost.length}`,
     `- **Failed**: ${report.failed.length}`,
     "",
   ];
@@ -298,6 +300,13 @@ function appendStepSummary(report) {
     lines.push("### Deferred (Next Slot)", "| Repo | Reason |", "| --- | --- |");
     for (const d of deferred) {
       lines.push(`| \`${d.repo}\` | ${d.reason} |`);
+    }
+    lines.push("");
+  }
+  if (linkLost.length > 0) {
+    lines.push("### Partner Link Lost", "| Repo | Reason |", "| --- | --- |");
+    for (const l of linkLost) {
+      lines.push(`| \`${l.repo}\` | ${l.reason} |`);
     }
     lines.push("");
   }
@@ -328,6 +337,7 @@ function main() {
     updated: [],
     deferred: [],
     skipped: [],
+    link_lost: [],
     failed: [],
   };
 
@@ -355,6 +365,12 @@ function main() {
   for (const item of results) {
     if (item.status === "ERROR") {
       report.failed.push({ repo: item.repo, reason: `check-updates error: ${item.error}` });
+    }
+    if (item.link_lost) {
+      report.link_lost.push({
+        repo: item.repo,
+        reason: "Upstream README no longer contains a zdoc.app / readme-i18n.com link",
+      });
     }
   }
 

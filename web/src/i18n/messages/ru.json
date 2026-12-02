@@ -92,5 +92,33 @@
   },
   "FallbackNotice": {
     "message": "Для этого репозитория пока нет перевода на русский язык — показан оригинальный README."
+  },
+  "AddRepo": {
+    "navLabel": "Добавить репо",
+    "footerCta": "Ведёте проект на GitHub? Подключите README на 9 языках за 30 сек →",
+    "title": "README на 9 языках для вашего репозитория",
+    "subtitle": "Без лишних файлов в репо. Ежедневная автосинхронизация и статистика читателей по языкам.",
+    "inputLabel": "Репозиторий или ссылка GitHub",
+    "inputPlaceholder": "owner/repo или https://github.com/owner/repo",
+    "generateBtn": "Создать",
+    "invalidInput": "Введите корректный репозиторий GitHub (например, owner/repo).",
+    "pillar1Title": "Без лишних файлов",
+    "pillar1Desc": "Не нужно хранить десятки README_xx.md в репозитории.",
+    "pillar2Title": "Ежедневная автосинхронизация",
+    "pillar2Desc": "Инкрементальное обновление переводов при изменении README.",
+    "pillar3Title": "Аналитика читателей",
+    "pillar3Desc": "Статистика посещений по 9 языкам в реальном времени.",
+    "step1Title": "1. Скопируйте и вставьте в README.md",
+    "previewLabel": "Предпросмотр",
+    "copyBtn": "Копировать",
+    "copiedBtn": "Скопировано",
+    "step2Title": "2. Активируйте переводы",
+    "autoTierTitle": "От 100★ — Мгновенная автоактивация",
+    "autoTierDesc": "После добавления ссылок в README нажмите кнопку ниже — мы проверим ссылку и опубликуем все 9 языков за 2–4 минуты.",
+    "autoTierBtn": "Проверить и активировать",
+    "manualTierTitle": "До 100★ — Быстрая заявка через Issue",
+    "manualTierDesc": "Добавьте ссылки в README и отправьте предзаполненный Issue в наш публичный репозиторий.",
+    "manualTierBtn": "Отправить GitHub Issue",
+    "openGithubRepo": "Открыть {repo} на GitHub"
   }
 }

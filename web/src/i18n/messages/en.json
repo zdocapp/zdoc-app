@@ -100,5 +100,33 @@
   },
   "FallbackNotice": {
     "message": "This repository does not have an English translation yet — showing the original README."
+  },
+  "AddRepo": {
+    "navLabel": "Add Repo",
+    "footerCta": "Maintain a GitHub repo? Add auto-synced 9-language README links in 30s →",
+    "title": "Add 9-Language README to Your Repo",
+    "subtitle": "Zero repository clutter. Auto-synced daily with upstream commits, plus live per-language reader analytics.",
+    "inputLabel": "Repository slug or GitHub URL",
+    "inputPlaceholder": "owner/repo or https://github.com/owner/repo",
+    "generateBtn": "Generate",
+    "invalidInput": "Please enter a valid GitHub repository (e.g. owner/repo or https://github.com/owner/repo).",
+    "pillar1Title": "Zero File Clutter",
+    "pillar1Desc": "No README_xx.md files polluting your repo or git history.",
+    "pillar2Title": "Daily Auto-Sync",
+    "pillar2Desc": "Incremental AI sync tracks your upstream README automatically.",
+    "pillar3Title": "Reader Analytics",
+    "pillar3Desc": "Track real-time multi-language readers across 9 locales.",
+    "step1Title": "1. Copy & paste into your README.md",
+    "previewLabel": "Preview",
+    "copyBtn": "Copy",
+    "copiedBtn": "Copied",
+    "step2Title": "2. Activate your translations",
+    "autoTierTitle": "100+ Stars — Instant Auto-Activation",
+    "autoTierDesc": "After committing the links to your README, click below. Our edge verifier detects your link and publishes all 9 languages in ~2–4 minutes.",
+    "autoTierBtn": "Verify & Activate Now",
+    "manualTierTitle": "Under 100 Stars — Quick GitHub Review",
+    "manualTierDesc": "After adding the links to your README, submit a pre-filled request on our public repo. Once approved, translations publish automatically.",
+    "manualTierBtn": "Submit via GitHub Issue",
+    "openGithubRepo": "Open {repo} on GitHub"
   }
 }

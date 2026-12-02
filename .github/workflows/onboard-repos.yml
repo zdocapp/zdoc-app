@@ -1,0 +1,193 @@
+name: Auto Onboard Linked Repositories
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: "Optional specific owner/repo to onboard directly; leave empty to drain edge D1 queue"
+        required: false
+        default: ""
+      limit:
+        description: "Max queued repos to process from edge D1 queue per run (1-10)"
+        required: false
+        default: "5"
+      model:
+        description: "Optional Gemini model override"
+        required: false
+        default: ""
+  issues:
+    types: [labeled]
+
+concurrency:
+  group: zdoc-onboard-repos
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  onboard:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && github.event.label.name == 'approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Resolve target mode and repository
+        id: target
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_REPO: ${{ inputs.repo }}
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          if [ "$EVENT_NAME" = "issues" ]; then
+            SLUG=$(node -e '
+              const text = `${process.env.ISSUE_TITLE || ""}\n${process.env.ISSUE_BODY || ""}`;
+              const urlMatch = text.match(/https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/i);
+              if (urlMatch) {
+                console.log(`${urlMatch[1]}/${urlMatch[2].replace(/\.git$/, "")}`);
+                process.exit(0);
+              }
+              const lines = text.split(/\r?\n/).map(l => l.trim());
+              for (const line of lines) {
+                const cleaned = line.replace(/^\[Add Repo\]\s*/i, "").trim();
+                if (/^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?\/[A-Za-z0-9._-]{1,100}$/.test(cleaned) && cleaned.toLowerCase() !== "owner/repo") {
+                  console.log(cleaned);
+                  process.exit(0);
+                }
+              }
+            ')
+            if [ -z "$SLUG" ]; then
+              echo "Could not extract a valid owner/repo slug from issue."
+              exit 1
+            fi
+            echo "mode=issue" >> "$GITHUB_OUTPUT"
+            echo "repo=$SLUG" >> "$GITHUB_OUTPUT"
+          elif [ -n "$INPUT_REPO" ]; then
+            echo "mode=explicit" >> "$GITHUB_OUTPUT"
+            echo "repo=$INPUT_REPO" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=queue" >> "$GITHUB_OUTPUT"
+            echo "repo=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Gemini CLI
+        run: npm install -g @google/gemini-cli
+
+      - name: Configure Git identity
+        run: |
+          git config user.name "neo"
+          git config user.email "neo.dowithless@gmail.com"
+
+      - name: Run repository onboarding
+        id: onboard
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          ONBOARD_API_SECRET: ${{ secrets.ONBOARD_API_SECRET }}
+          TARGET_MODE: ${{ steps.target.outputs.mode }}
+          TARGET_REPO: ${{ steps.target.outputs.repo }}
+          INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_MODEL: ${{ inputs.model }}
+        run: |
+          BEFORE=$(git rev-parse HEAD)
+          ARGS=("content/scripts/onboard-repos.mjs" "--report" ".tmp/onboard-report.json")
+          if [ "$TARGET_MODE" = "queue" ]; then
+            ARGS+=("--from-queue")
+            if [ -n "$INPUT_LIMIT" ]; then
+              ARGS+=("--limit" "$INPUT_LIMIT")
+            fi
+          else
+            ARGS+=("--repo" "$TARGET_REPO")
+          fi
+          if [ -n "$INPUT_MODEL" ]; then
+            ARGS+=("--model" "$INPUT_MODEL")
+          fi
+          node "${ARGS[@]}"
+          AFTER=$(git rev-parse HEAD)
+          if [ "$BEFORE" != "$AFTER" ]; then
+            echo "should_push=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_push=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Full content strict validation gate
+        if: steps.onboard.outputs.should_push == 'true'
+        run: npm run content:validate:strict
+
+      - name: Setup pnpm
+        if: steps.onboard.outputs.should_push == 'true'
+        uses: pnpm/action-setup@v6
+        with:
+          version: 9
+
+      - name: Verify full Astro SSG web build
+        if: steps.onboard.outputs.should_push == 'true'
+        run: |
+          pnpm --dir web install --frozen-lockfile
+          pnpm --dir web build
+
+      - name: Push verified commits to main
+        if: steps.onboard.outputs.should_push == 'true'
+        run: |
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Comment and close approved Issue
+        if: always() && github.event_name == 'issues'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require("node:fs");
+            const hasReport = fs.existsSync(".tmp/onboard-report.json");
+            const report = hasReport
+              ? JSON.parse(fs.readFileSync(".tmp/onboard-report.json", "utf8"))
+              : { onboarded: [], already_indexed: [], failed: [] };
+
+            const done = report.onboarded[0] || report.already_indexed[0];
+            if (done) {
+              const slug = done.repo;
+              const body = [
+                `🎉 **${slug}** is now live on **zdoc.app** (deployment completes within ~1–2 minutes)!`,
+                "",
+                `- English: https://zdoc.app/en/${slug}`,
+                `- 简体中文: https://zdoc.app/zh/${slug}`,
+                `- 日本語: https://zdoc.app/ja/${slug}`,
+                `- 한국어: https://zdoc.app/ko/${slug}`,
+                `- Badge snippet & all 9 languages: https://zdoc.app/en/share?url=${encodeURIComponent(`https://github.com/${slug}`)}`,
+                "",
+                "Translations will automatically stay in sync with your upstream README every day.",
+              ].join("\n");
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body,
+              });
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                state: "closed",
+              });
+            } else {
+              const reason = report.failed[0]?.reason || "Onboarding workflow failed; please check the Actions log.";
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: context.issue.number,
+                body: `⚠️ Automatic onboarding could not complete for this repository:\n\n> ${reason}\n\nWorkflow run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
+              });
+            }

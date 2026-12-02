@@ -85,6 +85,7 @@ jobs:
           COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0)+(s.RENAMED||0));' "$OUT")
           TRANSLATE_COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0));' "$OUT")
           ERRS=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.summary||{}).ERROR||0);' "$OUT")
+          LINK_LOST=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.results||[]).filter(r=>r.link_lost).length);' "$OUT")
           TODAY_TRENDING=$(node -e 'const d = new Date(Date.now() + 8*3600*1000).toISOString().slice(0,10); const [y,m] = d.split("-"); console.log(`content/trending/${y}/${m}/${d}.json`);')
           RUN_TRENDING="true"
           if [ "$INPUT_SKIP_TRENDING" = "true" ] || [ -n "$INPUT_REPO" ]; then
@@ -96,8 +97,9 @@ jobs:
           echo "actionable=$COUNT" >> "$GITHUB_OUTPUT"
           echo "translate_count=$TRANSLATE_COUNT" >> "$GITHUB_OUTPUT"
           echo "errors=$ERRS" >> "$GITHUB_OUTPUT"
+          echo "link_lost=$LINK_LOST" >> "$GITHUB_OUTPUT"
           echo "run_trending=$RUN_TRENDING" >> "$GITHUB_OUTPUT"
-          echo "Found $COUNT actionable repo(s) ($TRANSLATE_COUNT need translation), $ERRS check error(s), run_trending=$RUN_TRENDING."
+          echo "Found $COUNT actionable repo(s) ($TRANSLATE_COUNT need translation), $ERRS check error(s), $LINK_LOST link-lost warning(s), run_trending=$RUN_TRENDING."
 
       - name: Install Gemini CLI
         if: (steps.precheck.outputs.translate_count != '0' || steps.precheck.outputs.run_trending == 'true') && inputs.dry_run != true
@@ -140,7 +142,7 @@ jobs:
 
       - name: Run daily README Agent sync
         id: sync
-        if: steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.errors != '0'
+        if: steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.errors != '0' || steps.precheck.outputs.link_lost != '0'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -180,7 +182,7 @@ jobs:
           fi
           node "${ARGS[@]}"
           UPDATED=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log(r.updated.length);')
-          ATTENTION=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log(r.failed.length + (r.dry_run ? 0 : r.skipped.length));')
+          ATTENTION=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log(r.failed.length + (r.dry_run ? 0 : r.skipped.length + (r.link_lost || []).length));')
           echo "updated=$UPDATED" >> "$GITHUB_OUTPUT"
           echo "attention=$ATTENTION" >> "$GITHUB_OUTPUT"
 
@@ -227,8 +229,9 @@ jobs:
             const hasReport = fs.existsSync(".tmp/daily-sync-report.json");
             const report = hasReport
               ? JSON.parse(fs.readFileSync(".tmp/daily-sync-report.json", "utf8"))
-              : { updated: [], deferred: [], skipped: [], failed: [] };
+              : { updated: [], deferred: [], skipped: [], link_lost: [], failed: [] };
             const deferred = report.deferred || [];
+            const linkLost = report.link_lost || [];
             const trendingFailed = "${{ steps.trending.outputs.failed }}" === "true";
 
             const lines = [
@@ -237,12 +240,20 @@ jobs:
               `- READMEs updated & pushed: **${report.updated.length}**`,
               `- READMEs deferred (next slot): **${deferred.length}**`,
               `- READMEs skipped: **${report.skipped.length}**`,
+              `- Partner links lost: **${linkLost.length}**`,
               `- READMEs failed: **${report.failed.length}**`,
               `- GitHub Trending sync: **${trendingFailed ? "FAILED" : "OK"}**`,
               "",
             ];
             if (trendingFailed) {
               lines.push("### Trending Sync Failed", "", "- Daily `content/trending/YYYY/MM/YYYY-MM-DD.json` update failed (previous snapshots preserved).", "");
+            }
+            if (linkLost.length > 0) {
+              lines.push("### Partner Link Lost (Check Upstream README)", "");
+              for (const l of linkLost) {
+                lines.push(`- \`${l.repo}\`: ${l.reason}`);
+              }
+              lines.push("");
             }
             if (report.failed.length > 0) {
               lines.push("### Failed READMEs (recommend Doubao / manual fallback)", "");
@@ -263,6 +274,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `[Daily Sync] ${date} — ${report.failed.length} failed, ${report.skipped.length} skipped${trendingFailed ? ", trending failed" : ""}`,
+              title: `[Daily Sync] ${date} — ${report.failed.length} failed, ${report.skipped.length} skipped${linkLost.length > 0 ? `, ${linkLost.length} link lost` : ""}${trendingFailed ? ", trending failed" : ""}`,
               body: lines.join("\n"),
             });

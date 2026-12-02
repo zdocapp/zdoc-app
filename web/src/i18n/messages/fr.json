@@ -92,5 +92,33 @@
   },
   "FallbackNotice": {
     "message": "Ce dépôt ne dispose pas encore de traduction en français — affichage du README original."
+  },
+  "AddRepo": {
+    "navLabel": "Ajouter un dépôt",
+    "footerCta": "Mainteneur GitHub ? Ajoutez un README en 9 langues en 30s →",
+    "title": "Ajoutez un README en 9 langues à votre dépôt",
+    "subtitle": "Zéro fichier superflu. Synchronisation quotidienne automatique et statistiques de lecture par langue.",
+    "inputLabel": "Dépôt ou URL GitHub",
+    "inputPlaceholder": "owner/repo ou https://github.com/owner/repo",
+    "generateBtn": "Générer",
+    "invalidInput": "Veuillez saisir un dépôt GitHub valide (ex. owner/repo).",
+    "pillar1Title": "Zéro encombrement",
+    "pillar1Desc": "Aucun fichier README_xx.md supplémentaire dans votre dépôt.",
+    "pillar2Title": "Sync auto quotidienne",
+    "pillar2Desc": "Mise à jour incrémentale automatique à chaque commit README.",
+    "pillar3Title": "Statistiques lecteurs",
+    "pillar3Desc": "Suivez l'audience en temps réel dans les 9 langues.",
+    "step1Title": "1. Copier-coller dans votre README.md",
+    "previewLabel": "Aperçu",
+    "copyBtn": "Copier",
+    "copiedBtn": "Copié",
+    "step2Title": "2. Activer vos traductions",
+    "autoTierTitle": "100★ et plus — Activation automatique",
+    "autoTierDesc": "Après avoir ajouté les liens dans votre README, cliquez ci-dessous. Mise en ligne automatique en 2 à 4 minutes.",
+    "autoTierBtn": "Vérifier et activer",
+    "manualTierTitle": "Moins de 100★ — Validation rapide via Issue",
+    "manualTierDesc": "Ajoutez les liens à votre README puis ouvrez une Issue pré-remplie sur notre dépôt public.",
+    "manualTierBtn": "Soumettre via GitHub Issue",
+    "openGithubRepo": "Ouvrir {repo} sur GitHub"
   }
 }

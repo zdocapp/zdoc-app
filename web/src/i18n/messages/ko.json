@@ -92,5 +92,33 @@
   },
   "FallbackNotice": {
     "message": "이 저장소는 아직 한국어 번역을 지원하지 않아 원문을 표시합니다."
+  },
+  "AddRepo": {
+    "navLabel": "저장소 추가",
+    "footerCta": "GitHub 저장소 관리자이신가요? 30초 만에 9개 언어 자동 동기화 README 추가 →",
+    "title": "저장소에 9개 언어 README 무료 추가",
+    "subtitle": "저장소 파일 오염 없이 매일 자동 증분 동기화되며 언어별 실시간 독자 통계를 제공합니다.",
+    "inputLabel": "저장소 이름 또는 GitHub URL",
+    "inputPlaceholder": "owner/repo 또는 https://github.com/owner/repo",
+    "generateBtn": "생성",
+    "invalidInput": "올바른 GitHub 저장소를 입력하세요 (예: owner/repo).",
+    "pillar1Title": "파일 오염 제로",
+    "pillar1Desc": "저장소에 여러 README_xx.md 파일을 쌓을 필요가 없습니다.",
+    "pillar2Title": "매일 자동 동기화",
+    "pillar2Desc": "원본 README 변경 시 백그라운드에서 자동 증분 번역됩니다.",
+    "pillar3Title": "실시간 독자 통계",
+    "pillar3Desc": "9개 언어별 방문자 추이를 한눈에 확인할 수 있습니다.",
+    "step1Title": "1. README.md에 복사하여 붙여넣기",
+    "previewLabel": "미리보기",
+    "copyBtn": "복사",
+    "copiedBtn": "복사됨",
+    "step2Title": "2. 번역 활성화",
+    "autoTierTitle": "100★ 이상 — 즉시 자동 활성화",
+    "autoTierDesc": "README에 링크를 커밋한 뒤 아래 버튼을 누르면 링크를 확인하고 2~4분 내에 9개 언어를 자동 배포합니다.",
+    "autoTierBtn": "확인 및 즉시 활성화",
+    "manualTierTitle": "100★ 미만 — GitHub Issue 빠른 신청",
+    "manualTierDesc": "README에 링크를 추가한 뒤 아래 버튼으로 미리 채워진 Issue를 제출해 주세요. 승인 즉시 자동 배포됩니다.",
+    "manualTierBtn": "GitHub Issue로 신청",
+    "openGithubRepo": "GitHub에서 {repo} 열기"
   }
 }

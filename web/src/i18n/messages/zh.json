@@ -5,12 +5,10 @@
     "docTranslation": "中文文档",
     "manualTranslationDisabled": "手动触发翻译已临时关闭，请等待重新开放。"
   },
-
   "metadata": {
     "title": "zdoc | 一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。",
     "description": "一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。"
   },
-
   "IndexPage": {
     "What is zdoc": "什么是 zdoc？",
     "A free tool to translate GitHub READMEs into multiple languages and keep them up to date": "一个免费的工具，可将 GitHub 的 README 翻译成多种语言，并保持同步。",
@@ -101,5 +99,33 @@
   },
   "FallbackNotice": {
     "message": "当前仓库暂未接入中文译文，已为你展示原文。"
+  },
+  "AddRepo": {
+    "navLabel": "接入仓库",
+    "footerCta": "开源项目维护者？30 秒为你的仓库免费接入 9 语种自动同步 README →",
+    "title": "为你的仓库免费接入 9 语种 README",
+    "subtitle": "零仓库文件污染，每日自动增量同步上游提交，并附带各语种实时读者统计看板。",
+    "inputLabel": "输入仓库名或 GitHub 链接",
+    "inputPlaceholder": "owner/repo 或 https://github.com/owner/repo",
+    "generateBtn": "生成代码",
+    "invalidInput": "请输入有效的 GitHub 仓库（如 owner/repo 或 https://github.com/owner/repo）。",
+    "pillar1Title": "零文件污染",
+    "pillar1Desc": "无需往仓库塞入 8 个难维护的 README_xx.md 文件。",
+    "pillar2Title": "每日自动增量同步",
+    "pillar2Desc": "上游 README 更新后后台自动精准增量翻译，永不过时。",
+    "pillar3Title": "多语言读者统计",
+    "pillar3Desc": "免费查看中文、日文、英文等 9 语种实时 UV 与阅读趋势。",
+    "step1Title": "1. 复制并粘贴到你的 README.md 顶部",
+    "previewLabel": "展示预览",
+    "copyBtn": "复制代码",
+    "copiedBtn": "已复制",
+    "step2Title": "2. 激活上线（两种通道）",
+    "autoTierTitle": "100★ 及以上 — 贴链即全自动秒收",
+    "autoTierDesc": "将上方链接提交到你的 README.md 后点击下方按钮，系统自动核验链接并在 2–4 分钟内生成 9 语种译文上线。",
+    "autoTierBtn": "立即检测并自动激活",
+    "manualTierTitle": "100★ 以下 — 公开仓库一键申请",
+    "manualTierDesc": "在 README 中贴上链接后，点击下方按钮在公开仓库提交预填好的 Issue，审核打标后即自动翻译上线。",
+    "manualTierBtn": "一键提交 GitHub Issue",
+    "openGithubRepo": "前往 GitHub 编辑 {repo}"
   }
 }

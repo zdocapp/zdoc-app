@@ -12,17 +12,24 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
   <main class="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
     <h1 class="text-text-main text-3xl font-bold" data-404-title>Repository Not Indexed Yet</h1>
-    <p class="text-text-secondary mt-4 text-base" data-404-desc>
+    <p class="text-text-secondary mt-4 text-base leading-relaxed" data-404-desc>
       The page or repository you are looking for is not currently indexed on zdoc.app.
     </p>
 
     <div class="mt-8 flex flex-wrap justify-center gap-3">
       <a
+        data-404-add
+        href="/en/share"
+        class="hidden rounded-md bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+      >
+        Add This Repo to zdoc (Free)
+      </a>
+      <a
         data-404-github
         href="https://github.com"
         target="_blank"
         rel="noopener noreferrer"
-        class="hidden rounded-md bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+        class="border-border hover:bg-component text-text-main hidden rounded-md border px-5 py-2.5 text-sm font-medium transition-colors"
       >
         View on GitHub
       </a>
@@ -57,6 +64,7 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 
       const homeLink = document.querySelector("[data-404-home]");
       const ghLink = document.querySelector("[data-404-github]");
+      const addLink = document.querySelector("[data-404-add]");
       const titleEl = document.querySelector("[data-404-title]");
       const descEl = document.querySelector("[data-404-desc]");
 
@@ -67,18 +75,26 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         if (descEl) {
           descEl.textContent =
             owner && repo
-              ? `zdoc 暂未收录 ${owner}/${repo} 的多语言译文，你可以直接前往 GitHub 查看原仓库 README。`
+              ? `zdoc 暂未收录 ${owner}/${repo} 的多语言译文。如果你是维护者，可在 README 中添加 zdoc 链接实现免费自动同步，或前往 GitHub 查看原文。`
               : "你访问的页面不存在或暂未收录。";
         }
         if (homeLink) homeLink.textContent = "返回首页";
         if (ghLink) ghLink.textContent = "前往 GitHub 查看原文";
+        if (addLink) addLink.textContent = "免费接入该仓库";
       } else if (owner && repo && descEl) {
-        descEl.textContent = `zdoc.app has not indexed ${owner}/${repo} yet. You can read the original README directly on GitHub.`;
+        descEl.textContent = `zdoc.app has not indexed ${owner}/${repo} yet. Are you the maintainer? Embed zdoc links in your README to enable free 9-language auto-sync.`;
       }
 
-      if (owner && repo && ghLink) {
-        ghLink.setAttribute("href", `https://github.com/${owner}/${repo}`);
-        ghLink.classList.remove("hidden");
+      if (owner && repo) {
+        const ghUrl = `https://github.com/${owner}/${repo}`;
+        if (addLink) {
+          addLink.setAttribute("href", `/${locale}/share?url=${encodeURIComponent(ghUrl)}`);
+          addLink.classList.remove("hidden");
+        }
+        if (ghLink) {
+          ghLink.setAttribute("href", ghUrl);
+          ghLink.classList.remove("hidden");
+        }
       }
     })();
   </script>

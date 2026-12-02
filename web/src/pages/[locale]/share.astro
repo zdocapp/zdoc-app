@@ -12,141 +12,185 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const languagesJson = JSON.stringify(LANGUAGES.map((l) => ({ code: l.code, localName: l.localName })));
-const tipTemplate = t(locale, "SharePageClient.tip");
-const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
 ---
 
 <BaseLayout
   locale={locale}
-  title={`${t(locale, "SharePageClient.Add Translations to Your README")} | zdoc.app`}
-  description={t(locale, "SharePageClient.Once embedded, translations will auto-update when your README changes")}
+  title={`${t(locale, "AddRepo.title")} | zdoc.app`}
+  description={t(locale, "AddRepo.subtitle")}
   canonicalPath={`/${locale}/share`}
   alternatePathWithoutLocale="/share"
 >
   <AppHeader locale={locale} pathSuffix="/share" />
 
-  <main class="container-wrapper" data-share-root data-languages={languagesJson}>
-    <div class="mx-auto flex w-full max-w-4xl flex-col items-center px-4 py-8">
-      <h1 class="text-text-main mb-4 text-3xl font-light">{t(locale, "SharePageClient.Add Translations to Your README")}</h1>
-      <p class="text-text-secondary mb-6 text-center text-base">
-        {t(locale, "SharePageClient.Once embedded, translations will auto-update when your README changes")}
-      </p>
+  <main
+    class="container-wrapper"
+    data-add-repo-root
+    data-locale={locale}
+    data-languages={languagesJson}
+    data-open-repo-template={t(locale, "AddRepo.openGithubRepo")}
+    data-copy-label={t(locale, "AddRepo.copyBtn")}
+    data-copied-label={t(locale, "AddRepo.copiedBtn")}
+  >
+    <div class="mx-auto flex w-full max-w-4xl flex-col px-4 py-10 md:py-14">
+      <!-- Hero -->
+      <div class="text-center">
+        <h1 class="text-text-main text-2xl font-semibold tracking-tight md:text-4xl">
+          {t(locale, "AddRepo.title")}
+        </h1>
+        <p class="text-text-secondary mx-auto mt-3 max-w-2xl text-sm leading-relaxed md:text-base">
+          {t(locale, "AddRepo.subtitle")}
+        </p>
+      </div>
 
-      <div class="mb-8 w-full">
-        <div class="text-text-secondary mb-2 block text-sm">
-          {t(locale, "SharePageClient.Enter a GitHub repository URL or zdoc link")}
+      <!-- 3 Core Value Pillars -->
+      <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="border-border bg-surface/60 rounded-xl border p-4">
+          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar1Title")}</h2>
+          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar1Desc")}</p>
         </div>
-        <div class="flex gap-3">
-          <div class="relative flex-grow">
-            <div class="pointer-events-none absolute inset-y-0 left-3 flex items-center">
-              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256" class="text-secondary-gray">
-                <path
-                  d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"
-                ></path>
-              </svg>
-            </div>
-            <input
-              type="text"
-              data-share-input
-              placeholder="https://github.com/owner/repo or https://zdoc.app/owner/repo"
-              class="border-border bg-surface text-text-main h-[62px] w-full rounded-xl border px-4 py-3 !pl-10 pr-4 text-base font-light shadow-sm transition-shadow focus:outline-none focus:ring focus:ring-[#353535] md:px-6 md:py-4 md:text-lg"
-            />
-          </div>
-          <button
-            type="button"
-            data-share-submit
-            aria-label="Generate links"
-            class="aspect-square cursor-pointer rounded-md p-2 text-lg font-medium text-blue-500 transition-colors hover:text-blue-600"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256">
-              <path
-                d="M231.87,114l-168-95.89A16,16,0,0,0,40.92,37.34L71.55,128,40.92,218.67A16,16,0,0,0,56,240a16.15,16.15,0,0,0,7.93-2.1l167.92-96.05a16,16,0,0,0,.05-27.89ZM56,224a.56.56,0,0,0,0-.12L85.74,136H144a8,8,0,0,0,0-16H85.74L56.06,32.16A.46.46,0,0,0,56,32l168,95.83Z"
-              ></path>
-            </svg>
-          </button>
+        <div class="border-border bg-surface/60 rounded-xl border p-4">
+          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar2Title")}</h2>
+          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar2Desc")}</p>
+        </div>
+        <div class="border-border bg-surface/60 rounded-xl border p-4">
+          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar3Title")}</h2>
+          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar3Desc")}</p>
         </div>
       </div>
 
-      <div data-share-output class="bg-main border-border hidden w-full rounded-md border p-6">
-        <div class="mb-6">
-          <h2 class="text-text-main mb-4 text-xl font-light">{t(locale, "SharePageClient.Links Preview")}</h2>
-          <div data-share-preview class="rounded-md bg-gray-100 p-4 text-center text-[#1f2328] dark:bg-[#1e1e1e] dark:text-[#f0f6fc]"></div>
+      <!-- Repository Input -->
+      <div class="mt-8 w-full">
+        <label for="add-repo-input" class="text-text-secondary mb-2 block text-sm font-medium">
+          {t(locale, "AddRepo.inputLabel")}
+        </label>
+        <div class="flex flex-col gap-2.5 sm:flex-row">
+          <input
+            id="add-repo-input"
+            type="text"
+            data-add-repo-input
+            placeholder={t(locale, "AddRepo.inputPlaceholder")}
+            autocomplete="off"
+            spellcheck="false"
+            class="border-border bg-surface text-text-main h-12 flex-1 rounded-xl border px-4 text-sm shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500/40 md:text-base"
+          />
+          <button
+            type="button"
+            data-add-repo-submit
+            class="h-12 shrink-0 cursor-pointer rounded-xl bg-blue-600 px-6 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+          >
+            {t(locale, "AddRepo.generateBtn")}
+          </button>
         </div>
+        <p data-add-repo-error class="mt-2 hidden text-xs text-red-600 dark:text-red-400">
+          {t(locale, "AddRepo.invalidInput")}
+        </p>
+      </div>
 
-        <div class="mb-4">
-          <div class="mb-2 flex items-center justify-between">
-            <h2 class="text-text-main text-xl font-light">{t(locale, "SharePageClient.Links Code")}</h2>
-            <div class="flex overflow-hidden rounded-md border border-gray-300 dark:border-[#3a3a3a]">
-              <button type="button" data-code-type="markdown" class="cursor-pointer bg-blue-600 px-3 py-1 text-sm text-white">
-                Markdown
-              </button>
+      <!-- Generated Output & Activation Flow -->
+      <div data-add-repo-output class="mt-8 hidden space-y-6">
+        <!-- Step 1: Embed Snippet -->
+        <section class="border-border bg-surface/40 rounded-xl border p-5 md:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-text-main text-base font-semibold">{t(locale, "AddRepo.step1Title")}</h2>
+            <div class="flex items-center gap-2">
+              <div class="border-border flex overflow-hidden rounded-lg border text-xs font-medium">
+                <button
+                  type="button"
+                  data-code-type="markdown"
+                  class="cursor-pointer bg-blue-600 px-3 py-1.5 text-white transition-colors"
+                >
+                  Markdown
+                </button>
+                <button
+                  type="button"
+                  data-code-type="html"
+                  class="bg-surface text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors"
+                >
+                  HTML
+                </button>
+              </div>
               <button
                 type="button"
-                data-code-type="html"
-                class="cursor-pointer bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-[#1e1e1e] dark:text-gray-300"
+                data-copy-btn
+                class="border-border bg-surface hover:bg-component text-text-main cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors"
               >
-                HTML
+                {t(locale, "AddRepo.copyBtn")}
               </button>
             </div>
           </div>
 
-          <div class="relative rounded-md bg-gray-100 p-4 dark:bg-[#1e1e1e]">
-            <pre class="text-text-main overflow-x-auto font-mono text-sm"><code data-share-code></code></pre>
-            <button
-              type="button"
-              data-share-copy
-              aria-label="Copy code"
-              class="absolute right-2 top-2 cursor-pointer rounded-md bg-gray-300 p-2 text-gray-700 hover:bg-gray-400 dark:bg-[#333] dark:text-white dark:hover:bg-[#444]"
+          <div class="mt-4">
+            <div class="text-text-secondary mb-1.5 text-xs font-medium">{t(locale, "AddRepo.previewLabel")}</div>
+            <div
+              data-add-repo-preview
+              class="border-border bg-main rounded-lg border px-4 py-3 text-center text-sm leading-relaxed"
             >
-              <svg
-                data-copy-idle
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-              </svg>
-              <svg
-                data-copy-done
-                class="hidden text-[#3fb950]"
-                xmlns="http://www.w3.org/2000/svg"
-                width="16"
-                height="16"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path d="m12 15 2 2 4-4"></path>
-                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
-                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
-              </svg>
-            </button>
+            </div>
           </div>
 
-          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">
-            {tipBefore}<a data-share-repolink href="#" target="_blank" rel="noopener noreferrer" class="text-[#0969da] underline dark:text-[#4493f8]"
-            ></a>{tipAfter}
-          </p>
-        </div>
-
-        <div class="mt-6 rounded-md border border-blue-300 bg-blue-100 p-4 text-sm text-blue-800 dark:border-blue-800/30 dark:bg-blue-900/20 dark:text-blue-300">
-          <div class="text-text-main">
-            <p class="font-medium">{t(locale, "SharePageClient.What is zdoc")}</p>
-            <p class="mt-1">
-              {t(locale, "SharePageClient.A free tool to translate GitHub READMEs into multiple languages and keep them up to date")}
-            </p>
+          <div class="bg-main border-border mt-4 rounded-lg border p-4">
+            <pre class="text-text-main overflow-x-auto font-mono text-xs leading-relaxed md:text-sm"><code data-add-repo-code></code></pre>
           </div>
-        </div>
+
+          <div class="mt-3 text-right">
+            <a
+              data-open-github
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 text-xs font-medium text-[#0969da] hover:underline dark:text-[#4493f8]"
+            ></a>
+          </div>
+        </section>
+
+        <!-- Step 2: Two-Tier Activation -->
+        <section class="space-y-3">
+          <h2 class="text-text-main text-base font-semibold">{t(locale, "AddRepo.step2Title")}</h2>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+            <!-- 100+ Stars Auto-Activate -->
+            <div class="border-border bg-surface/40 flex flex-col justify-between rounded-xl border p-5">
+              <div>
+                <h3 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.autoTierTitle")}</h3>
+                <p class="text-text-secondary mt-2 text-xs leading-relaxed">
+                  {t(locale, "AddRepo.autoTierDesc")}
+                </p>
+              </div>
+              <div class="mt-4">
+                <a
+                  data-activate-link
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex w-full items-center justify-center rounded-lg bg-blue-600 px-4 py-2.5 text-center text-xs font-medium text-white transition-colors hover:bg-blue-700 sm:text-sm"
+                >
+                  {t(locale, "AddRepo.autoTierBtn")}
+                </a>
+              </div>
+            </div>
+
+            <!-- <100 Stars GitHub Issue -->
+            <div class="border-border bg-surface/40 flex flex-col justify-between rounded-xl border p-5">
+              <div>
+                <h3 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.manualTierTitle")}</h3>
+                <p class="text-text-secondary mt-2 text-xs leading-relaxed">
+                  {t(locale, "AddRepo.manualTierDesc")}
+                </p>
+              </div>
+              <div class="mt-4">
+                <a
+                  data-issue-link
+                  href="#"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="border-border bg-main hover:bg-component text-text-main inline-flex w-full items-center justify-center rounded-lg border px-4 py-2.5 text-center text-xs font-medium transition-colors sm:text-sm"
+                >
+                  {t(locale, "AddRepo.manualTierBtn")}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </main>
@@ -154,38 +198,67 @@ const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
 
 <script is:inline>
   (function () {
-    const root = document.querySelector("[data-share-root]");
+    const root = document.querySelector("[data-add-repo-root]");
     if (!root) return;
 
+    const locale = root.getAttribute("data-locale") || "en";
     const languages = JSON.parse(root.getAttribute("data-languages") || "[]");
-    const input = root.querySelector("[data-share-input]");
-    const submitBtn = root.querySelector("[data-share-submit]");
-    const outputBox = root.querySelector("[data-share-output]");
-    const previewEl = root.querySelector("[data-share-preview]");
-    const codeEl = root.querySelector("[data-share-code]");
-    const repoLinkEl = root.querySelector("[data-share-repolink]");
-    const copyBtn = root.querySelector("[data-share-copy]");
-    const copyIdle = root.querySelector("[data-copy-idle]");
-    const copyDone = root.querySelector("[data-copy-done]");
+    const openRepoTpl = root.getAttribute("data-open-repo-template") || "Open {repo} on GitHub";
+    const copyLabel = root.getAttribute("data-copy-label") || "Copy";
+    const copiedLabel = root.getAttribute("data-copied-label") || "Copied";
+
+    const input = root.querySelector("[data-add-repo-input]");
+    const submitBtn = root.querySelector("[data-add-repo-submit]");
+    const errorEl = root.querySelector("[data-add-repo-error]");
+    const outputBox = root.querySelector("[data-add-repo-output]");
+    const previewEl = root.querySelector("[data-add-repo-preview]");
+    const codeEl = root.querySelector("[data-add-repo-code]");
+    const copyBtn = root.querySelector("[data-copy-btn]");
+    const openGhEl = root.querySelector("[data-open-github]");
+    const activateLinkEl = root.querySelector("[data-activate-link]");
+    const issueLinkEl = root.querySelector("[data-issue-link]");
     const typeBtns = root.querySelectorAll("[data-code-type]");
 
     const HOST = "https://zdoc.app";
+    const VALID_OWNER = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?$/;
+    const VALID_REPO = /^[A-Za-z0-9._-]{1,100}$/;
+    const LOCALES = new Set(["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"]);
+
     let currentRepo = "";
     let codeType = "markdown";
 
     function extractRepoSlug(raw) {
       if (!raw) return "";
+      const trimmed = raw.trim().replace(/\/+$/, "");
+      if (!trimmed) return "";
+
+      // Direct owner/repo input
+      const directParts = trimmed.split("/").filter(Boolean);
+      if (directParts.length === 2 && !trimmed.includes(":") && !directParts[0].includes(".")) {
+        const owner = directParts[0];
+        const repo = directParts[1].replace(/\.git$/, "");
+        if (VALID_OWNER.test(owner) && VALID_REPO.test(repo)) return `${owner}/${repo}`;
+      }
+
       try {
-        const parsed = new URL(raw.trim());
+        const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+        const parsed = new URL(withScheme);
         const host = parsed.hostname.toLowerCase();
-        if (!["github.com", "www.github.com", "zdoc.app", "www.zdoc.app"].includes(host)) return "";
-        const parts = parsed.pathname.split("/").filter(Boolean);
-        // Handle /locale/owner/repo on zdoc.app as well as /owner/repo
-        if (parts.length >= 3 && ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"].includes(parts[0])) {
-          return `${parts[1]}/${parts[2].replace(/\.git$/, "")}`;
+        if (!["github.com", "www.github.com", "zdoc.app", "www.zdoc.app", "readme-i18n.com", "www.readme-i18n.com"].includes(host)) {
+          return "";
         }
-        if (parts.length >= 2) {
-          return `${parts[0]}/${parts[1].replace(/\.git$/, "")}`;
+        const parts = parsed.pathname.split("/").filter(Boolean);
+        let owner = "";
+        let repo = "";
+        if (parts.length >= 3 && LOCALES.has(parts[0].toLowerCase())) {
+          owner = parts[1];
+          repo = parts[2].replace(/\.git$/, "");
+        } else if (parts.length >= 2) {
+          owner = parts[0];
+          repo = parts[1].replace(/\.git$/, "");
+        }
+        if (VALID_OWNER.test(owner) && VALID_REPO.test(repo)) {
+          return `${owner}/${repo}`;
         }
       } catch {}
       return "";
@@ -196,6 +269,7 @@ const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
         outputBox?.classList.add("hidden");
         return;
       }
+      errorEl?.classList.add("hidden");
       outputBox?.classList.remove("hidden");
 
       const items = languages.map((l) => ({
@@ -204,12 +278,17 @@ const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
       }));
 
       if (previewEl) {
-        previewEl.innerHTML = items
-          .map(
-            (item) =>
-              `<a href="${item.link}" target="_blank" rel="noopener noreferrer" class="text-[#0969da] hover:underline dark:text-[#4493f8]">${item.localeName}</a>`
-          )
-          .join(" | ");
+        previewEl.textContent = "";
+        items.forEach((item, idx) => {
+          if (idx > 0) previewEl.appendChild(document.createTextNode(" | "));
+          const a = document.createElement("a");
+          a.href = item.link;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.className = "text-[#0969da] hover:underline dark:text-[#4493f8]";
+          a.textContent = item.localeName;
+          previewEl.appendChild(a);
+        });
       }
 
       const comment = "<!-- Keep these links. Translations will automatically update with the README. -->";
@@ -219,27 +298,49 @@ const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
           : items.map((i) => `<a href="${i.link}">${i.localeName}</a>`).join(" | \n");
 
       if (codeEl) codeEl.textContent = `${comment}\n${lines}`;
-      if (repoLinkEl) {
-        repoLinkEl.setAttribute("href", `https://github.com/${currentRepo}`);
-        repoLinkEl.textContent = currentRepo;
+
+      if (openGhEl) {
+        openGhEl.setAttribute("href", `https://github.com/${currentRepo}`);
+        openGhEl.textContent = openRepoTpl.replace("{repo}", currentRepo);
+      }
+
+      if (activateLinkEl) {
+        activateLinkEl.setAttribute("href", `${HOST}/${locale}/${currentRepo}?retry=1`);
+      }
+
+      if (issueLinkEl) {
+        const params = new URLSearchParams({
+          template: "submit-repo.yml",
+          title: `[Add Repo] ${currentRepo}`,
+          repo: currentRepo,
+        });
+        issueLinkEl.setAttribute("href", `https://github.com/zdocapp/zdoc-app/issues/new?${params.toString()}`);
       }
     }
 
-    function applyUrl(raw) {
+    function applyValue(raw, showError) {
       const slug = extractRepoSlug(raw);
       if (slug) {
         currentRepo = slug;
         render();
+      } else {
+        currentRepo = "";
+        outputBox?.classList.add("hidden");
+        if (showError && raw.trim()) {
+          errorEl?.classList.remove("hidden");
+        } else {
+          errorEl?.classList.add("hidden");
+        }
       }
     }
 
-    submitBtn?.addEventListener("click", () => applyUrl(input.value));
+    submitBtn?.addEventListener("click", () => applyValue(input.value, true));
     input?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") applyUrl(input.value);
+      if (e.key === "Enter") applyValue(input.value, true);
     });
     input?.addEventListener("paste", (e) => {
       const pasted = e.clipboardData?.getData("text") || "";
-      setTimeout(() => applyUrl(pasted || input.value), 0);
+      setTimeout(() => applyValue(pasted || input.value, false), 0);
     });
 
     typeBtns.forEach((btn) => {
@@ -248,8 +349,8 @@ const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
         typeBtns.forEach((b) => {
           const active = b.getAttribute("data-code-type") === codeType;
           b.className = active
-            ? "cursor-pointer bg-blue-600 px-3 py-1 text-sm text-white"
-            : "cursor-pointer bg-gray-100 px-3 py-1 text-sm text-gray-700 dark:bg-[#1e1e1e] dark:text-gray-300";
+            ? "cursor-pointer bg-blue-600 px-3 py-1.5 text-white transition-colors"
+            : "bg-surface text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors";
         });
         render();
       });
@@ -258,20 +359,20 @@ const [tipBefore, tipAfter = ""] = tipTemplate.split("<repolink></repolink>");
     copyBtn?.addEventListener("click", async () => {
       const text = codeEl?.textContent || "";
       if (!text) return;
-      await navigator.clipboard.writeText(text);
-      copyIdle?.classList.add("hidden");
-      copyDone?.classList.remove("hidden");
-      setTimeout(() => {
-        copyDone?.classList.add("hidden");
-        copyIdle?.classList.remove("hidden");
-      }, 2500);
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = copiedLabel;
+        setTimeout(() => {
+          copyBtn.textContent = copyLabel;
+        }, 2000);
+      } catch {}
     });
 
     const params = new URLSearchParams(window.location.search);
-    const initialUrl = params.get("url");
+    const initialUrl = params.get("url") || params.get("repo");
     if (initialUrl && input) {
       input.value = initialUrl;
-      applyUrl(initialUrl);
+      applyValue(initialUrl, false);
     }
   })();
 </script>

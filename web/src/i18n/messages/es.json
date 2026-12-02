@@ -92,5 +92,33 @@
   },
   "FallbackNotice": {
     "message": "Este repositorio aún no dispone de traducción al español; se muestra el README original."
+  },
+  "AddRepo": {
+    "navLabel": "Añadir Repo",
+    "footerCta": "¿Mantienes un repo en GitHub? Añade README en 9 idiomas en 30s →",
+    "title": "Añade README en 9 idiomas a tu repositorio",
+    "subtitle": "Sin archivos extra en tu repo. Sincronización diaria automática y estadísticas de lectores por idioma.",
+    "inputLabel": "Repositorio o URL de GitHub",
+    "inputPlaceholder": "owner/repo o https://github.com/owner/repo",
+    "generateBtn": "Generar",
+    "invalidInput": "Introduce un repositorio de GitHub válido (ej. owner/repo).",
+    "pillar1Title": "Sin archivos extra",
+    "pillar1Desc": "Sin archivos README_xx.md saturando tu repositorio.",
+    "pillar2Title": "Sincronización diaria",
+    "pillar2Desc": "Actualización incremental automática al cambiar tu README.",
+    "pillar3Title": "Analítica de lectores",
+    "pillar3Desc": "Consulta lectores en tiempo real en los 9 idiomas.",
+    "step1Title": "1. Copia y pega en tu README.md",
+    "previewLabel": "Vista previa",
+    "copyBtn": "Copiar",
+    "copiedBtn": "Copiado",
+    "step2Title": "2. Activa tus traducciones",
+    "autoTierTitle": "100★ o más — Activación automática",
+    "autoTierDesc": "Tras añadir los enlaces a tu README, haz clic abajo. Verificamos el enlace y publicamos los 9 idiomas en 2–4 minutos.",
+    "autoTierBtn": "Verificar y activar ahora",
+    "manualTierTitle": "Menos de 100★ — Revisión rápida por Issue",
+    "manualTierDesc": "Añade los enlaces a tu README y envía un Issue prellenado en nuestro repositorio público.",
+    "manualTierBtn": "Enviar por GitHub Issue",
+    "openGithubRepo": "Abrir {repo} en GitHub"
   }
 }
