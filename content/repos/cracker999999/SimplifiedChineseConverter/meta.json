@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "cracker999999",
+  "repo": "SimplifiedChineseConverter",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+    "committed_at": "2025-07-01T09:31:36Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "de": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    },
+    "en": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    },
+    "es": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    },
+    "fr": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    },
+    "ja": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    },
+    "ko": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    },
+    "pt": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    },
+    "ru": {
+      "source_sha": "a023a21467ff778ffa9165287b126ae1bf536dfc",
+      "translated_at": "2026-12-02T02:50:00Z"
+    }
+  }
+}
