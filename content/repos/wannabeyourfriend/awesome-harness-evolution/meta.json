@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "owner": "wannabeyourfriend",
+  "repo": "awesome-harness-evolution",
+  "default_branch": "main",
+  "stargazers_count": 16,
+  "topics": [
+    "agent-harness",
+    "agent-skills",
+    "ai-agents",
+    "awesome-list",
+    "harness-engineering",
+    "recursive-self-improvement",
+    "self-improvement"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+    "committed_at": "2026-10-01T12:42:59Z"
+  },
+  "descriptions": {
+    "de": "Kuratierte Forschungsarbeitenliste zur Evolution von KI-Agenten-Harnesses: Grundlagen, Benchmarks, Rezepte, Positionspapiere",
+    "en": "Awesome Research Paper List for AI agent harness evolution: Foundation, Benchmark, Recipe, Position",
+    "es": "Lista curada de artículos de investigación sobre la evolución de harnesses para agentes de IA: fundamentos, benchmarks, recetas y posicionamiento",
+    "fr": "Liste de lecture d'articles de recherche sur l'évolution des harnais d'agents IA : fondements, benchmarks, méthodes et prises de position",
+    "ja": "AIエージェント・ハーネス進化に関する厳選研究論文リスト：基礎、ベンチマーク、手法、ポジションペーパー",
+    "ko": "AI 에이전트 하네스 진화에 관한 엄선된 연구 논문 목록: 기초, 벤치마크, 레시피, 포지션 페이퍼",
+    "pt": "Lista selecionada de artigos de pesquisa sobre evolução de harnesses para agentes de IA: fundamentos, benchmarks, receitas e posicionamentos",
+    "ru": "Подборка научных статей по эволюции харнессов для ИИ-агентов: основы, бенчмарки, рецепты и позиционные работы",
+    "zh": "AI Agent Harness 演化精选研究论文列表：基础理论、基准评测、优化方案与立场论文"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    },
+    "es": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    },
+    "fr": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    },
+    "ja": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    },
+    "ko": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    },
+    "pt": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    },
+    "ru": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    },
+    "zh": {
+      "source_sha": "1b15eebd5910f3d3b7264081dc87831d6c00fcd5",
+      "translated_at": "2026-12-02T14:26:59Z"
+    }
+  }
+}
