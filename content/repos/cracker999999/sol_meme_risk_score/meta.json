@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "cracker999999",
+  "repo": "sol_meme_risk_score",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+    "committed_at": "2025-07-08T03:25:38Z"
+  },
+  "descriptions": {
+    "de": "Solana-Meme-Risikobewertungssystem",
+    "en": "Solana Meme Risk Scoring System",
+    "es": "Sistema de puntuación de riesgo para memes de Solana",
+    "fr": "Système de notation des risques pour les mèmes Solana",
+    "ja": "Solana Meme リスクスコアリングシステム",
+    "ko": "Solana Meme 리스크 점수 평가 시스템",
+    "pt": "Sistema de pontuação de risco para memes da Solana",
+    "ru": "Система оценки рисков мем-токенов Solana",
+    "zh": "Solana Meme 风险评分系统"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    },
+    "en": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    },
+    "es": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    },
+    "fr": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    },
+    "ja": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    },
+    "ko": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    },
+    "pt": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    },
+    "ru": {
+      "source_sha": "1b1a7229cfcc973cd631930744f2efe1ecc18dbf",
+      "translated_at": "2026-12-02T02:52:00Z"
+    }
+  }
+}
