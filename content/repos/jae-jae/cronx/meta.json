@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "owner": "jae-jae",
+  "repo": "cronx",
+  "default_branch": "main",
+  "stargazers_count": 9,
+  "topics": [
+    "cron",
+    "cronjob",
+    "scheduler"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+    "committed_at": "2025-09-23T10:02:00Z"
+  },
+  "descriptions": {
+    "de": "Ein plattformübergreifender, leichtgewichtiger Task-Scheduler mit erweiterten Funktionen.",
+    "en": "A cross-platform lightweight task scheduler with advanced features.",
+    "es": "Un programador de tareas ligero y multiplataforma con funciones avanzadas.",
+    "fr": "Un ordonnanceur de tâches léger et multiplateforme doté de fonctionnalités avancées.",
+    "ja": "高度な機能を備えたクロスプラットフォームの軽量タスクスケジューラー。",
+    "ko": "고급 기능을 갖춘 크로스 플랫폼 경량 작업 스케줄러입니다.",
+    "pt": "Um agendador de tarefas leve e multiplataforma com recursos avançados.",
+    "ru": "Кроссплатформенный лёгкий планировщик задач с расширенными возможностями.",
+    "zh": "一款具备高级特性的跨平台轻量级任务调度器。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "es": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "fr": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "ja": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "ko": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "pt": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "ru": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    },
+    "zh": {
+      "source_sha": "b67ca1e5c07db3be16d38a25bf559709c8c87624",
+      "translated_at": "2026-12-02T02:32:00Z"
+    }
+  }
+}
