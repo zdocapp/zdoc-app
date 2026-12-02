@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "lzQ78",
+  "repo": "ai-search-skill",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547",
+    "committed_at": "2026-05-18T03:13:31Z"
+  },
+  "descriptions": {
+    "de": "Ein portabler KI-Agent-Skill für Multi-Provider-Suche, Webseiten-Abruf und evidenzbasierte Recherche.",
+    "en": "A portable AI Agent Skill for multi-provider search, web page fetching, and evidence-based research.",
+    "es": "Una Skill portátil para agentes de IA orientada a búsqueda multiproveedor, obtención de páginas web e investigación basada en evidencia.",
+    "fr": "Une Skill portable pour agent d'IA dédiée à la recherche multi-fournisseurs, à la récupération de pages web et à la recherche fondée sur des preuves.",
+    "ja": "マルチプロバイダー検索、Web ページ取得、エビデンスに基づく調査のためのポータブルな AI エージェントスキル。",
+    "ko": "다중 공급자 검색, 웹 페이지 가져오기 및 근거 기반 조사를 위한 이식 가능한 AI 에이전트 스킬입니다.",
+    "pt": "Uma Skill portátil para agentes de IA dedicada à busca multiproviders, extração de páginas web e pesquisa baseada em evidências.",
+    "ru": "Переносимый навык для ИИ-агента, предназначенный для поиска по нескольким источникам, загрузки веб-страниц и исследований на основе доказательств.",
+    "zh": "一个可移植的 AI Agent Skill，用于多搜索源检索、网页抓取和基于证据的调研。"
+  },
+  "translations": {
+    "de": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" },
+    "zh": { "source_sha": "be117aecd141e2cdbe62bad77e2c50b5f01ff547", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
