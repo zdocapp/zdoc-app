@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "Smartuil",
+  "repo": "Github-Recap",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+    "committed_at": "2025-12-29T11:14:21Z"
+  },
+  "descriptions": {
+    "de": "GitHub-Jahresbericht",
+    "en": "GitHub Annual Report",
+    "es": "Informe anual de GitHub",
+    "fr": "Bilan annuel GitHub",
+    "ja": "GitHub 年間レポート",
+    "ko": "GitHub 연간 보고서",
+    "pt": "Relatório anual do GitHub",
+    "ru": "Годовой отчёт GitHub",
+    "zh": "Github年度报告"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    },
+    "en": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    },
+    "es": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    },
+    "fr": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    },
+    "ja": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    },
+    "ko": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    },
+    "pt": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    },
+    "ru": {
+      "source_sha": "29cc58c04bc92d1dc7834c42854128f1fbd8737f",
+      "translated_at": "2026-12-02T12:55:00Z"
+    }
+  }
+}
