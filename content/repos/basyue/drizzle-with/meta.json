@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "owner": "basyue",
+  "repo": "drizzle-with",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "26978d3154ee80853a6d4a5e00d39b94564f8b32",
+    "committed_at": "2025-12-19T03:27:37Z"
+  },
+  "descriptions": {
+    "en": "Query building tool for the Drizzle ORM",
+    "zh": "适用于 Drizzle ORM 的查询构建工具"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "26978d3154ee80853a6d4a5e00d39b94564f8b32",
+      "translated_at": "2026-12-02T01:48:00Z"
+    }
+  }
+}
