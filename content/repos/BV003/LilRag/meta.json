@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "owner": "BV003",
+  "repo": "LilRag",
+  "default_branch": "main",
+  "stargazers_count": 5,
+  "topics": [
+    "faiss",
+    "nlp",
+    "rag"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+    "committed_at": "2025-09-27T03:18:53Z"
+  },
+  "descriptions": {
+    "de": "LilRag — Ein leichtgewichtiges Retrieval-Augmented-Generation-(RAG-)Framework zum Erstellen individueller Q&A-Systeme.",
+    "en": "LilRag — A lightweight Retrieval-Augmented Generation (RAG) framework for building custom Q&A systems.",
+    "es": "LilRag: un framework ligero de generación aumentada por recuperación (RAG) para construir sistemas personalizados de preguntas y respuestas.",
+    "fr": "LilRag — Un framework léger de génération augmentée par récupération (RAG) pour créer des systèmes de questions-réponses personnalisés.",
+    "ja": "LilRag — カスタム Q&A システムを構築するための軽量な Retrieval-Augmented Generation（RAG）フレームワーク。",
+    "ko": "LilRag — 맞춤형 Q&A 시스템을 구축하기 위한 경량 검색 증강 생성(RAG) 프레임워크입니다.",
+    "pt": "LilRag — Um framework leve de geração aumentada por recuperação (RAG) para construir sistemas personalizados de perguntas e respostas.",
+    "ru": "LilRag — лёгкий фреймворк для генерации, дополненной поиском (RAG), предназначенный для создания пользовательских систем вопросов и ответов.",
+    "zh": "LilRag — 用于构建自定义问答系统的轻量级检索增强生成（RAG）框架。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    },
+    "es": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    },
+    "fr": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    },
+    "ja": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    },
+    "ko": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    },
+    "pt": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    },
+    "ru": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    },
+    "zh": {
+      "source_sha": "882a9750163d67da2015b2c6ae2bc5a6d43b0264",
+      "translated_at": "2026-12-02T02:22:00Z"
+    }
+  }
+}
