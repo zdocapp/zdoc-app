@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "itrys",
+  "repo": "autoscan-spring-boot-starter",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+    "committed_at": "2026-04-12T13:50:08Z"
+  },
+  "descriptions": {
+    "de": "Ein leichtgewichtiger Starter, der das Problem des paketübergreifenden Scannens in Spring Boot löst und die Infrastrukturentwicklung ganz einfach macht.",
+    "en": "A lightweight Starter that solves the cross-package scanning pain point in Spring Boot, making infrastructure development so simple.",
+    "es": "Un Starter ligero que resuelve el problema del escaneo entre paquetes en Spring Boot, haciendo que el desarrollo de infraestructura sea muy sencillo.",
+    "fr": "Un Starter léger qui résout le problème du scan inter-packages dans Spring Boot, rendant le développement d'infrastructure très simple.",
+    "ja": "Spring Boot におけるパッケージ横断スキャンの課題を解決し、インフラ開発をシンプルにする軽量 Starter。",
+    "ko": "Spring Boot의 패키지 간 스캔 문제를 해결하여 인프라 개발을 간편하게 만들어 주는 경량 Starter입니다.",
+    "pt": "Um Starter leve que resolve o problema de varredura entre pacotes no Spring Boot, tornando o desenvolvimento de infraestrutura muito simples.",
+    "ru": "Лёгкий Starter, решающий проблему межпакетного сканирования в Spring Boot и делающий разработку инфраструктуры максимально простой.",
+    "zh": "一个解决 Spring Boot 跨包扫描痛点的轻量级 Starter，让基础设施开发变得如此简单。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    },
+    "es": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    },
+    "fr": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    },
+    "ja": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    },
+    "ko": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    },
+    "pt": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    },
+    "ru": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    },
+    "zh": {
+      "source_sha": "0bd18d534936640d2d749c299bc544b2ddd91eca",
+      "translated_at": "2026-12-02T02:35:00Z"
+    }
+  }
+}
