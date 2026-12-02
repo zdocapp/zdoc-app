@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "jedi9t",
+  "repo": "NFT-Gallery",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+    "committed_at": "2025-09-25T08:06:56Z"
+  },
+  "descriptions": {
+    "zh": "Web3 实践：构建一个简单的 NFT 展示 DApp",
+    "en": "Web3 practice: build a simple NFT gallery DApp",
+    "de": "Web3-Praxis: eine einfache NFT-Galerie-DApp aufbauen",
+    "es": "Práctica de Web3: construir una DApp sencilla de galería NFT",
+    "fr": "Pratique de Web3 : construire une simple DApp de galerie NFT",
+    "ja": "Web3 の実践：シンプルな NFT ギャラリー DApp を構築",
+    "ko": "Web3 실습: 간단한 NFT 갤러리 DApp 구축",
+    "pt": "Prática de Web3: construir uma DApp simples de galeria NFT",
+    "ru": "Практика Web3: создание простой DApp — галереи NFT"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    },
+    "en": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    },
+    "es": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    },
+    "fr": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    },
+    "ja": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    },
+    "ko": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    },
+    "pt": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    },
+    "ru": {
+      "source_sha": "e460352642be0c2cfce3bc77acc920bda83c38e8",
+      "translated_at": "2026-12-02T03:16:43Z"
+    }
+  }
+}
