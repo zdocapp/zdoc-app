@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "mota-techlink",
+  "repo": "dh_pipeline",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "814eaefffb77c37ab55bba38dc281daf813292ba",
+    "committed_at": "2025-12-26T08:30:50Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "de": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" },
+    "es": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" },
+    "fr": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" },
+    "ja": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" },
+    "ko": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" },
+    "pt": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" },
+    "ru": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" },
+    "zh": { "source_sha": "814eaefffb77c37ab55bba38dc281daf813292ba", "translated_at": "2026-12-02T03:45:13Z" }
+  }
+}
