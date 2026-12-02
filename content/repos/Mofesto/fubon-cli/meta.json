@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "Mofesto",
+  "repo": "fubon-cli",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+    "committed_at": "2026-03-03T07:24:21Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "de": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    },
+    "en": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    },
+    "es": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    },
+    "fr": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    },
+    "ja": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    },
+    "ko": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    },
+    "pt": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    },
+    "ru": {
+      "source_sha": "6618dbcd16de9b6c76cc0eed69825c9c7696d435",
+      "translated_at": "2026-12-02T02:29:30Z"
+    }
+  }
+}
