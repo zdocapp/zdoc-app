@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "owner": "89607425",
+  "repo": "SparrowDB",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "355f5387426d2e427755c366a5329fbc52835124",
+    "committed_at": "2026-08-13T07:19:53Z"
+  },
+  "descriptions": {
+    "en": "A lightweight, full-stack SQL database engine written in Java.",
+    "zh": "一个使用 Java 编写的轻量级全栈 SQL 数据库引擎。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "355f5387426d2e427755c366a5329fbc52835124",
+      "translated_at": "2026-12-02T01:48:00Z"
+    }
+  }
+}
