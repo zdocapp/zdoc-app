@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "owner": "saineshnakra",
+  "repo": "automated-data-analyst",
+  "default_branch": "main",
+  "stargazers_count": 36,
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "codex",
+    "data-analysis",
+    "explainability",
+    "explainable-ai",
+    "function-calling",
+    "hallucination",
+    "hallucination-detection",
+    "hallucination-mitigation",
+    "llm",
+    "llm-agents",
+    "llm-evaluation",
+    "llm-tools",
+    "local-llm",
+    "machine-learning",
+    "ollama",
+    "python",
+    "statistics"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+    "committed_at": "2026-11-08T12:27:54Z"
+  },
+  "descriptions": {
+    "de": "Der Mathe-Arm für LLMs: Zahlen aus CSV- und Excel-Daten mit pandas, SciPy und statsmodels berechnen und prüfen – jeweils samt Rechenweg. Tool Calling für Claude, Codex und lokale Modelle (Ollama, vLLM, llama.cpp, LM Studio), Kaggle-artiges AutoML mit --explain sowie Tabellen und Abbildungen für wissenschaftliche Paper.",
+    "en": "The math arm for LLMs: compute and check numbers from CSV and Excel data with pandas, SciPy and statsmodels, each with its calculation. Tool calling for Claude, Codex and local models (Ollama, vLLM, llama.cpp, LM Studio), Kaggle-style AutoML with --explain, and paper tables and figures.",
+    "es": "El brazo matemático para los LLM: calcula y verifica cifras de datos CSV y Excel con pandas, SciPy y statsmodels, cada una con su cálculo. Tool calling para Claude, Codex y modelos locales (Ollama, vLLM, llama.cpp, LM Studio), AutoML al estilo Kaggle con --explain, y tablas y figuras para artículos.",
+    "fr": "Le bras mathématique des LLM : calculez et vérifiez des chiffres issus de données CSV et Excel avec pandas, SciPy et statsmodels, chacun avec son calcul. Tool calling pour Claude, Codex et modèles locaux (Ollama, vLLM, llama.cpp, LM Studio), AutoML façon Kaggle avec --explain, ainsi que tableaux et figures pour articles.",
+    "ja": "LLM のための数学アーム：pandas、SciPy、statsmodels を使って CSV や Excel データから数値を計算・検証し、計算式とともに返します。Claude、Codex、ローカルモデル（Ollama、vLLM、llama.cpp、LM Studio）向けのツール呼び出し、--explain 付きの Kaggle スタイル AutoML、論文用の表や図の作成に対応。",
+    "ko": "LLM을 위한 수학 팔: pandas, SciPy, statsmodels로 CSV 및 Excel 데이터의 숫자를 계산하고 계산 과정과 함께 검증합니다. Claude, Codex 및 로컬 모델(Ollama, vLLM, llama.cpp, LM Studio)을 위한 도구 호출, --explain이 포함된 Kaggle 스타일 AutoML, 논문용 표와 그림을 지원합니다.",
+    "pt": "O braço matemático para LLMs: calcule e verifique números de dados CSV e Excel com pandas, SciPy e statsmodels, cada um com seu cálculo. Tool calling para Claude, Codex e modelos locais (Ollama, vLLM, llama.cpp, LM Studio), AutoML no estilo Kaggle com --explain, além de tabelas e figuras para artigos.",
+    "ru": "Математический инструмент для LLM: вычисляйте и проверяйте числа из данных CSV и Excel с помощью pandas, SciPy и statsmodels с выводом расчётов. Поддержка вызова инструментов для Claude, Codex и локальных моделей (Ollama, vLLM, llama.cpp, LM Studio), AutoML в стиле Kaggle с --explain, а также таблицы и графики для научных статей.",
+    "zh": "大语言模型的数学臂膀：使用 pandas、SciPy 和 statsmodels 对 CSV 与 Excel 数据进行数值计算与核验，并附带完整计算过程。支持 Claude、Codex 及本地模型（Ollama、vLLM、llama.cpp、LM Studio）的工具调用、带 --explain 的 Kaggle 风格 AutoML，以及论文表格与图表生成。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    },
+    "es": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    },
+    "fr": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    },
+    "ja": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    },
+    "ko": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    },
+    "pt": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    },
+    "ru": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    },
+    "zh": {
+      "source_sha": "0591abdeba49da5e49e1374e4b8ce43ed0a6f19d",
+      "translated_at": "2026-12-02T13:06:00Z"
+    }
+  }
+}
