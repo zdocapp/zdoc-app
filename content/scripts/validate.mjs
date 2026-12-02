@@ -400,6 +400,12 @@ function main() {
     const slug = `${r.owner}/${r.repo}`;
     const key = slug.toLowerCase();
     if (registryMap.has(key)) errors.push(`registry.json: duplicate repo ${slug}`);
+    if (r.auto_sync !== undefined && typeof r.auto_sync !== "boolean") {
+      errors.push(`registry.json: ${slug} auto_sync must be a boolean`);
+    }
+    if (r.preview_since !== undefined && (typeof r.preview_since !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.preview_since))) {
+      errors.push(`registry.json: ${slug} preview_since must be YYYY-MM-DD`);
+    }
     registryMap.set(key, r);
   }
   for (const r of registry.repos || []) {

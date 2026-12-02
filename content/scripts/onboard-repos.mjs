@@ -39,6 +39,7 @@ export function parseArgs(argv) {
     maxBytes: DEFAULT_MAX_BYTES,
     minQueueStars: DEFAULT_MIN_QUEUE_STARS,
     requireLink: false,
+    preview: false,
     apiBase: (process.env.ONBOARD_API_BASE || "https://zdoc.app").replace(/\/+$/, ""),
     model: process.env.GEMINI_MODEL?.trim() || "",
     reportPath: path.join(REPO_ROOT, ".tmp", "onboard-report.json"),
@@ -57,6 +58,8 @@ export function parseArgs(argv) {
       args.minQueueStars = Math.max(0, Number(argv[++i]) || DEFAULT_MIN_QUEUE_STARS);
     } else if (a === "--require-link") {
       args.requireLink = true;
+    } else if (a === "--preview") {
+      args.preview = true;
     } else if (a === "--api-base" && argv[i + 1]) {
       args.apiBase = argv[++i].trim().replace(/\/+$/, "");
     } else if (a === "--model" && argv[i + 1]) {
@@ -334,11 +337,12 @@ async function main() {
     const registry = JSON.parse(fs.readFileSync(REGISTRY_PATH, "utf8"));
     const existing = findRegistryEntry(registry, info.canonicalSlug);
 
-    if (existing && existing.enabled !== false) {
+    if (existing && existing.enabled !== false && existing.auto_sync !== false) {
       console.log(`[onboard] ${info.canonicalSlug} is already enabled in registry.json.`);
       let registryTouched = false;
       if (info.hasZdocLink && !existing.has_zdoc_link) {
         existing.has_zdoc_link = true;
+        delete existing.preview_since;
         fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
         registryTouched = true;
         run("git", ["add", "content/registry.json"]);
@@ -349,19 +353,30 @@ async function main() {
       continue;
     }
 
-    // Add new entry or revive previously disabled entry
+    // Add new entry or revive previously disabled / paused entry
+    const todayIso = new Date().toISOString().slice(0, 10);
     if (existing) {
       existing.enabled = true;
+      delete existing.auto_sync;
       existing.has_zdoc_link = info.hasZdocLink;
+      if (info.hasZdocLink) {
+        delete existing.preview_since;
+      } else if (args.preview && !existing.preview_since) {
+        existing.preview_since = todayIso;
+      }
     } else {
-      registry.repos.push({
+      const nextEntry = {
         owner: info.canonicalOwner,
         repo: info.canonicalRepo,
         enabled: true,
         featured: false,
         has_zdoc_link: info.hasZdocLink,
         preserve_terms: [info.canonicalRepo],
-      });
+      };
+      if (args.preview && !info.hasZdocLink) {
+        nextEntry.preview_since = todayIso;
+      }
+      registry.repos.push(nextEntry);
     }
     fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
 

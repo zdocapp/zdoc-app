@@ -1,67 +1,104 @@
-# zdoc-app
+<div align="center">
 
-`zdoc.app` v2 统一仓库：\$0/月纯静态架构，将多语言 README 内容生产层（`content/`）与静态前端展示层（`web/`）清晰解耦在同一仓库中。
+# zdoc.app
 
-## 仓库结构
+**Free, zero-clutter 9-language README translations for open-source GitHub repositories — automatically synced daily.**
+
+[Website](https://zdoc.app) · [Add Your Repo (30s)](https://zdoc.app/en/share) · [GitHub Trending](https://zdoc.app/en/trending) · [Submit via Issue](https://github.com/zdocapp/zdoc-app/issues/new?template=submit-repo.yml)
+
+</div>
+
+---
+
+## Why Maintainers Use zdoc.app
+
+- **Zero repository clutter** — Keep your repo and git history clean. No need to maintain 8 separate `README_xx.md` files or review noisy translation PRs.
+- **Daily automatic incremental sync** — Whenever your upstream `README.md` changes, zdoc detects the commit and updates only the modified sections across all languages.
+- **Free real-time reader analytics** — Every project page includes a live multi-language UV/PV dashboard so you can see where your global readers come from (`简体中文`, `日本語`, `한국어`, `Español`, etc.).
+- **Open, verifiable pipeline** — Every translated file, strict quality check (`validate.mjs --strict`), and sync workflow lives transparently in this public repository.
+
+## Supported Languages (9)
+
+`English` · `简体中文` · `日本語` · `한국어` · `Español` · `Français` · `Deutsch` · `Português` · `Русский`
+
+## Featured Projects Powered by zdoc.app
+
+| Repository | Live Previews |
+| --- | --- |
+| [`Significant-Gravitas/AutoGPT`](https://github.com/Significant-Gravitas/AutoGPT) | [中文](https://zdoc.app/zh/Significant-Gravitas/AutoGPT) · [日本語](https://zdoc.app/ja/Significant-Gravitas/AutoGPT) · [한국어](https://zdoc.app/ko/Significant-Gravitas/AutoGPT) · [Español](https://zdoc.app/es/Significant-Gravitas/AutoGPT) |
+| [`Shubhamsaboo/awesome-llm-apps`](https://github.com/Shubhamsaboo/awesome-llm-apps) | [中文](https://zdoc.app/zh/Shubhamsaboo/awesome-llm-apps) · [日本語](https://zdoc.app/ja/Shubhamsaboo/awesome-llm-apps) · [한국어](https://zdoc.app/ko/Shubhamsaboo/awesome-llm-apps) · [Español](https://zdoc.app/es/Shubhamsaboo/awesome-llm-apps) |
+| [`onlook-dev/onlook`](https://github.com/onlook-dev/onlook) | [中文](https://zdoc.app/zh/onlook-dev/onlook) · [日本語](https://zdoc.app/ja/onlook-dev/onlook) · [한국어](https://zdoc.app/ko/onlook-dev/onlook) · [Español](https://zdoc.app/es/onlook-dev/onlook) |
+| [`semantica-agi/semantica`](https://github.com/semantica-agi/semantica) | [中文](https://zdoc.app/zh/semantica-agi/semantica) · [日本語](https://zdoc.app/ja/semantica-agi/semantica) · [한국어](https://zdoc.app/ko/semantica-agi/semantica) · [Español](https://zdoc.app/es/semantica-agi/semantica) |
+| [`confident-ai/deepeval`](https://github.com/confident-ai/deepeval) | [中文](https://zdoc.app/zh/confident-ai/deepeval) · [日本語](https://zdoc.app/ja/confident-ai/deepeval) · [한국어](https://zdoc.app/ko/confident-ai/deepeval) · [Español](https://zdoc.app/es/confident-ai/deepeval) |
+| [`topoteretes/cognee`](https://github.com/topoteretes/cognee) | [中文](https://zdoc.app/zh/topoteretes/cognee) · [日本語](https://zdoc.app/ja/topoteretes/cognee) · [한국어](https://zdoc.app/ko/topoteretes/cognee) · [Español](https://zdoc.app/es/topoteretes/cognee) |
+| [`ai-boost/awesome-prompts`](https://github.com/ai-boost/awesome-prompts) | [中文](https://zdoc.app/zh/ai-boost/awesome-prompts) · [日本語](https://zdoc.app/ja/ai-boost/awesome-prompts) · [한국어](https://zdoc.app/ko/ai-boost/awesome-prompts) · [Español](https://zdoc.app/es/ai-boost/awesome-prompts) |
+| [`HuLaSpark/HuLa`](https://github.com/HuLaSpark/HuLa) | [English](https://zdoc.app/en/HuLaSpark/HuLa) · [日本語](https://zdoc.app/ja/HuLaSpark/HuLa) · [한국어](https://zdoc.app/ko/HuLaSpark/HuLa) · [Español](https://zdoc.app/es/HuLaSpark/HuLa) |
+
+## Add Your Repository in 30 Seconds
+
+1. Open **[zdoc.app/en/share](https://zdoc.app/en/share)** (or **[zdoc.app/zh/share](https://zdoc.app/zh/share)**) and enter `owner/repo`.
+2. Copy the generated Markdown or HTML language bar into the top of your `README.md`.
+3. **Activate**:
+   - **100+ stars**: Click any language link you just added — our edge verifier confirms the link and publishes all 9 languages automatically in ~2–4 minutes.
+   - **Under 100 stars**: Submit a pre-filled [Onboarding Issue](https://github.com/zdocapp/zdoc-app/issues/new?template=submit-repo.yml). Once approved, translations publish automatically.
+
+---
+
+<details>
+<summary><strong>Developer & Operations Guide (Monorepo Architecture, Commands & Workflows)</strong></summary>
+
+### Repository Layout
 
 ```text
 zdoc-app/
-├── AGENTS.md                 # AI Agent 统一工作手册（CLAUDE.md / GEMINI.md 指向此处）
-├── package.json              # 根目录快捷命令
-├── content/                  # 多语言 GitHub README 数据真源
-│   ├── content-contract.md   # 目录结构与 meta.json 数据契约
-│   ├── registry.json         # 收录仓库注册表
-│   ├── scripts/              # check-updates.mjs、validate.mjs、daily-agent-sync.mjs、sync-trending.mjs
-│   ├── trending/YYYY/MM/     # 每日 GitHub Trending 9 语种归档快照（YYYY-MM-DD.json，单一真源）
+├── AGENTS.md                 # AI Agent translation & engineering handbook
+├── package.json              # Root convenience scripts
+├── content/                  # Single source of truth for multi-language README content
+│   ├── content-contract.md   # Directory layout & meta.json contract
+│   ├── registry.json         # Indexed repositories registry
+│   ├── scripts/              # check-updates, validate, daily-agent-sync, onboard-repos, reconcile-registry
+│   ├── trending/YYYY/MM/     # Daily GitHub Trending 9-language archive snapshots
 │   └── repos/{owner}/{repo}/ # meta.json + source/README.md + translations/{lang}.md
-└── web/                      # Astro 5 SSG + Tailwind CSS v4 + Cloudflare Workers (Static Assets)
-    ├── wrangler.jsonc        # Workers + Static Assets 配置（静态直出优先，未命中回退 Worker）
-    ├── worker/               # 边缘路由 Worker（语言跳转、旧路由兼容、大小写 301、404 兜底）
-    ├── public/               # 静态资源、robots.txt
-    └── src/                  # 静态页面、组件、9 语种 UI 文案、构建期 Markdown 渲染管线
+└── web/                      # Astro 5 SSG + Tailwind CSS v4 + Cloudflare Workers (Static Assets + D1)
+    ├── wrangler.jsonc        # Workers + Static Assets + D1 binding config
+    ├── migrations/           # D1 SQL migrations (analytics + auto-onboard queue)
+    ├── worker/               # Edge router, D1 analytics, and link-verified auto-onboard
+    └── src/                  # Static pages, components, 9-language UI messages, Markdown pipeline
 ```
 
-## 常用命令
+### Common Commands
 
 ```bash
-# 安装前端依赖
+# Install frontend dependencies
 pnpm --dir web install
 
-# 内容层：探测上游 README 更新 / 校验全部仓库
+# Content checks & strict contract validation
 npm run content:check
 npm run content:validate:strict
 npm run content:auto-sync -- --dry-run
 
-# 前端层：本地开发 / 类型检查 + 全量静态构建 / 本地 Worker 预览
+# Frontend dev / typecheck + full SSG build / local Worker preview
 npm run dev
 npm run build
 npm run preview
 ```
 
-## Cloudflare Workers 部署配置
+### Automated GitHub Actions Workflows
 
-在 Cloudflare 控制台 **Workers & Pages → Create → Import a repository** 直接连接本仓库：
+| Workflow | Schedule / Trigger | Purpose |
+| --- | --- | --- |
+| [`daily-sync.yml`](./.github/workflows/daily-sync.yml) | Daily `00:23` CST (+ `02:37` CST backup) | Incremental README sync (<=100 KB full / <=40 KB diff for giant repos, 25 repos / 35 min budget), GitHub Trending 9-lang sync, partner link-loss detection, and preview sync-status reconciliation |
+| [`onboard-repos.yml`](./.github/workflows/onboard-repos.yml) | Worker `workflow_dispatch` / Issue `approved` label | Drains edge D1 auto-onboard queue (`100★+` linked repos) and processes maintainer-approved `<100★` Issues |
 
-- **Root directory（根目录）**：`web`
-- **Build command（构建命令）**：`pnpm build`
-- **Deploy command（部署命令）**：`npx wrangler deploy`
-- **Non-production branch deploy command（预览命令）**：`npx wrangler preview`
-- **Environment variables（环境变量）**：
-  - `NODE_VERSION=22`
-  - `SITE_URL=https://zdoc.app`
+### Cloudflare Workers Deployment
 
-> 说明：`web/wrangler.jsonc` 配置了 `assets.directory = "./dist"` 与 `run_worker_first = ["/"]`。所有已收录的静态页面与 `/raw/*.md` 均由边缘免费静态直出，不消耗 Worker 调用额度；仅根路径 `/`、旧链重定向、大小写纠偏与 404 会进入 Worker。
+Connect this repository in Cloudflare **Workers & Pages**:
 
-## 每日全自动同步（GitHub Actions + Gemini CLI）
+- **Root directory**: `web`
+- **Build command**: `pnpm build`
+- **Deploy command**: `npx wrangler deploy`
+- **Environment variables**: `NODE_VERSION=22`, `SITE_URL=https://zdoc.app`
+- **Worker Secrets** (set in Dashboard as `Secret`, never in `wrangler.jsonc`): `GITHUB_DISPATCH_TOKEN`, `ONBOARD_API_SECRET`
+- **D1 Migrations**: `pnpm --dir web exec wrangler d1 migrations apply zdoc-uv --remote`
 
-仓库内置 [.github/workflows/daily-sync.yml](./.github/workflows/daily-sync.yml)、[content/scripts/daily-agent-sync.mjs](./content/scripts/daily-agent-sync.mjs) 与 [content/scripts/sync-trending.mjs](./content/scripts/sync-trending.mjs)，每天北京时间 **00:23**（`16:23 UTC` 错峰主触发，并在 **02:37** / `18:37 UTC` 设幂等兜底补偿）自动完成 README 增量更新与 GitHub Trending 9 语种同步：
-
-1. 在 GitHub 仓库 **Settings → Secrets and variables → Actions** 中新增 1 个 Secret：
-   - `GEMINI_API_KEY`：来自 Google AI Studio 的 API Key
-2. 工作流执行流程：
-   - 无上游更新时约 15 秒直接退出（不装依赖、0 Token 消耗）；
-   - 有更新时按仓隔离调用无头 `gemini` Agent 执行增量翻译（单轮默认上限 `25` 仓 + `35` 分钟软时间预算，超出优雅顺延至兜底槽，不丢失已完成提交）；
-   - 体积护栏按任务类型区分：全量翻译（`NEW` / `INCOMPLETE`）默认拦截 `> 100 KB` 原文，已收录巨型仓库的纯增量更新（`OUTDATED`）改为按上游 diff 体积拦截（默认 `> 40 KB` 才跳过并提 Issue，常规小幅增量自动定点同步）；
-   - 单仓通过 `validate.mjs --strict`（0 error, 0 warning）才提交，失败自动回滚不阻塞其他仓；
-   - 全部通过全量 `validate:strict` 与 `pnpm --dir web build` 后自动 `git push main`，触发 Cloudflare Workers 自动上线。
-3. 支持在 GitHub **Actions → Daily README Auto Sync → Run workflow** 手动触发单仓测试或 `--dry-run` 演练。
+</details>

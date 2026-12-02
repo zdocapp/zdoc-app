@@ -11,6 +11,11 @@ on:
         description: "Max queued repos to process from edge D1 queue per run (1-10)"
         required: false
         default: "5"
+      preview:
+        description: "Register as preview (auto-pauses daily sync after 14d unless README embeds zdoc.app link)"
+        type: boolean
+        required: false
+        default: false
       model:
         description: "Optional Gemini model override"
         required: false
@@ -100,6 +105,7 @@ jobs:
           TARGET_MODE: ${{ steps.target.outputs.mode }}
           TARGET_REPO: ${{ steps.target.outputs.repo }}
           INPUT_LIMIT: ${{ inputs.limit }}
+          INPUT_PREVIEW: ${{ inputs.preview }}
           INPUT_MODEL: ${{ inputs.model }}
         run: |
           BEFORE=$(git rev-parse HEAD)
@@ -111,6 +117,9 @@ jobs:
             fi
           else
             ARGS+=("--repo" "$TARGET_REPO")
+            if [ "$INPUT_PREVIEW" = "true" ]; then
+              ARGS+=("--preview")
+            fi
           fi
           if [ -n "$INPUT_MODEL" ]; then
             ARGS+=("--model" "$INPUT_MODEL")

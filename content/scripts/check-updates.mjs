@@ -456,6 +456,9 @@ async function main() {
       console.error(`No matching enabled repos found in registry.json for: ${args.repos.join(", ")}`);
       process.exit(1);
     }
+  } else {
+    // Full patrol skips hibernated repos (auto_sync === false) while keeping their static pages published
+    entries = entries.filter((r) => r.auto_sync !== false);
   }
 
   if (!GITHUB_TOKEN && !args.json) {

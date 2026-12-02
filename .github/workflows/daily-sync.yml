@@ -186,12 +186,30 @@ jobs:
           echo "updated=$UPDATED" >> "$GITHUB_OUTPUT"
           echo "attention=$ATTENTION" >> "$GITHUB_OUTPUT"
 
+      - name: Reconcile registry sync status (link activation & 14d preview pause)
+        id: registry_reconcile
+        if: inputs.dry_run != true && inputs.repo == ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BEFORE=$(git rev-parse HEAD)
+          git config user.name "neo"
+          git config user.email "neo.dowithless@gmail.com"
+          node content/scripts/reconcile-registry.mjs --commit
+          AFTER=$(git rev-parse HEAD)
+          if [ "$BEFORE" != "$AFTER" ]; then
+            echo "updated=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "updated=0" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Determine whether commits need push
         id: publish_check
         run: |
           README_UPDATED="${{ steps.sync.outputs.updated || '0' }}"
           TRENDING_UPDATED="${{ steps.trending.outputs.updated || '0' }}"
-          if [ "$README_UPDATED" != "0" ] || [ "$TRENDING_UPDATED" != "0" ]; then
+          REGISTRY_UPDATED="${{ steps.registry_reconcile.outputs.updated || '0' }}"
+          if [ "$README_UPDATED" != "0" ] || [ "$TRENDING_UPDATED" != "0" ] || [ "$REGISTRY_UPDATED" != "0" ]; then
             echo "should_push=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_push=false" >> "$GITHUB_OUTPUT"
