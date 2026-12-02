@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "owner": "laine001",
+  "repo": "ikun-ui",
+  "default_branch": "master",
+  "stargazers_count": 103,
+  "topics": [
+    "ikun",
+    "ikun-ui",
+    "rap",
+    "sing-dance-rap",
+    "ui",
+    "ui-components",
+    "vue3"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+    "committed_at": "2026-05-10T06:32:11Z"
+  },
+  "descriptions": {
+    "de": "🐥 Eine einfache Komponentenbibliothek auf Basis von Vue 3 und ViteJS 🏀",
+    "en": "🐥 A simple component library built with Vue 3 and ViteJS 🏀",
+    "es": "🐥 Una biblioteca de componentes sencilla creada con Vue 3 y ViteJS 🏀",
+    "fr": "🐥 Une bibliothèque de composants simple conçue avec Vue 3 et ViteJS 🏀",
+    "ja": "🐥 Vue 3 と ViteJS で構築されたシンプルなコンポーネントライブラリ 🏀",
+    "ko": "🐥 Vue 3와 ViteJS로 구축된 간단한 컴포넌트 라이브러리 🏀",
+    "pt": "🐥 Uma biblioteca de componentes simples construída com Vue 3 e ViteJS 🏀",
+    "ru": "🐥 Простая библиотека компонентов на базе Vue 3 и ViteJS 🏀",
+    "zh": "🐥 由 Vue 3 和 ViteJS 搭建的简易组件库 🏀"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    },
+    "es": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    },
+    "fr": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    },
+    "ja": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    },
+    "ko": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    },
+    "pt": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    },
+    "ru": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    },
+    "zh": {
+      "source_sha": "0a2630cfb80d859c18882cf273d0ae41586a49f9",
+      "translated_at": "2026-12-02T12:54:00Z"
+    }
+  }
+}
