@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "MrLYC",
+  "repo": "steer",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+    "committed_at": "2026-02-07T14:36:24Z"
+  },
+  "descriptions": {
+    "de": "Steer ermöglicht automatisiertes Lebenszyklus-Management auf Basis von Helm-Test-Flows, schützt Testumgebungen über Kyverno-Cluster-Policies, steuert Ressourcen und protokolliert automatisch die Testhistorie.",
+    "en": "Steer enables automated lifecycle management based on Helm test flows, sets up protections for test environments via Kyverno cluster policies, controls resources and automatically logs test history.",
+    "es": "Steer permite la gestión automatizada del ciclo de vida basada en flujos de pruebas de Helm, configura protecciones para entornos de prueba mediante políticas de clúster de Kyverno, controla recursos y registra automáticamente el historial de pruebas.",
+    "fr": "Steer permet une gestion automatisée du cycle de vie basée sur les flux de test Helm, met en place des protections pour les environnements de test via des politiques de cluster Kyverno, contrôle les ressources et enregistre automatiquement l'historique des tests.",
+    "ja": "Steer は Helm テストフローに基づく自動ライフサイクル管理を実現し、Kyverno クラスターポリシーでテスト環境を保護し、リソースを制御してテスト履歴を自動記録します。",
+    "ko": "Steer는 Helm 테스트 흐름을 기반으로 자동화된 수명 주기 관리를 지원하며, Kyverno 클러스터 정책을 통해 테스트 환경을 보호하고 리소스를 제어하며 테스트 이력을 자동으로 기록합니다.",
+    "pt": "O Steer permite o gerenciamento automatizado de ciclo de vida com base em fluxos de teste do Helm, configura proteções para ambientes de teste via políticas de cluster do Kyverno, controla recursos e registra automaticamente o histórico de testes.",
+    "ru": "Steer обеспечивает автоматизированное управление жизненным циклом на основе сценариев тестирования Helm, защищает тестовые среды с помощью кластерных политик Kyverno, контролирует ресурсы и автоматически ведёт журнал истории тестов.",
+    "zh": "Steer 基于 Helm 测试流程实现自动化生命周期管理，通过 Kyverno 集群策略为测试环境提供保护、控制资源并自动记录测试历史。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    },
+    "en": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    },
+    "es": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    },
+    "fr": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    },
+    "ja": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    },
+    "ko": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    },
+    "pt": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    },
+    "ru": {
+      "source_sha": "e4ba633b8d084e3c2684610c073169a33981cc0c",
+      "translated_at": "2026-12-02T13:00:00Z"
+    }
+  }
+}
