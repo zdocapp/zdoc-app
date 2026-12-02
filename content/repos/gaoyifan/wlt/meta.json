@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "gaoyifan",
+  "repo": "wlt",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+    "committed_at": "2026-09-27T18:11:11Z"
+  },
+  "descriptions": {
+    "de": "Ein leichtgewichtiger Netzwerk-Egress-Manager",
+    "en": "A lightweight network egress manager",
+    "es": "Un gestor ligero de salida de red",
+    "fr": "Un gestionnaire léger de sortie réseau",
+    "ja": "軽量なネットワーク出口マネージャー",
+    "ko": "경량 네트워크 이그레스(출구) 관리자",
+    "pt": "Um gerenciador leve de saída de rede",
+    "ru": "Лёгкий менеджер исходящего сетевого трафика",
+    "zh": "一个基于 Rust 和 Nftables 的轻量级网络出口管理器"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    },
+    "en": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    },
+    "es": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    },
+    "fr": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    },
+    "ja": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    },
+    "ko": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    },
+    "pt": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    },
+    "ru": {
+      "source_sha": "f505b5983f7eebaf24a22623b99e3182c9c476be",
+      "translated_at": "2026-12-02T02:54:00Z"
+    }
+  }
+}
