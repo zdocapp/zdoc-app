@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "gaoyifan",
+  "repo": "smartentry",
+  "default_branch": "master",
+  "stargazers_count": 8,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+    "committed_at": "2025-10-26T19:09:40Z"
+  },
+  "descriptions": {
+    "de": "Der fehlende Entrypoint für Docker",
+    "en": "The missing entrypoint for docker",
+    "es": "El entrypoint que faltaba para Docker",
+    "fr": "Le point d'entrée manquant pour Docker",
+    "ja": "Docker に不足していた汎用エントリーポイント",
+    "ko": "Docker에 부족했던 범용 엔트리포인트",
+    "pt": "O entrypoint que faltava para o Docker",
+    "ru": "Недостающий entrypoint для Docker",
+    "zh": "为 Docker 补齐的通用 Entrypoint"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    },
+    "es": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    },
+    "fr": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    },
+    "ja": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    },
+    "ko": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    },
+    "pt": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    },
+    "ru": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    },
+    "zh": {
+      "source_sha": "9df526fd3973485d234fec773ddd10d3282b4948",
+      "translated_at": "2026-12-02T02:15:00Z"
+    }
+  }
+}
