@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "owner": "tsunhua",
+  "repo": "langmap",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [
+    "language-learning",
+    "language-mapping",
+    "languages"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+    "committed_at": "2026-09-19T03:05:34Z"
+  },
+  "descriptions": {
+    "de": "LangMap ist eine quelloffene, von der Community betriebene Online-Sprachkarte, die Redewendungen und Ausdrücke aus Sprachen der ganzen Welt sammelt, Unterschiede zwischen Sprachen sichtbar macht und eine wertvolle Ressource für Sprachbegeisterte bietet.",
+    "en": "Langmap is an open-source, community-driven online language map that collects phrases and expressions from languages around the world, showcases differences between languages, and provides a valuable resource for language enthusiasts.",
+    "es": "LangMap es un mapa lingüístico en línea de código abierto e impulsado por la comunidad que recopila frases y expresiones de idiomas de todo el mundo, muestra las diferencias entre lenguas y ofrece un valioso recurso para los entusiastas de los idiomas.",
+    "fr": "LangMap est une carte linguistique en ligne open source et animée par la communauté qui rassemble des phrases et expressions de langues du monde entier, met en valeur les différences entre les langues et constitue une ressource précieuse pour les passionnés de langues.",
+    "ja": "LangMap は世界中の言語のフレーズや表現を収集し、言語間の違いを可視化して、語学愛好家に価値ある学習リソースを提供するオープンソースのコミュニティ主導型オンライン言語マップです。",
+    "ko": "LangMap은 전 세계 언어의 구문과 표현을 수집하고 언어 간 차이를 보여주며 언어 애호가들에게 유용한 학습 자료를 제공하는 오픈소스 커뮤니티 기반 온라인 언어 지도입니다.",
+    "pt": "LangMap é um mapa linguístico online de código aberto e impulsionado pela comunidade que coleta frases e expressões de idiomas do mundo todo, destaca as diferenças entre as línguas e oferece um recurso valioso para entusiastas de idiomas.",
+    "ru": "LangMap — это онлайн-карта языков с открытым исходным кодом, развиваемая сообществом, которая собирает фразы и выражения из языков всего мира, показывает различия между языками и служит ценным ресурсом для любителей языков.",
+    "zh": "LangMap 是一个开源、社区驱动的在线语言地图平台，致力于收集世界各地的语言短语和表达方式，展示不同语言之间的差异，为语言爱好者提供有价值的学习资源。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    },
+    "en": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    },
+    "es": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    },
+    "fr": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    },
+    "ja": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    },
+    "ko": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    },
+    "pt": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    },
+    "ru": {
+      "source_sha": "6eb3394864086bf85555677ff0d187da5ddd8d1e",
+      "translated_at": "2026-12-02T02:40:00Z"
+    }
+  }
+}
