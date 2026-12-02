@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "gaoyifan",
+  "repo": "zsh-codex-mode",
+  "default_branch": "main",
+  "stargazers_count": 2,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+    "committed_at": "2026-07-21T17:08:19Z"
+  },
+  "descriptions": {
+    "de": "Codex direkt in Ihrer Zsh.",
+    "en": "Codex, right in your Zsh.",
+    "es": "Codex, directamente en tu Zsh.",
+    "fr": "Codex, directement dans votre Zsh.",
+    "ja": "Zsh の中でそのまま使える Codex。",
+    "ko": "Zsh에서 바로 사용하는 Codex.",
+    "pt": "Codex, diretamente no seu Zsh.",
+    "ru": "Codex прямо в вашем Zsh.",
+    "zh": "直接在你的 Zsh 中使用 Codex。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    },
+    "es": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    },
+    "fr": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    },
+    "ja": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    },
+    "ko": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    },
+    "pt": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    },
+    "ru": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    },
+    "zh": {
+      "source_sha": "cca6121d1092e6c0cf0b325e9a9a1fc6e2fad59c",
+      "translated_at": "2026-12-02T02:46:00Z"
+    }
+  }
+}
