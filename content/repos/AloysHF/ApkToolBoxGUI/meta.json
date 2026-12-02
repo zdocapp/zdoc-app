@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "AloysHF",
+  "repo": "ApkToolBoxGUI",
+  "default_branch": "master",
+  "stargazers_count": 376,
+  "topics": [
+    "convert",
+    "encoding",
+    "password",
+    "recovery"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+    "committed_at": "2026-08-21T04:48:15Z"
+  },
+  "descriptions": {
+    "de": "APKToolBoxGUI ist ein praktisches Werkzeug für Programmierer mit einer benutzerfreundlichen GUI.",
+    "en": "APKToolBoxGUI is a handy tool for programmer with user-friendly GUI.",
+    "es": "APKToolBoxGUI es una herramienta práctica para programadores con una interfaz gráfica fácil de usar.",
+    "fr": "APKToolBoxGUI est un outil pratique pour les programmeurs avec une interface graphique conviviale.",
+    "ja": "APKToolBoxGUI は、使いやすい GUI を備えたプログラマー向けの便利なツールです。",
+    "ko": "APKToolBoxGUI는 사용자 친화적인 GUI를 갖춘 프로그래머용 실용 도구입니다.",
+    "pt": "APKToolBoxGUI é uma ferramenta prática para programadores com uma interface gráfica amigável.",
+    "ru": "APKToolBoxGUI — это удобный инструмент для программистов с дружелюбным графическим интерфейсом.",
+    "zh": "APKToolBoxGUI 是一款界面友好的程序员实用工具箱。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    },
+    "es": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    },
+    "fr": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    },
+    "ja": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    },
+    "ko": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    },
+    "pt": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    },
+    "ru": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    },
+    "zh": {
+      "source_sha": "6c1509cd786e208201d125dcbf2c4a00dbb2540c",
+      "translated_at": "2026-12-02T01:55:00Z"
+    }
+  }
+}
