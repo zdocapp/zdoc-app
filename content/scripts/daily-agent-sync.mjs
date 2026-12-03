@@ -58,7 +58,11 @@ const LANG_GUIDES = {
 const MAX_CAPTURE_BYTES = 256 * 1024;
 const PHASE0_TIMEOUT_MS = 180000; // 3 min for lightweight metadata + source_lang check
 const REPAIR_TIMEOUT_MS = 600000; // 10 min for targeted single-language validation repair
-const QUICK_RETRY_THRESHOLD_MS = 300000; // Auto-retry once if a worker fails quickly (<5 min, e.g. transient 429/503)
+const QUICK_RETRY_THRESHOLD_MS = 300000; // Auto-retry once if a non-429 worker fails quickly (<5 min, e.g. transient 503)
+export const RATE_LIMIT_BACKOFF_MS = [30000, 60000, 120000, 240000, 360000]; // 5 escalating rounds: 30s -> 1m -> 2m -> 4m -> 6m (13.5m total)
+const RATE_LIMIT_RETRY_CONCURRENCY = 2; // Cool-down retry concurrency to avoid re-triggering burst 429
+const RATE_LIMIT_RETRY_STAGGER_MS = 3000;
+const RATE_LIMIT_MIN_RUN_HEADROOM_MS = 4 * 60 * 1000; // Stop retrying if <4m left before retry deadline
 
 export function parseArgs(argv) {
   const args = {
@@ -123,6 +127,127 @@ function run(cmd, cmdArgs, options = {}) {
 
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+export function isRateLimitResult(res) {
+  if (!res || res.status === 0 || res.timedOut) return false;
+  const combined = `${res.stderr || ""}\n${res.stdout || ""}`;
+  if (/POLICY_DECISION_DENY|safety|blocked/i.test(combined)) return false;
+  return /\b429\b|too many requests|rate[- ]?limit(?:ed)?|RESOURCE_EXHAUSTED|quota exceeded|monthly spending cap/i.test(
+    combined
+  );
+}
+
+export async function runWithRateLimitRetry(
+  runAttempt,
+  {
+    label = "gemini",
+    backoffSchedule = RATE_LIMIT_BACKOFF_MS,
+    deadlineMs = Infinity,
+    minHeadroomMs = RATE_LIMIT_MIN_RUN_HEADROOM_MS,
+    quickRetryDelayMs = 5000,
+    sleepFn = sleep,
+    nowFn = Date.now,
+    jitterMs = 2000,
+  } = {}
+) {
+  let res = await runAttempt(0);
+  if (res.status === 0 || res.timedOut) return res;
+
+  if (!isRateLimitResult(res)) {
+    const combined = `${res.stderr || ""}\n${res.stdout || ""}`;
+    const isPolicy = /POLICY_DECISION_DENY|safety|blocked/i.test(combined);
+    if (!isPolicy && quickRetryDelayMs > 0 && res.elapsedMs < QUICK_RETRY_THRESHOLD_MS) {
+      await sleepFn(quickRetryDelayMs);
+      res = await runAttempt(1);
+    }
+    return res;
+  }
+
+  for (let i = 0; i < backoffSchedule.length; i++) {
+    const round = i + 1;
+    const baseWait = backoffSchedule[i];
+    const waitMs = baseWait + (jitterMs > 0 ? Math.floor(Math.random() * jitterMs) : 0);
+    if (Number.isFinite(deadlineMs) && nowFn() + waitMs + minHeadroomMs > deadlineMs) {
+      console.warn(
+        `[daily-sync] [${label}] Hit HTTP 429, stopping before retry round ${round}/${backoffSchedule.length} (waiting ${Math.round(waitMs / 1000)}s would exceed retry deadline).`
+      );
+      break;
+    }
+    console.warn(
+      `[daily-sync] [${label}] Hit HTTP 429; cooling down ${Math.round(waitMs / 1000)}s before retry round ${round}/${backoffSchedule.length}...`
+    );
+    await sleepFn(waitMs);
+    res = await runAttempt(round);
+    if (res.status === 0 || res.timedOut || !isRateLimitResult(res)) {
+      return res;
+    }
+  }
+  return res;
+}
+
+export async function runParallelWithRateLimitRounds(
+  langs,
+  runOneLang,
+  {
+    label = "phase",
+    concurrency = 8,
+    staggerMs = 2500,
+    backoffSchedule = RATE_LIMIT_BACKOFF_MS,
+    retryConcurrency = RATE_LIMIT_RETRY_CONCURRENCY,
+    retryStaggerMs = RATE_LIMIT_RETRY_STAGGER_MS,
+    deadlineMs = Infinity,
+    minHeadroomMs = RATE_LIMIT_MIN_RUN_HEADROOM_MS,
+    sleepFn = sleep,
+    nowFn = Date.now,
+    jitterMs = 2000,
+  } = {}
+) {
+  const resultsByLang = new Map();
+  const initialResults = await runWithConcurrency(langs, concurrency, staggerMs, (lang) =>
+    runOneLang(lang, { round: 0, isRateLimitRound: false })
+  );
+  for (const r of initialResults) resultsByLang.set(r.lang, r);
+
+  for (let i = 0; i < backoffSchedule.length; i++) {
+    const round = i + 1;
+    const allCurrent = langs.map((l) => resultsByLang.get(l));
+    const failed = allCurrent.filter((r) => !r?.ok);
+    if (failed.length === 0) break;
+
+    const rateLimited = failed.filter((r) => r.rateLimited);
+    const hardFailed = failed.filter((r) => !r.rateLimited);
+    if (rateLimited.length === 0) break;
+    if (hardFailed.length > 0) {
+      console.warn(
+        `[daily-sync] [${label}] Skipping 429 retry rounds because non-429 failure(s) already occurred: [${hardFailed.map((f) => f.lang).join(", ")}]`
+      );
+      break;
+    }
+
+    const baseWait = backoffSchedule[i];
+    const waitMs = baseWait + (jitterMs > 0 ? Math.floor(Math.random() * jitterMs) : 0);
+    if (Number.isFinite(deadlineMs) && nowFn() + waitMs + minHeadroomMs > deadlineMs) {
+      console.warn(
+        `[daily-sync] [${label}] Stopping before 429 retry round ${round}/${backoffSchedule.length} for [${rateLimited.map((f) => f.lang).join(", ")}] (waiting ${Math.round(waitMs / 1000)}s would exceed retry deadline).`
+      );
+      break;
+    }
+
+    const retryLangs = rateLimited.map((r) => r.lang);
+    const effectiveRetryConc = Math.min(retryConcurrency, retryLangs.length);
+    console.warn(
+      `[daily-sync] [${label}] ${retryLangs.length}/${langs.length} language(s) hit HTTP 429 ([${retryLangs.join(", ")}]); cooling down ${Math.round(waitMs / 1000)}s before retry round ${round}/${backoffSchedule.length} (concurrency=${effectiveRetryConc})...`
+    );
+    await sleepFn(waitMs);
+
+    const retryResults = await runWithConcurrency(retryLangs, effectiveRetryConc, retryStaggerMs, (lang) =>
+      runOneLang(lang, { round, isRateLimitRound: true })
+    );
+    for (const r of retryResults) resultsByLang.set(r.lang, r);
+  }
+
+  return langs.map((l) => resultsByLang.get(l));
 }
 
 function appendCapped(current, chunk) {
@@ -707,7 +832,7 @@ function buildRepairLangPrompt({ slug, sourceLang, targetLang, issues, preserveT
     .join("\n");
 }
 
-async function runPhase0Metadata({ slug, item, relDir, metaPath, meta, preserveTerms, model }) {
+async function runPhase0Metadata({ slug, item, relDir, metaPath, meta, preserveTerms, model, retryDeadlineMs }) {
   const srcPath = path.join(REPO_ROOT, relDir, "source", "README.md");
   const sourceMd = fs.existsSync(srcPath) ? fs.readFileSync(srcPath, "utf8") : "";
   const currentLang = VALID_LANG_SET.has(meta.source?.lang) ? meta.source.lang : "en";
@@ -744,11 +869,18 @@ async function runPhase0Metadata({ slug, item, relDir, metaPath, meta, preserveT
   if (model) geminiArgs.unshift("-m", model);
 
   console.log(`[daily-sync] [phase0:${slug}] Verifying source.lang & translating 9-lang descriptions...`);
-  let res = await runGeminiAsync(geminiArgs, { timeoutMs: PHASE0_TIMEOUT_MS, label: `phase0:${slug}` });
-  if (res.status !== 0 && !res.timedOut) {
-    await sleep(5000);
-    res = await runGeminiAsync(geminiArgs, { timeoutMs: PHASE0_TIMEOUT_MS, label: `phase0:${slug}:retry` });
-  }
+  const res = await runWithRateLimitRetry(
+    (round) =>
+      runGeminiAsync(geminiArgs, {
+        timeoutMs: PHASE0_TIMEOUT_MS,
+        label: round === 0 ? `phase0:${slug}` : `phase0:${slug}:r${round}`,
+      }),
+    {
+      label: `phase0:${slug}`,
+      deadlineMs: retryDeadlineMs,
+      quickRetryDelayMs: 5000,
+    }
+  );
 
   if (res.status !== 0) {
     // Graceful fallback when description is empty: keep heuristic source_lang and fill empty strings
@@ -813,6 +945,7 @@ async function runParallelTranslationPipeline({
   args,
   allowedPrefixes,
   preservedSnapshots,
+  retryDeadlineMs,
 }) {
   const metaPath = path.join(REPO_ROOT, relDir, "meta.json");
   const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
@@ -828,6 +961,7 @@ async function runParallelTranslationPipeline({
     meta,
     preserveTerms,
     model: args.model,
+    retryDeadlineMs,
   });
   const revertedP0 = revertStrayChangesOutside(allowedPrefixes, preservedSnapshots);
   if (revertedP0.length > 0) {
@@ -859,12 +993,11 @@ async function runParallelTranslationPipeline({
   );
 
   // Phase 1: Per-language parallel Gemini CLI workers (each writes ONLY translations/{lang}.md)
-  const workerResults = await runWithConcurrency(
+  // On HTTP 429, keep all succeeded languages and run up to 5 escalating cool-down retry rounds at low concurrency.
+  const workerResults = await runParallelWithRateLimitRounds(
     targetLangs,
-    args.langConcurrency,
-    args.langStaggerMs,
-    async (lang) => {
-      const label = `${newSlug}:${lang}`;
+    async (lang, { round, isRateLimitRound }) => {
+      const label = round === 0 ? `${newSlug}:${lang}` : `${newSlug}:${lang}:r${round}`;
       const prompt = buildSingleLangPrompt({
         slug: newSlug,
         status: item.status,
@@ -882,9 +1015,17 @@ async function runParallelTranslationPipeline({
       console.log(`[daily-sync] [${label}] started`);
       let res = await runGeminiAsync(geminiArgs, { timeoutMs: args.langTimeoutMs, label });
 
+      const rateLimited = isRateLimitResult(res);
       const combined = `${res.stderr || ""}\n${res.stdout || ""}`;
       const isPolicy = /POLICY_DECISION_DENY|safety|blocked/i.test(combined);
-      if (res.status !== 0 && !res.timedOut && !isPolicy && res.elapsedMs < QUICK_RETRY_THRESHOLD_MS) {
+      if (
+        !isRateLimitRound &&
+        !rateLimited &&
+        res.status !== 0 &&
+        !res.timedOut &&
+        !isPolicy &&
+        res.elapsedMs < QUICK_RETRY_THRESHOLD_MS
+      ) {
         console.warn(
           `[daily-sync] [${label}] failed quickly (${(res.elapsedMs / 1000).toFixed(1)}s, exit=${res.status}); retrying once after 10s...`
         );
@@ -896,15 +1037,22 @@ async function runParallelTranslationPipeline({
       const fileOk = fs.existsSync(mdPath) && fs.readFileSync(mdPath, "utf8").trim().length > 0;
       if (res.status === 0 && fileOk) {
         console.log(`[daily-sync] [${label}] completed in ${(res.elapsedMs / 1000).toFixed(1)}s`);
-        return { lang, ok: true, elapsedMs: res.elapsedMs };
+        return { lang, ok: true, rateLimited: false, elapsedMs: res.elapsedMs };
       }
 
+      const finalRateLimited = isRateLimitResult(res);
       const reason =
         res.status === 0 && !fileOk
           ? `${label}: exited 0 but translations/${lang}.md is missing or empty`
           : formatGeminiFailure(res, label);
-      console.error(`[daily-sync] [${label}] FAILED: ${reason}`);
-      return { lang, ok: false, elapsedMs: res.elapsedMs, reason };
+      console.error(`[daily-sync] [${label}] FAILED${finalRateLimited ? " (429)" : ""}: ${reason}`);
+      return { lang, ok: false, rateLimited: finalRateLimited, elapsedMs: res.elapsedMs, reason };
+    },
+    {
+      label: `phase1:${newSlug}`,
+      concurrency: args.langConcurrency,
+      staggerMs: args.langStaggerMs,
+      deadlineMs: retryDeadlineMs,
     }
   );
 
@@ -954,21 +1102,31 @@ async function runParallelTranslationPipeline({
       console.log(
         `[daily-sync] [phase3:${newSlug}] Validation found issues in [${repairLangs.join(", ")}]; running targeted repair...`
       );
-      await runWithConcurrency(repairLangs, args.langConcurrency, args.langStaggerMs, async (lang) => {
-        const label = `${newSlug}:${lang}:repair`;
-        const repairPrompt = buildRepairLangPrompt({
-          slug: newSlug,
-          sourceLang: freshMeta.source.lang,
-          targetLang: lang,
-          issues: byLang.get(lang),
-          preserveTerms,
-        });
-        const geminiArgs = ["-p", repairPrompt, "--yolo"];
-        if (args.model) geminiArgs.unshift("-m", args.model);
-        const r = await runGeminiAsync(geminiArgs, { timeoutMs: REPAIR_TIMEOUT_MS, label });
-        console.log(`[daily-sync] [${label}] finished in ${(r.elapsedMs / 1000).toFixed(1)}s (exit=${r.status})`);
-        return r;
-      });
+      await runParallelWithRateLimitRounds(
+        repairLangs,
+        async (lang, { round }) => {
+          const label = round === 0 ? `${newSlug}:${lang}:repair` : `${newSlug}:${lang}:repair:r${round}`;
+          const repairPrompt = buildRepairLangPrompt({
+            slug: newSlug,
+            sourceLang: freshMeta.source.lang,
+            targetLang: lang,
+            issues: byLang.get(lang),
+            preserveTerms,
+          });
+          const geminiArgs = ["-p", repairPrompt, "--yolo"];
+          if (args.model) geminiArgs.unshift("-m", args.model);
+          const r = await runGeminiAsync(geminiArgs, { timeoutMs: REPAIR_TIMEOUT_MS, label });
+          const rl = isRateLimitResult(r);
+          console.log(`[daily-sync] [${label}] finished in ${(r.elapsedMs / 1000).toFixed(1)}s (exit=${r.status}${rl ? ", 429" : ""})`);
+          return { lang, ok: r.status === 0, rateLimited: rl, elapsedMs: r.elapsedMs };
+        },
+        {
+          label: `phase3:${newSlug}`,
+          concurrency: args.langConcurrency,
+          staggerMs: args.langStaggerMs,
+          deadlineMs: retryDeadlineMs,
+        }
+      );
 
       const revertedP3 = revertStrayChangesOutside(allowedPrefixes, preservedSnapshots);
       if (revertedP3.length > 0) {
@@ -1312,6 +1470,12 @@ async function main() {
       !diffInfo.failed &&
       diffInfo.diffBytes <= args.parallelDiffThreshold;
 
+    // Safe retry deadline: single-repo invocations get >=35m; multi-repo runs stay within soft timeBudget + 10m buffer
+    const retryDeadlineMs =
+      actionable.length === 1
+        ? Date.now() + Math.max(args.timeBudgetMs, 35 * 60 * 1000)
+        : startedAtMs + args.timeBudgetMs + 10 * 60 * 1000;
+
     if (useSingleSessionSmallOutdated) {
       // Fast single-session path for tiny OUTDATED diffs (<= 4 KB)
       const prompt = buildAgentPrompt(item, diffInfo, newSlug, {
@@ -1324,7 +1488,18 @@ async function main() {
       console.log(
         `[daily-sync] Launching single-session Gemini CLI for small OUTDATED diff on ${newSlug} (${diffInfo.diffBytes} B)${args.model ? ` (model=${args.model})` : ""}...`
       );
-      const agentRes = await runGeminiAsync(geminiArgs, { timeoutMs: args.timeoutMs, label: newSlug });
+      const agentRes = await runWithRateLimitRetry(
+        (round) =>
+          runGeminiAsync(geminiArgs, {
+            timeoutMs: args.timeoutMs,
+            label: round === 0 ? newSlug : `${newSlug}:r${round}`,
+          }),
+        {
+          label: newSlug,
+          deadlineMs: retryDeadlineMs,
+          quickRetryDelayMs: 10000,
+        }
+      );
 
       const reverted = revertStrayChangesOutside(allowedPrefixes, preservedSnapshots);
       if (reverted.length > 0) {
@@ -1358,6 +1533,7 @@ async function main() {
         args,
         allowedPrefixes,
         preservedSnapshots,
+        retryDeadlineMs,
       });
       if (!pipeRes.ok) {
         rollbackRepo(oldSlug, newSlug, isRenamed);
