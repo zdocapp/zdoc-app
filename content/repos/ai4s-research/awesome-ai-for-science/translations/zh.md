@@ -604,6 +604,7 @@
 - [Foldseek](https://github.com/steineggerlab/foldseek) - 使用学习得到的 3Di 结构字母表（VQ-VAE）把三级相互作用离散为结构 token，实现快速准确的蛋白结构搜索，可在序列搜索的速度下完成蛋白宇宙规模的结构比对（比 DALI/TM-align 快 4-5 个数量级），并支撑 SaProt、ESMAtlas 搜索与 AFDB 聚类等众多 AI4S 工具（Steinegger Lab，Nature Biotechnology 2023）
 - [ImmunoStruct (Nature Machine Intelligence 2025)](https://github.com/KrishnaswamyLab/ImmunoStruct) - 多模态深度学习框架，整合肽-MHC 蛋白序列、结构与生化性质，结合癌症-野生型对比学习预测传染病表位与癌症新抗原的 I 类免疫原性，支持个性化疫苗设计（Krishnaswamy Lab，耶鲁大学）
 - [mosaic](https://github.com/escalante-bio/mosaic) - 组合目标蛋白设计框架，通过基于 JAX 的梯度优化在连续松弛序列空间上整合 Boltz、AlphaFold2、OpenFold3、ProteinMPNN 与 ESM，用于多性质结合物设计（319+ stars，MIT License，2025）
+- [Chaperone (RosettaCommons, bioRxiv 2026)](https://github.com/RosettaCommons/chaperone) - 统一的工具集 harness，使结构生物学工具能够互操作以实现可靠的智能体蛋白质设计，将设计、折叠、序列与分析模块——RFD3/RFD2、Proteina-Complexa、BindCraft、BoltzGen、DISCO、Protein/LigandMPNN、AF3、RF3、Boltz-2、Chai-1、Protenix、OpenFold3、ESMFold2 以及 RMSD/Foldseek/RASA/H-bond 指标——串联为具备自动 SLURM 编排、分块与路径追踪的可复现流水线；内置适用于 Claude Code/Codex 编写、运行与调试流水线的 agent skills 和 AGENTS.md 项目上下文，已在小分子结合蛋白、纳米颗粒、对称组装体和酶设计中得到验证（184+ stars，MIT 协议）
 - [TxGemma (Google DeepMind, 2025)](https://huggingface.co/collections/google/txgemma-release-67dd92e931c857d15e4d1e87) - 基于 Gemma-2 的开放 LLM 家族（2B/9B/27B），面向疗法开发，在来自 Therapeutics Data Commons 的 700 万个样本上微调；支持小分子、蛋白质、核酸、疾病与细胞系的分类、回归与生成任务，并提供用于科学对话与智能体集成的对话变体（Agentic-Tx），在 64/66 项疗法任务上持平或超越 SOTA（权重开放于 HuggingFace）
 #### 基因组学与生物信息学
 - [RhoFold+](https://github.com/ml4bio/RhoFold) - 使用在 2370 万条序列上预训练的 RNA 语言模型进行端到端 RNA 三维结构预测，在 RNA-Puzzles 与 CASP15 上优于现有方法和人类专家组（Nature Methods 2024）
