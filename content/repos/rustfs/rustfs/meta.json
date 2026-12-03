@@ -3,7 +3,7 @@
   "owner": "rustfs",
   "repo": "rustfs",
   "default_branch": "main",
-  "stargazers_count": 36653,
+  "stargazers_count": 36851,
   "topics": [
     "ai-native",
     "ai-storage",
@@ -23,8 +23,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "ae25c0be3e3812915080072af992f104f027af3c",
-    "committed_at": "2026-11-29T03:50:24Z"
+    "sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+    "committed_at": "2026-12-03T02:34:28Z"
   },
   "descriptions": {
     "de": "RustFS ist ein quelloffenes, S3-kompatibles Hochleistungs-Objektspeichersystem mit Unterstützung für Migration und Koexistenz mit anderen S3-kompatiblen Plattformen wie MinIO und Ceph.",
@@ -39,36 +39,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     },
     "es": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     },
     "fr": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     },
     "ja": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     },
     "ko": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     },
     "pt": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     },
     "ru": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     },
     "zh": {
-      "source_sha": "ae25c0be3e3812915080072af992f104f027af3c",
-      "translated_at": "2026-11-30T03:38:00Z"
+      "source_sha": "8ce204e37eb585c5cb7b2672f3f85947476a6224",
+      "translated_at": "2026-12-03T05:43:35Z"
     }
   }
 }
