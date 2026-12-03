@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "xtr-hub",
+  "repo": "typora-onelight-theme",
+  "default_branch": "onelight",
+  "stargazers_count": 0,
+  "topics": [
+    "css",
+    "typora",
+    "typora-theme",
+    "typora-themes"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+    "committed_at": "2026-11-09T13:07:59Z"
+  },
+  "descriptions": {
+    "de": "OneLight-Theme für Typora",
+    "en": "OneLight Theme for Typora",
+    "es": "Tema OneLight para Typora",
+    "fr": "Thème OneLight pour Typora",
+    "ja": "Typora 用 OneLight テーマ",
+    "ko": "Typora용 OneLight 테마",
+    "pt": "Tema OneLight para Typora",
+    "ru": "Тема OneLight для Typora",
+    "zh": "Typora 的 OneLight 主题"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    },
+    "en": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    },
+    "es": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    },
+    "fr": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    },
+    "ja": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    },
+    "ko": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    },
+    "pt": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    },
+    "ru": {
+      "source_sha": "5ba7fc2f704db2d1be069866703eaf4e65b65039",
+      "translated_at": "2026-12-03T03:33:01Z"
+    }
+  }
+}
