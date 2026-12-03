@@ -1,5 +1,5 @@
 name: Submit Repository to zdoc.app
-description: Request 9-language auto-synced README translations for a public GitHub repository (especially projects under 100 stars).
+description: Request 9-language daily-synced README translations for a public GitHub repository.
 title: "[Add Repo] owner/repo"
 labels: ["repo-request"]
 body:
@@ -7,8 +7,8 @@ body:
     attributes:
       value: |
         Thanks for submitting your repository to **zdoc.app**!
-        - **Fastest way (all repos)**: Embed the links from [zdoc.app/en/add](https://zdoc.app/en/add) in your README and click **Verify Link & Activate** — repos with 100+ stars onboard automatically in 2–4 minutes, and smaller repos are queued automatically without filling out this form.
-        - **Manual submission**: If you prefer submitting manually, embed the links in your README first and submit this form. Once a maintainer adds the `approved` label, translations publish automatically.
+        - **Fastest way (no form needed)**: Embed the links from [zdoc.app/en/add](https://zdoc.app/en/add) in your README and click **Verify Link & Submit** — once verified, your repository is automatically queued for maintainer review and published in 9 languages (typically within 24 hours).
+        - **Manual submission**: If you prefer submitting manually, embed the links in your README first and submit this form. Once a maintainer reviews and adds the `approved` label, translations are published in the next daily batch.
   - type: input
     id: repo
     attributes:

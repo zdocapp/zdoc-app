@@ -117,19 +117,35 @@
 * 保持技术准确性和简洁度，不随意发挥、不增删原文事实。
 * 表格列数、标题层级（`#` 数量）、列表缩进层级与原文严格一致。
 
-### 4. 本地手动每日同步流程（Trending + README）
+### 4. 本地每日例行维护流程（Trending + Approved 新仓上架 + README 同步）
 
-当用户要求“执行本地每日同步”或手动运行 `Daily README & Trending Auto Sync` 时，由当前 Coding Agent 直接完成全部工作：
+本流程**完全幂等**（重复执行不会重翻今日已完整的 Trending、不会重翻已收录的新仓、不会重翻 `UP_TO_DATE` 的旧仓）。当用户要求“执行本地每日维护/同步”时，由当前 Coding Agent 一次性按以下顺序完成：
 
 * **红线约束**：
-  * **禁止调用付费 API 或外部 CLI Agent**：严禁运行 `daily-agent-sync.mjs`、不带 `--fetch-only` 的 `sync-trending.mjs` 或 `gemini` CLI。
+  * **禁止调用付费 API 或外部 CLI Agent**：严禁运行 `daily-agent-sync.mjs`、`onboard-repos.mjs`、不带 `--fetch-only` 的 `sync-trending.mjs` 或 `gemini` CLI；所有翻译与编辑由当前 Coding Agent 直接完成。
   * **默认只提交不推送**：只做本地 `git commit`，**禁止自动执行 `git push`**（除非用户明确要求）。
 * **执行顺序**：
   1. **拉取最新代码**：确认 `git status` 工作区干净后执行 `git pull --rebase origin main`。
-  2. **同步今日 Trending**：运行 `node content/scripts/sync-trending.mjs --fetch-only`，直接补全 `content/trending/YYYY/MM/YYYY-MM-DD.json` 中 `description` 非空但 `descriptions` 缺失的 9 语种字段（严禁改动其他任何字段，保持 2 空格缩进合法 JSON）；若有变更则提交：`chore(trending): sync GitHub Trending YYYY-MM-DD`。
-  3. **同步待更新 README**：运行 `node content/scripts/check-updates.mjs --json` 获取待处理仓库（建议中小仓优先、>100 KB 巨型仓放最后），逐仓按第 2 节 SOP 执行 `--sync-source` 与翻译（`OUTDATED` 尤其是 >100 KB 大文件必须基于 `git diff` 做精准局部编辑，严禁全文重写）；每仓必须通过 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（0 errors & 0 warnings）后单仓独立提交。
-  4. **校准 Registry**：运行 `node content/scripts/reconcile-registry.mjs --commit`。
-  5. **全量验收与汇报**：运行 `npm run content:validate:strict` 与 `pnpm --dir web build`，全部通过后输出本次新增 commit 列表、Trending 与各仓库同步明细及验收结果，等待用户确认后手动推送。
+  2. **同步今日 Trending（幂等）**：
+     * 检查今日北京时间对应的 `content/trending/YYYY/MM/YYYY-MM-DD.json`：若已存在且所有非空 `description` 均已具备完整 9 语种 `descriptions`，则**直接跳过（0 消耗）**。
+     * 否则运行 `node content/scripts/sync-trending.mjs --fetch-only`，补全缺失的 9 语种 `descriptions`（严禁改动其他字段，保持 2 空格缩进合法 JSON），校验后提交：`chore(trending): sync GitHub Trending YYYY-MM-DD`。
+  3. **批量上架已 `approved` 的新仓 Issues（幂等）**：
+     * 运行 `node content/scripts/local-onboard-issues.mjs --json` 获取当前所有 `open` 且带 `approved` 标签的 Issues（已收录完整的仓库归类为 `already_indexed`，**自动跳过**；`pending` 列表按 README 从小到大排序）。
+     * 若 `pending` 为空则直接跳过；否则对每个 `pending` 仓库依次执行：
+       1. 运行 `node content/scripts/local-onboard-issues.mjs --register {owner}/{repo}` 将其追加到 `content/registry.json` 末尾（严禁重排既有条目）；
+       2. 运行 `node content/scripts/check-updates.mjs --repo {owner}/{repo} --sync-source` 拉取原文与基础元数据；
+       3. 按第 2 节 SOP 完成首次 8 语种翻译与 9 语种 `descriptions` 补全；
+       4. 运行 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（必须 0 errors & 0 warnings）；
+       5. 原子单仓提交：`git add content/registry.json content/repos/{owner}/{repo} && git commit -m "translation({owner}/{repo}): initial 8 languages"`。
+     * 若 `already_indexed` 中存在尚未关闭的旧 Issue，汇总提醒用户在推送后关单（若已确认在 `origin/main` 上线，可直接运行 `--close-published`）。
+  4. **同步已有仓库 README 更新（幂等）**：
+     * 运行 `node content/scripts/check-updates.mjs --json` 获取所有待处理仓库（`UP_TO_DATE` 自动跳过；建议中小仓优先、>100 KB 巨型仓放最后）。
+     * 逐仓按第 2 节 SOP 执行 `--sync-source` 与翻译（`OUTDATED` 尤其是 >100 KB 大文件必须基于 `git diff` 做精准局部编辑，严禁全文重写），每仓通过 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（0 errors & 0 warnings）后单仓独立提交。
+  5. **校准 Registry**：运行 `node content/scripts/reconcile-registry.mjs --commit`（无变动自动跳过）。
+  6. **全量验收与汇报**：
+     * 若本轮产生了新 commit，运行 `npm run content:validate:strict` 与 `pnpm --dir web build` 全部通过；若本轮无任何变更则跳过构建。
+     * 输出简洁汇总（本次新增 commit 列表、Trending/新仓上架/增量更新/invalid Issues 明细与验收结果），等待用户审核并执行 `git push origin main`。
+     * 用户推送上线后，可运行 `node content/scripts/local-onboard-issues.mjs --close-published` 自动评论上线链接并关闭已发布的 `approved` Issues。
 
 ---
 

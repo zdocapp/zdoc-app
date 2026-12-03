@@ -1,11 +1,12 @@
 name: Daily README & Trending Auto Sync
 
+# NOTE: Automatic cron schedule is intentionally disabled to avoid unexpected Gemini API costs.
+# Daily Trending + README sync now runs locally via Coding Agent (see AGENTS.md section 4).
+# Keep workflow_dispatch available for emergency manual cloud runs only.
 on:
-  schedule:
-    # Primary: daily at 16:23 UTC (00:23 Beijing Time, off top-of-hour peak)
-    - cron: "23 16 * * *"
-    # Backup: daily at 21:37 UTC (05:37 Beijing Time, no-op if primary already synced today)
-    - cron: "37 21 * * *"
+  # schedule:
+  #   - cron: "23 16 * * *"
+  #   - cron: "37 21 * * *"
   workflow_dispatch:
     inputs:
       repo:

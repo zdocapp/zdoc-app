@@ -1,5 +1,8 @@
 name: Auto Onboard Linked Repositories
 
+# NOTE: Automatic `issues: labeled` trigger is intentionally disabled to avoid unexpected Gemini API costs.
+# Approved Issues are now onboarded locally via Coding Agent using `content/scripts/local-onboard-issues.mjs`
+# (see AGENTS.md section 4). Keep workflow_dispatch available for emergency manual cloud runs only.
 on:
   workflow_dispatch:
     inputs:
@@ -37,8 +40,8 @@ on:
         description: "Optional Gemini model override"
         required: false
         default: ""
-  issues:
-    types: [labeled]
+  # issues:
+  #   types: [labeled]
 
 permissions:
   contents: write
@@ -47,7 +50,7 @@ permissions:
 
 jobs:
   onboard:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && github.event.label.name == 'approved')
+    if: github.event_name == 'workflow_dispatch'
     concurrency:
       group: zdoc-onboard-repos
       cancel-in-progress: false
