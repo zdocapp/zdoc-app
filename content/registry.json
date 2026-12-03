@@ -47,7 +47,7 @@
     { "owner": "jae-jae", "repo": "searxng-mul-mcp", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "AloysHF", "repo": "CacheSim", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["jiangxincode/CacheSim"] },
     { "owner": "agentlang-ai", "repo": "agentlang", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "dingyufei615", "repo": "ai-code-review-helper", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "Usagi-org", "repo": "ai-code-review-helper", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["dingyufei615/ai-code-review-helper"] },
     { "owner": "pyheight", "repo": "ttk-file-explorer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "jae-jae", "repo": "traefik-route-manager", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "lihowfun", "repo": "O-ALL-WANT", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
