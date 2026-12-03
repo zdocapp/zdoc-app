@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "owner": "miaokingsoft",
+  "repo": "NAS-Reader",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [
+    "article",
+    "dsm7",
+    "nas",
+    "php8",
+    "reading",
+    "synology"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "a9712fb2515f5d385a8949a98fc57dab91bd13f1",
+    "committed_at": "2025-11-02T05:29:02Z"
+  },
+  "descriptions": {
+    "de": "Eine persönliche Artikel-Leseplattform auf Basis von PHP und MariaDB mit responsivem Design und Theme-Wechsel. Sie unterstützt das Durchsuchen, Suchen, Speichern und Verwalten von Artikeln, lässt sich mit n8n für automatische Artikelimporte kombinieren und ist ideal für die Bereitstellung auf einem Synology NAS als eigene Offline-Wissensdatenbank.",
+    "en": "A personal article reading platform built with PHP and MariaDB featuring a responsive design and theme switching. It supports browsing, searching, bookmarking, and managing articles, pairs with n8n for automated article ingestion, and is tailored for Synology NAS deployment as your personal offline knowledge base.",
+    "es": "Una plataforma personal de lectura de artículos basada en PHP y MariaDB con diseño responsivo y cambio de tema. Admite explorar, buscar, guardar en favoritos y gestionar artículos, se integra con n8n para la ingesta automatizada y está optimizada para desplegarse en Synology NAS como base de conocimiento sin conexión.",
+    "fr": "Une plateforme personnelle de lecture d'articles basée sur PHP et MariaDB avec un design réactif et un changement de thème. Elle prend en charge la navigation, la recherche, la mise en favoris et la gestion d'articles, s'associe à n8n pour l'importation automatisée et s'adapte parfaitement à un NAS Synology comme base de connaissances hors ligne.",
+    "ja": "PHPとMariaDBをベースに開発された個人向けの記事閲覧プラットフォームです。レスポンシブデザインとテーマ切り替えを備え、記事の閲覧・検索・お気に入り・管理に対応し、n8nによる自動収集・登録と連携でき、Synology NAS環境で専用のオフラインナレッジベースとして快適に運用できます。",
+    "ko": "PHP와 MariaDB 기반으로 개발된 개인용 아티클 읽기 플랫폼으로, 반응형 디자인과 테마 전환 기능을 갖추고 있으며 기사 탐색, 검색, 북마크 및 관리 기능을 지원합니다. n8n 자동 수집 도구와 연동해 기사를 자동 등록할 수 있으며 Synology NAS 환경에 최적화되어 나만의 오프라인 지식 베이스를 구축할 수 있습니다.",
+    "pt": "Uma plataforma pessoal de leitura de artigos desenvolvida com PHP e MariaDB, com design responsivo e alternância de temas. Suporta navegação, busca, favoritos e gerenciamento de artigos, integra-se ao n8n para ingestão automatizada e é ideal para implantação em Synology NAS como sua base de conhecimento offline.",
+    "ru": "Персональная платформа для чтения статей на базе PHP и MariaDB с адаптивным дизайном и переключением тем. Поддерживает просмотр, поиск, добавление в закладки и управление статьями, интегрируется с n8n для автоматического сбора материалов и отлично подходит для развёртывания на Synology NAS в качестве офлайн-базы знаний.",
+    "zh": "这是一个基于PHP和MariaDB开发的个人文章阅读平台，具备响应式设计和主题切换功能，支持文章浏览、搜索、收藏及管理等操作，可配合n8n定时采集工具实现自动化文章入库，完美适配群晖NAS环境部署，为您打造专属的离线知识库。"
+  },
+  "translations": {
+    "en": {
+      "source_sha": "a9712fb2515f5d385a8949a98fc57dab91bd13f1",
+      "translated_at": "2026-12-03T09:47:30Z"
+    }
+  }
+}
