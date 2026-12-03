@@ -4,8 +4,8 @@ on:
   schedule:
     # Primary: daily at 16:23 UTC (00:23 Beijing Time, off top-of-hour peak)
     - cron: "23 16 * * *"
-    # Backup: daily at 18:37 UTC (02:37 Beijing Time, no-op if primary already synced today)
-    - cron: "37 18 * * *"
+    # Backup: daily at 21:37 UTC (05:37 Beijing Time, no-op if primary already synced today)
+    - cron: "37 21 * * *"
   workflow_dispatch:
     inputs:
       repo:
