@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "arajgor1",
+  "repo": "synapse",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+    "committed_at": "2026-05-13T21:56:00Z"
+  },
+  "descriptions": {
+    "de": "Audit · Observability · Konflikt · Intent · Reasoning : Middleware für agentische Team-Workflows",
+    "en": "Audit · Observability · Conflict · Intent · Reasoning : Middleware for Agentic Team Workflows",
+    "es": "Auditoría · Observabilidad · Conflicto · Intención · Razonamiento : Middleware para flujos de trabajo de equipos agénticos",
+    "fr": "Audit · Observabilité · Conflit · Intention · Raisonnement : Middleware pour les workflows d'équipes agentiques",
+    "ja": "監査 · オブザーバビリティ · 競合 · 意図 · 推論 : エージェントチームワークフロー向けミドルウェア",
+    "ko": "감사 · 관측 가능성 · 충돌 · 의도 · 추론 : 에이전트 팀 워크플로를 위한 미들웨어",
+    "pt": "Auditoria · Observabilidade · Conflito · Intenção · Raciocínio : Middleware para fluxos de trabalho de equipes agênticas",
+    "ru": "Аудит · Наблюдаемость · Конфликты · Намерения · Рассуждения : Middleware для рабочих процессов агентных команд",
+    "zh": "审计 · 可观测性 · 冲突 · 意图 · 推理：面向多智能体团队工作流的中间件"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    },
+    "es": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    },
+    "fr": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    },
+    "ja": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    },
+    "ko": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    },
+    "pt": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    },
+    "ru": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    },
+    "zh": {
+      "source_sha": "e402f840afcc08896d44f34afb99439e97fcf4c6",
+      "translated_at": "2026-12-03T06:34:04Z"
+    }
+  }
+}
