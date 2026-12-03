@@ -111,6 +111,7 @@
     { "owner": "jeff1121", "repo": "TradingAgents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "Smartuil", "repo": "Github-Recap", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "breakingcircuits1337", "repo": "BCs-Book_NG", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "MrLYC", "repo": "steer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
+    { "owner": "MrLYC", "repo": "steer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "davidkc0", "repo": "roomie-kit", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["roomie-kit"] }
   ]
 }

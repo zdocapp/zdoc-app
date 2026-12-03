@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "davidkc0",
+  "repo": "roomie-kit",
+  "default_branch": "main",
+  "stargazers_count": 10,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+    "committed_at": "2026-05-13T01:58:21Z"
+  },
+  "descriptions": {
+    "de": "Open-Source-Starter für Live-Streaming und virtuelle Räume mit Avataren, Supabase, Agora-Audio/Video und Capacitor-Mobil-Apps.",
+    "en": "Open-source live streaming & virtual rooms starter with avatars, Supabase, Agora voice/video, and Capacitor mobile apps.",
+    "es": "Starter de código abierto para streaming en vivo y salas virtuales con avatares, Supabase, voz/video de Agora y aplicaciones móviles con Capacitor.",
+    "fr": "Starter open-source pour le streaming en direct et les salles virtuelles avec avatars, Supabase, voix/vidéo Agora et applications mobiles Capacitor.",
+    "ja": "アバター、Supabase、Agora音声/ビデオ、Capacitorモバイルアプリを備えたオープンソースのライブ配信＆仮想ルームスターター。",
+    "ko": "아바타, Supabase, Agora 음성/영상, Capacitor 모바일 앱을 갖춘 오픈소스 라이브 스트리밍 및 가상 룸 스타터.",
+    "pt": "Starter de código aberto para streaming ao vivo e salas virtuais com avatares, Supabase, voz/vídeo da Agora e aplicativos móveis Capacitor.",
+    "ru": "Опенсорсный стартер для прямых трансляций и виртуальных комнат с аватарами, Supabase, голосовой/видеосвязью Agora и мобильными приложениями на Capacitor.",
+    "zh": "包含虚拟化身、Supabase、Agora 音视频与 Capacitor 移动应用的开源直播和虚拟房间入门套件。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    },
+    "es": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    },
+    "fr": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    },
+    "ja": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    },
+    "ko": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    },
+    "pt": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    },
+    "ru": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    },
+    "zh": {
+      "source_sha": "d0ea41ab445a66f22e0c9a8c40977cf8ab974738",
+      "translated_at": "2026-12-03T02:48:16Z"
+    }
+  }
+}
