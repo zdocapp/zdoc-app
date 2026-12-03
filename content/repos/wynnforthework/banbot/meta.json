@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "wynnforthework",
+  "repo": "banbot",
+  "default_branch": "dev",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+    "committed_at": "2025-08-11T23:35:37Z"
+  },
+  "descriptions": {
+    "de": "Ein leistungsstarker, benutzerfreundlicher, ereignisgesteuerter Trading-Bot für mehrere Symbole, Strategien, Zeitrahmen und Konten",
+    "en": "a high-performance, easy-to-use, multi-symbol, multi-strategy, multi-period, multi-account event-driven trading bot",
+    "es": "Un bot de trading de alto rendimiento, fácil de usar y basado en eventos, con soporte multisímbolo, multiestrategia, multiperíodo y multicuenta",
+    "fr": "Un bot de trading événementiel haute performance, facile à utiliser, multi-symboles, multi-stratégies, multi-périodes et multi-comptes",
+    "ja": "マルチシンボル・マルチ戦略・マルチ時間足・マルチアカウントに対応した高性能で使いやすいイベント駆動型トレーディングボット",
+    "ko": "다중 심볼, 다중 전략, 다중 기간, 다중 계정을 지원하는 고성능의 사용하기 쉬운 이벤트 기반 트레이딩 봇",
+    "pt": "Um bot de trading orientado a eventos de alto desempenho, fácil de usar, multi-símbolo, multi-estratégia, multi-período e multi-conta",
+    "ru": "Высокопроизводительный, простой в использовании событийно-ориентированный торговый бот с поддержкой множества символов, стратегий, таймфреймов и аккаунтов",
+    "zh": "一款高性能、易用、支持多交易对、多策略、多周期、多账户的事件驱动交易机器人"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    },
+    "es": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    },
+    "fr": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    },
+    "ja": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    },
+    "ko": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    },
+    "pt": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    },
+    "ru": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    },
+    "zh": {
+      "source_sha": "f075c16a1fdabd36332be25361d833081a49fea0",
+      "translated_at": "2026-12-03T06:36:25Z"
+    }
+  }
+}
