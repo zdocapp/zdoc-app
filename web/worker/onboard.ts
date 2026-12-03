@@ -10,7 +10,7 @@ export interface OnboardEnv extends AnalyticsEnv {
 }
 
 const DEFAULT_MIN_AUTO_STARS = 100;
-const DEFAULT_DAILY_AUTO_CAP = 25;
+const DEFAULT_DAILY_AUTO_CAP = 0; // 0 = route all verified submissions to automatic GitHub review Issues (local maintainer batch onboarding)
 const DEFAULT_DAILY_ISSUE_CAP = 50;
 const DEFAULT_OWNER_DAILY_ISSUES = 5;
 const MIN_README_BYTES = 500;
@@ -602,7 +602,7 @@ async function createAutoReviewIssue(
     `| Review Reason | ${triggerReason || "Standard review"} |`,
     "",
     "---",
-    "_Maintainer action: add the `approved` label to automatically translate, validate, and publish this repository._",
+    "_Maintainer action: add the `approved` label to queue this repository for the next local translation & publish run._",
   ].join("\n");
 
   try {
@@ -642,6 +642,7 @@ async function ensureAutoReviewIssue(
   nowSec: number,
   dailyIssueCap: number,
   ownerDailyLimit: number,
+  allowTakeoverQueued = false,
 ): Promise<OnboardOutcome> {
   const canonicalKey = inspection.canonicalSlug.toLowerCase();
 
@@ -717,6 +718,9 @@ async function ensureAutoReviewIssue(
 
   // 4. Atomically acquire a short-lived D1 lock so concurrent requests never create duplicate Issues
   const lockStaleCutoff = nowSec - CREATING_ISSUE_STALE_SEC;
+  const blockedStatusesSql = allowTakeoverQueued
+    ? "('issue_created', 'creating_issue')"
+    : "('queued', 'processing', 'issue_created', 'creating_issue')";
   const lockRes = await db
     .prepare(
       `INSERT INTO onboard_queue (slug, canonical_slug, status, stars, reason, attempts, created_at, updated_at)
@@ -726,7 +730,7 @@ async function ensureAutoReviewIssue(
          status = 'creating_issue',
          stars = excluded.stars,
          updated_at = excluded.updated_at
-       WHERE onboard_queue.status NOT IN ('queued', 'processing', 'issue_created', 'creating_issue')
+       WHERE onboard_queue.status NOT IN ${blockedStatusesSql}
           OR (onboard_queue.status = 'creating_issue' AND onboard_queue.updated_at < ?)`,
     )
     .bind(canonicalKey, inspection.canonicalSlug, inspection.stars, nowSec, nowSec, lockStaleCutoff)
@@ -752,7 +756,7 @@ async function ensureAutoReviewIssue(
         };
       }
     }
-    if (latest?.status === "queued" || latest?.status === "processing") {
+    if (!allowTakeoverQueued && (latest?.status === "queued" || latest?.status === "processing")) {
       return { kind: latest.status, canonicalSlug: latest.canonical_slug, stars: latest.stars };
     }
     return {
@@ -833,7 +837,8 @@ async function evaluateAndTriggerOnboard(
   }
 
   const minAutoStars = parsePositiveInt(env.ONBOARD_MIN_STARS, DEFAULT_MIN_AUTO_STARS, 0);
-  const dailyCap = parsePositiveInt(env.ONBOARD_DAILY_CAP, DEFAULT_DAILY_AUTO_CAP, 1);
+  const dailyCap = parsePositiveInt(env.ONBOARD_DAILY_CAP, DEFAULT_DAILY_AUTO_CAP, 0);
+  const instantAutoEnabled = dailyCap > 0;
   const dailyIssueCap = parsePositiveInt(env.ONBOARD_DAILY_ISSUE_CAP, DEFAULT_DAILY_ISSUE_CAP, 1);
   const ownerDailyLimit = parsePositiveInt(env.ONBOARD_OWNER_DAILY_ISSUES, DEFAULT_OWNER_DAILY_ISSUES, 1);
 
@@ -865,7 +870,7 @@ async function evaluateAndTriggerOnboard(
         }
       }
 
-      if (existing.status === "queued") {
+      if (instantAutoEnabled && existing.status === "queued") {
         if (nowSec - existing.updated_at >= REDISPATCH_STALE_SEC && existing.attempts <= MAX_ONBOARD_ATTEMPTS) {
           ctx.waitUntil(
             (async () => {
@@ -877,7 +882,7 @@ async function evaluateAndTriggerOnboard(
         return { kind: "queued", canonicalSlug: existing.canonical_slug, stars: existing.stars };
       }
 
-      if (existing.status === "processing" && nowSec - existing.updated_at < PROCESSING_STALE_SEC) {
+      if (instantAutoEnabled && existing.status === "processing" && nowSec - existing.updated_at < PROCESSING_STALE_SEC) {
         return { kind: "processing", canonicalSlug: existing.canonical_slug, stars: existing.stars };
       }
 
@@ -971,10 +976,10 @@ async function evaluateAndTriggerOnboard(
       const existingCanonical = await env.DB.prepare("SELECT * FROM onboard_queue WHERE slug = ?")
         .bind(canonicalKey)
         .first<OnboardQueueRow>();
-      if (existingCanonical?.status === "queued") {
+      if (instantAutoEnabled && existingCanonical?.status === "queued") {
         return { kind: "queued", canonicalSlug: existingCanonical.canonical_slug, stars: existingCanonical.stars };
       }
-      if (existingCanonical?.status === "processing" && nowSec - existingCanonical.updated_at < PROCESSING_STALE_SEC) {
+      if (instantAutoEnabled && existingCanonical?.status === "processing" && nowSec - existingCanonical.updated_at < PROCESSING_STALE_SEC) {
         return { kind: "processing", canonicalSlug: existingCanonical.canonical_slug, stars: existingCanonical.stars };
       }
       if (existingCanonical?.status === "done" && nowSec - existingCanonical.updated_at < DONE_DEPLOY_GRACE_SEC) {
@@ -995,8 +1000,8 @@ async function evaluateAndTriggerOnboard(
       }
     }
 
-    // Channel A: 100★+ and README <= 80 KB -> Instant automatic translation (atomic D1 lock before quota consumption)
-    if (inspection.status === "eligible_auto") {
+    // Channel A: 100★+ and README <= 80 KB -> Instant automatic translation (only when ONBOARD_DAILY_CAP > 0)
+    if (instantAutoEnabled && inspection.status === "eligible_auto") {
       const staleProcessingCutoff = nowSec - PROCESSING_STALE_SEC;
       const staleDoneCutoff = nowSec - DONE_DEPLOY_GRACE_SEC;
       const enqueueRes = await env.DB.prepare(
@@ -1099,15 +1104,20 @@ async function evaluateAndTriggerOnboard(
       );
     }
 
-    // Channel B: Under 100★ or Large README (>80 KB) -> Automatic GitHub Issue creation
+    // Channel B: Automatic GitHub Issue creation for maintainer review (all repos when instant auto-onboard is off)
+    const reviewReason =
+      !instantAutoEnabled && inspection.status === "eligible_auto"
+        ? "Queued for daily maintainer review"
+        : inspection.reason;
     return ensureAutoReviewIssue(
       env.DB,
       inspection,
-      inspection.reason,
+      reviewReason,
       token,
       nowSec,
       dailyIssueCap,
       ownerDailyLimit,
+      !instantAutoEnabled,
     );
   } catch (err) {
     console.error("[onboard] Edge onboard error:", err);
@@ -1236,8 +1246,8 @@ function renderReviewSubmittedPage(locale: string, canonicalSlug: string, issueN
   const title = isZh ? `已提交收录 ${safeSlug} | zdoc.app` : `Submitted ${safeSlug} | zdoc.app`;
   const heading = isZh ? "已检测到 README 链接，已自动进入收录队列" : "zdoc Link Verified — Queued for Publishing";
   const body = isZh
-    ? `我们已确认 <strong>${safeSlug}</strong> 的官方 README 包含 zdoc.app 链接，并为你自动创建了收录追踪记录（<strong>Issue #${issueNumber}</strong>）。人工确认后会立即自动生成 9 语种译文并上线（通常 24 小时内），你无需进行任何其他操作。`
-    : `We verified the zdoc.app link in <strong>${safeSlug}</strong>'s official README and automatically queued it for publishing (<strong>Issue #${issueNumber}</strong>). Once confirmed, 9-language translations will publish automatically (typically within 24 hours) with no further action needed.`;
+    ? `我们已确认 <strong>${safeSlug}</strong> 的官方 README 包含 zdoc.app 链接，并为你自动创建了收录追踪记录（<strong>Issue #${issueNumber}</strong>）。维护者确认后将完成 9 语种翻译并上线（通常 24 小时内），你无需进行任何其他操作。`
+    : `We verified the zdoc.app link in <strong>${safeSlug}</strong>'s official README and automatically queued it for publishing (<strong>Issue #${issueNumber}</strong>). Once confirmed by a maintainer, 9-language translations will be published (typically within 24 hours) with no further action needed.`;
   const trackLabel = isZh ? `查看收录进度 (Issue #${issueNumber})` : `Track Progress (Issue #${issueNumber})`;
   const ghLabel = isZh ? "返回 GitHub 原仓库" : "View on GitHub";
 
