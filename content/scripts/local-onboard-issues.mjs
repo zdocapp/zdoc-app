@@ -28,8 +28,43 @@ const REPOS_DIR = path.join(CONTENT_ROOT, "repos");
 const GITHUB_OWNER = process.env.ZDOC_GITHUB_OWNER?.trim() || "zdocapp";
 const GITHUB_REPO = process.env.ZDOC_GITHUB_REPO?.trim() || "zdoc-app";
 const SUPPORTED_LANGS = ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"];
+const SUPPORTED_LANG_SET = new Set(SUPPORTED_LANGS);
+const LANG_DISPLAY_NAMES = {
+  de: "Deutsch",
+  en: "English",
+  es: "Español",
+  fr: "Français",
+  ja: "日本語",
+  ko: "한국어",
+  pt: "Português",
+  ru: "Русский",
+  zh: "简体中文",
+};
 const MIN_README_BYTES = 500;
 const SLUG_RE = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
+
+const LATIN_STOPWORDS = {
+  en: new Set([
+    "the", "and", "for", "with", "that", "this", "from", "your", "are", "you",
+    "can", "will", "not", "use", "using", "into", "more", "all", "build", "run",
+  ]),
+  de: new Set([
+    "und", "der", "die", "das", "für", "mit", "ist", "ein", "eine", "nicht",
+    "oder", "auf", "aus", "wird", "werden", "sind", "kann", "über", "auch", "zum",
+  ]),
+  fr: new Set([
+    "les", "des", "pour", "avec", "dans", "une", "est", "vous", "sur", "par",
+    "nous", "sont", "plus", "tout", "cette", "être", "faire", "peut", "aux", "qui",
+  ]),
+  es: new Set([
+    "los", "las", "para", "con", "una", "por", "del", "que", "como", "más",
+    "este", "esta", "son", "puede", "desde", "sobre", "entre", "todos", "hacer", "usar",
+  ]),
+  pt: new Set([
+    "não", "para", "com", "uma", "por", "dos", "das", "que", "como", "mais",
+    "você", "este", "esta", "são", "pode", "sobre", "também", "entre", "todos", "usar",
+  ]),
+};
 
 function parseArgs(argv) {
   const args = {
@@ -118,6 +153,99 @@ function readmeContainsRepoZdocLink(readmeText, owner, repo) {
     "i"
   );
   return re.test(String(readmeText || ""));
+}
+
+/**
+ * Heuristic source language detection aligned with check-updates.mjs.
+ */
+export function guessSourceLang(markdown) {
+  const cleaned = String(markdown || "")
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
+    .replace(/`[^`]*`/g, " ")
+    .replace(/https?:\/\/\S+/g, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/\]\([^)]*\)/g, " ");
+
+  const kana = (cleaned.match(/[\u3040-\u30ff]/g) || []).length;
+  const hangul = (cleaned.match(/[\uac00-\ud7af]/g) || []).length;
+  const cyrillic = (cleaned.match(/[\u0400-\u04ff]/g) || []).length;
+  const han = (cleaned.match(/[\u4e00-\u9fff]/g) || []).length;
+  const latin = (cleaned.match(/[A-Za-z]/g) || []).length;
+
+  if (kana >= 20) return "ja";
+  if (hangul >= 20) return "ko";
+  if (cyrillic >= 40) return "ru";
+  if (han >= 40 && han * 3 >= latin) return "zh";
+
+  const words = cleaned.toLowerCase().match(/\p{L}+/gu) || [];
+  if (words.length < 15) return "en";
+
+  const scores = { en: 0, de: 0, fr: 0, es: 0, pt: 0 };
+  for (const w of words) {
+    if (LATIN_STOPWORDS.en.has(w)) scores.en++;
+    if (LATIN_STOPWORDS.de.has(w)) scores.de++;
+    if (LATIN_STOPWORDS.fr.has(w)) scores.fr++;
+    if (LATIN_STOPWORDS.es.has(w)) scores.es++;
+    if (LATIN_STOPWORDS.pt.has(w)) scores.pt++;
+  }
+
+  scores.de += Math.min(8, (cleaned.match(/[äöüßÄÖÜ]/g) || []).length);
+  scores.es += Math.min(8, (cleaned.match(/[ñÑ¿¡]/g) || []).length * 2);
+  scores.pt += Math.min(8, (cleaned.match(/[ãõÃÕ]/g) || []).length * 2);
+  scores.fr += Math.min(6, (cleaned.match(/[œŒêëîïûùàè]/g) || []).length);
+
+  let bestNonEn = "de";
+  for (const lang of ["de", "fr", "es", "pt"]) {
+    if (scores[lang] > scores[bestNonEn]) bestNonEn = lang;
+  }
+  if (scores[bestNonEn] >= 6 && scores[bestNonEn] > scores.en * 1.15) {
+    return bestNonEn;
+  }
+  return "en";
+}
+
+/**
+ * Extracts supported locale codes embedded in zdoc.app / readme-i18n.com links for the given repo slug(s).
+ * Unsupported locale codes (e.g. `it`, `vi`, `zh-CN`) are ignored.
+ */
+export function extractEmbeddedLangsFromReadme(readmeText, slugs) {
+  const text = String(readmeText || "");
+  const slugList = Array.isArray(slugs) ? slugs : [slugs];
+  const uniqueSlugs = [...new Set(slugList.filter((s) => typeof s === "string" && s.includes("/")))];
+  const found = new Set();
+
+  for (const slug of uniqueSlugs) {
+    const [owner, repo] = slug.split("/");
+    if (!owner || !repo) continue;
+    const re = new RegExp(
+      `https?:\\/\\/(?:www\\.)?(?:zdoc\\.app|readme-i18n\\.com)\\/([a-zA-Z-]+)\\/${escapeRegex(owner)}\\/${escapeRegex(repo)}(?:[/?#)\\]"'\\s>|]|$)`,
+      "gi"
+    );
+    for (const m of text.matchAll(re)) {
+      const lang = m[1].toLowerCase();
+      if (SUPPORTED_LANG_SET.has(lang)) {
+        found.add(lang);
+      }
+    }
+  }
+
+  return [...found].sort();
+}
+
+/**
+ * Resolves the normalized `target_langs` subset to store in registry.json.
+ * - Excludes `sourceLang`.
+ * - Returns `null` (meaning all 8 target languages) when empty or when all 8 targets are already covered.
+ */
+export function resolveTargetLangs(embeddedLangs, sourceLang) {
+  const validSource = SUPPORTED_LANG_SET.has(sourceLang) ? sourceLang : "en";
+  const allTargets = SUPPORTED_LANGS.filter((l) => l !== validSource);
+  const filtered = [...new Set((embeddedLangs || []).filter((l) => SUPPORTED_LANG_SET.has(l) && l !== validSource))].sort();
+  if (filtered.length === 0 || filtered.length >= allTargets.length) {
+    return null;
+  }
+  return filtered;
 }
 
 async function ghRequest(apiPath, { method = "GET", body = null, allow404 = false } = {}) {
@@ -216,7 +344,12 @@ function hasCompleteLocalTranslations(entry) {
   try {
     const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
     const sourceLang = meta.source?.lang || "en";
-    const required = SUPPORTED_LANGS.filter((l) => l !== sourceLang);
+    const base =
+      Array.isArray(entry.target_langs) && entry.target_langs.length > 0 ? entry.target_langs : SUPPORTED_LANGS;
+    let required = base.filter((l) => l !== sourceLang);
+    if (required.length === 0) {
+      required = SUPPORTED_LANGS.filter((l) => l !== sourceLang);
+    }
     return required.every((l) => fs.existsSync(path.join(repoDir, "translations", `${l}.md`)));
   } catch {
     return false;
@@ -262,6 +395,10 @@ async function inspectUpstreamRepo(slug) {
     readmeContainsRepoZdocLink(readmeText, canonicalOwner, canonicalRepo) ||
     readmeContainsRepoZdocLink(readmeText, reqOwner, reqRepo);
 
+  const detectedSourceLang = guessSourceLang(readmeText);
+  const embeddedLangs = extractEmbeddedLangsFromReadme(readmeText, [canonicalSlug, slug]);
+  const targetLangs = resolveTargetLangs(embeddedLangs, detectedSourceLang);
+
   return {
     ok: true,
     canonicalOwner,
@@ -270,21 +407,82 @@ async function inspectUpstreamRepo(slug) {
     stars,
     readmeBytes,
     hasZdocLink,
+    detectedSourceLang,
+    embeddedLangs,
+    targetLangs,
   };
 }
 
-function readOriginMainRegistry() {
+function readOriginMainFile(relPath) {
   const gitCandidates = ["/opt/homebrew/bin/git", "/Library/Developer/CommandLineTools/usr/bin/git", "git"];
   for (const bin of gitCandidates) {
-    const res = spawnSync(bin, ["show", "origin/main:content/registry.json"], {
+    const res = spawnSync(bin, ["show", `origin/main:${relPath}`], {
       cwd: REPO_ROOT,
       encoding: "utf8",
     });
     if (res.status === 0 && res.stdout.trim()) {
-      return readRegistry(res.stdout);
+      return res.stdout;
     }
   }
   return null;
+}
+
+function readOriginMainRegistry() {
+  const raw = readOriginMainFile("content/registry.json");
+  return raw ? readRegistry(raw) : null;
+}
+
+function readPublishedMeta(owner, repo, allowLocal) {
+  const relMeta = `content/repos/${owner}/${repo}/meta.json`;
+  try {
+    if (allowLocal) {
+      const localPath = path.join(REPO_ROOT, relMeta);
+      if (fs.existsSync(localPath)) return JSON.parse(fs.readFileSync(localPath, "utf8"));
+    } else {
+      const raw = readOriginMainFile(relMeta);
+      if (raw) return JSON.parse(raw);
+    }
+  } catch {
+    // Fallback to registry entry info
+  }
+  return null;
+}
+
+export function buildPublishedComment(canonicalSlug, publishedEntry, meta = null) {
+  const sourceLang = SUPPORTED_LANG_SET.has(meta?.source?.lang) ? meta.source.lang : "en";
+  const transLangs =
+    meta?.translations && typeof meta.translations === "object"
+      ? Object.keys(meta.translations).filter((l) => SUPPORTED_LANG_SET.has(l) && l !== sourceLang).sort()
+      : Array.isArray(publishedEntry?.target_langs) && publishedEntry.target_langs.length > 0
+        ? publishedEntry.target_langs.filter((l) => SUPPORTED_LANG_SET.has(l) && l !== sourceLang).sort()
+        : SUPPORTED_LANGS.filter((l) => l !== sourceLang);
+
+  const isPartial =
+    Array.isArray(publishedEntry?.target_langs) &&
+    publishedEntry.target_langs.length > 0 &&
+    transLangs.length < SUPPORTED_LANGS.length - 1;
+
+  // For full 8-language repos show key highlights (en/zh/ja/ko); for partial target_langs show the exact translated locales (+ source).
+  const displayLangs = isPartial
+    ? [...new Set([sourceLang, ...transLangs])]
+    : ["en", "zh", "ja", "ko"].filter((l) => l === sourceLang || transLangs.includes(l));
+
+  const lines = [
+    `🎉 **${canonicalSlug}** is now live on **zdoc.app**!`,
+    "",
+    ...displayLangs.map((lang) => {
+      const label = LANG_DISPLAY_NAMES[lang] || lang;
+      const suffix = isPartial && lang === sourceLang ? " (source)" : "";
+      return `- ${label}${suffix}: https://zdoc.app/${lang}/${canonicalSlug}`;
+    }),
+    `- Badge snippet & language selector: https://zdoc.app/en/add?repo=${encodeURIComponent(canonicalSlug)}`,
+    "",
+    isPartial
+      ? "Translations stay in sync with your upstream README on our daily update cycle. Need more languages? Just add the corresponding `zdoc.app` links to your README and they will be picked up automatically."
+      : "Translations stay in sync with your upstream README on our daily update cycle.",
+  ];
+
+  return lines.join("\n");
 }
 
 async function cmdInspect(args) {
@@ -360,6 +558,9 @@ async function cmdInspect(args) {
       stars: upstream.stars,
       readme_bytes: upstream.readmeBytes,
       has_zdoc_link: upstream.hasZdocLink,
+      detected_source_lang: upstream.detectedSourceLang,
+      embedded_langs: upstream.embeddedLangs,
+      target_langs: upstream.targetLangs,
       preview: !upstream.hasZdocLink || hasPreviewLabel,
       in_registry_incomplete: Boolean(existingCanonical),
     });
@@ -387,8 +588,9 @@ async function cmdInspect(args) {
   );
   for (const p of pending) {
     const kb = (p.readme_bytes / 1024).toFixed(1);
+    const langsLabel = Array.isArray(p.target_langs) && p.target_langs.length > 0 ? p.target_langs.join(",") : "all(8)";
     console.log(
-      `  PENDING  #${p.issue_number}  ${p.slug}  (${p.stars}★, ${kb} KB, link=${p.has_zdoc_link}, preview=${p.preview})`
+      `  PENDING  #${p.issue_number}  ${p.slug}  (${p.stars}★, ${kb} KB, src=${p.detected_source_lang}, langs=${langsLabel}, link=${p.has_zdoc_link}, preview=${p.preview})`
     );
   }
   for (const a of alreadyIndexed) {
@@ -432,6 +634,19 @@ async function cmdRegister(args) {
         }
       }
     }
+    // Additive target_langs sync if existing entry uses a subset
+    if (Array.isArray(existing.target_langs) && existing.target_langs.length > 0 && upstream.embeddedLangs.length > 0) {
+      const localMeta = readPublishedMeta(existing.owner, existing.repo, true);
+      const srcLang = SUPPORTED_LANG_SET.has(localMeta?.source?.lang)
+        ? localMeta.source.lang
+        : upstream.detectedSourceLang;
+      const merged = resolveTargetLangs([...existing.target_langs, ...upstream.embeddedLangs], srcLang);
+      if (merged === null) {
+        delete existing.target_langs;
+      } else {
+        existing.target_langs = merged;
+      }
+    }
     if (upstream.hasZdocLink) {
       delete existing.preview_since;
       delete existing.auto_sync;
@@ -439,8 +654,9 @@ async function cmdRegister(args) {
       if (!existing.preview_since) existing.preview_since = todayUtc;
     }
     fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
+    const langsNote = Array.isArray(existing.target_langs) ? existing.target_langs.join(",") : "all(8)";
     console.log(
-      `[local-onboard] Updated existing registry entry for ${upstream.canonicalSlug} (has_zdoc_link=${upstream.hasZdocLink}).`
+      `[local-onboard] Updated existing registry entry for ${upstream.canonicalSlug} (has_zdoc_link=${upstream.hasZdocLink}, target_langs=${langsNote}).`
     );
     return;
   }
@@ -457,14 +673,18 @@ async function cmdRegister(args) {
   if (raw.toLowerCase() !== upstream.canonicalSlug.toLowerCase()) {
     entry.aliases = [raw];
   }
+  if (Array.isArray(upstream.targetLangs) && upstream.targetLangs.length > 0) {
+    entry.target_langs = upstream.targetLangs;
+  }
   if (isPreview) {
     entry.preview_since = todayUtc;
   }
 
   registry.repos.push(entry);
   fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
+  const langsNote = Array.isArray(entry.target_langs) ? entry.target_langs.join(",") : "all(8)";
   console.log(
-    `[local-onboard] Appended ${upstream.canonicalSlug} to content/registry.json (has_zdoc_link=${upstream.hasZdocLink}${isPreview ? `, preview_since=${todayUtc}` : ""}).`
+    `[local-onboard] Appended ${upstream.canonicalSlug} to content/registry.json (has_zdoc_link=${upstream.hasZdocLink}, target_langs=${langsNote}${isPreview ? `, preview_since=${todayUtc}` : ""}).`
   );
 }
 
@@ -528,17 +748,8 @@ async function cmdClosePublished(args) {
     }
 
     const canonicalSlug = `${publishedEntry.owner}/${publishedEntry.repo}`;
-    const commentBody = [
-      `🎉 **${canonicalSlug}** is now live on **zdoc.app**!`,
-      "",
-      `- English: https://zdoc.app/en/${canonicalSlug}`,
-      `- 简体中文: https://zdoc.app/zh/${canonicalSlug}`,
-      `- 日本語: https://zdoc.app/ja/${canonicalSlug}`,
-      `- 한국어: https://zdoc.app/ko/${canonicalSlug}`,
-      `- Badge snippet & all 9 languages: https://zdoc.app/en/add?repo=${encodeURIComponent(canonicalSlug)}`,
-      "",
-      "Translations stay in sync with your upstream README on our daily update cycle.",
-    ].join("\n");
+    const publishedMeta = readPublishedMeta(publishedEntry.owner, publishedEntry.repo, args.allowLocal);
+    const commentBody = buildPublishedComment(canonicalSlug, publishedEntry, publishedMeta);
 
     if (args.dryRun) {
       console.log(`[local-onboard] [dry-run] Would comment and close #${iss.number} (${canonicalSlug}).`);

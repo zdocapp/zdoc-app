@@ -27,7 +27,7 @@
 | `ru` | Русский（俄语） | 规范技术俄语 |
 | `zh` | 简体中文 | 专业、流畅、符合中文技术社区习惯，中英文之间适度留白 |
 
-**语种覆盖原则**：每个启用（`enabled: true`）的仓库，除源语言 `source.lang` 外，必须完整产出其余 **8 种**目标语言的译文文件 `content/repos/{owner}/{repo}/translations/{lang}.md`，并补全 `meta.json` 中全部 9 种语言的 `descriptions`。
+**语种覆盖原则**：每个启用（`enabled: true`）的仓库，默认覆盖除源语言 `source.lang` 外的全部 **8 种**目标语言；若 `content/registry.json` 中该仓库配置了 `target_langs`（例如新仓上架时由脚本按 README 嵌入的 `zdoc.app/{lang}/...` 链接自动提取的子集，最多支持上述 8 种目标语种，不支持的语种自动忽略），则正文译文 `content/repos/{owner}/{repo}/translations/{lang}.md` 仅需覆盖 `target_langs` 中除 `source.lang` 外的指定语种。无论是否配置 `target_langs`，均建议补全 `meta.json` 中全部 9 种语言的 `descriptions`（保障全站 9 语种列表页展示完整）。
 
 **收录排序原则**：首页「推荐项目」严格按 `content/registry.json` 中 `repos` 数组的顺序展示（对应老站按收录时间依次向下排列的逻辑）。**后续新增仓库必须追加到 `content/registry.json` 的 `repos` 数组末尾**，严禁插入顶部/中间或按星标、字母顺序重排既有条目。
 
@@ -57,10 +57,10 @@
 #### 阶段二：执行翻译（区分首次 vs 增量）
 
 **场景 A：首次收录（`NEW`）或补齐缺失语言（`INCOMPLETE`）**
-1. 仔细核对 `content/repos/{owner}/{repo}/meta.json` 中的 `source.lang`（脚本给出的是启发式初判，若不准确请修正为真实源语言）。
-2. 阅读 `content/repos/{owner}/{repo}/source/README.md` 全文及 `content/registry.json` 中该仓库的 `preserve_terms`。
-3. 依次将正文翻译并写入 `content/repos/{owner}/{repo}/translations/{lang}.md`（除 `source.lang` 外的其余 8 种语言）。
-4. 将 `meta.json.descriptions[source.lang]` 翻译并补齐其余 8 种语言到 `meta.json.descriptions`（若原仓库描述为空字符串 `""`，则各语言也保持 `""`；若原仓库 GitHub 简介的语种与 `source.lang` 不一致——例如英文 README 但 GitHub 简介写的是中文——需同时将 `descriptions[source.lang]` 修正为 `source.lang` 对应语种）。
+1. 仔细核对 `content/repos/{owner}/{repo}/meta.json` 中的 `source.lang`（脚本给出的是启发式初判，若不准确请修正为真实源语言；若修正了 `source.lang`，请同步核对 `content/registry.json` 中该仓库的 `target_langs` 是否与 README 实际嵌入的 `zdoc.app/{lang}/...` 链接一致，避免误剔或漏翻）。
+2. 阅读 `content/repos/{owner}/{repo}/source/README.md` 全文及 `content/registry.json` 中该仓库的 `preserve_terms` 与 `target_langs`（缺省表示除 `source.lang` 外的全部 8 种目标语言）。
+3. 依次将正文翻译并写入对应目标语种的 `content/repos/{owner}/{repo}/translations/{lang}.md`（按 `target_langs` 过滤掉 `source.lang`；缺省时为其余全部 8 种语言）。
+4. 将 `meta.json.descriptions[source.lang]` 翻译并补齐其余 8 种语言到 `meta.json.descriptions`（共 9 语种；若原仓库描述为空字符串 `""`，则各语言也保持 `""`；若原仓库 GitHub 简介的语种与 `source.lang` 不一致——例如英文 README 但 GitHub 简介写的是中文——需同时将 `descriptions[source.lang]` 修正为 `source.lang` 对应语种）。
 5. 更新 `meta.json.translations[lang]`：
    * `source_sha` 设为当前 `meta.json.source.sha`
    * `translated_at` 设为真实当前 UTC ISO 8601 时间（如通过系统时间获取，禁止编造未来时间）
@@ -132,16 +132,16 @@
   3. **批量上架已 `approved` 的新仓 Issues（幂等）**：
      * 运行 `node content/scripts/local-onboard-issues.mjs --json` 获取当前所有 `open` 且带 `approved` 标签的 Issues（已收录完整的仓库归类为 `already_indexed`，**自动跳过**；`pending` 列表按 README 从小到大排序）。
      * 若 `pending` 为空则直接跳过；否则对每个 `pending` 仓库依次执行：
-       1. 运行 `node content/scripts/local-onboard-issues.mjs --register {owner}/{repo}` 将其追加到 `content/registry.json` 末尾（严禁重排既有条目）；
+       1. 运行 `node content/scripts/local-onboard-issues.mjs --register {owner}/{repo}` 将其追加到 `content/registry.json` 末尾（脚本会自动扫描 README 中嵌入的 `zdoc.app/{lang}/...` 链接写入 `target_langs`，不支持语种自动忽略，无具体目标语种链接时默认全 8 语种；严禁重排既有条目）；
        2. 运行 `node content/scripts/check-updates.mjs --repo {owner}/{repo} --sync-source` 拉取原文与基础元数据；
-       3. 按第 2 节 SOP 完成首次 8 语种翻译与 9 语种 `descriptions` 补全；
+       3. 按第 2 节 SOP 仅翻译 `registry.json` 中该仓库 `target_langs` 指定的目标语种（缺省为全 8 语种），并补齐 9 语种 `descriptions`；
        4. 运行 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（必须 0 errors & 0 warnings）；
-       5. 原子单仓提交：`git add content/registry.json content/repos/{owner}/{repo} && git commit -m "translation({owner}/{repo}): initial 8 languages"`。
+       5. 原子单仓提交：`git add content/registry.json content/repos/{owner}/{repo} && git commit -m "translation({owner}/{repo}): initial <N> language(s)"`（全 8 语种用 `initial 8 languages`）。
      * 若 `already_indexed` 中存在尚未关闭的旧 Issue，汇总提醒用户在推送后关单（若已确认在 `origin/main` 上线，可直接运行 `--close-published`）。
   4. **同步已有仓库 README 更新（幂等）**：
      * 运行 `node content/scripts/check-updates.mjs --json` 获取所有待处理仓库（`UP_TO_DATE` 自动跳过；建议中小仓优先、>100 KB 巨型仓放最后）。
      * 逐仓按第 2 节 SOP 执行 `--sync-source` 与翻译（`OUTDATED` 尤其是 >100 KB 大文件必须基于 `git diff` 做精准局部编辑，严禁全文重写），每仓通过 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（0 errors & 0 warnings）后单仓独立提交。
-  5. **校准 Registry**：运行 `node content/scripts/reconcile-registry.mjs --commit`（无变动自动跳过）。
+  5. **校准 Registry（含 `target_langs` 单向扩充）**：运行 `node content/scripts/reconcile-registry.mjs --commit`（无变动自动跳过；若输出 `[EXPANDED]` 表示某子集语种仓库在 README 中新增了支持语种链接，顺手按第 2 节 `INCOMPLETE` 流程补翻新增语种并提交）。
   6. **全量验收与汇报**：
      * 若本轮产生了新 commit，运行 `npm run content:validate:strict` 与 `pnpm --dir web build` 全部通过；若本轮无任何变更则跳过构建。
      * 输出简洁汇总（本次新增 commit 列表、Trending/新仓上架/增量更新/invalid Issues 明细与验收结果），等待用户审核并执行 `git push origin main`。

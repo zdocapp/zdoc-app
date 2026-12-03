@@ -1,11 +1,14 @@
 #!/usr/bin/env node
 /**
- * Reconciles preview repository sync states in content/registry.json:
+ * Reconciles repository sync states and additive `target_langs` in content/registry.json:
  *   1. If an unlinked/paused repo's upstream README now contains a zdoc.app link ->
  *      activates full sync (`has_zdoc_link: true`, removes `preview_since` and `auto_sync: false`).
  *   2. If a preview repo still has no zdoc.app link after 14 days ->
  *      pauses daily sync (`auto_sync: false`) while keeping `enabled: true`
  *      so published static pages remain accessible without 404s.
+ *   3. For enabled repos using a `target_langs` subset, scans local `source/README.md` ->
+ *      additively merges any newly embedded supported zdoc.app language links (never shrinks;
+ *      removes `target_langs` once all 8 target languages are covered).
  *
  * Usage:
  *   node content/scripts/reconcile-registry.mjs
@@ -16,10 +19,12 @@ import { execSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { extractEmbeddedLangsFromReadme, resolveTargetLangs } from "./local-onboard-issues.mjs";
 
 const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
 const REGISTRY_PATH = path.join(CONTENT_ROOT, "registry.json");
+const REPOS_DIR = path.join(CONTENT_ROOT, "repos");
 
 const DEFAULT_PAUSE_DAYS = 14;
 
@@ -119,6 +124,73 @@ export function reconcileRegistryEntries(repos, liveLinkMap, todayIso, pauseDays
   return { changed, activated, paused };
 }
 
+/**
+ * Pure additive target_langs expansion based on README zdoc.app links.
+ * Never shrinks existing `target_langs`; removes the field once all 8 target languages are covered.
+ */
+export function reconcileTargetLangs(repos, repoReadmeInfoMap) {
+  const expanded = [];
+  let changed = false;
+
+  for (const entry of repos || []) {
+    if (entry.enabled === false) continue;
+    if (!Array.isArray(entry.target_langs) || entry.target_langs.length === 0) continue;
+
+    const slug = `${entry.owner}/${entry.repo}`;
+    const info = repoReadmeInfoMap.get(slug.toLowerCase());
+    if (!info || !info.readmeText) continue;
+
+    const slugs = [slug, ...(Array.isArray(entry.aliases) ? entry.aliases : [])];
+    const embedded = extractEmbeddedLangsFromReadme(info.readmeText, slugs);
+    if (embedded.length === 0) continue;
+
+    const prevSet = new Set(entry.target_langs);
+    const merged = resolveTargetLangs([...entry.target_langs, ...embedded], info.sourceLang || "en");
+
+    if (merged === null) {
+      const added = embedded.filter((l) => l !== (info.sourceLang || "en") && !prevSet.has(l));
+      delete entry.target_langs;
+      expanded.push({ repo: slug, added, upgraded_to_all: true });
+      changed = true;
+    } else {
+      const added = merged.filter((l) => !prevSet.has(l));
+      if (added.length > 0) {
+        entry.target_langs = merged;
+        expanded.push({ repo: slug, added, upgraded_to_all: false });
+        changed = true;
+      }
+    }
+  }
+
+  return { changed, expanded };
+}
+
+function loadLocalReadmeInfoForSubsetRepos(repos) {
+  const infoMap = new Map();
+  for (const entry of repos || []) {
+    if (entry.enabled === false) continue;
+    if (!Array.isArray(entry.target_langs) || entry.target_langs.length === 0) continue;
+    const repoDir = path.join(REPOS_DIR, entry.owner, entry.repo);
+    const readmePath = path.join(repoDir, "source", "README.md");
+    const metaPath = path.join(repoDir, "meta.json");
+    if (!fs.existsSync(readmePath)) continue;
+    try {
+      const readmeText = fs.readFileSync(readmePath, "utf8");
+      let sourceLang = "en";
+      if (fs.existsSync(metaPath)) {
+        const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+        if (typeof meta?.source?.lang === "string" && meta.source.lang) {
+          sourceLang = meta.source.lang;
+        }
+      }
+      infoMap.set(`${entry.owner}/${entry.repo}`.toLowerCase(), { readmeText, sourceLang });
+    } catch {
+      // Skip unreadable local files
+    }
+  }
+  return infoMap;
+}
+
 function resolveGithubToken() {
   if (process.env.GITHUB_TOKEN?.trim()) return process.env.GITHUB_TOKEN.trim();
   try {
@@ -159,40 +231,58 @@ async function main() {
     (r) => r.enabled !== false && (!r.has_zdoc_link && (r.preview_since || r.auto_sync === false))
   );
 
-  if (pending.length === 0) {
-    console.log("[reconcile-registry] No preview or paused repos to check.");
-    return;
-  }
-
-  const token = resolveGithubToken();
   const liveLinkMap = new Map();
-  for (const entry of pending) {
-    const slug = `${entry.owner}/${entry.repo}`;
-    try {
-      const hasLink = await checkRepoLiveLink(entry.owner, entry.repo, token);
-      if (hasLink !== null) liveLinkMap.set(slug.toLowerCase(), hasLink);
-    } catch {
-      // Skip transient API error without altering state
+  if (pending.length > 0) {
+    const token = resolveGithubToken();
+    for (const entry of pending) {
+      const slug = `${entry.owner}/${entry.repo}`;
+      try {
+        const hasLink = await checkRepoLiveLink(entry.owner, entry.repo, token);
+        if (hasLink !== null) liveLinkMap.set(slug.toLowerCase(), hasLink);
+      } catch {
+        // Skip transient API error without altering state
+      }
     }
   }
 
   const todayIso = new Date().toISOString().slice(0, 10);
   const result = reconcileRegistryEntries(registry.repos, liveLinkMap, todayIso, pauseDays);
 
+  const localReadmeMap = loadLocalReadmeInfoForSubsetRepos(registry.repos);
+  const langResult = reconcileTargetLangs(registry.repos, localReadmeMap);
+
+  if (pending.length === 0 && localReadmeMap.size === 0) {
+    console.log("[reconcile-registry] No preview, paused, or subset-language repos to check.");
+    return;
+  }
+
   console.log(
-    `[reconcile-registry] Checked ${pending.length} repo(s): ${result.activated.length} activated, ${result.paused.length} paused.`
+    `[reconcile-registry] Checked ${pending.length} preview/paused repo(s) and ${localReadmeMap.size} subset-language repo(s): ${result.activated.length} activated, ${result.paused.length} paused, ${langResult.expanded.length} expanded.`
   );
   for (const a of result.activated) console.log(`  [ACTIVATED] ${a} (zdoc link verified -> auto_sync active)`);
   for (const p of result.paused) {
     console.log(`  [PAUSED]    ${p.repo} (${p.age_days}d since ${p.preview_since} -> auto_sync=false, static pages preserved)`);
   }
+  for (const e of langResult.expanded) {
+    const detail = e.upgraded_to_all ? "upgraded to all 8 target languages" : `added [${e.added.join(", ")}]`;
+    console.log(`  [EXPANDED]  ${e.repo} (${detail})`);
+  }
+  if (langResult.expanded.length > 0) {
+    console.log(
+      "[reconcile-registry] Note: translate the newly added language(s) for [EXPANDED] repo(s) before running full strict validation."
+    );
+  }
 
-  if (!result.changed || dryRun) return;
+  if ((!result.changed && !langResult.changed) || dryRun) return;
 
   fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
   if (shouldCommit) {
     spawnSync("git", ["add", "content/registry.json"], { cwd: REPO_ROOT, stdio: "inherit" });
-    const msg = `chore(registry): reconcile sync status (${result.activated.length} activated, ${result.paused.length} paused)`;
+    const parts = [];
+    if (result.activated.length > 0) parts.push(`${result.activated.length} activated`);
+    if (result.paused.length > 0) parts.push(`${result.paused.length} paused`);
+    if (langResult.expanded.length > 0) parts.push(`${langResult.expanded.length} expanded`);
+    const msg = `chore(registry): reconcile sync status (${parts.join(", ")})`;
     const c = spawnSync("git", ["commit", "-m", msg], { cwd: REPO_ROOT, stdio: "inherit" });
     if (c.status !== 0) process.exit(1);
   }
