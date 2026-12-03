@@ -4,9 +4,14 @@ on:
   workflow_dispatch:
     inputs:
       repo:
-        description: "Optional specific owner/repo to onboard directly; leave empty to drain edge D1 queue"
+        description: "Optional owner/repo (or comma/space-separated list) to onboard directly; leave empty to drain edge D1 queue"
         required: false
         default: ""
+      drain_approved_issues:
+        description: "Drain all open Issues labeled approved (used for batch approval and follow-up continuation)"
+        type: boolean
+        required: false
+        default: false
       limit:
         description: "Max queued repos to process from edge D1 queue per run (1-10)"
         required: false
@@ -35,10 +40,6 @@ on:
   issues:
     types: [labeled]
 
-concurrency:
-  group: zdoc-onboard-repos
-  cancel-in-progress: false
-
 permissions:
   contents: write
   issues: write
@@ -47,6 +48,9 @@ permissions:
 jobs:
   onboard:
     if: github.event_name == 'workflow_dispatch' || (github.event_name == 'issues' && github.event.label.name == 'approved')
+    concurrency:
+      group: zdoc-onboard-repos
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     timeout-minutes: 75
 
@@ -61,82 +65,169 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Resolve target mode and repository
+      - name: Resolve target mode and repositories
         id: target
         env:
           EVENT_NAME: ${{ github.event_name }}
           INPUT_REPO: ${{ inputs.repo }}
-          ISSUE_TITLE: ${{ github.event.issue.title }}
-          ISSUE_BODY: ${{ github.event.issue.body }}
-        run: |
-          if [ "$EVENT_NAME" = "issues" ]; then
-            SLUG=$(node -e '
-              const title = (process.env.ISSUE_TITLE || "").trim();
-              const body = process.env.ISSUE_BODY || "";
-              const slugRe = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
-              const isValid = (s) => {
-                const lower = s.toLowerCase();
-                return slugRe.test(s) && lower !== "owner/repo" && lower !== "zdocapp/zdoc-app";
-              };
+          INPUT_DRAIN_APPROVED_ISSUES: ${{ inputs.drain_approved_issues }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require("node:fs");
+            fs.mkdirSync(".tmp", { recursive: true });
+
+            const slugRe = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
+            const isValidSlug = (s) => {
+              const lower = s.toLowerCase();
+              return slugRe.test(s) && lower !== "owner/repo" && lower !== "zdocapp/zdoc-app";
+            };
+
+            const extractSlugFromIssue = (titleRaw, bodyRaw) => {
+              const title = (titleRaw || "").trim();
+              const body = bodyRaw || "";
 
               // 1. Prefer explicit [Add Repo] or [Onboard Failed] owner/repo in title
               const cleanedTitle = title.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
-              if (isValid(cleanedTitle)) {
-                console.log(cleanedTitle);
-                process.exit(0);
-              }
+              if (isValidSlug(cleanedTitle)) return cleanedTitle;
 
               // 2. Match GitHub or zdoc URLs in title/body (excluding zdocapp/zdoc-app)
               const text = `${title}\n${body}`;
-              const urlRe = /https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/gi;
+              const urlRe = /https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app|readme-i18n\.com)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/gi;
               for (const m of text.matchAll(urlRe)) {
                 const candidate = `${m[1]}/${m[2].replace(/\.git$/, "")}`;
-                if (isValid(candidate)) {
-                  console.log(candidate);
-                  process.exit(0);
-                }
+                if (isValidSlug(candidate)) return candidate;
               }
 
               // 3. Fallback to standalone owner/repo lines
-              for (const line of text.split(/\r?\n/).map(l => l.trim())) {
+              for (const line of text.split(/\r?\n/).map((l) => l.trim())) {
                 const cleaned = line.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
-                if (isValid(cleaned)) {
-                  console.log(cleaned);
-                  process.exit(0);
+                if (isValidSlug(cleaned)) return cleaned;
+              }
+              return "";
+            };
+
+            const eventName = process.env.EVENT_NAME || "";
+            const inputRepo = (process.env.INPUT_REPO || "").trim();
+            const drainApproved = eventName === "issues" || process.env.INPUT_DRAIN_APPROVED_ISSUES === "true";
+
+            if (drainApproved) {
+              const { data } = await github.rest.issues.listForRepo({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: "open",
+                labels: "approved",
+                sort: "created",
+                direction: "asc",
+                per_page: 50,
+              });
+
+              const openApproved = data.filter((iss) => !iss.pull_request);
+
+              // Guard against brief GitHub API indexing lag right after bulk labeling
+              if (eventName === "issues" && context.payload.issue && !context.payload.issue.pull_request) {
+                const triggerNum = context.payload.issue.number;
+                const alreadyListed = openApproved.some((iss) => iss.number === triggerNum);
+                if (!alreadyListed) {
+                  try {
+                    const { data: fresh } = await github.rest.issues.get({
+                      owner: context.repo.owner,
+                      repo: context.repo.repo,
+                      issue_number: triggerNum,
+                    });
+                    const hasApprovedLabel = (fresh.labels || []).some(
+                      (l) => (typeof l === "string" ? l : l?.name) === "approved"
+                    );
+                    if (fresh.state === "open" && hasApprovedLabel) {
+                      openApproved.push(fresh);
+                    }
+                  } catch (err) {
+                    core.warning(`Failed to verify triggering issue #${triggerNum}: ${err.message}`);
+                  }
                 }
               }
-            ')
-            if [ -z "$SLUG" ]; then
-              echo "Could not extract a valid owner/repo slug from issue."
-              exit 1
-            fi
-            echo "mode=issue" >> "$GITHUB_OUTPUT"
-            echo "repo=$SLUG" >> "$GITHUB_OUTPUT"
-          elif [ -n "$INPUT_REPO" ]; then
-            echo "mode=explicit" >> "$GITHUB_OUTPUT"
-            echo "repo=$INPUT_REPO" >> "$GITHUB_OUTPUT"
-          else
-            echo "mode=queue" >> "$GITHUB_OUTPUT"
-            echo "repo=" >> "$GITHUB_OUTPUT"
-          fi
+
+              if (openApproved.length === 0) {
+                core.info("No open approved issues remain (already drained by an earlier run).");
+                fs.writeFileSync(".tmp/approved-issues.json", "[]\n", "utf8");
+                fs.writeFileSync(".tmp/target-repos.json", "[]\n", "utf8");
+                core.setOutput("mode", "noop");
+                core.setOutput("repo", "");
+                core.setOutput("repo_count", "0");
+                return;
+              }
+
+              const issueRecords = [];
+              const seenSlugs = new Set();
+              const targetSlugs = [];
+
+              for (const iss of openApproved) {
+                const slug = extractSlugFromIssue(iss.title, iss.body);
+                const valid = Boolean(slug);
+                issueRecords.push({
+                  number: iss.number,
+                  title: iss.title || "",
+                  slug,
+                  slug_lower: slug.toLowerCase(),
+                  valid,
+                });
+                if (valid && !seenSlugs.has(slug.toLowerCase())) {
+                  seenSlugs.add(slug.toLowerCase());
+                  targetSlugs.push(slug);
+                }
+              }
+
+              fs.writeFileSync(".tmp/approved-issues.json", JSON.stringify(issueRecords, null, 2) + "\n", "utf8");
+              fs.writeFileSync(".tmp/target-repos.json", JSON.stringify(targetSlugs, null, 2) + "\n", "utf8");
+              core.info(`Resolved ${openApproved.length} open approved issue(s) -> ${targetSlugs.length} unique repo(s): ${targetSlugs.join(", ") || "(none)"}`);
+              core.setOutput("mode", "issue");
+              core.setOutput("repo", targetSlugs[0] || "");
+              core.setOutput("repo_count", String(targetSlugs.length));
+            } else if (inputRepo) {
+              const tokens = inputRepo
+                .split(/[\s,;]+/)
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const seen = new Set();
+              const targetSlugs = [];
+              for (const tok of tokens) {
+                const key = tok.toLowerCase();
+                if (!seen.has(key)) {
+                  seen.add(key);
+                  targetSlugs.push(tok);
+                }
+              }
+              fs.writeFileSync(".tmp/target-repos.json", JSON.stringify(targetSlugs, null, 2) + "\n", "utf8");
+              core.info(`Explicit mode -> ${targetSlugs.length} repo(s): ${targetSlugs.join(", ")}`);
+              core.setOutput("mode", "explicit");
+              core.setOutput("repo", targetSlugs[0] || "");
+              core.setOutput("repo_count", String(targetSlugs.length));
+            } else {
+              fs.writeFileSync(".tmp/target-repos.json", "[]\n", "utf8");
+              core.setOutput("mode", "queue");
+              core.setOutput("repo", "");
+              core.setOutput("repo_count", "0");
+            }
 
       - name: Install Gemini CLI
+        if: steps.target.outputs.mode == 'queue' || (steps.target.outputs.mode != 'noop' && steps.target.outputs.repo_count != '0')
         run: npm install -g @google/gemini-cli
 
       - name: Configure Git identity
+        if: steps.target.outputs.mode == 'queue' || (steps.target.outputs.mode != 'noop' && steps.target.outputs.repo_count != '0')
         run: |
           git config user.name "neo"
           git config user.email "neo.dowithless@gmail.com"
 
       - name: Run repository onboarding
         id: onboard
+        if: steps.target.outputs.mode == 'queue' || (steps.target.outputs.mode != 'noop' && steps.target.outputs.repo_count != '0')
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_CLI_TRUST_WORKSPACE: "true"
           ONBOARD_API_SECRET: ${{ secrets.ONBOARD_API_SECRET }}
           TARGET_MODE: ${{ steps.target.outputs.mode }}
-          TARGET_REPO: ${{ steps.target.outputs.repo }}
           INPUT_LIMIT: ${{ inputs.limit }}
           INPUT_PREVIEW: ${{ inputs.preview }}
           INPUT_LANG_CONCURRENCY: ${{ inputs.lang_concurrency }}
@@ -152,7 +243,13 @@ jobs:
               ARGS+=("--limit" "$INPUT_LIMIT")
             fi
           else
-            ARGS+=("--repo" "$TARGET_REPO")
+            while IFS= read -r REPO_SLUG; do
+              [ -n "$REPO_SLUG" ] && ARGS+=("--repo" "$REPO_SLUG")
+            done < <(node -e '
+              const fs = require("node:fs");
+              const arr = JSON.parse(fs.readFileSync(".tmp/target-repos.json", "utf8"));
+              for (const s of arr) console.log(s);
+            ')
             if [ "$INPUT_PREVIEW" = "true" ]; then
               ARGS+=("--preview")
             fi
@@ -227,74 +324,170 @@ jobs:
           ONBOARD_API_SECRET: ${{ secrets.ONBOARD_API_SECRET }}
         run: node content/scripts/onboard-repos.mjs --flush-callbacks .tmp/onboard-report.json
 
-      - name: Re-dispatch workflow when more queued repos remain
-        if: steps.target.outputs.mode == 'queue' && steps.onboard.outputs.onboarded_count != '0' && steps.onboard.outputs.onboarded_count != '' && (steps.onboard.outputs.deferred_count != '0' || steps.onboard.outputs.has_more_queue == 'true')
+      - name: Comment and close approved Issues
+        if: always() && !cancelled() && steps.target.outputs.mode == 'issue'
+        env:
+          PUSH_OUTCOME: ${{ steps.push.outcome }}
+          SHOULD_PUSH: ${{ steps.onboard.outputs.should_push }}
         uses: actions/github-script@v9
         with:
           script: |
+            const fs = require("node:fs");
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const approvedIssues = fs.existsSync(".tmp/approved-issues.json")
+              ? JSON.parse(fs.readFileSync(".tmp/approved-issues.json", "utf8"))
+              : context.issue?.number
+                ? [{ number: context.issue.number, slug: "", slug_lower: "", valid: false }]
+                : [];
+
+            const hasReport = fs.existsSync(".tmp/onboard-report.json");
+            const report = hasReport
+              ? JSON.parse(fs.readFileSync(".tmp/onboard-report.json", "utf8"))
+              : { onboarded: [], already_indexed: [], deferred: [], rejected: [], failed: [], in_progress: null };
+
+            const pushFailed = process.env.SHOULD_PUSH === "true" && process.env.PUSH_OUTCOME !== "success";
+
+            const matchBySlug = (list, slugLower) => {
+              if (!slugLower || !Array.isArray(list)) return null;
+              return (
+                list.find(
+                  (item) =>
+                    (item.requested_repo && item.requested_repo.toLowerCase() === slugLower) ||
+                    (item.repo && item.repo.toLowerCase() === slugLower)
+                ) || null
+              );
+            };
+
+            const removeLabelSafe = async (issueNumber, name) => {
+              try {
+                await github.rest.issues.removeLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issueNumber,
+                  name,
+                });
+              } catch {
+                // Ignore 404 when label is already absent
+              }
+            };
+
+            const addLabelSafe = async (issueNumber, name) => {
+              try {
+                await github.rest.issues.addLabels({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: issueNumber,
+                  labels: [name],
+                });
+              } catch (err) {
+                core.warning(`Failed to add label ${name} to issue #${issueNumber}: ${err.message}`);
+              }
+            };
+
+            for (const item of approvedIssues) {
+              if (!item.valid || !item.slug) {
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: item.number,
+                  body: `⚠️ Automatic onboarding could not start because no valid \`owner/repo\` slug was found in this issue.\n\nRemoved the \`approved\` label to prevent repeated retries. Please fix the repository URL/title and re-add \`approved\`.\n\nWorkflow run: ${runUrl}`,
+                });
+                await removeLabelSafe(item.number, "approved");
+                await addLabelSafe(item.number, "onboard-failed");
+                continue;
+              }
+
+              const slugLower = item.slug_lower || item.slug.toLowerCase();
+              const deferredHit = matchBySlug(report.deferred, slugLower);
+              if (deferredHit && !pushFailed) {
+                core.info(`Issue #${item.number} (${item.slug}) was deferred by soft time budget; keeping open with approved label for follow-up run.`);
+                continue;
+              }
+
+              const doneHit =
+                !pushFailed &&
+                (matchBySlug(report.onboarded, slugLower) || matchBySlug(report.already_indexed, slugLower));
+
+              if (doneHit) {
+                const slug = doneHit.repo || item.slug;
+                const body = [
+                  `🎉 **${slug}** is now live on **zdoc.app** (deployment completes within ~1–2 minutes)!`,
+                  "",
+                  `- English: https://zdoc.app/en/${slug}`,
+                  `- 简体中文: https://zdoc.app/zh/${slug}`,
+                  `- 日本語: https://zdoc.app/ja/${slug}`,
+                  `- 한국어: https://zdoc.app/ko/${slug}`,
+                  `- Badge snippet & all 9 languages: https://zdoc.app/en/add?repo=${encodeURIComponent(slug)}`,
+                  "",
+                  "Translations will automatically stay in sync with your upstream README every day.",
+                ].join("\n");
+                await github.rest.issues.createComment({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: item.number,
+                  body,
+                });
+                await removeLabelSafe(item.number, "onboard-failed");
+                await github.rest.issues.update({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: item.number,
+                  state: "closed",
+                });
+                continue;
+              }
+
+              const failedHit = matchBySlug(report.failed, slugLower);
+              const rejectedHit = matchBySlug(report.rejected, slugLower);
+              const inProgressHit =
+                report.in_progress &&
+                ((report.in_progress.requested_repo || "").toLowerCase() === slugLower ||
+                  (report.in_progress.repo || "").toLowerCase() === slugLower);
+
+              const reason =
+                (pushFailed
+                  ? "Build/validation or git push to main failed after translation; please check the Actions log."
+                  : "") ||
+                failedHit?.reason ||
+                rejectedHit?.reason ||
+                (inProgressHit ? `Timed out or aborted while processing ${report.in_progress.repo}` : "") ||
+                "Onboarding workflow failed before completing this repository; please check the Actions log.";
+
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: item.number,
+                body: `⚠️ Automatic onboarding could not complete for \`${item.slug}\`:\n\n> ${reason}\n\nRemoved the \`approved\` label to avoid blocking future batch approvals. Re-add \`approved\` to retry.\n\nWorkflow run: ${runUrl}`,
+              });
+              await removeLabelSafe(item.number, "approved");
+              await addLabelSafe(item.number, "onboard-failed");
+            }
+
+      - name: Re-dispatch workflow when more queued repos or approved issues remain
+        if: |
+          (steps.target.outputs.mode == 'queue' && steps.onboard.outputs.onboarded_count != '0' && steps.onboard.outputs.onboarded_count != '' && (steps.onboard.outputs.deferred_count != '0' || steps.onboard.outputs.has_more_queue == 'true')) ||
+          (steps.target.outputs.mode == 'issue' && steps.onboard.outputs.onboarded_count != '0' && steps.onboard.outputs.onboarded_count != '' && steps.onboard.outputs.deferred_count != '0' && steps.onboard.outputs.deferred_count != '')
+        env:
+          TARGET_MODE: ${{ steps.target.outputs.mode }}
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const isIssueMode = process.env.TARGET_MODE === "issue";
             await github.rest.actions.createWorkflowDispatch({
               owner: context.repo.owner,
               repo: context.repo.repo,
               workflow_id: "onboard-repos.yml",
               ref: "main",
+              ...(isIssueMode ? { inputs: { drain_approved_issues: "true" } } : {}),
             });
-            core.info("Dispatched follow-up onboard-repos.yml run to drain remaining queue items.");
-
-      - name: Comment and close approved Issue
-        if: always() && !cancelled() && github.event_name == 'issues'
-        uses: actions/github-script@v9
-        with:
-          script: |
-            const fs = require("node:fs");
-            const hasReport = fs.existsSync(".tmp/onboard-report.json");
-            const report = hasReport
-              ? JSON.parse(fs.readFileSync(".tmp/onboard-report.json", "utf8"))
-              : { onboarded: [], already_indexed: [], rejected: [], failed: [] };
-
-            const pushFailed = "${{ steps.onboard.outputs.should_push }}" === "true" && "${{ steps.push.outcome }}" !== "success";
-            const done = !pushFailed && (report.onboarded[0] || report.already_indexed[0]);
-            if (done) {
-              const slug = done.repo;
-              const body = [
-                `🎉 **${slug}** is now live on **zdoc.app** (deployment completes within ~1–2 minutes)!`,
-                "",
-                `- English: https://zdoc.app/en/${slug}`,
-                `- 简体中文: https://zdoc.app/zh/${slug}`,
-                `- 日本語: https://zdoc.app/ja/${slug}`,
-                `- 한국어: https://zdoc.app/ko/${slug}`,
-                `- Badge snippet & all 9 languages: https://zdoc.app/en/add?repo=${encodeURIComponent(slug)}`,
-                "",
-                "Translations will automatically stay in sync with your upstream README every day.",
-              ].join("\n");
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body,
-              });
-              await github.rest.issues.update({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                state: "closed",
-              });
-            } else {
-              const reason =
-                (pushFailed ? "Build/validation or git push to main failed after translation; please check the Actions log." : "") ||
-                report.failed?.[0]?.reason ||
-                report.rejected?.[0]?.reason ||
-                (report.in_progress ? `Timed out or aborted while processing ${report.in_progress.repo}` : "") ||
-                "Onboarding workflow failed; please check the Actions log.";
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body: `⚠️ Automatic onboarding could not complete for this repository:\n\n> ${reason}\n\nWorkflow run: ${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
-              });
-            }
+            core.info(
+              isIssueMode
+                ? "Dispatched follow-up onboard-repos.yml run to drain remaining approved issues."
+                : "Dispatched follow-up onboard-repos.yml run to drain remaining queue items."
+            );
 
       - name: Open or update alert Issue on onboarding failure
-        if: always() && !cancelled() && github.event_name != 'issues'
+        if: always() && !cancelled() && steps.target.outputs.mode != 'issue' && steps.target.outputs.mode != 'noop'
         env:
           ONBOARD_API_SECRET: ${{ secrets.ONBOARD_API_SECRET }}
           JOB_STATUS: ${{ job.status }}

@@ -513,15 +513,20 @@ async function main() {
   for (let idx = 0; idx < candidates.length; idx++) {
     const cand = candidates[idx];
 
-    // Enforce soft time budget after at least 1 translation attempt so completed repos can build & push cleanly
+    // Enforce soft time budget after at least 1 translation attempt in multi-repo batches so completed repos can build & push cleanly
     const elapsedMs = Date.now() - startedAtMs;
-    if (cand.fromQueue && attemptedTranslations > 0 && elapsedMs >= args.timeBudgetMs) {
+    if (candidates.length > 1 && attemptedTranslations > 0 && elapsedMs >= args.timeBudgetMs) {
       const elapsedMin = (elapsedMs / 60000).toFixed(1);
       const budgetMin = (args.timeBudgetMs / 60000).toFixed(0);
       const remaining = candidates.slice(idx);
       for (const rem of remaining) {
-        const reason = `Deferred by time budget (${elapsedMin}m >= ${budgetMin}m); returned to queue`;
-        report.deferred.push({ repo: rem.requestedSlug, queue_slug: rem.queueSlug, reason });
+        const reason = `Deferred by time budget (${elapsedMin}m >= ${budgetMin}m); will resume in follow-up run`;
+        report.deferred.push({
+          repo: rem.requestedSlug,
+          requested_repo: rem.requestedSlug,
+          queue_slug: rem.queueSlug,
+          reason,
+        });
         if (rem.fromQueue) {
           immediateCallbacks.push({ slug: rem.queueSlug, status: "queued", reason: "deferred by time budget" });
         }
@@ -529,13 +534,14 @@ async function main() {
       report.remaining_queue_slugs = [];
       writeReport(args.reportPath, report);
       console.log(
-        `[onboard] Soft time budget reached (${elapsedMin}m >= ${budgetMin}m); re-queued ${remaining.length} remaining repo(s).`
+        `[onboard] Soft time budget reached (${elapsedMin}m >= ${budgetMin}m); deferred ${remaining.length} remaining repo(s).`
       );
       break;
     }
 
     report.in_progress = {
       repo: cand.requestedSlug,
+      requested_repo: cand.requestedSlug,
       queue_slug: cand.queueSlug,
       from_queue: cand.fromQueue,
       started_at: new Date().toISOString(),
@@ -559,6 +565,7 @@ async function main() {
       console.error(`[onboard] ${cand.requestedSlug}: ${reason}`);
       report.failed.push({
         repo: cand.requestedSlug,
+        requested_repo: cand.requestedSlug,
         queue_slug: cand.queueSlug,
         from_queue: cand.fromQueue,
         reason,
@@ -573,6 +580,7 @@ async function main() {
       console.log(`[onboard] Rejected ${cand.requestedSlug}: ${info.reason}`);
       report.rejected.push({
         repo: info.canonicalSlug || cand.requestedSlug,
+        requested_repo: cand.requestedSlug,
         queue_slug: cand.queueSlug,
         stars: info.stars ?? null,
         readme_bytes: info.readmeBytes ?? null,
@@ -598,7 +606,11 @@ async function main() {
         run("git", ["add", "content/registry.json"]);
         run("git", ["commit", "-m", `chore(registry): mark has_zdoc_link=true for ${info.canonicalSlug}`]);
       }
-      report.already_indexed.push({ repo: info.canonicalSlug, updated_link_flag: registryTouched });
+      report.already_indexed.push({
+        repo: info.canonicalSlug,
+        requested_repo: cand.requestedSlug,
+        updated_link_flag: registryTouched,
+      });
       recordDoneCallback(cand, info.canonicalSlug, "already indexed", registryTouched);
       report.in_progress = null;
       writeReport(args.reportPath, report);
@@ -683,6 +695,7 @@ async function main() {
         console.log(`[onboard] SUCCESS re-enabled ${info.canonicalSlug} (commit ${commit})`);
         report.onboarded.push({
           repo: info.canonicalSlug,
+          requested_repo: cand.requestedSlug,
           stars: info.stars,
           readme_bytes: info.readmeBytes,
           has_zdoc_link: info.hasZdocLink,
@@ -705,6 +718,7 @@ async function main() {
       run("git", ["checkout", "--", "content/registry.json"]);
       report.failed.push({
         repo: info.canonicalSlug,
+        requested_repo: cand.requestedSlug,
         queue_slug: cand.queueSlug,
         from_queue: cand.fromQueue,
         stars: info.stars,
@@ -725,6 +739,7 @@ async function main() {
       run("git", ["reset", "--hard", "HEAD~1"]);
       report.failed.push({
         repo: info.canonicalSlug,
+        requested_repo: cand.requestedSlug,
         queue_slug: cand.queueSlug,
         from_queue: cand.fromQueue,
         stars: info.stars,
@@ -744,6 +759,7 @@ async function main() {
       run("git", ["reset", "--hard", "HEAD~1"]);
       report.failed.push({
         repo: info.canonicalSlug,
+        requested_repo: cand.requestedSlug,
         queue_slug: cand.queueSlug,
         from_queue: cand.fromQueue,
         stars: info.stars,
@@ -760,6 +776,7 @@ async function main() {
     console.log(`[onboard] SUCCESS onboarded ${info.canonicalSlug} (commit ${commit})`);
     report.onboarded.push({
       repo: info.canonicalSlug,
+      requested_repo: cand.requestedSlug,
       stars: info.stars,
       readme_bytes: info.readmeBytes,
       has_zdoc_link: info.hasZdocLink,
