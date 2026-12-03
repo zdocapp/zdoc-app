@@ -1,0 +1,370 @@
+name: Close Published Approved Issues
+
+# Zero-LLM, zero-API-cost deterministic workflow.
+# Runs after pushing `content/registry.json` updates to `main`, waits until the new
+# static pages are live (HTTP 200) on https://zdoc.app, then comments live links and
+# closes matching open Issues labeled `approved`.
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "content/registry.json"
+  workflow_dispatch:
+    inputs:
+      max_wait_minutes:
+        description: "Max minutes to wait for zdoc.app deployment before giving up (default 10)"
+        required: false
+        default: "10"
+      dry_run:
+        description: "Probe live status without commenting or closing Issues"
+        type: boolean
+        required: false
+        default: false
+
+concurrency:
+  group: zdoc-close-published-issues
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  close-published:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+
+      - name: Wait for live deployment and close published approved Issues
+        uses: actions/github-script@v9
+        env:
+          SITE_BASE: "https://zdoc.app"
+          MAX_WAIT_MINUTES: ${{ inputs.max_wait_minutes || '10' }}
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+        with:
+          script: |
+            const fs = require("node:fs");
+            const path = require("node:path");
+
+            const SITE_BASE = (process.env.SITE_BASE || "https://zdoc.app").replace(/\/+$/, "");
+            const MAX_WAIT_MS = Math.max(1, Number(process.env.MAX_WAIT_MINUTES) || 10) * 60 * 1000;
+            const POLL_INTERVAL_MS = 15000;
+            const DRY_RUN = process.env.DRY_RUN === "true";
+
+            const SUPPORTED_LANGS = ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"];
+            const VALID_LANG_SET = new Set(SUPPORTED_LANGS);
+            const LANG_LABELS = {
+              de: "Deutsch",
+              en: "English",
+              es: "Español",
+              fr: "Français",
+              ja: "日本語",
+              ko: "한국어",
+              pt: "Português",
+              ru: "Русский",
+              zh: "简体中文",
+            };
+            const DEFAULT_HIGHLIGHT_LANGS = ["en", "zh", "ja", "ko"];
+            const SLUG_RE = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
+
+            const repoFullName = `${context.repo.owner}/${context.repo.repo}`.toLowerCase();
+            const isValidSlug = (s) => {
+              const lower = String(s || "").toLowerCase();
+              return SLUG_RE.test(s) && lower !== "owner/repo" && lower !== repoFullName;
+            };
+
+            const extractSlugFromIssue = (titleRaw, bodyRaw) => {
+              const title = (titleRaw || "").trim();
+              const body = bodyRaw || "";
+
+              const cleanedTitle = title.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
+              if (isValidSlug(cleanedTitle)) return cleanedTitle;
+
+              const text = `${title}\n${body}`;
+              const urlRe =
+                /https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app|readme-i18n\.com)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/gi;
+              for (const m of text.matchAll(urlRe)) {
+                const candidate = `${m[1]}/${m[2].replace(/\.git$/, "")}`;
+                if (isValidSlug(candidate)) return candidate;
+              }
+
+              for (const line of text.split(/\r?\n/).map((l) => l.trim())) {
+                const cleaned = line.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
+                if (isValidSlug(cleaned)) return cleaned;
+              }
+              return "";
+            };
+
+            // 1. Load open Issues labeled `approved`
+            const openIssues = [];
+            for (let page = 1; page <= 10; page++) {
+              const { data } = await github.rest.issues.listForRepo({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                state: "open",
+                labels: "approved",
+                sort: "created",
+                direction: "asc",
+                per_page: 100,
+                page,
+              });
+              if (!Array.isArray(data) || data.length === 0) break;
+              for (const iss of data) {
+                if (!iss.pull_request) openIssues.push(iss);
+              }
+              if (data.length < 100) break;
+            }
+
+            if (openIssues.length === 0) {
+              core.info("No open issues with label `approved`. Nothing to do.");
+              return;
+            }
+
+            // 2. Load registry.json and build lookup map (canonical + aliases)
+            const registry = JSON.parse(fs.readFileSync("content/registry.json", "utf8"));
+            const registryLookup = new Map();
+            for (const entry of registry.repos || []) {
+              if (entry.enabled === false) continue;
+              const canonicalSlug = `${entry.owner}/${entry.repo}`;
+              registryLookup.set(canonicalSlug.toLowerCase(), entry);
+              if (Array.isArray(entry.aliases)) {
+                for (const alias of entry.aliases) {
+                  if (typeof alias === "string" && alias.trim()) {
+                    registryLookup.set(alias.trim().toLowerCase(), entry);
+                  }
+                }
+              }
+            }
+
+            // 3. Match open `approved` Issues against published registry entries
+            const targets = [];
+            for (const iss of openIssues) {
+              const slug = extractSlugFromIssue(iss.title, iss.body);
+              if (!slug) {
+                core.info(`Skipping #${iss.number}: no valid owner/repo slug found.`);
+                continue;
+              }
+
+              let entry = registryLookup.get(slug.toLowerCase());
+              if (!entry) {
+                // Fallback for renamed/transferred repositories via GitHub API
+                const [reqOwner, reqRepo] = slug.split("/");
+                try {
+                  const { data: repoInfo } = await github.rest.repos.get({
+                    owner: reqOwner,
+                    repo: reqRepo,
+                  });
+                  if (repoInfo?.owner?.login && repoInfo?.name) {
+                    const resolved = `${repoInfo.owner.login}/${repoInfo.name}`;
+                    entry = registryLookup.get(resolved.toLowerCase());
+                  }
+                } catch {
+                  // Ignore lookup failures for non-indexed or unreachable repos
+                }
+              }
+
+              if (!entry) {
+                core.info(`Issue #${iss.number} (${slug}) is not enabled in content/registry.json yet; leaving open.`);
+                continue;
+              }
+
+              const canonicalSlug = `${entry.owner}/${entry.repo}`;
+              const metaPath = path.join("content", "repos", entry.owner, entry.repo, "meta.json");
+              let sourceLang = "en";
+              if (fs.existsSync(metaPath)) {
+                try {
+                  const meta = JSON.parse(fs.readFileSync(metaPath, "utf8"));
+                  if (VALID_LANG_SET.has(meta.source?.lang)) {
+                    sourceLang = meta.source.lang;
+                  }
+                } catch {}
+              }
+
+              const configuredTargets = Array.isArray(entry.target_langs) && entry.target_langs.length > 0
+                ? entry.target_langs.filter((l) => VALID_LANG_SET.has(l) && l !== sourceLang)
+                : SUPPORTED_LANGS.filter((l) => l !== sourceLang);
+
+              // Ensure at least one translation file exists on disk before announcing live
+              const repoDir = path.join("content", "repos", entry.owner, entry.repo);
+              const existingTargets = configuredTargets.filter((l) =>
+                fs.existsSync(path.join(repoDir, "translations", `${l}.md`))
+              );
+              if (existingTargets.length === 0) {
+                core.warning(`Issue #${iss.number} (${canonicalSlug}) has no translation files on disk yet; skipping.`);
+                continue;
+              }
+
+              const probeLang = existingTargets.includes("en")
+                ? "en"
+                : existingTargets.includes("zh")
+                  ? "zh"
+                  : existingTargets[0];
+
+              const isSubset = Array.isArray(entry.target_langs) && entry.target_langs.length > 0;
+              targets.push({
+                issueNumber: iss.number,
+                canonicalSlug,
+                sourceLang,
+                existingTargets,
+                probeLang,
+                isSubset,
+              });
+            }
+
+            if (targets.length === 0) {
+              core.info("No open `approved` Issues match newly published repos in content/registry.json.");
+              return;
+            }
+
+            core.info(
+              `Found ${targets.length} published approved Issue(s) waiting for live verification: ${targets.map((t) => `#${t.issueNumber} (${t.canonicalSlug})`).join(", ")}`
+            );
+
+            const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+            async function fetchLiveSourceMap() {
+              try {
+                const res = await fetch(`${SITE_BASE}/repo-source-map.json?_t=${Date.now()}`, {
+                  headers: {
+                    "User-Agent": "zdoc-release-probe-bot/1.0",
+                    "Cache-Control": "no-cache",
+                  },
+                  signal: AbortSignal.timeout(15000),
+                });
+                if (!res.ok) return null;
+                const data = await res.json();
+                const keys = new Set(Object.keys(data || {}).map((k) => k.toLowerCase()));
+                return keys;
+              } catch (err) {
+                core.info(`Live source-map probe error: ${err.message}`);
+                return null;
+              }
+            }
+
+            async function probeLivePage(locale, canonicalSlug) {
+              const url = `${SITE_BASE}/${locale}/${canonicalSlug}`;
+              try {
+                const res = await fetch(url, {
+                  method: "GET",
+                  redirect: "follow",
+                  headers: {
+                    "User-Agent": "zdoc-release-probe-bot/1.0",
+                    Accept: "text/html",
+                    "Cache-Control": "no-cache",
+                  },
+                  signal: AbortSignal.timeout(15000),
+                });
+                return res.status === 200;
+              } catch (err) {
+                core.info(`Live page probe error for ${url}: ${err.message}`);
+                return false;
+              }
+            }
+
+            function buildCommentBody(target) {
+              const { canonicalSlug, sourceLang, existingTargets, isSubset } = target;
+              const lines = [`🎉 **${canonicalSlug}** is now live on **zdoc.app**!`, ""];
+
+              if (isSubset) {
+                const displayLangs = [...existingTargets];
+                if (!displayLangs.includes(sourceLang)) displayLangs.push(sourceLang);
+                for (const lang of displayLangs) {
+                  const label = LANG_LABELS[lang] || lang;
+                  const suffix = lang === sourceLang ? " (source)" : "";
+                  lines.push(`- ${label}${suffix}: ${SITE_BASE}/${lang}/${canonicalSlug}`);
+                }
+                lines.push(`- Manage language badges & add more languages: ${SITE_BASE}/en/add?repo=${encodeURIComponent(canonicalSlug)}`);
+              } else {
+                for (const lang of DEFAULT_HIGHLIGHT_LANGS) {
+                  lines.push(`- ${LANG_LABELS[lang]}: ${SITE_BASE}/${lang}/${canonicalSlug}`);
+                }
+                lines.push(`- Badge snippet & all 9 languages: ${SITE_BASE}/en/add?repo=${encodeURIComponent(canonicalSlug)}`);
+              }
+
+              lines.push("", "Translations stay in sync with your upstream README on our daily update cycle.");
+              return lines.join("\n");
+            }
+
+            async function closeIssueAsLive(target) {
+              const body = buildCommentBody(target);
+              if (DRY_RUN) {
+                core.info(`[dry-run] Would comment and close #${target.issueNumber} (${target.canonicalSlug}):\n${body}`);
+                return;
+              }
+
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: target.issueNumber,
+                body,
+              });
+
+              try {
+                await github.rest.issues.removeLabel({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  issue_number: target.issueNumber,
+                  name: "onboard-failed",
+                });
+              } catch {
+                // Label may not exist
+              }
+
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: target.issueNumber,
+                state: "closed",
+                state_reason: "completed",
+              });
+
+              core.info(`Commented and closed #${target.issueNumber} (${target.canonicalSlug}).`);
+            }
+
+            // 4. Poll until Cloudflare deployment serves HTTP 200 for each target
+            const pending = new Map(targets.map((t) => [t.issueNumber, t]));
+            const deadline = Date.now() + MAX_WAIT_MS;
+            let round = 0;
+
+            while (pending.size > 0) {
+              round++;
+              const liveSet = await fetchLiveSourceMap();
+
+              for (const [issueNumber, target] of [...pending.entries()]) {
+                const inMap = liveSet ? liveSet.has(target.canonicalSlug.toLowerCase()) : false;
+                if (!inMap) continue;
+
+                const pageOk = await probeLivePage(target.probeLang, target.canonicalSlug);
+                if (!pageOk) continue;
+
+                core.info(`Verified live HTTP 200 for ${SITE_BASE}/${target.probeLang}/${target.canonicalSlug} (round ${round}).`);
+                await closeIssueAsLive(target);
+                pending.delete(issueNumber);
+              }
+
+              if (pending.size === 0) break;
+
+              const remainingMs = deadline - Date.now();
+              if (remainingMs <= 0) break;
+
+              const waitMs = Math.min(POLL_INTERVAL_MS, remainingMs);
+              core.info(
+                `Round ${round}: ${pending.size} repo(s) not live yet (${[...pending.values()].map((t) => t.canonicalSlug).join(", ")}); retrying in ${Math.round(waitMs / 1000)}s...`
+              );
+              await sleep(waitMs);
+            }
+
+            if (pending.size > 0) {
+              const unresolved = [...pending.values()]
+                .map((t) => `#${t.issueNumber} (${t.canonicalSlug})`)
+                .join(", ");
+              core.setFailed(
+                `Timed out waiting for zdoc.app deployment to serve HTTP 200 for: ${unresolved}. Issues were left open — check Cloudflare Workers deployment and re-run this workflow.`
+              );
+            }

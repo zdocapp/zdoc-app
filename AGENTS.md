@@ -137,7 +137,7 @@
        3. 按第 2 节 SOP 仅翻译 `registry.json` 中该仓库 `target_langs` 指定的目标语种（缺省为全 8 语种），并补齐 9 语种 `descriptions`；
        4. 运行 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（必须 0 errors & 0 warnings）；
        5. 原子单仓提交：`git add content/registry.json content/repos/{owner}/{repo} && git commit -m "translation({owner}/{repo}): initial <N> language(s)"`（全 8 语种用 `initial 8 languages`）。
-     * 若 `already_indexed` 中存在尚未关闭的旧 Issue，汇总提醒用户在推送后关单（若已确认在 `origin/main` 上线，可直接运行 `--close-published`）。
+     * 若 `already_indexed` 中存在尚未关闭的旧 Issue，汇总提醒用户（推送 `main` 后将由 `.github/workflows/close-published-issues.yml` 在站点部署生效后自动评论并关单；如需本地手动补关可运行 `--close-published`）。
   4. **同步已有仓库 README 更新（幂等）**：
      * 运行 `node content/scripts/check-updates.mjs --json` 获取所有待处理仓库（`UP_TO_DATE` 自动跳过；建议中小仓优先、>100 KB 巨型仓放最后）。
      * 逐仓按第 2 节 SOP 执行 `--sync-source` 与翻译（`OUTDATED` 尤其是 >100 KB 大文件必须基于 `git diff` 做精准局部编辑，严禁全文重写），每仓通过 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（0 errors & 0 warnings）后单仓独立提交。
@@ -145,7 +145,7 @@
   6. **全量验收与汇报**：
      * 若本轮产生了新 commit，运行 `npm run content:validate:strict` 与 `pnpm --dir web build` 全部通过；若本轮无任何变更则跳过构建。
      * 输出简洁汇总（本次新增 commit 列表、Trending/新仓上架/增量更新/invalid Issues 明细与验收结果），等待用户审核并执行 `git push origin main`。
-     * 用户推送上线后，可运行 `node content/scripts/local-onboard-issues.mjs --close-published` 自动评论上线链接并关闭已发布的 `approved` Issues。
+     * 用户执行 `git push origin main` 后，`.github/workflows/close-published-issues.yml` 会自动等待 `zdoc.app` 部署返回 `HTTP 200`，再评论真实上线链接并关闭对应的 `approved` Issues（零 LLM/API 消耗；本地亦可随时用 `node content/scripts/local-onboard-issues.mjs --close-published` 手动补关）。
 
 ---
 
