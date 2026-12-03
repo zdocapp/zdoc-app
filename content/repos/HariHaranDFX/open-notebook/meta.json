@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "HariHaranDFX",
+  "repo": "open-notebook",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+    "committed_at": "2026-09-25T14:25:54Z"
+  },
+  "descriptions": {
+    "de": "Eine Open-Source-Implementierung von Notebook LM mit mehr Flexibilität und Funktionen",
+    "en": "An Open Source implementation of Notebook LM with more flexibility and features",
+    "es": "Una implementación de código abierto de Notebook LM con más flexibilidad y características",
+    "fr": "Une implémentation open source de Notebook LM avec plus de flexibilité et de fonctionnalités",
+    "ja": "より柔軟性と機能性を備えた Notebook LM のオープンソース実装",
+    "ko": "더 많은 유연성과 기능을 갖춘 Notebook LM의 오픈 소스 구현",
+    "pt": "Uma implementação de código aberto do Notebook LM com mais flexibilidade e recursos",
+    "ru": "Open Source реализация Notebook LM с большей гибкостью и функциями",
+    "zh": "具有更多灵活性和功能的 Notebook LM 开源实现"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:40:55Z"
+    },
+    "es": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:40:55Z"
+    },
+    "fr": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:40:55Z"
+    },
+    "ja": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:40:55Z"
+    },
+    "ko": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:41:27Z"
+    },
+    "pt": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:40:55Z"
+    },
+    "ru": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:40:55Z"
+    },
+    "zh": {
+      "source_sha": "e2f4f548163ea3d47077a9dee2cfe42edd02fdfe",
+      "translated_at": "2026-12-03T04:40:55Z"
+    }
+  }
+}
