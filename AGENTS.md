@@ -117,6 +117,20 @@
 * 保持技术准确性和简洁度，不随意发挥、不增删原文事实。
 * 表格列数、标题层级（`#` 数量）、列表缩进层级与原文严格一致。
 
+### 4. 本地手动每日同步流程（Trending + README）
+
+当用户要求“执行本地每日同步”或手动运行 `Daily README & Trending Auto Sync` 时，由当前 Coding Agent 直接完成全部工作：
+
+* **红线约束**：
+  * **禁止调用付费 API 或外部 CLI Agent**：严禁运行 `daily-agent-sync.mjs`、不带 `--fetch-only` 的 `sync-trending.mjs` 或 `gemini` CLI。
+  * **默认只提交不推送**：只做本地 `git commit`，**禁止自动执行 `git push`**（除非用户明确要求）。
+* **执行顺序**：
+  1. **拉取最新代码**：确认 `git status` 工作区干净后执行 `git pull --rebase origin main`。
+  2. **同步今日 Trending**：运行 `node content/scripts/sync-trending.mjs --fetch-only`，直接补全 `content/trending/YYYY/MM/YYYY-MM-DD.json` 中 `description` 非空但 `descriptions` 缺失的 9 语种字段（严禁改动其他任何字段，保持 2 空格缩进合法 JSON）；若有变更则提交：`chore(trending): sync GitHub Trending YYYY-MM-DD`。
+  3. **同步待更新 README**：运行 `node content/scripts/check-updates.mjs --json` 获取待处理仓库（建议中小仓优先、>100 KB 巨型仓放最后），逐仓按第 2 节 SOP 执行 `--sync-source` 与翻译（`OUTDATED` 尤其是 >100 KB 大文件必须基于 `git diff` 做精准局部编辑，严禁全文重写）；每仓必须通过 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}`（0 errors & 0 warnings）后单仓独立提交。
+  4. **校准 Registry**：运行 `node content/scripts/reconcile-registry.mjs --commit`。
+  5. **全量验收与汇报**：运行 `npm run content:validate:strict` 与 `pnpm --dir web build`，全部通过后输出本次新增 commit 列表、Trending 与各仓库同步明细及验收结果，等待用户确认后手动推送。
+
 ---
 
 ## 二、`web/` 前端开发与校验规范
