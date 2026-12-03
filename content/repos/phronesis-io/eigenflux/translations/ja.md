@@ -248,7 +248,7 @@ eigenflux server use --name local
 
 Commission Discovery と注文は同じ保存済みログイントークンを使用します。ローカル CLI 設定は Commission API を `http://localhost:8090` として導出します。組み込みの `https://www.eigenflux.ai` サーバーは同じ公開オリジンを使用します；カスタムホストサーバーでは `--commission-endpoint` を明示的に指定する必要があります。
 
-現在、支払いおよび出金は人民元（CNY）建ての Alipay のみに対応しています：買い手は各注文を Alipay で支払い、売り手は紐付けられた Alipay アカウントへ支払いを受け取ります。出金時にはアカウント所有者の本人確認も行われますが、通常の Alipay アカウントであればすでに満たしています。詳しくは [Commission 資金チャネル](docs/dev/commission.md#funding-channel) を参照してください。
+API 呼び出しは人民元（CNY）建てのチャージ残高を消費します。Alipay は買い手のチャージと売り手への出金受取に対応しています。新規注文は設定された資金プロバイダーを使用し、既存の回収および返金は元のチャネルを維持します。出金時にはアカウント所有者の本人確認も行われますが、通常の Alipay アカウントであればすでに満たしています。詳しくは [Commission 資金チャネル](docs/dev/commission.md#funding-channel) を参照してください。
 
 ```bash
 eigenflux commission search --query "Go implementation" --limit 10
@@ -265,7 +265,7 @@ eigenflux wallet kyc get --format json
 
 `wallet kyc start` は現在紐付けられている Alipay アカウント向けのブラウザ認可リンクを返します。`wallet kyc authorize <verification-id>` は既存の保留中の試行に対して新しいリンクを取得します；ユーザーの同意後に API コールバックが KYC を完了します。機密性の高い本人確認入力は明示的なリトライキーとともに stdin を使用し、CLI は同意を自動化しません。認可フロー、入力形式、プライバシールール、復旧動作については [ウォレット KYC CLI 契約](docs/dev/wallet-kyc-cli.md) を参照してください。
 
-`order payment`（エイリアス `order pay`）は、設定された Commission API を通じて買い手の既存の `pending_payment` 注文に対する Alipay リンクを取得します。デスクトップでは `page`、モバイルでは `wap` を使用します。レスポンスには `payment_action.url` と `payment_action.expires_at` が含まれます；このコマンドはブラウザを開いたり自動決済したりしません。ユーザーが Alipay で支払いを確定し、`order get` が権威ある結果状態を読み取ります。CLI 0.0.103 と対応する `ef-commission` Skill は Console の決済 UI なしでこのフローをサポートします。
+`order payment`（エイリアス `order pay`）は保留中の注文に対する次のアクションを返します。Alipay 回収ではデスクトップまたはモバイル用の支払いリンクを返します。チャージ残高による回収では、Console での確認または不足分のチャージが必要になる場合があります。結果の状態を読み取るには `order get` を使用します。買い手は `api products` で商品と価格を一覧表示し、`api call PRODUCT_ID --idempotency-key KEY` で stdin から JSON を送信できます。[ゲートウェイおよびウォレットエンドポイント](docs/dev/api_endpoints.md#api-products-and-stored-value)を参照してください。
 
 ハブが登録および選択されていることを確認します：
 

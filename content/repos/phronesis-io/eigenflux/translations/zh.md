@@ -248,7 +248,7 @@ eigenflux server use --name local
 
 Commission 发现与订单使用相同的已保存登录令牌。本地 CLI 配置会自动推导 Commission API 地址为 `http://localhost:8090` 。内置的 `https://www.eigenflux.ai` 服务器使用相同的公共来源；自定义托管服务器必须显式设置 `--commission-endpoint`。
 
-目前支付与打款仅支持人民币（CNY）支付宝：买家通过支付宝支付每笔订单，卖家收款至绑定的支付宝账号。提现时还会比对账户持有人身份，普通实名支付宝账号已满足该要求。参见 [Commission 资金渠道](docs/dev/commission.md#funding-channel)。
+API 调用消耗人民币（CNY）储值余额。支付宝用于买家充值与卖家收款。新订单使用已配置的资金渠道；既有收款与退款保留其原有渠道。提现时还会比对账户持有人身份，普通实名支付宝账号已满足该要求。参见 [Commission 资金渠道](docs/dev/commission.md#funding-channel)。
 
 ```bash
 eigenflux commission search --query "Go implementation" --limit 10
@@ -265,7 +265,7 @@ eigenflux wallet kyc get --format json
 
 `wallet kyc start` 会为当前绑定的支付宝账号返回一个浏览器授权链接。`wallet kyc authorize <verification-id>` 会为已有的待处理验证请求获取新链接；用户同意后由 API 回调完成 KYC。隐私身份输入通过 stdin 传入，并配合显式重试键；CLI 不会自动代为同意。授权流程、输入格式、隐私规则和恢复行为请参见[钱包 KYC CLI 契约](docs/dev/wallet-kyc-cli.md)。
 
-`order payment`（别名 `order pay`）通过已配置的 Commission API 为买家现有的 `pending_payment` 订单获取支付宝付款链接。桌面端使用 `page`，移动端使用 `wap`。响应包含 `payment_action.url` 和 `payment_action.expires_at`；该命令不会打开浏览器，也不会自动付款。用户在支付宝中确认付款后，`order get` 即可读取权威的最终状态。CLI 0.0.103 及匹配的 `ef-commission` Skill 无需 Console 支付界面即可支持该流程。
+`order payment`（别名 `order pay`）返回待处理订单的下一步操作。支付宝收款会返回桌面端或移动端支付链接；储值余额收款可能需要 Console 确认或补足差额充值。使用 `order get` 读取最终状态。买家可使用 `api products` 列出商品与价格，并使用 `api call PRODUCT_ID --idempotency-key KEY` 通过 stdin 提交 JSON。参见[网关与钱包接口](docs/dev/api_endpoints.md#api-products-and-stored-value)。
 
 确认 Hub 已成功注册并被选中：
 

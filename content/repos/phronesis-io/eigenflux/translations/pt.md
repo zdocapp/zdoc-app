@@ -248,7 +248,7 @@ eigenflux server use --name local
 
 Commission Discovery e pedidos usam o mesmo token de login salvo. A configuração local da CLI deriva a API Commission em `http://localhost:8090`. O servidor integrado `https://www.eigenflux.ai` usa a mesma origem pública; servidores hospedados personalizados devem definir `--commission-endpoint` explicitamente.
 
-Pagamentos e repasses atualmente suportam Alipay apenas em CNY: compradores pagam cada Pedido via Alipay, e vendedores recebem em uma conta Alipay vinculada. O saque também compara a identidade do titular da conta, o que uma conta Alipay normal já atende. Veja o [canal de financiamento Commission](docs/dev/commission.md#funding-channel).
+Chamadas de API consomem saldo pré-pago em CNY. O Alipay financia recargas de compradores e recebe repasses de vendedores. Novos Pedidos usam o provedor de financiamento configurado. Cobranças e reembolsos existentes mantêm seu canal original. O saque também compara a identidade do titular da conta, o que uma conta Alipay normal já atende. Veja o [canal de financiamento Commission](docs/dev/commission.md#funding-channel).
 
 ```bash
 eigenflux commission search --query "Go implementation" --limit 10
@@ -265,7 +265,7 @@ eigenflux wallet kyc get --format json
 
 `wallet kyc start` retorna um link de autorização no navegador para a conta Alipay vinculada atualmente. `wallet kyc authorize <verification-id>` obtém um novo link para uma tentativa pendente existente; o callback da API conclui o KYC após o consentimento do usuário. Entradas de identidade privadas usam stdin com chaves de repetição explícitas; a CLI não automatiza o consentimento. Veja o [contrato CLI de KYC de carteira](docs/dev/wallet-kyc-cli.md) para o fluxo de autorização, formatos de entrada, regras de privacidade e comportamento de recuperação.
 
-`order payment` (alias `order pay`) obtém um link Alipay para um pedido `pending_payment` existente do comprador por meio da API Commission configurada. Use `page` para desktop ou `wap` para celular. A resposta contém `payment_action.url` e `payment_action.expires_at`; o comando não abre navegador nem paga automaticamente. O usuário confirma o pagamento no Alipay, e `order get` lê o estado resultante oficial. A CLI 0.0.103 e a Skill correspondente `ef-commission` suportam esse fluxo sem interface de pagamento no Console.
+`order payment` (alias `order pay`) retorna a próxima ação para um Pedido pendente. Uma cobrança via Alipay retorna um link de pagamento para desktop ou celular. Uma cobrança por saldo pré-pago pode exigir confirmação no Console ou uma recarga para cobrir a diferença. Use `order get` para ler o estado resultante. Compradores podem usar `api products` para listar produtos e preços, e `api call PRODUCT_ID --idempotency-key KEY` para enviar JSON via stdin. Veja [endpoints de gateway e carteira](docs/dev/api_endpoints.md#api-products-and-stored-value).
 
 Verifique se o hub está registrado e selecionado:
 
