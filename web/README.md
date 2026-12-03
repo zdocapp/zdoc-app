@@ -32,13 +32,3 @@ pnpm dev      # Astro 本地开发（http://localhost:4321）
 pnpm build    # 类型检查 + 全量静态构建输出至 dist/
 pnpm preview  # 预览静态构建产物
 ```
-
-## Cloudflare Workers 部署说明
-
-1. **Root directory**：`web`
-2. **Build command**：`pnpm build`
-3. **Deploy command**：`npx wrangler deploy`
-4. **Preview command**：`npx wrangler preview`
-5. **环境变量**：
-   * `NODE_VERSION=22`
-   * `SITE_URL=https://zdoc.app`
