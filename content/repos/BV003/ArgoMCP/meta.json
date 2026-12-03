@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "owner": "BV003",
+  "repo": "ArgoMCP",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [
+    "agent",
+    "mcp"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+    "committed_at": "2025-10-13T03:22:37Z"
+  },
+  "descriptions": {
+    "de": "ArgoMCP erforscht die Integration des Model Context Protocol (MCP) mit intelligenten Agenten, um eine flexible Tool-Nutzung und kontextbezogenes Denken zu ermöglichen.",
+    "en": "ArgoMCP explores the integration of Model Context Protocol (MCP) with intelligent agents to enable flexible tool use and context-aware reasoning.",
+    "es": "ArgoMCP explora la integración de Model Context Protocol (MCP) con agentes inteligentes para permitir el uso flexible de herramientas y el razonamiento consciente del contexto.",
+    "fr": "ArgoMCP explore l'intégration de Model Context Protocol (MCP) avec des agents intelligents pour permettre une utilisation flexible des outils et un raisonnement contextuel.",
+    "ja": "ArgoMCPは、Model Context Protocol（MCP）とインテリジェントエージェントの統合を探求し、柔軟なツール利用と文脈を考慮した推論を可能にします。",
+    "ko": "ArgoMCP는 Model Context Protocol(MCP)과 지능형 에이전트의 통합을 탐구하여 유연한 도구 사용과 컨텍스트 인식 추론을 가능하게 합니다.",
+    "pt": "ArgoMCP explora a integração do Model Context Protocol (MCP) com agentes inteligentes para permitir o uso flexível de ferramentas e raciocínio contextual.",
+    "ru": "ArgoMCP исследует интеграцию Model Context Protocol (MCP) с интеллектуальными агентами для гибкого использования инструментов и рассуждений с учетом контекста.",
+    "zh": "ArgoMCP 探索将 Model Context Protocol (MCP) 与智能体集成，以实现灵活的工具使用和上下文感知推理。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    },
+    "es": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    },
+    "fr": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    },
+    "ja": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    },
+    "ko": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    },
+    "pt": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    },
+    "ru": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    },
+    "zh": {
+      "source_sha": "4a9c436091b9aca4d965f8b55ddedff5fbad3d62",
+      "translated_at": "2026-12-03T02:54:42Z"
+    }
+  }
+}
