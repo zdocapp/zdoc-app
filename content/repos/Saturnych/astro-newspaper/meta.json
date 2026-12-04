@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "owner": "Saturnych",
+  "repo": "astro-newspaper",
+  "default_branch": "develop",
+  "stargazers_count": 0,
+  "topics": [
+    "astrojs",
+    "cloudflare",
+    "cloudflare-d1",
+    "cloudflare-r2",
+    "markdown",
+    "sqlite",
+    "supabase",
+    "supabase-storage",
+    "turso",
+    "typescript",
+    "vercel"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+    "committed_at": "2026-12-04T07:07:48Z"
+  },
+  "descriptions": {
+    "de": "Eine Starter-Vorlage für eine Zeitungs-Website",
+    "en": "A Newspaper Website Starter",
+    "es": "Una plantilla inicial para sitios web de periódicos",
+    "fr": "Un modèle de démarrage pour site web de journal",
+    "ja": "新聞ウェブサイト用スターターテンプレート",
+    "ko": "신문 웹사이트 스타터 템플릿",
+    "pt": "Um modelo inicial para sites de jornal",
+    "ru": "Стартовый шаблон сайта газеты",
+    "zh": "报纸网站启动模板"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    },
+    "es": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    },
+    "fr": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    },
+    "ja": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    },
+    "ko": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    },
+    "pt": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    },
+    "ru": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    },
+    "zh": {
+      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
+      "translated_at": "2026-12-04T12:35:00Z"
+    }
+  }
+}
