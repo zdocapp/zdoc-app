@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "x-cookie",
+  "repo": "bullseye-lab",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+    "committed_at": "2026-04-18T02:36:11Z"
+  },
+  "descriptions": {
+    "de": "Bullseye: Ein Multi-Agenten-LLM-Framework für den Finanzhandel, das reale Handelsunternehmen mit spezialisierten Agenten (Analysten, Trader, Risikomanager) simuliert, die durch dynamische Diskussionen Märkte bewerten und Handelsentscheidungen fundieren.",
+    "en": "Bullseye: A multi-agent LLM-powered financial trading framework that simulates real-world trading firms with specialized agents (analysts, traders, risk managers) collaborating through dynamic discussions to evaluate markets and inform trading decisions.",
+    "es": "Bullseye: Un framework de trading financiero multiagente impulsado por LLM que simula firmas de trading reales con agentes especializados (analistas, traders, gestores de riesgos) colaborando mediante discusiones dinámicas para evaluar mercados y fundamentar decisiones de trading.",
+    "fr": "Bullseye : Un framework de trading financier multi-agents propulsé par des LLM qui simule des sociétés de trading réelles avec des agents spécialisés (analystes, traders, gestionnaires de risques) collaborant par des discussions dynamiques pour évaluer les marchés et éclairer les décisions de trading.",
+    "ja": "Bullseye：アナリスト、トレーダー、リスクマネージャーなどの専門エージェントが動的な議論を通じて協調し、市場を評価して取引判断を支援することで現実のトレーディング会社をシミュレートする、マルチエージェント LLM 金融トレーディングフレームワーク。",
+    "ko": "Bullseye: 애널리스트, 트레이더, 리스크 매니저 등 전문 에이전트가 역동적인 토론을 통해 협력하며 시장을 평가하고 거래 결정을 지원하는 실제 트레이딩 회사를 시뮬레이션하는 멀티 에이전트 LLM 금융 트레이딩 프레임워크.",
+    "pt": "Bullseye: Um framework multiagente de trading financeiro com LLM que simula empresas de trading reais com agentes especializados (analistas, traders, gestores de risco) colaborando por meio de discussões dinâmicas para avaliar mercados e embasar decisões de trading.",
+    "ru": "Bullseye: мультиагентный LLM-фреймворк для финансового трейдинга, моделирующий реальные торговые компании со специализированными агентами (аналитиками, трейдерами, риск-менеджерами), которые совместно оценивают рынки в ходе динамических дискуссий и принимают торговые решения.",
+    "zh": "Bullseye：一个基于多智能体大语言模型的金融交易框架，通过分析师、交易员、风险经理等专业智能体的动态讨论与协作，模拟真实交易公司来评估市场并辅助交易决策。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    },
+    "es": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    },
+    "fr": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    },
+    "ja": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    },
+    "ko": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    },
+    "pt": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    },
+    "ru": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    },
+    "zh": {
+      "source_sha": "aec2446d265be3f43feb3f6863ab97d87df3305e",
+      "translated_at": "2026-12-04T12:36:00Z"
+    }
+  }
+}
