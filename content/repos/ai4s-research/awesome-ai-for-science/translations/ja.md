@@ -74,6 +74,7 @@
 - [Lacuna Research MCP](https://github.com/tiptreesystems/lacuna-research-mcp) - Lacuna 向けの読み取り専用 MCP サーバーです。Lacuna は約 230 万件の ML・AI 論文を著者、研究領域、25,000 件以上の生成された研究仮説と結び付けた無料の知識グラフです。ホスト版エンドポイントはアカウントも API キーも不要です（Tiptree Systems、MIT License、2026）
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - arXiv、bioRxiv、medRxiv の論文を要約するオープンソースサイトです。論文への Q&A、分野別の日次アラート、参考文献のチェック機能を備えています（317+ スター、MIT License、2023）
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 新着の arXiv、bioRxiv/medRxiv、PubMed 論文を、平易な言葉で書かれた研究関心に照らして採点し、毎日ランキング形式の読書リストを HTML/CSV/JSON エクスポートと RSS フィード付きで公開します。Claude スキルと、CLEF TAR 2019 の 12 件の Cochrane レビューで評価したシステマティックレビュー用スクリーニングモードも含みます（47+ スター、MIT License、2026）
+- [Knovum](https://github.com/madebyzan/knovum) - ノート、PDF、録音をまとめて管理できるローカルファーストの研究ワークスペース。回答では正確なページ・段落・タイムスタンプを引用し、ソースが編集されると引用が古い（stale）状態としてマークされます（MIT License、2026）
 
 ### データ分析と可視化
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 自然言語による対話型データ分析
@@ -565,6 +566,7 @@
 - [LigandMPNN](https://github.com/dauparas/LigandMPNN) - 低分子リガンド、金属イオン、核酸の文脈でタンパク質配列を設計する ProteinMPNN の拡張で、結合部位のエンジニアリングや補因子の再設計を可能にします（Baker Lab）
 - [ColabDesign](https://github.com/sokrypton/ColabDesign) - Google Colab 経由で利用できるタンパク質設計プラットフォームで、AlphaFold2、RoseTTAFold、ProteinMPNN を統合し、de novo ハルシネーション、固定主鎖設計、バインダー設計を可能にします（Sergey Ovchinnikov、2022+）
 - [BindCraft](https://github.com/martinpacesa/BindCraft) - AlphaFold2 の逆伝播、MPNN、PyRosetta を用いた、シンプルで正確な de novo タンパク質バインダー設計パイプラインで、バインダー発見を自動化します（bioRxiv 2024）
+- [BindCraft2](https://github.com/PacesaLab/BindCraft2) - BindCraft の後継として、de novo ミニタンパク質、大型バインダー、直鎖・環状ペプチド、ホモオリゴマー、マルチドメインバインダー、抗体フォーマット（VHH、scFv、Fab）、さらにアンキリンリピートスキャフォールドを 1 つのプリセット駆動ワークフローに統合。AlphaFold2 配列最適化と ProteinMPNN リデザイン、独立した AlphaFold モデル評価、構造・界面フィルターを組み合わせ、段階的 JSON 設定、ホットスポットターゲティング、任意の VHH ヒト化、PDB/mmCIF/FASTA 入力に対応（チューリッヒ大学 Pacesa Lab、Zenodo DOI 10.5281/zenodo.24438235、490+ スター、ホスティング制限付きソース公開ライセンス、2026）
 - [Genie 2](https://github.com/aqlaboratory/genie2) - マルチモチーフのスキャフォールディング機能を備えたスケーラブルなタンパク質構造設計のための拡散モデルで、SE(3) 等変アテンションと大規模データ拡張により、設計可能性・多様性・新規性で最先端を達成します（AlQuraishi Lab、2024）
 - [Genie 3 (AlQuraishi Lab, 2026)](https://github.com/aqlaboratory/genie3) - タンパク質設計のための高速な全原子 SE(3) 等変拡散モデルで、無条件生成、モチーフスキャフォールディング、バインダー設計で最先端の性能を達成しつつ、等変アーキテクチャの計算効率を維持します（bioRxiv 2026）
 - [Chroma](https://github.com/generatebio/chroma) - 拡散モデリング、等変グラフニューラルネットワーク、条件付き確率場を用いて多様な全原子構造を効率的にサンプリングする、プログラム可能なタンパク質設計の生成モデルです。サブ構造、対称性、形状、ニューラルネットワーク予測のための組み合わせ可能な条件付け器による条件付き生成をサポートし、結晶学的に検証されています（Generate Biomedicines、Nature 2023）

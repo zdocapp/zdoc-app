@@ -74,6 +74,7 @@
 - [Lacuna Research MCP](https://github.com/tiptreesystems/lacuna-research-mcp) - 面向 Lacuna 的只读 MCP 服务器，Lacuna 是一个免费知识图谱，收录约 230 万篇机器学习与 AI 论文，并关联其作者、研究方向以及 25,000 余条生成的研究假设；托管端点无需账号或 API key（Tiptree Systems，MIT License，2026）
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - 开源站点，可对 arXiv、bioRxiv 与 medRxiv 论文生成摘要，并提供论文问答、按领域推送的每日提醒与参考文献核查（317+ stars，MIT License，2023）
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 依据以通俗语言表述的研究兴趣，为每篇新出现的 arXiv、bioRxiv/medRxiv 与 PubMed 论文打分，并每日发布带排名的阅读清单，支持 HTML/CSV/JSON 导出与 RSS 订阅；内置 Claude 技能，以及基于 CLEF TAR 2019 中 12 篇 Cochrane 综述评测的系统综述筛选模式（47+ stars，MIT License，2026）
+- [Knovum](https://github.com/madebyzan/knovum) - 本地优先的研究工作区，将笔记、PDF 与录音集中管理，回答会精确引用页码、段落或时间戳，且在源文件被编辑后自动将对应引用标记为过期（MIT 协议，2026）
 
 ### 数据分析与可视化
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 基于自然语言的对话式数据分析
@@ -566,6 +567,7 @@
 - [LigandMPNN](https://github.com/dauparas/LigandMPNN) - ProteinMPNN 的扩展，可在小分子配体、金属离子与核酸语境下设计蛋白序列，支持结合位点工程与辅因子重设计（Baker Lab）
 - [ColabDesign](https://github.com/sokrypton/ColabDesign) - 通过 Google Colab 提供的易用蛋白设计平台，整合 AlphaFold2、RoseTTAFold 与 ProteinMPNN，支持从头幻化设计、固定骨架设计与结合物设计（Sergey Ovchinnikov，2022+）
 - [BindCraft](https://github.com/martinpacesa/BindCraft) - 简单准确的从头蛋白结合物设计流水线，借助 AlphaFold2 反向传播、MPNN 与 PyRosetta 实现自动化结合物发现（bioRxiv 2024）
+- [BindCraft2](https://github.com/PacesaLab/BindCraft2) - BindCraft 的继任者，将从头设计迷你蛋白、大型结合蛋白、线性与环状肽、同源寡聚体、多结构域结合蛋白、抗体形式（VHH、scFv、Fab）以及锚蛋白重复支架整合进统一的预设驱动工作流；结合 AlphaFold2 序列优化与 ProteinMPNN 重新设计、独立 AlphaFold 模型评估及结构/界面过滤，支持分级 JSON 配置、热点靶向、可选 VHH 人源化以及 PDB/mmCIF/FASTA 输入（苏黎世大学 Pacesa Lab，Zenodo DOI 10.5281/zenodo.24438235，490+ stars，限制托管的源码可用协议，2026）
 - [Genie 2](https://github.com/aqlaboratory/genie2) - 用于可扩展蛋白结构设计的扩散模型，具备多基序骨架搭建能力，通过 SE(3) 等变注意力与大规模数据增强，在设计性、多样性与新颖性上达到最优（AlQuraishi Lab，2024）
 - [Genie 3 (AlQuraishi Lab, 2026)](https://github.com/aqlaboratory/genie3) - 快速的全原子 SE(3) 等变扩散模型，用于蛋白设计，在无条件生成、基序骨架搭建与结合物设计上达到最优性能，同时保持等变架构的计算效率（bioRxiv 2026）
 - [Chroma](https://github.com/generatebio/chroma) - 用于可编程蛋白设计的生成模型，结合扩散建模、等变图神经网络与条件随机场以高效采样多样的全原子结构；通过可组合的条件器（子结构、对称性、形状与神经网络预测）支持条件生成；已获晶体学验证（Generate Biomedicines，Nature 2023）

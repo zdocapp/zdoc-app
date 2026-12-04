@@ -74,6 +74,7 @@
 - [Lacuna Research MCP](https://github.com/tiptreesystems/lacuna-research-mcp) - Lacuna를 위한 읽기 전용 MCP 서버입니다. Lacuna는 약 230만 건의 ML 및 AI 논문을 저자, 연구 방향, 25,000건 이상의 생성된 연구 가설과 연결한 무료 지식 그래프이며, 호스팅 엔드포인트는 계정이나 API 키가 필요하지 않습니다 (Tiptree Systems, MIT License, 2026)
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - arXiv, bioRxiv, medRxiv 논문을 요약하는 오픈 소스 사이트로, 논문 Q&A, 분야별 일일 알림, 참고문헌 점검 기능을 제공합니다 (317+ 스타, MIT License, 2023)
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 새로 나온 arXiv, bioRxiv/medRxiv, PubMed 논문을 평이한 언어로 기술된 연구 관심사에 비추어 점수화하고, HTML/CSV/JSON 내보내기와 RSS 피드를 갖춘 일일 순위 읽기 목록을 공개합니다. Claude 스킬과 CLEF TAR 2019의 Cochrane 리뷰 12편으로 평가한 체계적 문헌고찰 스크리닝 모드도 포함합니다 (47+ 스타, MIT License, 2026)
+- [Knovum](https://github.com/madebyzan/knovum) - 노트, PDF, 녹음 파일을 함께 보관하는 로컬 우선 연구 워크스페이스로, 답변이 정확한 페이지·문단 또는 타임스탬프를 인용하며 원본이 수정되면 인용이 오래된(stale) 상태로 표시됩니다(MIT License, 2026)
 
 ### 데이터 분석 및 시각화
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 자연어를 활용한 대화형 데이터 분석
@@ -565,6 +566,7 @@
 - [LigandMPNN](https://github.com/dauparas/LigandMPNN) - 저분자 리간드, 금속 이온, 핵산 맥락에서 단백질 서열을 설계하는 ProteinMPNN의 확장으로, 결합 부위 엔지니어링과 보조인자 재설계를 가능하게 합니다 (Baker Lab)
 - [ColabDesign](https://github.com/sokrypton/ColabDesign) - Google Colab을 통해 이용 가능한 단백질 설계 플랫폼으로, AlphaFold2, RoseTTAFold, ProteinMPNN을 통합해 de novo 환각 설계, 고정 주쇄 설계, 바인더 설계를 지원합니다 (Sergey Ovchinnikov, 2022+)
 - [BindCraft](https://github.com/martinpacesa/BindCraft) - AlphaFold2 역전파, MPNN, PyRosetta를 사용하는 간단하고 정확한 de novo 단백질 바인더 설계 파이프라인으로, 바인더 발굴을 자동화합니다 (bioRxiv 2024)
+- [BindCraft2](https://github.com/PacesaLab/BindCraft2) - BindCraft의 후속작으로, de novo 미니단백질, 대형 바인더, 선형·고리형 펩타이드, 호모-올리고머, 다중 도메인 바인더, 항체 포맷(VHH, scFv, Fab) 및 안키린 반복 스캐폴드를 하나의 프리셋 기반 워크플로로 통합합니다. AlphaFold2 서열 최적화와 ProteinMPNN 재설계, 독립적인 AlphaFold 모델 평가, 구조/계면 필터를 결합하며 단계별 JSON 설정, 핫스팟 타기팅, 선택적 VHH 인간화 및 PDB/mmCIF/FASTA 입력을 지원합니다(취리히 대학교 Pacesa Lab, Zenodo DOI 10.5281/zenodo.24438235, 490+ 스타, 호스팅 제한 소스 공개 라이선스, 2026)
 - [Genie 2](https://github.com/aqlaboratory/genie2) - 다중 모티프 스캐폴딩 기능을 갖춘 확장 가능한 단백질 구조 설계용 확산 모델로, SE(3) 등변 어텐션과 대규모 데이터 증강을 통해 설계 가능성, 다양성, 새로움에서 최첨단을 달성합니다 (AlQuraishi Lab, 2024)
 - [Genie 3 (AlQuraishi Lab, 2026)](https://github.com/aqlaboratory/genie3) - 단백질 설계를 위한 빠른 전원자 SE(3) 등변 확산 모델로, 무조건 생성, 모티프 스캐폴딩, 바인더 설계에서 최첨단 성능을 달성하면서 등변 아키텍처의 계산 효율을 유지합니다 (bioRxiv 2026)
 - [Chroma](https://github.com/generatebio/chroma) - 확산 모델링, 등변 그래프 신경망, 조건부 랜덤 필드를 사용해 다양한 전원자 구조를 효율적으로 샘플링하는 프로그래밍 가능한 단백질 설계 생성 모델입니다. 서브구조, 대칭, 형태, 신경망 예측을 위한 조합 가능한 조건화기로 조건부 생성을 지원하며, 결정학적으로 검증되었습니다 (Generate Biomedicines, Nature 2023)
