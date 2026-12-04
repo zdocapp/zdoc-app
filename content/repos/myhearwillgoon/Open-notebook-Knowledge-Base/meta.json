@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "myhearwillgoon",
+  "repo": "Open-notebook-Knowledge-Base",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+    "committed_at": "2026-03-11T01:52:47Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "de": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    },
+    "es": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    },
+    "fr": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    },
+    "ja": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    },
+    "ko": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    },
+    "pt": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    },
+    "ru": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    },
+    "zh": {
+      "source_sha": "b3dcdf34e375652f30aabd67f663a5eaf16f0696",
+      "translated_at": "2026-12-04T01:28:00Z"
+    }
+  }
+}
