@@ -119,6 +119,7 @@
     { "owner": "sammyne", "repo": "oh-my-nanobot", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["oh-my-nanobot"] },
     { "owner": "arajgor1", "repo": "synapse", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["synapse"] },
     { "owner": "wynnforthework", "repo": "banbot", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["banbot"] },
-    { "owner": "miaokingsoft", "repo": "NAS-Reader", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["en"] }
+    { "owner": "miaokingsoft", "repo": "NAS-Reader", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["en"] },
+    { "owner": "devtrack", "repo": "TradingAgents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
   ]
 }

@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "devtrack",
+  "repo": "TradingAgents",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+    "committed_at": "2025-12-17T12:56:48Z"
+  },
+  "descriptions": {
+    "de": "TradingAgents: Multi-Agenten-LLM-Framework für den Finanzhandel",
+    "en": "TradingAgents: Multi-Agents LLM Financial Trading Framework",
+    "es": "TradingAgents: Framework multiagente de trading financiero con LLM",
+    "fr": "TradingAgents : Framework multi-agents LLM pour le trading financier",
+    "ja": "TradingAgents：マルチエージェント LLM 金融取引フレームワーク",
+    "ko": "TradingAgents: 멀티 에이전트 LLM 금융 트레이딩 프레임워크",
+    "pt": "TradingAgents: Framework Multiagente de Trading Financeiro com LLM",
+    "ru": "TradingAgents: мультиагентный LLM-фреймворк для финансового трейдинга",
+    "zh": "TradingAgents：多智能体 LLM 金融交易框架"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    },
+    "es": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    },
+    "fr": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    },
+    "ja": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    },
+    "ko": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    },
+    "pt": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    },
+    "ru": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    },
+    "zh": {
+      "source_sha": "b8cdaec1395d4a1daa095049433dd8062f9e5e4f",
+      "translated_at": "2026-12-04T01:25:00Z"
+    }
+  }
+}
