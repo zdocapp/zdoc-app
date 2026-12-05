@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "owner": "browser-use",
+  "repo": "browser-use",
+  "default_branch": "main",
+  "stargazers_count": 122771,
+  "topics": [
+    "ai-agents",
+    "ai-tools",
+    "browser-agent",
+    "browser-automation",
+    "browser-use",
+    "cdp",
+    "cloud-browser",
+    "computer-use",
+    "headless-browser",
+    "llm",
+    "mcp",
+    "playwright",
+    "python",
+    "remote-browser",
+    "stealth-browser",
+    "web-automation",
+    "web-scraping"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "34c262dfd779878c46e1760328d353a062083edb",
+    "committed_at": "2026-12-02T07:56:07Z"
+  },
+  "descriptions": {
+    "en": "Browser Use: open source browser agent infrastructure",
+    "de": "Browser Use: Open-Source-Infrastruktur für Browser-Agenten",
+    "es": "Browser Use: infraestructura de agentes de navegador de código abierto",
+    "fr": "Browser Use : infrastructure open source pour agents de navigateur",
+    "ja": "Browser Use：オープンソースのブラウザエージェント基盤",
+    "ko": "Browser Use: 오픈소스 브라우저 에이전트 인프라",
+    "pt": "Browser Use: infraestrutura open source para agentes de navegador",
+    "ru": "Browser Use: инфраструктура браузерных агентов с открытым исходным кодом",
+    "zh": "Browser Use：开源浏览器智能体基础设施"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    },
+    "es": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    },
+    "fr": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    },
+    "ja": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    },
+    "ko": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    },
+    "pt": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    },
+    "ru": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    },
+    "zh": {
+      "source_sha": "34c262dfd779878c46e1760328d353a062083edb",
+      "translated_at": "2026-12-05T05:04:00Z"
+    }
+  }
+}
