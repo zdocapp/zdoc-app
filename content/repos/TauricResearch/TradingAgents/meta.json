@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "owner": "TauricResearch",
+  "repo": "TradingAgents",
+  "default_branch": "main",
+  "stargazers_count": 125222,
+  "topics": [
+    "agent",
+    "finance",
+    "llm",
+    "multiagent",
+    "trading"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+    "committed_at": "2026-11-24T10:38:36Z"
+  },
+  "descriptions": {
+    "de": "TradingAgents: Auf dem Weg zur agentenbasierten Finanzanalyse",
+    "en": "TradingAgents: Towards Agentic Finance Research",
+    "es": "TradingAgents: Hacia la investigación financiera agéntica",
+    "fr": "TradingAgents : vers la recherche financière agentique",
+    "ja": "TradingAgents：エージェンティック金融リサーチに向けて",
+    "ko": "TradingAgents: 에이전트 기반 금융 리서치를 향하여",
+    "pt": "TradingAgents: Rumo à pesquisa financeira agêntica",
+    "ru": "TradingAgents: на пути к агентным финансовым исследованиям",
+    "zh": "TradingAgents：迈向智能体驱动的金融研究"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    },
+    "es": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    },
+    "fr": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    },
+    "ja": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    },
+    "ko": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    },
+    "pt": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    },
+    "ru": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    },
+    "zh": {
+      "source_sha": "a40585ca0a855f4360fe3d35ed241314c329505c",
+      "translated_at": "2026-12-05T04:24:00Z"
+    }
+  }
+}
