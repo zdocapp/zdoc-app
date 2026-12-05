@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "owner": "DBinK",
+  "repo": "NoNone",
+  "default_branch": "main",
+  "stargazers_count": 5,
+  "topics": [
+    "error-handling",
+    "functional-programming",
+    "python",
+    "result",
+    "rop",
+    "rust"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+    "committed_at": "2026-05-04T18:07:38Z"
+  },
+  "descriptions": {
+    "de": "No Nonsense. No None. No Exceptions. Just Result. Schluss mit implizitem None – explizite Fehlerbehandlung im Rust-Stil",
+    "en": "No Nonsense. No None. No Exceptions. Just Result. Say no to implicit None, embrace Rust-style explicit error handling",
+    "es": "No Nonsense. No None. No Exceptions. Just Result. Di adiós al None implícito y adopta el manejo explícito de errores al estilo Rust",
+    "fr": "No Nonsense. No None. No Exceptions. Just Result. Dites non au None implicite, adoptez la gestion explicite des erreurs à la Rust",
+    "ja": "No Nonsense. No None. No Exceptions. Just Result. 暗黙の None を排し、Rust スタイルの明示的なエラーハンドリングを取り入れよう",
+    "ko": "No Nonsense. No None. No Exceptions. Just Result. 암묵적인 None은 이제 그만, Rust 스타일의 명시적 에러 처리를 만나보세요",
+    "pt": "No Nonsense. No None. No Exceptions. Just Result. Diga adeus ao None implícito, adote o tratamento explícito de erros no estilo Rust",
+    "ru": "No Nonsense. No None. No Exceptions. Just Result. Скажите «нет» неявному None, выберите явную обработку ошибок в стиле Rust",
+    "zh": "No Nonsense. No None. No Exceptions. Just Result. 拒绝隐式 None，拥抱 Rust 风格的显式错误处理"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    },
+    "en": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    },
+    "es": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    },
+    "fr": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    },
+    "ja": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    },
+    "ko": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    },
+    "pt": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    },
+    "ru": {
+      "source_sha": "84fabc57c565d461f14ac09495a5511b2b1f12a7",
+      "translated_at": "2026-12-05T00:45:00Z"
+    }
+  }
+}
