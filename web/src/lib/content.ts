@@ -30,6 +30,7 @@ export interface RepoRecord {
   meta: RepoMeta;
   availableLangs: Locale[];
   allRenderableLangs: Locale[];
+  autoSync: boolean;
   dirPath: string;
 }
 
@@ -42,6 +43,7 @@ interface RegistryFile {
     enabled?: boolean;
     featured?: boolean;
     has_zdoc_link?: boolean;
+    auto_sync?: boolean;
     aliases?: string[];
   }>;
 }
@@ -58,12 +60,14 @@ export function getContentRoot(): string {
 
 function readRegistryIndex(contentRoot: string): {
   disabledSet: Set<string>;
+  pausedSyncSet: Set<string>;
   orderMap: Map<string, number>;
 } {
   const disabledSet = new Set<string>();
+  const pausedSyncSet = new Set<string>();
   const orderMap = new Map<string, number>();
   const registryPath = path.join(contentRoot, "registry.json");
-  if (!fs.existsSync(registryPath)) return { disabledSet, orderMap };
+  if (!fs.existsSync(registryPath)) return { disabledSet, pausedSyncSet, orderMap };
   try {
     const reg = JSON.parse(fs.readFileSync(registryPath, "utf8")) as RegistryFile;
     (reg.repos || []).forEach((item, index) => {
@@ -74,11 +78,14 @@ function readRegistryIndex(contentRoot: string): {
       if (item.enabled === false) {
         disabledSet.add(key);
       }
+      if (item.auto_sync === false) {
+        pausedSyncSet.add(key);
+      }
     });
   } catch {
     // Ignore malformed registry here; validator enforces it in content/
   }
-  return { disabledSet, orderMap };
+  return { disabledSet, pausedSyncSet, orderMap };
 }
 
 export function getAllRepos(): RepoRecord[] {
@@ -90,7 +97,7 @@ export function getAllRepos(): RepoRecord[] {
     throw new Error(`zdoc content repos directory not found at: ${reposDir}. Set ZDOC_CONTENT_DIR to override.`);
   }
 
-  const { disabledSet, orderMap } = readRegistryIndex(contentRoot);
+  const { disabledSet, pausedSyncSet, orderMap } = readRegistryIndex(contentRoot);
   const records: RepoRecord[] = [];
 
   for (const owner of fs.readdirSync(reposDir)) {
@@ -121,6 +128,7 @@ export function getAllRepos(): RepoRecord[] {
         meta,
         availableLangs,
         allRenderableLangs: [...renderSet].sort(),
+        autoSync: !pausedSyncSet.has(`${owner}/${repo}`.toLowerCase()),
         dirPath: repoDir,
       });
     }
