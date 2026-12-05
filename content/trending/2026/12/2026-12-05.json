@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-05",
+  "updated_at": "2026-12-05T00:43:56.965Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "mattpocock",
+      "repo": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptions": {
+        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+        "en": "Skills for Real Engineers. Straight from my .agents directory.",
+        "es": "Skills para ingenieros reales. Directamente desde mi directorio .agents.",
+        "fr": "Des skills pour de vrais ingénieurs. Directement depuis mon répertoire .agents.",
+        "ja": "本物のエンジニアのためのスキル。.agents ディレクトリから直接提供。",
+        "ko": "실무 엔지니어를 위한 스킬. 내 .agents 디렉터리에서 바로 가져왔습니다.",
+        "pt": "Skills para engenheiros de verdade. Direto do meu diretório .agents.",
+        "ru": "Навыки для настоящих инженеров. Прямо из моего каталога .agents.",
+        "zh": "面向实战工程师的 Skills，直接来自我的 .agents 目录。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 339530,
+      "forks": 28699,
+      "today_stars": 694,
+      "built_by": [
+        {
+          "username": "mattpocock",
+          "profile_url": "https://github.com/mattpocock",
+          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "gabimoncha",
+          "profile_url": "https://github.com/gabimoncha",
+          "avatar": "https://avatars.githubusercontent.com/u/39256258?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "bitcoin",
+      "repo": "bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "description": "Bitcoin Core integration/staging tree",
+      "descriptions": {
+        "de": "Integrations-/Staging-Tree von Bitcoin Core",
+        "en": "Bitcoin Core integration/staging tree",
+        "es": "Árbol de integración/pruebas de Bitcoin Core",
+        "fr": "Arbre d'intégration/de préproduction de Bitcoin Core",
+        "ja": "Bitcoin Core 統合・ステージングツリー",
+        "ko": "Bitcoin Core 통합/스테이징 트리",
+        "pt": "Árvore de integração/staging do Bitcoin Core",
+        "ru": "Дерево интеграции и промежуточной подготовки Bitcoin Core",
+        "zh": "Bitcoin Core 集成与预发布代码树"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 91028,
+      "forks": 39527,
+      "today_stars": 49,
+      "built_by": [
+        {
+          "username": "laanwj",
+          "profile_url": "https://github.com/laanwj",
+          "avatar": "https://avatars.githubusercontent.com/u/126646?s=40&v=4"
+        },
+        {
+          "username": "fanquake",
+          "profile_url": "https://github.com/fanquake",
+          "avatar": "https://avatars.githubusercontent.com/u/863730?s=40&v=4"
+        },
+        {
+          "username": "achow101",
+          "profile_url": "https://github.com/achow101",
+          "avatar": "https://avatars.githubusercontent.com/u/3782274?s=40&v=4"
+        },
+        {
+          "username": "sipa",
+          "profile_url": "https://github.com/sipa",
+          "avatar": "https://avatars.githubusercontent.com/u/548488?s=40&v=4"
+        },
+        {
+          "username": "hebasto",
+          "profile_url": "https://github.com/hebasto",
+          "avatar": "https://avatars.githubusercontent.com/u/32963518?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "thesysdev",
+      "repo": "openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "descriptions": {
+        "de": "Der offene Standard für Generative UI",
+        "en": "The Open Standard for Generative UI",
+        "es": "El estándar abierto para Generative UI",
+        "fr": "Le standard ouvert pour l'interface générative (Generative UI)",
+        "ja": "Generative UI のためのオープンスタンダード",
+        "ko": "Generative UI를 위한 오픈 표준",
+        "pt": "O padrão aberto para Generative UI",
+        "ru": "Открытый стандарт для Generative UI",
+        "zh": "Generative UI 开放标准"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 17185,
+      "forks": 1197,
+      "today_stars": 231,
+      "built_by": [
+        {
+          "username": "i-subham23",
+          "profile_url": "https://github.com/i-subham23",
+          "avatar": "https://avatars.githubusercontent.com/u/173032156?s=40&v=4"
+        },
+        {
+          "username": "AbhinRustagi",
+          "profile_url": "https://github.com/AbhinRustagi",
+          "avatar": "https://avatars.githubusercontent.com/u/55152006?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ankit-thesys",
+          "profile_url": "https://github.com/ankit-thesys",
+          "avatar": "https://avatars.githubusercontent.com/u/173031316?s=40&v=4"
+        },
+        {
+          "username": "zahlekhan",
+          "profile_url": "https://github.com/zahlekhan",
+          "avatar": "https://avatars.githubusercontent.com/u/27266434?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "andrewyng",
+      "repo": "openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "description": "",
+      "descriptions": {
+        "de": "",
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "ko": "",
+        "pt": "",
+        "ru": "",
+        "zh": ""
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 20410,
+      "forks": 2953,
+      "today_stars": 297,
+      "built_by": [
+        {
+          "username": "rohitprasad15",
+          "profile_url": "https://github.com/rohitprasad15",
+          "avatar": "https://avatars.githubusercontent.com/u/1796239?s=40&v=4"
+        },
+        {
+          "username": "devikaverma",
+          "profile_url": "https://github.com/devikaverma",
+          "avatar": "https://avatars.githubusercontent.com/u/41356850?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "rkfshakti",
+          "profile_url": "https://github.com/rkfshakti",
+          "avatar": "https://avatars.githubusercontent.com/u/13429181?s=40&v=4"
+        },
+        {
+          "username": "Ayushdevo",
+          "profile_url": "https://github.com/Ayushdevo",
+          "avatar": "https://avatars.githubusercontent.com/u/147244828?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "Universidade-Livre",
+      "repo": "ciencia-da-computacao",
+      "url": "https://github.com/Universidade-Livre/ciencia-da-computacao",
+      "description": "🎓 Um caminho para a educação autodidata em Ciência da Computação!",
+      "descriptions": {
+        "de": "🎓 Ein Weg zur autodidaktischen Ausbildung in Informatik!",
+        "en": "🎓 A path to self-taught education in Computer Science!",
+        "es": "🎓 ¡Un camino para la educación autodidacta en Ciencias de la Computación!",
+        "fr": "🎓 Un parcours pour l'apprentissage autodidacte en informatique !",
+        "ja": "🎓 コンピュータサイエンスを独学で学ぶためのガイド！",
+        "ko": "🎓 컴퓨터 과학 독학을 위한 길잡이!",
+        "pt": "🎓 Um caminho para a educação autodidata em Ciência da Computação!",
+        "ru": "🎓 Путь к самостоятельному изучению компьютерных наук!",
+        "zh": "🎓 计算机科学自学之路！"
+      },
+      "language": "",
+      "language_color": "",
+      "stars": 21312,
+      "forks": 1736,
+      "today_stars": 59,
+      "built_by": [
+        {
+          "username": "Camilotk",
+          "profile_url": "https://github.com/Camilotk",
+          "avatar": "https://avatars.githubusercontent.com/u/30880723?s=40&v=4"
+        },
+        {
+          "username": "mateusrovedaa",
+          "profile_url": "https://github.com/mateusrovedaa",
+          "avatar": "https://avatars.githubusercontent.com/u/22747307?s=40&v=4"
+        },
+        {
+          "username": "matheusfelipeog",
+          "profile_url": "https://github.com/matheusfelipeog",
+          "avatar": "https://avatars.githubusercontent.com/u/50463866?s=40&v=4"
+        },
+        {
+          "username": "jeffque",
+          "profile_url": "https://github.com/jeffque",
+          "avatar": "https://avatars.githubusercontent.com/u/6178379?s=40&v=4"
+        },
+        {
+          "username": "alissongdev",
+          "profile_url": "https://github.com/alissongdev",
+          "avatar": "https://avatars.githubusercontent.com/u/58952984?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "ravindu644",
+      "repo": "Droidspaces-OSS",
+      "url": "https://github.com/ravindu644/Droidspaces-OSS",
+      "description": "A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",
+      "descriptions": {
+        "de": "Eine leichtgewichtige, LXC-ähnliche Container-Laufzeitumgebung für Android und Linux. Vollständige Linux-Distributionen nativ ohne Leistungseinbußen ausführen",
+        "en": "A lightweight, LXC-like container runtime for Android and Linux. Run full Linux distributions natively with zero performance penalty",
+        "es": "Un entorno de ejecución de contenedores ligero similar a LXC para Android y Linux. Ejecuta distribuciones completas de Linux de forma nativa sin penalización de rendimiento",
+        "fr": "Un moteur d'exécution de conteneurs léger de type LXC pour Android et Linux. Exécutez des distributions Linux complètes nativement sans perte de performance",
+        "ja": "Android および Linux 向けの軽量な LXC 風コンテナランタイム。パフォーマンス低下なしで完全な Linux ディストリビューションをネイティブ実行",
+        "ko": "Android 및 Linux용 경량 LXC 유사 컨테이너 런타임. 성능 저하 없이 완전한 Linux 배포판을 네이티브로 실행",
+        "pt": "Um runtime de contêineres leve estilo LXC para Android e Linux. Execute distribuições Linux completas nativamente sem perda de desempenho",
+        "ru": "Лёгкая среда выполнения контейнеров в духе LXC для Android и Linux. Запускайте полноценные дистрибутивы Linux нативно без потери производительности",
+        "zh": "面向 Android 和 Linux 的轻量级类 LXC 容器运行时，零性能损耗原生运行完整 Linux 发行版"
+      },
+      "language": "Kotlin",
+      "language_color": "#A97BFF",
+      "stars": 3075,
+      "forks": 359,
+      "today_stars": 135,
+      "built_by": [
+        {
+          "username": "ravindu644",
+          "profile_url": "https://github.com/ravindu644",
+          "avatar": "https://avatars.githubusercontent.com/u/126038496?s=40&v=4"
+        },
+        {
+          "username": "weblate",
+          "profile_url": "https://github.com/weblate",
+          "avatar": "https://avatars.githubusercontent.com/u/1607653?s=40&v=4"
+        },
+        {
+          "username": "yoshi3jp",
+          "profile_url": "https://github.com/yoshi3jp",
+          "avatar": "https://avatars.githubusercontent.com/u/82716291?s=40&v=4"
+        },
+        {
+          "username": "snowwolf725",
+          "profile_url": "https://github.com/snowwolf725",
+          "avatar": "https://avatars.githubusercontent.com/u/447101?s=40&v=4"
+        },
+        {
+          "username": "seriaTvT",
+          "profile_url": "https://github.com/seriaTvT",
+          "avatar": "https://avatars.githubusercontent.com/u/63958697?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "BitterSecurity",
+      "repo": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "descriptions": {
+        "de": "Autonomer Hacking-Agent für das Red Team",
+        "en": "Autonomous Hacking Agent for Red Team",
+        "es": "Agente de hacking autónomo para Red Team",
+        "fr": "Agent de hacking autonome pour Red Team",
+        "ja": "レッドチーム向け自律型ハッキングエージェント",
+        "ko": "레드팀을 위한 자율 해킹 에이전트",
+        "pt": "Agente autônomo de hacking para Red Team",
+        "ru": "Автономный агент для хакерских атак и Red Team",
+        "zh": "面向红队的自主渗透测试 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 7186,
+      "forks": 1448,
+      "today_stars": 28,
+      "built_by": [
+        {
+          "username": "PurpleCHOIms",
+          "profile_url": "https://github.com/PurpleCHOIms",
+          "avatar": "https://avatars.githubusercontent.com/u/31537001?s=40&v=4"
+        },
+        {
+          "username": "NetVar1337",
+          "profile_url": "https://github.com/NetVar1337",
+          "avatar": "https://avatars.githubusercontent.com/u/89574102?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ChazyTheBest",
+          "profile_url": "https://github.com/ChazyTheBest",
+          "avatar": "https://avatars.githubusercontent.com/u/654229?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "Infisical",
+      "repo": "infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "descriptions": {
+        "de": "Infisical ist die Open-Source-Plattform zum Schutz von Geheimnissen, Zertifikaten, Zugriffen und KI-Agenten.",
+        "en": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+        "es": "Infisical es la plataforma de código abierto para proteger secretos, certificados, accesos y agentes de IA.",
+        "fr": "Infisical est la plateforme open source pour sécuriser les secrets, les certificats, les accès et les agents d'IA.",
+        "ja": "Infisical は、シークレット、証明書、アクセス権限、および AI エージェントを保護するためのオープンソースプラットフォームです。",
+        "ko": "Infisical은 시크릿, 인증서, 접근 권한 및 AI 에이전트를 보호하기 위한 오픈소스 플랫폼입니다.",
+        "pt": "Infisical é a plataforma open-source para proteger segredos, certificados, acessos e agentes de IA.",
+        "ru": "Infisical — это платформа с открытым исходным кодом для защиты секретов, сертификатов, доступов и ИИ-агентов.",
+        "zh": "Infisical 是用于保护密钥、证书、访问权限及 AI Agent 的开源平台。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 31353,
+      "forks": 2566,
+      "today_stars": 66,
+      "built_by": [
+        {
+          "username": "varonix0",
+          "profile_url": "https://github.com/varonix0",
+          "avatar": "https://avatars.githubusercontent.com/u/62331820?s=40&v=4"
+        },
+        {
+          "username": "maidul98",
+          "profile_url": "https://github.com/maidul98",
+          "avatar": "https://avatars.githubusercontent.com/u/9300960?s=40&v=4"
+        },
+        {
+          "username": "akhilmhdh",
+          "profile_url": "https://github.com/akhilmhdh",
+          "avatar": "https://avatars.githubusercontent.com/u/31166322?s=40&v=4"
+        },
+        {
+          "username": "scott-ray-wilson",
+          "profile_url": "https://github.com/scott-ray-wilson",
+          "avatar": "https://avatars.githubusercontent.com/u/78768277?s=40&v=4"
+        },
+        {
+          "username": "sheensantoscapadngan",
+          "profile_url": "https://github.com/sheensantoscapadngan",
+          "avatar": "https://avatars.githubusercontent.com/u/65645666?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "cursor",
+      "repo": "plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "descriptions": {
+        "de": "Cursor-Plugin-Spezifikation und offizielle Plugins",
+        "en": "Cursor plugin specification and official plugins",
+        "es": "Especificación de plugins de Cursor y plugins oficiales",
+        "fr": "Spécification des plugins Cursor et plugins officiels",
+        "ja": "Cursor プラグイン仕様および公式プラグイン",
+        "ko": "Cursor 플러그인 사양 및 공식 플러그인",
+        "pt": "Especificação de plugins do Cursor e plugins oficiais",
+        "ru": "Спецификация плагинов Cursor и официальные плагины",
+        "zh": "Cursor 插件规范与官方插件集合"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 21648,
+      "forks": 2623,
+      "today_stars": 279,
+      "built_by": [
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "poteto",
+          "profile_url": "https://github.com/poteto",
+          "avatar": "https://avatars.githubusercontent.com/u/1390709?s=40&v=4"
+        },
+        {
+          "username": "djiang-jq",
+          "profile_url": "https://github.com/djiang-jq",
+          "avatar": "https://avatars.githubusercontent.com/u/257394719?s=40&v=4"
+        },
+        {
+          "username": "minupalaniappan",
+          "profile_url": "https://github.com/minupalaniappan",
+          "avatar": "https://avatars.githubusercontent.com/u/2145689?s=40&v=4"
+        },
+        {
+          "username": "ericzakariasson",
+          "profile_url": "https://github.com/ericzakariasson",
+          "avatar": "https://avatars.githubusercontent.com/u/25622412?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "ChromeDevTools",
+      "repo": "chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome DevTools for coding agents",
+      "descriptions": {
+        "de": "Chrome DevTools für Coding-Agenten",
+        "en": "Chrome DevTools for coding agents",
+        "es": "Chrome DevTools para agentes de programación",
+        "fr": "Chrome DevTools pour les agents de codage",
+        "ja": "コーディングエージェント向け Chrome DevTools",
+        "ko": "코딩 에이전트를 위한 Chrome DevTools",
+        "pt": "Chrome DevTools para agentes de programação",
+        "ru": "Chrome DevTools для агентов программирования",
+        "zh": "面向编程 Agent 的 Chrome DevTools"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 60598,
+      "forks": 4903,
+      "today_stars": 158,
+      "built_by": [
+        {
+          "username": "OrKoN",
+          "profile_url": "https://github.com/OrKoN",
+          "avatar": "https://avatars.githubusercontent.com/u/399150?s=40&v=4"
+        },
+        {
+          "username": "Lightning00Blade",
+          "profile_url": "https://github.com/Lightning00Blade",
+          "avatar": "https://avatars.githubusercontent.com/u/34244704?s=40&v=4"
+        },
+        {
+          "username": "yulunz",
+          "profile_url": "https://github.com/yulunz",
+          "avatar": "https://avatars.githubusercontent.com/u/11618243?s=40&v=4"
+        },
+        {
+          "username": "browser-automation-bot",
+          "profile_url": "https://github.com/browser-automation-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/133232582?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "TauricResearch",
+      "repo": "TradingAgents",
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "description": "TradingAgents: Towards Agentic Finance Research",
+      "descriptions": {
+        "de": "TradingAgents: Auf dem Weg zu agentenbasierter Finanzforschung",
+        "en": "TradingAgents: Towards Agentic Finance Research",
+        "es": "TradingAgents: Hacia la investigación financiera agéntica",
+        "fr": "TradingAgents : Vers une recherche financière agentique",
+        "ja": "TradingAgents：エージェンティック金融リサーチに向けて",
+        "ko": "TradingAgents: 에이전틱 금융 리서치를 향하여",
+        "pt": "TradingAgents: Rumo à pesquisa financeira agêntica",
+        "ru": "TradingAgents: на пути к агентным финансовым исследованиям",
+        "zh": "TradingAgents：迈向智能体驱动的金融研究"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 125104,
+      "forks": 23920,
+      "today_stars": 215,
+      "built_by": [
+        {
+          "username": "Yijia-Xiao",
+          "profile_url": "https://github.com/Yijia-Xiao",
+          "avatar": "https://avatars.githubusercontent.com/u/48253104?s=40&v=4"
+        },
+        {
+          "username": "EdwardoSunny",
+          "profile_url": "https://github.com/EdwardoSunny",
+          "avatar": "https://avatars.githubusercontent.com/u/68405458?s=40&v=4"
+        },
+        {
+          "username": "CadeYu",
+          "profile_url": "https://github.com/CadeYu",
+          "avatar": "https://avatars.githubusercontent.com/u/91041827?s=40&v=4"
+        },
+        {
+          "username": "luohy15",
+          "profile_url": "https://github.com/luohy15",
+          "avatar": "https://avatars.githubusercontent.com/u/15189961?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
