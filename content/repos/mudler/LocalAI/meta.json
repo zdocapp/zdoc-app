@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "owner": "mudler",
+  "repo": "LocalAI",
+  "default_branch": "master",
+  "stargazers_count": 50698,
+  "topics": [
+    "agents",
+    "ai",
+    "api",
+    "audio-generation",
+    "decentralized",
+    "distributed",
+    "image-generation",
+    "libp2p",
+    "llama",
+    "llm",
+    "mcp",
+    "musicgen",
+    "object-detection",
+    "rerank",
+    "stable-diffusion",
+    "text-generation",
+    "tts"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+    "committed_at": "2026-11-26T10:11:17Z"
+  },
+  "descriptions": {
+    "en": "LocalAI is the open-source AI engine. Run any model - LLMs, vision, voice, image, video - on any hardware. No GPU required.",
+    "de": "LocalAI ist die Open-Source-KI-Engine. Führen Sie jedes Modell – LLMs, Vision, Sprache, Bilder, Video – auf jeder Hardware aus. Keine GPU erforderlich.",
+    "es": "LocalAI es el motor de IA de código abierto. Ejecuta cualquier modelo —LLMs, visión, voz, imagen, vídeo— en cualquier hardware. Sin necesidad de GPU.",
+    "fr": "LocalAI est le moteur d'IA open source. Exécutez n'importe quel modèle — LLM, vision, voix, image, vidéo — sur n'importe quel matériel. Sans GPU requis.",
+    "ja": "LocalAIはオープンソースのAIエンジンです。LLM、ビジョン、音声、画像、動画などあらゆるモデルをあらゆるハードウェアで実行できます。GPU不要。",
+    "ko": "LocalAI는 오픈소스 AI 엔진입니다. LLM, 비전, 음성, 이미지, 비디오 등 모든 모델을 모든 하드웨어에서 실행할 수 있습니다. GPU가 필요하지 않습니다.",
+    "pt": "LocalAI é o motor de IA de código aberto. Execute qualquer modelo — LLMs, visão, voz, imagem, vídeo — em qualquer hardware. Não requer GPU.",
+    "ru": "LocalAI — открытый движок ИИ. Запускайте любые модели (LLM, зрение, голос, изображения, видео) на любом оборудовании. GPU не требуется.",
+    "zh": "LocalAI 是开源 AI 引擎，可在任意硬件上运行大语言模型、视觉、语音、图像、视频等各类模型，无需 GPU。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    },
+    "es": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    },
+    "fr": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    },
+    "ja": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    },
+    "ko": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    },
+    "pt": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    },
+    "ru": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    },
+    "zh": {
+      "source_sha": "29d33606e4c482a73b5d42ffaa0e767f706898fb",
+      "translated_at": "2026-12-05T04:48:00Z"
+    }
+  }
+}
