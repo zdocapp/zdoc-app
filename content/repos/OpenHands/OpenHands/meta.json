@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "owner": "OpenHands",
+  "repo": "OpenHands",
+  "default_branch": "main",
+  "stargazers_count": 94904,
+  "topics": [
+    "agent",
+    "artificial-intelligence",
+    "chatgpt",
+    "claude-ai",
+    "cli",
+    "developer-tools",
+    "gpt",
+    "llm",
+    "openai"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+    "committed_at": "2026-12-04T22:46:35Z"
+  },
+  "descriptions": {
+    "de": "🙌 OpenHands: KI-gestützte Softwareentwicklung",
+    "en": "🙌 OpenHands: AI-Driven Development",
+    "es": "🙌 OpenHands: Desarrollo impulsado por IA",
+    "fr": "🙌 OpenHands : développement piloté par l'IA",
+    "ja": "🙌 OpenHands：AI 駆動開発",
+    "ko": "🙌 OpenHands: AI 기반 소프트웨어 개발",
+    "pt": "🙌 OpenHands: Desenvolvimento orientado por IA",
+    "ru": "🙌 OpenHands: разработка с помощью ИИ",
+    "zh": "🙌 OpenHands：AI 驱动的软件开发"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    },
+    "es": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    },
+    "fr": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    },
+    "ja": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    },
+    "ko": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    },
+    "pt": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    },
+    "ru": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    },
+    "zh": {
+      "source_sha": "a1f58822f10b3b9fc9217ebf6a1bc6f47226e145",
+      "translated_at": "2026-12-05T04:40:00Z"
+    }
+  }
+}
