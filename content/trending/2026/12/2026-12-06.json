@@ -1,0 +1,672 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-06",
+  "updated_at": "2026-12-06T00:55:29.930Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "Infisical",
+      "repo": "infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "descriptions": {
+        "de": "Infisical ist die Open-Source-Plattform zum Schutz von Geheimnissen, Zertifikaten, Zugriffen und KI-Agenten.",
+        "en": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+        "es": "Infisical es la plataforma de código abierto para proteger secretos, certificados, accesos y agentes de IA.",
+        "fr": "Infisical est la plateforme open source pour sécuriser les secrets, les certificats, les accès et les agents d'IA.",
+        "ja": "Infisical は、シークレット、証明書、アクセス権限、および AI エージェントを保護するためのオープンソースプラットフォームです。",
+        "ko": "Infisical은 시크릿, 인증서, 접근 권한 및 AI 에이전트를 보호하기 위한 오픈소스 플랫폼입니다.",
+        "pt": "Infisical é a plataforma open-source para proteger segredos, certificados, acessos e agentes de IA.",
+        "ru": "Infisical — это платформа с открытым исходным кодом для защиты секретов, сертификатов, доступов и ИИ-агентов.",
+        "zh": "Infisical 是用于保护密钥、证书、访问权限及 AI Agent 的开源平台。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 31974,
+      "forks": 2723,
+      "today_stars": 499,
+      "built_by": [
+        {
+          "username": "varonix0",
+          "profile_url": "https://github.com/varonix0",
+          "avatar": "https://avatars.githubusercontent.com/u/62331820?s=40&v=4"
+        },
+        {
+          "username": "maidul98",
+          "profile_url": "https://github.com/maidul98",
+          "avatar": "https://avatars.githubusercontent.com/u/9300960?s=40&v=4"
+        },
+        {
+          "username": "akhilmhdh",
+          "profile_url": "https://github.com/akhilmhdh",
+          "avatar": "https://avatars.githubusercontent.com/u/31166322?s=40&v=4"
+        },
+        {
+          "username": "scott-ray-wilson",
+          "profile_url": "https://github.com/scott-ray-wilson",
+          "avatar": "https://avatars.githubusercontent.com/u/78768277?s=40&v=4"
+        },
+        {
+          "username": "sheensantoscapadngan",
+          "profile_url": "https://github.com/sheensantoscapadngan",
+          "avatar": "https://avatars.githubusercontent.com/u/65645666?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "jundot",
+      "repo": "omlx",
+      "url": "https://github.com/jundot/omlx",
+      "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+      "descriptions": {
+        "de": "LLM-Inferenzserver mit Continuous Batching und SSD-Caching für Apple Silicon — verwaltet über die macOS-Menüleiste",
+        "en": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+        "es": "Servidor de inferencia LLM con continuous batching y caché SSD para Apple Silicon, gestionado desde la barra de menús de macOS",
+        "fr": "Serveur d'inférence LLM avec batching continu et mise en cache SSD pour Apple Silicon — géré depuis la barre des menus macOS",
+        "ja": "Apple Silicon 向けの連続バッチ処理および SSD キャッシュ対応 LLM 推論サーバー（macOS メニューバーから管理）",
+        "ko": "Apple Silicon용 연속 배칭 및 SSD 캐싱을 지원하는 LLM 추론 서버 — macOS 메뉴 막대에서 관리",
+        "pt": "Servidor de inferência LLM com continuous batching e cache SSD para Apple Silicon — gerenciado pela barra de menus do macOS",
+        "ru": "Сервер инференса LLM с непрерывным батчингом и SSD-кэшированием для Apple Silicon — управление из строки меню macOS",
+        "zh": "面向 Apple Silicon 的 LLM 推理服务器，支持连续批处理与 SSD 缓存，可在 macOS 菜单栏中管理"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 24484,
+      "forks": 2356,
+      "today_stars": 81,
+      "built_by": [
+        {
+          "username": "jundot",
+          "profile_url": "https://github.com/jundot",
+          "avatar": "https://avatars.githubusercontent.com/u/64250138?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cfbraun",
+          "profile_url": "https://github.com/cfbraun",
+          "avatar": "https://avatars.githubusercontent.com/u/6842433?s=40&v=4"
+        },
+        {
+          "username": "LXD-8",
+          "profile_url": "https://github.com/LXD-8",
+          "avatar": "https://avatars.githubusercontent.com/u/308763019?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "unslothai",
+      "repo": "unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "descriptions": {
+        "de": "Lokale UI zum Ausführen und Trainieren von LLMs und Diffusionsmodellen. Unterstützt GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX und mehr.",
+        "en": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+        "es": "Interfaz local para ejecutar y entrenar LLMs y modelos de difusión. Compatible con GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX y más.",
+        "fr": "Interface locale pour exécuter et entraîner des LLM et des modèles de diffusion. Prend en charge GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX et plus encore.",
+        "ja": "LLM や拡散モデルを実行・学習するためのローカル UI。GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX などに対応。",
+        "ko": "LLM 및 확산 모델을 실행하고 학습할 수 있는 로컬 UI. GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX 등을 지원합니다.",
+        "pt": "Interface local para executar e treinar LLMs e modelos de difusão. Suporta GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX e mais.",
+        "ru": "Локальный интерфейс для запуска и обучения LLM и диффузионных моделей. Поддерживает GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX и другие.",
+        "zh": "用于运行和训练 LLM 及扩散模型的本地 UI，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 81217,
+      "forks": 7675,
+      "today_stars": 181,
+      "built_by": [
+        {
+          "username": "danielhanchen",
+          "profile_url": "https://github.com/danielhanchen",
+          "avatar": "https://avatars.githubusercontent.com/u/23090290?s=40&v=4"
+        },
+        {
+          "username": "shimmyshimmer",
+          "profile_url": "https://github.com/shimmyshimmer",
+          "avatar": "https://avatars.githubusercontent.com/u/107991372?s=40&v=4"
+        },
+        {
+          "username": "NilayYadav",
+          "profile_url": "https://github.com/NilayYadav",
+          "avatar": "https://avatars.githubusercontent.com/u/118994073?s=40&v=4"
+        },
+        {
+          "username": "rolandtannous",
+          "profile_url": "https://github.com/rolandtannous",
+          "avatar": "https://avatars.githubusercontent.com/u/115670425?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "mattpocock",
+      "repo": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptions": {
+        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+        "en": "Skills for Real Engineers. Straight from my .agents directory.",
+        "es": "Skills para ingenieros reales. Directamente desde mi directorio .agents.",
+        "fr": "Des skills pour de vrais ingénieurs. Directement depuis mon répertoire .agents.",
+        "ja": "本物のエンジニアのためのスキル。.agents ディレクトリから直接提供。",
+        "ko": "실무 엔지니어를 위한 스킬. 내 .agents 디렉터리에서 바로 가져왔습니다.",
+        "pt": "Skills para engenheiros de verdade. Direto do meu diretório .agents.",
+        "ru": "Навыки для настоящих инженеров. Прямо из моего каталога .agents.",
+        "zh": "面向实战工程师的 Skills，直接来自我的 .agents 目录。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 340491,
+      "forks": 28891,
+      "today_stars": 1125,
+      "built_by": [
+        {
+          "username": "mattpocock",
+          "profile_url": "https://github.com/mattpocock",
+          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "gabimoncha",
+          "profile_url": "https://github.com/gabimoncha",
+          "avatar": "https://avatars.githubusercontent.com/u/39256258?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "bitcoin",
+      "repo": "bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "description": "Bitcoin Core integration/staging tree",
+      "descriptions": {
+        "de": "Integrations-/Staging-Tree von Bitcoin Core",
+        "en": "Bitcoin Core integration/staging tree",
+        "es": "Árbol de integración/pruebas de Bitcoin Core",
+        "fr": "Arbre d'intégration/de préproduction de Bitcoin Core",
+        "ja": "Bitcoin Core 統合・ステージングツリー",
+        "ko": "Bitcoin Core 통합/스테이징 트리",
+        "pt": "Árvore de integração/staging do Bitcoin Core",
+        "ru": "Дерево интеграции и промежуточной подготовки Bitcoin Core",
+        "zh": "Bitcoin Core 集成与预发布代码树"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 91311,
+      "forks": 39661,
+      "today_stars": 307,
+      "built_by": [
+        {
+          "username": "laanwj",
+          "profile_url": "https://github.com/laanwj",
+          "avatar": "https://avatars.githubusercontent.com/u/126646?s=40&v=4"
+        },
+        {
+          "username": "fanquake",
+          "profile_url": "https://github.com/fanquake",
+          "avatar": "https://avatars.githubusercontent.com/u/863730?s=40&v=4"
+        },
+        {
+          "username": "achow101",
+          "profile_url": "https://github.com/achow101",
+          "avatar": "https://avatars.githubusercontent.com/u/3782274?s=40&v=4"
+        },
+        {
+          "username": "sipa",
+          "profile_url": "https://github.com/sipa",
+          "avatar": "https://avatars.githubusercontent.com/u/548488?s=40&v=4"
+        },
+        {
+          "username": "hebasto",
+          "profile_url": "https://github.com/hebasto",
+          "avatar": "https://avatars.githubusercontent.com/u/32963518?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "Niko1221",
+      "repo": "Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "descriptions": {
+        "de": "Große KI-Modelle auf beliebiger Consumer-Hardware: Ein-Klick-Installation für Windows / Linux / Mac. Die Strata-Inferenz-Engine unterstützt alle Intel-, AMD-, Nvidia- und Apple-Hardware.",
+        "en": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+        "es": "Grandes modelos de IA en cualquier hardware de consumo: instalación con un clic para Windows / Linux / Mac. El motor de inferencia Strata es compatible con todo el hardware de Intel, AMD, Nvidia y Apple.",
+        "fr": "De grands modèles d'IA sur n'importe quel matériel grand public : installation en un clic pour Windows / Linux / Mac. Le moteur d'inférence Strata prend en charge tout le matériel Intel, AMD, Nvidia et Apple.",
+        "ja": "あらゆるコンシューマー向けハードウェアで大規模 AI モデルを動作：Windows / Linux / Mac 向けワンクリックインストール。Strata 推論エンジンは Intel、AMD、Nvidia、Apple の全ハードウェアに対応。",
+        "ko": "모든 소비자용 하드웨어에서 대형 AI 모델 실행: Windows / Linux / Mac 원클릭 설치. Strata 추론 엔진은 모든 Intel, AMD, Nvidia 및 Apple 하드웨어를 지원합니다.",
+        "pt": "Grandes modelos de IA em qualquer hardware de consumo: instalação com um clique para Windows / Linux / Mac. O motor de inferência Strata suporta todo hardware Intel, AMD, Nvidia e Apple.",
+        "ru": "Крупные ИИ-модели на любом потребительском оборудовании: установка в один клик для Windows / Linux / Mac. Движок инференса Strata поддерживает всё оборудование Intel, AMD, Nvidia и Apple.",
+        "zh": "在任意消费级硬件上运行大型 AI 模型：支持 Windows / Linux / Mac 一键安装，Strata 推理引擎全面支持 Intel、AMD、Nvidia 及 Apple 硬件。"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 51999,
+      "forks": 6023,
+      "today_stars": 804,
+      "built_by": [
+        {
+          "username": "Niko1221",
+          "profile_url": "https://github.com/Niko1221",
+          "avatar": "https://avatars.githubusercontent.com/u/86886444?s=40&v=4"
+        },
+        {
+          "username": "LaurentZuijdwijk",
+          "profile_url": "https://github.com/LaurentZuijdwijk",
+          "avatar": "https://avatars.githubusercontent.com/u/960088?s=40&v=4"
+        },
+        {
+          "username": "havok2-htwo",
+          "profile_url": "https://github.com/havok2-htwo",
+          "avatar": "https://avatars.githubusercontent.com/u/65780686?s=40&v=4"
+        },
+        {
+          "username": "Vop3p",
+          "profile_url": "https://github.com/Vop3p",
+          "avatar": "https://avatars.githubusercontent.com/u/69450118?s=40&v=4"
+        },
+        {
+          "username": "j-luwierski",
+          "profile_url": "https://github.com/j-luwierski",
+          "avatar": "https://avatars.githubusercontent.com/u/91573380?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "ggml-org",
+      "repo": "llama.cpp",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "description": "LLM inference in C/C++",
+      "descriptions": {
+        "de": "LLM-Inferenz in C/C++",
+        "en": "LLM inference in C/C++",
+        "es": "Inferencia de LLM en C/C++",
+        "fr": "Inférence de LLM en C/C++",
+        "ja": "C/C++ による LLM 推論",
+        "ko": "C/C++ 기반 LLM 추론",
+        "pt": "Inferência de LLM em C/C++",
+        "ru": "Инференс LLM на C/C++",
+        "zh": "基于 C/C++ 的 LLM 推理引擎"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 137639,
+      "forks": 26677,
+      "today_stars": 173,
+      "built_by": [
+        {
+          "username": "ggerganov",
+          "profile_url": "https://github.com/ggerganov",
+          "avatar": "https://avatars.githubusercontent.com/u/1991296?s=40&v=4"
+        },
+        {
+          "username": "ngxson",
+          "profile_url": "https://github.com/ngxson",
+          "avatar": "https://avatars.githubusercontent.com/u/7702203?s=40&v=4"
+        },
+        {
+          "username": "CISC",
+          "profile_url": "https://github.com/CISC",
+          "avatar": "https://avatars.githubusercontent.com/u/1629204?s=40&v=4"
+        },
+        {
+          "username": "JohannesGaessler",
+          "profile_url": "https://github.com/JohannesGaessler",
+          "avatar": "https://avatars.githubusercontent.com/u/18492268?s=40&v=4"
+        },
+        {
+          "username": "slaren",
+          "profile_url": "https://github.com/slaren",
+          "avatar": "https://avatars.githubusercontent.com/u/2141330?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "cursor",
+      "repo": "plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor plugin specification and official plugins",
+      "descriptions": {
+        "de": "Cursor-Plugin-Spezifikation und offizielle Plugins",
+        "en": "Cursor plugin specification and official plugins",
+        "es": "Especificación de plugins de Cursor y plugins oficiales",
+        "fr": "Spécification des plugins Cursor et plugins officiels",
+        "ja": "Cursor プラグイン仕様および公式プラグイン",
+        "ko": "Cursor 플러그인 사양 및 공식 플러그인",
+        "pt": "Especificação de plugins do Cursor e plugins oficiais",
+        "ru": "Спецификация плагинов Cursor и официальные плагины",
+        "zh": "Cursor 插件规范与官方插件集合"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 21898,
+      "forks": 2758,
+      "today_stars": 274,
+      "built_by": [
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "poteto",
+          "profile_url": "https://github.com/poteto",
+          "avatar": "https://avatars.githubusercontent.com/u/1390709?s=40&v=4"
+        },
+        {
+          "username": "djiang-jq",
+          "profile_url": "https://github.com/djiang-jq",
+          "avatar": "https://avatars.githubusercontent.com/u/257394719?s=40&v=4"
+        },
+        {
+          "username": "minupalaniappan",
+          "profile_url": "https://github.com/minupalaniappan",
+          "avatar": "https://avatars.githubusercontent.com/u/2145689?s=40&v=4"
+        },
+        {
+          "username": "ericzakariasson",
+          "profile_url": "https://github.com/ericzakariasson",
+          "avatar": "https://avatars.githubusercontent.com/u/25622412?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "thesysdev",
+      "repo": "openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "descriptions": {
+        "de": "Der offene Standard für Generative UI",
+        "en": "The Open Standard for Generative UI",
+        "es": "El estándar abierto para Generative UI",
+        "fr": "Le standard ouvert pour l'interface générative (Generative UI)",
+        "ja": "Generative UI のためのオープンスタンダード",
+        "ko": "Generative UI를 위한 오픈 표준",
+        "pt": "O padrão aberto para Generative UI",
+        "ru": "Открытый стандарт для Generative UI",
+        "zh": "Generative UI 开放标准"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 18219,
+      "forks": 1339,
+      "today_stars": 964,
+      "built_by": [
+        {
+          "username": "i-subham23",
+          "profile_url": "https://github.com/i-subham23",
+          "avatar": "https://avatars.githubusercontent.com/u/173032156?s=40&v=4"
+        },
+        {
+          "username": "AbhinRustagi",
+          "profile_url": "https://github.com/AbhinRustagi",
+          "avatar": "https://avatars.githubusercontent.com/u/55152006?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ankit-thesys",
+          "profile_url": "https://github.com/ankit-thesys",
+          "avatar": "https://avatars.githubusercontent.com/u/173031316?s=40&v=4"
+        },
+        {
+          "username": "zahlekhan",
+          "profile_url": "https://github.com/zahlekhan",
+          "avatar": "https://avatars.githubusercontent.com/u/27266434?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "Alishahryar1",
+      "repo": "free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "description": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
+      "descriptions": {
+        "de": "Nutzen Sie Claude Code, Codex, Antigravity, VSCode, Pi und OpenCode (sowie 6 weitere Harnesses) kostenlos (1,3 Mrd.+ kostenlose Token) über Terminal, App, IDE oder Smartphone und jetzt auch im Browser mit nativen Browser-Sitzungen (Multi-Harness + Multi-Modell) wie OpenClaw (mit Sprachunterstützung + ToS-konform)",
+        "en": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
+        "es": "Usa Claude Code, Codex, Antigravity, VSCode, Pi y OpenCode (y otros 6 entornos) gratis (más de 1.3B de tokens gratuitos) desde tu terminal, aplicación, IDE o teléfono, y ahora desde el navegador con sesiones nativas (multientorno + multimodelo) como OpenClaw (compatible con voz y respetuoso con los TdS)",
+        "fr": "Utilisez Claude Code, Codex, Antigravity, VSCode, Pi et OpenCode (et 6 autres environnements) gratuitement (plus de 1,3 milliard de jetons gratuits) depuis votre terminal, application, IDE ou téléphone, et désormais depuis le navigateur avec des sessions natives (multi-environnement + multimodèle) comme OpenClaw (voix prise en charge + conforme aux CGU)",
+        "ja": "Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode（および他 6 つのハーネス）をターミナル、アプリ、IDE、スマートフォンから無料（13 億以上の無料トークン）で利用可能。OpenClaw のようなネイティブブラウザセッション（マルチハーネス + マルチモデル、音声対応・利用規約準拠）でブラウザからも利用できます",
+        "ko": "터미널, 앱, IDE 또는 휴대폰에서 Claude Code, Codex, Antigravity, VSCode, Pi, OpenCode(및 기타 6개 하네스)를 무료(13억+ 무료 토큰)로 사용하고, 이제 OpenClaw와 같은 네이티브 브라우저 세션(멀티 하네스 + 멀티 모델, 음성 지원 + 이용약관 준수)으로 브라우저에서도 사용하세요",
+        "pt": "Use Claude Code, Codex, Antigravity, VSCode, Pi e OpenCode (e outros 6 harnesses) gratuitamente (1,3B+ tokens grátis) no terminal, app, IDE ou celular, e agora no navegador com sessões nativas (multi-harness + multimodelo) como o OpenClaw (com suporte a voz + compatível com os Termos de Serviço)",
+        "ru": "Используйте Claude Code, Codex, Antigravity, VSCode, Pi и OpenCode (и ещё 6 сред) бесплатно (более 1,3 млрд бесплатных токенов) из терминала, приложения, IDE или телефона, а теперь и из браузера с нативными сессиями (мульти-среда + мульти-модель), как в OpenClaw (поддержка голоса + соблюдение правил использования)",
+        "zh": "通过终端、应用、IDE 或手机免费使用 Claude Code、Codex、Antigravity、VSCode、Pi 和 OpenCode（及其他 6 种框架，提供 13 亿+ 免费 Token），现已支持在浏览器中使用类似 OpenClaw 的原生浏览器会话（多框架 + 多模型，支持语音且符合服务条款）"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 77282,
+      "forks": 12090,
+      "today_stars": 397,
+      "built_by": [
+        {
+          "username": "Alishahryar1",
+          "profile_url": "https://github.com/Alishahryar1",
+          "avatar": "https://avatars.githubusercontent.com/u/20476625?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "Tanishq-1",
+          "profile_url": "https://github.com/Tanishq-1",
+          "avatar": "https://avatars.githubusercontent.com/u/49880456?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "figma",
+      "repo": "mcp-server-guide",
+      "url": "https://github.com/figma/mcp-server-guide",
+      "description": "A guide on how to use the Figma MCP server",
+      "descriptions": {
+        "de": "Eine Anleitung zur Verwendung des Figma-MCP-Servers",
+        "en": "A guide on how to use the Figma MCP server",
+        "es": "Una guía sobre cómo usar el servidor MCP de Figma",
+        "fr": "Un guide sur l'utilisation du serveur MCP de Figma",
+        "ja": "Figma MCP サーバーの使い方ガイド",
+        "ko": "Figma MCP 서버 사용 가이드",
+        "pt": "Um guia sobre como usar o servidor MCP do Figma",
+        "ru": "Руководство по использованию MCP-сервера Figma",
+        "zh": "Figma MCP 服务器使用指南"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 2396,
+      "forks": 303,
+      "today_stars": 14,
+      "built_by": [
+        {
+          "username": "ebentley-figma",
+          "profile_url": "https://github.com/ebentley-figma",
+          "avatar": "https://avatars.githubusercontent.com/u/111350777?s=40&v=4"
+        },
+        {
+          "username": "dwong-figma",
+          "profile_url": "https://github.com/dwong-figma",
+          "avatar": "https://avatars.githubusercontent.com/u/234063059?s=40&v=4"
+        },
+        {
+          "username": "amuttur-figma",
+          "profile_url": "https://github.com/amuttur-figma",
+          "avatar": "https://avatars.githubusercontent.com/u/123996369?s=40&v=4"
+        },
+        {
+          "username": "mwilliams-figma",
+          "profile_url": "https://github.com/mwilliams-figma",
+          "avatar": "https://avatars.githubusercontent.com/u/126205200?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "ChromeDevTools",
+      "repo": "chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome DevTools for coding agents",
+      "descriptions": {
+        "de": "Chrome DevTools für Coding-Agenten",
+        "en": "Chrome DevTools for coding agents",
+        "es": "Chrome DevTools para agentes de programación",
+        "fr": "Chrome DevTools pour les agents de codage",
+        "ja": "コーディングエージェント向け Chrome DevTools",
+        "ko": "코딩 에이전트를 위한 Chrome DevTools",
+        "pt": "Chrome DevTools para agentes de programação",
+        "ru": "Chrome DevTools для агентов программирования",
+        "zh": "面向编程 Agent 的 Chrome DevTools"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 60984,
+      "forks": 5042,
+      "today_stars": 345,
+      "built_by": [
+        {
+          "username": "OrKoN",
+          "profile_url": "https://github.com/OrKoN",
+          "avatar": "https://avatars.githubusercontent.com/u/399150?s=40&v=4"
+        },
+        {
+          "username": "Lightning00Blade",
+          "profile_url": "https://github.com/Lightning00Blade",
+          "avatar": "https://avatars.githubusercontent.com/u/34244704?s=40&v=4"
+        },
+        {
+          "username": "yulunz",
+          "profile_url": "https://github.com/yulunz",
+          "avatar": "https://avatars.githubusercontent.com/u/11618243?s=40&v=4"
+        },
+        {
+          "username": "browser-automation-bot",
+          "profile_url": "https://github.com/browser-automation-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/133232582?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "VoltAgent",
+      "repo": "awesome-design-md",
+      "url": "https://github.com/VoltAgent/awesome-design-md",
+      "description": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+      "descriptions": {
+        "de": "Eine Sammlung von DESIGN.md-Dateien, analysiert aus beliebten Marken-Designsystemen. Einfach ins Projekt legen und Coding-Agenten eine passende UI generieren lassen.",
+        "en": "A collection of DESIGN.md files analysis by popular brand design systems. Drop one into your project and let coding agents generate a matching UI.",
+        "es": "Una colección de archivos DESIGN.md analizados a partir de sistemas de diseño de marcas populares. Añade uno a tu proyecto y deja que los agentes de programación generen una interfaz acorde.",
+        "fr": "Une collection de fichiers DESIGN.md analysés à partir de systèmes de design de marques populaires. Déposez-en un dans votre projet et laissez les agents de codage générer une interface adaptée.",
+        "ja": "人気ブランドの DESIGN.md ファイル分析コレクション。プロジェクトに配置するだけで、コーディングエージェントがデザインに沿った UI を生成します。",
+        "ko": "인기 브랜드 디자인 시스템을 분석한 DESIGN.md 파일 모음. 프로젝트에 추가하면 코딩 에이전트가 이에 맞는 UI를 생성합니다.",
+        "pt": "Uma coleção de arquivos DESIGN.md analisados a partir de sistemas de design de marcas populares. Adicione um ao seu projeto e deixe os agentes de programação gerarem uma UI correspondente.",
+        "ru": "Коллекция файлов DESIGN.md с разбором популярных бренд-дизайн-систем. Добавьте один в проект, и агенты программирования сгенерируют подходящий интерфейс.",
+        "zh": "基于热门品牌设计系统分析整理的 DESIGN.md 文件合集。放入项目中，即可让编程 Agent 生成风格一致的 UI。"
+      },
+      "language": "",
+      "language_color": "",
+      "stars": 134818,
+      "forks": 14831,
+      "today_stars": 1600,
+      "built_by": [
+        {
+          "username": "necatiozmen",
+          "profile_url": "https://github.com/necatiozmen",
+          "avatar": "https://avatars.githubusercontent.com/u/18739364?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "omeraplak",
+          "profile_url": "https://github.com/omeraplak",
+          "avatar": "https://avatars.githubusercontent.com/u/1110414?s=40&v=4"
+        },
+        {
+          "username": "doanbactam",
+          "profile_url": "https://github.com/doanbactam",
+          "avatar": "https://avatars.githubusercontent.com/u/24356000?s=40&v=4"
+        },
+        {
+          "username": "LeeDoYup",
+          "profile_url": "https://github.com/LeeDoYup",
+          "avatar": "https://avatars.githubusercontent.com/u/33016192?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "ArnasDon",
+      "repo": "wacrm",
+      "url": "https://github.com/ArnasDon/wacrm",
+      "description": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",
+      "descriptions": {
+        "de": "Selbst-hostbare CRM-Vorlage für WhatsApp — geteilter Posteingang, Kontakte, Vertriebspipelines, Broadcasts und No-Code-Automatisierungen. Forken, branden, hosten.",
+        "en": "Self-hostable CRM template for WhatsApp — shared inbox, contacts, sales pipelines, broadcasts, and no-code automations. Fork it, brand it, host it.",
+        "es": "Plantilla de CRM autoalojable para WhatsApp: bandeja de entrada compartida, contactos, pipelines de ventas, difusiones y automatizaciones sin código. Haz un fork, personalízala y alójala.",
+        "fr": "Modèle de CRM auto-hébergeable pour WhatsApp — boîte de réception partagée, contacts, pipelines de vente, diffusions et automatisations sans code. Forkez-le, personnalisez-le, hébergez-le.",
+        "ja": "WhatsApp 向けセルフホスト可能な CRM テンプレート — 共有受信トレイ、連絡先、営業パイプライン、ブロードキャスト、ノーコード自動化。フォークしてブランド化し、ホストできます。",
+        "ko": "WhatsApp용 셀프 호스팅 CRM 템플릿 — 공유 받은편지함, 연락처, 영업 파이프라인, 브로드캐스트 및 노코드 자동화. 포크하고 브랜딩하여 호스팅하세요.",
+        "pt": "Template de CRM auto-hospedável para WhatsApp — caixa de entrada compartilhada, contatos, funis de vendas, transmissões e automações sem código. Faça fork, personalize e hospede.",
+        "ru": "Самостоятельно размещаемый шаблон CRM для WhatsApp — общие входящие, контакты, воронки продаж, рассылки и автоматизация без кода. Форкните, брендируйте и разверните у себя.",
+        "zh": "面向 WhatsApp 的可自托管 CRM 模板——支持共享收件箱、联系人、销售漏斗、群发广播与无代码自动化。Fork 后即可定制品牌并自主部署。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 3272,
+      "forks": 7356,
+      "today_stars": 167,
+      "built_by": [
+        {
+          "username": "ArnasDon",
+          "profile_url": "https://github.com/ArnasDon",
+          "avatar": "https://avatars.githubusercontent.com/u/61235555?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ivanmercedes",
+          "profile_url": "https://github.com/ivanmercedes",
+          "avatar": "https://avatars.githubusercontent.com/u/53806989?s=40&v=4"
+        },
+        {
+          "username": "opastorello",
+          "profile_url": "https://github.com/opastorello",
+          "avatar": "https://avatars.githubusercontent.com/u/68306729?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
