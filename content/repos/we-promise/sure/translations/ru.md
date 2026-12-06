@@ -118,6 +118,8 @@ Render ожидает, что в каждой целевой ветке кноп
 
 [![Deploy on Hostim](https://hostim.dev/img/deploy-button.svg)](https://console.hostim.dev/dashboard?preview=1&modal=1&template=sure)
 
+[![Развернуть Sure на Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/sure)
+
 ## Лицензия и товарные знаки
 
 И Maybe, и Sure распространяются по [лицензии AGPLv3](https://github.com/we-promise/sure/blob/main/LICENSE).

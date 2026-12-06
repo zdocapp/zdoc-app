@@ -118,6 +118,8 @@ O Render espera que cada branch de destino do botão tenha um arquivo `render.ya
 
 [![Deploy on Hostim](https://hostim.dev/img/deploy-button.svg)](https://console.hostim.dev/dashboard?preview=1&modal=1&template=sure)
 
+[![Implantar Sure no Weeny Cloud](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/sure)
+
 ## Licença e marcas registradas
 
 Maybe e Sure são ambos distribuídos sob uma [licença AGPLv3](https://github.com/we-promise/sure/blob/main/LICENSE).

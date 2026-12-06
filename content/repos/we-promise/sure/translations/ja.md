@@ -118,6 +118,8 @@ Render では、ボタンの対象となる各ブランチのリポジトリル�
 
 [![Deploy on Hostim](https://hostim.dev/img/deploy-button.svg)](https://console.hostim.dev/dashboard?preview=1&modal=1&template=sure)
 
+[![Weeny Cloud に Sure をデプロイ](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/sure)
+
 ## ライセンスと商標
 
 Maybe と Sure はいずれも [AGPLv3 ライセンス](https://github.com/we-promise/sure/blob/main/LICENSE)のもとで配布されています。

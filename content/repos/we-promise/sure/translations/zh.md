@@ -118,6 +118,8 @@ Render 要求按钮对应的每个目标分支在仓库根目录下都有一个 
 
 [![Deploy on Hostim](https://hostim.dev/img/deploy-button.svg)](https://console.hostim.dev/dashboard?preview=1&modal=1&template=sure)
 
+[![在 Weeny Cloud 上部署 Sure](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/sure)
+
 ## 许可证与商标
 
 Maybe 和 Sure 均依据 [AGPLv3 许可证](https://github.com/we-promise/sure/blob/main/LICENSE)分发。

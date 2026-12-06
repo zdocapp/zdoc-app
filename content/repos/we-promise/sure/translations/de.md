@@ -118,6 +118,8 @@ Render erwartet, dass jeder Ziel-Branch der Schaltfläche eine `render.yaml` im 
 
 [![Deploy on Hostim](https://hostim.dev/img/deploy-button.svg)](https://console.hostim.dev/dashboard?preview=1&modal=1&template=sure)
 
+[![Sure auf Weeny Cloud bereitstellen](https://weeny.cloud/deploy-on-weeny-cloud.svg)](https://weeny.cloud/deploy/sure)
+
 ## Lizenz und Marken
 
 Maybe und Sure werden beide unter einer [AGPLv3-Lizenz](https://github.com/we-promise/sure/blob/main/LICENSE) vertrieben.
