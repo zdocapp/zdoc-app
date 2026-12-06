@@ -1,4 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect x="0.5" y="0.5" width="31" height="31" rx="6" fill="#1f2328" stroke="#ffffff" stroke-opacity="0.16"/>
-  <path d="M9.5 10.5h13v2.7L13.8 21h8.7v2.7h-13V21l8.7-7.8H9.5z" fill="#ffffff"/>
+  <style>
+    .tile { fill: #1f2328; }
+    .glyph { fill: #ffffff; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #f0f6fc; }
+      .glyph { fill: #0d1117; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="7" />
+  <path class="glyph" d="M8.5 8h15v3.2L13.1 20.8h10.4V24h-15v-3.2L18.9 11.2H8.5V8Z" />
 </svg>

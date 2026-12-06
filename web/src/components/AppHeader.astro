@@ -25,13 +25,12 @@ const resolvedFallback = fallbackLocale || "en";
 
 <header class="border-border sticky top-0 z-40 border-b bg-[var(--bg-main)]/90 backdrop-blur-md">
   <div class="zdoc-app-wrap flex h-14 items-center gap-3 md:h-16 md:gap-4">
-    <!-- Brand -->
+    <!-- Brand Wordmark -->
     <a
-      class="text-text-main inline-flex shrink-0 items-center gap-2 text-[15px] font-semibold tracking-tight md:text-base"
+      class="text-text-main inline-flex shrink-0 items-center text-[17px] font-bold tracking-[-0.045em] transition-opacity hover:opacity-80 md:text-[18px]"
       href={`/${locale}`}
     >
-      <img src="/favicon.svg" alt="" width="22" height="22" class="rounded-[4px]" />
-      <span>zdoc</span>
+      zdoc
     </a>
 
     <!-- Current Repository Breadcrumb (repo pages only) -->
