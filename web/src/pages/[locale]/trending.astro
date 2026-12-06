@@ -24,8 +24,6 @@ const enrichedRepos = repos.map((item) => {
     indexed && indexed.langs.has(locale) ? `/${locale}/${indexed.owner}/${indexed.repo}` : undefined;
   return { item, zdocHref };
 });
-
-const indexedCount = enrichedRepos.filter((r) => Boolean(r.zdocHref)).length;
 ---
 
 <BaseLayout
@@ -37,48 +35,53 @@ const indexedCount = enrichedRepos.filter((r) => Boolean(r.zdocHref)).length;
 >
   <AppHeader locale={locale} pathSuffix="/trending" />
 
-  <main id="top" class="pb-12 pt-10 md:pt-14">
+  <main id="top" class="flex-1 pb-16 pt-8 md:pt-10">
     <div class="zdoc-app-wrap">
-      <!-- Page header -->
-      <div class="border-border flex flex-col justify-between gap-4 border-b pb-8 md:flex-row md:items-end">
-        <div class="max-w-2xl">
-          <p class="font-mono-code text-text-secondary text-xs uppercase tracking-wider">
-            GitHub Trending {trending?.date ? `· ${trending.date}` : ""}
-          </p>
-          <h1 class="font-display text-text-main mt-2 text-3xl font-normal tracking-tight md:text-5xl">
-            {t(locale, "trending.title")}
-          </h1>
-          <p class="text-text-secondary mt-3 text-base leading-relaxed">
-            {t(locale, "trending.description")}
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-3">
-          {
-            repos.length > 0 && (
-              <span class="border-border bg-surface font-mono-code text-text-secondary inline-flex items-center rounded-[4px] border px-3 py-2 text-xs">
-                {t(locale, "Landing.trendingIndexedCount", {
-                  indexed: indexedCount,
-                  total: repos.length,
-                })}
-              </span>
-            )
-          }
-        </div>
+      <!-- Clean left-aligned header -->
+      <div class="max-w-2xl">
+        <h1 class="font-display text-text-main text-2xl font-semibold tracking-tight sm:text-3xl">
+          {t(locale, "trending.title")}
+        </h1>
+        <p class="text-text-secondary mt-2 text-sm leading-relaxed sm:text-base">
+          {t(locale, "trending.description")}
+        </p>
       </div>
 
-      <!-- Ruled trending list -->
-      <div class="mt-2 divide-y divide-[var(--color-border)] border-b border-[var(--color-border)]">
-        {
-          enrichedRepos.map(({ item, zdocHref }) => (
-            <TrendingRepoCard
-              locale={locale}
-              item={item}
-              description={getTrendingDescription(item, locale)}
-              zdocHref={zdocHref}
-            />
-          ))
-        }
+      <!-- GitHub-native bordered container -->
+      <div class="border-border bg-main mt-6 overflow-hidden rounded-[6px] border">
+        <div class="border-border bg-surface text-text-secondary flex items-center justify-between border-b px-4 py-3 text-xs md:px-5">
+          <div class="flex items-center gap-2 font-medium">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="currentColor"
+              class="opacity-75"
+            >
+              <path
+                d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"
+              ></path>
+            </svg>
+            <span class="text-text-main">Repositories</span>
+            {repos.length > 0 && <span class="font-mono-code opacity-75">{repos.length}</span>}
+          </div>
+
+          {trending?.date && <span class="font-mono-code">{trending.date}</span>}
+        </div>
+
+        <div class="divide-y divide-[var(--color-border)]">
+          {
+            enrichedRepos.map(({ item, zdocHref }) => (
+              <TrendingRepoCard
+                locale={locale}
+                item={item}
+                description={getTrendingDescription(item, locale)}
+                zdocHref={zdocHref}
+              />
+            ))
+          }
+        </div>
       </div>
     </div>
   </main>

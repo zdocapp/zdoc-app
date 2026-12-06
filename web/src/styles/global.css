@@ -1,70 +1,89 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Unified zdoc design tokens (dealt graphite-safety-orange + funnel + sharp) */
+/* GitHub Primer-aligned neutral design tokens (calm, trustworthy, zero two-tone split) */
 :root {
-  --bg-main: #18191b;
-  --bg-surface: #222427;
-  --bg-secondary: #2a2d31;
-  --bg-component: #2c2f34;
+  color-scheme: light;
 
-  --color-text-primary: #eff0f1;
-  --color-text-secondary: #9c9ea3;
-  --color-text-danger: #ff6b57;
+  --bg-main: #ffffff;
+  --bg-surface: #f6f8fa;
+  --bg-secondary: #eef1f5;
+  --bg-component: #eaeef2;
 
-  --color-accent: #ff4a1f;
-  --color-accent-ink: #18191b;
-  --color-accent-soft: rgba(255, 74, 31, 0.14);
+  --color-text-primary: #1f2328;
+  --color-text-secondary: #59636e;
+  --color-text-danger: #d1242f;
 
-  --color-border: rgba(239, 240, 241, 0.13);
-  --color-border-hover: rgba(239, 240, 241, 0.28);
+  /* Monochrome primary actions */
+  --color-action: #1f2328;
+  --color-action-ink: #ffffff;
 
-  --font-display: "Host Grotesk", system-ui, sans-serif;
-  --font-text: "Host Grotesk", system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* GitHub blue semantic accent for links, focus & subtle emphasis */
+  --color-accent: #0969da;
+  --color-accent-ink: #ffffff;
+  --color-accent-soft: rgba(9, 105, 218, 0.1);
 
-  --r-sm: 4px;
+  --color-border: #d1d9e0;
+  --color-border-hover: #8c959f;
+
+  --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-text: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --r-sm: 6px;
   --r-md: 6px;
   --r-lg: 8px;
-  --r-btn: 4px;
 }
 
-html.theme-light {
-  --bg-main: #f4f3f0;
-  --bg-surface: #e8e6e1;
-  --bg-secondary: #dfddd7;
-  --bg-component: #dad7d0;
+html.dark {
+  color-scheme: dark;
 
-  --color-text-primary: #18191b;
-  --color-text-secondary: #56575c;
-  --color-text-danger: #c9302c;
+  --bg-main: #0d1117;
+  --bg-surface: #151b23;
+  --bg-secondary: #1c222b;
+  --bg-component: #212830;
 
-  --color-accent: #d93812;
-  --color-accent-ink: #ffffff;
-  --color-accent-soft: rgba(217, 56, 18, 0.1);
+  --color-text-primary: #f0f6fc;
+  --color-text-secondary: #9198a1;
+  --color-text-danger: #f85149;
 
-  --color-border: rgba(24, 25, 27, 0.13);
-  --color-border-hover: rgba(24, 25, 27, 0.3);
+  /* Monochrome primary actions */
+  --color-action: #f0f6fc;
+  --color-action-ink: #0d1117;
+
+  /* GitHub blue semantic accent */
+  --color-accent: #4493f8;
+  --color-accent-ink: #0d1117;
+  --color-accent-soft: rgba(68, 147, 248, 0.14);
+
+  --color-border: #3d444d;
+  --color-border-hover: #656c76;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body.zdoc-app-body {
   font-family: var(--font-text);
   background-color: var(--bg-main);
   color: var(--color-text-primary);
-  padding-top: var(--nav, 72px);
 }
 
-/* App subpages use normal document flow rather than the landing page's 100svh section rhythm */
-body.zdoc-app-body main > :is(section, .section):not(.hero, .section--hero) {
-  height: auto;
-  min-height: 0;
-  padding: 0;
+::selection {
+  background: rgba(9, 105, 218, 0.2);
 }
 
-@media (max-width: 639px) {
-  body.zdoc-app-body {
-    padding-top: var(--nav, 56px);
-  }
+html.dark ::selection {
+  background: rgba(68, 147, 248, 0.3);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 3px;
 }
 
 .font-display {
@@ -75,18 +94,7 @@ body.zdoc-app-body main > :is(section, .section):not(.hero, .section--hero) {
   font-family: var(--font-mono);
 }
 
-@layer base {
-  .markdown-body img,
-  .markdown-body video {
-    height: revert-layer;
-  }
-
-  .markdown-body img {
-    display: inline-block;
-    vertical-align: middle;
-  }
-}
-
+/* Semantic utility classes */
 .bg-main {
   background-color: var(--bg-main);
 }
@@ -130,8 +138,8 @@ body.zdoc-app-body main > :is(section, .section):not(.hero, .section--hero) {
 }
 
 .bg-accent {
-  background-color: var(--color-accent);
-  color: var(--color-accent-ink);
+  background-color: var(--color-action);
+  color: var(--color-action-ink);
 }
 
 .border-border-default,
@@ -147,40 +155,104 @@ body.zdoc-app-body main > :is(section, .section):not(.hero, .section--hero) {
   border-bottom-color: var(--color-border);
 }
 
-.container-wrapper {
-  width: 100%;
-  max-width: 1280px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
+/* Unified page container */
+.container-wrapper,
 .zdoc-app-wrap {
-  width: min(100% - 2 * var(--gut, 80px), 1280px);
+  width: min(100% - 48px, 1200px);
   margin-inline: auto;
 }
 
-@media (max-width: 1023px) {
-  .zdoc-app-wrap {
-    width: min(100% - 2 * 48px, 1280px);
-  }
-}
-
 @media (max-width: 639px) {
+  .container-wrapper,
   .zdoc-app-wrap {
-    width: calc(100% - 48px);
+    width: calc(100% - 32px);
   }
 }
 
-@keyframes loading {
-  0% {
-    transform: translateX(-100%);
+/* Unified buttons & link primitives */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: var(--r-sm);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, opacity 160ms ease, transform 120ms ease;
   }
-  50% {
-    transform: translateX(calc(100vw - 30%));
+
+  .btn:active {
+    transform: translateY(1px);
   }
-  100% {
-    transform: translateX(-100%);
+
+  .btn--primary {
+    background-color: var(--color-action);
+    color: var(--color-action-ink);
+    border: 1px solid transparent;
   }
+
+  .btn--primary:hover {
+    opacity: 0.88;
+  }
+
+  .btn--secondary {
+    background-color: var(--bg-surface);
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-border);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--bg-secondary);
+    border-color: var(--color-border-hover);
+  }
+}
+
+.m-arrow {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn:hover .m-arrow,
+.group:hover .m-arrow {
+  transform: translateX(3px);
+}
+
+.link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms ease, color 160ms ease;
+}
+
+.link:hover {
+  border-bottom-color: currentColor;
+}
+
+/* Header theme toggle icons (moon in light mode, sun in dark mode) */
+.zdoc-theme-btn .icon-sun {
+  display: none;
+}
+.zdoc-theme-btn .icon-moon {
+  display: block;
+}
+html.dark .zdoc-theme-btn .icon-sun {
+  display: block;
+}
+html.dark .zdoc-theme-btn .icon-moon {
+  display: none;
 }
 
 /* Code block copy button */
@@ -199,10 +271,10 @@ pre:hover .copy-button {
   width: 28px;
   height: 28px;
   font-size: 16px;
-  background-color: var(--bg-component);
+  background-color: var(--bg-surface);
   color: var(--color-text-secondary);
   border: 1px solid var(--color-border);
-  border-radius: 4px;
+  border-radius: 6px;
   opacity: 0;
   transition: opacity 0.2s, color 0.15s;
   cursor: pointer;
@@ -229,8 +301,12 @@ pre:hover .copy-button {
 }
 
 .copy-button.copied {
-  color: #3fb950;
+  color: #1a7f37;
   opacity: 1;
+}
+
+html.dark .copy-button.copied {
+  color: #3fb950;
 }
 
 .copy-button.copied svg.copied-icon {
@@ -241,28 +317,18 @@ pre:hover .copy-button {
   display: none;
 }
 
-/* GitHub-authentic README reading canvas & strict isolation from site/brand styles */
+/* Seamless GitHub README reading sheet (unified canvas + crisp hairline frame) */
 .zdoc-readme-sheet {
-  background-color: #0d1117;
-  border-color: #3d444d;
-}
-
-html.theme-light .zdoc-readme-sheet {
-  background-color: #ffffff;
-  border-color: #d1d9e0;
+  background-color: var(--bg-main);
+  border-color: var(--color-border);
 }
 
 .zdoc-readme-sheet__bar {
-  border-color: #3d444d;
-}
-
-html.theme-light .zdoc-readme-sheet__bar {
-  border-color: #d1d9e0;
+  border-color: var(--color-border);
 }
 
 .markdown-body {
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji";
+  font-family: var(--font-text);
   background-color: var(--bgColor-default);
   color: var(--fgColor-default);
 }
@@ -281,7 +347,6 @@ html.theme-light .zdoc-readme-sheet__bar {
   text-decoration: none;
 }
 
-/* Isolate README typography & elements from site-level system.css resets */
 .markdown-body :is(h1, h2, h3, h4, h5, h6) {
   font-family: inherit;
   letter-spacing: normal;
@@ -342,14 +407,6 @@ html.theme-light .zdoc-readme-sheet__bar {
   color: var(--fgColor-default);
 }
 
-.markdown-body ::selection {
-  background: rgba(68, 147, 248, 0.3);
-}
-
-html.theme-light .markdown-body ::selection {
-  background: rgba(9, 105, 218, 0.2);
-}
-
 .markdown-body :focus-visible {
   outline-color: var(--focus-outlineColor);
 }
@@ -407,22 +464,6 @@ html.theme-light .markdown-body ::selection {
   --alert-border: var(--borderColor-danger-emphasis);
 }
 
-/* Scrollbars */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background-color: rgba(156, 158, 163, 0.35);
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(156, 158, 163, 0.55);
-}
-
 /* Badges alignment */
 .markdown-body :is(p, h1, h2, h3, h4, h5, h6, div):has(> :is(a > img, img)):not(:has(> :not(:is(a, img, br)))) {
   display: flex;
@@ -434,4 +475,20 @@ html.theme-light .markdown-body ::selection {
 
 p[align="center"] {
   line-height: 2;
+}
+
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: rgba(140, 149, 159, 0.35);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(140, 149, 159, 0.55);
 }

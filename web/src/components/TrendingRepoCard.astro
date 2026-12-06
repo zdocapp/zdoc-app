@@ -14,64 +14,58 @@ const { locale, item, description, zdocHref } = Astro.props;
 const fmt = new Intl.NumberFormat("en-US");
 ---
 
-<article class="group py-6 transition-colors">
-  <div class="flex flex-wrap items-start justify-between gap-3">
-    <div class="min-w-0">
-      <div class="flex items-center gap-3">
-        <span class="font-mono-code text-text-secondary text-xs tabular-nums">
-          {String(item.rank).padStart(2, "0")}
-        </span>
-        <h2 class="font-mono-code text-text-main text-base font-medium md:text-lg">
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hover:text-accent transition-colors"
-          >
-            <span class="text-text-secondary font-normal">{item.owner}</span>
-            <span class="text-text-secondary mx-1 opacity-50">/</span>
-            <span>{item.repo}</span>
-          </a>
-        </h2>
-      </div>
-    </div>
+<article class="hover:bg-surface/60 px-4 py-4 transition-colors md:px-5">
+  <!-- Repo name (GitHub blue) + optional subtle zdoc translation pill -->
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="min-w-0 text-base leading-snug sm:text-lg">
+      <a
+        href={item.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-accent inline-flex max-w-full flex-wrap items-center break-words hover:underline"
+      >
+        <span class="font-normal">{item.owner}</span>
+        <span class="mx-1 opacity-65">/</span>
+        <span class="font-semibold">{item.repo}</span>
+      </a>
+    </h2>
 
     {
       zdocHref && (
         <a
           href={zdocHref}
-          class="bg-accent inline-flex shrink-0 items-center gap-1.5 rounded-[4px] px-3 py-1.5 text-xs font-medium transition-opacity hover:opacity-90"
+          class="text-accent inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--color-accent)]/30 bg-[var(--color-accent-soft)] px-2.5 py-0.5 text-xs font-medium transition-opacity hover:opacity-85"
         >
           <span>{t(locale, "trending.readTranslation")}</span>
-          <svg class="m-arrow" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true">
-            <path class="m-arrow__stem" d="M1 6h8" />
-            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-          </svg>
+          <span aria-hidden="true">→</span>
         </a>
       )
     }
   </div>
 
-  {description && <p class="text-text-main mt-2.5 max-w-3xl text-base leading-relaxed opacity-90">{description}</p>}
+  <!-- Description -->
+  {description && <p class="text-text-secondary mt-1.5 max-w-3xl text-sm leading-relaxed">{description}</p>}
 
-  <div class="text-text-secondary mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+  <!-- Meta row -->
+  <div class="text-text-secondary mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs">
     {
       item.language && (
         <span class="inline-flex items-center gap-1.5">
           <span
             class="inline-block h-2.5 w-2.5 rounded-full"
-            style={item.language_color ? `background-color: ${item.language_color}` : "background-color: #9c9ea3"}
+            style={item.language_color ? `background-color: ${item.language_color}` : "background-color: #8c959f"}
           />
           <span>{item.language}</span>
         </span>
       )
     }
 
+    <!-- Stars -->
     <a
       href={`${item.url}/stargazers`}
       target="_blank"
       rel="noopener noreferrer"
-      class="font-mono-code hover:text-text-main inline-flex items-center gap-1 text-xs transition-colors"
+      class="hover:text-accent inline-flex items-center gap-1 tabular-nums transition-colors"
     >
       <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
         <path
@@ -81,11 +75,12 @@ const fmt = new Intl.NumberFormat("en-US");
       <span>{fmt.format(item.stars)}</span>
     </a>
 
+    <!-- Forks -->
     <a
       href={`${item.url}/forks`}
       target="_blank"
       rel="noopener noreferrer"
-      class="font-mono-code hover:text-text-main inline-flex items-center gap-1 text-xs transition-colors"
+      class="hover:text-accent inline-flex items-center gap-1 tabular-nums transition-colors"
     >
       <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
         <path
@@ -95,10 +90,11 @@ const fmt = new Intl.NumberFormat("en-US");
       <span>{fmt.format(item.forks)}</span>
     </a>
 
+    <!-- Built by -->
     {
       item.built_by.length > 0 && (
         <div class="inline-flex items-center gap-1.5">
-          <span class="text-xs">{t(locale, "trending.BuiltBy")}</span>
+          <span>{t(locale, "trending.BuiltBy")}</span>
           <div class="flex items-center -space-x-1">
             {item.built_by.map((user) => (
               <a
@@ -124,10 +120,11 @@ const fmt = new Intl.NumberFormat("en-US");
       )
     }
 
-    <span class="font-mono-code text-accent inline-flex basis-full items-center gap-1 text-xs md:ml-auto md:basis-auto">
+    <!-- Today stars -->
+    <span class="inline-flex basis-full items-center gap-1 tabular-nums md:ml-auto md:basis-auto">
       <svg aria-hidden="true" viewBox="0 0 16 16" width="14" height="14" fill="currentColor">
         <path
-          d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+          d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Zm0 2.445L6.615 5.5a.75.75 0 0 1-.564.41l-3.097.45 2.24 2.184a.75.75 0 0 1 .216.664l-.528 3.084 2.769-1.456a.75.75 0 0 1 .698 0l2.77 1.456-.53-3.084a.75.75 0 0 1 .216-.664l2.24-2.183-3.096-.45a.75.75 0 0 1-.564-.41L8 2.694Z"
         ></path>
       </svg>
       <span>{t(locale, "trending.todayStars", { count: fmt.format(item.today_stars) })}</span>
