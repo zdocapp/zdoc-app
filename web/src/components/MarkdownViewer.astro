@@ -1,4 +1,7 @@
 ---
+import "@/styles/github-markdown.css";
+import "@/styles/highlight-github.css";
+
 interface Props {
   html: string;
 }
@@ -6,7 +9,7 @@ interface Props {
 const { html } = Astro.props;
 ---
 
-<div class="markdown-body !bg-[var(--bg-main)]" set:html={html} />
+<div class="markdown-body" set:html={html} />
 
 <script is:inline>
   (function () {

@@ -1,4 +1,5 @@
 ---
+import AppFooter from "@/components/AppFooter.astro";
 import AppHeader from "@/components/AppHeader.astro";
 import { t } from "@/i18n";
 import { LANGUAGES, SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
@@ -45,180 +46,186 @@ const uiStringsJson = JSON.stringify({
   <AppHeader locale={locale} pathSuffix="/add" />
 
   <main
-    class="container-wrapper"
+    id="top"
+    class="pb-12 pt-10 md:pt-14"
     data-add-repo-root
     data-locale={locale}
     data-languages={languagesJson}
     data-strings={uiStringsJson}
   >
-    <div class="mx-auto flex w-full max-w-4xl flex-col px-4 py-10 md:py-14">
-      <!-- Hero -->
-      <div class="text-center">
-        <h1 class="text-text-main text-2xl font-semibold tracking-tight md:text-4xl">
-          {t(locale, "AddRepo.title")}
-        </h1>
-        <p class="text-text-secondary mx-auto mt-3 max-w-2xl text-sm leading-relaxed md:text-base">
-          {t(locale, "AddRepo.subtitle")}
-        </p>
-      </div>
-
-      <!-- 3 Core Value Pillars -->
-      <div class="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div class="border-border bg-surface/60 rounded-xl border p-4">
-          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar1Title")}</h2>
-          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar1Desc")}</p>
-        </div>
-        <div class="border-border bg-surface/60 rounded-xl border p-4">
-          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar2Title")}</h2>
-          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar2Desc")}</p>
-        </div>
-        <div class="border-border bg-surface/60 rounded-xl border p-4">
-          <h2 class="text-text-main text-sm font-semibold">{t(locale, "AddRepo.pillar3Title")}</h2>
-          <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "AddRepo.pillar3Desc")}</p>
-        </div>
-      </div>
-
-      <!-- Repository Input (Real-time, no redundant Generate button) -->
-      <div class="mt-8 w-full">
-        <label for="add-repo-input" class="text-text-secondary mb-2 block text-sm font-medium">
-          {t(locale, "AddRepo.inputLabel")}
-        </label>
-        <div class="relative">
-          <input
-            id="add-repo-input"
-            type="text"
-            data-add-repo-input
-            placeholder={t(locale, "AddRepo.inputPlaceholder")}
-            autocomplete="off"
-            spellcheck="false"
-            class="border-border bg-surface text-text-main h-12 w-full rounded-xl border pl-4 pr-11 text-sm shadow-sm transition-shadow focus:outline-none focus:ring-2 focus:ring-blue-500/40 md:text-base"
-          />
-          <button
-            type="button"
-            data-clear-btn
-            aria-label={t(locale, "AddRepo.clearBtn")}
-            class="text-text-secondary hover:text-text-main hover:bg-component absolute right-2.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-md transition-colors"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        </div>
-        <p data-add-repo-error class="mt-2 hidden text-xs text-red-600 dark:text-red-400">
-          {t(locale, "AddRepo.invalidInput")}
-        </p>
-        <p data-repo-not-found class="mt-2 hidden text-xs text-amber-700 dark:text-amber-400">
-          {t(locale, "AddRepo.repoNotFoundHint")}
-        </p>
-      </div>
-
-      <!-- Generated Output & Unified Activation Flow -->
-      <div data-add-repo-output class="mt-8 hidden space-y-6">
-        <!-- Already Indexed Banner -->
-        <div
-          data-indexed-banner
-          class="hidden flex-col items-start justify-between gap-3 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 sm:flex-row sm:items-center"
-        >
-          <p class="text-sm font-medium text-emerald-800 dark:text-emerald-300">
-            {t(locale, "AddRepo.indexedBanner")}
+    <div class="zdoc-app-wrap">
+      <div class="max-w-4xl">
+        <!-- Header -->
+        <div class="border-border border-b pb-8">
+          <p class="font-mono-code text-accent text-xs uppercase tracking-wider">zdoc.app · 9 locales</p>
+          <h1 class="font-display text-text-main mt-2 text-3xl font-normal tracking-tight md:text-5xl">
+            {t(locale, "AddRepo.title")}
+          </h1>
+          <p class="text-text-secondary mt-3 max-w-2xl text-base leading-relaxed">
+            {t(locale, "AddRepo.subtitle")}
           </p>
-          <a
-            data-view-live-link
-            href="#"
-            class="shrink-0 rounded-lg bg-emerald-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
-          >
-            {t(locale, "AddRepo.viewLiveBtn")}
-          </a>
         </div>
 
-        <!-- Step 1: Embed Snippet -->
-        <section class="border-border bg-surface/40 rounded-xl border p-5 md:p-6">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-text-main text-base font-semibold">{t(locale, "AddRepo.step1Title")}</h2>
-            <div class="flex items-center gap-2">
-              <div class="border-border flex overflow-hidden rounded-lg border text-xs font-medium">
-                <button
-                  type="button"
-                  data-code-type="markdown"
-                  class="cursor-pointer bg-blue-600 px-3 py-1.5 text-white transition-colors"
-                >
-                  Markdown
-                </button>
-                <button
-                  type="button"
-                  data-code-type="html"
-                  class="bg-surface text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors"
-                >
-                  HTML
-                </button>
-              </div>
-              <button
-                type="button"
-                data-copy-btn
-                class="border-border bg-surface hover:bg-component text-text-main cursor-pointer rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors"
-              >
-                {t(locale, "AddRepo.copyBtn")}
-              </button>
-            </div>
+        <!-- 3 Core Value Pillars -->
+        <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <div class="border-border bg-surface rounded-[6px] border p-4">
+            <h2 class="font-display text-text-main text-base font-medium">{t(locale, "AddRepo.pillar1Title")}</h2>
+            <p class="text-text-secondary mt-1.5 text-sm leading-relaxed">{t(locale, "AddRepo.pillar1Desc")}</p>
           </div>
-
-          <!-- Language Filter Chips (auto-excludes detected source language, user-adjustable) -->
-          <div class="mt-4">
-            <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <span class="text-text-secondary text-xs font-medium">{t(locale, "AddRepo.languagesLabel")}</span>
-              <span data-lang-detect-hint class="text-text-secondary text-xs"></span>
-            </div>
-            <div data-lang-chips class="flex flex-wrap gap-1.5"></div>
+          <div class="border-border bg-surface rounded-[6px] border p-4">
+            <h2 class="font-display text-text-main text-base font-medium">{t(locale, "AddRepo.pillar2Title")}</h2>
+            <p class="text-text-secondary mt-1.5 text-sm leading-relaxed">{t(locale, "AddRepo.pillar2Desc")}</p>
           </div>
-
-          <div class="mt-4">
-            <div class="text-text-secondary mb-1.5 text-xs font-medium">{t(locale, "AddRepo.previewLabel")}</div>
-            <div
-              data-add-repo-preview
-              class="border-border bg-main rounded-lg border px-4 py-3 text-center text-sm leading-relaxed"
-            >
-            </div>
+          <div class="border-border bg-surface rounded-[6px] border p-4">
+            <h2 class="font-display text-text-main text-base font-medium">{t(locale, "AddRepo.pillar3Title")}</h2>
+            <p class="text-text-secondary mt-1.5 text-sm leading-relaxed">{t(locale, "AddRepo.pillar3Desc")}</p>
           </div>
+        </div>
 
-          <div class="bg-main border-border mt-4 rounded-lg border p-4">
-            <pre class="text-text-main overflow-x-auto font-mono text-xs leading-relaxed md:text-sm"><code data-add-repo-code></code></pre>
-          </div>
-
-          <div class="mt-3 text-right">
-            <a
-              data-open-github
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-xs font-medium text-[#0969da] hover:underline dark:text-[#4493f8]"
-            ></a>
-          </div>
-        </section>
-
-        <!-- Step 2: Unified Single Activation Section (hidden if already indexed) -->
-        <section data-activate-section class="border-border bg-surface/40 rounded-xl border p-5 md:p-6">
-          <h2 class="text-text-main text-base font-semibold">{t(locale, "AddRepo.step2Title")}</h2>
-          <p class="text-text-secondary mt-2 text-sm leading-relaxed">
-            {t(locale, "AddRepo.activateDesc")}
-          </p>
-
-          <div class="mt-4 flex flex-wrap items-center gap-3">
+        <!-- Repository Input (Real-time, no redundant Generate button) -->
+        <div class="mt-8 w-full">
+          <label for="add-repo-input" class="text-text-secondary mb-2 block text-sm font-medium">
+            {t(locale, "AddRepo.inputLabel")}
+          </label>
+          <div class="relative">
+            <input
+              id="add-repo-input"
+              type="text"
+              data-add-repo-input
+              placeholder={t(locale, "AddRepo.inputPlaceholder")}
+              autocomplete="off"
+              spellcheck="false"
+              class="border-border bg-surface font-mono-code text-text-main focus:border-accent h-12 w-full rounded-[4px] border pl-4 pr-11 text-base transition-colors focus:outline-none"
+            />
             <button
               type="button"
-              data-activate-btn
-              class="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              data-clear-btn
+              aria-label={t(locale, "AddRepo.clearBtn")}
+              class="text-text-secondary hover:text-text-main hover:bg-component absolute right-2.5 top-1/2 hidden h-7 w-7 -translate-y-1/2 cursor-pointer items-center justify-center rounded-[4px] transition-colors"
             >
-              {t(locale, "AddRepo.activateBtn")}
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 6 6 18" />
+                <path d="m6 6 12 12" />
+              </svg>
             </button>
           </div>
+          <p data-add-repo-error class="text-text-danger mt-2 hidden text-sm">
+            {t(locale, "AddRepo.invalidInput")}
+          </p>
+          <p data-repo-not-found class="mt-2 hidden text-sm text-amber-500">
+            {t(locale, "AddRepo.repoNotFoundHint")}
+          </p>
+        </div>
 
-          <!-- In-place Activation Feedback Box -->
-          <div data-activate-feedback class="mt-4 hidden rounded-xl border p-4 text-sm leading-relaxed"></div>
-        </section>
+        <!-- Generated Output & Unified Activation Flow -->
+        <div data-add-repo-output class="mt-8 hidden space-y-6">
+          <!-- Already Indexed Banner -->
+          <div
+            data-indexed-banner
+            class="hidden flex-col items-start justify-between gap-3 rounded-[6px] border border-emerald-500/35 bg-emerald-500/10 p-4 sm:flex-row sm:items-center"
+          >
+            <p class="text-sm font-medium text-emerald-400 dark:text-emerald-300">
+              {t(locale, "AddRepo.indexedBanner")}
+            </p>
+            <a
+              data-view-live-link
+              href="#"
+              class="shrink-0 rounded-[4px] bg-emerald-600 px-3.5 py-2 text-xs font-medium text-white transition-colors hover:bg-emerald-700"
+            >
+              {t(locale, "AddRepo.viewLiveBtn")}
+            </a>
+          </div>
+
+          <!-- Step 1: Embed Snippet -->
+          <section class="border-border bg-surface rounded-[6px] border p-5 md:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h2 class="font-display text-text-main text-lg font-medium">{t(locale, "AddRepo.step1Title")}</h2>
+              <div class="flex items-center gap-2">
+                <div class="border-border flex overflow-hidden rounded-[4px] border text-xs font-medium">
+                  <button
+                    type="button"
+                    data-code-type="markdown"
+                    class="bg-accent cursor-pointer px-3 py-1.5 font-medium transition-opacity"
+                  >
+                    Markdown
+                  </button>
+                  <button
+                    type="button"
+                    data-code-type="html"
+                    class="bg-main text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors"
+                  >
+                    HTML
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  data-copy-btn
+                  class="border-border bg-main hover:bg-component text-text-main cursor-pointer rounded-[4px] border px-3 py-1.5 text-xs font-medium transition-colors"
+                >
+                  {t(locale, "AddRepo.copyBtn")}
+                </button>
+              </div>
+            </div>
+
+            <!-- Language Filter Chips (auto-excludes detected source language, user-adjustable) -->
+            <div class="mt-4">
+              <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                <span class="text-text-secondary text-xs font-medium">{t(locale, "AddRepo.languagesLabel")}</span>
+                <span data-lang-detect-hint class="text-text-secondary text-xs"></span>
+              </div>
+              <div data-lang-chips class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="mt-4">
+              <div class="text-text-secondary mb-1.5 text-xs font-medium">{t(locale, "AddRepo.previewLabel")}</div>
+              <div
+                data-add-repo-preview
+                class="border-border bg-main rounded-[4px] border px-4 py-3 text-center text-sm leading-relaxed"
+              >
+              </div>
+            </div>
+
+            <div class="bg-main border-border mt-4 rounded-[4px] border p-4">
+              <pre class="font-mono-code text-text-main overflow-x-auto text-xs leading-relaxed md:text-sm"><code data-add-repo-code></code></pre>
+            </div>
+
+            <div class="mt-3 text-right">
+              <a
+                data-open-github
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-accent inline-flex items-center gap-1 text-xs font-medium hover:underline"
+              ></a>
+            </div>
+          </section>
+
+          <!-- Step 2: Unified Single Activation Section (hidden if already indexed) -->
+          <section data-activate-section class="border-border bg-surface rounded-[6px] border p-5 md:p-6">
+            <h2 class="font-display text-text-main text-lg font-medium">{t(locale, "AddRepo.step2Title")}</h2>
+            <p class="text-text-secondary mt-2 text-sm leading-relaxed">
+              {t(locale, "AddRepo.activateDesc")}
+            </p>
+
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                data-activate-btn
+                class="btn btn--primary disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {t(locale, "AddRepo.activateBtn")}
+              </button>
+            </div>
+
+            <!-- In-place Activation Feedback Box -->
+            <div data-activate-feedback class="mt-4 hidden rounded-[6px] border p-4 text-sm leading-relaxed"></div>
+          </section>
+        </div>
       </div>
     </div>
   </main>
+
+  <AppFooter locale={locale} />
 </BaseLayout>
 
 <script is:inline>
@@ -366,8 +373,8 @@ const uiStringsJson = JSON.stringify({
         btn.type = "button";
         btn.setAttribute("aria-pressed", String(active));
         btn.className = active
-          ? "cursor-pointer rounded-full border border-blue-500/40 bg-blue-600/10 px-2.5 py-1 text-xs font-medium text-blue-700 transition-colors hover:bg-blue-600/20 dark:text-blue-300"
-          : "border-border bg-main text-text-secondary hover:text-text-main cursor-pointer rounded-full border px-2.5 py-1 text-xs font-medium opacity-60 transition-colors hover:opacity-100";
+          ? "cursor-pointer rounded-[4px] border border-[var(--color-accent)] bg-[var(--color-accent-soft)] px-2.5 py-1 text-xs font-medium text-[var(--color-accent)] transition-colors"
+          : "border-border bg-main text-text-secondary hover:text-text-main cursor-pointer rounded-[4px] border px-2.5 py-1 text-xs font-medium opacity-70 transition-colors hover:opacity-100";
         btn.textContent = active ? `✓ ${lang.localName}` : lang.localName;
         btn.addEventListener("click", () => {
           if (selectedLangs.has(lang.code)) {
@@ -409,7 +416,7 @@ const uiStringsJson = JSON.stringify({
           a.href = item.link;
           a.target = "_blank";
           a.rel = "noopener noreferrer";
-          a.className = "text-[#0969da] hover:underline dark:text-[#4493f8]";
+          a.className = "text-accent hover:underline";
           a.textContent = item.localeName;
           previewEl.appendChild(a);
         });
@@ -564,7 +571,7 @@ const uiStringsJson = JSON.stringify({
           a.rel = "noopener noreferrer";
         }
         a.className =
-          "inline-flex items-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-blue-700";
+          "bg-accent inline-flex items-center gap-1.5 rounded-[4px] px-4 py-2 text-xs font-medium transition-opacity hover:opacity-90";
         a.textContent = action.label;
         wrap.appendChild(a);
         feedbackEl.appendChild(wrap);
@@ -754,8 +761,8 @@ const uiStringsJson = JSON.stringify({
         typeBtns.forEach((b) => {
           const active = b.getAttribute("data-code-type") === codeType;
           b.className = active
-            ? "cursor-pointer bg-blue-600 px-3 py-1.5 text-white transition-colors"
-            : "bg-surface text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors";
+            ? "bg-accent cursor-pointer px-3 py-1.5 font-medium transition-opacity"
+            : "bg-main text-text-secondary hover:text-text-main cursor-pointer px-3 py-1.5 transition-colors";
         });
         renderSnippet();
       });

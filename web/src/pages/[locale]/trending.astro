@@ -1,4 +1,5 @@
 ---
+import AppFooter from "@/components/AppFooter.astro";
 import AppHeader from "@/components/AppHeader.astro";
 import TrendingRepoCard from "@/components/TrendingRepoCard.astro";
 import { t } from "@/i18n";
@@ -16,6 +17,15 @@ const locale = Astro.params.locale as Locale;
 const trending = getTrendingData();
 const repos = trending?.repos || [];
 const indexedMap = getIndexedRepoMap();
+
+const enrichedRepos = repos.map((item) => {
+  const indexed = indexedMap.get(`${item.owner}/${item.repo}`.toLowerCase());
+  const zdocHref =
+    indexed && indexed.langs.has(locale) ? `/${locale}/${indexed.owner}/${indexed.repo}` : undefined;
+  return { item, zdocHref };
+});
+
+const indexedCount = enrichedRepos.filter((r) => Boolean(r.zdocHref)).length;
 ---
 
 <BaseLayout
@@ -27,53 +37,51 @@ const indexedMap = getIndexedRepoMap();
 >
   <AppHeader locale={locale} pathSuffix="/trending" />
 
-  <main
-    style='font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"'
-    class="bg-[#ffffff] pb-28 dark:bg-[#0d1117]"
-  >
-    <!-- Banner -->
-    <div class="bg-[#f6f8fa] px-4 py-10 dark:bg-[#151b23]">
-      <div class="text-center">
-        <h1 class="text-[32px] font-semibold text-[#1f2328] dark:text-[#f0f6fc]">{t(locale, "trending.title")}</h1>
-        <p class="mx-auto mb-2.5 text-[#59636e] dark:text-[#9198a1]">{t(locale, "trending.description")}</p>
+  <main id="top" class="pb-12 pt-10 md:pt-14">
+    <div class="zdoc-app-wrap">
+      <!-- Page header -->
+      <div class="border-border flex flex-col justify-between gap-4 border-b pb-8 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="font-mono-code text-text-secondary text-xs uppercase tracking-wider">
+            GitHub Trending {trending?.date ? `· ${trending.date}` : ""}
+          </p>
+          <h1 class="font-display text-text-main mt-2 text-3xl font-normal tracking-tight md:text-5xl">
+            {t(locale, "trending.title")}
+          </h1>
+          <p class="text-text-secondary mt-3 text-base leading-relaxed">
+            {t(locale, "trending.description")}
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          {
+            repos.length > 0 && (
+              <span class="border-border bg-surface font-mono-code text-text-secondary inline-flex items-center rounded-[4px] border px-3 py-2 text-xs">
+                {t(locale, "Landing.trendingIndexedCount", {
+                  indexed: indexedCount,
+                  total: repos.length,
+                })}
+              </span>
+            )
+          }
+        </div>
       </div>
-    </div>
 
-    <div class="mx-4 mt-10 max-w-[980px] rounded-md border border-[#d1d9e0] dark:border-[#3d444d] md:mx-auto">
-      <div class="flex items-center justify-between rounded-t-md bg-[#f6f8fa] p-4 dark:bg-[#151b23]">
-        <nav class="text-sm font-medium text-[#ffffff] dark:text-[#f0f6fc]">
-          <a
-            href={`/${locale}/trending`}
-            class="inline-block rounded-md border border-[#1f6feb] bg-[#1f6feb] px-4 py-[5px]"
-          >
-            Repositories
-          </a>
-        </nav>
-
+      <!-- Ruled trending list -->
+      <div class="mt-2 divide-y divide-[var(--color-border)] border-b border-[var(--color-border)]">
         {
-          trending?.date && (
-            <span class="text-xs text-[#59636e] dark:text-[#9198a1]">{trending.date}</span>
-          )
-        }
-      </div>
-
-      <div class="rounded-b-md bg-[#ffffff] dark:bg-[#0d1117]">
-        {
-          repos.map((item) => {
-            const indexed = indexedMap.get(`${item.owner}/${item.repo}`.toLowerCase());
-            const zdocHref =
-              indexed && indexed.langs.has(locale) ? `/${locale}/${indexed.owner}/${indexed.repo}` : undefined;
-            return (
-              <TrendingRepoCard
-                locale={locale}
-                item={item}
-                description={getTrendingDescription(item, locale)}
-                zdocHref={zdocHref}
-              />
-            );
-          })
+          enrichedRepos.map(({ item, zdocHref }) => (
+            <TrendingRepoCard
+              locale={locale}
+              item={item}
+              description={getTrendingDescription(item, locale)}
+              zdocHref={zdocHref}
+            />
+          ))
         }
       </div>
     </div>
   </main>
+
+  <AppFooter locale={locale} />
 </BaseLayout>

@@ -1,11 +1,9 @@
 ---
 import AppHeader from "@/components/AppHeader.astro";
-import RepoCard from "@/components/RepoCard.astro";
-import RepoURLInput from "@/components/RepoURLInput.astro";
-import { t } from "@/i18n";
+import { formatStarCount, t } from "@/i18n";
 import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
-import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getFeaturedRepos, getRepoDescription } from "@/lib/content";
+import LandingLayout from "@/layouts/LandingLayout.astro";
+import { getAllRepos, getFeaturedRepos, getRepoDescription } from "@/lib/content";
 
 export function getStaticPaths() {
   return SUPPORTED_LOCALES.map((locale) => ({
@@ -14,47 +12,1457 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.locale as Locale;
+const allRepos = getAllRepos();
 const featuredRepos = getFeaturedRepos();
+const totalRepos = allRepos.length;
+
+const sampleRepos = featuredRepos.slice(0, 7);
+const leadRepo = featuredRepos[0] || allRepos[0];
+const leadSlug = leadRepo ? `${leadRepo.meta.owner}/${leadRepo.meta.repo}` : "dowithless/zdoc-app";
+
+function shortSummary(raw: string, maxLen = 62): string {
+  const clean = (raw || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen);
+  const lastSpace = cut.lastIndexOf(" ");
+  const trimmed = lastSpace > maxLen * 0.55 ? cut.slice(0, lastSpace) : cut;
+  return trimmed.replace(/[,:;•·\-–—\s]+$/, "");
+}
+
+const PAGE_SIZE = 6;
+const repoPages: Array<typeof featuredRepos> = [];
+for (let i = 0; i < featuredRepos.length; i += PAGE_SIZE) {
+  repoPages.push(featuredRepos.slice(i, i + PAGE_SIZE));
+}
+
+const lanesDiagramSpec = JSON.stringify({
+  layout: "hub",
+  iconBase: "/assets/icons/",
+  alt: "zdoc hub connecting GitHub READMEs to Markdown exports, Cloudflare edge pages, and OpenAI workflows",
+  center: { label: "zdoc", icon: "text:z" },
+  spokes: [
+    { label: "GitHub", icon: "github" },
+    { label: "Markdown", icon: "md" },
+    { label: "Edge", icon: "cloudflare" },
+    { label: "LLMs", icon: "openai" },
+  ],
+  motion: { cycle: 3.2 },
+});
+
+const heroInvalidMsg = t(locale, "RepoURLInput.Please enter a valid GitHub repository URL");
 ---
 
-<BaseLayout
+<LandingLayout
   locale={locale}
-  title={t(locale, "metadata.title")}
-  description={t(locale, "metadata.description")}
+  title={t(locale, "Landing.pageTitle")}
+  description={t(locale, "Landing.pageDescription")}
   canonicalPath={`/${locale}`}
   alternatePathWithoutLocale=""
 >
-  <AppHeader locale={locale} pathSuffix="" />
+  <Fragment slot="head">
+    <style is:inline>
+      /* Hero triptych collage pieces: container-relative units so mobile scales cleanly */
+      .ly-collage {
+        container-type: inline-size;
+      }
+      .ly-collage .ly-piece {
+        border: 1px solid color-mix(in oklab, var(--ink) 14%, transparent);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.14), 0 22px 48px -22px rgb(0 0 0 / 0.48);
+      }
+      .ly-collage .zc-sheet {
+        background: #f4f3f0;
+        color: #18191b;
+        padding: 3.6cqw 4.2cqw;
+        display: grid;
+        align-content: start;
+        gap: 1.6cqw;
+        font: 400 max(13px, 1.95cqw)/1.3 var(--font-text);
+      }
+      .zc-sheet__top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5cqw;
+        font: 500 max(13px, 1.8cqw)/1.2 var(--font-mono);
+        color: #56575c;
+      }
+      .zc-sheet__badge {
+        background: #ff4a1f;
+        color: #18191b;
+        padding: 0.4cqw 1.2cqw;
+        border-radius: 3px;
+        font-weight: 500;
+        flex: none;
+      }
+      .zc-sheet h4 {
+        margin: 0;
+        font: 500 max(15px, 4.2cqw)/1.08 var(--font-display);
+        letter-spacing: -0.02em;
+        color: #18191b;
+      }
+      .zc-sheet__row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 1.5cqw;
+        padding-top: 1.6cqw;
+        border-top: 1px solid rgba(24, 25, 27, 0.13);
+      }
+      .zc-sheet__row b {
+        font-weight: 500;
+        color: #18191b;
+      }
+      .zc-sheet__row span {
+        font-family: var(--font-mono);
+        font-size: max(13px, 1.8cqw);
+        color: #56575c;
+      }
 
-  <main class="pb-24">
-    <div class="mx-auto w-full max-w-xl space-y-6 px-4 py-8 text-center">
-      <h1 class="text-text-main text-3xl font-bold md:text-4xl">{t(locale, "IndexPage.What is zdoc")}</h1>
-      <p class="text-text-secondary text-base md:text-lg">
-        {t(locale, "IndexPage.A free tool to translate GitHub READMEs into multiple languages and keep them up to date")}
-      </p>
+      .ly-collage .zc-dark {
+        background: #222427;
+        color: #eff0f1;
+        padding: 4cqw 4.4cqw 9cqw;
+        display: grid;
+        align-content: start;
+        gap: 2.2cqw;
+        font: 400 max(13px, 1.95cqw)/1.35 var(--font-text);
+      }
+      .zc-dark__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5cqw;
+        font: 500 max(13px, 1.8cqw)/1.2 var(--font-mono);
+        color: #9c9ea3;
+      }
+      .zc-dark__code {
+        background: #18191b;
+        border: 1px solid rgba(239, 240, 241, 0.12);
+        border-radius: 4px;
+        padding: 2cqw 2.4cqw;
+        font: 400 max(13px, 1.85cqw)/1.4 var(--font-mono);
+        color: #eff0f1;
+      }
+      .zc-dark__code em {
+        font-style: normal;
+        color: #ff4a1f;
+      }
+      .zc-dark__pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1.2cqw;
+      }
+      .zc-dark__pills span {
+        padding: 0.7cqw 1.6cqw;
+        border-radius: 3px;
+        border: 1px solid rgba(239, 240, 241, 0.16);
+        font-size: max(13px, 1.8cqw);
+        color: #eff0f1;
+      }
+      .zc-dark__pills span.is-active {
+        background: #ff4a1f;
+        border-color: #ff4a1f;
+        color: #18191b;
+        font-weight: 500;
+      }
 
-      <RepoURLInput locale={locale} />
-    </div>
+      .ly-collage .zc-url {
+        background: #ffffff;
+        color: #18191b;
+        padding: 3cqw 3.4cqw;
+        display: grid;
+        gap: 1.5cqw;
+        font: 400 max(13px, 1.9cqw)/1.3 var(--font-text);
+      }
+      .zc-url__lbl {
+        color: #56575c;
+        font: 500 max(13px, 1.75cqw)/1.2 var(--font-mono);
+      }
+      .zc-url__bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.8cqw;
+        padding: 1.4cqw 2cqw;
+        border-radius: 4px;
+        border: 1px solid rgba(24, 25, 27, 0.16);
+        font: 500 max(13px, 1.9cqw)/1.2 var(--font-mono);
+      }
+      .zc-url__bar strong {
+        color: #b52d0d;
+        font-weight: 500;
+      }
 
-    {
-      featuredRepos.length > 0 && (
-        <section>
-          <h2 class="text-text-main mx-auto mb-3 mt-8 max-w-5xl px-4 text-left text-2xl font-bold">
-            {t(locale, "IndexPage.Recommended Projects")}
-          </h2>
-          <div class="mx-auto grid w-full max-w-5xl grid-cols-1 gap-4 px-4 sm:grid-cols-2 lg:grid-cols-3">
-            {featuredRepos.map((item) => (
-              <RepoCard
-                locale={locale}
-                owner={item.meta.owner}
-                repo={item.meta.repo}
-                description={getRepoDescription(item.meta, locale)}
-                stargazersCount={item.meta.stargazers_count}
-              />
-            ))}
+      .zc-bars {
+        display: grid;
+        gap: 1.8cqw;
+      }
+      .zc-bar-row {
+        display: grid;
+        grid-template-columns: 16cqw 1fr auto;
+        align-items: center;
+        gap: 2cqw;
+        font-size: max(13px, 1.85cqw);
+      }
+      .zc-bar-track {
+        height: 1.8cqw;
+        min-height: 8px;
+        background: rgba(239, 240, 241, 0.12);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+      .zc-bar-fill {
+        height: 100%;
+        background: #eff0f1;
+        border-radius: 2px;
+      }
+      .zc-bar-fill.is-top {
+        background: #ff4a1f;
+      }
+
+      @media (max-width: 639px) {
+        .ly-collage .zc-sheet {
+          padding: 10px 12px;
+          gap: 5px;
+        }
+        .ly-collage .zc-dark {
+          padding: 10px 12px;
+          gap: 6px;
+        }
+        .ly-collage .zc-url {
+          padding: 10px 12px;
+          gap: 4px;
+        }
+        .zc-sheet__badge,
+        .zc-sheet__row:nth-of-type(n + 2),
+        .zc-dark__pills,
+        .zc-dark__head > span:nth-child(2),
+        .zc-url__suffix,
+        .zc-bar-row:nth-of-type(n + 3) {
+          display: none;
+        }
+      }
+      @media (max-width: 639px) and (max-height: 700px) {
+        .zc-sheet__row {
+          display: none;
+        }
+      }
+
+      /* Section 2: app-frame recipe (sections-library.md) */
+      .app .ui-doc {
+        padding-right: 224px;
+        background: var(--u-bg);
+      }
+      .app .ui-doc__page {
+        border: 0;
+        box-shadow: none;
+      }
+      .app .ui-doc__note {
+        right: 14px;
+      }
+      @media (max-width: 639px) {
+        .app .ui-doc {
+          padding-right: 0;
+        }
+        .app .ui-doc__note {
+          position: static;
+          width: auto;
+          margin: 0 20px 20px;
+        }
+      }
+      .app.ui {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        margin-top: var(--s-7);
+        background: var(--u-bg);
+        border: 1px solid var(--u-border);
+        border-radius: var(--u-r);
+        box-shadow: var(--u-shadow);
+      }
+      .app > .app__pane {
+        position: relative;
+        min-width: 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .app > .app__pane + .app__pane {
+        border-left: 1px solid var(--u-line);
+      }
+      .app > .app__pane > .ui-panel,
+      .app > .app__pane > .ui-doc {
+        width: 100%;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .app > .app__pane::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 52px;
+        background: linear-gradient(transparent, var(--u-bg));
+        pointer-events: none;
+      }
+      @media (min-width: 1024px) and (max-width: 1279px) {
+        .app.ui {
+          grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+        }
+      }
+      @media (max-width: 1023px) {
+        .app.ui {
+          grid-template-columns: minmax(0, 1fr);
+          grid-template-rows: auto minmax(0, 1fr);
+        }
+        .app > .app__pane--list {
+          max-height: 248px;
+        }
+        .app > .app__pane--list::after {
+          display: none;
+        }
+        .app .ui-win__side {
+          display: none;
+        }
+        .app .ui-win__body {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .app > .app__pane + .app__pane {
+          border-left: 0;
+          border-top: 1px solid var(--u-line);
+        }
+      }
+      @media (max-width: 639px) {
+        .app.ui {
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .app > .app__pane--list {
+          display: none;
+        }
+        .app > .app__pane + .app__pane {
+          border-top: 0;
+        }
+      }
+
+      /* Section 3: features-2x2 panel height per breakpoint + dark surface on diagram panel */
+      #features .panel {
+        --p-h: 312px;
+      }
+      #features .panel--dg {
+        background: var(--surface, #222427);
+      }
+      @media (min-width: 1024px) and (max-width: 1279px) {
+        #features .panel {
+          --p-h: 303px;
+        }
+      }
+      @media (min-width: 640px) and (max-width: 1023px) {
+        #features .panel {
+          --p-h: 224px;
+        }
+      }
+      @media (max-width: 639px) {
+        #features .panel {
+          --p-h: 187px;
+        }
+        #features .panel--dg {
+          --p-h: 207px;
+        }
+        #features .stage {
+          --fade-h: 36px;
+        }
+      }
+
+      /* Section 5: projects directory split + interactive URL opener panel */
+      .zdoc-repo-rows {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .zdoc-repo-rows > li {
+        border-bottom: 1px solid var(--line);
+      }
+      .zdoc-repo-rows > li:first-child {
+        border-top: 1px solid var(--line);
+      }
+      .zdoc-repo-link {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 88px;
+        align-items: start;
+        gap: 4px var(--s-3);
+        min-height: 60px;
+        padding: 10px 0;
+        color: var(--ink);
+        text-decoration: none;
+        transition: background-color 140ms var(--ease);
+      }
+      .zdoc-repo-link:hover,
+      .zdoc-repo-link:focus-visible {
+        background: color-mix(in oklab, var(--ink) 5%, transparent);
+      }
+      .zdoc-repo-link__slug {
+        font: 500 16px/1.3 var(--font-mono);
+        color: var(--ink);
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      .zdoc-repo-link__desc {
+        grid-column: 1 / -1;
+        font-size: 16px;
+        line-height: 1.4;
+        color: var(--ink);
+        margin: 0;
+        min-width: 0;
+      }
+      .zdoc-repo-link__meta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 6px;
+        width: 88px;
+        font: 400 14px/1.3 var(--font-mono);
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .zdoc-repo-link:hover .m-arrow {
+        transform: translateX(3px);
+      }
+      .zdoc-tabs-bar {
+        margin-top: var(--s-4);
+        margin-bottom: var(--s-3);
+      }
+      .zdoc-tabs-bar .tab {
+        min-height: 44px;
+      }
+      .zdoc-opener-frame {
+        padding: var(--s-6);
+        display: grid;
+        align-content: center;
+      }
+      .zdoc-opener-card {
+        position: relative;
+        z-index: 2;
+        background: #ffffff;
+        color: #18191b;
+        border: 1px solid rgba(24, 25, 27, 0.14);
+        border-radius: var(--r-md);
+        padding: var(--s-6);
+        box-shadow: 0 18px 40px -22px rgba(24, 25, 27, 0.35);
+        display: grid;
+        gap: var(--s-4);
+      }
+      .zdoc-opener-card__head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--s-3);
+      }
+      .zdoc-opener-card__icons {
+        display: flex;
+        align-items: center;
+        gap: var(--s-2);
+      }
+      .zdoc-opener-card__icons img {
+        width: 24px;
+        height: 24px;
+      }
+      .zdoc-opener-card__route {
+        font: 500 13px/1.3 var(--font-mono);
+        color: #56575c;
+      }
+      .zdoc-jump-form {
+        display: grid;
+        gap: var(--s-3);
+      }
+      .zdoc-jump-form label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #18191b;
+      }
+      .zdoc-jump-form input {
+        height: 48px;
+        padding: 0 var(--s-4);
+        border: 1px solid rgba(24, 25, 27, 0.24);
+        border-radius: var(--r-sm);
+        background: #f4f3f0;
+        color: #18191b;
+        font: 400 16px/1 var(--font-mono);
+        width: 100%;
+        min-width: 0;
+      }
+      .zdoc-jump-form input::placeholder {
+        color: #56575c;
+      }
+      .zdoc-jump-form .btn {
+        justify-self: start;
+        color: #18191b;
+      }
+      .zdoc-jump-form__status {
+        margin: 0;
+        font-size: 14px;
+        color: #c9302c;
+      }
+      .zdoc-jump-form__status:empty {
+        display: none;
+      }
+      .zdoc-opener-preview {
+        padding: 12px 14px;
+        border-radius: var(--r-sm);
+        background: #f4f3f0;
+        border: 1px solid rgba(24, 25, 27, 0.12);
+        font: 400 13px/1.5 var(--font-mono);
+        color: #18191b;
+      }
+      .zdoc-opener-preview strong {
+        color: #b52d0d;
+        font-weight: 500;
+      }
+      @media (max-width: 1023px) {
+        .zdoc-opener-frame {
+          min-height: 0;
+          height: auto;
+          aspect-ratio: auto;
+        }
+      }
+      @media (max-width: 639px) {
+        .zdoc-opener-frame {
+          padding: 32px var(--s-4);
+        }
+        .zdoc-opener-card {
+          padding: var(--s-4);
+        }
+      }
+
+      /* Section 6: real tool icon strip under FAQ intro */
+      .zdoc-tool-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--s-3);
+        margin-top: var(--s-5);
+      }
+      .zdoc-tool-row .ic-tile {
+        width: 44px;
+        height: 44px;
+      }
+
+      /* Footer statement inverted primary action matching dark page primary (#ff4a1f / #18191b) */
+      footer.footer--statement {
+        --action: #18191b;
+        --action-ink: #ff4a1f;
+      }
+    </style>
+  </Fragment>
+
+  <!-- type: software
+       deal: hero triptych, nav nav-cards, close close-type, footer footer-statement, rhythm space, buttons arrow, mark initial, ground sky, palette graphite-safety-orange, type host (Host Grotesk + JetBrains Mono: funnel, urbanist, and manrope wrapped 32 chars to 4 lines on triptych at 1440), radius sharp, card-ground painterly-landscape, css-grounds bg-dots
+       moments: line-carries-colour (#workflow) -->
+
+  <AppHeader locale={locale} pathSuffix="" isHome={true} />
+
+  <main id="top">
+    <!-- Screen 1: Hero (triptych) -->
+    <section class="hero hero--triptych" data-enter aria-labelledby="hero-h">
+      <div class="wrap">
+        <div class="hero-text grid hero__grid">
+          <div class="span-3">
+            <h1 id="hero-h">{t(locale, "Landing.heroH1")}</h1>
+            <p class="hero__lead">{t(locale, "Landing.heroLead", { count: totalRepos })}</p>
           </div>
-        </section>
-      )
-    }
+
+          <div
+            class="ly-collage span-6 start-4"
+            role="img"
+            aria-label="Translated GitHub README cards across nine languages, daily commit diff sync, and multi-language reader analytics in zdoc"
+          >
+            <!-- Set 1: Multilingual README output + URL rewrite -->
+            <div class="ly-collage__set is-on">
+              <div class="ly-piece zc-dark" style="left: 16%; top: 48%; width: 80%; height: 48%">
+                <div class="zc-dark__head">
+                  <span>zdoc.app/zh</span>
+                  <span>Synced</span>
+                </div>
+                <div class="zc-dark__code">
+                  <div># {leadRepo?.meta.repo || "zdoc-app"}</div>
+                  <div><em>git push</em> origin main</div>
+                </div>
+                <div class="zc-dark__pills">
+                  <span class="is-active">中文</span>
+                  <span>日本語</span>
+                  <span>한국어</span>
+                  <span>Deutsch</span>
+                  <span>Français</span>
+                </div>
+              </div>
+
+              <div class="ly-piece zc-sheet" style="left: 3%; top: 4%; width: 44%">
+                <div class="zc-sheet__top">
+                  <span>README.md</span>
+                  <span class="zc-sheet__badge">9 langs</span>
+                </div>
+                <h4>{leadRepo?.meta.repo || "zdoc-app"}</h4>
+                <div class="zc-sheet__row"><b>English</b><span>original</span></div>
+                <div class="zc-sheet__row"><b>简体中文</b><span>synced</span></div>
+                <div class="zc-sheet__row"><b>日本語</b><span>synced</span></div>
+              </div>
+
+              <div class="ly-piece zc-url" style="left: 50%; top: 10%; width: 46%">
+                <span class="zc-url__lbl">URL shortcut</span>
+                <div class="zc-url__bar">
+                  <strong>zdoc.app</strong><span class="zc-url__suffix">/{leadSlug}</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Set 2: Commit SHA diff sync + strict validation -->
+            <div class="ly-collage__set" aria-hidden="true">
+              <div class="ly-piece zc-dark" style="left: 16%; top: 48%; width: 80%; height: 48%">
+                <div class="zc-dark__head">
+                  <span>Daily SHA diff</span>
+                  <span>24h cycle</span>
+                </div>
+                <div class="zc-dark__code">
+                  <div>commit <em>8d31b04</em></div>
+                  <div>+14 &minus;6 README.md</div>
+                  <div>8 locales updated</div>
+                </div>
+                <div class="zc-dark__pills">
+                  <span class="is-active">0 errors</span>
+                  <span>Code intact</span>
+                </div>
+              </div>
+
+              <div class="ly-piece zc-sheet" style="left: 3%; top: 4%; width: 44%">
+                <div class="zc-sheet__top">
+                  <span>validate.mjs</span>
+                  <span class="zc-sheet__badge">strict</span>
+                </div>
+                <h4>Format gate</h4>
+                <div class="zc-sheet__row"><b>Code fences</b><span>100%</span></div>
+                <div class="zc-sheet__row"><b>Relative links</b><span>rewritten</span></div>
+                <div class="zc-sheet__row"><b>HTML tags</b><span>balanced</span></div>
+              </div>
+
+              <div class="ly-piece zc-url" style="left: 50%; top: 10%; width: 46%">
+                <span class="zc-url__lbl">Repo footprint</span>
+                <div class="zc-url__bar">
+                  <strong>0</strong><span>extra files</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Set 3: Reader analytics + LLM Markdown export -->
+            <div class="ly-collage__set" aria-hidden="true">
+              <div class="ly-piece zc-dark" style="left: 16%; top: 48%; width: 80%; height: 48%">
+                <div class="zc-dark__head">
+                  <span>Reader stats</span>
+                  <span>30D view</span>
+                </div>
+                <div class="zc-bars">
+                  <div class="zc-bar-row">
+                    <span>中文</span>
+                    <div class="zc-bar-track"><div class="zc-bar-fill is-top" style="width: 82%"></div></div>
+                    <span>42%</span>
+                  </div>
+                  <div class="zc-bar-row">
+                    <span>日本語</span>
+                    <div class="zc-bar-track"><div class="zc-bar-fill" style="width: 54%"></div></div>
+                    <span>24%</span>
+                  </div>
+                  <div class="zc-bar-row">
+                    <span>English</span>
+                    <div class="zc-bar-track"><div class="zc-bar-fill" style="width: 40%"></div></div>
+                    <span>18%</span>
+                  </div>
+                  <div class="zc-bar-row">
+                    <span>한국어</span>
+                    <div class="zc-bar-track"><div class="zc-bar-fill" style="width: 28%"></div></div>
+                    <span>11%</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ly-piece zc-sheet" style="left: 3%; top: 4%; width: 44%">
+                <div class="zc-sheet__top">
+                  <span>Raw export</span>
+                  <span class="zc-sheet__badge">.md</span>
+                </div>
+                <h4>Copy for LLMs</h4>
+                <div class="zc-sheet__row"><b>ChatGPT</b><span>1 click</span></div>
+                <div class="zc-sheet__row"><b>Raw file</b><span>/raw/zh/</span></div>
+                <div class="zc-sheet__row"><b>Download</b><span>UTF-8</span></div>
+              </div>
+
+              <div class="ly-piece zc-url" style="left: 50%; top: 10%; width: 46%">
+                <span class="zc-url__lbl">Daily discovery</span>
+                <div class="zc-url__bar">
+                  <strong>/{locale}/trending</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="span-3 start-10 hero__cta">
+            <a class="btn btn--primary" href={`/${locale}/add`}>
+              {t(locale, "Landing.primaryCta")}
+              <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                <path class="m-arrow__stem" d="M1 6h8" />
+                <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 2: Product Showcase (app-frame) -->
+    <section class="section" id="reader" aria-labelledby="reader-h">
+      <div class="wrap">
+        <div class="grid">
+          <div class="span-5">
+            <h2 id="reader-h">{t(locale, "Landing.readerH2")}</h2>
+          </div>
+          <div class="span-6 start-7">
+            <p class="t-lead">{t(locale, "Landing.readerLead")}</p>
+            <p style="margin-top: var(--s-4)">
+              <a class="link" href={`/${locale}/trending`}>{t(locale, "Landing.readerLink")}</a>
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="ui app fill"
+          role="img"
+          aria-label="zdoc workspace showing indexed GitHub repositories beside an open translated README with commit sync status"
+          data-ui-pause-host
+        >
+          <div class="app__pane app__pane--list">
+            <div class="ui ui-panel ui-win" data-ui="window" data-ui-still data-open="Synced" data-work="Diffing" data-done="Live">
+              <div class="ui-win__bar">
+                <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="ui-win__crumb">zdoc <i>/</i> <b>Repositories</b></span>
+                <span class="ui-spacer"></span>
+                <span class="ui-win__search" aria-hidden="true">
+                  <svg class="ui-icon" viewBox="0 0 16 16">
+                    <circle cx="7" cy="7" r="4.5" />
+                    <path d="m10.5 10.5 3 3" />
+                  </svg>
+                  <span class="ui-win__ph">Filter</span>
+                  <span class="ui-kbd">/</span>
+                </span>
+              </div>
+              <div class="ui-win__body">
+                <nav class="ui-win__side" aria-hidden="true">
+                  <span class="ui-win__nav is-on">Indexed<em>{totalRepos}</em></span>
+                  <span class="ui-win__nav">Featured<em>{featuredRepos.length}</em></span>
+                  <span class="ui-win__nav">Locales<em>9</em></span>
+                  <span class="ui-win__nav">Trending</span>
+                  <span class="ui-win__label">Languages</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">/</span>zh</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">/</span>ja</span>
+                  <span class="ui-win__nav"><span class="ui-win__hash">/</span>de</span>
+                </nav>
+                <div class="ui-win__main">
+                  <div class="ui-win__cols" aria-hidden="true">
+                    <span>Owner</span><span>Repository</span><span>Status</span><span>Stars</span>
+                  </div>
+                  <ul class="ui-win__rows">
+                    {
+                      sampleRepos.map((item, idx) => (
+                        <li class="ui-win__row" data-row>
+                          <span class="ui-avatar" data-tone={String((idx % 5) + 1)}>
+                            {item.meta.owner.slice(0, 2).toUpperCase()}
+                          </span>
+                          <span class="ui-win__who">{item.meta.owner}</span>
+                          <span class="ui-win__sub">{item.meta.repo}</span>
+                          <span class:list={["ui-win__st", idx > 1 && "is-done"]} data-st>
+                            {idx === 0 ? "Live" : "Synced"}
+                          </span>
+                          <span class="ui-win__age">{formatStarCount(item.meta.stargazers_count)}</span>
+                        </li>
+                      ))
+                    }
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="app__pane app__pane--open" data-ui-loop>
+            <div class="ui ui-doc" data-ui="doc">
+              <article class="ui-doc__page">
+                <div class="ui-doc__label">/{locale}/{leadSlug} · README.md</div>
+                <div class="ui-doc__title">{leadSlug}</div>
+                <div class="ui-doc__text">
+                  Switch across <mark class="ui-doc__mark is-on">nine languages</mark> from one header bar. Every locale builds as static HTML at the edge.
+                </div>
+                <div class="ui-doc__text">
+                  When the default branch updates, <mark class="ui-doc__mark" data-kind="Daily diff" data-msg="Changed paragraphs synced from latest SHA." data-where="24h automated check">only modified paragraphs</mark> re-translate, keeping prior phrasing steady across releases.
+                </div>
+                <div class="ui-doc__text">
+                  Fenced code blocks, CLI commands, and environment keys stay untouched so install commands run verbatim.
+                </div>
+                <div class="ui-doc__text">
+                  Relative links to docs and images resolve against your GitHub default branch, with raw Markdown served for ChatGPT or local LLMs.
+                </div>
+              </article>
+              <aside class="ui-doc__note ui-panel is-on" aria-live="polite">
+                <div class="ui-doc__kind">
+                  <span class="ui-doc__dot"></span>
+                  <span data-doc-kind>Synced</span>
+                </div>
+                <div class="ui-doc__msg" data-doc-msg>Matched latest commit SHA across nine locales.</div>
+                <div class="ui-doc__where" data-doc-where>README.md · default branch</div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screens 3-4: Core Capabilities (features-2x2, 2 screens via .g2, bg-dots) -->
+    <section class="section g2 bg-dots" id="features" aria-labelledby="features-h">
+      <div class="wrap">
+        <div class="group">
+          <div class="section-head">
+            <h2 id="features-h">
+              {t(locale, "Landing.featuresH2Main")}{" "}
+              <span class="muted">{t(locale, "Landing.featuresH2Muted")}</span>
+            </h2>
+          </div>
+
+          <div class="grid">
+            <!-- Card 1: diff-review (Screen 3's one loop) -->
+            <article class="card card--row span-6 m-nolift">
+              <h3>{t(locale, "Landing.f1Title")}</h3>
+              <p>{t(locale, "Landing.f1Desc")}</p>
+              <div
+                class="panel panel--flush"
+                data-fx="painterly-landscape"
+                data-fx-seed="21"
+                data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}'
+                data-fx-params='{"drift":0,"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62}'
+              >
+                <div class="stage stage--fade-b">
+                  <div
+                    class="at-corner fit"
+                    style="--fit-max: 480px; --ax: 28px; --ay: 24px; --ay-sm: 16px"
+                    data-ui-loop
+                  >
+                    <div class="ui ui-panel ui-diff" data-ui="diff-review">
+                      <div class="ui-diff__head">
+                        <svg class="ui-icon ui-diff__fold" viewBox="0 0 16 16" aria-hidden="true">
+                          <path d="m4.5 6.25 3.5 3.5 3.5-3.5" />
+                        </svg>
+                        <span class="ui-diff__tool" aria-hidden="true">
+                          <img src="/assets/icons/md.svg" alt="" width="16" height="16" loading="lazy" />
+                        </span>
+                        <span class="ui-diff__repo">{leadSlug}</span>
+                        <i class="ui-diff__slash" aria-hidden="true">/</i>
+                        <span class="ui-diff__path"><b>README.md</b></span>
+                        <span class="ui-spacer"></span>
+                        <span class="ui-diff__stat">
+                          <b class="is-add"><span class="ui-diff__was">+2</span><span class="ui-diff__now">+3</span></b>
+                          <b class="is-del"><span class="ui-diff__was">&minus;1</span><span class="ui-diff__now">&minus;1</span></b>
+                          <span class="ui-diff__bar" aria-hidden="true">
+                            <i class="is-add"></i><i class="is-add"></i><i class="is-add"></i><i class="is-del"></i>
+                          </span>
+                        </span>
+                      </div>
+                      <div class="ui-diff__hunk">
+                        <span>@@ -12,6 +12,8 @@</span>
+                        <em class="ui-diff__sig">## Quick Start</em>
+                      </div>
+                      <div class="ui-diff__lines">
+                        <div class="ui-diff__ln">
+                          <i>12</i><i>12</i>
+                          <span class="ui-diff__code" data-i="0">Install the CLI with Node 22 or newer:</span>
+                        </div>
+                        <div class="ui-diff__ln is-del">
+                          <i>13</i><i></i>
+                          <span class="ui-diff__code" data-i="0">npm install -g <mark class="ui-diff__w">zdoc@1</mark></span>
+                        </div>
+                        <div class="ui-diff__ln is-target" data-diff-target>
+                          <i>14</i><i>14</i>
+                          <span class="ui-diff__code" data-i="0">npm install -g <mark class="ui-diff__w">zdoc@2</mark></span>
+                        </div>
+                        <div class="ui-diff__sug" data-diff-sug>
+                          <div class="ui-diff__ln is-add">
+                            <i></i><i>14</i>
+                            <span class="ui-diff__code" data-i="0">8 locales updated · code fence preserved</span>
+                          </div>
+                        </div>
+                        <div class="ui-diff__thread">
+                          <div class="ui-diff__by">
+                            <span class="ui-avatar" data-tone="2">ZD</span>
+                            <span class="ui-diff__name">zdoc sync</span>
+                            <span class="ui-diff__time">daily</span>
+                            <span class="ui-spacer"></span>
+                            <span class="ui-diff__act" data-diff-act>
+                              <button class="ui-btn ui-btn--sm ui-diff__apply" type="button" tabindex="-1" data-diff-apply>
+                                <span class="ui-diff__lbl">Sync 8 locales</span>
+                                <i class="ui-diff__spin" aria-hidden="true"></i>
+                              </button>
+                              <span class="ui-chip ui-diff__done">
+                                <svg viewBox="0 0 16 16" aria-hidden="true">
+                                  <path d="m4 8.4 2.6 2.6L12 5.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                                Synced
+                              </span>
+                            </span>
+                          </div>
+                          <div class="ui-diff__msg">Only the changed section updated.</div>
+                        </div>
+                        <div class="ui-diff__ln">
+                          <i>15</i><i>15</i>
+                          <span class="ui-diff__code" data-i="0">Run <code>zdoc --help</code> to inspect flags.</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2: toggles (held still; plays on hover) -->
+            <article class="card card--row span-6 m-nolift">
+              <h3>{t(locale, "Landing.f2Title")}</h3>
+              <p>{t(locale, "Landing.f2Desc")}</p>
+              <div
+                class="panel panel--flush"
+                data-fx="painterly-landscape"
+                data-fx-seed="33"
+                data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}'
+                data-fx-params='{"drift":0,"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62}'
+              >
+                <div class="stage stage--fade-b">
+                  <div class="at-right to-edge" style="--ax: 28px; --ay: 24px; --ay-sm: 16px" data-ui-still>
+                    <div class="ui ui-panel ui-toggles" data-ui="toggles">
+                      <div class="ui-head">
+                        <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true">
+                          <circle cx="8" cy="8" r="5.5" />
+                          <path d="M2.5 8h11M8 2.5c1.6 1.5 2.4 3.4 2.4 5.5S9.6 12 8 13.5M8 2.5C6.4 4 5.6 5.9 5.6 8S6.4 12 8 13.5" />
+                        </svg>
+                        <div class="ui-title">Target locales</div>
+                        <span class="ui-spacer"></span>
+                        <div class="ui-meta" data-tg-count>4 of 5 on</div>
+                      </div>
+                      <ul class="ui-toggles__list">
+                        <li class="ui-tg">
+                          <span class="ui-tg__text">
+                            <span class="ui-tg__label">简体中文 (zh)</span>
+                            <span class="ui-tg__sub">zdoc.app/zh/owner/repo</span>
+                          </span>
+                          <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Enable Chinese translation"><i></i></button>
+                        </li>
+                        <li class="ui-tg">
+                          <span class="ui-tg__text">
+                            <span class="ui-tg__label">日本語 (ja)</span>
+                            <span class="ui-tg__sub">zdoc.app/ja/owner/repo</span>
+                          </span>
+                          <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Enable Japanese translation"><i></i></button>
+                        </li>
+                        <li class="ui-tg">
+                          <span class="ui-tg__text">
+                            <span class="ui-tg__label">English (en)</span>
+                            <span class="ui-tg__sub">Auto-excluded source language</span>
+                          </span>
+                          <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Exclude English source language"><i></i></button>
+                        </li>
+                        <li class="ui-tg">
+                          <span class="ui-tg__text">
+                            <span class="ui-tg__label">Deutsch (de)</span>
+                            <span class="ui-tg__sub">zdoc.app/de/owner/repo</span>
+                          </span>
+                          <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Enable German translation"><i></i></button>
+                        </li>
+                        <li class="ui-tg">
+                          <span class="ui-tg__text">
+                            <span class="ui-tg__label">한국어 (ko)</span>
+                            <span class="ui-tg__sub">zdoc.app/ko/owner/repo</span>
+                          </span>
+                          <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Enable Korean translation"><i></i></button>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Screen 4: Second row of features-2x2 -->
+        <div class="grid">
+          <!-- Card 3: Pulsing lanes diagram (Screen 4's one loop) on lit sky tokens -->
+          <article class="card card--row span-6 m-nolift">
+            <h3>{t(locale, "Landing.f3Title")}</h3>
+            <p>{t(locale, "Landing.f3Desc")}</p>
+            <div class="panel panel--flush panel--dg">
+              <div class="dg" data-icon-base="/assets/icons/" data-diagram>
+                <script is:inline type="application/json" set:html={lanesDiagramSpec} />
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: terminal-run validation gate (held still; plays on hover) -->
+          <article class="card card--row span-6 m-nolift">
+            <h3>{t(locale, "Landing.f4Title")}</h3>
+            <p>{t(locale, "Landing.f4Desc")}</p>
+            <div
+              class="panel panel--flush"
+              data-fx="painterly-landscape"
+              data-fx-seed="44"
+              data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}'
+              data-fx-params='{"drift":0,"blur":1,"brush":0.35,"slope":0,"hillY":0.3,"horizon":0.62}'
+            >
+              <div class="stage">
+                <div
+                  class="at-rise fit"
+                  style="--fit-max: 440px; --ax: max(24px, 50% - 220px); --ay: 24px; --ay-sm: 16px"
+                  data-ui-still
+                >
+                  <div class="ui ui-panel ui-term" data-ui="terminal-run">
+                    <div class="ui-term__head">
+                      <span class="ui-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                      <span class="ui-term__title">zdoc/content</span>
+                      <span class="ui-meta">zsh</span>
+                      <span class="ui-spacer"></span>
+                      <span class="ui-chip ui-chip--plain ui-term__branch">
+                        <svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                          <circle cx="5" cy="3.5" r="1.5" />
+                          <circle cx="5" cy="12.5" r="1.5" />
+                          <circle cx="11" cy="5.5" r="1.5" />
+                          <path d="M5 5v6M11 7c0 2.6-6 1.8-6 4" />
+                        </svg>
+                        main
+                      </span>
+                    </div>
+                    <div class="ui-term__screen" data-term-screen>
+                      <div class="ui-term__track" data-term-track>
+                        <div class="ui-term__ln ui-term__cmd">
+                          <span class="ui-term__cwd">~/zdoc</span>
+                          <span class="ui-term__sig">$</span>
+                          <span class="ui-term__typed" data-term-cmd>zdoc validate --strict</span>
+                        </div>
+                        <div class="ui-term__ln ui-term__meter" data-term-out data-term-meter>
+                          <span class="ui-term__bar" style="--p:1"><i></i></span>
+                          <span class="ui-term__count" data-term-count>4 of 4 checks</span>
+                        </div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                          <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg>
+                          <span class="ui-term__path">code-fences</span>
+                          <span class="ui-term__n">8 langs</span>
+                          <span class="ui-term__t">184ms</span>
+                        </div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                          <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg>
+                          <span class="ui-term__path">relative-links</span>
+                          <span class="ui-term__n">24 urls</span>
+                          <span class="ui-term__t">210ms</span>
+                        </div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                          <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg>
+                          <span class="ui-term__path">html-balance</span>
+                          <span class="ui-term__n">0 warns</span>
+                          <span class="ui-term__t">162ms</span>
+                        </div>
+                        <div class="ui-term__ln ui-term__log" data-term-out data-term-step>
+                          <svg class="ui-term__tick" viewBox="0 0 16 16" aria-hidden="true"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg>
+                          <span class="ui-term__path">meta-strings</span>
+                          <span class="ui-term__n">9 langs</span>
+                          <span class="ui-term__t">95ms</span>
+                        </div>
+                        <div class="ui-term__ln ui-term__gap" data-term-out aria-hidden="true"></div>
+                        <div class="ui-term__ln ui-term__done" data-term-out data-term-done>
+                          <span class="ui-term__ok">
+                            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.3 2.4 2.4 4.6-5" /></svg>
+                          </span>
+                          <b>Done</b>
+                          <span class="ui-term__dim">0 errors · 0 warnings</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 5: Maintainer Onboarding Split + Dealt Moment (line-carries-colour) -->
+    <section
+      class="section ground-inverse"
+      id="workflow"
+      data-moment="line-carries-colour"
+      data-moment-opts='{"from": "base"}'
+      aria-labelledby="workflow-h"
+    >
+      <div class="wrap">
+        <div class="grid">
+          <div class="span-5 stack-5">
+            <h2 id="workflow-h">{t(locale, "Landing.workflowH2")}</h2>
+            <p class="t-lead">{t(locale, "Landing.workflowLead")}</p>
+            <ul class="rows">
+              <li>
+                <span class="rows__name">{t(locale, "Landing.w1Name")}</span>
+                <p>{t(locale, "Landing.w1Desc")}</p>
+                <span class="rows__value">{t(locale, "Landing.w1Val")}</span>
+              </li>
+              <li>
+                <span class="rows__name">{t(locale, "Landing.w2Name")}</span>
+                <p>{t(locale, "Landing.w2Desc")}</p>
+                <span class="rows__value">{t(locale, "Landing.w2Val")}</span>
+              </li>
+              <li>
+                <span class="rows__name">{t(locale, "Landing.w3Name")}</span>
+                <p>{t(locale, "Landing.w3Desc")}</p>
+                <span class="rows__value">{t(locale, "Landing.w3Val")}</span>
+              </li>
+            </ul>
+            <p>
+              <a class="link" href={`/${locale}/add`}>{t(locale, "Landing.workflowLink")}</a>
+            </p>
+          </div>
+
+          <div class="frame frame--split frame--lit span-6 start-7">
+            <div class="stage stage--fade-b">
+              <div
+                class="at-rise fit"
+                style="--fit-max: 390px; --ax: max(24px, 50% - 195px); --ay: 72px; --ay-sm: 24px"
+                data-ui-still
+              >
+                <div class="ui ui-notify" data-ui="notify">
+                  <ul class="ui-notify__list" data-notify-list>
+                    <li class="ui-note">
+                      <span class="ui-agent ui-note__av" aria-hidden="true"></span>
+                      <span class="ui-note__text">
+                        <span class="ui-note__title">README link verified<time>now</time></span>
+                        <span class="ui-note__body">Queued for 8 target languages</span>
+                      </span>
+                      <span class="ui-btn ui-btn--sm ui-note__btn">Live</span>
+                    </li>
+                    <li class="ui-note">
+                      <span class="ui-avatar ui-note__av" data-tone="3">SH</span>
+                      <span class="ui-note__text">
+                        <span class="ui-note__title">Daily SHA sync done<time>4m</time></span>
+                        <span class="ui-note__body">Updated 3 changed paragraphs</span>
+                      </span>
+                    </li>
+                    <li class="ui-note">
+                      <span class="ui-note__ico">
+                        <svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4" /></svg>
+                      </span>
+                      <span class="ui-note__text">
+                        <span class="ui-note__title">9-locale analytics live<time>12m</time></span>
+                        <span class="ui-note__body">Visitor breakdown active</span>
+                      </span>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 6: Recommended Repositories (in exact registry.json order) + Instant GitHub URL Jump -->
+    <section class="section" id="projects" aria-labelledby="projects-h">
+      <div class="wrap">
+        <div class="grid">
+          <div class="span-6">
+            <h2 id="projects-h">{t(locale, "Landing.projectsH2")}</h2>
+            <p class="t-small muted" style="margin-top: var(--s-2)">
+              {t(locale, "Landing.projectsLead", { count: featuredRepos.length })}
+            </p>
+
+            {
+              repoPages.length > 1 && (
+                <div class="tabs zdoc-tabs-bar" role="tablist" aria-label={t(locale, "Landing.projectsH2")}>
+                  {repoPages.map((chunk, idx) => {
+                    const start = idx * PAGE_SIZE + 1;
+                    const end = start + chunk.length - 1;
+                    return (
+                      <button
+                        type="button"
+                        class="tab"
+                        role="tab"
+                        id={`repo-tab-${idx}`}
+                        aria-selected={idx === 0 ? "true" : "false"}
+                        aria-controls={`repo-panel-${idx}`}
+                      >
+                        {`${start}–${end}`}
+                      </button>
+                    );
+                  })}
+                </div>
+              )
+            }
+
+            {
+              repoPages.map((chunk, idx) => (
+                <div
+                  id={`repo-panel-${idx}`}
+                  role="tabpanel"
+                  aria-labelledby={repoPages.length > 1 ? `repo-tab-${idx}` : undefined}
+                  hidden={idx !== 0}
+                >
+                  <ul class="zdoc-repo-rows">
+                    {chunk.map((item) => (
+                      <li>
+                        <a class="zdoc-repo-link" href={`/${locale}/${item.meta.owner}/${item.meta.repo}`}>
+                          <span class="zdoc-repo-link__slug">
+                            {item.meta.owner}/{item.meta.repo}
+                          </span>
+                          <span class="zdoc-repo-link__meta">
+                            <span>★ {formatStarCount(item.meta.stargazers_count)}</span>
+                            <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                              <path class="m-arrow__stem" d="M1 6h8" />
+                              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+                            </svg>
+                          </span>
+                          <p class="zdoc-repo-link__desc">{shortSummary(getRepoDescription(item.meta, locale), 58)}</p>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))
+            }
+          </div>
+
+          <div
+            class="frame frame--split frame--lit zdoc-opener-frame span-6 start-7"
+            data-fx="painterly-landscape"
+            data-fx-seed="51"
+            data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}'
+            data-fx-params='{"drift":0,"blur":1,"brush":0.35,"slope":0,"hillY":0.28,"horizon":0.66}'
+          >
+            <div class="zdoc-opener-card">
+              <div class="zdoc-opener-card__head">
+                <div class="zdoc-opener-card__icons">
+                  <img src="/assets/icons/github.svg" alt="" width="24" height="24" loading="lazy" />
+                  <img src="/assets/icons/md.svg" alt="" width="24" height="24" loading="lazy" />
+                </div>
+                <span class="zdoc-opener-card__route">github.com → zdoc.app</span>
+              </div>
+
+              <form
+                class="zdoc-jump-form"
+                action={`/${locale}/add`}
+                method="get"
+                data-repo-jump-form
+                data-locale={locale}
+                data-invalid-msg={heroInvalidMsg}
+              >
+                <label for="home-repo-url">{t(locale, "Landing.urlLabel")}</label>
+                <input
+                  id="home-repo-url"
+                  name="repo"
+                  type="text"
+                  autocomplete="off"
+                  inputmode="url"
+                  spellcheck="false"
+                  placeholder={t(locale, "Landing.urlPlaceholder")}
+                  data-repo-jump-input
+                />
+                <button type="submit" class="btn btn--secondary">{t(locale, "Landing.urlBtn")}</button>
+                <p class="zdoc-jump-form__status" role="status" data-form-status data-repo-jump-error></p>
+              </form>
+
+              <div class="zdoc-opener-preview">
+                <div>github.com/{leadSlug}</div>
+                <div>→ <strong>zdoc.app/{locale}/{leadSlug}</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screen 7: Open FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-h">
+      <div class="wrap">
+        <div class="grid">
+          <div class="span-5 stack-4">
+            <h2 id="faq-h">{t(locale, "Landing.faqH2")}</h2>
+            <p class="t-lead">{t(locale, "Landing.faqLead")}</p>
+            <p>
+              <a class="link" href={`/${locale}/add`}>{t(locale, "Landing.faqLink")}</a>
+            </p>
+            <div class="zdoc-tool-row" aria-label="Connected tools">
+              <span class="ic-tile">
+                <img src="/assets/icons/github.svg" alt="GitHub" width="24" height="24" loading="lazy" />
+              </span>
+              <span class="ic-tile">
+                <img src="/assets/icons/md.svg" alt="Markdown" width="24" height="24" loading="lazy" />
+              </span>
+              <span class="ic-tile">
+                <img src="/assets/icons/cloudflare.svg" alt="Cloudflare" width="24" height="24" loading="lazy" />
+              </span>
+              <span class="ic-tile">
+                <img src="/assets/icons/openai.svg" alt="OpenAI" width="24" height="24" loading="lazy" />
+              </span>
+            </div>
+          </div>
+
+          <div class="faq span-6 start-7">
+            <div class="faq__item">
+              <h3>{t(locale, "Landing.q1")}</h3>
+              <p>{t(locale, "Landing.a1")}</p>
+            </div>
+            <div class="faq__item">
+              <h3>{t(locale, "Landing.q2")}</h3>
+              <p>{t(locale, "Landing.a2")}</p>
+            </div>
+            <div class="faq__item">
+              <h3>{t(locale, "Landing.q3")}</h3>
+              <p>{t(locale, "Landing.a3")}</p>
+            </div>
+            <div class="faq__item">
+              <h3>{t(locale, "Landing.q4")}</h3>
+              <p>{t(locale, "Landing.a4")}</p>
+            </div>
+            <div class="faq__item">
+              <h3>{t(locale, "Landing.q5")}</h3>
+              <p>{t(locale, "Landing.a5")}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-</BaseLayout>
+
+  <!-- Screen 8: Close & Footer (footer-statement + close-type on lit sky ground) -->
+  <footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head">
+          <h2 id="close-h">{t(locale, "Landing.closeH2")}</h2>
+          <p>{t(locale, "Landing.closeLead")}</p>
+        </div>
+        <a class="btn btn--primary btn--xl btn--wide" href={`/${locale}/add`}>
+          {t(locale, "Landing.primaryCta")}
+          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+            <path class="m-arrow__stem" d="M1 6h8" />
+            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href="#top">
+              <img src="/favicon.svg" alt="" width="22" height="22" loading="lazy" />zdoc
+            </a>
+            <p class="footer__lede">{t(locale, "Landing.footerLede")}</p>
+          </div>
+
+          <div class="span-2 footer__col">
+            <h3>{t(locale, "Landing.footerColProduct")}</h3>
+            <ul>
+              <li><a href="#reader">{t(locale, "Landing.navCardReaderTitle")}</a></li>
+              <li><a href="#features">{t(locale, "Landing.navProduct")}</a></li>
+              <li><a href="#workflow">{t(locale, "Landing.navWorkflow")}</a></li>
+            </ul>
+          </div>
+
+          <div class="span-2 footer__col">
+            <h3>{t(locale, "Landing.footerColDirectory")}</h3>
+            <ul>
+              <li><a href="#projects">{t(locale, "Landing.navProjects")}</a></li>
+              <li><a href={`/${locale}/trending`}>{t(locale, "Landing.navTrending")}</a></li>
+              <li><a href={`/${locale}/add`}>{t(locale, "Landing.primaryCta")}</a></li>
+            </ul>
+          </div>
+
+          <div class="span-2 footer__col">
+            <h3>{t(locale, "Landing.footerColLanguages")}</h3>
+            <ul>
+              <li><a href="/en">English</a></li>
+              <li><a href="/zh">中文</a></li>
+              <li><a href="/ja">日本語</a></li>
+              <li><a href="/de">Deutsch</a></li>
+            </ul>
+          </div>
+
+          <div class="span-2 footer__col">
+            <h3>{t(locale, "Landing.footerColReference")}</h3>
+            <ul>
+              <li><a href="#faq">{t(locale, "Landing.navFaq")}</a></li>
+              <li>
+                <a href="https://github.com/dowithless/zdoc-app" target="_blank" rel="noopener noreferrer">
+                  {t(locale, "Landing.footerGithub")}
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer__legal">
+          <span>&copy; 2026 zdoc.app</span>
+          <div class="socials"></div>
+          <span class="credits">{t(locale, "Landing.footerTrademarks")}</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      const form = document.querySelector("[data-repo-jump-form]");
+      const input = form?.querySelector("[data-repo-jump-input]");
+      const errorEl = form?.querySelector("[data-repo-jump-error]");
+      if (!form || !input) return;
+
+      const locale = form.getAttribute("data-locale") || "en";
+      const invalidMsg = form.getAttribute("data-invalid-msg") || "Enter a valid GitHub repository URL or owner/repo.";
+
+      function parseRepo(raw) {
+        const trimmed = (raw || "").trim().replace(/\/+$/, "");
+        if (!trimmed) return null;
+        const direct = trimmed.split("/").filter(Boolean);
+        if (direct.length === 2 && !trimmed.includes(":") && !direct[0].includes(".")) {
+          return { owner: direct[0], repo: direct[1].replace(/\.git$/, "") };
+        }
+        try {
+          const withScheme = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+          const parsed = new URL(withScheme);
+          const host = parsed.hostname.toLowerCase();
+          if (host !== "github.com" && host !== "www.github.com" && host !== "zdoc.app" && host !== "www.zdoc.app") {
+            return null;
+          }
+          const parts = parsed.pathname.split("/").filter(Boolean);
+          if (parts.length < 2) return null;
+          return { owner: parts[0], repo: parts[1].replace(/\.git$/, "") };
+        } catch {
+          return null;
+        }
+      }
+
+      function jump(raw, e) {
+        const parsed = parseRepo(raw);
+        if (!parsed) {
+          if (e) e.preventDefault();
+          if (errorEl) errorEl.textContent = invalidMsg;
+          input.setAttribute("aria-invalid", "true");
+          return;
+        }
+        if (e) e.preventDefault();
+        if (errorEl) errorEl.textContent = "";
+        input.removeAttribute("aria-invalid");
+        window.location.href = `/${locale}/${parsed.owner}/${parsed.repo}`;
+      }
+
+      form.addEventListener("submit", (e) => jump(input.value, e));
+      input.addEventListener("paste", (e) => {
+        const text = e.clipboardData?.getData("text") || "";
+        if (parseRepo(text)) {
+          setTimeout(() => jump(text), 0);
+        }
+      });
+    })();
+  </script>
+</LandingLayout>

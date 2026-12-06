@@ -11,3 +11,6 @@ dist/
 .env.*
 !.env.example
 !content/.env.example
+
+.agents
+.taste-skill/

@@ -96,19 +96,24 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
     fallbackLocale={fallbackLocale}
   />
 
-  <main class="bg-main mx-auto flex max-w-7xl justify-between pb-8 md:px-8 md:py-8">
-    <section class="w-full max-w-[896px]">
-      <div class="border-border-default rounded-md px-4 md:border md:px-8">
+  <main id="top" class="zdoc-app-wrap flex justify-between gap-8 pb-16 pt-6 md:py-10">
+    <section class="min-w-0 flex-1 max-w-[896px]">
+      <div class="zdoc-readme-sheet rounded-[6px] border px-4 sm:px-6 md:px-8">
         <!-- Language Switch Bar + Sync Metadata -->
-        <div class="bg-main border-border-default min-h-12 w-full py-3 md:border-b">
-          <div class="flex flex-wrap items-center justify-center gap-2 text-sm sm:gap-3 sm:text-base">
+        <div class="zdoc-readme-sheet__bar min-h-12 w-full border-b py-4">
+          <div class="flex flex-wrap items-center justify-center gap-1.5 text-sm">
             {
               sourceLangValid && (
                 <a
                   href={`/${source.lang}/${owner}/${repo}`}
-                  class:list={["px-1 hover:underline sm:px-2", source.lang === locale && "font-semibold underline"]}
+                  class:list={[
+                    "rounded-[4px] px-2.5 py-1 transition-colors",
+                    source.lang === locale
+                      ? "bg-accent font-medium"
+                      : "text-text-secondary hover:bg-surface hover:text-text-main",
+                  ]}
                 >
-                  {`${getLanguageLocalName(source.lang)}(original)`}
+                  {`${getLanguageLocalName(source.lang)} (original)`}
                 </a>
               )
             }
@@ -116,7 +121,12 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
               availableLangs.map((lang) => (
                 <a
                   href={`/${lang}/${owner}/${repo}`}
-                  class:list={["px-1 hover:underline sm:px-2", lang === locale && "font-semibold underline"]}
+                  class:list={[
+                    "rounded-[4px] px-2.5 py-1 transition-colors",
+                    lang === locale
+                      ? "bg-accent font-medium"
+                      : "text-text-secondary hover:bg-surface hover:text-text-main",
+                  ]}
                 >
                   {getLanguageLocalName(lang)}
                 </a>
@@ -124,7 +134,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             }
           </div>
 
-          <div class="mt-2 flex flex-wrap items-center justify-center gap-2 text-xs text-gray-400">
+          <div class="font-mono-code text-text-secondary mt-3 flex flex-wrap items-center justify-center gap-2 text-xs">
             {
               isOriginal ? (
                 <span>{t(locale, "VersionInfo.Commit at", { date: formatDate(source.committed_at, locale) })}</span>
@@ -438,14 +448,14 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
       </div>
 
       <!-- Footer -->
-      <footer class="border-border-default mt-6 flex flex-col items-center gap-2 border-t px-3 pt-4 text-center text-sm md:mt-0 md:border-none md:pt-8">
+      <footer class="border-border-default mt-8 flex flex-col items-center gap-2.5 border-t pt-6 text-center text-sm">
         <UvStatsWidget locale={locale} owner={owner} repo={repo} />
         <p class="text-text-secondary">
           {footerBeforeRepo}<a
             href={`https://github.com/${owner}/${repo}`}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-0.5 text-[#4493f8] hover:underline"
+            class="text-accent inline-flex items-center gap-0.5 hover:underline"
             >{owner}/{repo}<svg
               xmlns="http://www.w3.org/2000/svg"
               width="13"
@@ -462,7 +472,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
               <path d="M7 7h10v10"></path>
               <path d="M7 17 17 7"></path>
             </svg></a
-          >{footerMid}<a href={`/${locale}`} class="text-[#4493f8] hover:underline">zdoc</a>{footerAfterZdoc}
+          >{footerMid}<a href={`/${locale}`} class="text-accent hover:underline">zdoc</a>{footerAfterZdoc}
         </p>
         <p class="text-text-secondary text-xs">
           <a

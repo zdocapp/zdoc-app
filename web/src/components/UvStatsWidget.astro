@@ -49,7 +49,7 @@ const config = {
     <button
       type="button"
       data-uv-open
-      class="border-border bg-surface/60 hover:border-border-hover hover:bg-component text-text-secondary inline-flex cursor-pointer flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border px-3.5 py-1 text-xs transition-colors"
+      class="border-border bg-surface hover:border-border-hover hover:bg-component text-text-secondary inline-flex cursor-pointer flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-[4px] border px-3.5 py-1.5 text-xs transition-colors"
     >
       <span data-uv-online-wrap class="hidden items-center gap-1.5 font-medium text-emerald-600 dark:text-emerald-400">
         <span class="relative flex h-2 w-2">
@@ -61,7 +61,7 @@ const config = {
       <span data-uv-online-sep class="hidden opacity-40">·</span>
       <span data-uv-today-text class="text-text-main font-medium"></span>
       <span class="opacity-40">·</span>
-      <span class="inline-flex items-center gap-1 text-[#0969da] dark:text-[#4493f8]">
+      <span class="text-accent inline-flex items-center gap-1">
         <svg
           xmlns="http://www.w3.org/2000/svg"
           width="13"
@@ -94,7 +94,7 @@ const config = {
   >
     <div
       data-uv-panel
-      class="bg-main border-border text-text-main relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border p-4 text-left shadow-2xl sm:p-6"
+      class="bg-main border-border text-text-main relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-[6px] border p-4 text-left shadow-2xl sm:p-6"
     >
       <!-- Header -->
       <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b pb-3.5">
@@ -467,7 +467,7 @@ const config = {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = isSelected
-          ? "border-[#0969da] bg-[#0969da]/10 text-[#0969da] dark:border-[#4493f8] dark:bg-[#4493f8]/15 dark:text-[#4493f8] inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] font-medium transition-colors"
+          ? "border-[var(--color-accent)] bg-[var(--color-accent-soft)] text-[var(--color-accent)] inline-flex cursor-pointer items-center gap-1 rounded-[4px] border px-2 py-0.5 text-[11px] font-medium transition-colors"
           : "border-border text-text-secondary hover:border-border-hover hover:text-text-main inline-flex cursor-pointer items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-colors";
         if (color) {
           const dot = document.createElement("span");

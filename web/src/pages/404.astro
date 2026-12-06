@@ -1,4 +1,5 @@
 ---
+import AppFooter from "@/components/AppFooter.astro";
 import AppHeader from "@/components/AppHeader.astro";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 ---
@@ -10,38 +11,41 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
 >
   <AppHeader locale="en" pathSuffix="" />
 
-  <main class="mx-auto flex max-w-xl flex-col items-center px-4 py-20 text-center">
-    <h1 class="text-text-main text-3xl font-bold" data-404-title>Repository Not Indexed Yet</h1>
-    <p class="text-text-secondary mt-4 text-base leading-relaxed" data-404-desc>
-      The page or repository you are looking for is not currently indexed on zdoc.app.
-    </p>
+  <main id="top" class="zdoc-app-wrap py-20 md:py-28">
+    <div class="max-w-xl">
+      <p class="font-mono-code text-accent text-xs uppercase tracking-wider">404</p>
+      <h1 class="font-display text-text-main mt-3 text-3xl font-normal tracking-tight md:text-5xl" data-404-title>
+        Repository not indexed yet
+      </h1>
+      <p class="text-text-secondary mt-4 text-base leading-relaxed" data-404-desc>
+        The page or repository you requested is not indexed on zdoc.app yet.
+      </p>
 
-    <div class="mt-8 flex flex-wrap justify-center gap-3">
-      <a
-        data-404-add
-        href="/en/add"
-        class="hidden rounded-md bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-      >
-        Add This Repo to zdoc (Free)
-      </a>
-      <a
-        data-404-github
-        href="https://github.com"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="border-border hover:bg-component text-text-main hidden rounded-md border px-5 py-2.5 text-sm font-medium transition-colors"
-      >
-        View on GitHub
-      </a>
-      <a
-        data-404-home
-        href="/en"
-        class="border-border hover:bg-component text-text-main rounded-md border px-5 py-2.5 text-sm font-medium transition-colors"
-      >
-        Back to Home
-      </a>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a data-404-add href="/en/add" class="btn btn--primary hidden">
+          Add your repo
+          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+            <path class="m-arrow__stem" d="M1 6h8" />
+            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+          </svg>
+        </a>
+        <a
+          data-404-github
+          href="https://github.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn--secondary hidden"
+        >
+          View on GitHub
+        </a>
+        <a data-404-home href="/en" class="btn btn--secondary">
+          Back to home
+        </a>
+      </div>
     </div>
   </main>
+
+  <AppFooter locale="en" />
 
   <script is:inline>
     (function () {
@@ -75,14 +79,14 @@ import BaseLayout from "@/layouts/BaseLayout.astro";
         if (descEl) {
           descEl.textContent =
             owner && repo
-              ? `zdoc 暂未收录 ${owner}/${repo} 的多语言译文。如果你是维护者，可在 README 中添加 zdoc 链接实现免费自动同步，或前往 GitHub 查看原文。`
+              ? `zdoc 暂未收录 ${owner}/${repo} 的多语言译文。如果你是维护者，可在 README 中添加 zdoc 链接开启每日自动同步，或前往 GitHub 查看原文。`
               : "你访问的页面不存在或暂未收录。";
         }
         if (homeLink) homeLink.textContent = "返回首页";
         if (ghLink) ghLink.textContent = "前往 GitHub 查看原文";
         if (addLink) addLink.textContent = "免费接入该仓库";
       } else if (owner && repo && descEl) {
-        descEl.textContent = `zdoc.app has not indexed ${owner}/${repo} yet. Are you the maintainer? Embed zdoc links in your README to enable free 9-language auto-sync.`;
+        descEl.textContent = `zdoc.app has not indexed ${owner}/${repo} yet. Embed zdoc links in your README to enable free 9-language daily sync.`;
       }
 
       if (owner && repo) {
