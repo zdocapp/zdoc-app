@@ -148,6 +148,7 @@ const resolvedFallback = fallbackLocale || "en";
               return (
                 <a
                   href={href}
+                  rel={!isAvailable ? "nofollow" : undefined}
                   class:list={[
                     "hover:bg-component text-text-main flex items-center justify-between rounded-[4px] px-2.5 py-1.5 text-xs transition-colors md:text-sm",
                     l.code === locale && "bg-component font-medium",

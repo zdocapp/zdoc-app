@@ -1,0 +1,8 @@
+/raw/*
+  X-Robots-Tag: noindex
+
+/repo-case-map.json
+  X-Robots-Tag: noindex
+
+/repo-source-map.json
+  X-Robots-Tag: noindex

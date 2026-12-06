@@ -49,11 +49,41 @@ const renderedHtml = await renderMarkdown({
   branch: default_branch,
 });
 
+function extractMarkdownSummary(markdown: string, maxLength = 160): string {
+  const cleaned = markdown
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/~~~[\s\S]*?~~~/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, " ")
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, "$1")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/^[>\-*+]\s+/gm, "")
+    .replace(/[`*_~|]/g, " ");
+
+  const lines = cleaned
+    .split(/\r?\n/)
+    .map((line) => line.replace(/\s+/g, " ").trim())
+    .filter((line) => line.length >= 24);
+
+  const summary = lines.slice(0, 2).join(" ").trim();
+  if (!summary) return "";
+  return summary.length > maxLength ? `${summary.slice(0, maxLength - 1).trimEnd()}…` : summary;
+}
+
 const isOriginal = mdResult.isOriginal;
 const transMeta = !isOriginal ? translations[locale] : null;
 const isLatest = isOriginal || transMeta?.source_sha === source.sha;
+const modifiedTime = isOriginal ? source.committed_at : transMeta?.translated_at || source.committed_at;
 
-const description = getRepoDescription(meta, locale) || t(locale, "metadata.description");
+const siteOrigin = (Astro.site?.toString() || "https://zdoc.app").replace(/\/$/, "");
+const pageUrl = `${siteOrigin}/${locale}/${owner}/${repo}`;
+const pageTitle = isOriginal
+  ? `${owner}/${repo} README | zdoc.app`
+  : `${owner}/${repo} - ${t(locale, "global.docTranslation")} (README) | zdoc.app`;
+
+const description =
+  getRepoDescription(meta, locale) || extractMarkdownSummary(mdResult.content) || t(locale, "metadata.description");
 const keywords = [
   owner,
   repo,
@@ -69,6 +99,45 @@ const keywords = [
 
 const sourceLangValid = isSupportedLocale(source.lang);
 const fallbackLocale: Locale = sourceLangValid ? (source.lang as Locale) : "en";
+const xDefaultLocale: Locale = allRenderableLangs.includes("en") ? "en" : fallbackLocale;
+
+const repoJsonLd: Array<Record<string, unknown>> = [
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareSourceCode",
+    name: `${owner}/${repo}`,
+    description,
+    url: pageUrl,
+    codeRepository: `https://github.com/${owner}/${repo}`,
+    inLanguage: locale,
+    ...(modifiedTime ? { dateModified: modifiedTime } : {}),
+    ...(topics && topics.length > 0 ? { keywords: topics.join(", ") } : {}),
+    isPartOf: {
+      "@type": "WebSite",
+      name: "zdoc.app",
+      url: `${siteOrigin}/${locale}`,
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: "zdoc",
+        item: `${siteOrigin}/${locale}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: `${owner}/${repo}`,
+        item: pageUrl,
+      },
+    ],
+  },
+];
+
 const fallbackNotices: Record<string, string> = {};
 for (const lang of SUPPORTED_LOCALES) {
   fallbackNotices[lang] = t(lang, "FallbackNotice.message");
@@ -81,12 +150,16 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
 
 <BaseLayout
   locale={locale}
-  title={`${owner}/${repo} | zdoc.app`}
+  title={pageTitle}
   description={description}
   keywords={keywords}
   canonicalPath={`/${locale}/${owner}/${repo}`}
   alternatePathWithoutLocale={`/${owner}/${repo}`}
   availableAlternateLocales={allRenderableLangs}
+  xDefaultLocale={xDefaultLocale}
+  ogType="article"
+  modifiedTime={modifiedTime}
+  jsonLd={repoJsonLd}
 >
   <AppHeader
     locale={locale}
@@ -474,7 +547,14 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             </svg></a
           >{footerMid}<a href={`/${locale}`} class="text-accent hover:underline">zdoc</a>{footerAfterZdoc}
         </p>
-        <p class="text-text-secondary text-xs">
+        <p class="text-text-secondary flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs">
+          <a
+            href={`/${locale}/trending`}
+            class="hover:text-text-main transition-colors hover:underline"
+          >
+            {t(locale, "trending.title")}
+          </a>
+          <span aria-hidden="true" class="opacity-40">·</span>
           <a
             href={has_zdoc_link ? `/${locale}/add` : `/${locale}/add?repo=${encodeURIComponent(`${owner}/${repo}`)}`}
             class="hover:text-text-main transition-colors hover:underline"

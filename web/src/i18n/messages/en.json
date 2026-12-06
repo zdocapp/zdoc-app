@@ -82,14 +82,15 @@
     "title": "Docs"
   },
   "trending": {
-    "title": "Trending",
-    "description": "See what the GitHub community is most excited about today.",
+    "title": "GitHub Trending Repositories",
+    "description": "Daily GitHub Trending open-source projects with localized summaries, star growth, and multi-language READMEs.",
     "todayStars": "{count} stars today",
     "BuiltBy": "Built by",
     "readTranslation": "Read on zdoc",
     "metadata": {
-      "title": "Trending  repositories on GitHub today"
-    }
+      "title": "GitHub Trending Repositories Today"
+    },
+    "allLanguages": "All"
   },
   "FallbackNotice": {
     "message": "This repository does not have an English translation yet — showing the original README."

@@ -74,14 +74,15 @@
     "Translating": "Übersetze..."
   },
   "trending": {
-    "title": "Trends",
-    "description": "Sieh, worüber die GitHub-Community heute besonders begeistert ist.",
+    "title": "GitHub Trending Repositories",
+    "description": "Täglich aktualisierte GitHub-Trending-Projekte mit deutschen Zusammenfassungen, Star-Trends und mehrsprachigen READMEs.",
     "todayStars": "{count} Sterne heute",
     "BuiltBy": "Erstellt von",
     "readTranslation": "zdoc-Übersetzung lesen",
     "metadata": {
-      "title": "Heutige Trending-Repositories auf GitHub"
-    }
+      "title": "GitHub Trending Repositories heute (Deutsch)"
+    },
+    "allLanguages": "Alle"
   },
   "FallbackNotice": {
     "message": "Für dieses Repository ist noch keine deutsche Übersetzung verfügbar — es wird das Original angezeigt."

@@ -10,7 +10,24 @@ interface Props {
   canonicalPath?: string;
   alternatePathWithoutLocale?: string;
   availableAlternateLocales?: Locale[];
+  xDefaultLocale?: Locale;
+  noindex?: boolean;
+  ogType?: "website" | "article";
+  modifiedTime?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
+
+const OG_LOCALE_MAP: Record<Locale, string> = {
+  de: "de_DE",
+  en: "en_US",
+  es: "es_ES",
+  fr: "fr_FR",
+  ja: "ja_JP",
+  ko: "ko_KR",
+  pt: "pt_BR",
+  ru: "ru_RU",
+  zh: "zh_CN",
+};
 
 const {
   locale,
@@ -20,10 +37,27 @@ const {
   canonicalPath,
   alternatePathWithoutLocale,
   availableAlternateLocales = [...SUPPORTED_LOCALES],
+  xDefaultLocale,
+  noindex = false,
+  ogType = "website",
+  modifiedTime,
+  jsonLd,
 } = Astro.props;
 
 const siteOrigin = (Astro.site?.toString() || "https://zdoc.app").replace(/\/$/, "");
 const canonicalUrl = canonicalPath ? `${siteOrigin}${canonicalPath}` : `${siteOrigin}${Astro.url.pathname}`;
+const shareImageUrl = `${siteOrigin}/share.jpg`;
+
+const resolvedXDefaultLocale: Locale | undefined =
+  xDefaultLocale && availableAlternateLocales.includes(xDefaultLocale)
+    ? xDefaultLocale
+    : availableAlternateLocales.includes("en")
+      ? "en"
+      : availableAlternateLocales[0];
+
+const jsonLdItems = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const serializeJsonLd = (schema: Record<string, unknown>) =>
+  JSON.stringify(schema).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -33,19 +67,35 @@ const canonicalUrl = canonicalPath ? `${siteOrigin}${canonicalPath}` : `${siteOr
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(", ")} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="zdoc.app" />
+    <meta property="og:type" content={ogType} />
+    {!noindex && <meta property="og:url" content={canonicalUrl} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={`${siteOrigin}/share.jpg`} />
+    <meta property="og:image" content={shareImageUrl} />
+    <meta property="og:locale" content={OG_LOCALE_MAP[locale]} />
+    {
+      !noindex &&
+        alternatePathWithoutLocale !== undefined &&
+        availableAlternateLocales
+          .filter((altLocale) => altLocale !== locale)
+          .map((altLocale) => <meta property="og:locale:alternate" content={OG_LOCALE_MAP[altLocale]} />)
+    }
+    {ogType === "article" && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImageUrl} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="alternate icon" type="image/png" href="/icon.png" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117" />
-    <link rel="canonical" href={canonicalUrl} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
     {
-      alternatePathWithoutLocale !== undefined &&
+      !noindex &&
+        alternatePathWithoutLocale !== undefined &&
         availableAlternateLocales.map((altLocale) => (
           <link
             rel="alternate"
@@ -55,9 +105,18 @@ const canonicalUrl = canonicalPath ? `${siteOrigin}${canonicalPath}` : `${siteOr
         ))
     }
     {
-      alternatePathWithoutLocale !== undefined && (
-        <link rel="alternate" hreflang="x-default" href={`${siteOrigin}/en${alternatePathWithoutLocale}`} />
+      !noindex && alternatePathWithoutLocale !== undefined && resolvedXDefaultLocale && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={`${siteOrigin}/${resolvedXDefaultLocale}${alternatePathWithoutLocale}`}
+        />
       )
+    }
+    {
+      jsonLdItems.map((schema) => (
+        <script is:inline type="application/ld+json" set:html={serializeJsonLd(schema)} />
+      ))
     }
 
     <script is:inline>

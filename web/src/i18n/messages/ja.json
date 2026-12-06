@@ -74,14 +74,15 @@
     "Translating": "翻訳中..."
   },
   "trending": {
-    "title": "トレンド",
-    "description": "今日 GitHub コミュニティで最も注目されているリポジトリをチェック。",
+    "title": "今日の GitHub トレンド",
+    "description": "毎日更新される GitHub Trending の人気オープンソースリポジトリ一覧。日本語の概要、スター推移、多言語 README 翻訳付き。",
     "todayStars": "本日 +{count} スター",
     "BuiltBy": "開発者",
     "readTranslation": "zdoc で翻訳を読む",
     "metadata": {
-      "title": "今日の GitHub トレンドリポジトリ"
-    }
+      "title": "今日の GitHub トレンドランキング（日本語）"
+    },
+    "allLanguages": "すべて"
   },
   "FallbackNotice": {
     "message": "このリポジトリにはまだ日本語訳がないため、原文を表示しています。"

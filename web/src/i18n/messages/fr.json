@@ -74,14 +74,15 @@
     "Translating": "Traduction en cours..."
   },
   "trending": {
-    "title": "Tendances",
-    "description": "Découvrez ce qui passionne la communauté GitHub aujourd'hui.",
+    "title": "GitHub Trending aujourd’hui",
+    "description": "Classement quotidien des projets open source tendance sur GitHub avec résumés en français, étoiles du jour et READMEs traduits.",
     "todayStars": "{count} étoiles aujourd'hui",
     "BuiltBy": "Créé par",
     "readTranslation": "Lire la traduction sur zdoc",
     "metadata": {
-      "title": "Dépôts tendance sur GitHub aujourd'hui"
-    }
+      "title": "Dépôts GitHub Trending aujourd’hui (Français)"
+    },
+    "allLanguages": "Tous"
   },
   "FallbackNotice": {
     "message": "Ce dépôt ne dispose pas encore de traduction en français — affichage du README original."

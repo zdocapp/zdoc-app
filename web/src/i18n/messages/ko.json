@@ -74,14 +74,15 @@
     "Translating": "번역 중..."
   },
   "trending": {
-    "title": "트렌딩",
-    "description": "오늘 GitHub 커뮤니티에서 가장 주목받는 저장소를 확인해 보세요.",
+    "title": "오늘의 GitHub 트렌딩",
+    "description": "매일 업데이트되는 GitHub Trending 인기 오픈소스 프로젝트 순위. 한국어 요약, 스타 증가량 및 다국어 README 번역을 제공합니다.",
     "todayStars": "오늘 스타 {count}개",
     "BuiltBy": "기여자",
     "readTranslation": "zdoc 번역 보기",
     "metadata": {
-      "title": "오늘의 GitHub 트렌딩 저장소"
-    }
+      "title": "오늘의 GitHub 트렌딩 인기 저장소 (한국어)"
+    },
+    "allLanguages": "전체"
   },
   "FallbackNotice": {
     "message": "이 저장소는 아직 한국어 번역을 지원하지 않아 원문을 표시합니다."

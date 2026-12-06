@@ -92,6 +92,21 @@ export const readmeSanitizeSchema = {
   },
 };
 
+const BADGE_IMAGE_RE =
+  /(?:img\.shields\.io|badgen\.net|badge\.fury\.io|codecov\.io|coveralls\.io|komarev\.com|visitor-badge|hits\.seeyoufarm|\/badge\.svg(?:[?#]|$)|\/badges?\/)/i;
+
+function isInternalZdocUrl(href: string): boolean {
+  if (!href) return false;
+  if (href.startsWith("#")) return true;
+  if (href.startsWith("/") && !href.startsWith("//")) return true;
+  try {
+    const parsed = new URL(href);
+    return parsed.hostname === "zdoc.app" || parsed.hostname === "www.zdoc.app";
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Fix relative URLs on HTML <a>, <img>, <video>, <source> and mark external links target="_blank".
  */
@@ -99,6 +114,8 @@ export const rehypeRelativeLinksAndAssets: Plugin<[{ blobHost: string; assetHost
   const cleanBlobHost = blobHost.replace(/\/$/, "");
 
   return (tree: HastRoot) => {
+    let eagerContentImages = 0;
+
     visit(tree, "element", (node: Element) => {
       if (node.tagName === "a") {
         const href = node.properties?.href;
@@ -107,9 +124,9 @@ export const rehypeRelativeLinksAndAssets: Plugin<[{ blobHost: string; assetHost
             node.properties.href = `${cleanBlobHost}/${href.replace(/^\.\//, "")}`;
           }
           const finalHref = String(node.properties.href || "");
-          if (finalHref && !finalHref.startsWith("#")) {
+          if (finalHref && !isInternalZdocUrl(finalHref)) {
             node.properties.target = "_blank";
-            node.properties.rel = ["noopener", "noreferrer"];
+            node.properties.rel = ["noopener"];
           }
         }
         return;
@@ -132,9 +149,19 @@ export const rehypeRelativeLinksAndAssets: Plugin<[{ blobHost: string; assetHost
         if (typeof src === "string") {
           node.properties.src = resolveAssetUrl(src, assetHost);
         }
-        if (node.tagName === "img" && !node.properties.loading) {
-          node.properties.loading = "lazy";
-          node.properties.decoding = "async";
+        if (node.tagName === "img") {
+          const finalSrc = String(node.properties?.src || "");
+          const isBadge = BADGE_IMAGE_RE.test(finalSrc);
+          if (!node.properties.decoding) {
+            node.properties.decoding = "async";
+          }
+          if (!node.properties.loading) {
+            if (!isBadge && eagerContentImages < 2) {
+              eagerContentImages++;
+            } else {
+              node.properties.loading = "lazy";
+            }
+          }
         }
       }
     });

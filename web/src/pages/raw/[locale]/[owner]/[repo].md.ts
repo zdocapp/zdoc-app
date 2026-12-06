@@ -35,6 +35,7 @@ export const GET: APIRoute = ({ params, props }) => {
     status: 200,
     headers: {
       "Content-Type": "text/markdown; charset=utf-8",
+      "X-Robots-Tag": "noindex",
     },
   });
 };

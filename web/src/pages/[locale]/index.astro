@@ -13,6 +13,7 @@ export function getStaticPaths() {
 }
 
 const locale = Astro.params.locale as Locale;
+const siteOrigin = (Astro.site?.toString() || "https://zdoc.app").replace(/\/$/, "");
 const allRepos = getAllRepos();
 const featuredRepos = getFeaturedRepos();
 const totalRepos = allRepos.length;
@@ -20,6 +21,26 @@ const totalRepos = allRepos.length;
 const leadRepo = featuredRepos[0] || allRepos[0];
 const leadSlug = leadRepo ? `${leadRepo.meta.owner}/${leadRepo.meta.repo}` : "zdocapp/zdoc-app";
 const heroInvalidMsg = t(locale, "RepoURLInput.Please enter a valid GitHub repository URL");
+
+const homeJsonLd: Array<Record<string, unknown>> = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "zdoc",
+    alternateName: "zdoc.app",
+    url: `${siteOrigin}/${locale}`,
+    description: t(locale, "Landing.pageDescription"),
+    inLanguage: locale,
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "zdoc",
+    url: siteOrigin,
+    logo: `${siteOrigin}/icon.png`,
+    sameAs: ["https://github.com/zdocapp/zdoc-app"],
+  },
+];
 ---
 
 <BaseLayout
@@ -28,6 +49,7 @@ const heroInvalidMsg = t(locale, "RepoURLInput.Please enter a valid GitHub repos
   description={t(locale, "Landing.pageDescription")}
   canonicalPath={`/${locale}`}
   alternatePathWithoutLocale=""
+  jsonLd={homeJsonLd}
 >
   <AppHeader locale={locale} pathSuffix="" />
 

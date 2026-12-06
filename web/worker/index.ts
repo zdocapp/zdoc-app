@@ -73,6 +73,14 @@ async function hasStaticRepoPage(origin: string, locale: string, canonical: stri
   }
 }
 
+function createRedirect(location: string, status: 301 | 302, varyAcceptLanguage = false): Response {
+  const headers: Record<string, string> = { Location: location };
+  if (varyAcceptLanguage) {
+    headers.Vary = "Accept-Language";
+  }
+  return new Response(null, { status, headers });
+}
+
 async function serveNotFound(origin: string, env: Env): Promise<Response> {
   try {
     const notFoundRes = await env.ASSETS.fetch(new Request(`${origin}/404.html`));
@@ -132,11 +140,10 @@ export default {
 
     // 1. Root path "/" -> redirect based on ?lang= or Accept-Language
     if (segments.length === 0) {
-      const target =
-        formatLangCode(url.searchParams.get("lang")) ||
-        detectLocaleFromHeader(request.headers.get("accept-language"));
+      const langParam = formatLangCode(url.searchParams.get("lang"));
+      const target = langParam || detectLocaleFromHeader(request.headers.get("accept-language"));
       const dest = new URL(`/${target}`, url.origin);
-      return Response.redirect(dest.toString(), 302);
+      return createRedirect(dest.toString(), 302, !langParam);
     }
 
     const first = segments[0];
@@ -193,7 +200,9 @@ export default {
       if (missingLang) {
         dest.searchParams.set("missing_lang", missingLang);
       }
-      return Response.redirect(dest.toString(), 302);
+      // Explicit ?lang=xx links that resolve cleanly should 301 to consolidate external link equity
+      const status: 301 | 302 = langParam && !missingLang ? 301 : 302;
+      return createRedirect(dest.toString(), status, !langParam);
     }
 
     // 4. Localized repo path with non-canonical casing (e.g. /zh/hulaspark/hula -> /zh/HuLaSpark/HuLa)

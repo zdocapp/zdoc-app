@@ -74,14 +74,15 @@
     "Translating": "Перевод..."
   },
   "trending": {
-    "title": "В тренде",
-    "description": "Посмотрите, что сегодня больше всего интересует сообщество GitHub.",
+    "title": "Тренды GitHub сегодня",
+    "description": "Ежедневно обновляемый рейтинг популярных open-source проектов на GitHub с описаниями на русском, ростом звёзд и переводом README.",
     "todayStars": "{count} звёзд сегодня",
     "BuiltBy": "Авторы",
     "readTranslation": "Читать перевод на zdoc",
     "metadata": {
-      "title": "Популярные репозитории GitHub сегодня"
-    }
+      "title": "GitHub Trending сегодня — популярные репозитории"
+    },
+    "allLanguages": "Все"
   },
   "FallbackNotice": {
     "message": "Для этого репозитория пока нет перевода на русский язык — показан оригинальный README."

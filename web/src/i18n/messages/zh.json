@@ -81,14 +81,15 @@
     "title": "中文文档"
   },
   "trending": {
-    "title": "热门趋势",
-    "description": "看看今天 GitHub 社区最关注的内容。",
+    "title": "今日 GitHub 热门项目",
+    "description": "每日更新 GitHub Trending 热门开源仓库榜单，提供中文简介、Star 增长趋势与多语言 README 译文。",
     "todayStars": "今日获星 {count}",
     "BuiltBy": "构建者",
     "readTranslation": "查看 zdoc 译文",
     "metadata": {
-      "title": "今日 GitHub 热门仓库"
-    }
+      "title": "今日 GitHub 热门项目排行（Trending 中文版）"
+    },
+    "allLanguages": "全部语言"
   },
   "FallbackNotice": {
     "message": "当前仓库暂未接入中文译文，已为你展示原文。"
