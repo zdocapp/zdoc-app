@@ -14,11 +14,7 @@ const { locale, item, description, zdocHref } = Astro.props;
 const fmt = new Intl.NumberFormat("en-US");
 ---
 
-<article
-  data-trending-card
-  data-repo-lang={item.language || ""}
-  class="hover:bg-surface/60 px-4 py-4 transition-colors md:px-5"
->
+<article class="hover:bg-surface/60 px-4 py-4 transition-colors md:px-5">
   <!-- Repo name (GitHub blue) + optional subtle zdoc translation pill -->
   <div class="flex flex-wrap items-center justify-between gap-2">
     <h2 class="min-w-0 text-base leading-snug sm:text-lg">

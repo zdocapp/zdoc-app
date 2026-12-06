@@ -81,8 +81,7 @@
     "readTranslation": "Читать перевод на zdoc",
     "metadata": {
       "title": "GitHub Trending сегодня — популярные репозитории"
-    },
-    "allLanguages": "Все"
+    }
   },
   "FallbackNotice": {
     "message": "Для этого репозитория пока нет перевода на русский язык — показан оригинальный README."

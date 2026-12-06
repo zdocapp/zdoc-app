@@ -81,8 +81,7 @@
     "readTranslation": "zdoc-Übersetzung lesen",
     "metadata": {
       "title": "GitHub Trending Repositories heute (Deutsch)"
-    },
-    "allLanguages": "Alle"
+    }
   },
   "FallbackNotice": {
     "message": "Für dieses Repository ist noch keine deutsche Übersetzung verfügbar — es wird das Original angezeigt."

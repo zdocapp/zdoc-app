@@ -81,8 +81,7 @@
     "readTranslation": "zdoc で翻訳を読む",
     "metadata": {
       "title": "今日の GitHub トレンドランキング（日本語）"
-    },
-    "allLanguages": "すべて"
+    }
   },
   "FallbackNotice": {
     "message": "このリポジトリにはまだ日本語訳がないため、原文を表示しています。"

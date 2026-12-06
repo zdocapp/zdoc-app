@@ -81,8 +81,7 @@
     "readTranslation": "Ler tradução no zdoc",
     "metadata": {
       "title": "Repositórios GitHub Trending hoje (Português)"
-    },
-    "allLanguages": "Todas"
+    }
   },
   "FallbackNotice": {
     "message": "Este repositório ainda não possui tradução em português — exibindo o README original."

@@ -81,8 +81,7 @@
     "readTranslation": "Lire la traduction sur zdoc",
     "metadata": {
       "title": "Dépôts GitHub Trending aujourd’hui (Français)"
-    },
-    "allLanguages": "Tous"
+    }
   },
   "FallbackNotice": {
     "message": "Ce dépôt ne dispose pas encore de traduction en français — affichage du README original."

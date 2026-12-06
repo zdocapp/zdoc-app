@@ -27,20 +27,6 @@ const enrichedRepos = repos.map((item) => {
   return { item, zdocHref, localizedDesc };
 });
 
-const langCounts = new Map<string, { count: number; color: string }>();
-for (const { item } of enrichedRepos) {
-  if (!item.language) continue;
-  const existing = langCounts.get(item.language);
-  if (existing) {
-    existing.count += 1;
-  } else {
-    langCounts.set(item.language, { count: 1, color: item.language_color || "#8c959f" });
-  }
-}
-const languageFilters = [...langCounts.entries()]
-  .sort((a, b) => b[1].count - a[1].count || a[0].localeCompare(b[0]))
-  .map(([name, info]) => ({ name, count: info.count, color: info.color }));
-
 const pageUrl = `${siteOrigin}/${locale}/trending`;
 const pageTitle = `${t(locale, "trending.metadata.title")} | zdoc.app`;
 const pageDesc = t(locale, "trending.description");
@@ -120,7 +106,7 @@ const jsonLd: Array<Record<string, unknown>> = [
       </div>
 
       <!-- GitHub-native bordered container -->
-      <div class="border-border bg-main mt-6 overflow-hidden rounded-[6px] border" data-trending-root>
+      <div class="border-border bg-main mt-6 overflow-hidden rounded-[6px] border">
         <div class="border-border bg-surface text-text-secondary flex items-center justify-between border-b px-4 py-3 text-xs md:px-5">
           <div class="flex items-center gap-2 font-medium">
             <svg
@@ -136,13 +122,7 @@ const jsonLd: Array<Record<string, unknown>> = [
               ></path>
             </svg>
             <span class="text-text-main">Repositories</span>
-            {
-              repos.length > 0 && (
-                <span class="font-mono-code opacity-75" data-trending-count>
-                  {repos.length}
-                </span>
-              )
-            }
+            {repos.length > 0 && <span class="font-mono-code opacity-75">{repos.length}</span>}
           </div>
 
           {
@@ -153,41 +133,6 @@ const jsonLd: Array<Record<string, unknown>> = [
             )
           }
         </div>
-
-        {
-          languageFilters.length > 1 && (
-            <div
-              class="border-border bg-main flex flex-wrap items-center gap-1.5 border-b px-4 py-2.5 md:px-5"
-              role="group"
-              aria-label="Filter by programming language"
-            >
-              <button
-                type="button"
-                data-lang-filter=""
-                aria-pressed="true"
-                class="bg-accent cursor-pointer rounded-full px-2.5 py-1 text-xs font-medium transition-colors"
-              >
-                {t(locale, "trending.allLanguages")}
-              </button>
-              {languageFilters.map((lang) => (
-                <button
-                  type="button"
-                  data-lang-filter={lang.name}
-                  aria-pressed="false"
-                  class="border-border bg-surface text-text-secondary hover:border-border-hover hover:text-text-main inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition-colors"
-                >
-                  <span
-                    class="inline-block h-2 w-2 rounded-full"
-                    style={`background-color: ${lang.color}`}
-                    aria-hidden="true"
-                  />
-                  <span>{lang.name}</span>
-                  <span class="font-mono-code text-[11px] opacity-70">{lang.count}</span>
-                </button>
-              ))}
-            </div>
-          )
-        }
 
         <div class="divide-y divide-[var(--color-border)]">
           {
@@ -206,45 +151,4 @@ const jsonLd: Array<Record<string, unknown>> = [
   </main>
 
   <AppFooter locale={locale} />
-
-  <script is:inline>
-    (function () {
-      const root = document.querySelector("[data-trending-root]");
-      if (!root) return;
-
-      const buttons = root.querySelectorAll("[data-lang-filter]");
-      const cards = root.querySelectorAll("[data-trending-card]");
-      const countEl = root.querySelector("[data-trending-count]");
-      if (!buttons.length || !cards.length) return;
-
-      const activeClasses = ["bg-accent"];
-      const inactiveClasses = ["border-border", "bg-surface", "text-text-secondary", "border"];
-
-      function applyFilter(selected) {
-        let visible = 0;
-        cards.forEach((card) => {
-          const lang = card.getAttribute("data-repo-lang") || "";
-          const show = !selected || lang === selected;
-          card.classList.toggle("hidden", !show);
-          if (show) visible++;
-        });
-        if (countEl) countEl.textContent = String(visible);
-
-        buttons.forEach((btn) => {
-          const val = btn.getAttribute("data-lang-filter") || "";
-          const isActive = val === selected;
-          btn.setAttribute("aria-pressed", String(isActive));
-          activeClasses.forEach((c) => btn.classList.toggle(c, isActive));
-          inactiveClasses.forEach((c) => btn.classList.toggle(c, !isActive));
-        });
-      }
-
-      buttons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const val = btn.getAttribute("data-lang-filter") || "";
-          applyFilter(val);
-        });
-      });
-    })();
-  </script>
 </BaseLayout>

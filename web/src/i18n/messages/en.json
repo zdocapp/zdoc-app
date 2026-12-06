@@ -89,8 +89,7 @@
     "readTranslation": "Read on zdoc",
     "metadata": {
       "title": "GitHub Trending Repositories Today"
-    },
-    "allLanguages": "All"
+    }
   },
   "FallbackNotice": {
     "message": "This repository does not have an English translation yet — showing the original README."
