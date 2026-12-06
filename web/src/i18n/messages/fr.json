@@ -202,5 +202,28 @@
     "footerGithub": "Dépôt GitHub",
     "trendingIndexedCount": "{indexed} sur {total} lisibles sur zdoc",
     "backHome": "Retour à l’accueil"
+  },
+  "Sponsor": {
+    "label": "Publicité · zdoc",
+    "become": "Annoncer",
+    "disclaimer": "Finance la gratuité de zdoc. Sans lien avec ce projet open source.",
+    "emptyTitle": "Annoncer sur zdoc",
+    "emptyDesc": "Touchez les développeurs open source en 9 langues tout en soutenant la synchronisation gratuite des README.",
+    "cta": "Nous contacter"
+  },
+  "Advertise": {
+    "title": "Annoncer sur zdoc",
+    "subtitle": "Touchez les développeurs open source GitHub en 9 langues tout en aidant à garder la traduction des README gratuite.",
+    "placementTitle": "Emplacement et transparence",
+    "placementDesc": "Uniquement dans la barre latérale droite sur ordinateur — jamais dans le contenu du README, sans popups. Clairement identifié comme publicité zdoc et sans lien avec le dépôt affiché.",
+    "audienceTitle": "Audience et langues",
+    "audienceDesc": "Développeurs consultant des documentations GitHub en 9 langues. Emplacements ciblables par langue (français, anglais, chinois, japonais, etc.).",
+    "formatTitle": "Format de l’annonce",
+    "formatDesc": "Carte statique image + texte (272 px de large, bannière 120 px, titre court et description sur deux lignes) avec lien externe.",
+    "contactLabel": "E-mail de contact",
+    "copyEmail": "Copier l’e-mail",
+    "copied": "Copié",
+    "openMail": "Ouvrir l’app mail",
+    "emailHint": "Merci d’indiquer l’URL de votre produit, la ou les langues visées et la durée souhaitée."
   }
 }

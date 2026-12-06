@@ -202,5 +202,28 @@
     "footerGithub": "GitHub 저장소",
     "trendingIndexedCount": "{total}개 중 {indexed}개를 zdoc에서 바로 읽기 가능",
     "backHome": "홈으로 돌아가기"
+  },
+  "Sponsor": {
+    "label": "광고 · zdoc",
+    "become": "광고 문의",
+    "disclaimer": "zdoc의 무료 운영을 지원하며, 이 오픈소스 프로젝트와는 무관합니다.",
+    "emptyTitle": "zdoc에 광고 게재",
+    "emptyDesc": "9개 언어로 오픈소스 개발자에게 도달하고 무료 README 동기화를 지원하세요.",
+    "cta": "문의하기"
+  },
+  "Advertise": {
+    "title": "zdoc에 광고 게재",
+    "subtitle": "9개 언어의 GitHub 오픈소스 개발자에게 도달하고 무료 README 자동 번역 서비스 유지를 지원하세요.",
+    "placementTitle": "게재 위치 및 투명성",
+    "placementDesc": "데스크톱 README 페이지의 우측 사이드바에만 노출됩니다. 본문 삽입이나 팝업은 없으며, zdoc 광고이자 해당 오픈소스 프로젝트와 무관함을 명확히 표기합니다.",
+    "audienceTitle": "대상 독자 및 언어",
+    "audienceDesc": "9개 언어로 GitHub 문서를 읽는 개발자층입니다. 한국어, 영어, 중국어, 일본어 등 언어별 맞춤 게재가 가능합니다.",
+    "formatTitle": "광고 형식",
+    "formatDesc": "정적 이미지+텍스트 카드(너비 272px, 배너 120px, 짧은 제목과 2줄 설명)와 외부 링크로 구성됩니다.",
+    "contactLabel": "문의 이메일",
+    "copyEmail": "이메일 복사",
+    "copied": "복사됨",
+    "openMail": "메일 앱 열기",
+    "emailHint": "제품 URL, 희망 언어 및 게재 기간을 함께 적어 보내 주세요."
   }
 }

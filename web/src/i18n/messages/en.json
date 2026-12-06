@@ -210,5 +210,28 @@
     "footerGithub": "GitHub repository",
     "trendingIndexedCount": "{indexed} of {total} available on zdoc",
     "backHome": "Back to home"
+  },
+  "Sponsor": {
+    "label": "Ad · zdoc",
+    "become": "Advertise",
+    "disclaimer": "Supports free hosting on zdoc. Not affiliated with this project.",
+    "emptyTitle": "Advertise on zdoc",
+    "emptyDesc": "Reach open-source developers across 9 languages while keeping README sync free.",
+    "cta": "Get in touch"
+  },
+  "Advertise": {
+    "title": "Advertise on zdoc",
+    "subtitle": "Reach GitHub open-source developers across 9 languages while helping keep README translation free.",
+    "placementTitle": "Placement & transparency",
+    "placementDesc": "Shown only in the desktop right sidebar of README pages — never inside README content, never popups. Clearly labeled as a zdoc ad and unrelated to the hosted repository.",
+    "audienceTitle": "Audience & languages",
+    "audienceDesc": "Developers reading GitHub documentation across 9 locales. Slots can be targeted by language (Chinese, English, Japanese, German, and more).",
+    "formatTitle": "Ad format",
+    "formatDesc": "Static image-and-text card (272px wide, 120px banner, concise title, and two-line description) with clean external link tracking.",
+    "contactLabel": "Contact email",
+    "copyEmail": "Copy email",
+    "copied": "Copied",
+    "openMail": "Open mail app",
+    "emailHint": "Please include your product URL, target language(s), and preferred timeframe."
   }
 }

@@ -1,27 +1,97 @@
 ---
+import { t } from "@/i18n";
+import type { Locale } from "@/i18n/config";
+
+interface Props {
+  locale: Locale;
+  showActiveSponsor?: boolean;
+}
+
+const { locale, showActiveSponsor = false } = Astro.props;
+
+const advertiseHref = `/${locale}/advertise`;
+
 const AD_CONFIG = {
   imageUrl: "/ads/laojuelv-banner-2.jpg",
-  imageAlt: "Sponsor banner",
+  imageAlt: "Advertisement banner",
   title: "老倔驴开户已帮助千人",
   description: "最低万0.64, 两融2.6%, 低门槛miniqmt!",
   href: "https://laojuelv.com/kh/?utm_source=zdoc&utm_medium=social&utm_campaign=AD",
 };
 ---
 
-<div>
-  <p class="font-mono-code text-text-secondary mb-2 text-[11px] uppercase tracking-wider">赞助商</p>
-  <a
-    href={AD_CONFIG.href}
-    target="_blank"
-    rel="noopener noreferrer sponsored"
-    class="border-border bg-surface hover:border-border-hover block overflow-hidden rounded-[6px] border transition-colors"
-  >
-    <div class="relative h-[120px] w-full overflow-hidden">
-      <img src={AD_CONFIG.imageUrl} alt={AD_CONFIG.imageAlt} loading="lazy" class="h-full w-full object-cover" />
+{
+  showActiveSponsor ? (
+    <div>
+      <div class="mb-2 flex items-center justify-between gap-2 text-[11px]">
+        <span class="text-text-secondary font-medium">{t(locale, "Sponsor.label")}</span>
+        <a
+          href={advertiseHref}
+          class="text-text-secondary hover:text-accent transition-colors hover:underline"
+        >
+          {t(locale, "Sponsor.become")}
+        </a>
+      </div>
+
+      <a
+        href={AD_CONFIG.href}
+        target="_blank"
+        rel="noopener noreferrer sponsored"
+        class="border-border bg-surface hover:border-border-hover group block overflow-hidden rounded-[6px] border transition-colors"
+      >
+        <div class="relative h-[120px] w-full overflow-hidden">
+          <img
+            src={AD_CONFIG.imageUrl}
+            alt={AD_CONFIG.imageAlt}
+            loading="lazy"
+            class="h-full w-full object-cover"
+          />
+        </div>
+        <div class="px-3.5 py-3">
+          <div class="flex items-center justify-between gap-1.5">
+            <p class="text-text-main truncate text-sm font-medium">{AD_CONFIG.title}</p>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+              class="text-text-secondary group-hover:text-text-main shrink-0 opacity-60 transition-opacity group-hover:opacity-100"
+            >
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+          </div>
+          <p class="text-text-secondary mt-1 line-clamp-2 text-xs leading-relaxed">{AD_CONFIG.description}</p>
+        </div>
+      </a>
+
+      <p class="text-text-secondary mt-2 text-[11px] leading-relaxed opacity-85">
+        {t(locale, "Sponsor.disclaimer")}
+      </p>
     </div>
-    <div class="px-3.5 py-3">
-      <p class="text-text-main truncate text-sm font-medium">{AD_CONFIG.title}</p>
-      <p class="text-text-secondary mt-1 line-clamp-2 text-xs leading-relaxed">{AD_CONFIG.description}</p>
+  ) : (
+    <div>
+      <div class="mb-2 flex items-center justify-between gap-2 text-[11px]">
+        <span class="text-text-secondary font-medium">{t(locale, "Sponsor.label")}</span>
+      </div>
+
+      <a
+        href={advertiseHref}
+        class="border-border hover:border-border-hover hover:bg-surface group block rounded-[6px] border border-dashed p-3.5 transition-colors"
+      >
+        <p class="text-text-main text-[13px] font-medium">{t(locale, "Sponsor.emptyTitle")}</p>
+        <p class="text-text-secondary mt-1 text-xs leading-relaxed">{t(locale, "Sponsor.emptyDesc")}</p>
+        <span class="text-accent mt-2.5 inline-flex items-center gap-1 text-xs font-medium group-hover:underline">
+          <span>{t(locale, "Sponsor.cta")}</span>
+          <span aria-hidden="true">→</span>
+        </span>
+      </a>
     </div>
-  </a>
-</div>
+  )
+}

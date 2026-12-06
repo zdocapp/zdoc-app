@@ -202,5 +202,28 @@
     "footerGithub": "GitHubリポジトリ",
     "trendingIndexedCount": "{total}件中{indexed}件をzdocで閲覧可能",
     "backHome": "ホームに戻る"
+  },
+  "Sponsor": {
+    "label": "広告 · zdoc",
+    "become": "広告掲載",
+    "disclaimer": "zdoc の無料運営を支える広告であり、本プロジェクトとは無関係です。",
+    "emptyTitle": "zdoc に広告を掲載",
+    "emptyDesc": "9 言語のオープンソース開発者へリーチし、無料 README 同期の継続を支えませんか。",
+    "cta": "お問い合わせ"
+  },
+  "Advertise": {
+    "title": "zdoc に広告を掲載",
+    "subtitle": "9 言語の GitHub オープンソース開発者にリーチしながら、無料の README 自動同期の継続を支援できます。",
+    "placementTitle": "掲載位置と透明性",
+    "placementDesc": "デスクトップ版 README ページの右サイドバーのみに掲載します。本文への挿入やポップアップは一切行わず、zdoc の広告であり対象リポジトリとは無関係であることを明記します。",
+    "audienceTitle": "対象読者と言語",
+    "audienceDesc": "9 言語で GitHub ドキュメントを読む開発者層。日本語・英語・中国語など、言語ごとの枠指定が可能です。",
+    "formatTitle": "広告フォーマット",
+    "formatDesc": "静的な画像＋テキストカード（幅 272px・バナー高さ 120px・短いタイトルと 2 行の説明文）と外部リンク。",
+    "contactLabel": "お問い合わせメール",
+    "copyEmail": "メールアドレスをコピー",
+    "copied": "コピーしました",
+    "openMail": "メールアプリで開く",
+    "emailHint": "製品 URL、ご希望の掲載言語・期間を添えてご連絡ください。"
   }
 }

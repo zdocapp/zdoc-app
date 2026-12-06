@@ -209,5 +209,28 @@
     "footerGithub": "GitHub 仓库",
     "trendingIndexedCount": "已有 {indexed} / {total} 个仓库可在 zdoc 直接阅读译文",
     "backHome": "返回首页"
+  },
+  "Sponsor": {
+    "label": "zdoc 广告",
+    "become": "投放广告",
+    "disclaimer": "用于维持 zdoc 免费服务，与当前开源项目无关。",
+    "emptyTitle": "在 zdoc 投放广告",
+    "emptyDesc": "触达 9 语种 GitHub 开源开发者，同时支持开源项目免费自动同步 README。",
+    "cta": "联系投放"
+  },
+  "Advertise": {
+    "title": "在 zdoc 投放广告",
+    "subtitle": "触达 9 语种 GitHub 开源开发者，同时支持开源项目免费同步多语言 README。",
+    "placementTitle": "展示位置与透明原则",
+    "placementDesc": "仅在桌面端译文页右侧栏克制展示，绝不侵入 README 正文、不做弹窗；明确标注为 zdoc 广告且与当前开源仓库项目无关。",
+    "audienceTitle": "覆盖受众与语种",
+    "audienceDesc": "阅读 GitHub 开源文档的开发者群体，支持按语种定向投放（简体中文、English、日本語、Deutsch 等 9 种语言）。",
+    "formatTitle": "广告形态",
+    "formatDesc": "静态图文卡片（宽 272px，120px 横图 + 简短标题与两行简介），支持自带 UTM 追踪链接。",
+    "contactLabel": "联系邮箱",
+    "copyEmail": "复制邮箱",
+    "copied": "已复制",
+    "openMail": "用邮件客户端打开",
+    "emailHint": "来信请附产品链接、期望投放语种与周期，收到后会尽快回复。"
   }
 }

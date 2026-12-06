@@ -1,0 +1,126 @@
+---
+import AppFooter from "@/components/AppFooter.astro";
+import AppHeader from "@/components/AppHeader.astro";
+import { t } from "@/i18n";
+import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return SUPPORTED_LOCALES.map((locale) => ({
+    params: { locale },
+  }));
+}
+
+const locale = Astro.params.locale as Locale;
+const CONTACT_EMAIL = "neo.dowithless@gmail.com";
+const MAILTO_HREF = `mailto:${CONTACT_EMAIL}?subject=Advertise%20on%20zdoc.app`;
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${t(locale, "Advertise.title")} | zdoc.app`}
+  description={t(locale, "Advertise.subtitle")}
+  canonicalPath={`/${locale}/advertise`}
+  alternatePathWithoutLocale="/advertise"
+>
+  <AppHeader locale={locale} pathSuffix="/advertise" />
+
+  <main id="top" class="flex-1 pb-20 pt-10 md:pt-14">
+    <div class="zdoc-app-wrap">
+      <div class="max-w-2xl">
+        <!-- Header -->
+        <h1 class="font-display text-text-main text-2xl font-semibold tracking-tight sm:text-3xl">
+          {t(locale, "Advertise.title")}
+        </h1>
+        <p class="text-text-secondary mt-2.5 text-sm leading-relaxed sm:text-base">
+          {t(locale, "Advertise.subtitle")}
+        </p>
+
+        <!-- Direct Contact Card -->
+        <div class="border-border bg-surface mt-8 rounded-[6px] border p-5 sm:p-6">
+          <p class="text-text-secondary text-xs font-medium">{t(locale, "Advertise.contactLabel")}</p>
+
+          <div class="mt-2.5 flex flex-wrap items-center gap-3">
+            <code class="border-border bg-main font-mono-code text-text-main rounded-[6px] border px-3.5 py-2 text-sm sm:text-base">
+              {CONTACT_EMAIL}
+            </code>
+
+            <button
+              type="button"
+              data-copy-email={CONTACT_EMAIL}
+              data-label-default={t(locale, "Advertise.copyEmail")}
+              data-label-copied={t(locale, "Advertise.copied")}
+              class="btn btn--primary h-[38px] px-4 text-xs sm:text-sm"
+            >
+              {t(locale, "Advertise.copyEmail")}
+            </button>
+
+            <a
+              href={MAILTO_HREF}
+              class="text-text-secondary hover:text-accent inline-flex items-center gap-1 text-xs transition-colors hover:underline sm:text-sm"
+            >
+              <span>{t(locale, "Advertise.openMail")}</span>
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+            </a>
+          </div>
+
+          <p class="text-text-secondary mt-3 text-xs leading-relaxed">
+            {t(locale, "Advertise.emailHint")}
+          </p>
+        </div>
+
+        <!-- 3 Clear Guidelines -->
+        <div class="border-border bg-main mt-6 divide-y divide-[var(--color-border)] rounded-[6px] border">
+          <div class="p-4 sm:p-5">
+            <h2 class="text-text-main text-sm font-semibold">{t(locale, "Advertise.placementTitle")}</h2>
+            <p class="text-text-secondary mt-1.5 text-sm leading-relaxed">{t(locale, "Advertise.placementDesc")}</p>
+          </div>
+          <div class="p-4 sm:p-5">
+            <h2 class="text-text-main text-sm font-semibold">{t(locale, "Advertise.audienceTitle")}</h2>
+            <p class="text-text-secondary mt-1.5 text-sm leading-relaxed">{t(locale, "Advertise.audienceDesc")}</p>
+          </div>
+          <div class="p-4 sm:p-5">
+            <h2 class="text-text-main text-sm font-semibold">{t(locale, "Advertise.formatTitle")}</h2>
+            <p class="text-text-secondary mt-1.5 text-sm leading-relaxed">{t(locale, "Advertise.formatDesc")}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <AppFooter locale={locale} />
+
+  <script is:inline>
+    (function () {
+      const btn = document.querySelector("[data-copy-email]");
+      if (!btn) return;
+      const email = btn.getAttribute("data-copy-email") || "";
+      const defaultLabel = btn.getAttribute("data-label-default") || "Copy email";
+      const copiedLabel = btn.getAttribute("data-label-copied") || "Copied";
+
+      btn.addEventListener("click", () => {
+        if (!email) return;
+        navigator.clipboard.writeText(email).then(() => {
+          btn.textContent = copiedLabel;
+          setTimeout(() => {
+            btn.textContent = defaultLabel;
+          }, 2000);
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

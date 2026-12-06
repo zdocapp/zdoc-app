@@ -490,9 +490,13 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
     </section>
 
     <!-- Desktop Sidebar -->
-    <aside class="sticky top-24 hidden h-fit w-[296px] shrink-0 space-y-6 lg:block">
-      <AiCtaDropdown locale={locale} owner={owner} repo={repo} rawUrl={rawUrl} />
-      {locale === "zh" && has_zdoc_link && <AdBanner />}
+    <aside class="sticky top-24 hidden h-fit w-[272px] shrink-0 space-y-5 lg:block">
+      <AiCtaDropdown locale={locale} owner={owner} repo={repo} rawUrl={rawUrl} fullWidth={true} />
+      {
+        locale === "zh"
+          ? has_zdoc_link && <AdBanner locale={locale} showActiveSponsor={true} />
+          : <AdBanner locale={locale} showActiveSponsor={false} />
+      }
     </aside>
   </main>
 </BaseLayout>

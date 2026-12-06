@@ -7,9 +7,10 @@ interface Props {
   owner: string;
   repo: string;
   rawUrl: string;
+  fullWidth?: boolean;
 }
 
-const { locale, owner, repo, rawUrl } = Astro.props;
+const { locale, owner, repo, rawUrl, fullWidth = false } = Astro.props;
 const siteOrigin = (Astro.site?.toString() || "https://zdoc.app").replace(/\/$/, "");
 const pageUrl = `${siteOrigin}/${locale}/${owner}/${repo}`;
 const prompt = t(locale, "AiCtaDropdown.prompt", { url: pageUrl });
@@ -17,14 +18,14 @@ const chatgptUrl = `https://chatgpt.com?hints=search&q=${encodeURIComponent(prom
 const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
 ---
 
-<div class="text-xs" data-ai-cta data-raw-url={rawUrl} data-download-name={downloadFilename}>
-  <div class="border-border-default bg-surface inline-flex w-fit items-center rounded-[4px] border">
+<div class:list={["text-xs", fullWidth && "w-full"]} data-ai-cta data-raw-url={rawUrl} data-download-name={downloadFilename}>
+  <div class:list={["border-border-default bg-surface inline-flex items-center rounded-[6px] border", fullWidth ? "w-full" : "w-fit"]}>
     <a
       data-ai-cta-main
       href={chatgptUrl}
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex h-8 min-w-[126px] items-center gap-1.5 pl-3 pr-2 hover:underline"
+      class:list={["inline-flex h-9 min-w-[126px] items-center gap-2 pl-3 pr-2.5 text-text-main hover:underline", fullWidth && "flex-1"]}
     >
       <span class="inline-block h-[14px] w-[14px]">
         <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 24 24">
@@ -38,7 +39,7 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
       <span>{t(locale, "AiCtaDropdown.Ask in ChatGPT")}</span>
     </a>
 
-    <span data-ai-cta-copied class="hidden h-8 min-w-[126px] items-center gap-1.5 pl-3 pr-2 text-green-600 dark:text-green-400">
+    <span data-ai-cta-copied class:list={["hidden h-9 min-w-[126px] items-center gap-1.5 pl-3 pr-2.5 text-green-600 dark:text-green-400", fullWidth && "flex-1"]}>
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="14"
@@ -61,7 +62,7 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
       type="button"
       data-ai-cta-toggle
       aria-label="More AI actions"
-      class="border-border-default cursor-pointer border-l px-2 py-2"
+      class="border-border-default text-text-secondary hover:bg-component hover:text-text-main inline-flex h-9 cursor-pointer items-center justify-center border-l px-2.5 transition-colors"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -79,11 +80,11 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
     </button>
   </div>
 
-  <div data-ai-cta-menu class="border-border-default bg-surface mt-1.5 hidden w-fit rounded-[4px] border p-1 shadow-lg">
+  <div data-ai-cta-menu class:list={["border-border-default bg-surface mt-1.5 hidden rounded-[6px] border p-1 shadow-lg", fullWidth ? "w-full" : "w-fit"]}>
     <button
       type="button"
       data-ai-copy
-      class="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 text-left leading-7 hover:bg-[var(--bg-surface)]"
+      class="hover:bg-component text-text-main flex w-full cursor-pointer items-center gap-1.5 rounded-[4px] px-2.5 text-left leading-8 transition-colors"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
@@ -108,7 +109,7 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
     <button
       type="button"
       data-ai-download
-      class="flex w-full cursor-pointer items-center gap-1.5 rounded-md px-2 text-left leading-7 hover:bg-[var(--bg-surface)]"
+      class="hover:bg-component text-text-main flex w-full cursor-pointer items-center gap-1.5 rounded-[4px] px-2.5 text-left leading-8 transition-colors"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"
