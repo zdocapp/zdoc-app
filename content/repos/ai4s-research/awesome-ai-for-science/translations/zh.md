@@ -334,6 +334,7 @@
 - [NewtonBench (ICLR 2026)](https://github.com/HKUST-KnowComp/NewtonBench) - 首个通过交互式实验评估 LLM 重新发现科学定律能力的基准，覆盖 12 个物理领域共 324 个任务，并对经典定律做抗记忆的"形而上学偏移"变形（HKUST）
 - [ResearchClawBench (InternScience, arXiv 2026)](https://github.com/InternScience/ResearchClawBench) - 从再发现到新发现，评估 AI 智能体端到端自动化研究的基准，含 10 个学科的 40 个真实科学任务、源自已发表论文的整理数据集与专家策划的多模态评分细则（170+ stars，MIT License）
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - 在终端环境中评估 AI 智能体处理生命科学、物理科学、地球科学与数学科学等真实复杂科研工作流的基准；已出现在 Claude Opus 4.7、GPT-5.5 与 Gemini 3.1 Pro 的模型卡中（200+ stars，Apache 2.0）
+- [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam：涵盖结构、土木、电气与机械工程的 85 项真实工程任务基准，要求智能体在隔离容器中产出项目交付物——计算书包、设计评审、图纸与技术备忘录，并由自动检查与 LLM 评分标准裁判按 0-1 分制评分；提供基于 Harbor 的评估套件（含就绪检查与离线重评）、需申请访问的 HuggingFace 开发任务数据集（29 个公开任务 / 56 个隐藏测试任务）以及带排行榜的竞赛（arXiv 2610.30537，146+ stars，Apache 2.0）
 
 ### 学术评审与评估
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 把研究论文转化为带引证的技术成熟度、专利格局、市场与风险筛查报告的多智能体流水线，服务于技术转移；基于 CrewAI + FastAPI，配有可复现基准与可自托管 Web 应用（shuxiachai，809+ stars，MIT，2026）

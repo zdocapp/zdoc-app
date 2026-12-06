@@ -333,6 +333,7 @@
 - [NewtonBench (ICLR 2026)](https://github.com/HKUST-KnowComp/NewtonBench) - LLM이 대화형 실험을 통해 과학 법칙을 재발견하는 능력을 평가하는 최초의 벤치마크로, 12개 물리 영역의 324개 과제를 포함하며 암기에 강한 방식으로 정규 법칙을 "형이상학적으로 이동"시킨 변형을 사용합니다 (HKUST)
 - [ResearchClawBench (InternScience, arXiv 2026)](https://github.com/InternScience/ResearchClawBench) - 재발견에서 신규 발견까지 엔드투엔드 자동 연구를 수행하는 AI 에이전트를 평가하는 벤치마크로, 10개 분야의 실제 과학 과제 40개, 공개 논문에서 정리한 데이터셋, 전문가가 만든 멀티모달 루브릭을 갖추었습니다 (170+ 스타, MIT License)
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - 터미널 환경에서 복잡한 실제 과학 워크플로를 수행하는 AI 에이전트를 평가하는 벤치마크로, 생명과학, 물리과학, 지구과학, 수리과학을 대상으로 합니다. Claude Opus 4.7, GPT-5.5, Gemini 3.1 Pro의 모델 카드에 소개되었습니다 (200+ 스타, Apache 2.0)
+- [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam: 구조, 토목, 전기, 기계 공학 전반의 실제 엔지니어링 작업 85개 태스크로 구성된 벤치마크로, 에이전트는 격리된 컨테이너에서 계산 패키지, 설계 검토, 도면, 기술 메모 등의 프로젝트 산출물을 생성해야 하며 자동 검증과 LLM 루브릭 심사자가 0~1점으로 채점합니다. 준비 상태 점검 및 오프라인 재채점을 지원하는 Harbor 기반 평가 키트, 게이트된 HuggingFace 개발 태스크 데이터셋(공개 29개 / 비공개 테스트 56개), 리더보드가 포함된 대회를 제공합니다 (arXiv 2610.30537, 146+ 스타, Apache 2.0)
 
 ### 학술 심사와 평가
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 연구 논문을 인용이 포함된 기술 성숙도, 특허 지형, 시장, 리스크 스크리닝 보고서로 바꿔 기술 이전에 활용하는 멀티 에이전트 파이프라인입니다. CrewAI + FastAPI 기반의 재현 가능한 벤치마크와 자체 호스팅 가능한 웹앱을 제공합니다 (shuxiachai, 809+ 스타, MIT, 2026)

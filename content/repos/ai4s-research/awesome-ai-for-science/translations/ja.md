@@ -333,6 +333,7 @@
 - [NewtonBench (ICLR 2026)](https://github.com/HKUST-KnowComp/NewtonBench) - LLM が対話的な実験を通じて科学法則を再発見する能力を評価する初のベンチマークで、12 の物理領域にわたる 324 タスクを含み、暗記に強い形で古典的法則を「形而上的にずらした」変形を用います（HKUST）
 - [ResearchClawBench (InternScience, arXiv 2026)](https://github.com/InternScience/ResearchClawBench) - 再発見から新規発見まで、エンドツーエンドの自動研究を行う AI エージェントを評価するベンチマークで、10 分野にわたる 40 の実科学タスク、公開論文から整備したデータセット、専門家が作成したマルチモーダルなルーブリックを備えます（170+ スター、MIT License）
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - ターミナル環境における複雑で現実的な科学ワークフローで AI エージェントを評価するベンチマークで、生命科学、物理科学、地球科学、数理科学を対象とします。Claude Opus 4.7、GPT-5.5、Gemini 3.1 Pro のモデルカードに掲載されています（200+ スター、Apache 2.0）
+- [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam：構造、土木、電気、機械工学にわたる実務エンジニアリング作業の 85 タスクからなるベンチマークで、エージェントは隔離されたコンテナ内で計算書パッケージ、設計レビュー、図面、技術メモなどのプロジェクト成果物を作成し、自動チェックと LLM ルーブリック評価者によって 0〜1 で採点されます。準備チェックとオフライン再採点を備えた Harbor ベースの評価キット、ゲート付き HuggingFace 開発タスクデータセット（公開 29 タスク / 非公開テスト 56 タスク）、リーダーボード付きコンペティションを提供します（arXiv 2610.30537、146+ スター、Apache 2.0）
 
 ### 学術査読と評価
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 研究論文を、引用付きの技術成熟度、特許ランドスケープ、市場、リスクスクリーニングのレポートに変換するマルチエージェントパイプラインで、技術移転に用います。CrewAI + FastAPI による再現可能なベンチマークとセルフホスト可能な Web アプリを提供します（shuxiachai、809+ スター、MIT、2026）
