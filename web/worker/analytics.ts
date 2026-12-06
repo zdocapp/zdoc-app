@@ -1,6 +1,7 @@
 export interface AnalyticsEnv {
   DB?: D1Database;
   UV_HASH_SALT?: string;
+  METRICS_ADMIN_TOKEN?: string;
 }
 
 const ONLINE_WINDOW_SECONDS = 300; // 5 minutes
@@ -10,7 +11,7 @@ const DEFAULT_SALT = "zdoc-uv-v1";
 export const BOT_UA_RE =
   /bot|crawler|spider|slurp|bingpreview|lighthouse|headless|phantom|puppeteer|playwright|curl|wget|python-requests|go-http-client|axios|node-fetch|facebookexternalhit|twitterbot|slackbot|discordbot|whatsapp|telegrambot|bytespider|gptbot|claudebot|anthropic-ai|ccbot|semrush|ahrefs|mj12bot|dotbot/i;
 
-function jsonResponse(data: unknown, status = 200): Response {
+export function jsonResponse(data: unknown, status = 200): Response {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
@@ -20,16 +21,16 @@ function jsonResponse(data: unknown, status = 200): Response {
   });
 }
 
-function utcDateString(offsetDays = 0): string {
+export function utcDateString(offsetDays = 0): string {
   const d = new Date(Date.now() + offsetDays * 86_400_000);
   return d.toISOString().slice(0, 10);
 }
 
-function isLocalHostname(hostname: string): boolean {
+export function isLocalHostname(hostname: string): boolean {
   return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
 }
 
-function isSameOriginAllowed(request: Request, url: URL): boolean {
+export function isSameOriginAllowed(request: Request, url: URL): boolean {
   const origin = request.headers.get("origin");
   if (origin && origin !== url.origin) {
     return false;
@@ -41,7 +42,19 @@ function isSameOriginAllowed(request: Request, url: URL): boolean {
   return true;
 }
 
-async function computeVisitorHash(ip: string, ua: string, date: string, salt: string): Promise<string> {
+export function extractClientIp(request: Request): string {
+  return (
+    request.headers.get("cf-connecting-ip") ||
+    request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+    "127.0.0.1"
+  );
+}
+
+export function getAnalyticsSalt(env: AnalyticsEnv): string {
+  return env.UV_HASH_SALT || DEFAULT_SALT;
+}
+
+export async function computeVisitorHash(ip: string, ua: string, date: string, salt: string): Promise<string> {
   const raw = new TextEncoder().encode(`${ip}|${ua}|${date}|${salt}`);
   const digest = await crypto.subtle.digest("SHA-256", raw);
   const bytes = new Uint8Array(digest).slice(0, 8);
@@ -80,9 +93,9 @@ export async function handleUvRequest(
     return jsonResponse({ error: "Forbidden origin" }, 403);
   }
 
-  let body: { repo?: unknown; locale?: unknown; mode?: unknown };
+  let body: { repo?: unknown; locale?: unknown; mode?: unknown; desktop?: unknown };
   try {
-    body = (await request.json()) as { repo?: unknown; locale?: unknown; mode?: unknown };
+    body = (await request.json()) as { repo?: unknown; locale?: unknown; mode?: unknown; desktop?: unknown };
   } catch {
     return jsonResponse({ error: "Invalid JSON body" }, 400);
   }
@@ -90,6 +103,8 @@ export async function handleUvRequest(
   const rawRepo = typeof body.repo === "string" ? body.repo.trim() : "";
   const locale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "";
   const mode = body.mode === "ping" ? "ping" : "view";
+  const isDesktop = body.desktop === true;
+  const desktopInt = isDesktop ? 1 : 0;
 
   if (!rawRepo || !supportedLocales.has(locale)) {
     return jsonResponse({ error: "Invalid repo or locale" }, 400);
@@ -108,11 +123,8 @@ export async function handleUvRequest(
 
   try {
     if (!isBot) {
-      const ip =
-        request.headers.get("cf-connecting-ip") ||
-        request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-        "127.0.0.1";
-      const salt = env.UV_HASH_SALT || DEFAULT_SALT;
+      const ip = extractClientIp(request);
+      const salt = getAnalyticsSalt(env);
       const visitorHash = await computeVisitorHash(ip, ua, today, salt);
 
       if (mode === "ping") {
@@ -122,27 +134,91 @@ export async function handleUvRequest(
           .bind(nowSec, today, canonicalRepo, locale, visitorHash)
           .run();
       } else {
-        const insertRes = await env.DB.prepare(
-          "INSERT OR IGNORE INTO uv_dedup (date, repo_slug, locale, visitor_hash, last_seen) VALUES (?, ?, ?, ?, ?)",
-        )
-          .bind(today, canonicalRepo, locale, visitorHash, nowSec)
-          .run();
+        const writeWithDesktop = async () => {
+          const insertRes = await env.DB!.prepare(
+            "INSERT OR IGNORE INTO uv_dedup (date, repo_slug, locale, visitor_hash, last_seen, is_desktop) VALUES (?, ?, ?, ?, ?, ?)",
+          )
+            .bind(today, canonicalRepo, locale, visitorHash, nowSec, desktopInt)
+            .run();
 
-        const isNew = (insertRes.meta?.changes ?? 0) > 0;
-        const upsertStatsStmt = env.DB.prepare(
-          `INSERT INTO daily_stats (date, repo_slug, locale, uv, pv)
-           VALUES (?, ?, ?, ?, 1)
-           ON CONFLICT(date, repo_slug, locale)
-           DO UPDATE SET uv = uv + excluded.uv, pv = pv + 1`,
-        ).bind(today, canonicalRepo, locale, isNew ? 1 : 0);
+          const isNew = (insertRes.meta?.changes ?? 0) > 0;
+          let desktopUvInc = 0;
 
-        if (isNew) {
-          await upsertStatsStmt.run();
-        } else {
-          const updateSeenStmt = env.DB.prepare(
-            "UPDATE uv_dedup SET last_seen = ? WHERE date = ? AND repo_slug = ? AND locale = ? AND visitor_hash = ?",
-          ).bind(nowSec, today, canonicalRepo, locale, visitorHash);
-          await env.DB.batch([updateSeenStmt, upsertStatsStmt]);
+          if (isNew) {
+            desktopUvInc = desktopInt;
+            await env.DB!.prepare(
+              `INSERT INTO daily_stats (date, repo_slug, locale, uv, pv, desktop_uv, desktop_pv)
+               VALUES (?, ?, ?, 1, 1, ?, ?)
+               ON CONFLICT(date, repo_slug, locale)
+               DO UPDATE SET
+                 uv = uv + excluded.uv,
+                 pv = pv + 1,
+                 desktop_uv = desktop_uv + excluded.desktop_uv,
+                 desktop_pv = desktop_pv + excluded.desktop_pv`,
+            )
+              .bind(today, canonicalRepo, locale, desktopUvInc, desktopInt)
+              .run();
+          } else {
+            if (isDesktop) {
+              const promoteRes = await env.DB!.prepare(
+                "UPDATE uv_dedup SET is_desktop = 1, last_seen = ? WHERE date = ? AND repo_slug = ? AND locale = ? AND visitor_hash = ? AND is_desktop = 0",
+              )
+                .bind(nowSec, today, canonicalRepo, locale, visitorHash)
+                .run();
+              if ((promoteRes.meta?.changes ?? 0) > 0) {
+                desktopUvInc = 1;
+              }
+            }
+
+            const upsertStatsStmt = env.DB!.prepare(
+              `INSERT INTO daily_stats (date, repo_slug, locale, uv, pv, desktop_uv, desktop_pv)
+               VALUES (?, ?, ?, 0, 1, ?, ?)
+               ON CONFLICT(date, repo_slug, locale)
+               DO UPDATE SET
+                 pv = pv + 1,
+                 desktop_uv = desktop_uv + excluded.desktop_uv,
+                 desktop_pv = desktop_pv + excluded.desktop_pv`,
+            ).bind(today, canonicalRepo, locale, desktopUvInc, desktopInt);
+
+            if (desktopUvInc === 1) {
+              await upsertStatsStmt.run();
+            } else {
+              const updateSeenStmt = env.DB!.prepare(
+                "UPDATE uv_dedup SET last_seen = ? WHERE date = ? AND repo_slug = ? AND locale = ? AND visitor_hash = ?",
+              ).bind(nowSec, today, canonicalRepo, locale, visitorHash);
+              await env.DB!.batch([updateSeenStmt, upsertStatsStmt]);
+            }
+          }
+        };
+
+        try {
+          await writeWithDesktop();
+        } catch (writeErr) {
+          // Graceful fallback during zero-downtime rollout before 0003_metrics.sql is applied
+          const msg = writeErr instanceof Error ? writeErr.message : String(writeErr);
+          if (!/no such column/i.test(msg)) {
+            throw writeErr;
+          }
+          const insertRes = await env.DB.prepare(
+            "INSERT OR IGNORE INTO uv_dedup (date, repo_slug, locale, visitor_hash, last_seen) VALUES (?, ?, ?, ?, ?)",
+          )
+            .bind(today, canonicalRepo, locale, visitorHash, nowSec)
+            .run();
+          const isNew = (insertRes.meta?.changes ?? 0) > 0;
+          const upsertLegacyStmt = env.DB.prepare(
+            `INSERT INTO daily_stats (date, repo_slug, locale, uv, pv)
+             VALUES (?, ?, ?, ?, 1)
+             ON CONFLICT(date, repo_slug, locale)
+             DO UPDATE SET uv = uv + excluded.uv, pv = pv + 1`,
+          ).bind(today, canonicalRepo, locale, isNew ? 1 : 0);
+          if (isNew) {
+            await upsertLegacyStmt.run();
+          } else {
+            const updateSeenStmt = env.DB.prepare(
+              "UPDATE uv_dedup SET last_seen = ? WHERE date = ? AND repo_slug = ? AND locale = ? AND visitor_hash = ?",
+            ).bind(nowSec, today, canonicalRepo, locale, visitorHash);
+            await env.DB.batch([updateSeenStmt, upsertLegacyStmt]);
+          }
         }
 
         // Probabilistic background cleanup of expired dedup rows (> 2 days old)

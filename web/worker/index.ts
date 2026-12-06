@@ -1,4 +1,5 @@
 import { handleStatsRequest, handleUvRequest } from "./analytics";
+import { handleEventRequest, handleInternalMetricsRequest } from "./metrics";
 import {
   handleActivateRequest,
   handleInternalQueueComplete,
@@ -117,6 +118,12 @@ export default {
       if (url.pathname === "/api/stats") {
         return handleStatsRequest(request, url, env, resolveCanonicalRepo);
       }
+      if (url.pathname === "/api/e") {
+        return handleEventRequest(request, url, env, ctx, SUPPORTED_LOCALES, resolveCanonicalRepo);
+      }
+      if (url.pathname === "/api/internal/metrics") {
+        return handleInternalMetricsRequest(request, url, env, SUPPORTED_LOCALES);
+      }
       if (url.pathname === "/api/repo-info") {
         return handleRepoInfoRequest(request, url, env, ctx, resolveCanonicalRepo, resolveSourceLang);
       }
@@ -138,16 +145,25 @@ export default {
       });
     }
 
-    // 1. Root path "/" -> redirect based on ?lang= or Accept-Language
+    // 1. Root path "/" -> redirect based on ?lang= or Accept-Language (preserving UTM and other query params)
     if (segments.length === 0) {
       const langParam = formatLangCode(url.searchParams.get("lang"));
       const target = langParam || detectLocaleFromHeader(request.headers.get("accept-language"));
       const dest = new URL(`/${target}`, url.origin);
+      url.searchParams.forEach((v, k) => {
+        if (k !== "lang") dest.searchParams.set(k, v);
+      });
       return createRedirect(dest.toString(), 302, !langParam);
     }
 
     const first = segments[0];
     const hasLocalePrefix = SUPPORTED_LOCALES.has(first);
+
+    // 1b. Admin routes (/admin/*) -> serve static asset directly without locale redirect
+    if (first === "admin") {
+      const assetRes = await env.ASSETS.fetch(request);
+      return assetRes.status === 404 ? serveNotFound(url.origin, env) : assetRes;
+    }
 
     // 2. Legacy /blob/ or /tree/ paths -> redirect to original GitHub page
     if (hasLocalePrefix && segments.length >= 5 && (segments[3] === "blob" || segments[3] === "tree")) {

@@ -1,0 +1,1345 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { SUPPORTED_LOCALES } from "@/i18n/config";
+---
+
+<BaseLayout
+  locale="zh"
+  title="Metrics Dashboard | zdoc.app"
+  description="Private analytics and ad monetization metrics for zdoc.app"
+  noindex={true}
+  disableMetrics={true}
+>
+  <header class="border-border bg-main/95 sticky top-0 z-30 border-b backdrop-blur">
+    <div class="zdoc-app-wrap flex h-14 items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/zh" class="text-text-main text-base font-bold tracking-[-0.04em]">zdoc</a>
+        <span class="text-text-secondary text-xs">/</span>
+        <span class="text-text-main text-sm font-semibold">Metrics</span>
+        <span class="border-border bg-surface text-text-secondary rounded px-1.5 py-0.5 text-[11px] font-medium">
+          UTC
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button
+          type="button"
+          data-theme-toggle
+          class="border-border bg-surface hover:bg-component text-text-secondary hover:text-text-main inline-flex h-8 cursor-pointer items-center rounded-[6px] border px-2.5 text-xs transition-colors"
+        >
+          切换主题
+        </button>
+        <button
+          type="button"
+          data-logout-btn
+          class="border-border bg-surface hover:bg-component text-text-secondary hover:text-text-main hidden h-8 cursor-pointer items-center rounded-[6px] border px-2.5 text-xs transition-colors"
+        >
+          退出登录
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 py-8">
+    <div class="zdoc-app-wrap">
+      <!-- Auth Gate -->
+      <section data-auth-panel class="mx-auto mt-10 max-w-md">
+        <div class="border-border bg-surface rounded-[8px] border p-6">
+          <h1 class="text-text-main text-lg font-semibold">私有数据看板</h1>
+          <p class="text-text-secondary mt-1.5 text-xs leading-relaxed">
+            请输入 Cloudflare Worker 环境变量 <code class="font-mono-code">METRICS_ADMIN_TOKEN</code> 以查看广告曝光、点击、招商漏斗及增长数据。凭证仅存于当前标签页 <code class="font-mono-code">sessionStorage</code>。
+          </p>
+
+          <form data-auth-form class="mt-4 space-y-3">
+            <div>
+              <label for="metrics-token" class="text-text-secondary block text-xs font-medium">Admin Token</label>
+              <input
+                id="metrics-token"
+                name="token"
+                type="password"
+                autocomplete="current-password"
+                required
+                placeholder="输入 METRICS_ADMIN_TOKEN"
+                class="border-border bg-main text-text-main mt-1.5 h-9 w-full rounded-[6px] border px-3 text-sm focus:outline-none"
+              />
+            </div>
+
+            <p data-auth-error class="hidden text-xs text-red-600 dark:text-red-400"></p>
+
+            <button
+              type="submit"
+              data-auth-submit
+              class="btn btn--primary h-9 w-full cursor-pointer text-sm font-medium"
+            >
+              进入看板
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Main Dashboard -->
+      <section data-dashboard class="hidden space-y-6">
+        <!-- Toolbar: Range, Filters, Exports -->
+        <div class="border-border bg-surface flex flex-col gap-3 rounded-[8px] border p-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+                <button type="button" data-range-days="7" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  7天
+                </button>
+                <button type="button" data-range-days="14" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  14天
+                </button>
+                <button type="button" data-range-days="30" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  30天
+                </button>
+                <button type="button" data-range-days="90" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  90天
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5 text-xs">
+                <input
+                  type="date"
+                  data-date-start
+                  class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+                />
+                <span class="text-text-secondary">→</span>
+                <input
+                  type="date"
+                  data-date-end
+                  class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+                />
+              </div>
+
+              <select
+                data-filter-locale
+                class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+              >
+                <option value="">全部语种</option>
+                {SUPPORTED_LOCALES.map((loc) => <option value={loc}>{loc}</option>)}
+              </select>
+
+              <select
+                data-filter-item
+                class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+              >
+                <option value="">全部广告/招租位</option>
+              </select>
+
+              <button
+                type="button"
+                data-refresh-btn
+                class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+              >
+                查询
+              </button>
+            </div>
+
+            <!-- Export actions for Agent & Advertiser -->
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-copy-json
+                class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+              >
+                复制 JSON
+              </button>
+              <button
+                type="button"
+                data-export-json
+                class="btn btn--primary h-8 cursor-pointer px-3 text-xs font-medium"
+              >
+                导出 Agent JSON
+              </button>
+              <button
+                type="button"
+                data-export-ad-csv
+                class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+              >
+                导出广告 CSV
+              </button>
+              <button
+                type="button"
+                data-export-acq-csv
+                class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+              >
+                导出渠道 CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="text-text-secondary flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span data-coverage-note>加载中…</span>
+            <span data-status-line></span>
+          </div>
+        </div>
+
+        <!-- Loading / Error Banner -->
+        <div
+          data-error-banner
+          class="hidden rounded-[8px] border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-600 dark:text-red-400"
+        ></div>
+
+        <!-- Section 1: Ad Monetization & Inventory KPIs -->
+        <div class="space-y-3">
+          <h2 class="text-text-main text-sm font-semibold">一、广告报价与效果大盘（付费赞助商 + 桌面库存）</h2>
+          <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">赞助商有效曝光</div>
+              <div data-kpi-ad-imp class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-kpi-ad-imp-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">赞助商广告点击</div>
+              <div data-kpi-ad-click class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-kpi-ad-click-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">广告 CTR</div>
+              <div data-kpi-ad-ctr class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-kpi-ad-ctr-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">广告有效可见率</div>
+              <div data-kpi-ad-viewability class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-kpi-ad-viewability-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">仓库页总 PV / UV</div>
+              <div data-kpi-traffic-pv class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-kpi-traffic-uv class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">桌面可展示占比</div>
+              <div data-kpi-desktop-share class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-kpi-desktop-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+          </div>
+
+          <!-- Daily Trend Chart -->
+          <div class="border-border bg-surface rounded-[8px] border p-4">
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <div class="text-text-main text-xs font-semibold">每日趋势（UTC）</div>
+              <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+                <button type="button" data-chart-mode="ads" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  广告曝光 / 点击
+                </button>
+                <button type="button" data-chart-mode="traffic" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  仓库 PV / 桌面 PV
+                </button>
+                <button type="button" data-chart-mode="acq" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  外部引流 Sessions
+                </button>
+              </div>
+            </div>
+            <div class="relative">
+              <div data-trend-chart class="w-full overflow-x-auto"></div>
+              <div
+                data-chart-tooltip
+                class="border-border bg-main text-text-main pointer-events-none absolute top-2 right-2 hidden min-w-[160px] rounded-md border px-3 py-2 text-xs shadow-lg"
+              ></div>
+            </div>
+          </div>
+
+          <!-- By Item + Top Ad Repos -->
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div class="border-border bg-surface overflow-hidden rounded-[8px] border">
+              <div class="border-border border-b px-4 py-2.5 text-xs font-semibold">按广告素材 / 招租位汇总</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="border-border bg-main/60 text-text-secondary border-b text-[11px]">
+                    <tr>
+                      <th class="px-3 py-2 font-medium">Item ID</th>
+                      <th class="px-3 py-2 font-medium">类型</th>
+                      <th class="px-3 py-2 text-right font-medium">可展示</th>
+                      <th class="px-3 py-2 text-right font-medium">有效曝光</th>
+                      <th class="px-3 py-2 text-right font-medium">可见率</th>
+                      <th class="px-3 py-2 text-right font-medium">点击</th>
+                      <th class="px-3 py-2 text-right font-medium">CTR</th>
+                    </tr>
+                  </thead>
+                  <tbody data-table-ad-items class="divide-border divide-y tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="border-border bg-surface overflow-hidden rounded-[8px] border">
+              <div class="border-border border-b px-4 py-2.5 text-xs font-semibold">Top 广告贡献仓库（前 25）</div>
+              <div class="max-h-[320px] overflow-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="border-border bg-main/60 text-text-secondary sticky top-0 border-b text-[11px]">
+                    <tr>
+                      <th class="px-3 py-2 font-medium">仓库</th>
+                      <th class="px-3 py-2 font-medium">语种</th>
+                      <th class="px-3 py-2 font-medium">类型</th>
+                      <th class="px-3 py-2 text-right font-medium">曝光</th>
+                      <th class="px-3 py-2 text-right font-medium">点击</th>
+                      <th class="px-3 py-2 text-right font-medium">CTR</th>
+                    </tr>
+                  </thead>
+                  <tbody data-table-ad-repos class="divide-border divide-y tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 2: Sponsor / Advertise Funnel -->
+        <div class="space-y-3">
+          <h2 class="text-text-main text-sm font-semibold">二、「投放广告 / 招商」转化漏斗</h2>
+          <div class="grid grid-cols-2 gap-3 md:grid-cols-4">
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">① 招租位有效曝光</div>
+              <div data-funnel-cta-imp class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-funnel-cta-imp-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">② 点击投放广告</div>
+              <div data-funnel-cta-click class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-funnel-cta-click-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">③ 访问 /advertise</div>
+              <div data-funnel-adv-view class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-funnel-adv-view-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+            <div class="border-border bg-surface rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">④ 联系意向（复制邮箱 + 邮件）</div>
+              <div data-funnel-contact class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+              <div data-funnel-contact-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+            </div>
+          </div>
+
+          <div class="border-border bg-surface overflow-hidden rounded-[8px] border">
+            <div class="border-border border-b px-4 py-2.5 text-xs font-semibold">招商页来源与转化明细</div>
+            <div class="max-h-[260px] overflow-auto">
+              <table class="w-full text-left text-xs">
+                <thead class="border-border bg-main/60 text-text-secondary sticky top-0 border-b text-[11px]">
+                  <tr>
+                    <th class="px-3 py-2 font-medium">来源归因</th>
+                    <th class="px-3 py-2 font-medium">语种</th>
+                    <th class="px-3 py-2 text-right font-medium">到达招商页</th>
+                    <th class="px-3 py-2 text-right font-medium">复制邮箱</th>
+                    <th class="px-3 py-2 text-right font-medium">打开邮件</th>
+                  </tr>
+                </thead>
+                <tbody data-table-adv-sources class="divide-border divide-y tabular-nums"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 3: External Acquisition & UTM -->
+        <div class="space-y-3">
+          <h2 class="text-text-main text-sm font-semibold">三、站外投放与外部渠道归因（不含直访与站内跳转）</h2>
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div class="border-border bg-surface overflow-hidden rounded-[8px] border lg:col-span-2">
+              <div class="border-border flex items-center justify-between border-b px-4 py-2.5 text-xs font-semibold">
+                <span>Top 外部来源 / UTM 活动</span>
+                <span data-acq-total class="text-text-secondary font-normal tabular-nums"></span>
+              </div>
+              <div class="max-h-[300px] overflow-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="border-border bg-main/60 text-text-secondary sticky top-0 border-b text-[11px]">
+                    <tr>
+                      <th class="px-3 py-2 font-medium">Source</th>
+                      <th class="px-3 py-2 font-medium">Medium</th>
+                      <th class="px-3 py-2 font-medium">Campaign</th>
+                      <th class="px-3 py-2 text-right font-medium">Sessions</th>
+                      <th class="px-3 py-2 text-right font-medium">Views</th>
+                    </tr>
+                  </thead>
+                  <tbody data-table-acq-channels class="divide-border divide-y tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="border-border bg-surface overflow-hidden rounded-[8px] border">
+              <div class="border-border border-b px-4 py-2.5 text-xs font-semibold">按落地页类型</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="border-border bg-main/60 text-text-secondary border-b text-[11px]">
+                    <tr>
+                      <th class="px-3 py-2 font-medium">落地类型</th>
+                      <th class="px-3 py-2 text-right font-medium">Sessions</th>
+                      <th class="px-3 py-2 text-right font-medium">Views</th>
+                    </tr>
+                  </thead>
+                  <tbody data-table-acq-entries class="divide-border divide-y tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Section 4: Growth Signals & Locale Traffic -->
+        <div class="space-y-3">
+          <h2 class="text-text-main text-sm font-semibold">四、增长机会信号与语种库存分布</h2>
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <div class="border-border bg-surface overflow-hidden rounded-[8px] border">
+              <div class="border-border flex items-center justify-between border-b px-4 py-2.5 text-xs font-semibold">
+                <span>Top 缺失语种需求（missing_lang）</span>
+                <span data-growth-missing class="text-text-secondary font-normal tabular-nums"></span>
+              </div>
+              <div class="max-h-[280px] overflow-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="border-border bg-main/60 text-text-secondary sticky top-0 border-b text-[11px]">
+                    <tr>
+                      <th class="px-3 py-2 font-medium">仓库</th>
+                      <th class="px-3 py-2 font-medium">需求语种</th>
+                      <th class="px-3 py-2 text-right font-medium">次数</th>
+                    </tr>
+                  </thead>
+                  <tbody data-table-missing-lang class="divide-border divide-y tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="border-border bg-surface overflow-hidden rounded-[8px] border">
+              <div class="border-border border-b px-4 py-2.5 text-xs font-semibold">自助提交 (/add) & AI CTA 互动</div>
+              <div class="space-y-4 p-4 text-xs">
+                <div>
+                  <div class="text-text-secondary text-[11px]">自助提交收录（服务端统计）</div>
+                  <div data-growth-add-summary class="text-text-main mt-1 font-semibold tabular-nums">—</div>
+                  <div data-growth-add-list class="text-text-secondary mt-2 space-y-1 text-[11px]"></div>
+                </div>
+                <div class="border-border border-t pt-3">
+                  <div class="text-text-secondary text-[11px]">AI CTA 互动分布</div>
+                  <div data-growth-ai-list class="mt-2 space-y-1.5"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="border-border bg-surface overflow-hidden rounded-[8px] border">
+              <div class="border-border border-b px-4 py-2.5 text-xs font-semibold">各语种仓库流量与桌面占比</div>
+              <div class="max-h-[280px] overflow-auto">
+                <table class="w-full text-left text-xs">
+                  <thead class="border-border bg-main/60 text-text-secondary sticky top-0 border-b text-[11px]">
+                    <tr>
+                      <th class="px-3 py-2 font-medium">语种</th>
+                      <th class="px-3 py-2 text-right font-medium">UV</th>
+                      <th class="px-3 py-2 text-right font-medium">PV</th>
+                      <th class="px-3 py-2 text-right font-medium">桌面 PV</th>
+                    </tr>
+                  </thead>
+                  <tbody data-table-traffic-locales class="divide-border divide-y tabular-nums"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    interface DailyPoint {
+      date: string;
+      repo_uv: number;
+      repo_pv: number;
+      desktop_uv: number;
+      desktop_pv: number;
+      sponsor_eligible: number;
+      sponsor_impressions: number;
+      sponsor_unique_impressions: number;
+      sponsor_clicks: number;
+      sponsor_unique_clicks: number;
+      cta_eligible: number;
+      cta_impressions: number;
+      cta_clicks: number;
+      advertise_views: number;
+      advertise_copy_email: number;
+      advertise_mailto_click: number;
+      external_sessions: number;
+      external_views: number;
+    }
+
+    interface MetricsResponse {
+      meta: {
+        generated_at: string;
+        timezone: string;
+        range: { start: string; end: string; days: number };
+        filters: { locale: string | null; item_id: string | null };
+        coverage_since: {
+          desktop: string | null;
+          ad: string | null;
+          funnel: string | null;
+          acquisition: string | null;
+        };
+        schema_definitions: Record<string, string>;
+      };
+      summary: {
+        traffic: {
+          repo_uv: number;
+          repo_pv: number;
+          desktop_uv: number;
+          desktop_pv: number;
+          desktop_pv_share: number | null;
+          desktop_uv_share: number | null;
+        };
+        sponsor_ads: {
+          eligible_views: number;
+          impressions: number;
+          unique_impressions: number;
+          clicks: number;
+          unique_clicks: number;
+          viewability_rate: number | null;
+          ctr: number | null;
+          unique_ctr: number | null;
+        };
+        sponsor_cta: {
+          eligible_views: number;
+          impressions: number;
+          unique_impressions: number;
+          clicks: number;
+          unique_clicks: number;
+          viewability_rate: number | null;
+          ctr: number | null;
+          by_kind: {
+            cta_empty: { eligible_views: number; impressions: number; clicks: number };
+            cta_header: { eligible_views: number; impressions: number; clicks: number };
+          };
+        };
+        advertise_funnel: {
+          cta_impressions: number;
+          cta_clicks: number;
+          advertise_views: number;
+          advertise_unique_views: number;
+          copy_email_clicks: number;
+          copy_email_unique: number;
+          mailto_clicks: number;
+          mailto_unique: number;
+          total_contact_intents: number;
+          cta_to_page_rate: number | null;
+          page_to_contact_rate: number | null;
+        };
+        acquisition: {
+          external_sessions: number;
+          external_views: number;
+        };
+        growth: {
+          missing_lang_hits: number;
+          missing_lang_unique: number;
+          add_repo_submits: number;
+          add_repo_accepted: number;
+          add_repo_accept_rate: number | null;
+          ai_cta_clicks: number;
+          ai_cta_unique: number;
+        };
+      };
+      daily_series: DailyPoint[];
+      ads: {
+        available_items: Array<{ item_id: string; kind: string }>;
+        by_item: Array<{
+          item_id: string;
+          kind: string;
+          slot: string;
+          eligible_views: number;
+          impressions: number;
+          unique_impressions: number;
+          clicks: number;
+          unique_clicks: number;
+          viewability_rate: number | null;
+          ctr: number | null;
+          unique_ctr: number | null;
+        }>;
+        by_locale: Array<{
+          locale: string;
+          kind: string;
+          eligible_views: number;
+          impressions: number;
+          unique_impressions: number;
+          clicks: number;
+          unique_clicks: number;
+          viewability_rate: number | null;
+          ctr: number | null;
+        }>;
+        top_repos: Array<{
+          repo_slug: string;
+          locale: string;
+          item_id: string;
+          kind: string;
+          eligible_views: number;
+          impressions: number;
+          unique_impressions: number;
+          clicks: number;
+          unique_clicks: number;
+          viewability_rate: number | null;
+          ctr: number | null;
+        }>;
+      };
+      funnel: {
+        advertise_sources: Array<{
+          target_key: string;
+          locale: string;
+          views: number;
+          copy_email: number;
+          mailto_click: number;
+        }>;
+        missing_lang_top: Array<{
+          repo_slug: string;
+          requested_lang: string;
+          fallback_locale: string;
+          count: number;
+          unique_count: number;
+        }>;
+        ai_cta_breakdown: Array<{ action: string; count: number; unique_count: number }>;
+        add_repo_outcomes: Array<{ outcome: string; submits: number; accepted: number }>;
+      };
+      acquisition: {
+        by_channel: Array<{
+          source: string;
+          medium: string;
+          campaign: string;
+          sessions: number;
+          views: number;
+        }>;
+        by_entry_type: Array<{ entry_type: string; sessions: number; views: number }>;
+      };
+      traffic: {
+        by_locale: Array<{
+          locale: string;
+          uv: number;
+          pv: number;
+          desktop_uv: number;
+          desktop_pv: number;
+        }>;
+        top_repos: Array<{
+          repo_slug: string;
+          uv: number;
+          pv: number;
+          desktop_uv: number;
+          desktop_pv: number;
+        }>;
+      };
+    }
+
+    const TOKEN_KEY = "zdoc_metrics_token";
+    const fmtNum = (n: number) => new Intl.NumberFormat().format(n);
+    const fmtPct = (ratio: number | null) => (ratio === null ? "—" : `${(ratio * 100).toFixed(2)}%`);
+    const esc = (s: string) =>
+      s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    const KIND_LABELS: Record<string, string> = {
+      sponsor: "赞助商广告",
+      cta_empty: "空位招租卡",
+      cta_header: "顶部招租链",
+    };
+
+    const ENTRY_LABELS: Record<string, string> = {
+      repo: "仓库详情页",
+      home: "首页",
+      trending: "Trending",
+      advertise: "招商页",
+      add: "添加仓库页",
+      other: "其他",
+    };
+
+    const AI_LABELS: Record<string, string> = {
+      chatgpt: "Ask in ChatGPT",
+      copy_md: "复制 Markdown",
+      download_md: "下载 .md 文件",
+    };
+
+    const authPanel = document.querySelector<HTMLElement>("[data-auth-panel]");
+    const authForm = document.querySelector<HTMLFormElement>("[data-auth-form]");
+    const authError = document.querySelector<HTMLElement>("[data-auth-error]");
+    const tokenInput = document.querySelector<HTMLInputElement>("#metrics-token");
+    const dashboard = document.querySelector<HTMLElement>("[data-dashboard]");
+    const logoutBtn = document.querySelector<HTMLButtonElement>("[data-logout-btn]");
+    const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+
+    const rangeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-range-days]"));
+    const chartModeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-chart-mode]"));
+    const startInput = document.querySelector<HTMLInputElement>("[data-date-start]");
+    const endInput = document.querySelector<HTMLInputElement>("[data-date-end]");
+    const localeSelect = document.querySelector("[data-filter-locale]") as HTMLSelectElement | null;
+    const itemSelect = document.querySelector("[data-filter-item]") as HTMLSelectElement | null;
+    const refreshBtn = document.querySelector<HTMLButtonElement>("[data-refresh-btn]");
+    const copyJsonBtn = document.querySelector<HTMLButtonElement>("[data-copy-json]");
+    const exportJsonBtn = document.querySelector<HTMLButtonElement>("[data-export-json]");
+    const exportAdCsvBtn = document.querySelector<HTMLButtonElement>("[data-export-ad-csv]");
+    const exportAcqCsvBtn = document.querySelector<HTMLButtonElement>("[data-export-acq-csv]");
+
+    const coverageNote = document.querySelector<HTMLElement>("[data-coverage-note]");
+    const statusLine = document.querySelector<HTMLElement>("[data-status-line]");
+    const errorBanner = document.querySelector<HTMLElement>("[data-error-banner]");
+
+    let activeDays: number | null = 30;
+    let activeChartMode: "ads" | "traffic" | "acq" = "ads";
+    let latestData: MetricsResponse | null = null;
+
+    themeToggle?.addEventListener("click", () => {
+      const nextDark = !document.documentElement.classList.contains("dark");
+      document.documentElement.classList.toggle("dark", nextDark);
+      try {
+        localStorage.setItem("theme", nextDark ? "dark" : "light");
+      } catch {}
+    });
+
+    function getToken(): string {
+      try {
+        return sessionStorage.getItem(TOKEN_KEY) || "";
+      } catch {
+        return "";
+      }
+    }
+
+    function setToken(val: string): void {
+      try {
+        if (val) sessionStorage.setItem(TOKEN_KEY, val);
+        else sessionStorage.removeItem(TOKEN_KEY);
+      } catch {}
+    }
+
+    function showAuth(message = ""): void {
+      authPanel?.classList.remove("hidden");
+      dashboard?.classList.add("hidden");
+      logoutBtn?.classList.add("hidden");
+      if (authError) {
+        if (message) {
+          authError.textContent = message;
+          authError.classList.remove("hidden");
+        } else {
+          authError.classList.add("hidden");
+        }
+      }
+    }
+
+    function showDashboard(): void {
+      authPanel?.classList.add("hidden");
+      dashboard?.classList.remove("hidden");
+      logoutBtn?.classList.remove("hidden");
+    }
+
+    function updateButtonStyles(): void {
+      for (const btn of rangeButtons) {
+        const d = Number(btn.getAttribute("data-range-days"));
+        const active = activeDays === d;
+        btn.classList.toggle("bg-surface", active);
+        btn.classList.toggle("text-text-main", active);
+        btn.classList.toggle("font-semibold", active);
+        btn.classList.toggle("text-text-secondary", !active);
+      }
+      for (const btn of chartModeButtons) {
+        const m = btn.getAttribute("data-chart-mode");
+        const active = activeChartMode === m;
+        btn.classList.toggle("bg-surface", active);
+        btn.classList.toggle("text-text-main", active);
+        btn.classList.toggle("font-semibold", active);
+        btn.classList.toggle("text-text-secondary", !active);
+      }
+    }
+
+    function setText(selector: string, text: string): void {
+      const el = document.querySelector<HTMLElement>(selector);
+      if (el) el.textContent = text;
+    }
+
+    function renderEmptyRow(colspan: number, msg = "当前筛选区间暂无数据"): string {
+      return `<tr><td colspan="${colspan}" class="text-text-secondary px-3 py-6 text-center text-xs">${msg}</td></tr>`;
+    }
+
+    function renderTrendChart(series: DailyPoint[]): void {
+      const chartEl = document.querySelector<HTMLElement>("[data-trend-chart]");
+      const tooltipEl = document.querySelector<HTMLElement>("[data-chart-tooltip]");
+      if (!chartEl) return;
+      chartEl.innerHTML = "";
+      if (series.length === 0) {
+        chartEl.innerHTML = `<div class="text-text-secondary py-10 text-center text-xs">暂无趋势数据</div>`;
+        return;
+      }
+
+      const W = 820;
+      const H = 220;
+      const padL = 44;
+      const padR = 16;
+      const padT = 16;
+      const padB = 28;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+
+      const getValues = (p: DailyPoint): { primary: number; secondary: number; pLabel: string; sLabel: string } => {
+        if (activeChartMode === "ads") {
+          return {
+            primary: p.sponsor_impressions,
+            secondary: p.sponsor_clicks,
+            pLabel: "赞助商曝光",
+            sLabel: "赞助商点击",
+          };
+        }
+        if (activeChartMode === "traffic") {
+          return {
+            primary: p.repo_pv,
+            secondary: p.desktop_pv,
+            pLabel: "仓库总 PV",
+            sLabel: "桌面 PV",
+          };
+        }
+        return {
+          primary: p.external_views,
+          secondary: p.external_sessions,
+          pLabel: "外部 Views",
+          sLabel: "外部 Sessions",
+        };
+      };
+
+      const maxVal = Math.max(
+        4,
+        ...series.map((p) => {
+          const v = getValues(p);
+          return Math.max(v.primary, v.secondary);
+        }),
+      );
+
+      const svgNS = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(svgNS, "svg");
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svg.setAttribute("class", "h-[220px] w-full min-w-[520px] select-none");
+
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (innerH * i) / 4;
+        const val = Math.round(maxVal * (1 - i / 4));
+        const line = document.createElementNS(svgNS, "line");
+        line.setAttribute("x1", String(padL));
+        line.setAttribute("x2", String(W - padR));
+        line.setAttribute("y1", String(y));
+        line.setAttribute("y2", String(y));
+        line.setAttribute("stroke", "currentColor");
+        line.setAttribute("stroke-opacity", "0.12");
+        svg.appendChild(line);
+
+        const label = document.createElementNS(svgNS, "text");
+        label.setAttribute("x", String(padL - 6));
+        label.setAttribute("y", String(y + 3));
+        label.setAttribute("text-anchor", "end");
+        label.setAttribute("font-size", "10");
+        label.setAttribute("fill", "currentColor");
+        label.setAttribute("opacity", "0.55");
+        label.textContent = fmtNum(val);
+        svg.appendChild(label);
+      }
+
+      const n = series.length;
+      const slotW = innerW / n;
+      const barW = Math.max(2, Math.min(20, slotW * 0.62));
+      const labelStep = Math.max(1, Math.ceil(n / 8));
+
+      series.forEach((p, idx) => {
+        const v = getValues(p);
+        const xCenter = padL + idx * slotW + slotW / 2;
+        const pH = (v.primary / maxVal) * innerH;
+        const sH = (v.secondary / maxVal) * innerH;
+
+        const g = document.createElementNS(svgNS, "g");
+        g.setAttribute("class", "cursor-pointer");
+
+        const hit = document.createElementNS(svgNS, "rect");
+        hit.setAttribute("x", String(padL + idx * slotW));
+        hit.setAttribute("y", String(padT));
+        hit.setAttribute("width", String(slotW));
+        hit.setAttribute("height", String(innerH));
+        hit.setAttribute("fill", "currentColor");
+        hit.setAttribute("opacity", "0");
+        g.appendChild(hit);
+
+        if (pH > 0) {
+          const rectP = document.createElementNS(svgNS, "rect");
+          rectP.setAttribute("x", String(xCenter - barW / 2));
+          rectP.setAttribute("y", String(padT + innerH - pH));
+          rectP.setAttribute("width", String(barW));
+          rectP.setAttribute("height", String(pH));
+          rectP.setAttribute("rx", "2");
+          rectP.setAttribute("fill", "#3b82f6");
+          rectP.setAttribute("opacity", "0.82");
+          g.appendChild(rectP);
+        }
+
+        if (sH > 0) {
+          const innerBarW = Math.max(2, barW * 0.52);
+          const rectS = document.createElementNS(svgNS, "rect");
+          rectS.setAttribute("x", String(xCenter - innerBarW / 2));
+          rectS.setAttribute("y", String(padT + innerH - sH));
+          rectS.setAttribute("width", String(innerBarW));
+          rectS.setAttribute("height", String(sH));
+          rectS.setAttribute("rx", "1.5");
+          rectS.setAttribute("fill", "#10b981");
+          g.appendChild(rectS);
+        }
+
+        g.addEventListener("mouseenter", () => {
+          hit.setAttribute("opacity", "0.06");
+          if (tooltipEl) {
+            tooltipEl.innerHTML = `
+              <div class="font-semibold">${esc(p.date)}</div>
+              <div class="mt-1 flex items-center justify-between gap-3">
+                <span class="text-text-secondary">${esc(v.pLabel)}</span>
+                <span class="font-medium tabular-nums">${fmtNum(v.primary)}</span>
+              </div>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-text-secondary">${esc(v.sLabel)}</span>
+                <span class="font-medium tabular-nums">${fmtNum(v.secondary)}</span>
+              </div>
+            `;
+            tooltipEl.classList.remove("hidden");
+          }
+        });
+        g.addEventListener("mouseleave", () => {
+          hit.setAttribute("opacity", "0");
+          tooltipEl?.classList.add("hidden");
+        });
+
+        svg.appendChild(g);
+
+        if (idx === 0 || idx === n - 1 || idx % labelStep === 0) {
+          const tick = document.createElementNS(svgNS, "text");
+          tick.setAttribute("x", String(xCenter));
+          tick.setAttribute("y", String(H - 6));
+          tick.setAttribute("text-anchor", "middle");
+          tick.setAttribute("font-size", "10");
+          tick.setAttribute("fill", "currentColor");
+          tick.setAttribute("opacity", "0.55");
+          tick.textContent = p.date.slice(5);
+          svg.appendChild(tick);
+        }
+      });
+
+      chartEl.appendChild(svg);
+    }
+
+    function renderDashboard(data: MetricsResponse): void {
+      latestData = data;
+      const { meta, summary, ads, funnel, acquisition, traffic } = data;
+
+      if (startInput) startInput.value = meta.range.start;
+      if (endInput) endInput.value = meta.range.end;
+
+      // Populate item filter dropdown preserving current selection
+      if (itemSelect) {
+        const currentVal = itemSelect.value;
+        itemSelect.innerHTML = `<option value="">全部广告/招租位</option>`;
+        for (const item of ads.available_items) {
+          const opt = document.createElement("option");
+          opt.value = item.item_id;
+          opt.textContent = `${item.item_id} (${KIND_LABELS[item.kind] || item.kind})`;
+          itemSelect.appendChild(opt);
+        }
+        itemSelect.value = currentVal;
+      }
+
+      if (coverageNote) {
+        const parts = [
+          `区间 ${meta.range.start} ~ ${meta.range.end}（${meta.range.days} 天，UTC）`,
+          `桌面端采集始于 ${meta.coverage_since.desktop || "尚未有数据"}`,
+          `广告埋点始于 ${meta.coverage_since.ad || "尚未有数据"}`,
+        ];
+        coverageNote.textContent = parts.join(" · ");
+      }
+      if (statusLine) {
+        statusLine.textContent = `更新时间 ${meta.generated_at.slice(0, 19).replace("T", " ")} UTC`;
+      }
+
+      // Section 1 KPIs
+      setText("[data-kpi-ad-imp]", fmtNum(summary.sponsor_ads.impressions));
+      setText("[data-kpi-ad-imp-sub]", `去重曝光 ${fmtNum(summary.sponsor_ads.unique_impressions)}`);
+      setText("[data-kpi-ad-click]", fmtNum(summary.sponsor_ads.clicks));
+      setText("[data-kpi-ad-click-sub]", `去重点击 ${fmtNum(summary.sponsor_ads.unique_clicks)}`);
+      setText("[data-kpi-ad-ctr]", fmtPct(summary.sponsor_ads.ctr));
+      setText("[data-kpi-ad-ctr-sub]", `去重 CTR ${fmtPct(summary.sponsor_ads.unique_ctr)}`);
+      setText("[data-kpi-ad-viewability]", fmtPct(summary.sponsor_ads.viewability_rate));
+      setText("[data-kpi-ad-viewability-sub]", `桌面可展示 ${fmtNum(summary.sponsor_ads.eligible_views)}`);
+      setText("[data-kpi-traffic-pv]", fmtNum(summary.traffic.repo_pv));
+      setText("[data-kpi-traffic-uv]", `UV ${fmtNum(summary.traffic.repo_uv)}`);
+      setText("[data-kpi-desktop-share]", fmtPct(summary.traffic.desktop_pv_share));
+      setText(
+        "[data-kpi-desktop-sub]",
+        `桌面 PV ${fmtNum(summary.traffic.desktop_pv)} / UV ${fmtNum(summary.traffic.desktop_uv)}`,
+      );
+
+      renderTrendChart(data.daily_series);
+
+      // Table: By Item
+      const itemBody = document.querySelector<HTMLElement>("[data-table-ad-items]");
+      if (itemBody) {
+        itemBody.innerHTML =
+          ads.by_item.length === 0
+            ? renderEmptyRow(7)
+            : ads.by_item
+                .map(
+                  (r) => `<tr>
+                    <td class="px-3 py-2 font-mono-code font-medium">${esc(r.item_id)}</td>
+                    <td class="text-text-secondary px-3 py-2">${esc(KIND_LABELS[r.kind] || r.kind)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.eligible_views)}</td>
+                    <td class="px-3 py-2 text-right font-medium">${fmtNum(r.impressions)}</td>
+                    <td class="px-3 py-2 text-right">${fmtPct(r.viewability_rate)}</td>
+                    <td class="px-3 py-2 text-right font-medium">${fmtNum(r.clicks)}</td>
+                    <td class="px-3 py-2 text-right">${fmtPct(r.ctr)}</td>
+                  </tr>`,
+                )
+                .join("");
+      }
+
+      // Table: Top Ad Repos
+      const repoBody = document.querySelector<HTMLElement>("[data-table-ad-repos]");
+      if (repoBody) {
+        const rows = ads.top_repos.slice(0, 25);
+        repoBody.innerHTML =
+          rows.length === 0
+            ? renderEmptyRow(6)
+            : rows
+                .map(
+                  (r) => `<tr>
+                    <td class="px-3 py-2 font-mono-code">${esc(r.repo_slug)}</td>
+                    <td class="text-text-secondary px-3 py-2">${esc(r.locale)}</td>
+                    <td class="text-text-secondary px-3 py-2">${esc(KIND_LABELS[r.kind] || r.kind)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.impressions)}</td>
+                    <td class="px-3 py-2 text-right font-medium">${fmtNum(r.clicks)}</td>
+                    <td class="px-3 py-2 text-right">${fmtPct(r.ctr)}</td>
+                  </tr>`,
+                )
+                .join("");
+      }
+
+      // Section 2: Advertise Funnel
+      const af = summary.advertise_funnel;
+      const ctaByKind = summary.sponsor_cta.by_kind;
+      setText("[data-funnel-cta-imp]", fmtNum(af.cta_impressions));
+      setText(
+        "[data-funnel-cta-imp-sub]",
+        `空位卡 ${fmtNum(ctaByKind.cta_empty.impressions)} · 顶部链 ${fmtNum(ctaByKind.cta_header.impressions)}`,
+      );
+      setText("[data-funnel-cta-click]", fmtNum(af.cta_clicks));
+      setText(
+        "[data-funnel-cta-click-sub]",
+        `CTR ${fmtPct(summary.sponsor_cta.ctr)}（空位 ${fmtNum(ctaByKind.cta_empty.clicks)} · 顶部 ${fmtNum(ctaByKind.cta_header.clicks)}）`,
+      );
+      setText("[data-funnel-adv-view]", fmtNum(af.advertise_views));
+      setText(
+        "[data-funnel-adv-view-sub]",
+        `去重 ${fmtNum(af.advertise_unique_views)} · 点击→到达 ${fmtPct(af.cta_to_page_rate)}`,
+      );
+      setText("[data-funnel-contact]", fmtNum(af.total_contact_intents));
+      setText(
+        "[data-funnel-contact-sub]",
+        `复制邮箱 ${fmtNum(af.copy_email_clicks)} · 邮件 ${fmtNum(af.mailto_clicks)} · 转化 ${fmtPct(af.page_to_contact_rate)}`,
+      );
+
+      const advBody = document.querySelector<HTMLElement>("[data-table-adv-sources]");
+      if (advBody) {
+        advBody.innerHTML =
+          funnel.advertise_sources.length === 0
+            ? renderEmptyRow(5)
+            : funnel.advertise_sources
+                .map(
+                  (r) => `<tr>
+                    <td class="px-3 py-2 font-mono-code">${esc(r.target_key)}</td>
+                    <td class="text-text-secondary px-3 py-2">${esc(r.locale)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.views)}</td>
+                    <td class="px-3 py-2 text-right font-medium">${fmtNum(r.copy_email)}</td>
+                    <td class="px-3 py-2 text-right font-medium">${fmtNum(r.mailto_click)}</td>
+                  </tr>`,
+                )
+                .join("");
+      }
+
+      // Section 3: Acquisition
+      setText(
+        "[data-acq-total]",
+        `总 Sessions ${fmtNum(summary.acquisition.external_sessions)} · Views ${fmtNum(summary.acquisition.external_views)}`,
+      );
+
+      const acqBody = document.querySelector<HTMLElement>("[data-table-acq-channels]");
+      if (acqBody) {
+        acqBody.innerHTML =
+          acquisition.by_channel.length === 0
+            ? renderEmptyRow(5)
+            : acquisition.by_channel
+                .map(
+                  (r) => `<tr>
+                    <td class="px-3 py-2 font-mono-code font-medium">${esc(r.source)}</td>
+                    <td class="text-text-secondary px-3 py-2">${esc(r.medium)}</td>
+                    <td class="text-text-secondary px-3 py-2">${esc(r.campaign)}</td>
+                    <td class="px-3 py-2 text-right font-medium">${fmtNum(r.sessions)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.views)}</td>
+                  </tr>`,
+                )
+                .join("");
+      }
+
+      const entryBody = document.querySelector<HTMLElement>("[data-table-acq-entries]");
+      if (entryBody) {
+        entryBody.innerHTML =
+          acquisition.by_entry_type.length === 0
+            ? renderEmptyRow(3)
+            : acquisition.by_entry_type
+                .map(
+                  (r) => `<tr>
+                    <td class="px-3 py-2">${esc(ENTRY_LABELS[r.entry_type] || r.entry_type)}</td>
+                    <td class="px-3 py-2 text-right font-medium">${fmtNum(r.sessions)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.views)}</td>
+                  </tr>`,
+                )
+                .join("");
+      }
+
+      // Section 4: Growth Signals
+      setText("[data-growth-missing]", `共 ${fmtNum(summary.growth.missing_lang_hits)} 次`);
+      const missingBody = document.querySelector<HTMLElement>("[data-table-missing-lang]");
+      if (missingBody) {
+        missingBody.innerHTML =
+          funnel.missing_lang_top.length === 0
+            ? renderEmptyRow(3)
+            : funnel.missing_lang_top
+                .map(
+                  (r) => `<tr>
+                    <td class="px-3 py-2 font-mono-code">${esc(r.repo_slug)}</td>
+                    <td class="px-3 py-2 font-medium">${esc(r.requested_lang)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.count)} <span class="text-text-secondary">(${fmtNum(r.unique_count)})</span></td>
+                  </tr>`,
+                )
+                .join("");
+      }
+
+      setText(
+        "[data-growth-add-summary]",
+        `提交 ${fmtNum(summary.growth.add_repo_submits)} 次 · 受理 ${fmtNum(summary.growth.add_repo_accepted)} 次（${fmtPct(summary.growth.add_repo_accept_rate)}）`,
+      );
+      const addList = document.querySelector<HTMLElement>("[data-growth-add-list]");
+      if (addList) {
+        addList.innerHTML =
+          funnel.add_repo_outcomes.length === 0
+            ? `<div>暂无提交记录</div>`
+            : funnel.add_repo_outcomes
+                .map(
+                  (r) => `<div class="flex justify-between">
+                    <span class="font-mono-code">${esc(r.outcome)}</span>
+                    <span class="tabular-nums">${fmtNum(r.submits)}</span>
+                  </div>`,
+                )
+                .join("");
+      }
+
+      const aiList = document.querySelector<HTMLElement>("[data-growth-ai-list]");
+      if (aiList) {
+        aiList.innerHTML =
+          funnel.ai_cta_breakdown.length === 0
+            ? `<div class="text-text-secondary text-[11px]">暂无互动记录</div>`
+            : funnel.ai_cta_breakdown
+                .map(
+                  (r) => `<div class="flex items-center justify-between">
+                    <span>${esc(AI_LABELS[r.action] || r.action)}</span>
+                    <span class="font-medium tabular-nums">${fmtNum(r.count)} <span class="text-text-secondary font-normal">(${fmtNum(r.unique_count)} UV)</span></span>
+                  </div>`,
+                )
+                .join("");
+      }
+
+      const locBody = document.querySelector<HTMLElement>("[data-table-traffic-locales]");
+      if (locBody) {
+        locBody.innerHTML =
+          traffic.by_locale.length === 0
+            ? renderEmptyRow(4)
+            : traffic.by_locale
+                .map(
+                  (r) => `<tr>
+                    <td class="px-3 py-2 font-medium">${esc(r.locale)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.uv)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.pv)}</td>
+                    <td class="px-3 py-2 text-right">${fmtNum(r.desktop_pv)}</td>
+                  </tr>`,
+                )
+                .join("");
+      }
+    }
+
+    async function fetchMetrics(): Promise<void> {
+      const token = getToken();
+      if (!token) {
+        showAuth();
+        return;
+      }
+
+      const params = new URLSearchParams();
+      if (activeDays !== null) {
+        params.set("days", String(activeDays));
+      } else if (startInput?.value && endInput?.value) {
+        params.set("start", startInput.value);
+        params.set("end", endInput.value);
+      } else {
+        params.set("days", "30");
+      }
+
+      if (localeSelect?.value) params.set("locale", localeSelect.value);
+      if (itemSelect?.value) params.set("item_id", itemSelect.value);
+
+      if (statusLine) statusLine.textContent = "加载中…";
+      errorBanner?.classList.add("hidden");
+
+      try {
+        const res = await fetch(`/api/internal/metrics?${params.toString()}`, {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.status === 401) {
+          setToken("");
+          showAuth("Token 无效或服务端尚未配置 METRICS_ADMIN_TOKEN");
+          return;
+        }
+        if (!res.ok) {
+          const text = await res.text();
+          throw new Error(`HTTP ${res.status}: ${text}`);
+        }
+        const data = (await res.json()) as MetricsResponse;
+        showDashboard();
+        updateButtonStyles();
+        renderDashboard(data);
+      } catch (err) {
+        if (errorBanner) {
+          errorBanner.textContent = `数据加载失败：${err instanceof Error ? err.message : String(err)}`;
+          errorBanner.classList.remove("hidden");
+        }
+        if (statusLine) statusLine.textContent = "加载失败";
+      }
+    }
+
+    function downloadFile(filename: string, content: string, mime: string): void {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function csvCell(val: unknown): string {
+      const str = val === null || val === undefined ? "" : String(val);
+      return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
+    }
+
+    authForm?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = (tokenInput?.value || "").trim();
+      if (!val) return;
+      setToken(val);
+      if (tokenInput) tokenInput.value = "";
+      fetchMetrics();
+    });
+
+    logoutBtn?.addEventListener("click", () => {
+      setToken("");
+      latestData = null;
+      showAuth();
+    });
+
+    for (const btn of rangeButtons) {
+      btn.addEventListener("click", () => {
+        activeDays = Number(btn.getAttribute("data-range-days")) || 30;
+        updateButtonStyles();
+        fetchMetrics();
+      });
+    }
+
+    startInput?.addEventListener("change", () => {
+      activeDays = null;
+      updateButtonStyles();
+    });
+    endInput?.addEventListener("change", () => {
+      activeDays = null;
+      updateButtonStyles();
+    });
+
+    refreshBtn?.addEventListener("click", () => fetchMetrics());
+    localeSelect?.addEventListener("change", () => fetchMetrics());
+    itemSelect?.addEventListener("change", () => fetchMetrics());
+
+    for (const btn of chartModeButtons) {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-chart-mode");
+        if (mode === "ads" || mode === "traffic" || mode === "acq") {
+          activeChartMode = mode;
+          updateButtonStyles();
+          if (latestData) renderTrendChart(latestData.daily_series);
+        }
+      });
+    }
+
+    copyJsonBtn?.addEventListener("click", async () => {
+      if (!latestData) return;
+      try {
+        await navigator.clipboard.writeText(JSON.stringify(latestData, null, 2));
+        const prev = copyJsonBtn.textContent;
+        copyJsonBtn.textContent = "已复制 JSON";
+        setTimeout(() => {
+          copyJsonBtn.textContent = prev || "复制 JSON";
+        }, 2000);
+      } catch {}
+    });
+
+    exportJsonBtn?.addEventListener("click", () => {
+      if (!latestData) return;
+      const { start, end } = latestData.meta.range;
+      downloadFile(
+        `zdoc-metrics-${start}_to_${end}.json`,
+        JSON.stringify(latestData, null, 2),
+        "application/json;charset=utf-8",
+      );
+    });
+
+    exportAdCsvBtn?.addEventListener("click", () => {
+      if (!latestData) return;
+      const { start, end } = latestData.meta.range;
+      const header = [
+        "repo_slug",
+        "locale",
+        "item_id",
+        "kind",
+        "eligible_views",
+        "impressions",
+        "unique_impressions",
+        "clicks",
+        "unique_clicks",
+        "viewability_pct",
+        "ctr_pct",
+      ];
+      const rows = latestData.ads.top_repos.map((r) => [
+        r.repo_slug,
+        r.locale,
+        r.item_id,
+        r.kind,
+        r.eligible_views,
+        r.impressions,
+        r.unique_impressions,
+        r.clicks,
+        r.unique_clicks,
+        r.viewability_rate === null ? "" : (r.viewability_rate * 100).toFixed(2),
+        r.ctr === null ? "" : (r.ctr * 100).toFixed(2),
+      ]);
+      const csv = "\uFEFF" + [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
+      downloadFile(`zdoc-ad-report-${start}_to_${end}.csv`, csv, "text/csv;charset=utf-8");
+    });
+
+    exportAcqCsvBtn?.addEventListener("click", () => {
+      if (!latestData) return;
+      const { start, end } = latestData.meta.range;
+      const header = ["source", "medium", "campaign", "sessions", "views"];
+      const rows = latestData.acquisition.by_channel.map((r) => [
+        r.source,
+        r.medium,
+        r.campaign,
+        r.sessions,
+        r.views,
+      ]);
+      const csv = "\uFEFF" + [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
+      downloadFile(`zdoc-acquisition-${start}_to_${end}.csv`, csv, "text/csv;charset=utf-8");
+    });
+
+    // Boot
+    updateButtonStyles();
+    if (getToken()) {
+      fetchMetrics();
+    } else {
+      showAuth();
+    }
+  </script>
+</BaseLayout>

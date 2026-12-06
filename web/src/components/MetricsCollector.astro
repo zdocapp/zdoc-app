@@ -1,0 +1,307 @@
+---
+---
+
+<script>
+  type MetricPayload = Record<string, unknown>;
+
+  declare global {
+    interface Window {
+      __zdocEmit?: (payload: MetricPayload) => void;
+    }
+  }
+
+  const ENDPOINT = "/api/e";
+  const REF_STORAGE_KEY = "zdoc_sponsor_ref";
+  const EXT_STORAGE_KEY = "zdoc_ext_src";
+  const ATTRIBUTION_TTL_MS = 30 * 60 * 1000;
+  const SUPPORTED_LOCALES = new Set(["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"]);
+
+  const pendingQueue: MetricPayload[] = [];
+  let flushTimer: number | null = null;
+
+  function sendNow(payload: MetricPayload): void {
+    try {
+      const body = JSON.stringify(payload);
+      if (navigator.sendBeacon) {
+        const blob = new Blob([body], { type: "text/plain;charset=UTF-8" });
+        if (navigator.sendBeacon(ENDPOINT, blob)) return;
+      }
+      fetch(ENDPOINT, {
+        method: "POST",
+        body,
+        keepalive: true,
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+      }).catch(() => {});
+    } catch {
+      // Never impact page UX
+    }
+  }
+
+  function flushQueue(): void {
+    if (flushTimer !== null) {
+      window.clearTimeout(flushTimer);
+      flushTimer = null;
+    }
+    if (pendingQueue.length === 0) return;
+    const batch = pendingQueue.splice(0, 8);
+    sendNow(batch.length === 1 ? batch[0] : { batch });
+    if (pendingQueue.length > 0) {
+      flushQueue();
+    }
+  }
+
+  function emitQueued(payload: MetricPayload): void {
+    pendingQueue.push(payload);
+    if (pendingQueue.length >= 8) {
+      flushQueue();
+      return;
+    }
+    if (flushTimer === null) {
+      flushTimer = window.setTimeout(flushQueue, 80);
+    }
+  }
+
+  function emit(payload: MetricPayload): void {
+    sendNow(payload);
+  }
+
+  window.addEventListener("pagehide", flushQueue);
+  window.__zdocEmit = emit;
+
+  function isSelfHost(host: string): boolean {
+    const h = host.toLowerCase();
+    return h === "zdoc.app" || h.endsWith(".zdoc.app") || h === "localhost" || h === "127.0.0.1";
+  }
+
+  function extractExternalHost(rawRef: string): string | null {
+    if (!rawRef) return null;
+    try {
+      const parsed = new URL(rawRef);
+      const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+      if (!host || isSelfHost(host)) return null;
+      return host;
+    } catch {
+      return null;
+    }
+  }
+
+  function detectEntryType(pathname: string): { locale: string; entry: string } | null {
+    const segs = pathname.split("/").filter(Boolean);
+    const first = (segs[0] || "").toLowerCase();
+    if (!SUPPORTED_LOCALES.has(first)) return null;
+    if (segs.length === 1) return { locale: first, entry: "home" };
+    const second = segs[1].toLowerCase();
+    if (segs.length === 2) {
+      if (second === "trending") return { locale: first, entry: "trending" };
+      if (second === "advertise") return { locale: first, entry: "advertise" };
+      if (second === "add") return { locale: first, entry: "add" };
+      return { locale: first, entry: "other" };
+    }
+    if (segs.length === 3) {
+      return { locale: first, entry: "repo" };
+    }
+    return { locale: first, entry: "other" };
+  }
+
+  function readSessionJson<T>(key: string): T | null {
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as { ts?: number } & T;
+      if (!parsed || typeof parsed.ts !== "number" || Date.now() - parsed.ts > ATTRIBUTION_TTL_MS) {
+        sessionStorage.removeItem(key);
+        return null;
+      }
+      return parsed;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeSessionJson(key: string, data: Record<string, unknown>): void {
+    try {
+      sessionStorage.setItem(key, JSON.stringify({ ...data, ts: Date.now() }));
+    } catch {
+      // Ignore storage quota/privacy mode errors
+    }
+  }
+
+  function initAcquisitionTracking(): void {
+    const route = detectEntryType(window.location.pathname);
+    if (!route) return;
+
+    const params = new URLSearchParams(window.location.search);
+    const utmSource = (params.get("utm_source") || "").trim();
+    const utmMedium = (params.get("utm_medium") || "").trim();
+    const utmCampaign = (params.get("utm_campaign") || "").trim();
+    const extHost = extractExternalHost(document.referrer);
+
+    const src = utmSource || extHost || "";
+    if (!src) return;
+
+    const med = utmMedium || (utmSource ? "none" : "referral");
+    const cmp = utmCampaign || "none";
+
+    writeSessionJson(EXT_STORAGE_KEY, { src });
+    emitQueued({
+      t: "acq",
+      entry: route.entry,
+      locale: route.locale,
+      src,
+      med,
+      cmp,
+    });
+  }
+
+  function initSlotTracking(): void {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-z-slot]"));
+    if (elements.length === 0) return;
+
+    const isDesktop = window.innerWidth >= 1024;
+    const seenImpressions = new Set<HTMLElement>();
+    const activeTimers = new Map<HTMLElement, number>();
+    const currentlyIntersecting = new Set<HTMLElement>();
+
+    const readMeta = (el: HTMLElement) => {
+      const slot = el.getAttribute("data-z-slot") || "";
+      const item = el.getAttribute("data-z-item") || "";
+      const kind = el.getAttribute("data-z-kind") || "";
+      const repo = el.getAttribute("data-z-repo") || "";
+      const locale = el.getAttribute("data-z-locale") || "";
+      if (!slot || !item || !kind || !repo || !locale) return null;
+      return { slot, item, kind, repo, locale };
+    };
+
+    const scheduleImpression = (el: HTMLElement) => {
+      if (seenImpressions.has(el) || activeTimers.has(el)) return;
+      if (document.visibilityState !== "visible") return;
+      const rect = el.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const meta = readMeta(el);
+      if (!meta) return;
+
+      const timerId = window.setTimeout(() => {
+        activeTimers.delete(el);
+        if (seenImpressions.has(el) || document.visibilityState !== "visible" || !currentlyIntersecting.has(el)) {
+          return;
+        }
+        const latestRect = el.getBoundingClientRect();
+        if (latestRect.width <= 0 || latestRect.height <= 0) return;
+        seenImpressions.add(el);
+        observer?.unobserve(el);
+        emitQueued({ t: "slot", a: "imp", ...meta });
+      }, 1000);
+
+      activeTimers.set(el, timerId);
+    };
+
+    const cancelImpression = (el: HTMLElement) => {
+      const timerId = activeTimers.get(el);
+      if (timerId !== undefined) {
+        window.clearTimeout(timerId);
+        activeTimers.delete(el);
+      }
+    };
+
+    const observer =
+      typeof IntersectionObserver !== "undefined"
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                const el = entry.target as HTMLElement;
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.5) {
+                  currentlyIntersecting.add(el);
+                  scheduleImpression(el);
+                } else {
+                  currentlyIntersecting.delete(el);
+                  cancelImpression(el);
+                }
+              }
+            },
+            { threshold: [0.5] },
+          )
+        : null;
+
+    for (const el of elements) {
+      const meta = readMeta(el);
+      if (!meta) continue;
+
+      if (isDesktop) {
+        emitQueued({ t: "slot", a: "eligible", ...meta });
+      }
+
+      observer?.observe(el);
+
+      const handleClick = () => {
+        emit({ t: "slot", a: "click", ...meta });
+        if (meta.kind === "cta_empty" || meta.kind === "cta_header") {
+          writeSessionJson(REF_STORAGE_KEY, {
+            ref_repo: meta.repo,
+            ref_variant: meta.kind,
+          });
+        }
+      };
+
+      el.addEventListener("click", handleClick);
+      el.addEventListener("auxclick", (event) => {
+        if ((event as MouseEvent).button === 1) {
+          handleClick();
+        }
+      });
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        for (const el of currentlyIntersecting) {
+          scheduleImpression(el);
+        }
+      } else {
+        for (const el of Array.from(activeTimers.keys())) {
+          cancelImpression(el);
+        }
+      }
+    });
+  }
+
+  function initAdvertiseFunnel(): void {
+    const root = document.querySelector<HTMLElement>("[data-advertise-page]");
+    if (!root) return;
+    const locale = (root.getAttribute("data-locale") || "").trim().toLowerCase();
+    if (!SUPPORTED_LOCALES.has(locale)) return;
+
+    const sponsorRef = readSessionJson<{ ref_repo?: string; ref_variant?: string }>(REF_STORAGE_KEY);
+    const extRef = readSessionJson<{ src?: string }>(EXT_STORAGE_KEY);
+    const directExtHost = extractExternalHost(document.referrer);
+
+    const attribution: Record<string, string> = {};
+    if (sponsorRef?.ref_repo) {
+      attribution.ref_repo = sponsorRef.ref_repo;
+      if (sponsorRef.ref_variant) attribution.ref_variant = sponsorRef.ref_variant;
+    } else if (extRef?.src) {
+      attribution.ref_src = extRef.src;
+    } else if (directExtHost) {
+      attribution.ref_src = directExtHost;
+    }
+
+    emitQueued({ t: "fn", ev: "advertise_view", locale, ...attribution });
+
+    const copyBtn = root.querySelector<HTMLElement>("[data-copy-email]");
+    copyBtn?.addEventListener("click", () => {
+      emit({ t: "fn", ev: "advertise_copy_email", locale, ...attribution });
+    });
+
+    const mailtoLink = root.querySelector<HTMLElement>("[data-mailto-link]");
+    const handleMailto = () => {
+      emit({ t: "fn", ev: "advertise_mailto_click", locale, ...attribution });
+    };
+    mailtoLink?.addEventListener("click", handleMailto);
+    mailtoLink?.addEventListener("auxclick", (event) => {
+      if ((event as MouseEvent).button === 1) handleMailto();
+    });
+  }
+
+  initAcquisitionTracking();
+  initSlotTracking();
+  initAdvertiseFunnel();
+</script>

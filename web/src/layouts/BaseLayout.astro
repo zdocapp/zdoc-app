@@ -1,4 +1,5 @@
 ---
+import MetricsCollector from "@/components/MetricsCollector.astro";
 import { SUPPORTED_LOCALES, type Locale } from "@/i18n/config";
 import "@/styles/global.css";
 
@@ -12,6 +13,7 @@ interface Props {
   availableAlternateLocales?: Locale[];
   xDefaultLocale?: Locale;
   noindex?: boolean;
+  disableMetrics?: boolean;
   ogType?: "website" | "article";
   modifiedTime?: string;
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
@@ -39,6 +41,7 @@ const {
   availableAlternateLocales = [...SUPPORTED_LOCALES],
   xDefaultLocale,
   noindex = false,
+  disableMetrics = false,
   ogType = "website",
   modifiedTime,
   jsonLd,
@@ -134,5 +137,6 @@ const serializeJsonLd = (schema: Record<string, unknown>) =>
   </head>
   <body class="zdoc-app-body flex min-h-screen flex-col antialiased">
     <slot />
+    {!disableMetrics && <MetricsCollector />}
   </body>
 </html>

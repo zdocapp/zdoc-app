@@ -1,0 +1,1178 @@
+import {
+  BOT_UA_RE,
+  computeVisitorHash,
+  extractClientIp,
+  getAnalyticsSalt,
+  isLocalHostname,
+  isSameOriginAllowed,
+  jsonResponse,
+  utcDateString,
+  type AnalyticsEnv,
+} from "./analytics";
+
+const DEDUP_RETENTION_DAYS = 2;
+const MAX_BODY_BYTES = 4096;
+const MAX_BATCH_EVENTS = 8;
+const MAX_RANGE_DAYS = 180;
+
+const VALID_SLOTS = new Set(["repo_sidebar"]);
+const VALID_AD_KINDS = new Set(["sponsor", "cta_empty", "cta_header"]);
+const VALID_SLOT_ACTIONS = new Set(["eligible", "imp", "click"]);
+const VALID_FUNNEL_EVENTS = new Set([
+  "advertise_view",
+  "advertise_copy_email",
+  "advertise_mailto_click",
+  "missing_lang",
+  "ai_cta_click",
+]);
+const VALID_AI_ACTIONS = new Set(["chatgpt", "copy_md", "download_md"]);
+const VALID_ENTRY_TYPES = new Set(["home", "repo", "trending", "advertise", "add", "other"]);
+const VALID_ITEM_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
+const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+function isAuthorizedMetricsAdmin(request: Request, env: AnalyticsEnv): boolean {
+  const secret = env.METRICS_ADMIN_TOKEN?.trim();
+  if (!secret) return false;
+  const auth = request.headers.get("authorization") || "";
+  if (!auth.startsWith("Bearer ")) return false;
+  const provided = auth.slice(7).trim();
+  return timingSafeEqual(provided, secret);
+}
+
+function normalizeToken(raw: unknown, fallback = "none", maxLen = 48): string {
+  if (typeof raw !== "string") return fallback;
+  let value = raw.trim().toLowerCase();
+  if (!value) return fallback;
+  if (value.startsWith("www.")) {
+    value = value.slice(4);
+  }
+  value = value.replace(/[^a-z0-9._:/-]/g, "");
+  if (!value) return fallback;
+  return value.length > maxLen ? value.slice(0, maxLen) : value;
+}
+
+function isSelfSource(source: string): boolean {
+  return (
+    source === "zdoc.app" ||
+    source.endsWith(".zdoc.app") ||
+    source === "localhost" ||
+    source.startsWith("localhost:") ||
+    source === "127.0.0.1" ||
+    source.startsWith("127.0.0.1:")
+  );
+}
+
+function safeRate(numerator: number, denominator: number): number | null {
+  if (!denominator || denominator <= 0) return null;
+  return Math.round((numerator / denominator) * 10000) / 10000;
+}
+
+function maybePruneEventDedup(db: D1Database, ctx: ExecutionContext): void {
+  if (Math.random() < 0.02) {
+    const pruneBefore = utcDateString(-DEDUP_RETENTION_DAYS);
+    ctx.waitUntil(
+      db
+        .prepare("DELETE FROM event_dedup WHERE date < ?")
+        .bind(pruneBefore)
+        .run()
+        .catch(() => {}),
+    );
+  }
+}
+
+async function claimDailyDedup(
+  db: D1Database,
+  date: string,
+  dedupKey: string,
+  visitorHash: string,
+): Promise<boolean> {
+  const res = await db
+    .prepare("INSERT OR IGNORE INTO event_dedup (date, dedup_key, visitor_hash) VALUES (?, ?, ?)")
+    .bind(date, dedupKey, visitorHash)
+    .run();
+  return (res.meta?.changes ?? 0) > 0;
+}
+
+export async function recordServerFunnelEvent(
+  request: Request,
+  url: URL,
+  env: AnalyticsEnv,
+  eventName: "add_repo_submit" | "add_repo_accepted",
+  locale: string,
+  targetKey: string,
+): Promise<void> {
+  if (!env.DB) return;
+  const ua = request.headers.get("user-agent") || "";
+  const isBot = !isLocalHostname(url.hostname) && (!ua || BOT_UA_RE.test(ua));
+  if (isBot) return;
+
+  try {
+    const today = utcDateString(0);
+    const ip = extractClientIp(request);
+    const visitorHash = await computeVisitorHash(ip, ua, today, getAnalyticsSalt(env));
+    const safeLocale = locale || "unknown";
+    const safeKey = normalizeToken(targetKey, "unknown", 64);
+    const isNew = await claimDailyDedup(env.DB, today, `fn|${eventName}|${safeLocale}|${safeKey}`, visitorHash);
+
+    await env.DB.prepare(
+      `INSERT INTO daily_funnel_stats (date, event_name, locale, target_key, count, unique_count)
+       VALUES (?, ?, ?, ?, 1, ?)
+       ON CONFLICT(date, event_name, locale, target_key)
+       DO UPDATE SET count = count + 1, unique_count = unique_count + excluded.unique_count`,
+    )
+      .bind(today, eventName, safeLocale, safeKey, isNew ? 1 : 0)
+      .run();
+  } catch (err) {
+    console.error("[metrics] recordServerFunnelEvent error:", err);
+  }
+}
+
+async function processSingleEvent(
+  body: Record<string, unknown>,
+  db: D1Database,
+  today: string,
+  visitorHash: string,
+  supportedLocales: Set<string>,
+  resolveCanonicalRepo: (slug: string) => Promise<string | null>,
+): Promise<boolean> {
+  const type = typeof body.t === "string" ? body.t : "";
+
+  if (type === "slot") {
+    const action = typeof body.a === "string" ? body.a : "";
+    const slot = typeof body.slot === "string" ? body.slot : "";
+    const itemId = typeof body.item === "string" ? body.item.trim() : "";
+    const kind = typeof body.kind === "string" ? body.kind : "";
+    const rawRepo = typeof body.repo === "string" ? body.repo.trim() : "";
+    const locale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "";
+
+    if (
+      !VALID_SLOT_ACTIONS.has(action) ||
+      !VALID_SLOTS.has(slot) ||
+      !VALID_AD_KINDS.has(kind) ||
+      !VALID_ITEM_ID_RE.test(itemId) ||
+      !supportedLocales.has(locale) ||
+      !rawRepo
+    ) {
+      return false;
+    }
+
+    const canonicalRepo = await resolveCanonicalRepo(rawRepo);
+    if (!canonicalRepo) return false;
+
+    let eligibleInc = 0;
+    let impInc = 0;
+    let uniqImpInc = 0;
+    let clickInc = 0;
+    let uniqClickInc = 0;
+
+    if (action === "eligible") {
+      eligibleInc = 1;
+    } else if (action === "imp") {
+      impInc = 1;
+      const isNew = await claimDailyDedup(
+        db,
+        today,
+        `ad:i|${slot}|${itemId}|${kind}|${canonicalRepo}|${locale}`,
+        visitorHash,
+      );
+      uniqImpInc = isNew ? 1 : 0;
+    } else if (action === "click") {
+      clickInc = 1;
+      const isNew = await claimDailyDedup(
+        db,
+        today,
+        `ad:c|${slot}|${itemId}|${kind}|${canonicalRepo}|${locale}`,
+        visitorHash,
+      );
+      uniqClickInc = isNew ? 1 : 0;
+    }
+
+    await db
+      .prepare(
+        `INSERT INTO daily_ad_stats
+           (date, slot, item_id, kind, repo_slug, locale, eligible_views, impressions, unique_impressions, clicks, unique_clicks)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+         ON CONFLICT(date, slot, item_id, kind, repo_slug, locale)
+         DO UPDATE SET
+           eligible_views = eligible_views + excluded.eligible_views,
+           impressions = impressions + excluded.impressions,
+           unique_impressions = unique_impressions + excluded.unique_impressions,
+           clicks = clicks + excluded.clicks,
+           unique_clicks = unique_clicks + excluded.unique_clicks`,
+      )
+      .bind(
+        today,
+        slot,
+        itemId,
+        kind,
+        canonicalRepo,
+        locale,
+        eligibleInc,
+        impInc,
+        uniqImpInc,
+        clickInc,
+        uniqClickInc,
+      )
+      .run();
+
+    return true;
+  }
+
+  if (type === "fn") {
+    const eventName = typeof body.ev === "string" ? body.ev : "";
+    const locale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "";
+
+    if (!VALID_FUNNEL_EVENTS.has(eventName) || !supportedLocales.has(locale)) {
+      return false;
+    }
+
+    let targetKey = "direct";
+    if (eventName === "missing_lang") {
+      const rawRepo = typeof body.repo === "string" ? body.repo.trim() : "";
+      const requestedLang = typeof body.req_lang === "string" ? body.req_lang.trim().toLowerCase() : "";
+      const canonicalRepo = rawRepo ? await resolveCanonicalRepo(rawRepo) : null;
+      if (!canonicalRepo || !supportedLocales.has(requestedLang)) {
+        return false;
+      }
+      targetKey = `${canonicalRepo}|${requestedLang}`;
+    } else if (eventName === "ai_cta_click") {
+      const action = typeof body.key === "string" ? body.key.trim().toLowerCase() : "";
+      if (!VALID_AI_ACTIONS.has(action)) {
+        return false;
+      }
+      targetKey = action;
+    } else {
+      // advertise_view / advertise_copy_email / advertise_mailto_click
+      const rawRepo = typeof body.ref_repo === "string" ? body.ref_repo.trim() : "";
+      const rawVariant = typeof body.ref_variant === "string" ? body.ref_variant.trim().toLowerCase() : "";
+      const rawSource = typeof body.ref_src === "string" ? body.ref_src.trim() : "";
+
+      if (rawRepo) {
+        const canonicalRepo = await resolveCanonicalRepo(rawRepo);
+        if (canonicalRepo) {
+          const safeVariant = rawVariant === "cta_header" || rawVariant === "cta_empty" ? rawVariant : "repo";
+          targetKey = `repo:${canonicalRepo}|${safeVariant}`;
+        }
+      } else if (rawSource) {
+        const normSrc = normalizeToken(rawSource, "", 48);
+        if (normSrc && !isSelfSource(normSrc)) {
+          targetKey = `ext:${normSrc}`;
+        }
+      }
+    }
+
+    const isNew = await claimDailyDedup(db, today, `fn|${eventName}|${locale}|${targetKey}`, visitorHash);
+
+    await db
+      .prepare(
+        `INSERT INTO daily_funnel_stats (date, event_name, locale, target_key, count, unique_count)
+         VALUES (?, ?, ?, ?, 1, ?)
+         ON CONFLICT(date, event_name, locale, target_key)
+         DO UPDATE SET count = count + 1, unique_count = unique_count + excluded.unique_count`,
+      )
+      .bind(today, eventName, locale, targetKey, isNew ? 1 : 0)
+      .run();
+
+    return true;
+  }
+
+  if (type === "acq") {
+    const entryType = typeof body.entry === "string" ? body.entry.trim().toLowerCase() : "";
+    const locale = typeof body.locale === "string" ? body.locale.trim().toLowerCase() : "";
+    const source = normalizeToken(body.src, "", 48);
+    const medium = normalizeToken(body.med, "none", 48);
+    const campaign = normalizeToken(body.cmp, "none", 48);
+
+    if (!VALID_ENTRY_TYPES.has(entryType) || !supportedLocales.has(locale) || !source || isSelfSource(source)) {
+      return false;
+    }
+
+    const isNew = await claimDailyDedup(
+      db,
+      today,
+      `acq|${source}|${medium}|${campaign}|${entryType}|${locale}`,
+      visitorHash,
+    );
+
+    await db
+      .prepare(
+        `INSERT INTO daily_acquisition_stats (date, source, medium, campaign, entry_type, locale, sessions, views)
+         VALUES (?, ?, ?, ?, ?, ?, ?, 1)
+         ON CONFLICT(date, source, medium, campaign, entry_type, locale)
+         DO UPDATE SET sessions = sessions + excluded.sessions, views = views + 1`,
+      )
+      .bind(today, source, medium, campaign, entryType, locale, isNew ? 1 : 0)
+      .run();
+
+    return true;
+  }
+
+  return false;
+}
+
+export async function handleEventRequest(
+  request: Request,
+  url: URL,
+  env: AnalyticsEnv,
+  ctx: ExecutionContext,
+  supportedLocales: Set<string>,
+  resolveCanonicalRepo: (slug: string) => Promise<string | null>,
+): Promise<Response> {
+  if (request.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!env.DB) {
+    return new Response(null, { status: 204 });
+  }
+  if (!isSameOriginAllowed(request, url)) {
+    return jsonResponse({ error: "Forbidden origin" }, 403);
+  }
+
+  let rawText: string;
+  try {
+    rawText = await request.text();
+  } catch {
+    return jsonResponse({ error: "Invalid body" }, 400);
+  }
+  if (!rawText || rawText.length > MAX_BODY_BYTES) {
+    return jsonResponse({ error: "Invalid payload size" }, 400);
+  }
+
+  let events: Array<Record<string, unknown>> = [];
+  try {
+    const parsed = JSON.parse(rawText) as unknown;
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return jsonResponse({ error: "Invalid JSON object" }, 400);
+    }
+    const obj = parsed as Record<string, unknown>;
+    if (Array.isArray(obj.batch)) {
+      if (obj.batch.length === 0 || obj.batch.length > MAX_BATCH_EVENTS) {
+        return jsonResponse({ error: "Invalid batch size" }, 400);
+      }
+      for (const item of obj.batch) {
+        if (item && typeof item === "object" && !Array.isArray(item)) {
+          events.push(item as Record<string, unknown>);
+        }
+      }
+    } else {
+      events = [obj];
+    }
+  } catch {
+    return jsonResponse({ error: "Invalid JSON" }, 400);
+  }
+
+  if (events.length === 0) {
+    return jsonResponse({ error: "Empty event payload" }, 400);
+  }
+
+  const ua = request.headers.get("user-agent") || "";
+  const isBot = !isLocalHostname(url.hostname) && (!ua || BOT_UA_RE.test(ua));
+  if (isBot) {
+    return new Response(null, { status: 204 });
+  }
+
+  const today = utcDateString(0);
+  const ip = extractClientIp(request);
+  const visitorHash = await computeVisitorHash(ip, ua, today, getAnalyticsSalt(env));
+
+  try {
+    let accepted = 0;
+    for (const ev of events) {
+      const ok = await processSingleEvent(ev, env.DB, today, visitorHash, supportedLocales, resolveCanonicalRepo);
+      if (ok) accepted++;
+    }
+    if (accepted === 0) {
+      return jsonResponse({ error: "No valid events" }, 400);
+    }
+    maybePruneEventDedup(env.DB, ctx);
+    return new Response(null, { status: 204 });
+  } catch (err) {
+    console.error("[api/e] D1 error:", err);
+    return new Response(null, { status: 204 });
+  }
+}
+
+function enumerateDateRange(start: string, end: string): string[] {
+  const dates: string[] = [];
+  const startMs = Date.parse(`${start}T00:00:00Z`);
+  const endMs = Date.parse(`${end}T00:00:00Z`);
+  if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || startMs > endMs) {
+    return dates;
+  }
+  for (let ms = startMs; ms <= endMs; ms += 86_400_000) {
+    dates.push(new Date(ms).toISOString().slice(0, 10));
+    if (dates.length >= MAX_RANGE_DAYS) break;
+  }
+  return dates;
+}
+
+function resolveDateRange(url: URL): { start: string; end: string; dates: string[] } {
+  const rawStart = url.searchParams.get("start")?.trim() || "";
+  const rawEnd = url.searchParams.get("end")?.trim() || "";
+
+  if (DATE_RE.test(rawStart) && DATE_RE.test(rawEnd)) {
+    const startMs = Date.parse(`${rawStart}T00:00:00Z`);
+    const endMs = Date.parse(`${rawEnd}T00:00:00Z`);
+    if (Number.isFinite(startMs) && Number.isFinite(endMs) && startMs <= endMs) {
+      const spanDays = Math.floor((endMs - startMs) / 86_400_000) + 1;
+      const clampedStart =
+        spanDays > MAX_RANGE_DAYS
+          ? new Date(endMs - (MAX_RANGE_DAYS - 1) * 86_400_000).toISOString().slice(0, 10)
+          : rawStart;
+      const dates = enumerateDateRange(clampedStart, rawEnd);
+      if (dates.length > 0) {
+        return { start: clampedStart, end: rawEnd, dates };
+      }
+    }
+  }
+
+  const rawDays = Number.parseInt(url.searchParams.get("days") || "30", 10);
+  const days = Number.isFinite(rawDays) ? Math.min(Math.max(rawDays, 1), MAX_RANGE_DAYS) : 30;
+  const end = utcDateString(0);
+  const start = utcDateString(-(days - 1));
+  return { start, end, dates: enumerateDateRange(start, end) };
+}
+
+interface CoverageRow {
+  min_date: string | null;
+}
+
+interface DailyTrafficRow {
+  date: string;
+  uv: number;
+  pv: number;
+  desktop_uv: number;
+  desktop_pv: number;
+}
+
+interface TrafficLocaleRow {
+  locale: string;
+  uv: number;
+  pv: number;
+  desktop_uv: number;
+  desktop_pv: number;
+}
+
+interface TrafficRepoRow {
+  repo_slug: string;
+  uv: number;
+  pv: number;
+  desktop_uv: number;
+  desktop_pv: number;
+}
+
+interface AdDailyRow {
+  date: string;
+  kind: string;
+  eligible_views: number;
+  impressions: number;
+  unique_impressions: number;
+  clicks: number;
+  unique_clicks: number;
+}
+
+interface AdItemRow {
+  item_id: string;
+  kind: string;
+  slot: string;
+  eligible_views: number;
+  impressions: number;
+  unique_impressions: number;
+  clicks: number;
+  unique_clicks: number;
+}
+
+interface AdLocaleRow {
+  locale: string;
+  kind: string;
+  eligible_views: number;
+  impressions: number;
+  unique_impressions: number;
+  clicks: number;
+  unique_clicks: number;
+}
+
+interface AdRepoRow {
+  repo_slug: string;
+  locale: string;
+  item_id: string;
+  kind: string;
+  eligible_views: number;
+  impressions: number;
+  unique_impressions: number;
+  clicks: number;
+  unique_clicks: number;
+}
+
+interface FunnelDailyRow {
+  date: string;
+  event_name: string;
+  count: number;
+  unique_count: number;
+}
+
+interface FunnelDetailRow {
+  event_name: string;
+  locale: string;
+  target_key: string;
+  count: number;
+  unique_count: number;
+}
+
+interface AcqDailyRow {
+  date: string;
+  sessions: number;
+  views: number;
+}
+
+interface AcqChannelRow {
+  source: string;
+  medium: string;
+  campaign: string;
+  sessions: number;
+  views: number;
+}
+
+interface AcqEntryRow {
+  entry_type: string;
+  sessions: number;
+  views: number;
+}
+
+export async function handleInternalMetricsRequest(
+  request: Request,
+  url: URL,
+  env: AnalyticsEnv,
+  supportedLocales: Set<string>,
+): Promise<Response> {
+  if (request.method !== "GET") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!isAuthorizedMetricsAdmin(request, env)) {
+    return jsonResponse({ error: "Unauthorized" }, 401);
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Database not configured" }, 503);
+  }
+
+  const { start, end, dates } = resolveDateRange(url);
+  const rawLocale = url.searchParams.get("locale")?.trim().toLowerCase() || "";
+  const localeFilter = rawLocale && supportedLocales.has(rawLocale) ? rawLocale : null;
+  const rawItem = url.searchParams.get("item_id")?.trim() || "";
+  const itemFilter = rawItem && VALID_ITEM_ID_RE.test(rawItem) ? rawItem : null;
+
+  const localeWhere = localeFilter ? " AND locale = ?" : "";
+  const localeParams = localeFilter ? [localeFilter] : [];
+  const itemWhere = itemFilter ? " AND item_id = ?" : "";
+  const itemParams = itemFilter ? [itemFilter] : [];
+
+  try {
+    const [
+      desktopCovRes,
+      adCovRes,
+      funnelCovRes,
+      acqCovRes,
+      trafficDailyRes,
+      trafficLocaleRes,
+      trafficTopReposRes,
+      adDailyRes,
+      ctaDailyRes,
+      adByItemRes,
+      adByLocaleRes,
+      adTopReposRes,
+      adAllItemsRes,
+      funnelDailyRes,
+      funnelDetailRes,
+      missingLangDetailRes,
+      acqDailyRes,
+      acqByChannelRes,
+      acqByEntryRes,
+    ] = await env.DB.batch([
+      env.DB.prepare("SELECT MIN(date) AS min_date FROM daily_stats WHERE desktop_pv > 0"),
+      env.DB.prepare("SELECT MIN(date) AS min_date FROM daily_ad_stats"),
+      env.DB.prepare("SELECT MIN(date) AS min_date FROM daily_funnel_stats"),
+      env.DB.prepare("SELECT MIN(date) AS min_date FROM daily_acquisition_stats"),
+
+      env.DB.prepare(
+        `SELECT date, SUM(uv) AS uv, SUM(pv) AS pv, SUM(desktop_uv) AS desktop_uv, SUM(desktop_pv) AS desktop_pv
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY date
+         ORDER BY date ASC`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT locale, SUM(uv) AS uv, SUM(pv) AS pv, SUM(desktop_uv) AS desktop_uv, SUM(desktop_pv) AS desktop_pv
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY locale
+         ORDER BY pv DESC`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT repo_slug, SUM(uv) AS uv, SUM(pv) AS pv, SUM(desktop_uv) AS desktop_uv, SUM(desktop_pv) AS desktop_pv
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY repo_slug
+         ORDER BY pv DESC
+         LIMIT 100`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT date, kind,
+           SUM(eligible_views) AS eligible_views,
+           SUM(impressions) AS impressions,
+           SUM(unique_impressions) AS unique_impressions,
+           SUM(clicks) AS clicks,
+           SUM(unique_clicks) AS unique_clicks
+         FROM daily_ad_stats
+         WHERE date >= ? AND date <= ? AND kind = 'sponsor'${localeWhere}${itemWhere}
+         GROUP BY date, kind
+         ORDER BY date ASC`,
+      ).bind(start, end, ...localeParams, ...itemParams),
+
+      env.DB.prepare(
+        `SELECT date, kind,
+           SUM(eligible_views) AS eligible_views,
+           SUM(impressions) AS impressions,
+           SUM(unique_impressions) AS unique_impressions,
+           SUM(clicks) AS clicks,
+           SUM(unique_clicks) AS unique_clicks
+         FROM daily_ad_stats
+         WHERE date >= ? AND date <= ? AND kind IN ('cta_empty', 'cta_header')${localeWhere}
+         GROUP BY date, kind
+         ORDER BY date ASC`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT item_id, kind, slot,
+           SUM(eligible_views) AS eligible_views,
+           SUM(impressions) AS impressions,
+           SUM(unique_impressions) AS unique_impressions,
+           SUM(clicks) AS clicks,
+           SUM(unique_clicks) AS unique_clicks
+         FROM daily_ad_stats
+         WHERE date >= ? AND date <= ?${localeWhere}${itemWhere}
+         GROUP BY item_id, kind, slot
+         ORDER BY impressions DESC, eligible_views DESC`,
+      ).bind(start, end, ...localeParams, ...itemParams),
+
+      env.DB.prepare(
+        `SELECT locale, kind,
+           SUM(eligible_views) AS eligible_views,
+           SUM(impressions) AS impressions,
+           SUM(unique_impressions) AS unique_impressions,
+           SUM(clicks) AS clicks,
+           SUM(unique_clicks) AS unique_clicks
+         FROM daily_ad_stats
+         WHERE date >= ? AND date <= ?${localeWhere}${itemWhere}
+         GROUP BY locale, kind
+         ORDER BY impressions DESC, eligible_views DESC`,
+      ).bind(start, end, ...localeParams, ...itemParams),
+
+      env.DB.prepare(
+        `SELECT repo_slug, locale, item_id, kind,
+           SUM(eligible_views) AS eligible_views,
+           SUM(impressions) AS impressions,
+           SUM(unique_impressions) AS unique_impressions,
+           SUM(clicks) AS clicks,
+           SUM(unique_clicks) AS unique_clicks
+         FROM daily_ad_stats
+         WHERE date >= ? AND date <= ?${localeWhere}${itemWhere}
+         GROUP BY repo_slug, locale, item_id, kind
+         ORDER BY clicks DESC, impressions DESC, eligible_views DESC
+         LIMIT 100`,
+      ).bind(start, end, ...localeParams, ...itemParams),
+
+      env.DB.prepare("SELECT DISTINCT item_id, kind FROM daily_ad_stats ORDER BY kind ASC, item_id ASC"),
+
+      env.DB.prepare(
+        `SELECT date, event_name, SUM(count) AS count, SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY date, event_name
+         ORDER BY date ASC`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT event_name, locale, target_key, SUM(count) AS count, SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ? AND event_name != 'missing_lang'${localeWhere}
+         GROUP BY event_name, locale, target_key
+         ORDER BY count DESC
+         LIMIT 200`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT event_name, locale, target_key, SUM(count) AS count, SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ? AND event_name = 'missing_lang'${localeWhere}
+         GROUP BY event_name, locale, target_key
+         ORDER BY count DESC
+         LIMIT 50`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT date, SUM(sessions) AS sessions, SUM(views) AS views
+         FROM daily_acquisition_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY date
+         ORDER BY date ASC`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT source, medium, campaign, SUM(sessions) AS sessions, SUM(views) AS views
+         FROM daily_acquisition_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY source, medium, campaign
+         ORDER BY sessions DESC, views DESC
+         LIMIT 100`,
+      ).bind(start, end, ...localeParams),
+
+      env.DB.prepare(
+        `SELECT entry_type, SUM(sessions) AS sessions, SUM(views) AS views
+         FROM daily_acquisition_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY entry_type
+         ORDER BY sessions DESC`,
+      ).bind(start, end, ...localeParams),
+    ]);
+
+    const coverageSince = {
+      desktop: (desktopCovRes.results?.[0] as CoverageRow | undefined)?.min_date || null,
+      ad: (adCovRes.results?.[0] as CoverageRow | undefined)?.min_date || null,
+      funnel: (funnelCovRes.results?.[0] as CoverageRow | undefined)?.min_date || null,
+      acquisition: (acqCovRes.results?.[0] as CoverageRow | undefined)?.min_date || null,
+    };
+
+    const seriesMap = new Map<
+      string,
+      {
+        date: string;
+        repo_uv: number;
+        repo_pv: number;
+        desktop_uv: number;
+        desktop_pv: number;
+        sponsor_eligible: number;
+        sponsor_impressions: number;
+        sponsor_unique_impressions: number;
+        sponsor_clicks: number;
+        sponsor_unique_clicks: number;
+        cta_eligible: number;
+        cta_impressions: number;
+        cta_clicks: number;
+        advertise_views: number;
+        advertise_copy_email: number;
+        advertise_mailto_click: number;
+        external_sessions: number;
+        external_views: number;
+      }
+    >();
+
+    for (const d of dates) {
+      seriesMap.set(d, {
+        date: d,
+        repo_uv: 0,
+        repo_pv: 0,
+        desktop_uv: 0,
+        desktop_pv: 0,
+        sponsor_eligible: 0,
+        sponsor_impressions: 0,
+        sponsor_unique_impressions: 0,
+        sponsor_clicks: 0,
+        sponsor_unique_clicks: 0,
+        cta_eligible: 0,
+        cta_impressions: 0,
+        cta_clicks: 0,
+        advertise_views: 0,
+        advertise_copy_email: 0,
+        advertise_mailto_click: 0,
+        external_sessions: 0,
+        external_views: 0,
+      });
+    }
+
+    let totalUv = 0;
+    let totalPv = 0;
+    let totalDesktopUv = 0;
+    let totalDesktopPv = 0;
+    let desktopTrackedUv = 0;
+    let desktopTrackedPv = 0;
+
+    for (const row of (trafficDailyRes.results || []) as DailyTrafficRow[]) {
+      const uv = Number(row.uv) || 0;
+      const pv = Number(row.pv) || 0;
+      const dUv = Number(row.desktop_uv) || 0;
+      const dPv = Number(row.desktop_pv) || 0;
+      totalUv += uv;
+      totalPv += pv;
+      totalDesktopUv += dUv;
+      totalDesktopPv += dPv;
+      if (dPv > 0) {
+        desktopTrackedUv += uv;
+        desktopTrackedPv += pv;
+      }
+      const bucket = seriesMap.get(row.date);
+      if (bucket) {
+        bucket.repo_uv = uv;
+        bucket.repo_pv = pv;
+        bucket.desktop_uv = dUv;
+        bucket.desktop_pv = dPv;
+      }
+    }
+
+    const sponsorTotals = {
+      eligible_views: 0,
+      impressions: 0,
+      unique_impressions: 0,
+      clicks: 0,
+      unique_clicks: 0,
+    };
+    const ctaTotals = {
+      eligible_views: 0,
+      impressions: 0,
+      unique_impressions: 0,
+      clicks: 0,
+      unique_clicks: 0,
+      by_kind: {
+        cta_empty: { eligible_views: 0, impressions: 0, clicks: 0 },
+        cta_header: { eligible_views: 0, impressions: 0, clicks: 0 },
+      },
+    };
+
+    for (const row of (adDailyRes.results || []) as AdDailyRow[]) {
+      const eligible = Number(row.eligible_views) || 0;
+      const imp = Number(row.impressions) || 0;
+      const uniqImp = Number(row.unique_impressions) || 0;
+      const clk = Number(row.clicks) || 0;
+      const uniqClk = Number(row.unique_clicks) || 0;
+      const bucket = seriesMap.get(row.date);
+
+      sponsorTotals.eligible_views += eligible;
+      sponsorTotals.impressions += imp;
+      sponsorTotals.unique_impressions += uniqImp;
+      sponsorTotals.clicks += clk;
+      sponsorTotals.unique_clicks += uniqClk;
+      if (bucket) {
+        bucket.sponsor_eligible += eligible;
+        bucket.sponsor_impressions += imp;
+        bucket.sponsor_unique_impressions += uniqImp;
+        bucket.sponsor_clicks += clk;
+        bucket.sponsor_unique_clicks += uniqClk;
+      }
+    }
+
+    for (const row of (ctaDailyRes.results || []) as AdDailyRow[]) {
+      const eligible = Number(row.eligible_views) || 0;
+      const imp = Number(row.impressions) || 0;
+      const uniqImp = Number(row.unique_impressions) || 0;
+      const clk = Number(row.clicks) || 0;
+      const uniqClk = Number(row.unique_clicks) || 0;
+      const bucket = seriesMap.get(row.date);
+
+      if (row.kind === "cta_empty" || row.kind === "cta_header") {
+        ctaTotals.eligible_views += eligible;
+        ctaTotals.impressions += imp;
+        ctaTotals.unique_impressions += uniqImp;
+        ctaTotals.clicks += clk;
+        ctaTotals.unique_clicks += uniqClk;
+        ctaTotals.by_kind[row.kind].eligible_views += eligible;
+        ctaTotals.by_kind[row.kind].impressions += imp;
+        ctaTotals.by_kind[row.kind].clicks += clk;
+        if (bucket) {
+          bucket.cta_eligible += eligible;
+          bucket.cta_impressions += imp;
+          bucket.cta_clicks += clk;
+        }
+      }
+    }
+
+    const funnelTotals: Record<string, { count: number; unique_count: number }> = {
+      advertise_view: { count: 0, unique_count: 0 },
+      advertise_copy_email: { count: 0, unique_count: 0 },
+      advertise_mailto_click: { count: 0, unique_count: 0 },
+      missing_lang: { count: 0, unique_count: 0 },
+      add_repo_submit: { count: 0, unique_count: 0 },
+      add_repo_accepted: { count: 0, unique_count: 0 },
+      ai_cta_click: { count: 0, unique_count: 0 },
+    };
+
+    for (const row of (funnelDailyRes.results || []) as FunnelDailyRow[]) {
+      const c = Number(row.count) || 0;
+      const uc = Number(row.unique_count) || 0;
+      if (funnelTotals[row.event_name]) {
+        funnelTotals[row.event_name].count += c;
+        funnelTotals[row.event_name].unique_count += uc;
+      }
+      const bucket = seriesMap.get(row.date);
+      if (bucket) {
+        if (row.event_name === "advertise_view") bucket.advertise_views += c;
+        else if (row.event_name === "advertise_copy_email") bucket.advertise_copy_email += c;
+        else if (row.event_name === "advertise_mailto_click") bucket.advertise_mailto_click += c;
+      }
+    }
+
+    let totalExtSessions = 0;
+    let totalExtViews = 0;
+    for (const row of (acqDailyRes.results || []) as AcqDailyRow[]) {
+      const s = Number(row.sessions) || 0;
+      const v = Number(row.views) || 0;
+      totalExtSessions += s;
+      totalExtViews += v;
+      const bucket = seriesMap.get(row.date);
+      if (bucket) {
+        bucket.external_sessions = s;
+        bucket.external_views = v;
+      }
+    }
+
+    const advertiseSourcesMap = new Map<
+      string,
+      { target_key: string; locale: string; views: number; copy_email: number; mailto_click: number }
+    >();
+    const missingLangList: Array<{
+      repo_slug: string;
+      requested_lang: string;
+      fallback_locale: string;
+      count: number;
+      unique_count: number;
+    }> = [];
+    const aiCtaMap = new Map<string, { action: string; count: number; unique_count: number }>();
+    const addRepoMap = new Map<string, { outcome: string; submits: number; accepted: number }>();
+
+    for (const row of (funnelDetailRes.results || []) as FunnelDetailRow[]) {
+      const count = Number(row.count) || 0;
+      const uniqueCount = Number(row.unique_count) || 0;
+      if (
+        row.event_name === "advertise_view" ||
+        row.event_name === "advertise_copy_email" ||
+        row.event_name === "advertise_mailto_click"
+      ) {
+        const key = `${row.locale}||${row.target_key}`;
+        const prev = advertiseSourcesMap.get(key) || {
+          target_key: row.target_key,
+          locale: row.locale,
+          views: 0,
+          copy_email: 0,
+          mailto_click: 0,
+        };
+        if (row.event_name === "advertise_view") prev.views += count;
+        if (row.event_name === "advertise_copy_email") prev.copy_email += count;
+        if (row.event_name === "advertise_mailto_click") prev.mailto_click += count;
+        advertiseSourcesMap.set(key, prev);
+      } else if (row.event_name === "ai_cta_click") {
+        const prev = aiCtaMap.get(row.target_key) || { action: row.target_key, count: 0, unique_count: 0 };
+        prev.count += count;
+        prev.unique_count += uniqueCount;
+        aiCtaMap.set(row.target_key, prev);
+      } else if (row.event_name === "add_repo_submit" || row.event_name === "add_repo_accepted") {
+        const prev = addRepoMap.get(row.target_key) || { outcome: row.target_key, submits: 0, accepted: 0 };
+        if (row.event_name === "add_repo_submit") prev.submits += count;
+        if (row.event_name === "add_repo_accepted") prev.accepted += count;
+        addRepoMap.set(row.target_key, prev);
+      }
+    }
+
+    for (const row of (missingLangDetailRes.results || []) as FunnelDetailRow[]) {
+      const [repoSlug, reqLang] = row.target_key.split("|");
+      if (repoSlug && reqLang) {
+        missingLangList.push({
+          repo_slug: repoSlug,
+          requested_lang: reqLang,
+          fallback_locale: row.locale,
+          count: Number(row.count) || 0,
+          unique_count: Number(row.unique_count) || 0,
+        });
+      }
+    }
+
+    const advertiseContactIntents =
+      funnelTotals.advertise_copy_email.count + funnelTotals.advertise_mailto_click.count;
+
+    const payload = {
+      meta: {
+        generated_at: new Date().toISOString(),
+        timezone: "UTC",
+        range: { start, end, days: dates.length },
+        filters: { locale: localeFilter, item_id: itemFilter },
+        coverage_since: coverageSince,
+        schema_definitions: {
+          timezone: "All daily buckets use UTC calendar dates (YYYY-MM-DD), aligned with daily_stats.",
+          geo_exclusion:
+            "Country/IP geo dimensions are intentionally omitted because mainland China developer users commonly browse via VPNs; use locale + desktop viewport instead.",
+          desktop_viewport:
+            "window.innerWidth >= 1024px (Tailwind lg breakpoint where the right-hand sponsor sidebar is visible). desktop_pv_share is computed only across days where desktop_pv > 0 to avoid historical zero dilution.",
+          eligible_views:
+            "Desktop (>=1024px) page loads where a given ad or sponsor-CTA slot was actually mounted in DOM.",
+          impressions:
+            "MRC viewable impressions: slot >= 50% visible in viewport for >= 1000ms while document is visible, deduplicated once per page load. Viewability = impressions / eligible_views.",
+          unique_counts:
+            "Daily per-visitor deduplicated counts via salted SHA-256(IP|UA|UTC_date|salt), zero cookies, bot-filtered.",
+          ctr: "clicks / impressions (4-decimal ratio; multiply by 100 for percentage).",
+          external_acquisition:
+            "Captures external referrers (excluding zdoc.app) and UTM-tagged landings only; direct/internal traffic is intentionally excluded to avoid duplicating Cloudflare Web Analytics.",
+        },
+      },
+      summary: {
+        traffic: {
+          repo_uv: totalUv,
+          repo_pv: totalPv,
+          desktop_uv: totalDesktopUv,
+          desktop_pv: totalDesktopPv,
+          desktop_pv_share: safeRate(totalDesktopPv, desktopTrackedPv),
+          desktop_uv_share: safeRate(totalDesktopUv, desktopTrackedUv),
+        },
+        sponsor_ads: {
+          ...sponsorTotals,
+          viewability_rate: safeRate(sponsorTotals.impressions, sponsorTotals.eligible_views),
+          ctr: safeRate(sponsorTotals.clicks, sponsorTotals.impressions),
+          unique_ctr: safeRate(sponsorTotals.unique_clicks, sponsorTotals.unique_impressions),
+        },
+        sponsor_cta: {
+          ...ctaTotals,
+          viewability_rate: safeRate(ctaTotals.impressions, ctaTotals.eligible_views),
+          ctr: safeRate(ctaTotals.clicks, ctaTotals.impressions),
+        },
+        advertise_funnel: {
+          cta_impressions: ctaTotals.impressions,
+          cta_clicks: ctaTotals.clicks,
+          advertise_views: funnelTotals.advertise_view.count,
+          advertise_unique_views: funnelTotals.advertise_view.unique_count,
+          copy_email_clicks: funnelTotals.advertise_copy_email.count,
+          copy_email_unique: funnelTotals.advertise_copy_email.unique_count,
+          mailto_clicks: funnelTotals.advertise_mailto_click.count,
+          mailto_unique: funnelTotals.advertise_mailto_click.unique_count,
+          total_contact_intents: advertiseContactIntents,
+          cta_to_page_rate: safeRate(funnelTotals.advertise_view.count, ctaTotals.clicks),
+          page_to_contact_rate: safeRate(advertiseContactIntents, funnelTotals.advertise_view.count),
+        },
+        acquisition: {
+          external_sessions: totalExtSessions,
+          external_views: totalExtViews,
+        },
+        growth: {
+          missing_lang_hits: funnelTotals.missing_lang.count,
+          missing_lang_unique: funnelTotals.missing_lang.unique_count,
+          add_repo_submits: funnelTotals.add_repo_submit.count,
+          add_repo_accepted: funnelTotals.add_repo_accepted.count,
+          add_repo_accept_rate: safeRate(
+            funnelTotals.add_repo_accepted.count,
+            funnelTotals.add_repo_submit.count,
+          ),
+          ai_cta_clicks: funnelTotals.ai_cta_click.count,
+          ai_cta_unique: funnelTotals.ai_cta_click.unique_count,
+        },
+      },
+      daily_series: Array.from(seriesMap.values()),
+      ads: {
+        available_items: (adAllItemsRes.results || []) as Array<{ item_id: string; kind: string }>,
+        by_item: ((adByItemRes.results || []) as AdItemRow[]).map((r) => {
+          const eligible = Number(r.eligible_views) || 0;
+          const imp = Number(r.impressions) || 0;
+          const uniqImp = Number(r.unique_impressions) || 0;
+          const clk = Number(r.clicks) || 0;
+          const uniqClk = Number(r.unique_clicks) || 0;
+          return {
+            item_id: r.item_id,
+            kind: r.kind,
+            slot: r.slot,
+            eligible_views: eligible,
+            impressions: imp,
+            unique_impressions: uniqImp,
+            clicks: clk,
+            unique_clicks: uniqClk,
+            viewability_rate: safeRate(imp, eligible),
+            ctr: safeRate(clk, imp),
+            unique_ctr: safeRate(uniqClk, uniqImp),
+          };
+        }),
+        by_locale: ((adByLocaleRes.results || []) as AdLocaleRow[]).map((r) => {
+          const eligible = Number(r.eligible_views) || 0;
+          const imp = Number(r.impressions) || 0;
+          const clk = Number(r.clicks) || 0;
+          return {
+            locale: r.locale,
+            kind: r.kind,
+            eligible_views: eligible,
+            impressions: imp,
+            unique_impressions: Number(r.unique_impressions) || 0,
+            clicks: clk,
+            unique_clicks: Number(r.unique_clicks) || 0,
+            viewability_rate: safeRate(imp, eligible),
+            ctr: safeRate(clk, imp),
+          };
+        }),
+        top_repos: ((adTopReposRes.results || []) as AdRepoRow[]).map((r) => {
+          const eligible = Number(r.eligible_views) || 0;
+          const imp = Number(r.impressions) || 0;
+          const clk = Number(r.clicks) || 0;
+          return {
+            repo_slug: r.repo_slug,
+            locale: r.locale,
+            item_id: r.item_id,
+            kind: r.kind,
+            eligible_views: eligible,
+            impressions: imp,
+            unique_impressions: Number(r.unique_impressions) || 0,
+            clicks: clk,
+            unique_clicks: Number(r.unique_clicks) || 0,
+            viewability_rate: safeRate(imp, eligible),
+            ctr: safeRate(clk, imp),
+          };
+        }),
+      },
+      funnel: {
+        advertise_sources: Array.from(advertiseSourcesMap.values()).sort(
+          (a, b) => b.views + b.copy_email + b.mailto_click - (a.views + a.copy_email + a.mailto_click),
+        ),
+        missing_lang_top: missingLangList.sort((a, b) => b.count - a.count).slice(0, 50),
+        ai_cta_breakdown: Array.from(aiCtaMap.values()).sort((a, b) => b.count - a.count),
+        add_repo_outcomes: Array.from(addRepoMap.values()).sort((a, b) => b.submits - a.submits),
+      },
+      acquisition: {
+        by_channel: ((acqByChannelRes.results || []) as AcqChannelRow[]).map((r) => ({
+          source: r.source,
+          medium: r.medium,
+          campaign: r.campaign,
+          sessions: Number(r.sessions) || 0,
+          views: Number(r.views) || 0,
+        })),
+        by_entry_type: ((acqByEntryRes.results || []) as AcqEntryRow[]).map((r) => ({
+          entry_type: r.entry_type,
+          sessions: Number(r.sessions) || 0,
+          views: Number(r.views) || 0,
+        })),
+      },
+      traffic: {
+        by_locale: ((trafficLocaleRes.results || []) as TrafficLocaleRow[]).map((r) => ({
+          locale: r.locale,
+          uv: Number(r.uv) || 0,
+          pv: Number(r.pv) || 0,
+          desktop_uv: Number(r.desktop_uv) || 0,
+          desktop_pv: Number(r.desktop_pv) || 0,
+        })),
+        top_repos: ((trafficTopReposRes.results || []) as TrafficRepoRow[]).map((r) => ({
+          repo_slug: r.repo_slug,
+          uv: Number(r.uv) || 0,
+          pv: Number(r.pv) || 0,
+          desktop_uv: Number(r.desktop_uv) || 0,
+          desktop_pv: Number(r.desktop_pv) || 0,
+        })),
+      },
+    };
+
+    return jsonResponse(payload);
+  } catch (err) {
+    console.error("[api/internal/metrics] D1 error:", err);
+    return jsonResponse({ error: "Metrics query failed" }, 500);
+  }
+}

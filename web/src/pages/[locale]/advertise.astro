@@ -25,7 +25,7 @@ const MAILTO_HREF = `mailto:${CONTACT_EMAIL}?subject=Advertise%20on%20zdoc.app`;
 >
   <AppHeader locale={locale} pathSuffix="/advertise" />
 
-  <main id="top" class="flex-1 pb-20 pt-10 md:pt-14">
+  <main id="top" data-advertise-page data-locale={locale} class="flex-1 pb-20 pt-10 md:pt-14">
     <div class="zdoc-app-wrap">
       <div class="max-w-2xl">
         <!-- Header -->
@@ -57,6 +57,7 @@ const MAILTO_HREF = `mailto:${CONTACT_EMAIL}?subject=Advertise%20on%20zdoc.app`;
 
             <a
               href={MAILTO_HREF}
+              data-mailto-link
               class="text-text-secondary hover:text-accent inline-flex items-center gap-1 text-xs transition-colors hover:underline sm:text-sm"
             >
               <span>{t(locale, "Advertise.openMail")}</span>

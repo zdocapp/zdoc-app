@@ -4,16 +4,18 @@ import type { Locale } from "@/i18n/config";
 
 interface Props {
   locale: Locale;
+  repoSlug?: string;
   showActiveSponsor?: boolean;
 }
 
-const { locale, showActiveSponsor = false } = Astro.props;
+const { locale, repoSlug = "", showActiveSponsor = false } = Astro.props;
 
 const advertiseHref = `/${locale}/advertise`;
 
 const AD_CONFIG = {
-  imageUrl: "/ads/laojuelv-banner-2.jpg",
-  imageAlt: "Advertisement banner",
+  id: "laojuelv-2",
+  imageUrl: "/media/laojuelv-2.jpg",
+  imageAlt: "Featured partner",
   title: "老倔驴开户已帮助千人",
   description: "最低万0.64, 两融2.6%, 低门槛miniqmt!",
   href: "https://laojuelv.com/kh/?utm_source=zdoc&utm_medium=social&utm_campaign=AD",
@@ -27,6 +29,11 @@ const AD_CONFIG = {
         <span class="text-text-secondary font-medium">{t(locale, "Sponsor.label")}</span>
         <a
           href={advertiseHref}
+          data-z-slot="repo_sidebar"
+          data-z-item="sponsor_cta_header"
+          data-z-kind="cta_header"
+          data-z-repo={repoSlug}
+          data-z-locale={locale}
           class="text-text-secondary hover:text-accent transition-colors hover:underline"
         >
           {t(locale, "Sponsor.become")}
@@ -37,6 +44,11 @@ const AD_CONFIG = {
         href={AD_CONFIG.href}
         target="_blank"
         rel="noopener noreferrer sponsored"
+        data-z-slot="repo_sidebar"
+        data-z-item={AD_CONFIG.id}
+        data-z-kind="sponsor"
+        data-z-repo={repoSlug}
+        data-z-locale={locale}
         class="border-border bg-surface hover:border-border-hover group block overflow-hidden rounded-[6px] border transition-colors"
       >
         <div class="relative h-[120px] w-full overflow-hidden">
@@ -83,6 +95,11 @@ const AD_CONFIG = {
 
       <a
         href={advertiseHref}
+        data-z-slot="repo_sidebar"
+        data-z-item="sponsor_cta_empty"
+        data-z-kind="cta_empty"
+        data-z-repo={repoSlug}
+        data-z-locale={locale}
         class="border-border hover:border-border-hover hover:bg-surface group block rounded-[6px] border border-dashed p-3.5 transition-colors"
       >
         <p class="text-text-main text-[13px] font-medium">{t(locale, "Sponsor.emptyTitle")}</p>

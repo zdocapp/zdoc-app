@@ -352,11 +352,16 @@ const config = {
       bar.classList.add("flex");
     };
 
-    // 1. Report initial view on page load
+    // 1. Report initial view on page load (include desktop >= 1024px flag for sidebar inventory)
     fetch("/api/uv", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ repo: config.repo, locale: config.locale, mode: "view" }),
+      body: JSON.stringify({
+        repo: config.repo,
+        locale: config.locale,
+        mode: "view",
+        desktop: window.innerWidth >= 1024,
+      }),
     })
       .then((res) => (res.ok ? (res.json() as Promise<UvResponse>) : null))
       .then((data) => {

@@ -1,6 +1,10 @@
 /raw/*
   X-Robots-Tag: noindex
 
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
+
 /repo-case-map.json
   X-Robots-Tag: noindex
 

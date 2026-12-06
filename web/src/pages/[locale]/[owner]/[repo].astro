@@ -418,6 +418,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
         <div
           data-missing-lang-banner
           data-current-locale={locale}
+          data-repo={`${owner}/${repo}`}
           data-messages={JSON.stringify(fallbackNotices)}
           role="status"
           class="border-border bg-surface/70 text-text-secondary mt-4 hidden items-center justify-between gap-3 rounded-md border px-3.5 py-2.5 text-xs sm:text-sm"
@@ -499,6 +500,29 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             banner.classList.remove("hidden");
             banner.classList.add("flex");
 
+            const repoSlug = (banner.getAttribute("data-repo") || "").trim();
+            if (repoSlug) {
+              try {
+                const payload = JSON.stringify({
+                  t: "fn",
+                  ev: "missing_lang",
+                  locale: currentLocale,
+                  repo: repoSlug,
+                  req_lang: missingLang,
+                });
+                if (navigator.sendBeacon) {
+                  navigator.sendBeacon("/api/e", new Blob([payload], { type: "text/plain;charset=UTF-8" }));
+                } else {
+                  fetch("/api/e", {
+                    method: "POST",
+                    body: payload,
+                    keepalive: true,
+                    headers: { "Content-Type": "text/plain;charset=UTF-8" },
+                  }).catch(() => {});
+                }
+              } catch {}
+            }
+
             const closeBtn = banner.querySelector("[data-missing-lang-close]");
             if (closeBtn) {
               closeBtn.addEventListener("click", () => {
@@ -574,8 +598,8 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
       <AiCtaDropdown locale={locale} owner={owner} repo={repo} rawUrl={rawUrl} fullWidth={true} />
       {
         locale === "zh"
-          ? has_zdoc_link && <AdBanner locale={locale} showActiveSponsor={true} />
-          : <AdBanner locale={locale} showActiveSponsor={false} />
+          ? has_zdoc_link && <AdBanner locale={locale} repoSlug={`${owner}/${repo}`} showActiveSponsor={true} />
+          : <AdBanner locale={locale} repoSlug={`${owner}/${repo}`} showActiveSponsor={false} />
       }
     </aside>
   </main>

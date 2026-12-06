@@ -18,7 +18,7 @@ const chatgptUrl = `https://chatgpt.com?hints=search&q=${encodeURIComponent(prom
 const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
 ---
 
-<div class:list={["text-xs", fullWidth && "w-full"]} data-ai-cta data-raw-url={rawUrl} data-download-name={downloadFilename}>
+<div class:list={["text-xs", fullWidth && "w-full"]} data-ai-cta data-locale={locale} data-raw-url={rawUrl} data-download-name={downloadFilename}>
   <div class:list={["border-border-default bg-surface inline-flex items-center rounded-[6px] border", fullWidth ? "w-full" : "w-fit"]}>
     <a
       data-ai-cta-main
@@ -138,6 +138,7 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
       if (root.hasAttribute("data-ai-cta-bound")) return;
       root.setAttribute("data-ai-cta-bound", "true");
 
+      const locale = root.getAttribute("data-locale") || "";
       const rawUrl = root.getAttribute("data-raw-url");
       const downloadName = root.getAttribute("data-download-name") || "README.md";
       const toggleBtn = root.querySelector("[data-ai-cta-toggle]");
@@ -146,6 +147,16 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
       const copiedBadge = root.querySelector("[data-ai-cta-copied]");
       const copyBtn = root.querySelector("[data-ai-copy]");
       const downloadBtn = root.querySelector("[data-ai-download]");
+
+      function emitAiAction(key) {
+        if (!locale || typeof window.__zdocEmit !== "function") return;
+        window.__zdocEmit({ t: "fn", ev: "ai_cta_click", locale, key });
+      }
+
+      mainLink?.addEventListener("click", () => emitAiAction("chatgpt"));
+      mainLink?.addEventListener("auxclick", (e) => {
+        if (e.button === 1) emitAiAction("chatgpt");
+      });
 
       let cachedMarkdown = null;
       async function loadRawMarkdown() {
@@ -171,6 +182,7 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
         try {
           const text = await loadRawMarkdown();
           await navigator.clipboard.writeText(text);
+          emitAiAction("copy_md");
           menu?.classList.add("hidden");
           mainLink?.classList.add("hidden");
           copiedBadge?.classList.remove("hidden");
@@ -195,6 +207,7 @@ const downloadFilename = locale === "en" ? "README.md" : `README_${locale}.md`;
           a.download = downloadName;
           a.click();
           URL.revokeObjectURL(url);
+          emitAiAction("download_md");
           menu?.classList.add("hidden");
         } catch (err) {
           console.error(err);

@@ -1,4 +1,5 @@
 import { BOT_UA_RE, type AnalyticsEnv } from "./analytics";
+import { recordServerFunnelEvent } from "./metrics";
 
 export interface OnboardEnv extends AnalyticsEnv {
   GITHUB_DISPATCH_TOKEN?: string;
@@ -1538,13 +1539,35 @@ export async function handleActivateRequest(
   }
 
   const [owner, repo] = parts;
+  const refererLocale = (() => {
+    try {
+      const ref = request.headers.get("referer");
+      if (!ref) return "unknown";
+      const seg = new URL(ref).pathname.split("/").filter(Boolean)[0]?.toLowerCase() || "";
+      return ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"].includes(seg) ? seg : "unknown";
+    } catch {
+      return "unknown";
+    }
+  })();
+
   const indexedCanonical = await resolveCanonicalRepo(`${owner}/${repo}`);
   if (indexedCanonical) {
+    ctx.waitUntil(recordServerFunnelEvent(request, url, env, "add_repo_submit", refererLocale, "ready"));
+    ctx.waitUntil(recordServerFunnelEvent(request, url, env, "add_repo_accepted", refererLocale, "ready"));
     return jsonResponse({ status: "ready", canonicalSlug: indexedCanonical });
   }
 
   // Always force fresh README inspection when the maintainer explicitly clicks Activate
   const outcome = await evaluateAndTriggerOnboard(owner, repo, true, env, ctx, resolveCanonicalRepo);
+  ctx.waitUntil(recordServerFunnelEvent(request, url, env, "add_repo_submit", refererLocale, outcome.kind));
+  if (
+    outcome.kind === "ready" ||
+    outcome.kind === "queued" ||
+    outcome.kind === "processing" ||
+    outcome.kind === "issue_created"
+  ) {
+    ctx.waitUntil(recordServerFunnelEvent(request, url, env, "add_repo_accepted", refererLocale, outcome.kind));
+  }
   switch (outcome.kind) {
     case "ready":
       return jsonResponse({ status: "ready", canonicalSlug: outcome.canonicalSlug });
