@@ -1,5 +1,5 @@
 import { handleStatsRequest, handleUvRequest } from "./analytics";
-import { handleEventRequest, handleInternalMetricsRequest } from "./metrics";
+import { handleEventRequest, handleInternalMetricsRequest, handleInternalTrafficRequest } from "./metrics";
 import {
   handleActivateRequest,
   handleInternalQueueComplete,
@@ -124,6 +124,9 @@ export default {
       if (url.pathname === "/api/internal/metrics") {
         return handleInternalMetricsRequest(request, url, env, SUPPORTED_LOCALES);
       }
+      if (url.pathname === "/api/internal/traffic") {
+        return handleInternalTrafficRequest(request, url, env, SUPPORTED_LOCALES);
+      }
       if (url.pathname === "/api/repo-info") {
         return handleRepoInfoRequest(request, url, env, ctx, resolveCanonicalRepo, resolveSourceLang);
       }
@@ -161,6 +164,9 @@ export default {
 
     // 1b. Admin routes (/admin/*) -> serve static asset directly without locale redirect
     if (first === "admin") {
+      if (segments.length === 1) {
+        return createRedirect(new URL("/admin/traffic", url.origin).toString(), 302);
+      }
       const assetRes = await env.ASSETS.fetch(request);
       return assetRes.status === 404 ? serveNotFound(url.origin, env) : assetRes;
     }

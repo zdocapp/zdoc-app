@@ -1,79 +1,9 @@
 ---
-import BaseLayout from "@/layouts/BaseLayout.astro";
+import AdminShell from "@/components/AdminShell.astro";
 import { SUPPORTED_LOCALES } from "@/i18n/config";
 ---
 
-<BaseLayout
-  locale="zh"
-  title="Sign in | zdoc.app"
-  description="Restricted access"
-  noindex={true}
-  disableMetrics={true}
->
-  <header data-dashboard-header class="border-border bg-main/95 sticky top-0 z-30 hidden border-b backdrop-blur">
-    <div class="zdoc-app-wrap flex h-14 items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <a href="/zh" class="text-text-main text-base font-bold tracking-[-0.04em]">zdoc</a>
-        <span class="text-text-secondary text-xs">/</span>
-        <span class="text-text-main text-sm font-semibold">Metrics</span>
-        <span class="border-border bg-surface text-text-secondary rounded px-1.5 py-0.5 text-[11px] font-medium">
-          UTC
-        </span>
-      </div>
-
-      <div class="flex items-center gap-2">
-        <button
-          type="button"
-          data-theme-toggle
-          class="border-border bg-surface hover:bg-component text-text-secondary hover:text-text-main inline-flex h-8 cursor-pointer items-center rounded-[6px] border px-2.5 text-xs transition-colors"
-        >
-          切换主题
-        </button>
-        <button
-          type="button"
-          data-logout-btn
-          class="border-border bg-surface hover:bg-component text-text-secondary hover:text-text-main hidden h-8 cursor-pointer items-center rounded-[6px] border px-2.5 text-xs transition-colors"
-        >
-          退出登录
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-1 py-8">
-    <div class="zdoc-app-wrap">
-      <!-- Auth Gate -->
-      <section data-auth-panel class="mx-auto mt-20 max-w-sm">
-        <div class="border-border bg-surface rounded-[8px] border p-6">
-          <h1 class="text-text-main text-base font-semibold">访问验证</h1>
-
-          <form data-auth-form class="mt-4 space-y-3">
-            <input
-              id="metrics-token"
-              name="token"
-              type="password"
-              autocomplete="current-password"
-              required
-              aria-label="Token"
-              placeholder="Token"
-              class="border-border bg-main text-text-main h-9 w-full rounded-[6px] border px-3 text-sm focus:outline-none"
-            />
-
-            <p data-auth-error class="hidden text-xs text-red-600 dark:text-red-400"></p>
-
-            <button
-              type="submit"
-              data-auth-submit
-              class="btn btn--primary h-9 w-full cursor-pointer text-sm font-medium"
-            >
-              进入
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <!-- Main Dashboard -->
-      <section data-dashboard class="hidden space-y-6">
+<AdminShell activeNav="metrics">
         <!-- Toolbar: Range, Filters, Exports -->
         <div class="border-border bg-surface flex flex-col gap-3 rounded-[8px] border p-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
@@ -424,11 +354,21 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
             </div>
           </div>
         </div>
-      </section>
-    </div>
-  </main>
+</AdminShell>
 
   <script>
+    import {
+      csvCell,
+      downloadFile,
+      escHtml as esc,
+      fmtLocalTime,
+      fmtNum,
+      fmtPct,
+      initAdminShell,
+      setText,
+      type AdminShellController,
+    } from "@/lib/admin-auth";
+
     interface DailyPoint {
       date: string;
       repo_uv: number;
@@ -610,12 +550,6 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
       };
     }
 
-    const TOKEN_KEY = "zdoc_metrics_token";
-    const fmtNum = (n: number) => new Intl.NumberFormat().format(n);
-    const fmtPct = (ratio: number | null) => (ratio === null ? "—" : `${(ratio * 100).toFixed(2)}%`);
-    const esc = (s: string) =>
-      s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-
     const KIND_LABELS: Record<string, string> = {
       sponsor: "赞助商广告",
       cta_empty: "空位招租卡",
@@ -637,19 +571,10 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
       download_md: "下载 .md 文件",
     };
 
-    const authPanel = document.querySelector<HTMLElement>("[data-auth-panel]");
-    const authForm = document.querySelector<HTMLFormElement>("[data-auth-form]");
-    const authError = document.querySelector<HTMLElement>("[data-auth-error]");
-    const tokenInput = document.querySelector<HTMLInputElement>("#metrics-token");
-    const dashboardHeader = document.querySelector<HTMLElement>("[data-dashboard-header]");
-    const dashboard = document.querySelector<HTMLElement>("[data-dashboard]");
-    const logoutBtn = document.querySelector<HTMLButtonElement>("[data-logout-btn]");
-    const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-
     const rangeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-range-days]"));
     const chartModeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-chart-mode]"));
-    const startInput = document.querySelector<HTMLInputElement>("[data-date-start]");
-    const endInput = document.querySelector<HTMLInputElement>("[data-date-end]");
+    const startInput = document.querySelector("[data-date-start]") as HTMLInputElement | null;
+    const endInput = document.querySelector("[data-date-end]") as HTMLInputElement | null;
     const localeSelect = document.querySelector("[data-filter-locale]") as HTMLSelectElement | null;
     const itemSelect = document.querySelector("[data-filter-item]") as HTMLSelectElement | null;
     const refreshBtn = document.querySelector<HTMLButtonElement>("[data-refresh-btn]");
@@ -665,51 +590,7 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
     let activeDays: number | null = 30;
     let activeChartMode: "ads" | "traffic" | "acq" = "ads";
     let latestData: MetricsResponse | null = null;
-
-    themeToggle?.addEventListener("click", () => {
-      const nextDark = !document.documentElement.classList.contains("dark");
-      document.documentElement.classList.toggle("dark", nextDark);
-      try {
-        localStorage.setItem("theme", nextDark ? "dark" : "light");
-      } catch {}
-    });
-
-    function getToken(): string {
-      try {
-        return sessionStorage.getItem(TOKEN_KEY) || "";
-      } catch {
-        return "";
-      }
-    }
-
-    function setToken(val: string): void {
-      try {
-        if (val) sessionStorage.setItem(TOKEN_KEY, val);
-        else sessionStorage.removeItem(TOKEN_KEY);
-      } catch {}
-    }
-
-    function showAuth(message = ""): void {
-      authPanel?.classList.remove("hidden");
-      dashboardHeader?.classList.add("hidden");
-      dashboard?.classList.add("hidden");
-      logoutBtn?.classList.add("hidden");
-      if (authError) {
-        if (message) {
-          authError.textContent = message;
-          authError.classList.remove("hidden");
-        } else {
-          authError.classList.add("hidden");
-        }
-      }
-    }
-
-    function showDashboard(): void {
-      authPanel?.classList.add("hidden");
-      dashboardHeader?.classList.remove("hidden");
-      dashboard?.classList.remove("hidden");
-      logoutBtn?.classList.remove("hidden");
-    }
+    let shellCtrl: AdminShellController | null = null;
 
     function updateButtonStyles(): void {
       for (const btn of rangeButtons) {
@@ -728,11 +609,6 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
         btn.classList.toggle("font-semibold", active);
         btn.classList.toggle("text-text-secondary", !active);
       }
-    }
-
-    function setText(selector: string, text: string): void {
-      const el = document.querySelector<HTMLElement>(selector);
-      if (el) el.textContent = text;
     }
 
     function renderEmptyRow(colspan: number, msg = "当前筛选区间暂无数据"): string {
@@ -935,7 +811,7 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
         coverageNote.textContent = parts.join(" · ");
       }
       if (statusLine) {
-        statusLine.textContent = `更新时间 ${meta.generated_at.slice(0, 19).replace("T", " ")} UTC`;
+        statusLine.textContent = `更新时间 ${fmtLocalTime(meta.generated_at)}（本地时间）`;
       }
 
       // Section 1 KPIs
@@ -1151,12 +1027,8 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
       }
     }
 
-    async function fetchMetrics(): Promise<void> {
-      const token = getToken();
-      if (!token) {
-        showAuth();
-        return;
-      }
+    async function fetchMetrics(ctrl: AdminShellController | null = shellCtrl): Promise<void> {
+      if (!ctrl) return;
 
       const params = new URLSearchParams();
       if (activeDays !== null) {
@@ -1175,23 +1047,13 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
       errorBanner?.classList.add("hidden");
 
       try {
-        const res = await fetch(`/api/internal/metrics?${params.toString()}`, {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        if (res.status === 401) {
-          setToken("");
-          showAuth("Token 无效");
-          return;
-        }
-        if (!res.ok) {
-          const text = await res.text();
-          throw new Error(`HTTP ${res.status}: ${text}`);
-        }
-        const data = (await res.json()) as MetricsResponse;
-        showDashboard();
+        const data = await ctrl.fetchJson<MetricsResponse>(`/api/internal/metrics?${params.toString()}`);
+        if (!data) return;
+        ctrl.showDashboard();
         updateButtonStyles();
         renderDashboard(data);
       } catch (err) {
+        ctrl.showDashboard();
         if (errorBanner) {
           errorBanner.textContent = `数据加载失败：${err instanceof Error ? err.message : String(err)}`;
           errorBanner.classList.remove("hidden");
@@ -1199,36 +1061,6 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
         if (statusLine) statusLine.textContent = "加载失败";
       }
     }
-
-    function downloadFile(filename: string, content: string, mime: string): void {
-      const blob = new Blob([content], { type: mime });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = filename;
-      a.click();
-      URL.revokeObjectURL(url);
-    }
-
-    function csvCell(val: unknown): string {
-      const str = val === null || val === undefined ? "" : String(val);
-      return /[",\n\r]/.test(str) ? `"${str.replace(/"/g, '""')}"` : str;
-    }
-
-    authForm?.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const val = (tokenInput?.value || "").trim();
-      if (!val) return;
-      setToken(val);
-      if (tokenInput) tokenInput.value = "";
-      fetchMetrics();
-    });
-
-    logoutBtn?.addEventListener("click", () => {
-      setToken("");
-      latestData = null;
-      showAuth();
-    });
 
     for (const btn of rangeButtons) {
       btn.addEventListener("click", () => {
@@ -1334,10 +1166,11 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
 
     // Boot
     updateButtonStyles();
-    if (getToken()) {
-      fetchMetrics();
-    } else {
-      showAuth();
-    }
+    shellCtrl = initAdminShell({
+      pageTitle: "广告与招商 | zdoc.app",
+      onReady: (shell) => fetchMetrics(shell),
+      onLogout: () => {
+        latestData = null;
+      },
+    });
   </script>
-</BaseLayout>

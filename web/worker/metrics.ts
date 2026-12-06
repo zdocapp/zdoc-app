@@ -1176,3 +1176,361 @@ export async function handleInternalMetricsRequest(
     return jsonResponse({ error: "Metrics query failed" }, 500);
   }
 }
+
+function shiftUtcDate(dateStr: string, offsetDays: number): string {
+  const ms = Date.parse(`${dateStr}T00:00:00Z`);
+  return new Date(ms + offsetDays * 86_400_000).toISOString().slice(0, 10);
+}
+
+function resolveTrafficDateRange(url: URL): {
+  start: string;
+  end: string;
+  dates: string[];
+  excludeToday: boolean;
+  includesToday: boolean;
+  todayUtc: string;
+} {
+  const todayUtc = utcDateString(0);
+  const excludeToday =
+    url.searchParams.get("exclude_today") === "1" || url.searchParams.get("exclude_today") === "true";
+
+  const rawStart = url.searchParams.get("start")?.trim() || "";
+  const rawEnd = url.searchParams.get("end")?.trim() || "";
+
+  if (DATE_RE.test(rawStart) && DATE_RE.test(rawEnd)) {
+    const effectiveEnd = excludeToday && rawEnd >= todayUtc ? shiftUtcDate(todayUtc, -1) : rawEnd;
+    const startMs = Date.parse(`${rawStart}T00:00:00Z`);
+    const endMs = Date.parse(`${effectiveEnd}T00:00:00Z`);
+    if (Number.isFinite(startMs) && Number.isFinite(endMs) && startMs <= endMs) {
+      const spanDays = Math.floor((endMs - startMs) / 86_400_000) + 1;
+      const clampedStart =
+        spanDays > MAX_RANGE_DAYS ? shiftUtcDate(effectiveEnd, -(MAX_RANGE_DAYS - 1)) : rawStart;
+      const dates = enumerateDateRange(clampedStart, effectiveEnd);
+      if (dates.length > 0) {
+        return {
+          start: clampedStart,
+          end: effectiveEnd,
+          dates,
+          excludeToday,
+          includesToday: clampedStart <= todayUtc && effectiveEnd >= todayUtc,
+          todayUtc,
+        };
+      }
+    }
+  }
+
+  const rawDays = Number.parseInt(url.searchParams.get("days") || "30", 10);
+  const days = Number.isFinite(rawDays) ? Math.min(Math.max(rawDays, 1), MAX_RANGE_DAYS) : 30;
+  const end = excludeToday ? shiftUtcDate(todayUtc, -1) : todayUtc;
+  const start = shiftUtcDate(end, -(days - 1));
+  return {
+    start,
+    end,
+    dates: enumerateDateRange(start, end),
+    excludeToday,
+    includesToday: !excludeToday,
+    todayUtc,
+  };
+}
+
+function getIsoWeekStart(dateStr: string): string {
+  const d = new Date(`${dateStr}T00:00:00Z`);
+  const day = d.getUTCDay(); // 0=Sun..6=Sat
+  const diffToMonday = day === 0 ? -6 : 1 - day;
+  d.setUTCDate(d.getUTCDate() + diffToMonday);
+  return d.toISOString().slice(0, 10);
+}
+
+interface PrevPeriodRow {
+  uv: number;
+  pv: number;
+}
+
+interface OnlineNowRow {
+  online_now: number;
+}
+
+interface ActiveReposRow {
+  active_repos: number;
+}
+
+export async function handleInternalTrafficRequest(
+  request: Request,
+  url: URL,
+  env: AnalyticsEnv,
+  supportedLocales: Set<string>,
+): Promise<Response> {
+  if (request.method !== "GET") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!isAuthorizedMetricsAdmin(request, env)) {
+    return jsonResponse({ error: "Unauthorized" }, 401);
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Database not configured" }, 503);
+  }
+
+  const { start, end, dates, excludeToday, includesToday, todayUtc } = resolveTrafficDateRange(url);
+  const days = dates.length;
+  const prevEnd = shiftUtcDate(start, -1);
+  const prevStart = shiftUtcDate(start, -days);
+
+  const rawLocale = url.searchParams.get("locale")?.trim().toLowerCase() || "";
+  const localeFilter = rawLocale && supportedLocales.has(rawLocale) ? rawLocale : null;
+  const localeWhere = localeFilter ? " AND locale = ?" : "";
+  const localeParams = localeFilter ? [localeFilter] : [];
+
+  const onlineCutoffSec = Math.floor(Date.now() / 1000) - 300;
+  const onlineDateMin = utcDateString(-1);
+
+  const runQueries = async (includeDesktopCols: boolean) => {
+    const desktopSelect = includeDesktopCols
+      ? "SUM(desktop_uv) AS desktop_uv, SUM(desktop_pv) AS desktop_pv"
+      : "0 AS desktop_uv, 0 AS desktop_pv";
+    const desktopCovSql = includeDesktopCols
+      ? "SELECT MIN(date) AS min_date FROM daily_stats WHERE desktop_pv > 0"
+      : "SELECT NULL AS min_date";
+
+    return env.DB!.batch([
+      env.DB!.prepare("SELECT MIN(date) AS min_date FROM daily_stats"),
+      env.DB!.prepare(desktopCovSql),
+      env.DB!.prepare(
+        `SELECT COUNT(DISTINCT visitor_hash) AS online_now
+         FROM uv_dedup
+         WHERE date >= ? AND last_seen >= ?${localeWhere}`,
+      ).bind(onlineDateMin, onlineCutoffSec, ...localeParams),
+      env.DB!.prepare(
+        `SELECT COUNT(DISTINCT repo_slug) AS active_repos
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}`,
+      ).bind(start, end, ...localeParams),
+      env.DB!.prepare(
+        `SELECT COALESCE(SUM(uv), 0) AS uv, COALESCE(SUM(pv), 0) AS pv
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}`,
+      ).bind(prevStart, prevEnd, ...localeParams),
+      env.DB!.prepare(
+        `SELECT date, SUM(uv) AS uv, SUM(pv) AS pv, ${desktopSelect}
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY date
+         ORDER BY date ASC`,
+      ).bind(start, end, ...localeParams),
+      env.DB!.prepare(
+        `SELECT locale, SUM(uv) AS uv, SUM(pv) AS pv, ${desktopSelect}
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY locale
+         ORDER BY pv DESC`,
+      ).bind(start, end, ...localeParams),
+      env.DB!.prepare(
+        `SELECT repo_slug, SUM(uv) AS uv, SUM(pv) AS pv, ${desktopSelect}
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY repo_slug
+         ORDER BY pv DESC
+         LIMIT 100`,
+      ).bind(start, end, ...localeParams),
+    ]);
+  };
+
+  try {
+    let results: D1Result<unknown>[];
+    try {
+      results = await runQueries(true);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err);
+      if (!/no such column/i.test(msg)) {
+        throw err;
+      }
+      results = await runQueries(false);
+    }
+
+    const [
+      firstStatRes,
+      desktopCovRes,
+      onlineRes,
+      activeReposRes,
+      prevRes,
+      dailyRes,
+      localeRes,
+      topReposRes,
+    ] = results;
+
+    const firstStatDate = (firstStatRes.results?.[0] as CoverageRow | undefined)?.min_date || null;
+    const desktopSince = (desktopCovRes.results?.[0] as CoverageRow | undefined)?.min_date || null;
+    const onlineNow = Number((onlineRes.results?.[0] as OnlineNowRow | undefined)?.online_now) || 0;
+    const activeRepos = Number((activeReposRes.results?.[0] as ActiveReposRow | undefined)?.active_repos) || 0;
+    const prevRow = (prevRes.results?.[0] as PrevPeriodRow | undefined) || { uv: 0, pv: 0 };
+    const prevUv = Number(prevRow.uv) || 0;
+    const prevPv = Number(prevRow.pv) || 0;
+
+    const seriesMap = new Map<
+      string,
+      { date: string; uv: number; pv: number; desktop_uv: number; desktop_pv: number; is_today: boolean }
+    >();
+    for (const d of dates) {
+      seriesMap.set(d, {
+        date: d,
+        uv: 0,
+        pv: 0,
+        desktop_uv: 0,
+        desktop_pv: 0,
+        is_today: d === todayUtc,
+      });
+    }
+
+    let totalUv = 0;
+    let totalPv = 0;
+    let totalDesktopUv = 0;
+    let totalDesktopPv = 0;
+    let desktopTrackedUv = 0;
+    let desktopTrackedPv = 0;
+
+    for (const row of (dailyRes.results || []) as DailyTrafficRow[]) {
+      const uv = Number(row.uv) || 0;
+      const pv = Number(row.pv) || 0;
+      const dUv = Number(row.desktop_uv) || 0;
+      const dPv = Number(row.desktop_pv) || 0;
+      totalUv += uv;
+      totalPv += pv;
+      totalDesktopUv += dUv;
+      totalDesktopPv += dPv;
+      if (dPv > 0) {
+        desktopTrackedUv += uv;
+        desktopTrackedPv += pv;
+      }
+      const bucket = seriesMap.get(row.date);
+      if (bucket) {
+        bucket.uv = uv;
+        bucket.pv = pv;
+        bucket.desktop_uv = dUv;
+        bucket.desktop_pv = dPv;
+      }
+    }
+
+    const dailySeries = Array.from(seriesMap.values());
+
+    // Weekly aggregation (Monday-start UTC weeks)
+    const weekMap = new Map<
+      string,
+      {
+        week_start: string;
+        week_end: string;
+        days_count: number;
+        uv: number;
+        pv: number;
+        desktop_uv: number;
+        desktop_pv: number;
+      }
+    >();
+    for (const day of dailySeries) {
+      const wk = getIsoWeekStart(day.date);
+      const prev = weekMap.get(wk);
+      if (!prev) {
+        weekMap.set(wk, {
+          week_start: day.date,
+          week_end: day.date,
+          days_count: 1,
+          uv: day.uv,
+          pv: day.pv,
+          desktop_uv: day.desktop_uv,
+          desktop_pv: day.desktop_pv,
+        });
+      } else {
+        prev.week_end = day.date;
+        prev.days_count += 1;
+        prev.uv += day.uv;
+        prev.pv += day.pv;
+        prev.desktop_uv += day.desktop_uv;
+        prev.desktop_pv += day.desktop_pv;
+      }
+    }
+    const weeklySeries = Array.from(weekMap.values());
+
+    const byLocale = ((localeRes.results || []) as TrafficLocaleRow[]).map((r) => {
+      const uv = Number(r.uv) || 0;
+      const pv = Number(r.pv) || 0;
+      const dUv = Number(r.desktop_uv) || 0;
+      const dPv = Number(r.desktop_pv) || 0;
+      return {
+        locale: r.locale,
+        uv,
+        pv,
+        uv_share: safeRate(uv, totalUv),
+        pv_share: safeRate(pv, totalPv),
+        desktop_uv: dUv,
+        desktop_pv: dPv,
+      };
+    });
+
+    const topRepos = ((topReposRes.results || []) as TrafficRepoRow[]).map((r) => {
+      const uv = Number(r.uv) || 0;
+      const pv = Number(r.pv) || 0;
+      return {
+        repo_slug: r.repo_slug,
+        uv,
+        pv,
+        pv_share: safeRate(pv, totalPv),
+        desktop_uv: Number(r.desktop_uv) || 0,
+        desktop_pv: Number(r.desktop_pv) || 0,
+      };
+    });
+
+    const top10Pv = topRepos.slice(0, 10).reduce((acc, r) => acc + r.pv, 0);
+    const growthComparable = Boolean(firstStatDate && prevStart >= firstStatDate && prevPv > 0 && prevUv > 0);
+    const uvGrowthRate = growthComparable ? Math.round(((totalUv - prevUv) / prevUv) * 10000) / 10000 : null;
+    const pvGrowthRate = growthComparable ? Math.round(((totalPv - prevPv) / prevPv) * 10000) / 10000 : null;
+
+    return jsonResponse({
+      meta: {
+        generated_at: new Date().toISOString(),
+        timezone: "UTC",
+        today_utc: todayUtc,
+        range: { start, end, days, exclude_today: excludeToday, includes_today: includesToday },
+        previous_range: { start: prevStart, end: prevEnd, days },
+        filters: { locale: localeFilter },
+        coverage_since: {
+          first_stat_date: firstStatDate,
+          desktop: desktopSince,
+        },
+        schema_definitions: {
+          timezone: "All daily buckets use UTC+0 calendar dates (YYYY-MM-DD), rolling over at 08:00 Beijing Time.",
+          uv: "Sum of per-day x per-repo x per-locale deduplicated reader counts (salted SHA-256 of IP|UA|UTC_date, bot-filtered, cookie-free).",
+          pv: "Total repository README document views across indexed pages.",
+          growth_rate:
+            "Period-over-period growth ((current - previous) / previous). Returned as null when historical coverage does not span the full comparison window.",
+          desktop_viewport:
+            "window.innerWidth >= 1024px (desktop sidebar visible). desktop_pv_share is computed only across days where desktop_pv > 0.",
+          online_now: "Unique readers active within the last 5 minutes across indexed repository pages.",
+        },
+      },
+      summary: {
+        uv: totalUv,
+        pv: totalPv,
+        avg_daily_uv: days > 0 ? Math.round(totalUv / days) : 0,
+        avg_daily_pv: days > 0 ? Math.round(totalPv / days) : 0,
+        pages_per_uv: totalUv > 0 ? Math.round((totalPv / totalUv) * 100) / 100 : null,
+        desktop_uv: totalDesktopUv,
+        desktop_pv: totalDesktopPv,
+        desktop_uv_share: safeRate(totalDesktopUv, desktopTrackedUv),
+        desktop_pv_share: safeRate(totalDesktopPv, desktopTrackedPv),
+        online_now: onlineNow,
+        active_repos: activeRepos,
+        top10_pv_share: safeRate(top10Pv, totalPv),
+        prev_uv: prevUv,
+        prev_pv: prevPv,
+        growth_comparable: growthComparable,
+        uv_growth_rate: uvGrowthRate,
+        pv_growth_rate: pvGrowthRate,
+      },
+      daily_series: dailySeries,
+      weekly_series: weeklySeries,
+      by_locale: byLocale,
+      top_repos: topRepos,
+    });
+  } catch (err) {
+    console.error("[api/internal/traffic] D1 error:", err);
+    return jsonResponse({ error: "Traffic query failed" }, 500);
+  }
+}

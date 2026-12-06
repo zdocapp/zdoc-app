@@ -1,0 +1,1207 @@
+---
+import AdminShell from "@/components/AdminShell.astro";
+import { LANGUAGES, SUPPORTED_LOCALES } from "@/i18n/config";
+import { getAllRepos } from "@/lib/content";
+
+const repos = getAllRepos();
+const topicCounts = new Map<string, number>();
+for (const r of repos) {
+  for (const rawTopic of r.meta.topics || []) {
+    const t = rawTopic.trim().toLowerCase();
+    if (t && t.length <= 24) {
+      topicCounts.set(t, (topicCounts.get(t) || 0) + 1);
+    }
+  }
+}
+
+const topTopics = Array.from(topicCounts.entries())
+  .sort((a, b) => b[1] - a[1])
+  .slice(0, 10)
+  .map(([topic]) => topic);
+
+const localeLabels: Record<string, { zh: string; en: string }> = {
+  zh: { zh: "简体中文", en: "Chinese" },
+  en: { zh: "英语", en: "English" },
+  ja: { zh: "日语", en: "Japanese" },
+  ko: { zh: "韩语", en: "Korean" },
+  de: { zh: "德语", en: "German" },
+  fr: { zh: "法语", en: "French" },
+  es: { zh: "西班牙语", en: "Spanish" },
+  pt: { zh: "葡萄牙语", en: "Portuguese" },
+  ru: { zh: "俄语", en: "Russian" },
+};
+
+const siteMeta = {
+  indexedRepos: repos.length,
+  supportedLangs: LANGUAGES.length,
+  topTopics,
+  localeLabels,
+};
+---
+
+<AdminShell activeNav="traffic">
+  <div data-traffic-root data-site-meta={JSON.stringify(siteMeta)} class="space-y-6">
+    <!-- Toolbar -->
+    <div class="border-border bg-surface flex flex-col gap-3 rounded-[8px] border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+            <button type="button" data-range-days="7" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              7天
+            </button>
+            <button type="button" data-range-days="14" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              14天
+            </button>
+            <button type="button" data-range-days="30" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              30天
+            </button>
+            <button type="button" data-range-days="90" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              90天
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-xs">
+            <input
+              type="date"
+              data-date-start
+              class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+            />
+            <span class="text-text-secondary">→</span>
+            <input
+              type="date"
+              data-date-end
+              class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+            />
+          </div>
+
+          <select
+            data-filter-locale
+            class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+          >
+            <option value="">全部语种</option>
+            {SUPPORTED_LOCALES.map((loc) => <option value={loc}>{loc}</option>)}
+          </select>
+
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs select-none">
+            <input type="checkbox" data-exclude-today class="accent-[var(--color-accent)]" />
+            <span>仅完整日（排除今日）</span>
+          </label>
+
+          <button
+            type="button"
+            data-refresh-btn
+            class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+          >
+            查询
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-open-pitch
+            class="btn btn--primary h-8 cursor-pointer px-3 text-xs font-medium"
+          >
+            生成对外预览
+          </button>
+          <button
+            type="button"
+            data-copy-json
+            class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+          >
+            复制 JSON
+          </button>
+          <button
+            type="button"
+            data-export-json
+            class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+          >
+            导出 Agent JSON
+          </button>
+          <button
+            type="button"
+            data-export-repos-csv
+            class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+          >
+            导出仓库 CSV
+          </button>
+        </div>
+      </div>
+
+      <div class="text-text-secondary flex flex-wrap items-center justify-between gap-2 text-[11px]">
+        <span data-coverage-note>加载中…</span>
+        <span data-status-line></span>
+      </div>
+    </div>
+
+    <div
+      data-error-banner
+      class="hidden rounded-[8px] border border-red-500/40 bg-red-500/10 px-4 py-3 text-xs text-red-600 dark:text-red-400"
+    ></div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-6">
+      <div class="border-border bg-surface rounded-[8px] border p-3.5">
+        <div class="text-text-secondary text-[11px]">文档阅读量（PV）</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span data-kpi-pv class="text-text-main text-xl font-bold tabular-nums">—</span>
+          <span data-kpi-pv-growth class="text-[11px] font-medium tabular-nums"></span>
+        </div>
+        <div data-kpi-pv-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-3.5">
+        <div class="text-text-secondary text-[11px]">累计日活人次（UV）</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span data-kpi-uv class="text-text-main text-xl font-bold tabular-nums">—</span>
+          <span data-kpi-uv-growth class="text-[11px] font-medium tabular-nums"></span>
+        </div>
+        <div data-kpi-uv-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-3.5">
+        <div class="text-text-secondary text-[11px]">当前实时在线（5min）</div>
+        <div class="mt-1 flex items-center gap-2">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+          </span>
+          <span data-kpi-online class="text-text-main text-xl font-bold tabular-nums">—</span>
+        </div>
+        <div data-kpi-online-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-3.5">
+        <div class="text-text-secondary text-[11px]">桌面端占比（≥1024px）</div>
+        <div data-kpi-desktop-share class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+        <div data-kpi-desktop-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-3.5">
+        <div class="text-text-secondary text-[11px]">人均阅读 / 活跃仓库</div>
+        <div data-kpi-depth class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+        <div data-kpi-active-repos class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-3.5">
+        <div class="text-text-secondary text-[11px]">Top 10 仓库流量占比</div>
+        <div data-kpi-concentration class="text-text-main mt-1 text-xl font-bold tabular-nums">—</div>
+        <div data-kpi-concentration-sub class="text-text-secondary mt-0.5 text-[11px] tabular-nums">—</div>
+      </div>
+    </div>
+
+    <!-- Trend Chart -->
+    <div class="border-border bg-surface rounded-[8px] border p-4">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="text-text-main text-xs font-semibold">全站访问趋势（UTC+0）</div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+            <button type="button" data-granularity="daily" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              按天
+            </button>
+            <button type="button" data-granularity="weekly" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              按周
+            </button>
+          </div>
+          <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+            <button type="button" data-metric-mode="pv" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              PV
+            </button>
+            <button type="button" data-metric-mode="uv" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              UV
+            </button>
+            <button type="button" data-metric-mode="desktop" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              桌面 PV
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="relative">
+        <div data-trend-chart class="w-full overflow-x-auto"></div>
+        <div
+          data-chart-tooltip
+          class="border-border bg-main text-text-main pointer-events-none absolute top-2 right-2 hidden min-w-[170px] rounded-md border px-3 py-2 text-xs shadow-lg"
+        ></div>
+      </div>
+    </div>
+
+    <!-- Locale Breakdown & Top Repos -->
+    <div class="grid grid-cols-1 gap-4 lg:grid-cols-5">
+      <!-- Locale Breakdown -->
+      <div class="border-border bg-surface overflow-hidden rounded-[8px] border lg:col-span-2">
+        <div class="border-border border-b px-4 py-2.5 text-xs font-semibold">9 语种受众分布</div>
+        <div data-locale-bars class="space-y-3 p-4"></div>
+      </div>
+
+      <!-- Top Repos -->
+      <div class="border-border bg-surface overflow-hidden rounded-[8px] border lg:col-span-3">
+        <div class="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2">
+          <span class="text-xs font-semibold">Top 热门仓库（前 100）</span>
+          <div class="flex items-center gap-2">
+            <input
+              type="search"
+              data-repo-search
+              placeholder="筛选仓库..."
+              class="border-border bg-main text-text-main h-7 w-40 rounded-[6px] border px-2 text-xs focus:outline-none"
+            />
+            <select
+              data-repo-sort
+              class="border-border bg-main text-text-main h-7 rounded-[6px] border px-2 text-xs"
+            >
+              <option value="pv">按 PV 排序</option>
+              <option value="uv">按 UV 排序</option>
+              <option value="desktop_pv">按桌面 PV 排序</option>
+            </select>
+          </div>
+        </div>
+        <div class="max-h-[420px] overflow-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-border bg-main/60 text-text-secondary sticky top-0 border-b text-[11px]">
+              <tr>
+                <th class="px-3 py-2 font-medium">#</th>
+                <th class="px-3 py-2 font-medium">仓库</th>
+                <th class="px-3 py-2 text-right font-medium">PV</th>
+                <th class="px-3 py-2 text-right font-medium">UV</th>
+                <th class="px-3 py-2 text-right font-medium">占比</th>
+                <th class="px-3 py-2 text-right font-medium">桌面 PV</th>
+              </tr>
+            </thead>
+            <tbody data-table-top-repos class="divide-border divide-y tabular-nums"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- External Pitch / Screenshot Preview Modal -->
+  <div
+    data-pitch-modal
+    role="dialog"
+    aria-modal="true"
+    aria-label="对外受众概览预览"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 p-3 backdrop-blur-[2px] sm:p-6"
+  >
+    <div class="border-border bg-surface max-h-[92vh] w-full max-w-3xl overflow-y-auto rounded-[10px] border shadow-2xl">
+      <!-- Controls Bar (excluded from screenshot area below) -->
+      <div class="border-border flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3 text-xs">
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5">
+            <button type="button" data-pitch-lang="zh" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              中文
+            </button>
+            <button type="button" data-pitch-lang="en" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              English
+            </button>
+          </div>
+
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1 select-none">
+            <input type="checkbox" data-pitch-opt="pv" checked class="accent-[var(--color-accent)]" />
+            <span>阅读量</span>
+          </label>
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1 select-none">
+            <input type="checkbox" data-pitch-opt="uv" checked class="accent-[var(--color-accent)]" />
+            <span>独立读者</span>
+          </label>
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1 select-none">
+            <input type="checkbox" data-pitch-opt="growth" checked class="accent-[var(--color-accent)]" />
+            <span>环比增速</span>
+          </label>
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1 select-none">
+            <input type="checkbox" data-pitch-opt="desktop" checked class="accent-[var(--color-accent)]" />
+            <span>桌面占比</span>
+          </label>
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1 select-none">
+            <input type="checkbox" data-pitch-opt="chart" checked class="accent-[var(--color-accent)]" />
+            <span>趋势图</span>
+          </label>
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1 select-none">
+            <input type="checkbox" data-pitch-opt="locales" checked class="accent-[var(--color-accent)]" />
+            <span>语种分布</span>
+          </label>
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1 select-none">
+            <input type="checkbox" data-pitch-opt="topics" checked class="accent-[var(--color-accent)]" />
+            <span>热门领域</span>
+          </label>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            data-copy-pitch-text
+            class="btn btn--primary h-7 cursor-pointer px-3 text-xs font-medium"
+          >
+            复制文字简介
+          </button>
+          <button
+            type="button"
+            data-close-pitch
+            class="border-border bg-main hover:bg-component text-text-secondary hover:text-text-main h-7 cursor-pointer rounded-[6px] border px-2.5 text-xs transition-colors"
+          >
+            关闭
+          </button>
+        </div>
+      </div>
+
+      <!-- Clean Screenshot Canvas -->
+      <div class="p-4 sm:p-6">
+        <div
+          data-pitch-canvas
+          class="border-border bg-main space-y-5 rounded-[10px] border p-6 sm:p-8"
+        ></div>
+        <p class="text-text-secondary mt-2.5 text-center text-[11px]">
+          上方卡片已自动排除未完结的 UTC 今日数据与空指标，可直接截图发送给合作方。
+        </p>
+      </div>
+    </div>
+  </div>
+</AdminShell>
+
+<script>
+  import {
+    csvCell,
+    downloadFile,
+    escHtml,
+    fmtLocalTime,
+    fmtNum,
+    fmtPct,
+    fmtSignedPct,
+    initAdminShell,
+    setText,
+    type AdminShellController,
+  } from "@/lib/admin-auth";
+
+  interface SiteMeta {
+    indexedRepos: number;
+    supportedLangs: number;
+    topTopics: string[];
+    localeLabels: Record<string, { zh: string; en: string }>;
+  }
+
+  interface TrafficDailyPoint {
+    date: string;
+    uv: number;
+    pv: number;
+    desktop_uv: number;
+    desktop_pv: number;
+    is_today: boolean;
+  }
+
+  interface TrafficWeeklyPoint {
+    week_start: string;
+    week_end: string;
+    days_count: number;
+    uv: number;
+    pv: number;
+    desktop_uv: number;
+    desktop_pv: number;
+  }
+
+  interface TrafficResponse {
+    meta: {
+      generated_at: string;
+      timezone: string;
+      today_utc: string;
+      range: { start: string; end: string; days: number; exclude_today: boolean; includes_today: boolean };
+      previous_range: { start: string; end: string; days: number };
+      filters: { locale: string | null };
+      coverage_since: { first_stat_date: string | null; desktop: string | null };
+      schema_definitions: Record<string, string>;
+    };
+    summary: {
+      uv: number;
+      pv: number;
+      avg_daily_uv: number;
+      avg_daily_pv: number;
+      pages_per_uv: number | null;
+      desktop_uv: number;
+      desktop_pv: number;
+      desktop_uv_share: number | null;
+      desktop_pv_share: number | null;
+      online_now: number;
+      active_repos: number;
+      top10_pv_share: number | null;
+      prev_uv: number;
+      prev_pv: number;
+      growth_comparable: boolean;
+      uv_growth_rate: number | null;
+      pv_growth_rate: number | null;
+    };
+    daily_series: TrafficDailyPoint[];
+    weekly_series: TrafficWeeklyPoint[];
+    by_locale: Array<{
+      locale: string;
+      uv: number;
+      pv: number;
+      uv_share: number | null;
+      pv_share: number | null;
+      desktop_uv: number;
+      desktop_pv: number;
+    }>;
+    top_repos: Array<{
+      repo_slug: string;
+      uv: number;
+      pv: number;
+      pv_share: number | null;
+      desktop_uv: number;
+      desktop_pv: number;
+    }>;
+  }
+
+  const rootEl = document.querySelector<HTMLElement>("[data-traffic-root]");
+  let siteMeta: SiteMeta = { indexedRepos: 0, supportedLangs: 9, topTopics: [], localeLabels: {} };
+  try {
+    siteMeta = JSON.parse(rootEl?.getAttribute("data-site-meta") || "{}") as SiteMeta;
+  } catch {}
+
+  const rangeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-range-days]"));
+  const granularityButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-granularity]"));
+  const metricModeButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-metric-mode]"));
+  const startInput = document.querySelector("[data-date-start]") as HTMLInputElement | null;
+  const endInput = document.querySelector("[data-date-end]") as HTMLInputElement | null;
+  const localeSelect = document.querySelector("[data-filter-locale]") as HTMLSelectElement | null;
+  const excludeTodayCheckbox = document.querySelector("[data-exclude-today]") as HTMLInputElement | null;
+  const refreshBtn = document.querySelector<HTMLButtonElement>("[data-refresh-btn]");
+  const repoSearchInput = document.querySelector("[data-repo-search]") as HTMLInputElement | null;
+  const repoSortSelect = document.querySelector("[data-repo-sort]") as HTMLSelectElement | null;
+
+  const copyJsonBtn = document.querySelector<HTMLButtonElement>("[data-copy-json]");
+  const exportJsonBtn = document.querySelector<HTMLButtonElement>("[data-export-json]");
+  const exportReposCsvBtn = document.querySelector<HTMLButtonElement>("[data-export-repos-csv]");
+  const coverageNote = document.querySelector<HTMLElement>("[data-coverage-note]");
+  const statusLine = document.querySelector<HTMLElement>("[data-status-line]");
+  const errorBanner = document.querySelector<HTMLElement>("[data-error-banner]");
+
+  // Pitch modal elements
+  const openPitchBtn = document.querySelector<HTMLButtonElement>("[data-open-pitch]");
+  const closePitchBtn = document.querySelector<HTMLButtonElement>("[data-close-pitch]");
+  const copyPitchTextBtn = document.querySelector<HTMLButtonElement>("[data-copy-pitch-text]");
+  const pitchModal = document.querySelector<HTMLElement>("[data-pitch-modal]");
+  const pitchCanvas = document.querySelector<HTMLElement>("[data-pitch-canvas]");
+  const pitchLangButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-pitch-lang]"));
+  const pitchOptInputs = Array.from(document.querySelectorAll("[data-pitch-opt]")) as HTMLInputElement[];
+
+  let activeDays: number | null = 30;
+  let activeGranularity: "daily" | "weekly" = "daily";
+  let activeMetricMode: "pv" | "uv" | "desktop" = "pv";
+  let pitchLang: "zh" | "en" = "zh";
+  let latestData: TrafficResponse | null = null;
+  let shellCtrl: AdminShellController | null = null;
+
+  function updateToggleButtons(): void {
+    for (const btn of rangeButtons) {
+      const d = Number(btn.getAttribute("data-range-days"));
+      const active = activeDays === d;
+      btn.classList.toggle("bg-surface", active);
+      btn.classList.toggle("text-text-main", active);
+      btn.classList.toggle("font-semibold", active);
+      btn.classList.toggle("text-text-secondary", !active);
+    }
+    for (const btn of granularityButtons) {
+      const active = btn.getAttribute("data-granularity") === activeGranularity;
+      btn.classList.toggle("bg-surface", active);
+      btn.classList.toggle("text-text-main", active);
+      btn.classList.toggle("font-semibold", active);
+      btn.classList.toggle("text-text-secondary", !active);
+    }
+    for (const btn of metricModeButtons) {
+      const active = btn.getAttribute("data-metric-mode") === activeMetricMode;
+      btn.classList.toggle("bg-surface", active);
+      btn.classList.toggle("text-text-main", active);
+      btn.classList.toggle("font-semibold", active);
+      btn.classList.toggle("text-text-secondary", !active);
+    }
+    for (const btn of pitchLangButtons) {
+      const active = btn.getAttribute("data-pitch-lang") === pitchLang;
+      btn.classList.toggle("bg-surface", active);
+      btn.classList.toggle("text-text-main", active);
+      btn.classList.toggle("font-semibold", active);
+      btn.classList.toggle("text-text-secondary", !active);
+    }
+  }
+
+  function applyGrowthBadge(selector: string, rate: number | null, comparable: boolean): void {
+    const el = document.querySelector<HTMLElement>(selector);
+    if (!el) return;
+    el.className = "text-[11px] font-medium tabular-nums";
+    if (!comparable || rate === null) {
+      el.textContent = "历史不足";
+      el.classList.add("text-text-secondary");
+      return;
+    }
+    el.textContent = fmtSignedPct(rate, 1);
+    if (rate > 0) el.classList.add("text-emerald-600", "dark:text-emerald-400");
+    else if (rate < 0) el.classList.add("text-red-600", "dark:text-red-400");
+    else el.classList.add("text-text-secondary");
+  }
+
+  function renderTrendChart(data: TrafficResponse): void {
+    const chartEl = document.querySelector<HTMLElement>("[data-trend-chart]");
+    const tooltipEl = document.querySelector<HTMLElement>("[data-chart-tooltip]");
+    if (!chartEl) return;
+    chartEl.innerHTML = "";
+
+    const points =
+      activeGranularity === "weekly"
+        ? data.weekly_series.map((w) => ({
+            label: w.week_start.slice(5),
+            fullLabel: `${w.week_start} ~ ${w.week_end} (${w.days_count}天)`,
+            pv: w.pv,
+            uv: w.uv,
+            desktop_pv: w.desktop_pv,
+            isPartial: w.week_end === data.meta.today_utc,
+          }))
+        : data.daily_series.map((d) => ({
+            label: d.date.slice(5),
+            fullLabel: d.is_today ? `${d.date}（今日进行中）` : d.date,
+            pv: d.pv,
+            uv: d.uv,
+            desktop_pv: d.desktop_pv,
+            isPartial: d.is_today,
+          }));
+
+    if (points.length === 0) {
+      chartEl.innerHTML = `<div class="text-text-secondary py-10 text-center text-xs">暂无趋势数据</div>`;
+      return;
+    }
+
+    const pickVal = (p: (typeof points)[number]) =>
+      activeMetricMode === "uv" ? p.uv : activeMetricMode === "desktop" ? p.desktop_pv : p.pv;
+    const barColor =
+      activeMetricMode === "uv" ? "#10b981" : activeMetricMode === "desktop" ? "#8b5cf6" : "#3b82f6";
+
+    const W = 820;
+    const H = 220;
+    const padL = 48;
+    const padR = 16;
+    const padT = 16;
+    const padB = 28;
+    const innerW = W - padL - padR;
+    const innerH = H - padT - padB;
+    const maxVal = Math.max(4, ...points.map(pickVal));
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    svg.setAttribute("class", "h-[220px] w-full min-w-[520px] select-none");
+
+    for (let i = 0; i <= 4; i++) {
+      const y = padT + (innerH * i) / 4;
+      const val = Math.round(maxVal * (1 - i / 4));
+      const line = document.createElementNS(svgNS, "line");
+      line.setAttribute("x1", String(padL));
+      line.setAttribute("x2", String(W - padR));
+      line.setAttribute("y1", String(y));
+      line.setAttribute("y2", String(y));
+      line.setAttribute("stroke", "currentColor");
+      line.setAttribute("stroke-opacity", "0.12");
+      svg.appendChild(line);
+
+      const tick = document.createElementNS(svgNS, "text");
+      tick.setAttribute("x", String(padL - 6));
+      tick.setAttribute("y", String(y + 3));
+      tick.setAttribute("text-anchor", "end");
+      tick.setAttribute("font-size", "10");
+      tick.setAttribute("fill", "currentColor");
+      tick.setAttribute("opacity", "0.55");
+      tick.textContent = fmtNum(val);
+      svg.appendChild(tick);
+    }
+
+    const n = points.length;
+    const slotW = innerW / n;
+    const barW = Math.max(3, Math.min(28, slotW * 0.62));
+    const labelStep = Math.max(1, Math.ceil(n / 8));
+
+    points.forEach((p, idx) => {
+      const val = pickVal(p);
+      const xCenter = padL + idx * slotW + slotW / 2;
+      const barH = (val / maxVal) * innerH;
+
+      const g = document.createElementNS(svgNS, "g");
+      g.setAttribute("class", "cursor-pointer");
+
+      const hit = document.createElementNS(svgNS, "rect");
+      hit.setAttribute("x", String(padL + idx * slotW));
+      hit.setAttribute("y", String(padT));
+      hit.setAttribute("width", String(slotW));
+      hit.setAttribute("height", String(innerH));
+      hit.setAttribute("fill", "currentColor");
+      hit.setAttribute("opacity", "0");
+      g.appendChild(hit);
+
+      if (barH > 0) {
+        const rect = document.createElementNS(svgNS, "rect");
+        rect.setAttribute("x", String(xCenter - barW / 2));
+        rect.setAttribute("y", String(padT + innerH - barH));
+        rect.setAttribute("width", String(barW));
+        rect.setAttribute("height", String(barH));
+        rect.setAttribute("rx", "2");
+        rect.setAttribute("fill", barColor);
+        rect.setAttribute("opacity", p.isPartial ? "0.45" : "0.86");
+        g.appendChild(rect);
+      }
+
+      g.addEventListener("mouseenter", () => {
+        hit.setAttribute("opacity", "0.06");
+        if (tooltipEl) {
+          tooltipEl.innerHTML = `
+            <div class="font-semibold">${escHtml(p.fullLabel)}</div>
+            <div class="mt-1 flex justify-between gap-3"><span class="text-text-secondary">PV</span><span class="font-medium tabular-nums">${fmtNum(p.pv)}</span></div>
+            <div class="flex justify-between gap-3"><span class="text-text-secondary">UV</span><span class="font-medium tabular-nums">${fmtNum(p.uv)}</span></div>
+            <div class="flex justify-between gap-3"><span class="text-text-secondary">桌面 PV</span><span class="font-medium tabular-nums">${fmtNum(p.desktop_pv)}</span></div>
+          `;
+          tooltipEl.classList.remove("hidden");
+        }
+      });
+      g.addEventListener("mouseleave", () => {
+        hit.setAttribute("opacity", "0");
+        tooltipEl?.classList.add("hidden");
+      });
+
+      svg.appendChild(g);
+
+      if (idx === 0 || idx === n - 1 || idx % labelStep === 0) {
+        const xLabel = document.createElementNS(svgNS, "text");
+        xLabel.setAttribute("x", String(xCenter));
+        xLabel.setAttribute("y", String(H - 6));
+        xLabel.setAttribute("text-anchor", "middle");
+        xLabel.setAttribute("font-size", "10");
+        xLabel.setAttribute("fill", "currentColor");
+        xLabel.setAttribute("opacity", "0.55");
+        xLabel.textContent = p.label;
+        svg.appendChild(xLabel);
+      }
+    });
+
+    chartEl.appendChild(svg);
+  }
+
+  function renderReposTable(data: TrafficResponse): void {
+    const body = document.querySelector<HTMLElement>("[data-table-top-repos]");
+    if (!body) return;
+    const query = (repoSearchInput?.value || "").trim().toLowerCase();
+    const sortBy = (repoSortSelect?.value || "pv") as "pv" | "uv" | "desktop_pv";
+
+    const filtered = data.top_repos
+      .filter((r) => !query || r.repo_slug.toLowerCase().includes(query))
+      .slice()
+      .sort((a, b) => b[sortBy] - a[sortBy]);
+
+    if (filtered.length === 0) {
+      body.innerHTML = `<tr><td colspan="6" class="text-text-secondary px-3 py-6 text-center text-xs">暂无匹配的仓库数据</td></tr>`;
+      return;
+    }
+
+    body.innerHTML = filtered
+      .map(
+        (r, idx) => `<tr>
+          <td class="text-text-secondary px-3 py-2">${idx + 1}</td>
+          <td class="px-3 py-2 font-mono-code font-medium">${escHtml(r.repo_slug)}</td>
+          <td class="px-3 py-2 text-right font-medium">${fmtNum(r.pv)}</td>
+          <td class="px-3 py-2 text-right">${fmtNum(r.uv)}</td>
+          <td class="text-text-secondary px-3 py-2 text-right">${fmtPct(r.pv_share, 1)}</td>
+          <td class="text-text-secondary px-3 py-2 text-right">${fmtNum(r.desktop_pv)}</td>
+        </tr>`,
+      )
+      .join("");
+  }
+
+  function renderDashboard(data: TrafficResponse): void {
+    latestData = data;
+    const { meta, summary, by_locale } = data;
+
+    if (startInput) startInput.value = meta.range.start;
+    if (endInput) endInput.value = meta.range.end;
+
+    if (coverageNote) {
+      coverageNote.textContent = [
+        `统计区间 ${meta.range.start} ~ ${meta.range.end}（${meta.range.days} 天，UTC+0）`,
+        `最早流量记录 ${meta.coverage_since.first_stat_date || "暂无"}`,
+        `桌面占比始于 ${meta.coverage_since.desktop || "尚未有数据"}`,
+      ].join(" · ");
+    }
+    if (statusLine) {
+      statusLine.textContent = `更新时间 ${fmtLocalTime(meta.generated_at)}（本地时间）`;
+    }
+
+    setText("[data-kpi-pv]", fmtNum(summary.pv));
+    applyGrowthBadge("[data-kpi-pv-growth]", summary.pv_growth_rate, summary.growth_comparable);
+    setText("[data-kpi-pv-sub]", `日均 ${fmtNum(summary.avg_daily_pv)} PV`);
+
+    setText("[data-kpi-uv]", fmtNum(summary.uv));
+    applyGrowthBadge("[data-kpi-uv-growth]", summary.uv_growth_rate, summary.growth_comparable);
+    setText("[data-kpi-uv-sub]", `日均 ${fmtNum(summary.avg_daily_uv)} UV`);
+
+    setText("[data-kpi-online]", fmtNum(summary.online_now));
+    setText("[data-kpi-online-sub]", `当前全站 5 分钟活跃读者`);
+
+    setText("[data-kpi-desktop-share]", fmtPct(summary.desktop_pv_share, 1));
+    setText(
+      "[data-kpi-desktop-sub]",
+      summary.desktop_pv > 0 ? `桌面 PV ${fmtNum(summary.desktop_pv)} / UV ${fmtNum(summary.desktop_uv)}` : "等待桌面端新数据",
+    );
+
+    setText("[data-kpi-depth]", summary.pages_per_uv !== null ? `${summary.pages_per_uv.toFixed(2)} 页/人` : "—");
+    setText("[data-kpi-active-repos]", `区间活跃 ${fmtNum(summary.active_repos)} / 总收录 ${fmtNum(siteMeta.indexedRepos)} 仓`);
+
+    setText("[data-kpi-concentration]", fmtPct(summary.top10_pv_share, 1));
+    setText("[data-kpi-concentration-sub]", `前 10 大热门仓库 PV 集中度`);
+
+    renderTrendChart(data);
+
+    const localeBars = document.querySelector<HTMLElement>("[data-locale-bars]");
+    if (localeBars) {
+      if (by_locale.length === 0) {
+        localeBars.innerHTML = `<div class="text-text-secondary py-6 text-center text-xs">当前区间暂无数据</div>`;
+      } else {
+        localeBars.innerHTML = by_locale
+          .map((item) => {
+            const pct = item.pv_share !== null ? Math.max(2, Math.round(item.pv_share * 1000) / 10) : 0;
+            const locName = siteMeta.localeLabels[item.locale]?.zh || item.locale;
+            return `<div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="font-medium">${escHtml(locName)} <span class="text-text-secondary font-mono-code text-[11px]">(${escHtml(item.locale)})</span></span>
+                <span class="tabular-nums">${fmtNum(item.pv)} PV <span class="text-text-secondary">· ${fmtPct(item.pv_share, 1)}</span></span>
+              </div>
+              <div class="bg-main mt-1 h-2 w-full overflow-hidden rounded-full">
+                <div class="h-full rounded-full bg-blue-500/80" style="width:${pct}%"></div>
+              </div>
+              <div class="text-text-secondary mt-0.5 flex justify-between text-[11px] tabular-nums">
+                <span>UV ${fmtNum(item.uv)}</span>
+                <span>桌面 PV ${fmtNum(item.desktop_pv)}</span>
+              </div>
+            </div>`;
+          })
+          .join("");
+      }
+    }
+
+    renderReposTable(data);
+  }
+
+  function getPitchOptions(): Record<string, boolean> {
+    const opts: Record<string, boolean> = {};
+    for (const input of pitchOptInputs) {
+      const key = input.getAttribute("data-pitch-opt");
+      if (key) opts[key] = input.checked;
+    }
+    return opts;
+  }
+
+  function buildPitchSummaryText(data: TrafficResponse, lang: "zh" | "en"): string {
+    const completedDays = data.daily_series.filter((d) => !d.is_today);
+    const useCompletedOnly = completedDays.some((d) => d.pv > 0);
+    const series = useCompletedOnly ? completedDays : data.daily_series;
+    const pv = series.reduce((acc, d) => acc + d.pv, 0);
+    const uv = series.reduce((acc, d) => acc + d.uv, 0);
+    const start = series[0]?.date || data.meta.range.start;
+    const end = series[series.length - 1]?.date || data.meta.range.end;
+    const days = series.length;
+    const locFilter = data.meta.filters.locale;
+    const locName = locFilter ? siteMeta.localeLabels[locFilter]?.[lang] || locFilter : null;
+
+    const topLocText = data.by_locale
+      .slice(0, 4)
+      .map((l) => {
+        const name = siteMeta.localeLabels[l.locale]?.[lang] || l.locale;
+        return `${name} ${fmtPct(l.pv_share, 1)}`;
+      })
+      .join(" / ");
+
+    if (lang === "en") {
+      const lines = [
+        `zdoc.app — GitHub Developer Audience Snapshot (${start} to ${end}, ${days}d UTC${locName ? `, ${locName}` : ""})`,
+        `- Document Pageviews: ${fmtNum(pv)} (~${fmtNum(Math.round(pv / Math.max(1, days)))}/day)`,
+        `- Active Developer Readers: ${fmtNum(uv)} cumulative daily readers`,
+      ];
+      if (data.summary.growth_comparable && data.summary.pv_growth_rate !== null && data.summary.pv_growth_rate > 0) {
+        lines.push(`- Period Growth: ${fmtSignedPct(data.summary.pv_growth_rate, 1)} vs. previous ${data.meta.range.days}d`);
+      }
+      if (data.summary.desktop_pv_share !== null) {
+        lines.push(`- Desktop Share (>=1024px sidebar eligible): ${fmtPct(data.summary.desktop_pv_share, 1)}`);
+      }
+      lines.push(`- Indexed Open-Source Repos: ${fmtNum(siteMeta.indexedRepos)} across ${siteMeta.supportedLangs} languages`);
+      if (!locFilter && topLocText) {
+        lines.push(`- Top Languages: ${topLocText}`);
+      }
+      lines.push(`- Placement: Exclusive desktop right-sidebar sponsor card (no rotation, clean GitHub-native layout, custom UTM supported).`);
+      return lines.join("\n");
+    }
+
+    const lines = [
+      `zdoc.app — GitHub 开发者受众数据概览（${start} ~ ${end}，共 ${days} 天 UTC${locName ? `，${locName}区` : ""}）`,
+      `- 文档阅读量（PV）：${fmtNum(pv)}（日均约 ${fmtNum(Math.round(pv / Math.max(1, days)))}）`,
+      `- 开发者阅读人次（UV）：${fmtNum(uv)}`,
+    ];
+    if (data.summary.growth_comparable && data.summary.pv_growth_rate !== null && data.summary.pv_growth_rate > 0) {
+      lines.push(`- 周期环比增速：${fmtSignedPct(data.summary.pv_growth_rate, 1)}（对比上 ${data.meta.range.days} 天）`);
+    }
+    if (data.summary.desktop_pv_share !== null) {
+      lines.push(`- 桌面端占比（≥1024px 侧边栏可展示）：${fmtPct(data.summary.desktop_pv_share, 1)}`);
+    }
+    lines.push(`- 收录热门开源项目：${fmtNum(siteMeta.indexedRepos)} 个（覆盖 ${siteMeta.supportedLangs} 种语言）`);
+    if (!locFilter && topLocText) {
+      lines.push(`- 主要语种占比：${topLocText}`);
+    }
+    lines.push(`- 广告位形态：桌面端右侧固定独占赞助位（不轮播、原生 GitHub 风格、支持专属 UTM 追踪）。`);
+    return lines.join("\n");
+  }
+
+  function renderPitchModal(): void {
+    if (!latestData || !pitchCanvas) return;
+    const data = latestData;
+    const opts = getPitchOptions();
+    const isEn = pitchLang === "en";
+
+    // Exclude incomplete UTC today only when completed historical days have traffic
+    const completedDays = data.daily_series.filter((d) => !d.is_today);
+    const useCompletedOnly = completedDays.some((d) => d.pv > 0);
+    const series = useCompletedOnly ? completedDays : data.daily_series;
+    const totalPv = series.reduce((acc, d) => acc + d.pv, 0);
+    const totalUv = series.reduce((acc, d) => acc + d.uv, 0);
+    const start = series[0]?.date || data.meta.range.start;
+    const end = series[series.length - 1]?.date || data.meta.range.end;
+    const locFilter = data.meta.filters.locale;
+    const locName = locFilter ? siteMeta.localeLabels[locFilter]?.[pitchLang] || locFilter : null;
+
+    const metrics: Array<{ label: string; value: string; sub: string }> = [];
+    if (opts.pv) {
+      metrics.push({
+        label: isEn ? "Document Views (PV)" : "文档阅读量（PV）",
+        value: fmtNum(totalPv),
+        sub: isEn
+          ? `~${fmtNum(Math.round(totalPv / Math.max(1, series.length)))} / day`
+          : `日均约 ${fmtNum(Math.round(totalPv / Math.max(1, series.length)))}`,
+      });
+    }
+    if (opts.uv) {
+      metrics.push({
+        label: isEn ? "Developer Readers (UV)" : "开发者读者人次（UV）",
+        value: fmtNum(totalUv),
+        sub: isEn ? "Cookie-free, bot-filtered" : "已过滤爬虫与自动化流量",
+      });
+    }
+    if (opts.growth && data.summary.growth_comparable && data.summary.pv_growth_rate !== null) {
+      metrics.push({
+        label: isEn ? "Period Growth" : "周期环比增速",
+        value: fmtSignedPct(data.summary.pv_growth_rate, 1),
+        sub: isEn ? `vs. prior ${data.meta.range.days} days` : `对比上一 ${data.meta.range.days} 天周期`,
+      });
+    }
+    if (opts.desktop && data.summary.desktop_pv_share !== null) {
+      metrics.push({
+        label: isEn ? "Desktop Share" : "桌面端占比",
+        value: fmtPct(data.summary.desktop_pv_share, 1),
+        sub: isEn ? "Viewport ≥ 1024px" : "视口 ≥ 1024px 可展示广告位",
+      });
+    }
+    metrics.push({
+      label: isEn ? "Indexed GitHub Repos" : "收录热门 GitHub 项目",
+      value: `${fmtNum(siteMeta.indexedRepos)}+`,
+      sub: isEn ? `${siteMeta.supportedLangs} languages supported` : `覆盖 ${siteMeta.supportedLangs} 种开发者语种`,
+    });
+
+    // Mini SVG trend chart (completed days only)
+    let chartHtml = "";
+    if (opts.chart && series.length >= 2) {
+      const maxPv = Math.max(4, ...series.map((d) => d.pv));
+      const W = 640;
+      const H = 128;
+      const padL = 8;
+      const padR = 8;
+      const padT = 10;
+      const padB = 22;
+      const innerW = W - padL - padR;
+      const innerH = H - padT - padB;
+      const slotW = innerW / series.length;
+      const barW = Math.max(3, Math.min(20, slotW * 0.65));
+      const step = Math.max(1, Math.ceil(series.length / 6));
+
+      const bars = series
+        .map((d, i) => {
+          const h = (d.pv / maxPv) * innerH;
+          const x = padL + i * slotW + (slotW - barW) / 2;
+          const y = padT + innerH - h;
+          const tick =
+            i === 0 || i === series.length - 1 || i % step === 0
+              ? `<text x="${(padL + i * slotW + slotW / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.5">${escHtml(d.date.slice(5))}</text>`
+              : "";
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${Math.max(1, h).toFixed(1)}" rx="2" fill="#3b82f6" opacity="0.85" />${tick}`;
+        })
+        .join("");
+
+      chartHtml = `
+        <div class="border-border bg-surface/50 rounded-[8px] border p-4">
+          <div class="text-text-secondary mb-2 flex items-center justify-between text-[11px]">
+            <span>${isEn ? "Daily Document Views Trend" : "每日文档阅读量趋势"}</span>
+            <span>${escHtml(start)} ~ ${escHtml(end)} (UTC)</span>
+          </div>
+          <svg viewBox="0 0 ${W} ${H}" class="h-[128px] w-full">${bars}</svg>
+        </div>
+      `;
+    }
+
+    let localesHtml = "";
+    if (opts.locales && !locFilter && data.by_locale.length > 0) {
+      const top5 = data.by_locale.slice(0, 5);
+      localesHtml = `
+        <div>
+          <div class="text-text-secondary mb-2 text-xs font-medium">${isEn ? "Audience by Language" : "主要受众语种分布"}</div>
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            ${top5
+              .map((l) => {
+                const name = siteMeta.localeLabels[l.locale]?.[pitchLang] || l.locale;
+                const pct = l.pv_share !== null ? Math.max(2, Math.round(l.pv_share * 1000) / 10) : 0;
+                return `<div class="border-border bg-surface/40 rounded-[6px] border px-3 py-2">
+                  <div class="flex justify-between text-xs">
+                    <span class="font-medium">${escHtml(name)}</span>
+                    <span class="text-text-secondary tabular-nums">${fmtPct(l.pv_share, 1)}</span>
+                  </div>
+                  <div class="bg-main mt-1.5 h-1.5 w-full overflow-hidden rounded-full">
+                    <div class="h-full rounded-full bg-blue-500/80" style="width:${pct}%"></div>
+                  </div>
+                </div>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    let topicsHtml = "";
+    if (opts.topics && siteMeta.topTopics.length > 0) {
+      topicsHtml = `
+        <div>
+          <div class="text-text-secondary mb-2 text-xs font-medium">${isEn ? "Core Developer Topics" : "核心覆盖技术领域"}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${siteMeta.topTopics
+              .map(
+                (t) =>
+                  `<span class="border-border bg-surface text-text-secondary rounded-full border px-2.5 py-0.5 font-mono-code text-[11px]">${escHtml(t)}</span>`,
+              )
+              .join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    const title = isEn
+      ? `zdoc.app · Developer Audience Snapshot${locName ? ` (${locName})` : ""}`
+      : `zdoc.app · 开发者受众数据概览${locName ? `（${locName}）` : ""}`;
+    const subtitle = isEn
+      ? `Multilingual GitHub README platform · ${start} to ${end} (${series.length} days, UTC${useCompletedOnly ? "" : ", incl. today"})`
+      : `多语言 GitHub 文档阅读平台 · ${start} ~ ${end}（${series.length} 天，UTC${useCompletedOnly ? " 完整日" : "，含今日"}）`;
+
+    pitchCanvas.innerHTML = `
+      <div class="border-border flex flex-wrap items-start justify-between gap-3 border-b pb-4">
+        <div>
+          <div class="text-text-main text-lg font-bold tracking-tight">${escHtml(title)}</div>
+          <div class="text-text-secondary mt-1 text-xs">${escHtml(subtitle)}</div>
+        </div>
+        <span class="border-border bg-surface text-text-secondary rounded-full border px-2.5 py-1 text-[11px] font-medium">
+          100% GitHub Developers
+        </span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+        ${metrics
+          .map(
+            (m) => `<div class="border-border bg-surface/50 rounded-[8px] border p-3.5">
+              <div class="text-text-secondary text-[11px]">${escHtml(m.label)}</div>
+              <div class="text-text-main mt-1 text-xl font-bold tabular-nums">${escHtml(m.value)}</div>
+              <div class="text-text-secondary mt-0.5 text-[11px]">${escHtml(m.sub)}</div>
+            </div>`,
+          )
+          .join("")}
+      </div>
+
+      ${chartHtml}
+      ${localesHtml}
+      ${topicsHtml}
+    `;
+  }
+
+  async function fetchTraffic(ctrl: AdminShellController | null = shellCtrl): Promise<void> {
+    if (!ctrl) return;
+    const params = new URLSearchParams();
+    if (activeDays !== null) {
+      params.set("days", String(activeDays));
+    } else if (startInput?.value && endInput?.value) {
+      params.set("start", startInput.value);
+      params.set("end", endInput.value);
+    } else {
+      params.set("days", "30");
+    }
+    if (localeSelect?.value) params.set("locale", localeSelect.value);
+    if (excludeTodayCheckbox?.checked) params.set("exclude_today", "1");
+
+    if (statusLine) statusLine.textContent = "加载中…";
+    errorBanner?.classList.add("hidden");
+
+    try {
+      const data = await ctrl.fetchJson<TrafficResponse>(`/api/internal/traffic?${params.toString()}`);
+      if (!data) return;
+      ctrl.showDashboard();
+      updateToggleButtons();
+      renderDashboard(data);
+    } catch (err) {
+      ctrl.showDashboard();
+      if (errorBanner) {
+        errorBanner.textContent = `数据加载失败：${err instanceof Error ? err.message : String(err)}`;
+        errorBanner.classList.remove("hidden");
+      }
+      if (statusLine) statusLine.textContent = "加载失败";
+    }
+  }
+
+  for (const btn of rangeButtons) {
+    btn.addEventListener("click", () => {
+      activeDays = Number(btn.getAttribute("data-range-days")) || 30;
+      updateToggleButtons();
+      void fetchTraffic();
+    });
+  }
+
+  startInput?.addEventListener("change", () => {
+    activeDays = null;
+    updateToggleButtons();
+  });
+  endInput?.addEventListener("change", () => {
+    activeDays = null;
+    updateToggleButtons();
+  });
+
+  refreshBtn?.addEventListener("click", () => void fetchTraffic());
+  localeSelect?.addEventListener("change", () => void fetchTraffic());
+  excludeTodayCheckbox?.addEventListener("change", () => void fetchTraffic());
+
+  for (const btn of granularityButtons) {
+    btn.addEventListener("click", () => {
+      const g = btn.getAttribute("data-granularity");
+      if (g === "daily" || g === "weekly") {
+        activeGranularity = g;
+        updateToggleButtons();
+        if (latestData) renderTrendChart(latestData);
+      }
+    });
+  }
+
+  for (const btn of metricModeButtons) {
+    btn.addEventListener("click", () => {
+      const m = btn.getAttribute("data-metric-mode");
+      if (m === "pv" || m === "uv" || m === "desktop") {
+        activeMetricMode = m;
+        updateToggleButtons();
+        if (latestData) renderTrendChart(latestData);
+      }
+    });
+  }
+
+  repoSearchInput?.addEventListener("input", () => {
+    if (latestData) renderReposTable(latestData);
+  });
+  repoSortSelect?.addEventListener("change", () => {
+    if (latestData) renderReposTable(latestData);
+  });
+
+  copyJsonBtn?.addEventListener("click", async () => {
+    if (!latestData) return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(latestData, null, 2));
+      const prev = copyJsonBtn.textContent;
+      copyJsonBtn.textContent = "已复制 JSON";
+      setTimeout(() => {
+        copyJsonBtn.textContent = prev || "复制 JSON";
+      }, 2000);
+    } catch {}
+  });
+
+  exportJsonBtn?.addEventListener("click", () => {
+    if (!latestData) return;
+    const { start, end } = latestData.meta.range;
+    downloadFile(
+      `zdoc-traffic-${start}_to_${end}.json`,
+      JSON.stringify(latestData, null, 2),
+      "application/json;charset=utf-8",
+    );
+  });
+
+  exportReposCsvBtn?.addEventListener("click", () => {
+    if (!latestData) return;
+    const { start, end } = latestData.meta.range;
+    const header = ["repo_slug", "pv", "uv", "pv_share_pct", "desktop_pv", "desktop_uv"];
+    const rows = latestData.top_repos.map((r) => [
+      r.repo_slug,
+      r.pv,
+      r.uv,
+      r.pv_share === null ? "" : (r.pv_share * 100).toFixed(2),
+      r.desktop_pv,
+      r.desktop_uv,
+    ]);
+    const csv = "\uFEFF" + [header, ...rows].map((row) => row.map(csvCell).join(",")).join("\n");
+    downloadFile(`zdoc-top-repos-${start}_to_${end}.csv`, csv, "text/csv;charset=utf-8");
+  });
+
+  // Pitch modal events
+  const closePitch = () => {
+    pitchModal?.classList.add("hidden");
+    pitchModal?.classList.remove("flex");
+    document.body.style.overflow = "";
+  };
+
+  openPitchBtn?.addEventListener("click", () => {
+    if (!latestData || !pitchModal) return;
+    renderPitchModal();
+    updateToggleButtons();
+    pitchModal.classList.remove("hidden");
+    pitchModal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+  });
+
+  closePitchBtn?.addEventListener("click", closePitch);
+  pitchModal?.addEventListener("click", (e) => {
+    if (e.target === pitchModal) closePitch();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && pitchModal && !pitchModal.classList.contains("hidden")) {
+      closePitch();
+    }
+  });
+
+  for (const btn of pitchLangButtons) {
+    btn.addEventListener("click", () => {
+      const lang = btn.getAttribute("data-pitch-lang");
+      if (lang === "zh" || lang === "en") {
+        pitchLang = lang;
+        updateToggleButtons();
+        renderPitchModal();
+      }
+    });
+  }
+
+  for (const input of pitchOptInputs) {
+    input.addEventListener("change", () => renderPitchModal());
+  }
+
+  copyPitchTextBtn?.addEventListener("click", async () => {
+    if (!latestData) return;
+    try {
+      await navigator.clipboard.writeText(buildPitchSummaryText(latestData, pitchLang));
+      const prev = copyPitchTextBtn.textContent;
+      copyPitchTextBtn.textContent = "已复制简介";
+      setTimeout(() => {
+        copyPitchTextBtn.textContent = prev || "复制文字简介";
+      }, 2000);
+    } catch {}
+  });
+
+  updateToggleButtons();
+  shellCtrl = initAdminShell({
+    pageTitle: "流量总览 | zdoc.app",
+    onReady: (shell) => fetchTraffic(shell),
+    onLogout: () => {
+      latestData = null;
+      closePitch();
+    },
+  });
+</script>
