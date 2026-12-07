@@ -347,6 +347,7 @@
 - [Ten Proofs (OpenAI, 2026)](https://github.com/openai/ten-proofs) - 数学与理论计算机科学十项重大进展的 Lean 4 形式化，包括改进的球填充界、非 sofic 群、Connes 刚性猜想的反例与量子并行重复；随 OpenAI 论文与推理过程讲解一并发布（57+ stars，Apache 2.0）
 - [OpenAI Math Manuscripts (OpenAI, 2026)](https://github.com/openai/math) - 涵盖 375 个家族、共 730 篇数学研究手稿的大规模数据集，由 OpenAI 内部模型在数论、组合数学、分析与数学物理等开放研究问题的评估中生成；约 42% 的主要结果已使用 Lean 形式化，附带形式化目录与比较器（comparator）验证挑战，以及代表性成果（π 的无理指数、对称与一般 Mahler 猜想、稀释自旋玻璃的 Mézard–Parisi 公式、自由群因子同构问题）的精简推理摘要；作为 Ten Proofs 的后续工作以原始研究数据形式发布，供社区验证（18.7K+ stars，Apache 2.0）
 - [Formal Quantum Computation (Google DeepMind, arXiv 2026)](https://github.com/google-deepmind/formal-quantum-computation) - 用于形式化描述与验证量子程序的 Lean 4 库，以含经典变量的量子 Hoare 逻辑为基础，构建于 Mathlib4 与 Physlib 的 QuantumInfo 之上；核心库（电路、门、寄存器、资源计数、经验证的关键算法）与 QuantumComputationSpecs 基准挑战配套，用于自动定理证明与 AI 辅助的量子程序发现，并在专门分支上公开了论文中由 AI 发现的形式化验证量子程序（arXiv 2611.09822，105+ stars，Apache 2.0）
+- [Formal Papers & PaperLib (Google DeepMind, 2026)](https://github.com/google-deepmind/formal-papers) - 前所未有规模的由 AI 自主生成并经机器验证的数学与计算机科学论文 Lean 4 形式化开放合集：涵盖从古代到 2026 年的 arXiv 论文、期刊文章与书籍，按时期分片存储在共享库 PaperLib（包含可复用定义、结构与定理）之上，包含数千份通过内核检查的形式化证明（无 `sorry`）；为尚待完整理论支撑的文献结果引入带标签的“megatheorem”公理，并提供基于 formalization.yaml 的逐论文公理依赖追踪、预构建缓存、PaperLib 搜索 CLI 及记录非形式与形式化差异的说明文档，作为实验性成果附带明确的纠错提示发布供社区验证（460+ Stars，Apache 2.0）
 - [AlphaGeometry](https://github.com/google-deepmind/alphageometry) - DeepMind 的奥赛级几何定理证明器，将神经语言模型与符号演绎引擎结合；AlphaGeometry2 以金牌选手水平解决 84% 的 IMO 几何题（42/50）（Nature 2024）
 - [Goedel-Prover-V2](https://github.com/Goedel-LM/Goedel-Prover-V2) - Lean 4 中最强的开源自动定理证明器：8B 模型在 MiniF2F 上以 84.6% 追平 DeepSeek-Prover-V2-671B，32B 模型借助自我纠错达到 90.4%，采用脚手架式数据合成与验证器引导的证明精炼（Princeton，2025）
 - [DeepSeek-Prover-V2](https://github.com/deepseek-ai/DeepSeek-Prover-V2) - DeepSeek 面向 Lean 4 形式化定理证明的开源大模型，通过递归子目标分解，并借助 DeepSeek-V3 驱动的强化学习整合非形式与形式数学推理，公开权重并提供 ProverBench 评测（2025）
@@ -781,6 +782,7 @@
 - [MatBench](https://github.com/materialsproject/matbench) - 材料信息学基准
 - [matminer (Computational Materials Science 2018)](https://github.com/hackingmaterials/matminer) - 面向材料科学的数据挖掘工具包，提供 100 多种特征化器，把晶体结构、成分与能带结构转换为可供 ML 使用的描述符，并可从 Materials Project、AFLOW 与 Citrination 数据集程序化检索；支撑 MatBench 生态与数百项材料信息学研究（Berkeley Lab / LBNL，624+ stars，BSD 风格 LBNL 许可，持续维护）
 - [Best of Atomistic Machine Learning](https://github.com/JuDFTteam/best-of-atomistic-machine-learning) - 面向材料科学的原子尺度机器学习项目精选列表
+- [Materials Simulation Skills](https://github.com/HeshamFS/materials-simulation-skills) - 包含 24 项 Agent Skills 及经过测试的 Python 计算器，为 AI 编程助手赋予计算材料科学与数值模拟的真实专业能力：CFL/数值稳定性检查、求解器选择、网格划分、收敛性诊断、验证与确认（V&V）、FAIR 数据、材料本体及 HPC 工作流；遵循开放的 Agent Skills 标准，兼容 Claude Code、Codex、Cursor 及 20 余种 Agent 工具，附带 PyPI 包与 CI（ICAMS，波鸿鲁尔大学，96+ Stars，Apache 2.0，2025）
 
 #### 化学合成
 - [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) - AstraZeneca 的工业级逆合成规划工具，使用 MCTS 递归地把分子分解为可购买的前体，支持多步路线打分与自定义单步模型（v4.0，2024）
@@ -962,6 +964,7 @@
 ## 📈 数据集与基准
 
 ### 跨学科
+- [Buffio](https://huggingface.co/datasets/2XP/buffio-discoveries) - 由 AI 系统做出的科学发现开放目录，涵盖九大领域（生物学、化学、物理学、数学、医学、气候、天文学、计算机科学、地球科学）共 143 条记录，每条均链接至原始论文、预印本或官方公告，并附带可筛选的证据状态以区分计算预测与实验验证结果；提供附带数据集卡片与引用文件的 CSV/JSON，并在 Zenodo 发布版本化存档（CC BY 4.0，2026）
 - [Hugging Face Datasets](https://huggingface.co/datasets) - 全面的机器学习研究数据集与科学数据集合
 - [Google Dataset Search](https://datasetsearch.research.google.com/) - 查找科学数据集
 

@@ -346,6 +346,7 @@
 - [Ten Proofs (OpenAI, 2026)](https://github.com/openai/ten-proofs) - 수학과 이론 컴퓨터과학의 10대 진전을 Lean 4로 형식화한 것으로, 개선된 구 채우기 상한, 비 sofique 군, Connes 강성 추측에 대한 반례, 양자 병렬 반복을 포함합니다. OpenAI 논문과 추론 해설과 함께 공개되었습니다 (57+ 스타, Apache 2.0)
 - [OpenAI Math Manuscripts (OpenAI, 2026)](https://github.com/openai/math) - 정수론, 조합론, 해석학, 수리물리학에 걸친 미해결 연구 문제 평가 과정에서 내부 OpenAI 모델이 생성한 375개 패밀리, 총 730편의 수학 연구 원고 대규모 컬렉션입니다. 주요 결과의 약 42%가 Lean으로 형식화되어 형식화 카탈로그 및 비교기(comparator) 검증 과제와 함께 제공되며, 대표 성과(π의 무리수 지수, 대칭 및 일반 Mahler 추측, 희석 스핀 유리의 Mézard–Parisi 공식, 자유군 인자 동형 문제)에 대한 축약 추론 요약이 포함되어 Ten Proofs의 후속작으로 커뮤니티 검증을 위한 원시 연구 데이터로 공개되었습니다 (18.7K+ 스타, Apache 2.0)
 - [Formal Quantum Computation (Google DeepMind, arXiv 2026)](https://github.com/google-deepmind/formal-quantum-computation) - 양자 프로그램을 형식적으로 명세하고 검증하기 위한 Lean 4 라이브러리로, 고전 변수를 포함한 양자 Hoare 논리에 기반하며 Mathlib4와 Physlib의 QuantumInfo 위에 구축되었습니다. 핵심 라이브러리(회로, 게이트, 레지스터, 자원 계수, 검증된 핵심 알고리즘)와 자동 정리 증명 및 AI 지원 양자 프로그램 발견을 위한 QuantumComputationSpecs 벤치마크 과제를 결합하고, 논문에서 AI가 발견한 형식 검증된 양자 프로그램을 전용 브랜치에 공개합니다 (arXiv 2611.09822, 105+ 스타, Apache 2.0)
+- [Formal Papers & PaperLib (Google DeepMind, 2026)](https://github.com/google-deepmind/formal-papers) - 전례 없는 규모로 AI가 자율 생성하고 기계 검증한 수학 및 컴퓨터 과학 연구 논문의 Lean 4 형식화 오픈 컬렉션: 고대부터 2026년까지의 arXiv 논문, 학술지 논문, 도서를 시대별 저장소로 샤딩한 수천 건의 커널 검증 형식화(`sorry` 없음)를 재사용 가능한 정의·구조·정리 공유 라이브러리 PaperLib 위에 구축. 완전한 이론이 아직 없는 문헌 결과를 위한 태그된 "megatheorem" 공리를 도입하며, formalization.yaml 기반 논문별 공리 의존성 추적, 사전 빌드된 빌드 캐시, PaperLib 검색 CLI, 비형식-형식 간 불일치를 기록한 형식화 노트를 제공하고 커뮤니티 검증을 위한 실험적 산출물로서 오류 가능성을 명시해 공개(460+ 스타, Apache 2.0)
 - [AlphaGeometry](https://github.com/google-deepmind/alphageometry) - 신경 언어 모델과 기호 연역 엔진을 결합한 DeepMind의 올림피아드급 기하 정리 증명기로, AlphaGeometry2는 IMO 기하 문제의 84%(42/50)를 금메달리스트 수준으로 풉니다 (Nature 2024)
 - [Goedel-Prover-V2](https://github.com/Goedel-LM/Goedel-Prover-V2) - Lean 4에서 가장 강력한 오픈소스 자동 정리 증명기입니다. 8B 모델은 MiniF2F에서 84.6%로 DeepSeek-Prover-V2-671B와 동등하고, 32B 모델은 자기 수정으로 90.4%를 달성하며, 비계형 데이터 합성과 검증기 유도 증명 정제를 사용합니다 (Princeton, 2025)
 - [DeepSeek-Prover-V2](https://github.com/deepseek-ai/DeepSeek-Prover-V2) - Lean 4 형식 정리 증명을 위한 DeepSeek의 오픈소스 대규모 언어 모델로, 재귀적 하위 목표 분해와 DeepSeek-V3 기반 강화학습을 통해 비형식·형식 수학 추론을 통합하며, 공개 가중치와 ProverBench 평가를 제공합니다 (2025)
@@ -780,6 +781,7 @@
 - [MatBench](https://github.com/materialsproject/matbench) - 재료 정보학 벤치마크
 - [matminer (Computational Materials Science 2018)](https://github.com/hackingmaterials/matminer) - 재료 과학을 위한 데이터 마이닝 툴킷으로, 결정 구조·조성·밴드 구조를 ML 가능한 기술자로 변환하는 100개 이상의 특징화 기능과 Materials Project, AFLOW, Citrination에서의 프로그래밍 방식 조회를 제공합니다. MatBench 생태계와 수백 건의 재료 정보학 연구를 뒷받침합니다 (Berkeley Lab / LBNL, 624+ stars, BSD 계열 LBNL 라이선스, 활발히 유지 관리)
 - [Best of Atomistic Machine Learning](https://github.com/JuDFTteam/best-of-atomistic-machine-learning) - 재료 과학을 위한 원자론 ML 프로젝트 큐레이션 목록
+- [Materials Simulation Skills](https://github.com/HeshamFS/materials-simulation-skills) - 검증된 Python 계산기를 포함한 24개의 Agent Skills로 AI 코딩 에이전트에 전산 재료 과학 및 수치 시뮬레이션 전문 역량을 제공: CFL/수치 안정성 검사, 솔버 선택, 메싱, 수렴 진단, 검증 및 타당성 확인(V&V), FAIR 데이터, 재료 온톨로지, HPC 워크플로 지원. 오픈 Agent Skills 표준을 따르며 Claude Code, Codex, Cursor 등 20개 이상의 에이전트 도구와 연동되고 PyPI 패키지 및 CI 포함(ICAMS, Ruhr-Universität Bochum, 96+ 스타, Apache 2.0, 2025)
 
 #### 화학 합성
 - [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) - AstraZeneca의 산업 수준 역합성 계획 도구로, MCTS를 사용해 분자를 구매 가능한 전구체로 재귀적으로 분해하며 다단계 경로 점수화와 사용자 정의 단일 단계 모델을 지원합니다 (v4.0, 2024)
@@ -961,6 +963,7 @@
 ## 📈 데이터셋 및 벤치마크
 
 ### 학제 간
+- [Buffio](https://huggingface.co/datasets/2XP/buffio-discoveries) - AI 시스템이 이룬 과학적 발견의 오픈 카탈로그로 9개 분야(생물학, 화학, 물리학, 수학, 의학, 기후, 천문학, 컴퓨팅, 지구과학)에 걸친 143개 항목을 수록하며, 각 항목은 원 논문·프리프린트·공식 발표와 연결되고 계산적 예측과 실험적으로 검증된 결과를 구분하는 필터링 가능한 근거 상태를 제공; 데이터셋 카드 및 인용 파일이 포함된 CSV/JSON 형식, Zenodo 버전 릴리스 제공(CC BY 4.0, 2026)
 - [Hugging Face Datasets](https://huggingface.co/datasets) - 포괄적인 ML 연구 데이터셋과 과학 데이터 컬렉션
 - [Google Dataset Search](https://datasetsearch.research.google.com/) - 과학 데이터셋 찾기
 

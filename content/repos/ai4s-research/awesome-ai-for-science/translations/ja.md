@@ -346,6 +346,7 @@
 - [Ten Proofs (OpenAI, 2026)](https://github.com/openai/ten-proofs) - 数学と理論計算機科学における 10 の主要な進展の Lean 4 形式化で、改善された球充填の上界、非 sofique 群、Connes の剛性予想への反例、量子並列繰り返しを含みます。OpenAI の論文と推論の解説とともに公開されています（57+ スター、Apache 2.0）
 - [OpenAI Math Manuscripts (OpenAI, 2026)](https://github.com/openai/math) - 整数論、組合せ論、解析学、数理物理学にわたる未解決研究課題の評価において OpenAI 内部モデルが生成した、375 ファミリーにまとめられた 730 本の数学研究原稿の大規模コレクションです。主要結果の約 42% が Lean で形式化されており、形式化カタログとコンパレータ検証チャレンジに加え、主要成果（π の無理数度、対称および一般の Mahler 予想、希釈スピングラスの Mézard–Parisi 公式、自由群因子の同型問題）の要約された推論サマリーを含み、Ten Proofs の後継としてコミュニティ検証用の生研究データとして公開されています（18.7K+ スター、Apache 2.0）
 - [Formal Quantum Computation (Google DeepMind, arXiv 2026)](https://github.com/google-deepmind/formal-quantum-computation) - 量子プログラムを形式的に仕様記述し検証するための Lean 4 ライブラリで、古典変数を含む量子 Hoare 論理に基づき、Mathlib4 と Physlib の QuantumInfo 上に構築されています。コアライブラリ（回路、ゲート、レジスタ、リソース計数、検証済みの主要アルゴリズム）と、自動定理証明および AI 支援の量子プログラム発見のための QuantumComputationSpecs ベンチマーク課題を組み合わせ、論文で AI が発見した形式的検証済み量子プログラムを専用ブランチで公開しています（arXiv 2611.09822、105+ スター、Apache 2.0）
+- [Formal Papers & PaperLib (Google DeepMind, 2026)](https://github.com/google-deepmind/formal-papers) - 前例のない規模で AI が自律生成し機械検証した数学・計算機科学論文の Lean 4 形式化オープンコレクション：古代から 2026 年までの arXiv 論文・学術誌論文・書籍を対象に時期別リポジトリへ分割された数千件のカーネル検証済み形式化（`sorry` なし）を、再利用可能な定義・構造・定理の共有ライブラリ PaperLib 上に構築。完全な理論が未整備の文献結果に対するタグ付き「megatheorem」公理を導入し、formalization.yaml による論文ごとの公理依存追跡、事前ビルド済みキャッシュ、PaperLib 検索 CLI、非形式と形式の差異を記録した形式化ノートを備え、コミュニティ検証用の実験的成果物として誤りの可能性を明記して公開（460+ スター、Apache 2.0）
 - [AlphaGeometry](https://github.com/google-deepmind/alphageometry) - ニューラル言語モデルと記号演繹エンジンを組み合わせた DeepMind のオリンピック級幾何定理証明器で、AlphaGeometry2 は IMO 幾何問題の 84%（42/50）を金メダリスト水準で解きます（Nature 2024）
 - [Goedel-Prover-V2](https://github.com/Goedel-LM/Goedel-Prover-V2) - Lean 4 で最も強力なオープンソース自動定理証明器です。8B モデルは MiniF2F で 84.6% を達成して DeepSeek-Prover-V2-671B に並び、32B モデルは自己修正により 90.4% に達します。足場型データ合成と検証器誘導の証明洗練を用いています（Princeton、2025）
 - [DeepSeek-Prover-V2](https://github.com/deepseek-ai/DeepSeek-Prover-V2) - Lean 4 での形式的定理証明のための DeepSeek のオープンソース大規模言語モデルで、再帰的なサブゴール分解と DeepSeek-V3 による強化学習を通じて非形式的・形式的な数学推論を統合し、オープンウェイトと ProverBench 評価を提供します（2025）
@@ -780,6 +781,7 @@
 - [MatBench](https://github.com/materialsproject/matbench) - マテリアルズインフォマティクスのベンチマーク
 - [matminer (Computational Materials Science 2018)](https://github.com/hackingmaterials/matminer) - 材料科学向けのデータマイニングツールキットです。結晶構造、組成、バンド構造を ML に使える記述子に変換する 100 以上の特徴量化機能に加え、Materials Project、AFLOW、Citrination からのプログラム的な取得を提供します。MatBench エコシステムと数百のマテリアルズインフォマティクス研究を支えています（Berkeley Lab / LBNL、624+ stars、BSD 系 LBNL ライセンス、活発にメンテナンス中）
 - [Best of Atomistic Machine Learning](https://github.com/JuDFTteam/best-of-atomistic-machine-learning) - 材料科学向け原子論 ML プロジェクトのキュレーションリスト
+- [Materials Simulation Skills](https://github.com/HeshamFS/materials-simulation-skills) - テスト済みの Python 計算ツールを備えた 24 種類の Agent Skills により、AI コーディングエージェントに計算材料科学および数値シミュレーションの実践的専門知識を付与：CFL/数値安定性チェック、ソルバー選定、メッシュ生成、収束診断、検証と妥当性確認（V&V）、FAIR データ、材料オントロジー、HPC ワークフローに対応。オープンな Agent Skills 規格に準拠し、Claude Code、Codex、Cursor など 20 以上のエージェントツールで動作し、PyPI パッケージと CI を提供（ICAMS、ルール大学ボーフム、96+ スター、Apache 2.0、2025）
 
 #### 化学合成
 - [AiZynthFinder](https://github.com/MolecularAI/aizynthfinder) - AstraZeneca の産業レベルの逆合成計画ツールです。MCTS を用いて分子を購入可能な前駆体へ再帰的に分解し、多段階ルートのスコアリングとカスタムの単段階モデルに対応します（v4.0、2024）
@@ -961,6 +963,7 @@
 ## 📈 データセットとベンチマーク
 
 ### 学際
+- [Buffio](https://huggingface.co/datasets/2XP/buffio-discoveries) - AI システムによる科学的発見のオープンカタログ。9 分野（生物学、化学、物理学、数学、医学、気候、天文学、計算機科学、地球科学）にわたる 143 件のエントリを収録し、それぞれ一次論文・プレプリント・公式発表へリンクするとともに、計算的予測と実験的に検証された結果を区別するフィルタ可能なエビデンスステータスを付与。データセットカードと引用ファイル付きの CSV/JSON 形式で提供され、Zenodo でバージョン管理されたリリースを公開（CC BY 4.0、2026）
 - [Hugging Face Datasets](https://huggingface.co/datasets) - 包括的な ML 研究データセットと科学データコレクション
 - [Google Dataset Search](https://datasetsearch.research.google.com/) - 科学データセットを探す
 
