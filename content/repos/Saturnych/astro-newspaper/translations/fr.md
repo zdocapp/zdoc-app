@@ -56,15 +56,16 @@ Polices : sous-ensembles `@fontsource` pour `cyrillic` / `cyrillic-ext` / `latin
 
 1. Créez un projet dans [Supabase](https://supabase.com).
 2. Ouvrez **SQL Editor**, collez et exécutez l'unique fichier d'amorçage [`scripts/schema.supabase.sql`](scripts/schema.supabase.sql) (tables, FTS, RPC, RLS, rechargement du cache de schéma). Peut être réexécuté sans risque sur d'anciens projets pour ajouter/remplir `articles.year` pour les listes d'archives.
-3. Variables d'environnement pour l'application (`PUBLIC_DATA_SOURCE=supabase`) :
+3. **Projets existants (mise à niveau pour 100k+ articles) :** exécutez également [`scripts/migrate-pg-scale.sql`](scripts/migrate-pg-scale.sql) une fois — ajoute `month` / `ym` / `reading_minutes` / `search_meta` dénormalisés, reconstruit le `search_vector` tronqué (inclut `search_meta`), les index composites de flux/archives et les fonctions `search_articles` / `get_archive_years` actualisées. Prévoyez plusieurs minutes sur un grand corpus. Relancez ensuite la migration de contenu pour que les upserts maintiennent ces champs à jour.
+4. Variables d'environnement pour l'application (`PUBLIC_DATA_SOURCE=supabase`) :
    - `PRIVATE_SUPABASE_URL` — URL du projet
    - `PRIVATE_SUPABASE_KEY` — clé **anon / publishable** (lecture seule via RLS)
-4. Variables d'environnement pour la migration de contenu :
+5. Variables d'environnement pour la migration de contenu :
    - définissez `PRIVATE_SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API → `service_role`) ; elle contourne RLS pour les upserts
    - ne mettez jamais `service_role` côté client et ne la commitez pas dans git
    - `PRIVATE_SUPABASE_KEY` seule ne suffit pas pour migrer après activation de RLS
 
-Ce fichier est l'unique source de vérité SQL pour Supabase : `search_vector` + `search_articles`, `get_authors_paginated`, `get_archive_years`, index trigrammes et RLS `SELECT` uniquement pour `anon` / `authenticated`.
+Ce fichier est la source de vérité SQL pour Supabase : `search_vector` tronqué + GIN/`btree_gin`, `search_articles`, `get_authors_paginated`, `get_archive_years`, index trigrammes et RLS `SELECT` uniquement pour `anon` / `authenticated`. Pour Postgres auto-hébergé, utilisez [`scripts/schema.postgres.sql`](scripts/schema.postgres.sql) (même stratégie FTS/index ; le fournisseur recherche via `websearch_to_tsquery`, et non `ILIKE`).
 
 ### Configuration de Cloudflare D1
 
@@ -79,6 +80,10 @@ Fonctionne depuis le runtime SSR actuel d'Astro/Vercel via l'**API de requête H
    (DDL/index uniquement — les archives fonctionnent via le repli sur `published_at` ; les upserts définissent `year`.
    Remplissage progressif : `npm run backfill:year` — un seul `UPDATE` sur un grand corpus
    dépasse les limites CPU / surcharge de D1).
+   Bases existantes nécessitant `month` / `ym` / `reading_minutes` / `search_meta` : exécutez
+   [`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql)
+   (DDL uniquement — puis `npm run migrate` remplit les valeurs lors de l'upsert ; réappliquez
+   [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) afin que les déclencheurs FTS ajoutent `search_meta`).
 
 ```sh
 npx wrangler d1 execute <DATABASE_NAME> --remote --file=./scripts/schema.d1.sql

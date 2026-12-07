@@ -56,15 +56,16 @@ Schriftarten: `@fontsource`-Subsets nur für `cyrillic` / `cyrillic-ext` / `lati
 
 1. Erstellen Sie ein Projekt in [Supabase](https://supabase.com).
 2. Öffnen Sie den **SQL Editor**, fügen Sie die einzige Bootstrap-Datei [`scripts/schema.supabase.sql`](scripts/schema.supabase.sql) ein und führen Sie sie aus (Tabellen, FTS, RPCs, RLS, Schema-Cache-Reload). Kann bei älteren Projekten sicher erneut ausgeführt werden, um `articles.year` für Archivlisten hinzuzufügen bzw. nachzutragen.
-3. Umgebungsvariablen für die App (`PUBLIC_DATA_SOURCE=supabase`):
+3. **Bestehende Projekte (Skalierungs-Upgrade für 100k+ Artikel):** Führen Sie außerdem einmalig [`scripts/migrate-pg-scale.sql`](scripts/migrate-pg-scale.sql) aus — ergänzt denormalisierte Felder `month` / `ym` / `reading_minutes` / `search_meta`, erstellt den gekürzten `search_vector` (inklusive `search_meta`) neu sowie kombinierte Feed-/Archiv-Indizes und aktualisierte Funktionen `search_articles` / `get_archive_years`. Rechnen Sie bei einem großen Korpus mit mehreren Minuten Laufzeit. Führen Sie danach die Inhaltsmigration erneut aus, damit Upserts diese Felder aktuell halten.
+4. Umgebungsvariablen für die App (`PUBLIC_DATA_SOURCE=supabase`):
    - `PRIVATE_SUPABASE_URL` — Projekt-URL
    - `PRIVATE_SUPABASE_KEY` — **anon / publishable** Key (nur lesend über RLS)
-4. Umgebungsvariablen für die Inhaltsmigration:
+5. Umgebungsvariablen für die Inhaltsmigration:
    - Setzen Sie `PRIVATE_SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API → `service_role`); dieser umgeht RLS für Upserts
    - Geben Sie `service_role` niemals in den Client und committen Sie ihn nicht in Git
    - `PRIVATE_SUPABASE_KEY` allein reicht nach Aktivierung von RLS für die Migration nicht aus
 
-Diese Datei ist die einzige Supabase-SQL-Wahrheitsquelle: `search_vector` + `search_articles`, `get_authors_paginated`, `get_archive_years`, Trigramm-Indizes und reines SELECT-RLS für `anon` / `authenticated`.
+Diese Datei ist die Supabase-SQL-Wahrheitsquelle: gekürzter `search_vector` + GIN/`btree_gin`, `search_articles`, `get_authors_paginated`, `get_archive_years`, Trigramm-Indizes und reines SELECT-RLS für `anon` / `authenticated`. Für selbst gehostetes Postgres verwenden Sie [`scripts/schema.postgres.sql`](scripts/schema.postgres.sql) (gleiche FTS-/Index-Strategie; der Provider sucht über `websearch_to_tsquery`, nicht `ILIKE`).
 
 ### Cloudflare-D1-Einrichtung
 
@@ -79,6 +80,10 @@ Funktioniert aus der aktuellen Astro/Vercel-SSR-Laufzeit über die D1 **HTTP-Que
    (nur DDL/Indizes — das Archiv funktioniert über den `published_at`-Fallback; Upserts setzen `year`.
    Gedrosseltes Backfill: `npm run backfill:year` — ein einzelnes `UPDATE` über einen großen Korpus
    überschreitet die D1-CPU-/Überlastungslimits).
+   Bestehende DBs, die `month` / `ym` / `reading_minutes` / `search_meta` benötigen: Führen Sie
+   [`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql)
+   aus (nur DDL — danach befüllt `npm run migrate` die Werte beim Upsert; wenden Sie
+   [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) erneut an, damit FTS-Trigger `search_meta` anhängen).
 
 ```sh
 npx wrangler d1 execute <DATABASE_NAME> --remote --file=./scripts/schema.d1.sql

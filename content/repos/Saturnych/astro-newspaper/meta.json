@@ -22,8 +22,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-    "committed_at": "2026-12-04T07:07:48Z"
+    "sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+    "committed_at": "2026-12-06T08:34:57Z"
   },
   "descriptions": {
     "de": "Eine Starter-Vorlage für eine Zeitungs-Website",
@@ -38,36 +38,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     },
     "es": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     },
     "fr": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     },
     "ja": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     },
     "ko": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     },
     "pt": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     },
     "ru": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     },
     "zh": {
-      "source_sha": "158be83119a1f0fe3ecf3cf11cbc8b9cb1d5560b",
-      "translated_at": "2026-12-04T12:35:00Z"
+      "source_sha": "0cbdf6232738276904157f0fec28abdbf6b19c83",
+      "translated_at": "2026-12-07T00:25:00Z"
     }
   }
 }

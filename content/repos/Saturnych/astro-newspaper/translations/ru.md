@@ -56,15 +56,16 @@ npm run dev:stop
 
 1. Создайте проект в [Supabase](https://supabase.com).
 2. Откройте **SQL Editor**, вставьте и выполните единый файл инициализации [`scripts/schema.supabase.sql`](scripts/schema.supabase.sql) (таблицы, FTS, RPC, RLS, обновление кэша схемы). Его можно безопасно запускать повторно на старых проектах для добавления/заполнения `articles.year` для списков архива.
-3. Переменные окружения для приложения (`PUBLIC_DATA_SOURCE=supabase`):
+3. **Существующие проекты (обновление масштабирования для 100k+ статей):** также выполните один раз [`scripts/migrate-pg-scale.sql`](scripts/migrate-pg-scale.sql) — добавляет денормализованные поля `month` / `ym` / `reading_minutes` / `search_meta`, пересобирает усеченный `search_vector` (включает `search_meta`), составные индексы ленты/архива и обновленные функции `search_articles` / `get_archive_years`. На большом корпусе это может занять несколько минут. Затем повторно запустите миграцию контента, чтобы upsert-операции поддерживали эти поля актуальными.
+4. Переменные окружения для приложения (`PUBLIC_DATA_SOURCE=supabase`):
    - `PRIVATE_SUPABASE_URL` — URL проекта
    - `PRIVATE_SUPABASE_KEY` — ключ **anon / publishable** (только чтение через RLS)
-4. Переменные окружения для миграции контента:
+5. Переменные окружения для миграции контента:
    - задайте `PRIVATE_SUPABASE_SERVICE_ROLE_KEY` (Project Settings → API → `service_role`); он обходит RLS для upsert-операций
    - никогда не передавайте `service_role` на клиент и не коммитьте его в git
    - одного `PRIVATE_SUPABASE_KEY` недостаточно для миграции после включения RLS
 
-Этот файл — единственный источник истины SQL для Supabase: `search_vector` + `search_articles`, `get_authors_paginated`, `get_archive_years`, триграммные индексы и RLS только для `SELECT` для `anon` / `authenticated`.
+Этот файл — источник истины SQL для Supabase: усеченный `search_vector` + GIN/`btree_gin`, `search_articles`, `get_authors_paginated`, `get_archive_years`, триграммные индексы и RLS только для `SELECT` для `anon` / `authenticated`. Для self-hosted Postgres используйте [`scripts/schema.postgres.sql`](scripts/schema.postgres.sql) (та же стратегия FTS/индексов; провайдер ищет через `websearch_to_tsquery`, а не `ILIKE`).
 
 ### Настройка Cloudflare D1
 
@@ -79,6 +80,10 @@ npm run dev:stop
    (только DDL/индексы — архив работает через резервный вариант по `published_at`; upsert-операции задают `year`.
    Поэтапное заполнение: `npm run backfill:year` — одиночный `UPDATE` по большому корпусу
    превысит лимиты CPU / перегрузки D1).
+   Для существующих БД, которым нужны `month` / `ym` / `reading_minutes` / `search_meta`: выполните
+   [`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql)
+   (только DDL — затем `npm run migrate` заполнит значения при upsert; повторно примените
+   [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql), чтобы триггеры FTS добавляли `search_meta`).
 
 ```sh
 npx wrangler d1 execute <DATABASE_NAME> --remote --file=./scripts/schema.d1.sql

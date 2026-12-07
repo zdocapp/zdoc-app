@@ -56,15 +56,16 @@ npm run dev:stop
 
 1. 在 [Supabase](https://supabase.com) 创建一个项目。
 2. 打开 **SQL Editor**，粘贴并执行唯一的初始化引导文件 [`scripts/schema.supabase.sql`](scripts/schema.supabase.sql)（包含建表、全文检索 FTS、RPC、RLS 以及 Schema 缓存重载）。在旧项目上可安全重复执行，用于为归档列表补充/回填 `articles.year`。
-3. 应用环境变量（`PUBLIC_DATA_SOURCE=supabase`）：
+3. **现有项目（10 万+ 文章规模升级）：** 还需运行一次 [`scripts/migrate-pg-scale.sql`](scripts/migrate-pg-scale.sql) —— 添加反规范化的 `month` / `ym` / `reading_minutes` / `search_meta` 字段，重建截断的 `search_vector`（包含 `search_meta`）、复合信息流/归档索引，以及更新后的 `search_articles` / `get_archive_years`。对于大型语料库预计需要几分钟。之后重新运行内容迁移，以便 upsert 保持这些字段为最新。
+4. 应用环境变量（`PUBLIC_DATA_SOURCE=supabase`）：
    - `PRIVATE_SUPABASE_URL` — 项目 URL
    - `PRIVATE_SUPABASE_KEY` — **anon / publishable** 密钥（通过 RLS 限制为只读）
-4. 内容迁移环境变量：
+5. 内容迁移环境变量：
    - 设置 `PRIVATE_SUPABASE_SERVICE_ROLE_KEY`（Project Settings → API → `service_role`）；用于在执行 upsert 时绕过 RLS
    - 切勿将 `service_role` 放入客户端或提交到 git
    - 启用 RLS 后，仅凭 `PRIVATE_SUPABASE_KEY` 无法完成迁移
 
-该文件是 Supabase SQL 的唯一真源：包含 `search_vector` + `search_articles`、`get_authors_paginated`、`get_archive_years`、trigram 索引，以及面向 `anon` / `authenticated` 的仅 `SELECT` RLS 策略。
+该文件是 Supabase SQL 的真源：包含截断的 `search_vector` + GIN/`btree_gin`、`search_articles`、`get_authors_paginated`、`get_archive_years`、trigram 索引，以及面向 `anon` / `authenticated` 的仅 `SELECT` RLS 策略。对于自托管 Postgres，请使用 [`scripts/schema.postgres.sql`](scripts/schema.postgres.sql)（相同的 FTS/索引策略；数据提供程序通过 `websearch_to_tsquery` 而非 `ILIKE` 进行搜索）。
 
 ### Cloudflare D1 配置
 
@@ -78,6 +79,10 @@ npm run dev:stop
    缺少 `articles.year` 的现有数据库：执行 [`scripts/migrate-articles-year.sql`](scripts/migrate-articles-year.sql)
    （仅包含 DDL/索引 —— 归档会通过 `published_at` 兜底正常工作；upsert 操作会自动写入 `year`。
    限速回填：`npm run backfill:year` —— 对大型语料库执行单条 `UPDATE` 会触发 D1 CPU / 过载限制）。
+   需要 `month` / `ym` / `reading_minutes` / `search_meta` 的现有数据库：请运行
+   [`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql)
+   （仅 DDL —— 随后 `npm run migrate` 会在 upsert 时填充数值；重新应用
+   [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) 以便 FTS 触发器追加 `search_meta`）。
 
 ```sh
 npx wrangler d1 execute <DATABASE_NAME> --remote --file=./scripts/schema.d1.sql
