@@ -1,0 +1,767 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "updated_at": "2026-12-08T01:10:51.470Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "RinDig",
+      "repo": "icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "descriptions": {
+        "de": "Agent-Skill: Jeden Prozess, jede Idee oder jedes Problem in einen ICM-Arbeitsbereich (Ordnerstruktur als Agent-Architektur) umwandeln oder einen bestehenden Ordner entsprechend umstrukturieren",
+        "en": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+        "es": "Habilidad de agente: diseña cualquier proceso, idea o problema en un espacio de trabajo ICM (estructura de carpetas como arquitectura de agente) o reestructura una carpeta existente en uno",
+        "fr": "Compétence d'agent : concevoir tout processus, idée ou problème dans un espace de travail ICM (structure de dossiers comme architecture d'agent), ou restructurer un dossier existant en ce sens",
+        "ja": "エージェントスキル：あらゆるプロセス、アイデア、または課題を ICM ワークスペース（エージェントアーキテクチャとしてのフォルダ構造）として設計し、既存フォルダをその形式に再構成",
+        "ko": "에이전트 스킬: 모든 프로세스, 아이디어 또는 문제를 ICM 워크스페이스(에이전트 아키텍처로서의 폴더 구조)로 설계하거나 기존 폴더를 해당 구조로 재구성",
+        "pt": "Habilidade de agente: projete qualquer processo, ideia ou problema em um espaço de trabalho ICM (estrutura de pastas como arquitetura de agente) ou reestruture uma pasta existente nesse formato",
+        "ru": "Навык агента: проектирование любого процесса, идеи или задачи в рабочее пространство ICM (структура папок как архитектура агента) или реструктуризация существующей папки в такой формат",
+        "zh": "Agent 技能：将任意流程、想法或问题设计为 ICM 工作区（以文件夹结构作为 Agent 架构），或将现有文件夹重构为该结构"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 8837,
+      "forks": 821,
+      "today_stars": 1293,
+      "built_by": [
+        {
+          "username": "RinDig",
+          "profile_url": "https://github.com/RinDig",
+          "avatar": "https://avatars.githubusercontent.com/u/173111614?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "Niko1221",
+      "repo": "Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "description": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+      "descriptions": {
+        "de": "Große KI-Modelle auf beliebiger Consumer-Hardware: Ein-Klick-Installation für Windows / Linux / Mac. Die Strata-Inferenz-Engine unterstützt alle Intel-, AMD-, Nvidia- und Apple-Hardware.",
+        "en": "Big AI models on any consumer hardware: one-click install for Windows / Linux / Mac. Strata inference engine supports all Intel, AMD, Nvidia and Apple hardware.",
+        "es": "Grandes modelos de IA en cualquier hardware de consumo: instalación con un clic para Windows / Linux / Mac. El motor de inferencia Strata es compatible con todo el hardware de Intel, AMD, Nvidia y Apple.",
+        "fr": "De grands modèles d'IA sur n'importe quel matériel grand public : installation en un clic pour Windows / Linux / Mac. Le moteur d'inférence Strata prend en charge tout le matériel Intel, AMD, Nvidia et Apple.",
+        "ja": "あらゆるコンシューマー向けハードウェアで大規模 AI モデルを動作：Windows / Linux / Mac 向けワンクリックインストール。Strata 推論エンジンは Intel、AMD、Nvidia、Apple の全ハードウェアに対応。",
+        "ko": "모든 소비자용 하드웨어에서 대형 AI 모델 실행: Windows / Linux / Mac 원클릭 설치. Strata 추론 엔진은 모든 Intel, AMD, Nvidia 및 Apple 하드웨어를 지원합니다.",
+        "pt": "Grandes modelos de IA em qualquer hardware de consumo: instalação com um clique para Windows / Linux / Mac. O motor de inferência Strata suporta todo hardware Intel, AMD, Nvidia e Apple.",
+        "ru": "Крупные ИИ-модели на любом потребительском оборудовании: установка в один клик для Windows / Linux / Mac. Движок инференса Strata поддерживает всё оборудование Intel, AMD, Nvidia и Apple.",
+        "zh": "在任意消费级硬件上运行大型 AI 模型：支持 Windows / Linux / Mac 一键安装，Strata 推理引擎全面支持 Intel、AMD、Nvidia 及 Apple 硬件。"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 56237,
+      "forks": 6525,
+      "today_stars": 2852,
+      "built_by": [
+        {
+          "username": "Niko1221",
+          "profile_url": "https://github.com/Niko1221",
+          "avatar": "https://avatars.githubusercontent.com/u/86886444?s=40&v=4"
+        },
+        {
+          "username": "LaurentZuijdwijk",
+          "profile_url": "https://github.com/LaurentZuijdwijk",
+          "avatar": "https://avatars.githubusercontent.com/u/960088?s=40&v=4"
+        },
+        {
+          "username": "havok2-htwo",
+          "profile_url": "https://github.com/havok2-htwo",
+          "avatar": "https://avatars.githubusercontent.com/u/65780686?s=40&v=4"
+        },
+        {
+          "username": "Vop3p",
+          "profile_url": "https://github.com/Vop3p",
+          "avatar": "https://avatars.githubusercontent.com/u/69450118?s=40&v=4"
+        },
+        {
+          "username": "j-luwierski",
+          "profile_url": "https://github.com/j-luwierski",
+          "avatar": "https://avatars.githubusercontent.com/u/91573380?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "bitcoin",
+      "repo": "bitcoin",
+      "url": "https://github.com/bitcoin/bitcoin",
+      "description": "Bitcoin Core integration/staging tree",
+      "descriptions": {
+        "de": "Integrations-/Staging-Tree von Bitcoin Core",
+        "en": "Bitcoin Core integration/staging tree",
+        "es": "Árbol de integración/pruebas de Bitcoin Core",
+        "fr": "Arbre d'intégration/de préproduction de Bitcoin Core",
+        "ja": "Bitcoin Core 統合・ステージングツリー",
+        "ko": "Bitcoin Core 통합/스테이징 트리",
+        "pt": "Árvore de integração/staging do Bitcoin Core",
+        "ru": "Дерево интеграции и промежуточной подготовки Bitcoin Core",
+        "zh": "Bitcoin Core 集成与预发布代码树"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 92067,
+      "forks": 39852,
+      "today_stars": 573,
+      "built_by": [
+        {
+          "username": "laanwj",
+          "profile_url": "https://github.com/laanwj",
+          "avatar": "https://avatars.githubusercontent.com/u/126646?s=40&v=4"
+        },
+        {
+          "username": "fanquake",
+          "profile_url": "https://github.com/fanquake",
+          "avatar": "https://avatars.githubusercontent.com/u/863730?s=40&v=4"
+        },
+        {
+          "username": "achow101",
+          "profile_url": "https://github.com/achow101",
+          "avatar": "https://avatars.githubusercontent.com/u/3782274?s=40&v=4"
+        },
+        {
+          "username": "sipa",
+          "profile_url": "https://github.com/sipa",
+          "avatar": "https://avatars.githubusercontent.com/u/548488?s=40&v=4"
+        },
+        {
+          "username": "hebasto",
+          "profile_url": "https://github.com/hebasto",
+          "avatar": "https://avatars.githubusercontent.com/u/32963518?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "thesysdev",
+      "repo": "openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "descriptions": {
+        "de": "Der offene Standard für Generative UI",
+        "en": "The Open Standard for Generative UI",
+        "es": "El estándar abierto para Generative UI",
+        "fr": "Le standard ouvert pour l'interface générative (Generative UI)",
+        "ja": "Generative UI のためのオープンスタンダード",
+        "ko": "Generative UI를 위한 오픈 표준",
+        "pt": "O padrão aberto para Generative UI",
+        "ru": "Открытый стандарт для Generative UI",
+        "zh": "Generative UI 开放标准"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 20611,
+      "forks": 1601,
+      "today_stars": 1306,
+      "built_by": [
+        {
+          "username": "i-subham23",
+          "profile_url": "https://github.com/i-subham23",
+          "avatar": "https://avatars.githubusercontent.com/u/173032156?s=40&v=4"
+        },
+        {
+          "username": "AbhinRustagi",
+          "profile_url": "https://github.com/AbhinRustagi",
+          "avatar": "https://avatars.githubusercontent.com/u/55152006?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ankit-thesys",
+          "profile_url": "https://github.com/ankit-thesys",
+          "avatar": "https://avatars.githubusercontent.com/u/173031316?s=40&v=4"
+        },
+        {
+          "username": "zahlekhan",
+          "profile_url": "https://github.com/zahlekhan",
+          "avatar": "https://avatars.githubusercontent.com/u/27266434?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "Infisical",
+      "repo": "infisical",
+      "url": "https://github.com/Infisical/infisical",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "descriptions": {
+        "de": "Infisical ist die Open-Source-Plattform zum Schutz von Geheimnissen, Zertifikaten, Zugriffen und KI-Agenten.",
+        "en": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+        "es": "Infisical es la plataforma de código abierto para proteger secretos, certificados, accesos y agentes de IA.",
+        "fr": "Infisical est la plateforme open source pour sécuriser les secrets, les certificats, les accès et les agents d'IA.",
+        "ja": "Infisical は、シークレット、証明書、アクセス権限、および AI エージェントを保護するためのオープンソースプラットフォームです。",
+        "ko": "Infisical은 시크릿, 인증서, 접근 권한 및 AI 에이전트를 보호하기 위한 오픈소스 플랫폼입니다.",
+        "pt": "Infisical é a plataforma open-source para proteger segredos, certificados, acessos e agentes de IA.",
+        "ru": "Infisical — это платформа с открытым исходным кодом для защиты секретов, сертификатов, доступов и ИИ-агентов.",
+        "zh": "Infisical 是用于保护密钥、证书、访问权限及 AI Agent 的开源平台。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 33083,
+      "forks": 2917,
+      "today_stars": 582,
+      "built_by": [
+        {
+          "username": "varonix0",
+          "profile_url": "https://github.com/varonix0",
+          "avatar": "https://avatars.githubusercontent.com/u/62331820?s=40&v=4"
+        },
+        {
+          "username": "maidul98",
+          "profile_url": "https://github.com/maidul98",
+          "avatar": "https://avatars.githubusercontent.com/u/9300960?s=40&v=4"
+        },
+        {
+          "username": "akhilmhdh",
+          "profile_url": "https://github.com/akhilmhdh",
+          "avatar": "https://avatars.githubusercontent.com/u/31166322?s=40&v=4"
+        },
+        {
+          "username": "scott-ray-wilson",
+          "profile_url": "https://github.com/scott-ray-wilson",
+          "avatar": "https://avatars.githubusercontent.com/u/78768277?s=40&v=4"
+        },
+        {
+          "username": "sheensantoscapadngan",
+          "profile_url": "https://github.com/sheensantoscapadngan",
+          "avatar": "https://avatars.githubusercontent.com/u/65645666?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "jesdga95",
+      "repo": "basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "description": "Local inference engine optimized for NVIDIA Blackwell",
+      "descriptions": {
+        "de": "Für NVIDIA Blackwell optimierte lokale Inferenz-Engine",
+        "en": "Local inference engine optimized for NVIDIA Blackwell",
+        "es": "Motor de inferencia local optimizado para NVIDIA Blackwell",
+        "fr": "Moteur d'inférence local optimisé pour NVIDIA Blackwell",
+        "ja": "NVIDIA Blackwell 向けに最適化されたローカル推論エンジン",
+        "ko": "NVIDIA Blackwell에 최적화된 로컬 추론 엔진",
+        "pt": "Motor de inferência local otimizado para NVIDIA Blackwell",
+        "ru": "Локальный движок инференса, оптимизированный для NVIDIA Blackwell",
+        "zh": "专为 NVIDIA Blackwell 优化的本地推理引擎"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 4032,
+      "forks": 780,
+      "today_stars": 523,
+      "built_by": [
+        {
+          "username": "jesdga95",
+          "profile_url": "https://github.com/jesdga95",
+          "avatar": "https://avatars.githubusercontent.com/u/778141?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "giveen",
+          "profile_url": "https://github.com/giveen",
+          "avatar": "https://avatars.githubusercontent.com/u/1180939?s=40&v=4"
+        },
+        {
+          "username": "xyehya",
+          "profile_url": "https://github.com/xyehya",
+          "avatar": "https://avatars.githubusercontent.com/u/38882457?s=40&v=4"
+        },
+        {
+          "username": "florian862-art",
+          "profile_url": "https://github.com/florian862-art",
+          "avatar": "https://avatars.githubusercontent.com/u/306474620?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "magnitudedev",
+      "repo": "magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "descriptions": {
+        "de": "Open-Source-Inferenz-Engine, die Modelle auf GPU, RAM und SSD verteilt, sodass sie auf alltäglichen Macs und PCs laufen. Funktioniert auf Apple Silicon, NVIDIA, AMD, Intel oder einfach nur auf einer CPU.",
+        "en": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+        "es": "Motor de inferencia de código abierto que distribuye modelos entre GPU, RAM y SSD para que funcionen en Macs y PCs convencionales. Compatible con Apple Silicon, NVIDIA, AMD, Intel o solo CPU.",
+        "fr": "Moteur d'inférence open source qui répartit les modèles sur votre GPU, RAM et SSD pour les exécuter sur des Mac et PC courants. Fonctionne sur Apple Silicon, NVIDIA, AMD, Intel ou simplement sur un CPU.",
+        "ja": "GPU・RAM・SSD にモデルを分散配置し、日常的な Mac や PC で動作させるオープンソース推論エンジン。Apple Silicon、NVIDIA、AMD、Intel、または CPU のみでも動作します。",
+        "ko": "GPU, RAM, SSD에 모델을 분산해 일반 Mac 및 PC에서도 실행할 수 있는 오픈소스 추론 엔진. Apple Silicon, NVIDIA, AMD, Intel 또는 CPU만으로도 동작합니다.",
+        "pt": "Motor de inferência open-source que distribui modelos entre GPU, RAM e SSD para executá-los em Macs e PCs comuns. Funciona em Apple Silicon, NVIDIA, AMD, Intel ou apenas na CPU.",
+        "ru": "Движок инференса с открытым исходным кодом, распределяющий модели между GPU, RAM и SSD для запуска на обычных Mac и ПК. Работает на Apple Silicon, NVIDIA, AMD, Intel или просто на CPU.",
+        "zh": "开源推理引擎，可将模型分布到 GPU、RAM 和 SSD 上运行，让日常 Mac 和 PC 也能流畅使用。支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 11793,
+      "forks": 941,
+      "today_stars": 1026,
+      "built_by": [
+        {
+          "username": "anerli",
+          "profile_url": "https://github.com/anerli",
+          "avatar": "https://avatars.githubusercontent.com/u/28166244?s=40&v=4"
+        },
+        {
+          "username": "thrgreenwald",
+          "profile_url": "https://github.com/thrgreenwald",
+          "avatar": "https://avatars.githubusercontent.com/u/32600629?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ambikeesshh",
+          "profile_url": "https://github.com/ambikeesshh",
+          "avatar": "https://avatars.githubusercontent.com/u/224122452?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "unslothai",
+      "repo": "unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "descriptions": {
+        "de": "Lokale UI zum Ausführen und Trainieren von LLMs und Diffusionsmodellen. Unterstützt GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX und mehr.",
+        "en": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+        "es": "Interfaz local para ejecutar y entrenar LLMs y modelos de difusión. Compatible con GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX y más.",
+        "fr": "Interface locale pour exécuter et entraîner des LLM et des modèles de diffusion. Prend en charge GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX et plus encore.",
+        "ja": "LLM や拡散モデルを実行・学習するためのローカル UI。GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX などに対応。",
+        "ko": "LLM 및 확산 모델을 실행하고 학습할 수 있는 로컬 UI. GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX 등을 지원합니다.",
+        "pt": "Interface local para executar e treinar LLMs e modelos de difusão. Suporta GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX e mais.",
+        "ru": "Локальный интерфейс для запуска и обучения LLM и диффузионных моделей. Поддерживает GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX и другие.",
+        "zh": "用于运行和训练 LLM 及扩散模型的本地 UI，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 82123,
+      "forks": 7856,
+      "today_stars": 483,
+      "built_by": [
+        {
+          "username": "danielhanchen",
+          "profile_url": "https://github.com/danielhanchen",
+          "avatar": "https://avatars.githubusercontent.com/u/23090290?s=40&v=4"
+        },
+        {
+          "username": "shimmyshimmer",
+          "profile_url": "https://github.com/shimmyshimmer",
+          "avatar": "https://avatars.githubusercontent.com/u/107991372?s=40&v=4"
+        },
+        {
+          "username": "NilayYadav",
+          "profile_url": "https://github.com/NilayYadav",
+          "avatar": "https://avatars.githubusercontent.com/u/118994073?s=40&v=4"
+        },
+        {
+          "username": "rolandtannous",
+          "profile_url": "https://github.com/rolandtannous",
+          "avatar": "https://avatars.githubusercontent.com/u/115670425?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "jundot",
+      "repo": "omlx",
+      "url": "https://github.com/jundot/omlx",
+      "description": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+      "descriptions": {
+        "de": "LLM-Inferenzserver mit Continuous Batching und SSD-Caching für Apple Silicon — verwaltet über die macOS-Menüleiste",
+        "en": "LLM inference server with continuous batching & SSD caching for Apple Silicon — managed from the macOS menu bar",
+        "es": "Servidor de inferencia LLM con continuous batching y caché SSD para Apple Silicon, gestionado desde la barra de menús de macOS",
+        "fr": "Serveur d'inférence LLM avec batching continu et mise en cache SSD pour Apple Silicon — géré depuis la barre des menus macOS",
+        "ja": "Apple Silicon 向けの連続バッチ処理および SSD キャッシュ対応 LLM 推論サーバー（macOS メニューバーから管理）",
+        "ko": "Apple Silicon용 연속 배칭 및 SSD 캐싱을 지원하는 LLM 추론 서버 — macOS 메뉴 막대에서 관리",
+        "pt": "Servidor de inferência LLM com continuous batching e cache SSD para Apple Silicon — gerenciado pela barra de menus do macOS",
+        "ru": "Сервер инференса LLM с непрерывным батчингом и SSD-кэшированием для Apple Silicon — управление из строки меню macOS",
+        "zh": "面向 Apple Silicon 的 LLM 推理服务器，支持连续批处理与 SSD 缓存，可在 macOS 菜单栏中管理"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 25017,
+      "forks": 2544,
+      "today_stars": 305,
+      "built_by": [
+        {
+          "username": "jundot",
+          "profile_url": "https://github.com/jundot",
+          "avatar": "https://avatars.githubusercontent.com/u/64250138?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cfbraun",
+          "profile_url": "https://github.com/cfbraun",
+          "avatar": "https://avatars.githubusercontent.com/u/6842433?s=40&v=4"
+        },
+        {
+          "username": "LXD-8",
+          "profile_url": "https://github.com/LXD-8",
+          "avatar": "https://avatars.githubusercontent.com/u/308763019?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "lukasz-madon",
+      "repo": "awesome-remote-job",
+      "url": "https://github.com/lukasz-madon/awesome-remote-job",
+      "description": "A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python",
+      "descriptions": {
+        "de": "Eine kuratierte Liste großartiger Remote-Jobs und Ressourcen. Inspiriert von https://github.com/vinta/awesome-python",
+        "en": "A curated list of awesome remote jobs and resources. Inspired by https://github.com/vinta/awesome-python",
+        "es": "Una lista seleccionada de excelentes empleos remotos y recursos. Inspirada en https://github.com/vinta/awesome-python",
+        "fr": "Une liste sélectionnée d'excellents emplois à distance et de ressources. Inspirée par https://github.com/vinta/awesome-python",
+        "ja": "厳選されたリモートワーク求人・リソース集。https://github.com/vinta/awesome-python に着想を得ています。",
+        "ko": "엄선된 원격 근무 채용 정보 및 리소스 모음. https://github.com/vinta/awesome-python 에서 영감을 받았습니다.",
+        "pt": "Uma lista selecionada de ótimas vagas remotas e recursos. Inspirada em https://github.com/vinta/awesome-python",
+        "ru": "Кураторский список отличных удалённых вакансий и ресурсов. Вдохновлено https://github.com/vinta/awesome-python",
+        "zh": "精选优质远程工作与相关资源列表，灵感来自 https://github.com/vinta/awesome-python。"
+      },
+      "language": "",
+      "language_color": "",
+      "stars": 54285,
+      "forks": 5254,
+      "today_stars": 1780,
+      "built_by": [
+        {
+          "username": "lukasz-madon",
+          "profile_url": "https://github.com/lukasz-madon",
+          "avatar": "https://avatars.githubusercontent.com/u/1547923?s=40&v=4"
+        },
+        {
+          "username": "RichardLitt",
+          "profile_url": "https://github.com/RichardLitt",
+          "avatar": "https://avatars.githubusercontent.com/u/910753?s=40&v=4"
+        },
+        {
+          "username": "waldyrious",
+          "profile_url": "https://github.com/waldyrious",
+          "avatar": "https://avatars.githubusercontent.com/u/478237?s=40&v=4"
+        },
+        {
+          "username": "scottconnerly",
+          "profile_url": "https://github.com/scottconnerly",
+          "avatar": "https://avatars.githubusercontent.com/u/1088240?s=40&v=4"
+        },
+        {
+          "username": "eahefnawy",
+          "profile_url": "https://github.com/eahefnawy",
+          "avatar": "https://avatars.githubusercontent.com/u/2312463?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "flectar",
+      "repo": "mail",
+      "url": "https://github.com/flectar/mail",
+      "description": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+      "descriptions": {
+        "de": "Von Grund auf auf Geschwindigkeit ausgelegt. Flectar Mail bietet native Performance, sofortigen Start und rund 20 MB privaten Speicherverbrauch im Leerlauf.",
+        "en": "Built from the ground up for speed. Flectar Mail delivers native performance, instant startup, and about 20 MB of private memory at idle.",
+        "es": "Diseñado desde cero para ofrecer máxima velocidad. Flectar Mail brinda rendimiento nativo, inicio instantáneo y unos 20 MB de memoria privada en reposo.",
+        "fr": "Conçu de A à Z pour la vitesse. Flectar Mail offre des performances natives, un démarrage instantané et environ 20 Mo de mémoire privée au repos.",
+        "ja": "徹底的に高速性を追求してゼロから構築。Flectar Mail はネイティブ性能、瞬時の起動、アイドル時約 20 MB のプライベートメモリ使用量を実現します。",
+        "ko": "속도를 위해 처음부터 새롭게 설계되었습니다. Flectar Mail은 네이티브 성능, 즉각적인 실행, 유휴 시 약 20MB의 전용 메모리 사용량을 제공합니다.",
+        "pt": "Construído do zero para velocidade. O Flectar Mail oferece desempenho nativo, inicialização instantânea e cerca de 20 MB de memória privada em repouso.",
+        "ru": "Создан с нуля ради скорости. Flectar Mail обеспечивает нативную производительность, мгновенный запуск и около 20 МБ приватной памяти в режиме ожидания.",
+        "zh": "专为极速体验从零打造。Flectar Mail 提供原生性能、瞬时启动，且空闲时仅占用约 20 MB 私有内存。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 3016,
+      "forks": 246,
+      "today_stars": 270,
+      "built_by": [
+        {
+          "username": "iamdarkle",
+          "profile_url": "https://github.com/iamdarkle",
+          "avatar": "https://avatars.githubusercontent.com/u/15818451?s=40&v=4"
+        },
+        {
+          "username": "springmin",
+          "profile_url": "https://github.com/springmin",
+          "avatar": "https://avatars.githubusercontent.com/u/1499374?s=40&v=4"
+        },
+        {
+          "username": "MoeShinX",
+          "profile_url": "https://github.com/MoeShinX",
+          "avatar": "https://avatars.githubusercontent.com/u/95515188?s=40&v=4"
+        },
+        {
+          "username": "weblate",
+          "profile_url": "https://github.com/weblate",
+          "avatar": "https://avatars.githubusercontent.com/u/1607653?s=40&v=4"
+        },
+        {
+          "username": "nickalie",
+          "profile_url": "https://github.com/nickalie",
+          "avatar": "https://avatars.githubusercontent.com/u/1968736?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "jackwener",
+      "repo": "OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "description": "Make Any Website into CLI & Use your logged-in browser by AI agent.",
+      "descriptions": {
+        "de": "Jede Website in eine CLI verwandeln und den angemeldeten Browser per KI-Agent steuern.",
+        "en": "Make Any Website into CLI & Use your logged-in browser by AI agent.",
+        "es": "Convierte cualquier sitio web en una CLI y permite que un agente de IA use tu navegador con sesión iniciada.",
+        "fr": "Transformez n'importe quel site web en CLI et utilisez votre navigateur connecté via un agent d'IA.",
+        "ja": "あらゆるウェブサイトを CLI 化し、ログイン済みブラウザを AI エージェントから操作。",
+        "ko": "모든 웹사이트를 CLI로 변환하고 로그인된 브라우저를 AI 에이전트가 사용하도록 지원합니다.",
+        "pt": "Transforme qualquer site em CLI e use seu navegador autenticado por meio de um agente de IA.",
+        "ru": "Превратите любой веб-сайт в CLI и используйте авторизованный браузер с помощью ИИ-агента.",
+        "zh": "将任意网站转换为 CLI，并让 AI Agent 直接调用已登录的浏览器。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 32202,
+      "forks": 3199,
+      "today_stars": 124,
+      "built_by": [
+        {
+          "username": "jackwener",
+          "profile_url": "https://github.com/jackwener",
+          "avatar": "https://avatars.githubusercontent.com/u/30525741?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Benjamin-eecs",
+          "profile_url": "https://github.com/Benjamin-eecs",
+          "avatar": "https://avatars.githubusercontent.com/u/32269413?s=40&v=4"
+        },
+        {
+          "username": "Astro-Han",
+          "profile_url": "https://github.com/Astro-Han",
+          "avatar": "https://avatars.githubusercontent.com/u/255364436?s=40&v=4"
+        },
+        {
+          "username": "huanghe",
+          "profile_url": "https://github.com/huanghe",
+          "avatar": "https://avatars.githubusercontent.com/u/3206545?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "ChromeDevTools",
+      "repo": "chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome DevTools for coding agents",
+      "descriptions": {
+        "de": "Chrome DevTools für Coding-Agenten",
+        "en": "Chrome DevTools for coding agents",
+        "es": "Chrome DevTools para agentes de programación",
+        "fr": "Chrome DevTools pour les agents de codage",
+        "ja": "コーディングエージェント向け Chrome DevTools",
+        "ko": "코딩 에이전트를 위한 Chrome DevTools",
+        "pt": "Chrome DevTools para agentes de programação",
+        "ru": "Chrome DevTools для агентов программирования",
+        "zh": "面向编程 Agent 的 Chrome DevTools"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 61772,
+      "forks": 5198,
+      "today_stars": 432,
+      "built_by": [
+        {
+          "username": "OrKoN",
+          "profile_url": "https://github.com/OrKoN",
+          "avatar": "https://avatars.githubusercontent.com/u/399150?s=40&v=4"
+        },
+        {
+          "username": "Lightning00Blade",
+          "profile_url": "https://github.com/Lightning00Blade",
+          "avatar": "https://avatars.githubusercontent.com/u/34244704?s=40&v=4"
+        },
+        {
+          "username": "yulunz",
+          "profile_url": "https://github.com/yulunz",
+          "avatar": "https://avatars.githubusercontent.com/u/11618243?s=40&v=4"
+        },
+        {
+          "username": "browser-automation-bot",
+          "profile_url": "https://github.com/browser-automation-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/133232582?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "avelino",
+      "repo": "awesome-go",
+      "url": "https://github.com/avelino/awesome-go",
+      "description": "A curated list of awesome Go frameworks, libraries and software",
+      "descriptions": {
+        "de": "Eine kuratierte Liste großartiger Go-Frameworks, -Bibliotheken und -Software",
+        "en": "A curated list of awesome Go frameworks, libraries and software",
+        "es": "Una lista seleccionada de excelentes frameworks, bibliotecas y software de Go",
+        "fr": "Une liste sélectionnée d'excellents frameworks, bibliothèques et logiciels Go",
+        "ja": "厳選された Go フレームワーク・ライブラリ・ソフトウェア集",
+        "ko": "엄선된 Go 프레임워크, 라이브러리 및 소프트웨어 모음",
+        "pt": "Uma lista selecionada de ótimos frameworks, bibliotecas e softwares em Go",
+        "ru": "Кураторский список отличных фреймворков, библиотек и ПО на Go",
+        "zh": "精选优质 Go 框架、库与软件资源列表"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 198205,
+      "forks": 13882,
+      "today_stars": 219,
+      "built_by": [
+        {
+          "username": "avelino",
+          "profile_url": "https://github.com/avelino",
+          "avatar": "https://avatars.githubusercontent.com/u/31996?s=40&v=4"
+        },
+        {
+          "username": "mholt",
+          "profile_url": "https://github.com/mholt",
+          "avatar": "https://avatars.githubusercontent.com/u/1128849?s=40&v=4"
+        },
+        {
+          "username": "kirillDanshin",
+          "profile_url": "https://github.com/kirillDanshin",
+          "avatar": "https://avatars.githubusercontent.com/u/9026581?s=40&v=4"
+        },
+        {
+          "username": "dmitshur",
+          "profile_url": "https://github.com/dmitshur",
+          "avatar": "https://avatars.githubusercontent.com/u/1924134?s=40&v=4"
+        },
+        {
+          "username": "kazhuravlev",
+          "profile_url": "https://github.com/kazhuravlev",
+          "avatar": "https://avatars.githubusercontent.com/u/7666955?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "owner": "tt-a1i",
+      "repo": "archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "description": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+      "descriptions": {
+        "de": "Jede Idee, jeden Plan oder jede Codebasis in ein interaktives Diagramm oder eine einseitige Antwort verwandeln: 10 Diagrammtypen, Architekturdiagnose, Story-Video und PR-Walkthroughs. Ein Agent Skill für Claude Code, Codex, Cursor und mehr.",
+        "en": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more.",
+        "es": "Convierte cualquier idea, plan o código base en un diagrama interactivo o una respuesta en una página: 10 tipos de diagramas, diagnóstico de arquitectura, video de historia y recorridos de PR. Una habilidad de agente para Claude Code, Codex, Cursor y más.",
+        "fr": "Transformez toute idée, plan ou base de code en diagramme interactif ou en réponse sur une page : 10 types de diagrammes, diagnostic d'architecture, vidéo explicative et visites guidées de PR. Une compétence d'agent pour Claude Code, Codex, Cursor et plus encore.",
+        "ja": "アイデア・計画・コードベースをインタラクティブな図や 1 ページの回答へ変換：10 種類の図表、アーキテクチャ診断、ストーリー動画、PR ウォークスルーに対応。Claude Code、Codex、Cursor などで使える Agent Skill。",
+        "ko": "아이디어, 계획, 코드베이스를 인터랙티브 다이어그램 또는 한 페이지 답변으로 변환: 10가지 다이어그램 유형, 아키텍처 진단, 스토리 비디오 및 PR 워크스루 제공. Claude Code, Codex, Cursor 등을 위한 Agent Skill.",
+        "pt": "Transforme qualquer ideia, plano ou base de código em um diagrama interativo ou resposta em página única: 10 tipos de diagramas, diagnóstico de arquitetura, vídeo explicativo e walkthroughs de PR. Uma Agent Skill para Claude Code, Codex, Cursor e mais.",
+        "ru": "Превратите любую идею, план или кодовую базу в интерактивную диаграмму или одностраничный ответ: 10 типов диаграмм, диагностика архитектуры, видеоистория и разбор PR. Навык агента для Claude Code, Codex, Cursor и других инструментов.",
+        "zh": "将任意想法、方案或代码库转化为交互式图表或单页解答：支持 10 种图表类型、架构诊断、故事视频与 PR 导览，适用于 Claude Code、Codex、Cursor 等工具的 Agent Skill。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 105462,
+      "forks": 7261,
+      "today_stars": 712,
+      "built_by": [
+        {
+          "username": "tt-a1i",
+          "profile_url": "https://github.com/tt-a1i",
+          "avatar": "https://avatars.githubusercontent.com/u/53142663?s=40&v=4"
+        },
+        {
+          "username": "outlier27-cell",
+          "profile_url": "https://github.com/outlier27-cell",
+          "avatar": "https://avatars.githubusercontent.com/u/198414770?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "sunsunsun-java",
+          "profile_url": "https://github.com/sunsunsun-java",
+          "avatar": "https://avatars.githubusercontent.com/u/55621390?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "owner": "BitterSecurity",
+      "repo": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "descriptions": {
+        "de": "Autonomer Hacking-Agent für das Red Team",
+        "en": "Autonomous Hacking Agent for Red Team",
+        "es": "Agente de hacking autónomo para Red Team",
+        "fr": "Agent de hacking autonome pour Red Team",
+        "ja": "レッドチーム向け自律型ハッキングエージェント",
+        "ko": "레드팀을 위한 자율 해킹 에이전트",
+        "pt": "Agente autônomo de hacking para Red Team",
+        "ru": "Автономный агент для хакерских атак и Red Team",
+        "zh": "面向红队的自主渗透测试 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 8540,
+      "forks": 1720,
+      "today_stars": 684,
+      "built_by": [
+        {
+          "username": "PurpleCHOIms",
+          "profile_url": "https://github.com/PurpleCHOIms",
+          "avatar": "https://avatars.githubusercontent.com/u/31537001?s=40&v=4"
+        },
+        {
+          "username": "NetVar1337",
+          "profile_url": "https://github.com/NetVar1337",
+          "avatar": "https://avatars.githubusercontent.com/u/89574102?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ChazyTheBest",
+          "profile_url": "https://github.com/ChazyTheBest",
+          "avatar": "https://avatars.githubusercontent.com/u/654229?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
