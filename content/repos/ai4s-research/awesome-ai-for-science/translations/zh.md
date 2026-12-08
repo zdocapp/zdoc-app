@@ -227,6 +227,7 @@
 - [OmicsClaw](https://github.com/TianGzlab/OmicsClaw) - 面向多组学分析的本地对话式 AI 研究伙伴，提供 CLI、桌面应用与 95 项以上可复现技能；原始数据保留在本地，自然语言请求会被路由到 Python/R/CLI 工具，并具备持久记忆、自主分析路径与多方法共识流程（TianGzlab，155+ stars，Apache 2.0，2026）
 - [MedgeClaw](https://github.com/xjtulyc/MedgeClaw) - 面向生物医学的开源 AI 研究助手：通过对话即可执行 RNA-seq、药物研发、临床分析等任务；基于 OpenClaw 与 Claude Code 构建，内置 140 项 K-Dense 科学技能、实时仪表盘以及与 RStudio/JupyterLab 的集成（xjtulyc，669+ stars，2026）
 - [Orkas](https://github.com/Orkas-AI/Orkas) - 开源（MIT）本地桌面 AI 团队，其 Commander 会把目标拆解为任务，并统筹 16 个内置专家智能体以及 Claude Code、Codex、OpenCode 等智能体 CLI，支持项目、定时自动化、连接器，并提供免费的 macOS/Windows 应用（9K+ stars，2026）
+- [ScienceDiscovery (openJiuwen)](https://github.com/openJiuwen-ai/sciencediscovery) - 开源、本地优先的一体化 AI 科研工作空间，智能体可阅读文献、编写并运行代码以及开展具备端到端溯源的实验：科学 MCP 连接器无需对接 API 即可获取论文与数据集，拖入 PDB 文件可打开交互式 Mol* 三维结构视图，自演化（RSI）产物调优通过留出验证与回滚自动优化程序和参数，且每条论断均可追溯至生成它的运行记录、数据集与代码——支持沙箱化的 Python/R/shell 执行，并将模型密钥保留在用户本地机器上（openJiuwen，325+ stars，Apache 2.0，2026）
 
 ### 文献管理插件
 - [llm-for-zotero](https://github.com/yilewang/llm-for-zotero) - 深度集成到 Zotero 的研究智能体系统，具备智能体模式、技能、多模型后端（OpenAI 兼容、Claude Code、WebChat、Codex）以及 MinerU PDF 解析，支持文献问答、摘要、插图核查与来源比对（1.3K+ stars，2026）

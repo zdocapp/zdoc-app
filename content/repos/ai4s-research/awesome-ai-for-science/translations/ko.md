@@ -227,6 +227,7 @@
 - [OmicsClaw](https://github.com/TianGzlab/OmicsClaw) - 멀티오믹스 분석을 위한 로컬 대화형 AI 연구 파트너로, CLI, 데스크톱 앱, 95개 이상의 재현 가능한 스킬을 제공합니다. 원본 데이터는 로컬에 유지되고 자연어 요청은 Python/R/CLI 도구로 라우팅되며, 영속 메모리, 자율 분석 경로, 다중 방법 합의 워크플로를 갖추고 있습니다 (TianGzlab, 155+ 스타, Apache 2.0, 2026)
 - [MedgeClaw](https://github.com/xjtulyc/MedgeClaw) - 생의학을 위한 오픈소스 AI 연구 어시스턴트로, 채팅으로 RNA-seq, 신약 개발, 임상 분석 등을 실행할 수 있습니다. OpenClaw와 Claude Code를 기반으로 140개의 K-Dense 과학 스킬, 실시간 대시보드, RStudio/JupyterLab 연동을 제공합니다 (xjtulyc, 669+ 스타, 2026)
 - [Orkas](https://github.com/Orkas-AI/Orkas) - 오픈소스(MIT) 로컬 데스크톱 AI 워크포스로, Commander가 목표를 작업으로 분해하고 16개의 내장 전문 에이전트와 Claude Code, Codex, OpenCode 등 에이전트 CLI를 조율합니다. 프로젝트, 예약 자동화, 커넥터, 무료 macOS/Windows 앱을 제공합니다 (9K+ 스타, 2026)
+- [ScienceDiscovery (openJiuwen)](https://github.com/openJiuwen-ai/sciencediscovery) - 에이전트가 문헌을 읽고 코드를 작성·실행하며 엔드투엔드 출처 추적(provenance)과 함께 실험을 수행하는 오픈소스, 로컬 우선 올인원 AI 연구 워크스페이스입니다. 과학용 MCP 커넥터가 API 연결 작업 없이 논문과 데이터셋을 가져오고, PDB 파일을 드롭하면 대화형 Mol* 3D 구조 뷰가 열리며, 자가 진화(RSI) 아티팩트 튜닝이 홀드아웃 검증 및 롤백과 함께 프로그램/파라미터를 자동 최적화하고, 모든 주장은 이를 생성한 실행·데이터셋·코드까지 추적됩니다 — 샌드박스화된 Python/R/shell 실행과 사용자 기기에 보관되는 모델 키를 제공합니다(openJiuwen, 325+ stars, Apache 2.0, 2026)
 
 ### 문헌 관리 플러그인
 - [llm-for-zotero](https://github.com/yilewang/llm-for-zotero) - Zotero에 깊이 통합된 연구 에이전트 시스템으로, 에이전트 모드, 스킬, 여러 모델 백엔드(OpenAI 호환, Claude Code, WebChat, Codex), MinerU PDF 파싱을 통해 문헌 Q&A, 요약, 그림 검증, 출처 비교를 지원합니다 (1.3K+ 스타, 2026)
