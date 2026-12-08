@@ -32,7 +32,7 @@ Whisper Money 是一款隐私优先的个人财务管理应用，帮助你追踪
 
 ## 技术栈
 
-- **后端：** Laravel 12、PHP 8.5
+- **后端：** Laravel 13、PHP 8.5
 - **前端：** React 19、Inertia.js v3、TypeScript
 - **样式：** Tailwind CSS v4
 - **数据库：** MySQL

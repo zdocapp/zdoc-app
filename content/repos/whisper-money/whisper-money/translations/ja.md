@@ -32,7 +32,7 @@ Whisper Money は、支出の追跡、分類、理解を支援するプライバ
 
 ## 技術スタック
 
-- **バックエンド：** Laravel 12、PHP 8.5
+- **バックエンド：** Laravel 13、PHP 8.5
 - **フロントエンド：** React 19、Inertia.js v3、TypeScript
 - **スタイリング：** Tailwind CSS v4
 - **データベース：** MySQL

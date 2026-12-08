@@ -32,7 +32,7 @@ Whisper Money — это приложение для личных финансо
 
 ## Технологический стек
 
-- **Бэкенд:** Laravel 12, PHP 8.5
+- **Бэкенд:** Laravel 13, PHP 8.5
 - **Фронтенд:** React 19, Inertia.js v3, TypeScript
 - **Стили:** Tailwind CSS v4
 - **База данных:** MySQL

@@ -32,7 +32,7 @@ Whisper Money es una aplicación de finanzas personales centrada en la privacida
 
 ## Stack tecnológico
 
-- **Backend:** Laravel 12, PHP 8.5
+- **Backend:** Laravel 13, PHP 8.5
 - **Frontend:** React 19, Inertia.js v3, TypeScript
 - **Estilos:** Tailwind CSS v4
 - **Base de datos:** MySQL

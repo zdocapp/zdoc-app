@@ -32,7 +32,7 @@ Whisper Money는 지출을 추적하고, 분류하고, 이해하는 데 도움�
 
 ## 기술 스택
 
-- **백엔드:** Laravel 12, PHP 8.5
+- **백엔드:** Laravel 13, PHP 8.5
 - **프론트엔드:** React 19, Inertia.js v3, TypeScript
 - **스타일링:** Tailwind CSS v4
 - **데이터베이스:** MySQL
