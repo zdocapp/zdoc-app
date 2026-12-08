@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "owner": "BV003",
+  "repo": "ArgoAgent",
+  "default_branch": "main",
+  "stargazers_count": 4,
+  "topics": [
+    "agent",
+    "awsome",
+    "python"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+    "committed_at": "2025-09-30T04:27:49Z"
+  },
+  "descriptions": {
+    "de": "ArgoAgent ist ein leichtgewichtiges Python-Framework zum Erstellen grundlegender intelligenter Agenten ohne Abhängigkeit von schweren Frameworks.",
+    "en": "argoagent is a lightweight Python framework for building basic intelligent agents without relying on any heavy frameworks.",
+    "es": "ArgoAgent es un framework ligero en Python para construir agentes inteligentes básicos sin depender de frameworks pesados.",
+    "fr": "ArgoAgent est un framework Python léger pour concevoir des agents intelligents de base sans dépendre de frameworks lourds.",
+    "ja": "ArgoAgent は、重いフレームワークに依存せずに基本的なインテリジェントエージェントを構築するための軽量 Python フレームワークです。",
+    "ko": "ArgoAgent는 무거운 프레임워크에 의존하지 않고 기본적인 지능형 에이전트를 구축하기 위한 경량 Python 프레임워크입니다.",
+    "pt": "ArgoAgent é um framework Python leve para construir agentes inteligentes básicos sem depender de frameworks pesados.",
+    "ru": "ArgoAgent — это лёгкий Python-фреймворк для создания базовых интеллектуальных агентов без зависимости от тяжёлых фреймворков.",
+    "zh": "ArgoAgent 是一个轻量级 Python 框架，无需依赖任何重型框架即可构建基础智能 Agent。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    },
+    "es": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    },
+    "fr": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    },
+    "ja": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    },
+    "ko": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    },
+    "pt": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    },
+    "ru": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    },
+    "zh": {
+      "source_sha": "8326cbb25191cff2bce030e7f89df767b320e906",
+      "translated_at": "2026-12-08T01:16:00Z"
+    }
+  }
+}
