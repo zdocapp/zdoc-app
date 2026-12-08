@@ -9,15 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.15/Agent-S-macOS-0.3.15-arm64.dmg">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/Agent-S-macOS-0.3.17-arm64.dmg">
     <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="macOS 版 Agent S をダウンロード">
   </a>
   &nbsp;
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.15/AgentS-Windows-x64-Setup-v0.3.15.exe">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Setup-v0.3.17.exe">
     <img src="https://img.shields.io/badge/Download%20for%20Windows-0969da?style=for-the-badge" alt="Windows 版 Agent S をダウンロード">
   </a>
   <br>
-  Apple Silicon · macOS 14 以降 &nbsp;·&nbsp; Windows 10/11 x64 — インストーラー <code>.exe</code>、または<a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.15/AgentS-Windows-x64-Portable-v0.3.15.zip">ポータブル版 <code>.zip</code></a>
+  Apple Silicon · macOS 14 以降 &nbsp;·&nbsp; Windows 10/11 x64 — インストーラー <code>.exe</code>、または<a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Portable-v0.3.17.zip">ポータブル版 <code>.zip</code></a>
 </p>
 
 <p align="center">
@@ -87,7 +87,7 @@
 
 ## 🚀 クイックスタート
 
-- **[Agent S デスクトップアプリ](./app/README.md)** は、自分のマシンまたはクラウドコンピュータ上でコンピュータ操作エージェントを実行します。[GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) から署名済みデスクトップアプリをインストールしてください — Apple Silicon（macOS 14 以降）向けの [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.15/Agent-S-macOS-0.3.15-arm64.dmg) または [Windows x64 インストーラー `.exe`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.15/AgentS-Windows-x64-Setup-v0.3.15.exe) — または [Mac アプリをソースからビルド](./app/macos/README.md) できます。
+- **[Agent S デスクトップアプリ](./app/README.md)** は、自分のマシンまたはクラウドコンピュータ上でコンピュータ操作エージェントを実行します。[GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) から署名済みデスクトップアプリをインストールしてください — Apple Silicon（macOS 14 以降）向けの [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/Agent-S-macOS-0.3.17-arm64.dmg) または [Windows x64 インストーラー `.exe`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Setup-v0.3.17.exe) — または [Mac アプリをソースからビルド](./app/macos/README.md) できます。
   - **この Mac 上のサンドボックス（Sandbox on This Mac）** は Linux VM でツールを実行します。ローカルモデルによるオンデバイス推論には Ollama、ホステッド推論には OpenRouter を選択できます。
   - **この Mac（This Mac）** は、アクションの承認を伴いながら、アプリ、ターミナル、ファイルで動作します。オンデバイス推論には、ローカル Ollama モデルと組み合わせて Claude Code または DeepSeek を選択できます。
   - **クラウドコンピュータ（Cloud Computer）** は Sai コンピュータまたは Simular Box で動作します。
