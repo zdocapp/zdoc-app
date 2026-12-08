@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "GravityPoet",
+  "repo": "popclip-gemini-extension",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+    "committed_at": "2026-02-22T17:46:30Z"
+  },
+  "descriptions": {
+    "de": "PopClip-Gemini-Erweiterung mit Dialogfeld für Folge-Prompts",
+    "en": "PopClip Gemini extension with follow-up prompt dialog",
+    "es": "Extensión de PopClip para Gemini con diálogo de prompt de seguimiento",
+    "fr": "Extension PopClip pour Gemini avec boîte de dialogue de prompt de suivi",
+    "ja": "フォローアッププロンプト用ダイアログ付き PopClip Gemini 拡張機能",
+    "ko": "후속 프롬프트 대화 상자가 포함된 PopClip Gemini 확장 기능",
+    "pt": "Extensão PopClip para Gemini com caixa de diálogo de prompt de acompanhamento",
+    "ru": "Расширение PopClip для Gemini с диалоговым окном для уточняющего промпта",
+    "zh": "带追问提示词弹窗的 PopClip Gemini 扩展"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    },
+    "en": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    },
+    "es": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    },
+    "fr": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    },
+    "ja": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    },
+    "ko": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    },
+    "pt": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    },
+    "ru": {
+      "source_sha": "39d5cd8420fa40413452bfcc4cdf2e794d05e6b8",
+      "translated_at": "2026-12-08T01:12:00Z"
+    }
+  }
+}
