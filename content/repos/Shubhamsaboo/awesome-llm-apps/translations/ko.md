@@ -37,6 +37,12 @@ Claude, Gemini, GPT, DeepSeek, Llama, Qwen 및 기타 오픈소스 모델과 함
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: 평가 결과에 따라 스스로 코드를 개선하는 스킬"></a>
+
+### 🔌 코딩 에이전트 플러그인
+
+*Antigravity, Claude Code, Codex, Cursor를 위해 MCP 서버, Agent Skills, CLI를 하나로 묶은 풀 기능 플러그인.*
+
+*   [🎬 Open Capture](plugins/open-capture/) - 코딩 에이전트가 UI 변경 사항을 녹화하고 개인정보 가림 처리가 포함된 깔끔한 데모 영상이나 Before/After 비교 영상으로 편집해 PR에 바로 활용할 수 있도록 지원
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">

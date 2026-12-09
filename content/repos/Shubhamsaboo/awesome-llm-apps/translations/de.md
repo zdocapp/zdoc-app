@@ -37,6 +37,12 @@ Funktioniert mit Claude, Gemini, GPT, DeepSeek, Llama, Qwen und weiteren Open-So
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: Skills, die sich anhand von Evals selbst umschreiben"></a>
+
+### 🔌 Coding-Agent-Plugins
+
+*Vollständige Plugins, die MCP-Server, Agent Skills und CLIs für Antigravity, Claude Code, Codex und Cursor bündeln.*
+
+*   [🎬 Open Capture](plugins/open-capture/) - Lass deinen Coding-Agent UI-Änderungen aufzeichnen, sie zu knackigen Demo-Videos oder Vorher/Nachher-Vergleichen mit Datenschutz-Schwärzungen schneiden und direkt für deinen PR vorbereiten
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">

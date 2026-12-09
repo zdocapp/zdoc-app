@@ -37,6 +37,12 @@ Funciona com Claude, Gemini, GPT, DeepSeek, Llama, Qwen e outros modelos de cód
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: skills que se reescrevem com base em avaliações"></a>
+
+### 🔌 Plugins para Agentes de Programação
+
+*Plugins completos que reúnem servidores MCP, Agent Skills e CLIs para Antigravity, Claude Code, Codex e Cursor.*
+
+*   [🎬 Open Capture](plugins/open-capture/) - Permita que seu agente de programação grave alterações de UI, edite-as em vídeos de demonstração nítidos ou comparações Antes/Depois com ocultação de privacidade e deixe tudo pronto para seu PR
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">

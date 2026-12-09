@@ -37,6 +37,12 @@
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills：根据评测结果自我改写的 Skills"></a>
+
+### 🔌 编程 Agent 插件
+
+*面向 Antigravity、Claude Code、Codex 和 Cursor 的全功能插件，集成 MCP 服务器、Agent Skills 与 CLI。*
+
+*   [🎬 Open Capture](plugins/open-capture/) - 让你的编程 Agent 自动录制 UI 变更，剪辑为清晰的演示视频或带隐私脱敏的 Before/After 对比，并直接准备就绪用于 PR
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">

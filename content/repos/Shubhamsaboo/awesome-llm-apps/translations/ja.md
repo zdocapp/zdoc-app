@@ -37,6 +37,12 @@ Claude、Gemini、GPT、DeepSeek、Llama、Qwen などのオープンソース�
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills：評価結果に基づいて自ら書き換えるスキル"></a>
+
+### 🔌 コーディングエージェント向けプラグイン
+
+*Antigravity、Claude Code、Codex、Cursor 向けに MCP サーバー、Agent Skills、CLI をまとめたフル機能プラグイン。*
+
+*   [🎬 Open Capture](plugins/open-capture/) - コーディングエージェントに UI の変更を録画させ、プライバシー保護のマスキング付きで鮮明なデモ動画や Before/After 比較に編集し、PR 用に仕上げるプラグイン
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">

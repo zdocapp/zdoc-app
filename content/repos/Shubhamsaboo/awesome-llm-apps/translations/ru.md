@@ -37,6 +37,12 @@
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: навыки, которые переписывают сами себя по результатам оценок"></a>
+
+### 🔌 Плагины для агентов программирования
+
+*Полнофункциональные плагины, объединяющие MCP-серверы, Agent Skills и CLI для Antigravity, Claude Code, Codex и Cursor.*
+
+*   [🎬 Open Capture](plugins/open-capture/) - Позволяет вашему агенту программирования записывать изменения UI, монтировать их в чёткие демо-видео или сравнения «До/После» со скрытием конфиденциальных данных и сразу готовить их для PR
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
