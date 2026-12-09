@@ -3,9 +3,8 @@
   "owner": "semantica-agi",
   "repo": "semantica",
   "default_branch": "main",
-  "stargazers_count": 14916,
+  "stargazers_count": 14993,
   "topics": [
-    "agent-memory",
     "ai",
     "ai-governance",
     "ai-infrastructure",
@@ -13,26 +12,26 @@
     "context-engineering",
     "context-graphs",
     "data-engineering",
-    "decision-intelligence",
     "developer-tools",
+    "enterprise-ai",
     "explainable-ai",
     "generative-ai",
     "graph-rag",
     "knowledge-graph",
-    "llm",
+    "metadata",
     "ontology",
     "provenance",
     "python",
     "semantic-layer",
-    "semantic-search"
+    "taxonomy"
   ],
   "featured": true,
   "has_zdoc_link": true,
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-    "committed_at": "2026-11-23T12:24:45Z"
+    "sha": "c27f3103cab0a91996f14410d80181373a45feef",
+    "committed_at": "2026-12-08T20:42:29Z"
   },
   "descriptions": {
     "en": "Graph-Native Semantic Layer for Trustworthy Enterprise AI ",
@@ -47,36 +46,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     },
     "es": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     },
     "fr": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     },
     "ja": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     },
     "ko": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     },
     "pt": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     },
     "ru": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     },
     "zh": {
-      "source_sha": "dc1afca834476c8f487851bd1799dc20d3902cd3",
-      "translated_at": "2026-12-02T01:33:44Z"
+      "source_sha": "c27f3103cab0a91996f14410d80181373a45feef",
+      "translated_at": "2026-12-09T01:26:36Z"
     }
   }
 }

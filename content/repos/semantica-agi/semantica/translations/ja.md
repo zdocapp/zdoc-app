@@ -26,7 +26,7 @@
 
 #### 高リスクで規制の厳しい領域のために
 
-[![GitHub Stars](https://img.shields.io/github/stars/semantica-agi/semantica?style=flat-square&color=FFD700&logo=github&logoColor=white&label=Stars)](https://github.com/semantica-agi/semantica) [![GitHub Forks](https://img.shields.io/github/forks/semantica-agi/semantica?style=flat-square&color=6E40C9&logo=github&logoColor=white&label=Forks)](https://github.com/semantica-agi/semantica/network/members) [![Contributors](https://img.shields.io/github/contributors/semantica-agi/semantica?style=flat-square&color=2EA043&logo=github&logoColor=white)](https://github.com/semantica-agi/semantica/graphs/contributors) [![PyPI](https://img.shields.io/pypi/v/semantica.svg?style=flat-square&color=0066CC&logo=pypi&logoColor=white)](https://pypi.org/project/semantica/) [![Total Downloads](https://static.pepy.tech/badge/semantica?style=flat-square)](https://pepy.tech/project/semantica) [![Python 3.11.5+](https://img.shields.io/badge/python-3.11.5+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT) [![CI](https://img.shields.io/github/actions/workflow/status/semantica-agi/semantica/ci.yml?style=flat-square&label=CI)](https://github.com/semantica-agi/semantica/actions) [![Install Matrix](https://img.shields.io/github/actions/workflow/status/semantica-agi/semantica/install-matrix.yml?style=flat-square&label=pip%20install)](https://github.com/semantica-agi/semantica/actions/workflows/install-matrix.yml) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/semantica-agi/semantica/badge?style=flat-square)](https://scorecard.dev/viewer/?uri=github.com/semantica-agi/semantica) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/semantica-agi/semantica)
+[![GitHub Stars](https://img.shields.io/github/stars/semantica-agi/semantica?style=flat-square&color=FFD700&logo=github&logoColor=white&label=Stars)](https://github.com/semantica-agi/semantica) [![GitHub Forks](https://img.shields.io/github/forks/semantica-agi/semantica?style=flat-square&color=6E40C9&logo=github&logoColor=white&label=Forks)](https://github.com/semantica-agi/semantica/network/members) [![Contributors](https://img.shields.io/github/contributors/semantica-agi/semantica?style=flat-square&color=2EA043&logo=github&logoColor=white)](https://github.com/semantica-agi/semantica/graphs/contributors) [![PyPI](https://img.shields.io/pypi/v/semantica.svg?style=flat-square&color=0066CC&logo=pypi&logoColor=white)](https://pypi.org/project/semantica/) [![Total Downloads](https://static.pepy.tech/badge/semantica?style=flat-square)](https://pepy.tech/project/semantica) [![Python 3.11.5+](https://img.shields.io/badge/python-3.11.5+-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT) [![CI](https://img.shields.io/github/actions/workflow/status/semantica-agi/semantica/ci.yml?style=flat-square&label=CI)](https://github.com/semantica-agi/semantica/actions) [![Install Matrix](https://img.shields.io/github/actions/workflow/status/semantica-agi/semantica/install-matrix.yml?style=flat-square&label=pip%20install)](https://github.com/semantica-agi/semantica/actions/workflows/install-matrix.yml) [![Security](https://img.shields.io/badge/security-policy%20%26%20advisories-2EA043?style=flat-square&logo=github&logoColor=white)](SECURITY.md#published-security-advisories) [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/semantica-agi/semantica/badge?style=flat-square)](https://scorecard.dev/viewer/?uri=github.com/semantica-agi/semantica) [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/semantica-agi/semantica)
 
 [![Website](https://img.shields.io/badge/Website-getsemantica.ai-000000?style=for-the-badge\&logo=googlechrome\&logoColor=white)](https://getsemantica.ai/)
 [![Docs](https://img.shields.io/badge/Docs-docs.getsemantica.ai-0099FF?style=for-the-badge\&logo=readthedocs\&logoColor=white)](https://docs.getsemantica.ai/)
@@ -1514,22 +1514,29 @@ Memories ワークスペースは `agent_memory` が渡されたときだけ表�
 渡されたランタイムオブジェクトを更新するだけで、ディスクへの永続化は行いません。
 
 
-## v0.7.0 の新機能
+## v0.8.0 の新機能
 
-**コアインストールが 4 分の 1 になりました。** 直接依存は 44 から 22 パッケージに減り、重量級の ML/NLP、可視化、ドキュメント解析、取り込み系ライブラリ（`torch`、`spacy`、`sentence-transformers`、`matplotlib`、`faiss-cpu`、`python-docx` など）は細分化されたオプションの extras に移されました。`pip install "semantica[all]"` は従来の全部入りの挙動を保ちます。また **Python 3.10+** を必須とする最初のリリースでもあります（3.8/3.9 のサポートを終了。3.14 は未対応）。再現性のある開発インストールのため `uv.lock` を同梱しています。
+**セキュリティリリースに加え、1 四半期分の新機能を搭載。** v0.8.0 では未解決のセキュリティアドバイザリをすべて解消しました。レガシーサーバーの `POST /build` は API キーを必須化しました。5 つの SSRF 経路（rdflib によるリモート JSON-LD `@context` および SPARQL `SERVICE` 取得、未保護の robots.txt 取得、IPv6/CGNAT アドレス回避）を遮断しました。Explorer の重複排除エンドポイントでメモリ枯渇が発生しなくなり、残存していた Cypher/SQL/SPARQL 補間の隙間も塞ぎました。新しい CI ポリシーテストにより、SSRF ガードを迂回する生の外部 HTTP 呼び出しを防止します。**ネットワーク上で `semantica server` や Explorer を運用している場合は必ずアップグレードしてください。** また、**Python 3.11.5+** を必須とする最初のリリースです。
 
-- **階層型コミュニティ GraphRAG**: 多段 Louvain/Leiden コミュニティ検出、LLM が要約するコミュニティレポート、グローバル Map-Reduce + DRIFT のハイブリッド検索（`ContextRetriever(mode="global"|"drift"|"hybrid")`、新しい CLI コマンド `semantica kg global`／`semantica kg drift`）— 193 件の新規テスト
-- **6 つの新しいデータコネクタ**: BigQuery、Amazon Redshift、Power BI、Apache Airflow、および行区切り JSON（`.jsonl`/`.ndjson`）の取り込み
-- **スキーマ誘導抽出**: `SchemaValidator` が抽出結果をドメインオントロジーで検証し、`bootstrap_schema` が抽出済みデータからオントロジーのドラフトを導出して人手で承認できます
-- **ソースを意識した真理維持と信頼階層**: 新しい `TruthMaintenanceSession` が非再帰ルールの事実サポートと撤回を追跡し、`ContextRetriever` はアクティブ／サポート済みの事実で検索コンテキストを絞り込めます。グラフの事実には裏付けの強さに基づく信頼階層（quarantine/bronze/silver/gold）が付与されます
-- **永続的な抽出キャッシュ**: `ExtractionCache` に差し替え可能な `CacheBackend` を追加し、新しい SQLite バックエンドによりキャッシュした LLM 抽出結果がプロセス再起動後も保持されます
-- **MCP に意味的検索ツールを追加**（`store_document`/`retrieve_context`/`update_document`/`remove_document`）し、来歴、因果チェーンのシリアライズ、エクスポートハンドラに関する 6 件のバグを修正
-- **`SPARQLReasoner.execute_query` が実際にクエリを実行**: これまでの no-op ではなく、設定済みのトリプルストアまたはインメモリの `rdflib.Graph` に対して実行します
-- **セキュリティ**: 未修正の `chromadb`/`json-repair` CVE を塞ぐため `crewai` extra を削除し、Neptune の認証情報ログ漏えいと pip-audit の CVE エイリアス照合の不備を修正
+- **5 つの新しいエンタープライズコネクタ**：Looker、Tableau、Microsoft Dynamics 365、ServiceNow、Cassandra をそれぞれ個別のオプション extra として追加。さらに、リレーショナル行（DB、Snowflake、Databricks、pandas）を直接グラフのエンティティとリレーションにマッピングする `RelationalSchemaMapper` を新設
+- **信頼度ランク付き・スナップショット一貫性のある RAG コンテキスト**：取得された事実は `quarantine`/`bronze`/`silver`/`gold` にランク付けされ、`min_trust_tier` フィルタに対応。`GroundedContextAssembler` が単一の真値維持スナップショットからコンテキストを構築
+- **時間対応の真値維持**：独立した `valid_at`/`known_at` クエリを備えた二軸時制（bitemporal）エビデンスと、バージョン管理されたチェックポイントによるセッション保存・再開
+- **監査証跡の強化**：プロベナンスチェックサムに衝突耐性のある v2 エンコーディングを採用。プロベナンス書き込み失敗時に `BridgeAxiom` がフェイルクローズで停止。`verify_chain()` が期待件数と先頭ハッシュを検証可能になり、失敗した LLM 呼び出しもプロベナンス履歴に記録
+- **測定可能な意思決定品質**：オプトインの `semantica.evals` フックが記録時に意思決定をスコアリング。新しい `semantica.benchmarks` ハーネスが HotPotQA・MuSiQue・LoCoMo 上でメモリシステムを比較
+- **より安全な抽出とパース**：抽出前にプロンプトインジェクションや認証情報流出パターンを検出するオプトイン検査を追加。`ImageParser` はサイズ・ピクセル上限内で許可リスト形式のみをデコード
 
-**破壊的変更**: `Entity.confidence` が `Optional[float]` になり（従来は `float = 1.0`）、未測定の信頼度が満点と区別できなくなることはなくなりました。`PolicyEngine.check_compliance` は評価できないルールに対して `ProcessingError` を送出します（従来は `False`）。`dev` extra は廃止され PEP 735 の依存グループに移行しました。`semantica[crewai]` は `crewai` を自動インストールしなくなりました。
+**破壊的変更**：
+- **Python とレガシーサーバー**：Python 3.10 のサポートを終了。`POST /build` に `X-API-Key` が必要
+- **デフォルトの変更**：`ImageParser` で TIFF および GIF を扱うには `allowed_formats` の指定が必要。`model=` 未指定時のデフォルト LLM モデルを変更（OpenAI `gpt-4o-mini`、Anthropic `claude-sonnet-4-6`、Gemini `gemini-3.8-flash`）。コンソールログ出力先を stderr に変更
+- **API の厳格化**：
+  - `ContextGraph.state_at()` は解析不能なタイムスタンプで例外を送出
+  - `BridgeAxiom.apply()` はプロベナンスを記録できない場合に `ProvenanceRecordingError` を送出
+  - `compute_checksum()` は v2 ダイジェストを返却（検証には `verify_checksum()` を使用）
+  - `SQLiteVecStore`/`PgVectorStore.update()` は一致した ID を返却
+  - `/api/enrich/dedup` は `threshold < 0.5` および 2,000 ノード超のグラフを拒否
+- **削除**：一部の CLI オプション（`export` 形式の `shacl`/`distance-enriched`/`owl`、`validate shacl --strictness`、`mcp start --transport http`）および Docker ランタイムイメージから `pip` を削除
 
-さらに 40 件以上の正確性バグ（インメモリのベクトル ID 再利用によるアクティブベクトルの破損、FAISS/Qdrant/Milvus ベクトルストアの欠落、Explorer の temporal スクラバーとオントロジーリンクの不具合、存在しない API を呼ぶ CLI コマンドなど）を修正し、サイト上のドキュメントも多数修正しました。
+さらに 80 件以上の正確性バグを修正しました。Qdrant/Pinecone のユークリッドスコアが「大きいほど良い」に統一され、`label_propagation` が正しく動作し、PageRank スコアの合計が 1 になります。記載通りに動かなかったドキュメント例も修正しています。
 
 → [完全なリリースノート](RELEASE_NOTES.md) · [変更履歴](CHANGELOG.md)
 
@@ -1611,6 +1618,16 @@ AWS、GCP、Azure、Fly.io、Railway、Render、Kubernetes、Helm 向けの既�
 エンタープライズ向けソリューションと価格は **[getsemantica.ai](https://getsemantica.ai/)** をご覧ください。
 
 ---
+## セキュリティ
+
+Semantica は意思決定に監査証跡が求められる現場で使われるため、セキュリティ報告をリリースブロッカーとして扱っています：
+
+- **報告されたすべての脆弱性は公開前に修正します。** アドバイザリは修正のリリース後にのみ、影響バージョンと修正バージョンを明記して公開するため、Dependabot や `pip-audit` がユーザーに正確なアップグレード先を案内できます。[公開済みアドバイザリ](SECURITY.md#published-security-advisories)はすべて修正済みであり、最新リリースはいずれの影響も受けません。
+- **リリースには署名を付与しています。** すべての wheel および sdist に SLSA ビルドプロベナンスと Sigstore 署名を付与し、Trusted Publishing 経由で PyPI に公開しています。
+- **CI が単発の不具合ではなくバグのクラス全体を防ぎます。** ポリシーテストにより、SSRF ガードを迂回する外部 HTTP 呼び出しはすべて失敗します。クエリビルダーは Cypher・SQL・SPARQL に補間されるすべての識別子を検証し、依存関係はすべてのプルリクエストで監査されます。
+
+問題を発見された場合は、非公開でご報告ください。手順は [SECURITY.md](SECURITY.md) をご覧ください。
+
 ## コミュニティとサポート
 
 | | |
