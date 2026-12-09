@@ -3,7 +3,7 @@
   "owner": "ai-boost",
   "repo": "awesome-a2a",
   "default_branch": "main",
-  "stargazers_count": 717,
+  "stargazers_count": 718,
   "topics": [
     "a2a",
     "a2a-cli",
@@ -19,8 +19,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-    "committed_at": "2026-12-07T08:52:49Z"
+    "sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+    "committed_at": "2026-12-08T08:53:39Z"
   },
   "descriptions": {
     "en": "Agent2Agent (A2A) – awesome A2A agents, tools, servers & clients, all in one place.",
@@ -35,36 +35,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     },
     "es": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     },
     "fr": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     },
     "ja": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     },
     "ko": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     },
     "pt": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     },
     "ru": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     },
     "zh": {
-      "source_sha": "4e89b8c4fa8053bbcb49114fb67e872313b6de98",
-      "translated_at": "2026-12-08T01:30:00Z"
+      "source_sha": "99e31c44fa291094fb4f5e4e2ced27da1cbc64bf",
+      "translated_at": "2026-12-09T01:23:33Z"
     }
   }
 }
