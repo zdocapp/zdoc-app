@@ -1,0 +1,982 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "updated_at": "2026-12-09T01:08:04.140Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "ChromeDevTools",
+      "repo": "chrome-devtools-mcp",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome DevTools for coding agents",
+      "descriptions": {
+        "de": "Chrome DevTools für Coding-Agenten",
+        "en": "Chrome DevTools for coding agents",
+        "es": "Chrome DevTools para agentes de programación",
+        "fr": "Chrome DevTools pour les agents de codage",
+        "ja": "コーディングエージェント向け Chrome DevTools",
+        "ko": "코딩 에이전트를 위한 Chrome DevTools",
+        "pt": "Chrome DevTools para agentes de programação",
+        "ru": "Chrome DevTools для агентов программирования",
+        "zh": "面向编程 Agent 的 Chrome DevTools"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 62251,
+      "forks": 5252,
+      "today_stars": 398,
+      "built_by": [
+        {
+          "username": "OrKoN",
+          "profile_url": "https://github.com/OrKoN",
+          "avatar": "https://avatars.githubusercontent.com/u/399150?s=40&v=4"
+        },
+        {
+          "username": "Lightning00Blade",
+          "profile_url": "https://github.com/Lightning00Blade",
+          "avatar": "https://avatars.githubusercontent.com/u/34244704?s=40&v=4"
+        },
+        {
+          "username": "yulunz",
+          "profile_url": "https://github.com/yulunz",
+          "avatar": "https://avatars.githubusercontent.com/u/11618243?s=40&v=4"
+        },
+        {
+          "username": "browser-automation-bot",
+          "profile_url": "https://github.com/browser-automation-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/133232582?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "helm",
+      "repo": "helm",
+      "url": "https://github.com/helm/helm",
+      "description": "The Kubernetes Package Manager",
+      "descriptions": {
+        "de": "Der Kubernetes-Paketmanager",
+        "en": "The Kubernetes Package Manager",
+        "es": "El gestor de paquetes de Kubernetes",
+        "fr": "Le gestionnaire de paquets Kubernetes",
+        "ja": "Kubernetes パッケージマネージャー",
+        "ko": "Kubernetes 패키지 매니저",
+        "pt": "O gerenciador de pacotes do Kubernetes",
+        "ru": "Менеджер пакетов для Kubernetes",
+        "zh": "Kubernetes 包管理器"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 30730,
+      "forks": 7991,
+      "today_stars": 23,
+      "built_by": [
+        {
+          "username": "technosophos",
+          "profile_url": "https://github.com/technosophos",
+          "avatar": "https://avatars.githubusercontent.com/u/89193?s=40&v=4"
+        },
+        {
+          "username": "adamreese",
+          "profile_url": "https://github.com/adamreese",
+          "avatar": "https://avatars.githubusercontent.com/u/2347529?s=40&v=4"
+        },
+        {
+          "username": "mattfarina",
+          "profile_url": "https://github.com/mattfarina",
+          "avatar": "https://avatars.githubusercontent.com/u/62991?s=40&v=4"
+        },
+        {
+          "username": "gjenkins8",
+          "profile_url": "https://github.com/gjenkins8",
+          "avatar": "https://avatars.githubusercontent.com/u/2787248?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "RinDig",
+      "repo": "icm-architect",
+      "url": "https://github.com/RinDig/icm-architect",
+      "description": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+      "descriptions": {
+        "de": "Agent-Skill: Jeden Prozess, jede Idee oder jedes Problem in einen ICM-Arbeitsbereich (Ordnerstruktur als Agent-Architektur) umwandeln oder einen bestehenden Ordner entsprechend umstrukturieren",
+        "en": "Agent skill: design any process, idea, or problem into an ICM workspace (folder structure as agent architecture), or restructure an existing folder into one",
+        "es": "Habilidad de agente: diseña cualquier proceso, idea o problema en un espacio de trabajo ICM (estructura de carpetas como arquitectura de agente) o reestructura una carpeta existente en uno",
+        "fr": "Compétence d'agent : concevoir tout processus, idée ou problème dans un espace de travail ICM (structure de dossiers comme architecture d'agent), ou restructurer un dossier existant en ce sens",
+        "ja": "エージェントスキル：あらゆるプロセス、アイデア、または課題を ICM ワークスペース（エージェントアーキテクチャとしてのフォルダ構造）として設計し、既存フォルダをその形式に再構成",
+        "ko": "에이전트 스킬: 모든 프로세스, 아이디어 또는 문제를 ICM 워크스페이스(에이전트 아키텍처로서의 폴더 구조)로 설계하거나 기존 폴더를 해당 구조로 재구성",
+        "pt": "Habilidade de agente: projete qualquer processo, ideia ou problema em um espaço de trabalho ICM (estrutura de pastas como arquitetura de agente) ou reestruture uma pasta existente nesse formato",
+        "ru": "Навык агента: проектирование любого процесса, идеи или задачи в рабочее пространство ICM (структура папок как архитектура агента) или реструктуризация существующей папки в такой формат",
+        "zh": "Agent 技能：将任意流程、想法或问题设计为 ICM 工作区（以文件夹结构作为 Agent 架构），或将现有文件夹重构为该结构"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 10039,
+      "forks": 971,
+      "today_stars": 1709,
+      "built_by": [
+        {
+          "username": "RinDig",
+          "profile_url": "https://github.com/RinDig",
+          "avatar": "https://avatars.githubusercontent.com/u/173111614?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "ruvnet",
+      "repo": "ruflo",
+      "url": "https://github.com/ruvnet/ruflo",
+      "description": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+      "descriptions": {
+        "de": "🌊 Das ursprüngliche Agent-Harness. Stellen Sie intelligente Multi-Agent-Schwärme bereit, koordinieren Sie autonome Workflows und entwickeln Sie konversationelle KI-Systeme. Bietet adaptiven Speicher, selbstlernende Intelligenz, Föderation, Vektor-RAG-Integration sowie native Integration von Claude Code / Codex / Hermes und vielen mehr.",
+        "en": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive memory, self-learning intelligence, federation, vector RAG integration, and native Claude Code / Codex / Hermes and many more Integrated",
+        "es": "🌊 El arnés de agentes original. Despliega enjambres inteligentes multiagente, coordina flujos de trabajo autónomos y construye sistemas de IA conversacional. Incluye memoria adaptativa, inteligencia de autoaprendizaje, federación, integración de RAG vectorial e integración nativa con Claude Code / Codex / Hermes y muchos más.",
+        "fr": "🌊 Le harnais d'agents original. Déployez des essaims intelligents multi-agents, coordonnez des workflows autonomes et concevez des systèmes d'IA conversationnelle. Intègre mémoire adaptative, intelligence auto-apprenante, fédération, RAG vectoriel ainsi que Claude Code / Codex / Hermes en natif et bien plus encore.",
+        "ja": "🌊 元祖エージェントハーネス。インテリジェントなマルチエージェントスウォームの展開、自律ワークフローの協調、対話型 AI システムの構築を実現。適応型メモリ、自己学習インテリジェンス、フェデレーション、ベクトル RAG 統合、Claude Code / Codex / Hermes などのネイティブ統合を搭載。",
+        "ko": "🌊 오리지널 에이전트 하네스. 지능형 멀티 에이전트 스웜을 배포하고, 자율 워크플로를 조율하며, 대화형 AI 시스템을 구축하세요. 적응형 메모리, 자가 학습 지능, 페더레이션, 벡터 RAG 통합 및 Claude Code / Codex / Hermes 등 다양한 네이티브 통합을 지원합니다.",
+        "pt": "🌊 O agent harness original. Implante enxames inteligentes multiagente, coordene fluxos de trabalho autônomos e construa sistemas de IA conversacional. Conta com memória adaptativa, inteligência de autoaprendizagem, federação, integração RAG vetorial e suporte nativo a Claude Code / Codex / Hermes e muito mais.",
+        "ru": "🌊 Оригинальный фреймворк-обвязка для агентов. Развертывайте интеллектуальные мультиагентные рои, координируйте автономные рабочие процессы и создавайте диалоговые ИИ-системы. Поддерживает адаптивную память, самообучающийся интеллект, федерацию, векторную интеграцию RAG и нативную поддержку Claude Code / Codex / Hermes и многих других.",
+        "zh": "🌊 原创 Agent 编排框架（Agent Harness）。可部署智能多 Agent 集群、协调自主工作流并构建对话式 AI 系统，内置自适应记忆、自学习智能、联邦协作、向量 RAG 集成，并原生集成 Claude Code / Codex / Hermes 等众多工具。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 83409,
+      "forks": 9861,
+      "today_stars": 129,
+      "built_by": [
+        {
+          "username": "ruvnet",
+          "profile_url": "https://github.com/ruvnet",
+          "avatar": "https://avatars.githubusercontent.com/u/2934394?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        },
+        {
+          "username": "proffesor-for-testing",
+          "profile_url": "https://github.com/proffesor-for-testing",
+          "avatar": "https://avatars.githubusercontent.com/u/214853444?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "prettier",
+      "repo": "prettier",
+      "url": "https://github.com/prettier/prettier",
+      "description": "Prettier is an opinionated code formatter.",
+      "descriptions": {
+        "de": "Prettier ist ein meinungsstarker Code-Formatierer.",
+        "en": "Prettier is an opinionated code formatter.",
+        "es": "Prettier es un formateador de código con convenciones predefinidas.",
+        "fr": "Prettier est un formateur de code aux conventions strictes.",
+        "ja": "Prettier は一貫したスタイルを強制するコードフォーマッターです。",
+        "ko": "Prettier는 일관된 스타일을 적용하는 코드 포매터입니다.",
+        "pt": "Prettier é um formatador de código opinativo.",
+        "ru": "Prettier — это инструмент для форматирования кода со строгими правилами.",
+        "zh": "Prettier 是一款极具主见的代码格式化工具。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 52674,
+      "forks": 5120,
+      "today_stars": 19,
+      "built_by": [
+        {
+          "username": "fisker",
+          "profile_url": "https://github.com/fisker",
+          "avatar": "https://avatars.githubusercontent.com/u/172584?s=40&v=4"
+        },
+        {
+          "username": "vjeux",
+          "profile_url": "https://github.com/vjeux",
+          "avatar": "https://avatars.githubusercontent.com/u/197597?s=40&v=4"
+        },
+        {
+          "username": "sosukesuzuki",
+          "profile_url": "https://github.com/sosukesuzuki",
+          "avatar": "https://avatars.githubusercontent.com/u/14838850?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "fluxcd",
+      "repo": "flux2",
+      "url": "https://github.com/fluxcd/flux2",
+      "description": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+      "descriptions": {
+        "de": "Offene und erweiterbare Continuous-Delivery-Lösung für Kubernetes. Angetrieben vom GitOps Toolkit.",
+        "en": "Open and extensible continuous delivery solution for Kubernetes. Powered by GitOps Toolkit.",
+        "es": "Solución de entrega continua abierta y extensible para Kubernetes. Impulsada por GitOps Toolkit.",
+        "fr": "Solution de livraison continue ouverte et extensible pour Kubernetes. Propulsée par GitOps Toolkit.",
+        "ja": "Kubernetes 向けのオープンで拡張可能な継続的デリバリーソリューション。GitOps Toolkit により駆動。",
+        "ko": "Kubernetes를 위한 개방적이고 확장 가능한 지속적 배포 솔루션. GitOps Toolkit 기반.",
+        "pt": "Solução aberta e extensível de entrega contínua para Kubernetes. Impulsionada pelo GitOps Toolkit.",
+        "ru": "Открытое и расширяемое решение для непрерывной доставки в Kubernetes на базе GitOps Toolkit.",
+        "zh": "面向 Kubernetes 的开放、可扩展持续交付解决方案，基于 GitOps Toolkit 驱动。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 8703,
+      "forks": 866,
+      "today_stars": 13,
+      "built_by": [
+        {
+          "username": "stefanprodan",
+          "profile_url": "https://github.com/stefanprodan",
+          "avatar": "https://avatars.githubusercontent.com/u/3797675?s=40&v=4"
+        },
+        {
+          "username": "hiddeco",
+          "profile_url": "https://github.com/hiddeco",
+          "avatar": "https://avatars.githubusercontent.com/u/10063039?s=40&v=4"
+        },
+        {
+          "username": "matheuscscp",
+          "profile_url": "https://github.com/matheuscscp",
+          "avatar": "https://avatars.githubusercontent.com/u/2975506?s=40&v=4"
+        },
+        {
+          "username": "fluxcdbot",
+          "profile_url": "https://github.com/fluxcdbot",
+          "avatar": "https://avatars.githubusercontent.com/u/53427796?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "rohitg00",
+      "repo": "ai-engineering-from-scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "description": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+      "descriptions": {
+        "de": "Lerne KI-Engineering! Lerne es. Baue es. Liefere es für andere aus.",
+        "en": "Learn AI Engineering! Learn it. Build it. Ship it for others.",
+        "es": "¡Aprende Ingeniería de IA! Apréndelo. Constrúyelo. Lánzalo para otros.",
+        "fr": "Apprenez l'ingénierie IA ! Apprenez-la. Construisez-la. Déployez-la pour les autres.",
+        "ja": "AI エンジニアリングを学ぼう！学び、作り、世に届けよう。",
+        "ko": "AI 엔지니어링을 배우세요! 배우고, 만들고, 다른 사람들을 위해 배포하세요.",
+        "pt": "Aprenda Engenharia de IA! Aprenda. Construa. Entregue para outras pessoas.",
+        "ru": "Изучайте ИИ-инженерию! Учитесь. Создавайте. Выпускайте для других.",
+        "zh": "学习 AI 工程！学以致用、动手构建，并将其交付给他人。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 82398,
+      "forks": 14893,
+      "today_stars": 219,
+      "built_by": [
+        {
+          "username": "rohitg00",
+          "profile_url": "https://github.com/rohitg00",
+          "avatar": "https://avatars.githubusercontent.com/u/48523873?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "abhinav-m22",
+          "profile_url": "https://github.com/abhinav-m22",
+          "avatar": "https://avatars.githubusercontent.com/u/113239388?s=40&v=4"
+        },
+        {
+          "username": "jkhandebharad",
+          "profile_url": "https://github.com/jkhandebharad",
+          "avatar": "https://avatars.githubusercontent.com/u/177315487?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "thesysdev",
+      "repo": "openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "descriptions": {
+        "de": "Der offene Standard für Generative UI",
+        "en": "The Open Standard for Generative UI",
+        "es": "El estándar abierto para Generative UI",
+        "fr": "Le standard ouvert pour l'interface générative (Generative UI)",
+        "ja": "Generative UI のためのオープンスタンダード",
+        "ko": "Generative UI를 위한 오픈 표준",
+        "pt": "O padrão aberto para Generative UI",
+        "ru": "Открытый стандарт для Generative UI",
+        "zh": "Generative UI 开放标准"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 21554,
+      "forks": 1691,
+      "today_stars": 1187,
+      "built_by": [
+        {
+          "username": "i-subham23",
+          "profile_url": "https://github.com/i-subham23",
+          "avatar": "https://avatars.githubusercontent.com/u/173032156?s=40&v=4"
+        },
+        {
+          "username": "AbhinRustagi",
+          "profile_url": "https://github.com/AbhinRustagi",
+          "avatar": "https://avatars.githubusercontent.com/u/55152006?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ankit-thesys",
+          "profile_url": "https://github.com/ankit-thesys",
+          "avatar": "https://avatars.githubusercontent.com/u/173031316?s=40&v=4"
+        },
+        {
+          "username": "zahlekhan",
+          "profile_url": "https://github.com/zahlekhan",
+          "avatar": "https://avatars.githubusercontent.com/u/27266434?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "elastic",
+      "repo": "elasticsearch",
+      "url": "https://github.com/elastic/elasticsearch",
+      "description": "Free and Open Source, Distributed, RESTful Search Engine",
+      "descriptions": {
+        "de": "Kostenlose, quelloffene, verteilte RESTful-Suchmaschine",
+        "en": "Free and Open Source, Distributed, RESTful Search Engine",
+        "es": "Motor de búsqueda RESTful distribuido, gratuito y de código abierto",
+        "fr": "Moteur de recherche RESTful distribué, gratuit et open source",
+        "ja": "無料でオープンソースの分散型 RESTful 検索エンジン",
+        "ko": "무료 오픈소스 분산 RESTful 검색 엔진",
+        "pt": "Mecanismo de busca RESTful distribuído, gratuito e de código aberto",
+        "ru": "Бесплатная распределённая RESTful-поисковая система с открытым исходным кодом",
+        "zh": "免费开源的分布式 RESTful 搜索引擎"
+      },
+      "language": "Java",
+      "language_color": "#b07219",
+      "stars": 79097,
+      "forks": 26176,
+      "today_stars": 18,
+      "built_by": [
+        {
+          "username": "elasticsearchmachine",
+          "profile_url": "https://github.com/elasticsearchmachine",
+          "avatar": "https://avatars.githubusercontent.com/u/58790826?s=40&v=4"
+        },
+        {
+          "username": "kimchy",
+          "profile_url": "https://github.com/kimchy",
+          "avatar": "https://avatars.githubusercontent.com/u/41300?s=40&v=4"
+        },
+        {
+          "username": "martijnvg",
+          "profile_url": "https://github.com/martijnvg",
+          "avatar": "https://avatars.githubusercontent.com/u/580421?s=40&v=4"
+        },
+        {
+          "username": "nik9000",
+          "profile_url": "https://github.com/nik9000",
+          "avatar": "https://avatars.githubusercontent.com/u/215970?s=40&v=4"
+        },
+        {
+          "username": "s1monw",
+          "profile_url": "https://github.com/s1monw",
+          "avatar": "https://avatars.githubusercontent.com/u/973334?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "nodejs",
+      "repo": "node",
+      "url": "https://github.com/nodejs/node",
+      "description": "Node.js JavaScript runtime ✨🐢🚀✨",
+      "descriptions": {
+        "de": "Node.js JavaScript-Laufzeitumgebung ✨🐢🚀✨",
+        "en": "Node.js JavaScript runtime ✨🐢🚀✨",
+        "es": "Entorno de ejecución de JavaScript Node.js ✨🐢🚀✨",
+        "fr": "Environnement d'exécution JavaScript Node.js ✨🐢🚀✨",
+        "ja": "Node.js JavaScript ランタイム ✨🐢🚀✨",
+        "ko": "Node.js JavaScript 런타임 ✨🐢🚀✨",
+        "pt": "Runtime JavaScript Node.js ✨🐢🚀✨",
+        "ru": "Среда выполнения JavaScript Node.js ✨🐢🚀✨",
+        "zh": "Node.js JavaScript 运行时 ✨🐢🚀✨"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 123746,
+      "forks": 37997,
+      "today_stars": 45,
+      "built_by": [
+        {
+          "username": "Trott",
+          "profile_url": "https://github.com/Trott",
+          "avatar": "https://avatars.githubusercontent.com/u/718899?s=40&v=4"
+        },
+        {
+          "username": "ry",
+          "profile_url": "https://github.com/ry",
+          "avatar": "https://avatars.githubusercontent.com/u/80?s=40&v=4"
+        },
+        {
+          "username": "bnoordhuis",
+          "profile_url": "https://github.com/bnoordhuis",
+          "avatar": "https://avatars.githubusercontent.com/u/275871?s=40&v=4"
+        },
+        {
+          "username": "addaleax",
+          "profile_url": "https://github.com/addaleax",
+          "avatar": "https://avatars.githubusercontent.com/u/899444?s=40&v=4"
+        },
+        {
+          "username": "isaacs",
+          "profile_url": "https://github.com/isaacs",
+          "avatar": "https://avatars.githubusercontent.com/u/9287?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "magnitudedev",
+      "repo": "magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "descriptions": {
+        "de": "Open-Source-Inferenz-Engine, die Modelle auf GPU, RAM und SSD verteilt, sodass sie auf alltäglichen Macs und PCs laufen. Funktioniert auf Apple Silicon, NVIDIA, AMD, Intel oder einfach nur auf einer CPU.",
+        "en": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+        "es": "Motor de inferencia de código abierto que distribuye modelos entre GPU, RAM y SSD para que funcionen en Macs y PCs convencionales. Compatible con Apple Silicon, NVIDIA, AMD, Intel o solo CPU.",
+        "fr": "Moteur d'inférence open source qui répartit les modèles sur votre GPU, RAM et SSD pour les exécuter sur des Mac et PC courants. Fonctionne sur Apple Silicon, NVIDIA, AMD, Intel ou simplement sur un CPU.",
+        "ja": "GPU・RAM・SSD にモデルを分散配置し、日常的な Mac や PC で動作させるオープンソース推論エンジン。Apple Silicon、NVIDIA、AMD、Intel、または CPU のみでも動作します。",
+        "ko": "GPU, RAM, SSD에 모델을 분산해 일반 Mac 및 PC에서도 실행할 수 있는 오픈소스 추론 엔진. Apple Silicon, NVIDIA, AMD, Intel 또는 CPU만으로도 동작합니다.",
+        "pt": "Motor de inferência open-source que distribui modelos entre GPU, RAM e SSD para executá-los em Macs e PCs comuns. Funciona em Apple Silicon, NVIDIA, AMD, Intel ou apenas na CPU.",
+        "ru": "Движок инференса с открытым исходным кодом, распределяющий модели между GPU, RAM и SSD для запуска на обычных Mac и ПК. Работает на Apple Silicon, NVIDIA, AMD, Intel или просто на CPU.",
+        "zh": "开源推理引擎，可将模型分布到 GPU、RAM 和 SSD 上运行，让日常 Mac 和 PC 也能流畅使用。支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 13102,
+      "forks": 1099,
+      "today_stars": 1409,
+      "built_by": [
+        {
+          "username": "anerli",
+          "profile_url": "https://github.com/anerli",
+          "avatar": "https://avatars.githubusercontent.com/u/28166244?s=40&v=4"
+        },
+        {
+          "username": "thrgreenwald",
+          "profile_url": "https://github.com/thrgreenwald",
+          "avatar": "https://avatars.githubusercontent.com/u/32600629?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ambikeesshh",
+          "profile_url": "https://github.com/ambikeesshh",
+          "avatar": "https://avatars.githubusercontent.com/u/224122452?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "BitterSecurity",
+      "repo": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "descriptions": {
+        "de": "Autonomer Hacking-Agent für das Red Team",
+        "en": "Autonomous Hacking Agent for Red Team",
+        "es": "Agente de hacking autónomo para Red Team",
+        "fr": "Agent de hacking autonome pour Red Team",
+        "ja": "レッドチーム向け自律型ハッキングエージェント",
+        "ko": "레드팀을 위한 자율 해킹 에이전트",
+        "pt": "Agente autônomo de hacking para Red Team",
+        "ru": "Автономный агент для хакерских атак и Red Team",
+        "zh": "面向红队的自主渗透测试 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 9220,
+      "forks": 1829,
+      "today_stars": 714,
+      "built_by": [
+        {
+          "username": "PurpleCHOIms",
+          "profile_url": "https://github.com/PurpleCHOIms",
+          "avatar": "https://avatars.githubusercontent.com/u/31537001?s=40&v=4"
+        },
+        {
+          "username": "NetVar1337",
+          "profile_url": "https://github.com/NetVar1337",
+          "avatar": "https://avatars.githubusercontent.com/u/89574102?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ChazyTheBest",
+          "profile_url": "https://github.com/ChazyTheBest",
+          "avatar": "https://avatars.githubusercontent.com/u/654229?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "unslothai",
+      "repo": "unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "descriptions": {
+        "de": "Lokale UI zum Ausführen und Trainieren von LLMs und Diffusionsmodellen. Unterstützt GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX und mehr.",
+        "en": "Local UI to run and train LLMs and diffusion models. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+        "es": "Interfaz local para ejecutar y entrenar LLMs y modelos de difusión. Compatible con GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX y más.",
+        "fr": "Interface locale pour exécuter et entraîner des LLM et des modèles de diffusion. Prend en charge GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX et plus encore.",
+        "ja": "LLM や拡散モデルを実行・学習するためのローカル UI。GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX などに対応。",
+        "ko": "LLM 및 확산 모델을 실행하고 학습할 수 있는 로컬 UI. GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX 등을 지원합니다.",
+        "pt": "Interface local para executar e treinar LLMs e modelos de difusão. Suporta GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX e mais.",
+        "ru": "Локальный интерфейс для запуска и обучения LLM и диффузионных моделей. Поддерживает GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX и другие.",
+        "zh": "用于运行和训练 LLM 及扩散模型的本地 UI，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 82546,
+      "forks": 7946,
+      "today_stars": 465,
+      "built_by": [
+        {
+          "username": "danielhanchen",
+          "profile_url": "https://github.com/danielhanchen",
+          "avatar": "https://avatars.githubusercontent.com/u/23090290?s=40&v=4"
+        },
+        {
+          "username": "shimmyshimmer",
+          "profile_url": "https://github.com/shimmyshimmer",
+          "avatar": "https://avatars.githubusercontent.com/u/107991372?s=40&v=4"
+        },
+        {
+          "username": "NilayYadav",
+          "profile_url": "https://github.com/NilayYadav",
+          "avatar": "https://avatars.githubusercontent.com/u/118994073?s=40&v=4"
+        },
+        {
+          "username": "rolandtannous",
+          "profile_url": "https://github.com/rolandtannous",
+          "avatar": "https://avatars.githubusercontent.com/u/115670425?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "rancher",
+      "repo": "rancher",
+      "url": "https://github.com/rancher/rancher",
+      "description": "Complete container management platform",
+      "descriptions": {
+        "de": "Komplette Container-Management-Plattform",
+        "en": "Complete container management platform",
+        "es": "Plataforma completa de gestión de contenedores",
+        "fr": "Plateforme complète de gestion de conteneurs",
+        "ja": "包括的なコンテナ管理プラットフォーム",
+        "ko": "완전한 컨테이너 관리 플랫폼",
+        "pt": "Plataforma completa de gerenciamento de contêineres",
+        "ru": "Полноценная платформа для управления контейнерами",
+        "zh": "完整的容器管理平台"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 26216,
+      "forks": 3276,
+      "today_stars": 14,
+      "built_by": [
+        {
+          "username": "ibuildthecloud",
+          "profile_url": "https://github.com/ibuildthecloud",
+          "avatar": "https://avatars.githubusercontent.com/u/1754002?s=40&v=4"
+        },
+        {
+          "username": "kinarashah",
+          "profile_url": "https://github.com/kinarashah",
+          "avatar": "https://avatars.githubusercontent.com/u/16870565?s=40&v=4"
+        },
+        {
+          "username": "dramich",
+          "profile_url": "https://github.com/dramich",
+          "avatar": "https://avatars.githubusercontent.com/u/13897607?s=40&v=4"
+        },
+        {
+          "username": "jakefhyde",
+          "profile_url": "https://github.com/jakefhyde",
+          "avatar": "https://avatars.githubusercontent.com/u/33796120?s=40&v=4"
+        },
+        {
+          "username": "jiaqiluo",
+          "profile_url": "https://github.com/jiaqiluo",
+          "avatar": "https://avatars.githubusercontent.com/u/6218999?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "owner": "goharbor",
+      "repo": "harbor",
+      "url": "https://github.com/goharbor/harbor",
+      "description": "Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",
+      "descriptions": {
+        "de": "Harbor ist eine von der CNCF graduierte Open-Source-Container-Registry zur sicheren Verwaltung von Container-Images und anderen OCI-Artefakten mit Richtlinien, rollenbasierter Zugriffskontrolle, Schwachstellenscans und Signierung.",
+        "en": "Harbor is a CNCF graduated open-source container registry to manage container images and other OCI artifacts securely with policies, role-based access control, vulnerability scans and signing.",
+        "es": "Harbor es un registro de contenedores de código abierto graduado de la CNCF para gestionar imágenes de contenedores y otros artefactos OCI de forma segura mediante políticas, control de acceso basado en roles, escaneo de vulnerabilidades y firma.",
+        "fr": "Harbor est un registre de conteneurs open source gradué de la CNCF permettant de gérer en toute sécurité les images de conteneurs et autres artefacts OCI grâce à des politiques, un contrôle d'accès basé sur les rôles, l'analyse des vulnérabilités et la signature.",
+        "ja": "Harbor は CNCF 卒業済みのオープンソースコンテナレジストリです。ポリシー、ロールベースアクセス制御（RBAC）、脆弱性スキャン、署名によってコンテナイメージやその他の OCI アーティファクトを安全に管理します。",
+        "ko": "Harbor는 정책, 역할 기반 접근 제어(RBAC), 취약점 스캔 및 서명을 통해 컨테이너 이미지와 기타 OCI 아티팩트를 안전하게 관리하는 CNCF 졸업 오픈소스 컨테이너 레지스트리입니다.",
+        "pt": "Harbor é um registro de contêineres de código aberto graduado pela CNCF para gerenciar imagens de contêineres e outros artefatos OCI com segurança por meio de políticas, controle de acesso baseado em funções, varredura de vulnerabilidades e assinatura.",
+        "ru": "Harbor — это реестр контейнеров с открытым исходным кодом со статусом CNCF Graduated для безопасного управления образами контейнеров и другими OCI-артефактами с помощью политик, ролевого контроля доступа, сканирования уязвимостей и подписи.",
+        "zh": "Harbor 是 CNCF 毕业的开源容器镜像仓库，支持通过策略管理、基于角色的访问控制、漏洞扫描与签名机制安全地管理容器镜像及其他 OCI 制品。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 30038,
+      "forks": 5503,
+      "today_stars": 24,
+      "built_by": [
+        {
+          "username": "ywk253100",
+          "profile_url": "https://github.com/ywk253100",
+          "avatar": "https://avatars.githubusercontent.com/u/5835782?s=40&v=4"
+        },
+        {
+          "username": "reasonerjt",
+          "profile_url": "https://github.com/reasonerjt",
+          "avatar": "https://avatars.githubusercontent.com/u/2390463?s=40&v=4"
+        },
+        {
+          "username": "wy65701436",
+          "profile_url": "https://github.com/wy65701436",
+          "avatar": "https://avatars.githubusercontent.com/u/2841473?s=40&v=4"
+        },
+        {
+          "username": "steven-zou",
+          "profile_url": "https://github.com/steven-zou",
+          "avatar": "https://avatars.githubusercontent.com/u/5753287?s=40&v=4"
+        },
+        {
+          "username": "wknet123",
+          "profile_url": "https://github.com/wknet123",
+          "avatar": "https://avatars.githubusercontent.com/u/5027302?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "owner": "zeux",
+      "repo": "meshoptimizer",
+      "url": "https://github.com/zeux/meshoptimizer",
+      "description": "Mesh optimization library that makes meshes smaller and faster to render",
+      "descriptions": {
+        "de": "Mesh-Optimierungsbibliothek, die Meshes kleiner und schneller zu rendern macht",
+        "en": "Mesh optimization library that makes meshes smaller and faster to render",
+        "es": "Biblioteca de optimización de mallas que hace que las mallas sean más pequeñas y rápidas de renderizar",
+        "fr": "Bibliothèque d'optimisation de maillages qui les rend plus légers et plus rapides à afficher",
+        "ja": "メッシュをより小さく、より高速にレンダリングできるようにするメッシュ最適化ライブラリ",
+        "ko": "메시를 더 작고 빠르게 렌더링할 수 있도록 해주는 메시 최적화 라이브러리",
+        "pt": "Biblioteca de otimização de malhas que as torna menores e mais rápidas de renderizar",
+        "ru": "Библиотека оптимизации мешей, делающая их компактнее и быстрее для рендеринга",
+        "zh": "网格优化库，使 3D 网格体积更小、渲染更快"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 9315,
+      "forks": 824,
+      "today_stars": 27,
+      "built_by": [
+        {
+          "username": "zeux",
+          "profile_url": "https://github.com/zeux",
+          "avatar": "https://avatars.githubusercontent.com/u/1106629?s=40&v=4"
+        },
+        {
+          "username": "mosra",
+          "profile_url": "https://github.com/mosra",
+          "avatar": "https://avatars.githubusercontent.com/u/344828?s=40&v=4"
+        },
+        {
+          "username": "corporateshark",
+          "profile_url": "https://github.com/corporateshark",
+          "avatar": "https://avatars.githubusercontent.com/u/2510143?s=40&v=4"
+        },
+        {
+          "username": "dtrebilco",
+          "profile_url": "https://github.com/dtrebilco",
+          "avatar": "https://avatars.githubusercontent.com/u/7506147?s=40&v=4"
+        },
+        {
+          "username": "l0calh05t",
+          "profile_url": "https://github.com/l0calh05t",
+          "avatar": "https://avatars.githubusercontent.com/u/1749069?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "owner": "jesdga95",
+      "repo": "basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "description": "Local inference engine optimized for NVIDIA Blackwell",
+      "descriptions": {
+        "de": "Für NVIDIA Blackwell optimierte lokale Inferenz-Engine",
+        "en": "Local inference engine optimized for NVIDIA Blackwell",
+        "es": "Motor de inferencia local optimizado para NVIDIA Blackwell",
+        "fr": "Moteur d'inférence local optimisé pour NVIDIA Blackwell",
+        "ja": "NVIDIA Blackwell 向けに最適化されたローカル推論エンジン",
+        "ko": "NVIDIA Blackwell에 최적화된 로컬 추론 엔진",
+        "pt": "Motor de inferência local otimizado para NVIDIA Blackwell",
+        "ru": "Локальный движок инференса, оптимизированный для NVIDIA Blackwell",
+        "zh": "专为 NVIDIA Blackwell 优化的本地推理引擎"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 4606,
+      "forks": 922,
+      "today_stars": 618,
+      "built_by": [
+        {
+          "username": "jesdga95",
+          "profile_url": "https://github.com/jesdga95",
+          "avatar": "https://avatars.githubusercontent.com/u/778141?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "giveen",
+          "profile_url": "https://github.com/giveen",
+          "avatar": "https://avatars.githubusercontent.com/u/1180939?s=40&v=4"
+        },
+        {
+          "username": "xyehya",
+          "profile_url": "https://github.com/xyehya",
+          "avatar": "https://avatars.githubusercontent.com/u/38882457?s=40&v=4"
+        },
+        {
+          "username": "florian862-art",
+          "profile_url": "https://github.com/florian862-art",
+          "avatar": "https://avatars.githubusercontent.com/u/306474620?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "owner": "prometheus",
+      "repo": "prometheus",
+      "url": "https://github.com/prometheus/prometheus",
+      "description": "The Prometheus monitoring system and time series database.",
+      "descriptions": {
+        "de": "Das Prometheus-Überwachungssystem und die Zeitreihendatenbank.",
+        "en": "The Prometheus monitoring system and time series database.",
+        "es": "El sistema de monitorización y base de datos de series temporales Prometheus.",
+        "fr": "Le système de surveillance et la base de données de séries temporelles Prometheus.",
+        "ja": "Prometheus 監視システムおよび時系列データベース。",
+        "ko": "Prometheus 모니터링 시스템 및 시계열 데이터베이스.",
+        "pt": "O sistema de monitoramento e banco de dados de séries temporais Prometheus.",
+        "ru": "Система мониторинга и база данных временных рядов Prometheus.",
+        "zh": "Prometheus 监控系统与时序数据库。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 68405,
+      "forks": 11152,
+      "today_stars": 43,
+      "built_by": [
+        {
+          "username": "fabxc",
+          "profile_url": "https://github.com/fabxc",
+          "avatar": "https://avatars.githubusercontent.com/u/4948210?s=40&v=4"
+        },
+        {
+          "username": "juliusv",
+          "profile_url": "https://github.com/juliusv",
+          "avatar": "https://avatars.githubusercontent.com/u/538008?s=40&v=4"
+        },
+        {
+          "username": "beorn7",
+          "profile_url": "https://github.com/beorn7",
+          "avatar": "https://avatars.githubusercontent.com/u/5609886?s=40&v=4"
+        },
+        {
+          "username": "bboreham",
+          "profile_url": "https://github.com/bboreham",
+          "avatar": "https://avatars.githubusercontent.com/u/8125524?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 19,
+      "owner": "grafana",
+      "repo": "loki",
+      "url": "https://github.com/grafana/loki",
+      "description": "Like Prometheus, but for logs.",
+      "descriptions": {
+        "de": "Wie Prometheus, aber für Logs.",
+        "en": "Like Prometheus, but for logs.",
+        "es": "Como Prometheus, pero para registros (logs).",
+        "fr": "Comme Prometheus, mais pour les journaux (logs).",
+        "ja": "ログ版の Prometheus。",
+        "ko": "로그를 위한 Prometheus.",
+        "pt": "Como o Prometheus, mas para logs.",
+        "ru": "Как Prometheus, но для логов.",
+        "zh": "面向日志的 Prometheus。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 29527,
+      "forks": 4266,
+      "today_stars": 29,
+      "built_by": [
+        {
+          "username": "JStickler",
+          "profile_url": "https://github.com/JStickler",
+          "avatar": "https://avatars.githubusercontent.com/u/4106682?s=40&v=4"
+        },
+        {
+          "username": "chaudum",
+          "profile_url": "https://github.com/chaudum",
+          "avatar": "https://avatars.githubusercontent.com/u/281260?s=40&v=4"
+        },
+        {
+          "username": "cyriltovena",
+          "profile_url": "https://github.com/cyriltovena",
+          "avatar": "https://avatars.githubusercontent.com/u/1053421?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 20,
+      "owner": "jackwener",
+      "repo": "OpenCLI",
+      "url": "https://github.com/jackwener/OpenCLI",
+      "description": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+      "descriptions": {
+        "de": "Machen Sie jede Website zu Ihrer CLI und automatisieren Sie Ihr angemeldetes Chrome für KI-Agenten (Claude Code, Cursor, MCP). Über 170 integrierte Website-Adapter + allgemeine Browser-Primitive.",
+        "en": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+        "es": "Convierte cualquier sitio web en tu CLI y automatiza tu Chrome con sesión iniciada para agentes de IA (Claude Code, Cursor, MCP). Más de 170 adaptadores de sitios integrados + primitivas generales de navegador.",
+        "fr": "Transformez n'importe quel site web en CLI et automatisez votre Chrome connecté pour les agents IA (Claude Code, Cursor, MCP). Plus de 170 adaptateurs de sites intégrés + primitives générales de navigateur.",
+        "ja": "あらゆる Web サイトを CLI 化し、AI エージェント（Claude Code、Cursor、MCP）向けにログイン済み Chrome を自動化。170 以上の組み込みサイトアダプター＋汎用ブラウザプリミティブを搭載。",
+        "ko": "모든 웹사이트를 CLI로 만들고 AI 에이전트(Claude Code, Cursor, MCP)를 위해 로그인된 Chrome을 자동화하세요. 170개 이상의 내장 사이트 어댑터 + 범용 브라우저 프리미티브 제공.",
+        "pt": "Transforme qualquer site na sua CLI e automatize seu Chrome autenticado para agentes de IA (Claude Code, Cursor, MCP). Mais de 170 adaptadores de sites integrados + primitivas gerais de navegador.",
+        "ru": "Превратите любой веб-сайт в CLI и автоматизируйте авторизованный Chrome для ИИ-агентов (Claude Code, Cursor, MCP). Более 170 встроенных адаптеров сайтов + общие примитивы браузера.",
+        "zh": "将任意网站变成你的 CLI，并为 AI Agent（Claude Code、Cursor、MCP）自动化已登录的 Chrome。内置 170+ 网站适配器与通用浏览器原语。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 32773,
+      "forks": 3296,
+      "today_stars": 575,
+      "built_by": [
+        {
+          "username": "jackwener",
+          "profile_url": "https://github.com/jackwener",
+          "avatar": "https://avatars.githubusercontent.com/u/30525741?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Benjamin-eecs",
+          "profile_url": "https://github.com/Benjamin-eecs",
+          "avatar": "https://avatars.githubusercontent.com/u/32269413?s=40&v=4"
+        },
+        {
+          "username": "Astro-Han",
+          "profile_url": "https://github.com/Astro-Han",
+          "avatar": "https://avatars.githubusercontent.com/u/255364436?s=40&v=4"
+        },
+        {
+          "username": "huanghe",
+          "profile_url": "https://github.com/huanghe",
+          "avatar": "https://avatars.githubusercontent.com/u/3206545?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 21,
+      "owner": "andrewyng",
+      "repo": "openworker",
+      "url": "https://github.com/andrewyng/openworker",
+      "description": "",
+      "descriptions": {
+        "de": "",
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "ko": "",
+        "pt": "",
+        "ru": "",
+        "zh": ""
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 22184,
+      "forks": 3282,
+      "today_stars": 247,
+      "built_by": [
+        {
+          "username": "rohitprasad15",
+          "profile_url": "https://github.com/rohitprasad15",
+          "avatar": "https://avatars.githubusercontent.com/u/1796239?s=40&v=4"
+        },
+        {
+          "username": "devikaverma",
+          "profile_url": "https://github.com/devikaverma",
+          "avatar": "https://avatars.githubusercontent.com/u/41356850?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "rkfshakti",
+          "profile_url": "https://github.com/rkfshakti",
+          "avatar": "https://avatars.githubusercontent.com/u/13429181?s=40&v=4"
+        },
+        {
+          "username": "Ayushdevo",
+          "profile_url": "https://github.com/Ayushdevo",
+          "avatar": "https://avatars.githubusercontent.com/u/147244828?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
