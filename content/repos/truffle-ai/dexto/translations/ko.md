@@ -235,7 +235,7 @@ dexto -c
 dexto -r session-abc123
 
 # Read a chat's messages
-dexto chat history session-abc123
+dexto chat history session-abc123 --local
 ```
 
 ### 멀티 에이전트 시스템
