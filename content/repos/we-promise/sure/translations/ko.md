@@ -108,6 +108,8 @@ http://localhost:3000 주소로 접속하여 앱을 확인하세요.
 
 Render는 각 버튼의 대상 브랜치 저장소 루트에 `render.yaml`이 있기를 기대합니다. 브랜치별 준비된 Blueprint 파일은 별도 저장소의 `branches/<branch-name>/render.yaml`에 있으며, 해당하는 각 브랜치 루트에 복사할 수 있습니다.
 
+[![CoreHost에서 Sure 이용: 월 US$2.30부터](https://api.corehost.io/public/v1/apps/sure/badge/price?theme=light)](https://corehost.io/p/sure?utm_source=github&utm_medium=readme)
+
 | 옵션 | 배포 내용 | `latest` | `stable` |
 | --- | --- | --- | --- |
 | **Sure - No AI** | Sure 웹, Sidekiq 워커, Render Postgres, Render Key Value. AI 토큰은 의도적으로 비워 둡니다. | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai-latest) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai) |

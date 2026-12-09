@@ -108,6 +108,8 @@ rake demo_data:default
 
 Render ожидает, что в каждой целевой ветке кнопки будет файл `render.yaml` в корне репозитория. Готовые для веток файлы Blueprint находятся в `branches/<branch-name>/render.yaml` в отдельном репозитории и могут быть скопированы в корень соответствующей ветки.
 
+[![Sure на CoreHost: от US$2.30/мес.](https://api.corehost.io/public/v1/apps/sure/badge/price?theme=light)](https://corehost.io/p/sure?utm_source=github&utm_medium=readme)
+
 | Вариант | Что развёртывается | `latest` | `stable` |
 | --- | --- | --- | --- |
 | **Sure - No AI** | Веб-приложение Sure, воркер Sidekiq, Render Postgres и Render Key Value. Токены ИИ намеренно оставлены пустыми. | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai-latest) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai) |

@@ -108,6 +108,8 @@ http://localhost:3000 にアクセスしてアプリを確認してください�
 
 Render では、ボタンの対象となる各ブランチのリポジトリルートに `render.yaml` が配置されている必要があります。ブランチ対応済みの Blueprint ファイルは別リポジトリの `branches/<branch-name>/render.yaml` にあり、対応する各ブランチのルートにコピーできます。
 
+[![CoreHost で Sure を利用：月額 US$2.30〜](https://api.corehost.io/public/v1/apps/sure/badge/price?theme=light)](https://corehost.io/p/sure?utm_source=github&utm_medium=readme)
+
 | オプション | デプロイ内容 | `latest` | `stable` |
 | --- | --- | --- | --- |
 | **Sure - No AI** | Sure Web、Sidekiq Worker、Render Postgres、Render Key Value。AI トークンは意図的に空になっています。 | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai-latest) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai) |

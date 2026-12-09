@@ -108,6 +108,8 @@ rake demo_data:default
 
 Render 要求按钮对应的每个目标分支在仓库根目录下都有一个 `render.yaml`。各分支就绪的 Blueprint 文件位于单独仓库的 `branches/<branch-name>/render.yaml`，可复制到对应分支的根目录中。
 
+[![在 CoreHost 部署 Sure：低至 US$2.30/月](https://api.corehost.io/public/v1/apps/sure/badge/price?theme=light)](https://corehost.io/p/sure?utm_source=github&utm_medium=readme)
+
 | 选项 | 部署内容 | `latest` | `stable` |
 | --- | --- | --- | --- |
 | **Sure - No AI** | Sure Web、Sidekiq Worker、Render Postgres 与 Render Key Value。AI 令牌刻意留空。 | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai-latest) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai) |

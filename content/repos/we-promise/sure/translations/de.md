@@ -108,6 +108,8 @@ Weitere Anweisungen finden Sie in den folgenden Leitfäden.
 
 Render erwartet, dass jeder Ziel-Branch der Schaltfläche eine `render.yaml` im Stammverzeichnis des Repositories besitzt. Die Branch-fertigen Blueprint-Dateien liegen unter `branches/<branch-name>/render.yaml` in einem separaten Repository und können in das jeweilige Branch-Stammverzeichnis kopiert werden.
 
+[![Sure auf CoreHost: ab US$2.30/Monat](https://api.corehost.io/public/v1/apps/sure/badge/price?theme=light)](https://corehost.io/p/sure?utm_source=github&utm_medium=readme)
+
 | Option | Was bereitgestellt wird | `latest` | `stable` |
 | --- | --- | --- | --- |
 | **Sure - No AI** | Sure Web, Sidekiq Worker, Render Postgres und Render Key Value. KI-Tokens bleiben absichtlich leer. | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai-latest) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai) |

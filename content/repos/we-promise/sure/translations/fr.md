@@ -108,6 +108,8 @@ Pour plus d'instructions, consultez les guides ci-dessous.
 
 Render attend que chaque branche cible de bouton dispose d'un fichier `render.yaml` à la racine du dépôt. Les fichiers Blueprint prêts pour chaque branche se trouvent dans `branches/<branch-name>/render.yaml` dans un dépôt séparé et peuvent être copiés à la racine de chaque branche correspondante.
 
+[![Sure sur CoreHost : à partir de 2,30 $ US/mois](https://api.corehost.io/public/v1/apps/sure/badge/price?theme=light)](https://corehost.io/p/sure?utm_source=github&utm_medium=readme)
+
 | Option | Ce qui est déployé | `latest` | `stable` |
 | --- | --- | --- | --- |
 | **Sure - No AI** | Sure web, worker Sidekiq, Render Postgres et Render Key Value. Les jetons d'IA sont volontairement laissés vides. | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai-latest) | [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/we-promise/sure-render-templates/tree/sure-no-ai) |

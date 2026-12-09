@@ -3,15 +3,15 @@
   "owner": "we-promise",
   "repo": "sure",
   "default_branch": "main",
-  "stargazers_count": 19170,
+  "stargazers_count": 19371,
   "topics": [],
   "featured": true,
   "has_zdoc_link": true,
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-    "committed_at": "2026-12-05T06:55:42Z"
+    "sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+    "committed_at": "2026-12-08T22:24:01Z"
   },
   "descriptions": {
     "de": "Die App für persönliche Finanzen für alle (von allen)",
@@ -26,36 +26,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     },
     "es": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     },
     "fr": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     },
     "ja": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     },
     "ko": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     },
     "pt": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     },
     "ru": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     },
     "zh": {
-      "source_sha": "1393950d3b22ad2e02305a8e0a02d462502d2b27",
-      "translated_at": "2026-12-06T00:58:00Z"
+      "source_sha": "f3b55be51969712d11f60c4d122976cf5beec2bc",
+      "translated_at": "2026-12-09T01:23:57Z"
     }
   }
 }
