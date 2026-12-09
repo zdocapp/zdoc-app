@@ -228,6 +228,7 @@
 - [MedgeClaw](https://github.com/xjtulyc/MedgeClaw) - 생의학을 위한 오픈소스 AI 연구 어시스턴트로, 채팅으로 RNA-seq, 신약 개발, 임상 분석 등을 실행할 수 있습니다. OpenClaw와 Claude Code를 기반으로 140개의 K-Dense 과학 스킬, 실시간 대시보드, RStudio/JupyterLab 연동을 제공합니다 (xjtulyc, 669+ 스타, 2026)
 - [Orkas](https://github.com/Orkas-AI/Orkas) - 오픈소스(MIT) 로컬 데스크톱 AI 워크포스로, Commander가 목표를 작업으로 분해하고 16개의 내장 전문 에이전트와 Claude Code, Codex, OpenCode 등 에이전트 CLI를 조율합니다. 프로젝트, 예약 자동화, 커넥터, 무료 macOS/Windows 앱을 제공합니다 (9K+ 스타, 2026)
 - [ScienceDiscovery (openJiuwen)](https://github.com/openJiuwen-ai/sciencediscovery) - 에이전트가 문헌을 읽고 코드를 작성·실행하며 엔드투엔드 출처 추적(provenance)과 함께 실험을 수행하는 오픈소스, 로컬 우선 올인원 AI 연구 워크스페이스입니다. 과학용 MCP 커넥터가 API 연결 작업 없이 논문과 데이터셋을 가져오고, PDB 파일을 드롭하면 대화형 Mol* 3D 구조 뷰가 열리며, 자가 진화(RSI) 아티팩트 튜닝이 홀드아웃 검증 및 롤백과 함께 프로그램/파라미터를 자동 최적화하고, 모든 주장은 이를 생성한 실행·데이터셋·코드까지 추적됩니다 — 샌드박스화된 Python/R/shell 실행과 사용자 기기에 보관되는 모델 키를 제공합니다(openJiuwen, 325+ stars, Apache 2.0, 2026)
+- [AutoSci (PKU-DAIR, arXiv 2026)](https://github.com/PKU-DAIR/AutoSci) - 하나의 영속적인 연구 공간에서 과학 연구 전 주기를 다루는 메모리 중심 오픈소스 연구 에이전트: 읽은 논문, 검증한 아이디어, 실행한 실험, 작성한 초안을 구조화된 로컬 Markdown 위키와 스킬 스위트(SciMem/SciFlow/SciDAG/SciEvolve)를 통해 프로젝트 전반에 걸쳐 보존하며, 프로젝트가 경쟁 방향으로 어떻게 분기하고 왜 최종 경로가 채택되었는지 추적하는 시각화 Research Tree를 제공합니다. 문헌 검색 및 정독, 아이디어 도출, 실험 설계, 자체 연구실 서버 및 Slurm 클러스터 실행(기존 Claude Code/Codex/Kimi Code/Antigravity 구독 활용), 결과 분석, 그림 제작, 논문 작성 및 리버틀까지 포괄합니다(PKU-DAIR, 1.7K+ 스타, MIT License, 2026)
 
 ### 문헌 관리 플러그인
 - [llm-for-zotero](https://github.com/yilewang/llm-for-zotero) - Zotero에 깊이 통합된 연구 에이전트 시스템으로, 에이전트 모드, 스킬, 여러 모델 백엔드(OpenAI 호환, Claude Code, WebChat, Codex), MinerU PDF 파싱을 통해 문헌 Q&A, 요약, 그림 검증, 출처 비교를 지원합니다 (1.3K+ 스타, 2026)
@@ -505,6 +506,7 @@
 - [Democratizing AI scientists using ToolUniverse](https://arxiv.org/abs/2509.23426) (2025.09) - 600개 이상의 과학 도구로 어떤 LLM에서든 AI 과학자를 구축할 수 있는 범용 생태계
 - [TxAgent: An AI Agent for Therapeutic Reasoning Across a Universe of Tools](https://arxiv.org/abs/2503.10970) (2025.03) - 약물 추론에서 92.1% 정확도를 달성해 GPT-4o를 25.8% 앞선 AI 에이전트
 - [Aviary: Training Language Agents on Challenging Scientific Tasks](https://arxiv.org/abs/2412.21154) (2024.12) - 과학적 발견을 위한 언어 에이전트 학습 프레임워크
+- [Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks](https://arxiv.org/abs/2612.07814) (2026.12) - GLM-5.3-Flash를 기반으로 물리학자가 작성한 물리학 연구 과제에서 오직 프로그램 기반 테스트 보상만으로 RL 학습한 과학용 에이전트 모델. Terminal-Bench-Science에서 pass@1 10.0%(기존 4.8%)를 기록했으며 전이 성능 향상의 대부분이 물리학 외 분야에서 나타남
 - [Galactica: A Large Language Model for Science](https://arxiv.org/abs/2211.09085) (2022.11)
 
 ### 📈 평가와 벤치마크

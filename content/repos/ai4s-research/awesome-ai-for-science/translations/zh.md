@@ -228,6 +228,7 @@
 - [MedgeClaw](https://github.com/xjtulyc/MedgeClaw) - 面向生物医学的开源 AI 研究助手：通过对话即可执行 RNA-seq、药物研发、临床分析等任务；基于 OpenClaw 与 Claude Code 构建，内置 140 项 K-Dense 科学技能、实时仪表盘以及与 RStudio/JupyterLab 的集成（xjtulyc，669+ stars，2026）
 - [Orkas](https://github.com/Orkas-AI/Orkas) - 开源（MIT）本地桌面 AI 团队，其 Commander 会把目标拆解为任务，并统筹 16 个内置专家智能体以及 Claude Code、Codex、OpenCode 等智能体 CLI，支持项目、定时自动化、连接器，并提供免费的 macOS/Windows 应用（9K+ stars，2026）
 - [ScienceDiscovery (openJiuwen)](https://github.com/openJiuwen-ai/sciencediscovery) - 开源、本地优先的一体化 AI 科研工作空间，智能体可阅读文献、编写并运行代码以及开展具备端到端溯源的实验：科学 MCP 连接器无需对接 API 即可获取论文与数据集，拖入 PDB 文件可打开交互式 Mol* 三维结构视图，自演化（RSI）产物调优通过留出验证与回滚自动优化程序和参数，且每条论断均可追溯至生成它的运行记录、数据集与代码——支持沙箱化的 Python/R/shell 执行，并将模型密钥保留在用户本地机器上（openJiuwen，325+ stars，Apache 2.0，2026）
+- [AutoSci (PKU-DAIR, arXiv 2026)](https://github.com/PKU-DAIR/AutoSci) - 以记忆为核心的开源科研 Agent，在统一的持久化研究空间内覆盖完整科研生命周期：每一篇精读论文、验证的想法、发起的实验与撰写的草稿均通过结构化本地 Markdown 知识库及技能套件（SciMem/SciFlow/SciDAG/SciEvolve）跨项目沉淀，并通过可视化 Research Tree 追踪项目如何分叉至多个竞争方向及胜出路径为何占优；覆盖文献检索与精读、灵感构思、实验设计、在自有实验室服务器与 Slurm 集群上执行（支持接入自有 Claude Code/Codex/Kimi Code/Antigravity 订阅）、结果分析、图表绘制、论文撰写与 Rebuttal（PKU-DAIR，1.7K+ Stars，MIT License，2026）
 
 ### 文献管理插件
 - [llm-for-zotero](https://github.com/yilewang/llm-for-zotero) - 深度集成到 Zotero 的研究智能体系统，具备智能体模式、技能、多模型后端（OpenAI 兼容、Claude Code、WebChat、Codex）以及 MinerU PDF 解析，支持文献问答、摘要、插图核查与来源比对（1.3K+ stars，2026）
@@ -506,6 +507,7 @@
 - [Democratizing AI scientists using ToolUniverse](https://arxiv.org/abs/2509.23426)（2025.09）- 用 600 多个科学工具从任意 LLM 构建 AI 科学家的通用生态
 - [TxAgent: An AI Agent for Therapeutic Reasoning Across a Universe of Tools](https://arxiv.org/abs/2503.10970)（2025.03）- 药物推理准确率 92.1%、比 GPT-4o 高 25.8% 的 AI 智能体
 - [Aviary: Training Language Agents on Challenging Scientific Tasks](https://arxiv.org/abs/2412.21154)（2024.12）- 面向科学发现的语言智能体训练框架
+- [Feynman-0 Flash: First Steps Toward Scalable RL on Science Tasks](https://arxiv.org/abs/2612.07814) (2026.12) - 基于 GLM-5.3-Flash 通过强化学习训练的科学 Agent 模型，在由物理学家编写的物理科研任务上仅以程序化测试结果作为奖励，在 Terminal-Bench-Science 上取得 10.0% vs 4.8% 的 pass@1 成绩，且大部分迁移收益体现在物理学以外的学科
 - [Galactica: A Large Language Model for Science](https://arxiv.org/abs/2211.09085)（2022.11）
 
 ### 📈 评测与基准
