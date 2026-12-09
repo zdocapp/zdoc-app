@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "HarkSpace",
+  "repo": "Hark",
+  "default_branch": "master",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+    "committed_at": "2026-01-06T08:01:23Z"
+  },
+  "descriptions": {
+    "de": "🍀 Eine extrem performante, plattformübergreifende Instant-Messaging-Desktop-App auf Basis von Rust + Vue 3, kompatibel mit Windows, macOS, Linux, Android und iOS",
+    "en": "🍀 An ultra-high-performance cross-platform instant messaging desktop app built with Rust + Vue 3, compatible with Windows, macOS, Linux, Android, and iOS",
+    "es": "🍀 Una aplicación de mensajería instantánea multiplataforma de altísimo rendimiento basada en Rust + Vue 3, compatible con Windows, macOS, Linux, Android e iOS",
+    "fr": "🍀 Une application de messagerie instantanée multiplateforme ultra-performante basée sur Rust + Vue 3, compatible avec Windows, macOS, Linux, Android et iOS",
+    "ja": "🍀 Rust + Vue 3 ベースの超高パフォーマンスなクロスプラットフォーム即時メッセージングデスクトップアプリ（Windows、macOS、Linux、Android、iOS 対応）",
+    "ko": "🍀 Rust + Vue 3 기반의 초고성능 크로스 플랫폼 인스턴트 메시징 데스크톱 앱(Windows, macOS, Linux, Android, iOS 호환)",
+    "pt": "🍀 Um aplicativo desktop de mensagens instantâneas multiplataforma de altíssimo desempenho construído com Rust + Vue 3, compatível com Windows, macOS, Linux, Android e iOS",
+    "ru": "🍀 Высокопроизводительный кроссплатформенный мессенджер на базе Rust + Vue 3 с поддержкой Windows, macOS, Linux, Android и iOS",
+    "zh": "🍀 一款基于Rust+Vue3 极致性能的跨平台即时通讯桌面应用，兼容Windows、MacOS、Linux、Android、IOS"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    },
+    "en": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    },
+    "es": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    },
+    "fr": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    },
+    "ja": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    },
+    "ko": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    },
+    "pt": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    },
+    "ru": {
+      "source_sha": "0ad073515b8d32c58c0ec3d38bb0147af98f0c17",
+      "translated_at": "2026-12-09T01:19:22Z"
+    }
+  }
+}
