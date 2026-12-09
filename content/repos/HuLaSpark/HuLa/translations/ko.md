@@ -282,7 +282,7 @@ HuLa는 Tauri, Vite 7, Vue 3, TypeScript로 구축된 인스턴트 메시징 시
 
 ### Infistar.cc
 
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-zh.jpg" alt="HuLa × Infistar.cc 무한한 은하" width="100%" /></a>
+<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-zh.png" alt="HuLa × Infistar.cc 무한한 은하" width="100%" /></a>
 
 <p align="center"><strong>Claude, GPT, Gemini, Grok, DeepSeek 등을 하나의 키로, 공식 가격의 극히 일부로</strong><br />
 💥 최저 공식 가격의 1% 수준, 99% 절약　·　✅ 공식 순정 모델　·　⚡ 수천 개 회선 자동 전환<br />

@@ -282,7 +282,7 @@ HuLa は、Tauri、Vite 7、Vue 3、TypeScript で構築されたインスタン
 
 ### Infistar.cc
 
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-zh.jpg" alt="HuLa × Infistar.cc 無限の銀河" width="100%" /></a>
+<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-zh.png" alt="HuLa × Infistar.cc 無限の銀河" width="100%" /></a>
 
 <p align="center"><strong>Claude、GPT、Gemini、Grok、DeepSeek などを 1 つのキーで。公式価格のほんの一部で</strong><br />
 💥 最安で公式価格のわずか 1%、99% 節約　·　✅ 公式の純正モデル　·　⚡ 数千の回線を自動切り替え<br />

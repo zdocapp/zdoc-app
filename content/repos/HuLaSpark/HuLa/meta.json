@@ -3,7 +3,7 @@
   "owner": "HuLaSpark",
   "repo": "HuLa",
   "default_branch": "master",
-  "stargazers_count": 7885,
+  "stargazers_count": 7899,
   "topics": [
     "chatbot",
     "cross-platform",
@@ -24,8 +24,8 @@
   "source": {
     "lang": "zh",
     "path": "README.md",
-    "sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-    "committed_at": "2026-11-20T17:23:57Z"
+    "sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+    "committed_at": "2026-12-08T01:48:41Z"
   },
   "descriptions": {
     "de": "🍀 Eine leistungsstarke plattformübergreifende Instant-Messaging-Desktop-Anwendung auf Basis von Rust + Vue3, kompatibel mit Windows, macOS, Linux, Android und iOS.",
@@ -40,36 +40,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     },
     "en": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     },
     "es": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     },
     "fr": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     },
     "ja": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     },
     "ko": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     },
     "pt": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     },
     "ru": {
-      "source_sha": "c2a19d1618e76ed43b8e6a36afd5db80aca75eee",
-      "translated_at": "2026-11-29T17:14:35Z"
+      "source_sha": "de3286dc19df8974d9e6d1f1b9a6fb6d267c4e3b",
+      "translated_at": "2026-12-09T01:19:41Z"
     }
   }
 }

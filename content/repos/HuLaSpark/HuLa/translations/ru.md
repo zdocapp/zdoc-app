@@ -282,7 +282,7 @@ HuLa — это система мгновенного обмена сообще�
 
 ### Infistar.cc
 
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-zh.jpg" alt="HuLa × Infistar.cc Бесконечная галактика" width="100%" /></a>
+<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-zh.png" alt="HuLa × Infistar.cc Бесконечная галактика" width="100%" /></a>
 
 <p align="center"><strong>Claude, GPT, Gemini, Grok, DeepSeek и другие — один ключ по доле от официальной цены</strong><br />
 💥 От 1% официальной цены, экономия 99%　·　✅ Официальные чистые модели　·　⚡ Тысячи линий с автоматическим переключением<br />

@@ -282,7 +282,7 @@ HuLa est un système de messagerie instantanée construit avec Tauri, Vite 7, Vu
 
 ### Infistar.cc
 
-<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-banner-zh.jpg" alt="HuLa × Infistar.cc Galaxie infinie" width="100%" /></a>
+<a href="https://infistar.cc/register?aff=R5GA55AM&ref_source=link"><img src="preview/infistar-zh.png" alt="HuLa × Infistar.cc Galaxie infinie" width="100%" /></a>
 
 <p align="center"><strong>Claude, GPT, Gemini, Grok, DeepSeek et plus encore : une seule clé, à une fraction du prix officiel</strong><br />
 💥 Jusqu'à 1 % du prix officiel, économisez 99 %　·　✅ Modèles officiels purs　·　⚡ Des milliers de lignes avec commutation automatique<br />
