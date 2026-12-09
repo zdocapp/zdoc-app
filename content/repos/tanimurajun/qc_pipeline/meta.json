@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "tanimurajun",
+  "repo": "qc_pipeline",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+    "committed_at": "2026-12-08T18:43:23Z"
+  },
+  "descriptions": {
+    "de": "Qualitätskontroll-Pipeline (QC) für Spike Sorting",
+    "en": "Quality control (QC) pipeline for spike sorting",
+    "es": "Pipeline de control de calidad (QC) para spike sorting",
+    "fr": "Pipeline de contrôle qualité (QC) pour le spike sorting",
+    "ja": "スパイクソーティング向け品質管理（QC）パイプライン",
+    "ko": "스파이크 소팅(Spike Sorting)용 품질 관리(QC) 파이프라인",
+    "pt": "Pipeline de controle de qualidade (QC) para spike sorting",
+    "ru": "Конвейер контроля качества (QC) для сортировки спайков",
+    "zh": "用于尖峰排序（Spike Sorting）的质量控制（QC）流程"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    },
+    "es": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    },
+    "fr": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    },
+    "ja": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    },
+    "ko": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    },
+    "pt": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    },
+    "ru": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    },
+    "zh": {
+      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
+      "translated_at": "2026-12-09T01:14:13Z"
+    }
+  }
+}
