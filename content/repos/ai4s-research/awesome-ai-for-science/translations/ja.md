@@ -320,6 +320,7 @@
 - [Principia](https://github.com/pzqpzq/Principia) - 原理優先の科学アイデア発見フレームワークで、公開文献と非公開の研究資料から再利用可能な原理を抽出し、先行技術との比較を伴う追跡可能な Idea Card に組み上げ、検証可能な研究パックとしてエクスポートします。検証可能な科学オブジェクト、リスク開示、反証経路を重視しています（ICML 2026、411+ スター、MIT License）
 - [Imbue Catalyst](https://github.com/imbue-ai/catalyst) - 科学理論の発見と検証可能な目標解決のための半自律型 AI 科学者で、敵対的レビュー・洗練ループと進化に着想を得た候補集団を用います。Claude Code、Gemini CLI、Antigravity、Codex のハーネスと統合されます（Imbue、31+ スター、AGPL-3.0、2026）
 - [EvoSCM (arXiv 2026)](https://github.com/evoscm/EvoSCM) - エージェントの科学的信念を、競合する構造的因果モデル（SCM）仮説の集団として表現する閉ループの科学的発見フレームワークです。エージェントは反証可能な予測を伴う判別的実験をアブダクション的に設計し、予測と観測の乖離を修正ルールに蒸留し、因果依存関係、潜在因子、メカニズム、パラメータを累積的に進化させます。物理、化学・材料、生物のベンチマークでベースラインエージェントや既存の進化手法を一貫して上回り、実験予算をより効果的に活用し、進化した SCM は基盤 LLM をまたいで転移します（197+ スター、MIT License、2026）
+- [FOREST](https://github.com/mikamikasuki/forest) - 長期的な科学研究のためのエンドツーエンド研究エージェント。チャット履歴ではなく検証・編集可能な研究グラフ上にプロジェクト全体を保持し、アイデア・仮説・実行可能な実験・結果・意思決定・論文セクションを相互にリンク。主張や図表を根拠へ追跡可能に保ったまま任意のノードを分岐・方針転換・修正でき、自身の計算環境上で実際の実験コードを作成・実行可能。有界な実行ラウンド間の永続チェックポイント、明示的な予算上限、セルフホスト可能な Web ワークスペースを備える（359+ スター、Apache 2.0、2026年）
 ### 評価とベンチマーク
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 長時間稼働するコーディングエージェント向けのベンチマークです。エージェントには 8 時間の予算が与えられ、出力を保ったまま科学計算アプリケーションを高速化します。GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM、ICON 気候モデルから 8 領域（分子シミュレーション、大気・海洋モデリング、バイオインフォマティクス、量子回路）に適応させた 32 の CPU タスク、公開テストとエンドツーエンドの高速化を採点する非公開の検証器を備えた Harbor パッケージ環境で、16 のエージェントを評価しています（Apache-2.0、2026）
 - [ScienceAgentBench (ICLR 2025)](https://github.com/OSU-NLP-Group/ScienceAgentBench) - 4 つの分野にわたる 44 本の査読論文から得た 102 の実行可能タスクと、コンテナ化された評価環境
@@ -341,6 +342,7 @@
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 研究論文を、引用付きの技術成熟度、特許ランドスケープ、市場、リスクスクリーニングのレポートに変換するマルチエージェントパイプラインで、技術移転に用います。CrewAI + FastAPI による再現可能なベンチマークとセルフホスト可能な Web アプリを提供します（shuxiachai、809+ スター、MIT、2026）
 - [AgentReview](https://agentreview.github.io/) - LLM エージェントで学術査読のエコシステムをシミュレーションします
 - [LLM-Peer-Review](https://github.com/VijayGKR/LLM-Peer-Review) - LLM 支援による原稿査読と注釈のための Web アプリケーション
+- [PremiseCheck](https://github.com/OpenLAIR/PremiseCheck) - 人間および AI による査読向けのファクトチェックフレームワークと ReviewFact ベンチマーク：LLM が各査読コメントを明示的な前提へと書き換え、小規模なオープンウェイト判定モデルが論文と照合検証することで、NLP・機械学習・自然科学にわたる 217 論文・9,200 件以上の専門家ラベル付き査読コメントにおいて GPT-5.5 並みの精度を約半分のコストで達成（arXiv 2610.21046、OpenLAIR、MIT、2026年）
 
 ### 分野特化型研究エージェント
 - [Aletheia](https://arxiv.org/abs/2602.10177) - Gemini Deep Think を搭載した Google DeepMind の自律型数学研究エージェントで、700 の Erdős 予想から 4 つの未解決問題を自律的に解決し、人間の介入なしに完全な研究論文を生成します（2026 年 2 月）

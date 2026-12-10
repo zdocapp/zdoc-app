@@ -320,6 +320,7 @@
 - [Principia](https://github.com/pzqpzq/Principia) - 원리 우선 과학 아이디어 발견 프레임워크로, 공개 문헌과 비공개 연구 자료에서 재사용 가능한 원리를 추출해 선행 기술 비교를 포함한 추적 가능한 Idea Card로 구성하고 검증 준비된 연구 팩으로 내보냅니다. 검사 가능한 과학 객체, 위험 공개, 반증 경로를 강조합니다 (ICML 2026, 411+ 스타, MIT License)
 - [Imbue Catalyst](https://github.com/imbue-ai/catalyst) - 과학 이론 발견과 검증 가능한 목표 해결을 위한 반자율 AI 과학자로, 적대적 리뷰-정제 루프와 진화에서 착안한 후보 집단을 사용합니다. Claude Code, Gemini CLI, Antigravity, Codex 하네스와 통합됩니다 (Imbue, 31+ 스타, AGPL-3.0, 2026)
 - [EvoSCM (arXiv 2026)](https://github.com/evoscm/EvoSCM) - 에이전트의 과학적 신념을 경쟁하는 구조적 인과 모델(SCM) 가설 집단으로 표현하는 폐루프 과학 발견 프레임워크입니다. 에이전트는 반증 가능한 예측을 지닌 판별적 실험을 귀추적으로 설계하고, 예측과 관측의 괴리를 수정 규칙으로 증류하며, 인과 의존성, 잠재 요인, 메커니즘, 매개변수를 누적적으로 진화시킵니다. 물리, 화학·재료, 생물 벤치마크에서 베이스라인 에이전트와 기존 진화 기법을 일관되게 능가하며 실험 예산을 더 효과적으로 활용하고, 진화된 SCM은 기반 LLM 간에 전이됩니다 (197+ 스타, MIT License, 2026)
+- [FOREST](https://github.com/mikamikasuki/forest) - 장기 과학 연구를 위한 엔드투엔드 연구 에이전트로, 대화 기록 대신 검사·편집 가능한 연구 그래프에 전체 프로젝트를 유지합니다. 아이디어, 가설, 실행 가능한 실험, 결과, 의사결정 및 논문 섹션이 서로 연결되어 연구자가 주장과 그림의 근거 추적성을 유지한 채 어떤 노드든 분기·방향 전환·수정할 수 있으며, 제한된 실행 라운드 간 영구 체크포인트, 명시적 비용 예산, 셀프 호스팅 가능한 웹 워크스페이스와 함께 자체 컴퓨팅 환경에서 실제 실험 코드를 작성하고 실행합니다 (359+ 스타, Apache 2.0, 2026)
 ### 평가와 벤치마킹
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 장시간 작업하는 코딩 에이전트를 위한 벤치마크로, 에이전트는 8시간의 예산 안에서 출력을 유지하면서 과학 계산 애플리케이션을 더 빠르게 만들어야 합니다. GROMACS, LAMMPS, Quantum ESPRESSO, OpenFOAM, ICON 기후 모델에서 8개 영역(분자 시뮬레이션, 대기·해양 모델링, 바이오인포매틱스, 양자 회로)으로 각색한 32개 CPU 과제, 공개 테스트와 엔드투엔드 가속도를 채점하는 비공개 검증기를 갖춘 Harbor 패키지 환경으로 16개 에이전트를 평가합니다 (Apache-2.0, 2026)
 - [ScienceAgentBench (ICLR 2025)](https://github.com/OSU-NLP-Group/ScienceAgentBench) - 4개 분야의 동료 심사 논문 44편에서 추출한 102개 실행 가능 과제와 컨테이너화된 평가
@@ -341,6 +342,7 @@
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 연구 논문을 인용이 포함된 기술 성숙도, 특허 지형, 시장, 리스크 스크리닝 보고서로 바꿔 기술 이전에 활용하는 멀티 에이전트 파이프라인입니다. CrewAI + FastAPI 기반의 재현 가능한 벤치마크와 자체 호스팅 가능한 웹앱을 제공합니다 (shuxiachai, 809+ 스타, MIT, 2026)
 - [AgentReview](https://agentreview.github.io/) - LLM 에이전트로 학술 동료 심사 생태계를 시뮬레이션합니다
 - [LLM-Peer-Review](https://github.com/VijayGKR/LLM-Peer-Review) - LLM 지원 원고 심사와 주석을 위한 웹 애플리케이션
+- [PremiseCheck](https://github.com/OpenLAIR/PremiseCheck) - 인간 및 AI 동료 심사(peer review)를 위한 팩트체킹 프레임워크와 ReviewFact 벤치마크: LLM이 각 리뷰 코멘트를 명시적인 전제로 재작성하고 소형 오픈웨이트 판별 모델이 논문과 대조 검증하여, NLP·머신러닝·자연과학 분야의 217편 논문과 9,200개 이상의 전문가 라벨링 리뷰 코멘트에서 GPT-5.5 수준의 정확도를 약 절반 비용으로 달성 (arXiv 2610.21046, OpenLAIR, MIT, 2026)
 
 ### 도메인 특화 연구 에이전트
 - [Aletheia](https://arxiv.org/abs/2602.10177) - Gemini Deep Think로 구동되는 Google DeepMind의 자율 수학 연구 에이전트로, 700개의 Erdős 추측 가운데 4개의 미해결 문제를 자율적으로 풀고 인간 개입 없이 완전한 연구 논문을 생성합니다 (2026년 2월)

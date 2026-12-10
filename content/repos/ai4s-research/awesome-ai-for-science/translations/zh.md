@@ -320,6 +320,7 @@
 - [Principia](https://github.com/pzqpzq/Principia) - 原理优先的科学想法发现框架，从公开文献与私有研究材料中提炼可复用原理，组合成带先行技术对比的可追溯 Idea Card，并导出可直接验证的研究包；强调可检视的科学对象、风险披露与证伪路径（ICML 2026，411+ stars，MIT License）
 - [Imbue Catalyst](https://github.com/imbue-ai/catalyst) - 面向科学理论发现与可验证目标求解的半自主 AI 科学家，采用对抗式评审—精炼回路与受进化启发的候选群体；可对接 Claude Code、Gemini CLI、Antigravity 与 Codex 运行框架（Imbue，31+ stars，AGPL-3.0，2026）
 - [EvoSCM (arXiv 2026)](https://github.com/evoscm/EvoSCM) - 闭环科学发现框架，将智能体的科学信念表示为相互竞争的结构因果模型（SCM）假设群体：智能体以可证伪预测溯因地设计判别性实验，把预测与观测的偏差蒸馏为修正规则，并累积演化因果依赖、潜因子、机制与参数；在物理、化学与材料、生物基准上稳定优于基线智能体与既有进化方法，实验预算利用更高效，且演化出的 SCM 可跨基座 LLM 迁移（197+ stars，MIT License，2026）
+- [FOREST](https://github.com/mikamikasuki/forest) - 面向长周期科学研究的端到端科研 Agent，将整个项目保存在可审查、可编辑的研究图谱而非聊天记录中：想法、假设、可执行实验、结果、决策与论文章节相互关联，研究者可随时对任意节点分支、转向或修订，同时保持论断与图表可溯源至实验证据；可在自有算力上编写并运行真实实验代码，支持有界执行轮次间的持久化检查点、显式预算控制与可自托管的 Web 工作台（359+ stars，Apache 2.0，2026）
 
 ### 评测与基准
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 长周期编码智能体基准：智能体有 8 小时预算，在保持输出一致的前提下加速科学计算应用；32 个 CPU 任务改编自 GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM 与 ICON 气候模型，覆盖 8 个领域（分子模拟、大气／海洋建模、生物信息学、量子电路），环境以 Harbor 打包并提供公开测试，另设隐藏验证器对端到端加速比打分，共评测 16 个智能体（Apache-2.0，2026）
@@ -342,6 +343,7 @@
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 把研究论文转化为带引证的技术成熟度、专利格局、市场与风险筛查报告的多智能体流水线，服务于技术转移；基于 CrewAI + FastAPI，配有可复现基准与可自托管 Web 应用（shuxiachai，809+ stars，MIT，2026）
 - [AgentReview](https://agentreview.github.io/) - 用 LLM 智能体模拟学术同行评审生态
 - [LLM-Peer-Review](https://github.com/VijayGKR/LLM-Peer-Review) - 用于大模型辅助稿件评审与批注的 Web 应用
+- [PremiseCheck](https://github.com/OpenLAIR/PremiseCheck) - 面向人工与 AI 同行评审的事实核查框架及 ReviewFact 基准：由 LLM 将每条审稿意见改写为显式前提，再由小型开源权重判定模型对照论文逐项验证，在覆盖 NLP、机器学习与自然科学的 217 篇论文及 9,200+ 条专家标注审稿意见上，以约一半成本达到 GPT-5.5 级别准确率（arXiv 2610.21046，OpenLAIR，MIT，2026）
 
 ### 领域专用研究智能体
 - [Aletheia](https://arxiv.org/abs/2602.10177) - Google DeepMind 由 Gemini Deep Think 驱动的自主数学研究智能体，在 700 条 Erdős 猜想中自主解决 4 个开放问题，并在无人工干预下生成完整研究论文（2026 年 2 月）
