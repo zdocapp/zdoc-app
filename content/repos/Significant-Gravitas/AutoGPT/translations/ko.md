@@ -6,6 +6,19 @@
 
 <h1 align="center">AutoGPT — AI 전문가 팀</h1>
 
+<!-- Keep these links. The zdoc.app translations update automatically with the README. -->
+<p align="center">
+  <b>English</b> ·
+  <a href="README.zh.md">简体中文</a> ·
+  <a href="https://zdoc.app/de/Significant-Gravitas/AutoGPT">Deutsch</a> ·
+  <a href="https://zdoc.app/es/Significant-Gravitas/AutoGPT">Español</a> ·
+  <a href="https://zdoc.app/fr/Significant-Gravitas/AutoGPT">français</a> ·
+  <a href="https://zdoc.app/ja/Significant-Gravitas/AutoGPT">日本語</a> ·
+  <a href="https://zdoc.app/ko/Significant-Gravitas/AutoGPT">한국어</a> ·
+  <a href="https://zdoc.app/pt/Significant-Gravitas/AutoGPT">Português</a> ·
+  <a href="https://zdoc.app/ru/Significant-Gravitas/AutoGPT">Русский</a>
+</p>
+
 <p align="center">
   콘텐츠, 영업, 리서치, 반복 업무를 위한 전문가를 영입하세요.<br />
   쉬운 영어로 업무를 설명하고 <strong>Otto</strong>가 조정하게 하세요.
@@ -169,14 +182,3 @@ Docker Compose로 각 서비스를 자체 컨테이너에서 실행하거나 소
   <a href="https://platform.agpt.co/signup?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autogpt_readme&amp;utm_content=footer_get_started"><strong>체험판에 가입하기 →</strong></a>
 </p>
 
----
-
-<!-- Keep these links. Translations will automatically update with the README. -->
-[Deutsch](https://zdoc.app/de/Significant-Gravitas/AutoGPT) |
-[Español](https://zdoc.app/es/Significant-Gravitas/AutoGPT) |
-[français](https://zdoc.app/fr/Significant-Gravitas/AutoGPT) |
-[日本語](https://zdoc.app/ja/Significant-Gravitas/AutoGPT) |
-[한국어](https://zdoc.app/ko/Significant-Gravitas/AutoGPT) |
-[Português](https://zdoc.app/pt/Significant-Gravitas/AutoGPT) |
-[Русский](https://zdoc.app/ru/Significant-Gravitas/AutoGPT) |
-[中文](https://zdoc.app/zh/Significant-Gravitas/AutoGPT)
