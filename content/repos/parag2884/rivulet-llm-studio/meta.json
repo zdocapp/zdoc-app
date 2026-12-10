@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "parag2884",
+  "repo": "rivulet-llm-studio",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+    "committed_at": "2026-09-17T07:33:29Z"
+  },
+  "descriptions": {
+    "de": "Dockerisiertes LLM-Agent-Studio mit Projekt-Dashboard und Azure-OpenAI-Notebook für Versicherungsansprüche.",
+    "en": "Dockerized LLM agent studio with a project dashboard and Azure OpenAI insurance claim notebook.",
+    "es": "Estudio de agentes LLM dockerizado con panel de proyectos y cuaderno de reclamaciones de seguros con Azure OpenAI.",
+    "fr": "Studio d'agents LLM dockerisé avec tableau de bord de projets et notebook de sinistres d'assurance Azure OpenAI.",
+    "ja": "プロジェクトダッシュボードと Azure OpenAI 保険金請求ノートブックを備えた Docker 化 LLM エージェントスタジオ。",
+    "ko": "프로젝트 대시보드와 Azure OpenAI 보험 청구 노트북을 갖춘 Docker 기반 LLM 에이전트 스튜디오.",
+    "pt": "Estúdio de agentes LLM dockerizado com painel de projetos e notebook de sinistros de seguro com Azure OpenAI.",
+    "ru": "Docker-студия LLM-агентов с панелью проектов и ноутбуком Azure OpenAI для обработки страховых заявок.",
+    "zh": "Docker 化的 LLM Agent 工作室，内置项目仪表盘与基于 Azure OpenAI 的保险理赔 Notebook。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    },
+    "es": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    },
+    "fr": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    },
+    "ja": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    },
+    "ko": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    },
+    "pt": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    },
+    "ru": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    },
+    "zh": {
+      "source_sha": "d1cf1e36fb845ff40d07b3b45463e92fb278d5c3",
+      "translated_at": "2026-12-10T00:54:00Z"
+    }
+  }
+}

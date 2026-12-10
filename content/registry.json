@@ -133,6 +133,7 @@
     { "owner": "woodti", "repo": "noda", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "BV003", "repo": "ArgoAgent", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "tanimurajun", "repo": "qc_pipeline", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "HarkSpace", "repo": "Hark", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
+    { "owner": "HarkSpace", "repo": "Hark", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "parag2884", "repo": "rivulet-llm-studio", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
   ]
 }
