@@ -68,6 +68,7 @@ Sure 可通过浏览器、macOS 桌面应用、移动应用、API 客户端以�
 ## 本地开发环境搭建
 
 **如果你想_自托管_此应用，[请阅读此指南开始](docs/hosting/docker.md)。**
+请按照指南说明从[最新发布版本](https://github.com/we-promise/sure/releases/latest)下载 compose 文件。`main` 分支上的 `compose.example*.yml` 会跟随开发进度更新，可能需要比 `stable` 更新的镜像。
 
 以下说明面向希望参与应用开发的贡献者。
 

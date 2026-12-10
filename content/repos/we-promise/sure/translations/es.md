@@ -68,6 +68,7 @@ Cualquier contribución que ayude a mejorar el rendimiento es muy bienvenida.
 ## Configuración de desarrollo local
 
 **Si estás intentando _autoalojar_ la aplicación, [lee esta guía para comenzar](docs/hosting/docker.md).**
+Descarga los archivos compose desde la [última versión](https://github.com/we-promise/sure/releases/latest), tal como indica la guía. Los archivos `compose.example*.yml` en `main` siguen el desarrollo y pueden requerir una imagen más reciente que `stable`.
 
 Las siguientes instrucciones son para que los desarrolladores comiencen a contribuir a la aplicación.
 

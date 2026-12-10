@@ -68,6 +68,7 @@ Qualquer contribuição que ajude a melhorar o desempenho é muito bem-vinda.
 ## Configuração de desenvolvimento local
 
 **Se você está tentando _auto-hospedar_ o aplicativo, [leia este guia para começar](docs/hosting/docker.md).**
+Baixe os arquivos compose da [versão mais recente](https://github.com/we-promise/sure/releases/latest), conforme indicado no guia. Os arquivos `compose.example*.yml` em `main` acompanham o desenvolvimento e podem exigir uma imagem mais recente do que `stable`.
 
 As instruções abaixo são para desenvolvedores começarem a contribuir com o aplicativo.
 

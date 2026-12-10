@@ -68,6 +68,7 @@ AGPLv3 라이선스하에 자유롭게 포크할 수 있지만, 이곳에 남아
 ## 로컬 개발 환경 설정
 
 **앱을 _셀프 호스팅_하려는 경우 [이 가이드를 읽어 시작하세요](docs/hosting/docker.md).**
+가이드에 안내된 대로 [최신 릴리스](https://github.com/we-promise/sure/releases/latest)에서 compose 파일을 다운로드하세요. `main` 브랜치의 `compose.example*.yml` 파일은 개발 버전을 따르므로 `stable`보다 최신 이미지가 필요할 수 있습니다.
 
 아래 지침은 개발자가 앱에 기여를 시작하기 위한 안내입니다.
 

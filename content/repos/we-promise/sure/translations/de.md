@@ -68,6 +68,7 @@ Jeder Beitrag zur Verbesserung der Leistung ist herzlich willkommen.
 ## Lokale Entwicklungsumgebung einrichten
 
 **Wenn Sie die App _selbst hosten_ möchten, [lesen Sie diesen Leitfaden für den Einstieg](docs/hosting/docker.md).**
+Laden Sie die Compose-Dateien aus dem [neuesten Release](https://github.com/we-promise/sure/releases/latest) herunter, wie im Leitfaden beschrieben. Die `compose.example*.yml`-Dateien auf `main` folgen der Entwicklung und können ein neueres Image als `stable` erfordern.
 
 Die folgenden Anweisungen richten sich an Entwicklerinnen und Entwickler, die zur App beitragen möchten.
 
