@@ -9,15 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/Agent-S-macOS-0.3.17-arm64.dmg">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/Agent-S-macOS-0.3.18-arm64.dmg">
     <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="macOS용 Agent S 다운로드">
   </a>
   &nbsp;
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Setup-v0.3.17.exe">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/AgentS-Windows-x64-Setup-v0.3.18.exe">
     <img src="https://img.shields.io/badge/Download%20for%20Windows-0969da?style=for-the-badge" alt="Windows용 Agent S 다운로드">
   </a>
   <br>
-  Apple Silicon · macOS 14 이상 &nbsp;·&nbsp; Windows 10/11 x64 — 설치 프로그램 <code>.exe</code> 또는 <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Portable-v0.3.17.zip">포터블 <code>.zip</code></a>
+  Apple Silicon · macOS 14 이상 &nbsp;·&nbsp; Windows 10/11 x64 — 설치 프로그램 <code>.exe</code> 또는 <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/AgentS-Windows-x64-Portable-v0.3.18.zip">포터블 <code>.zip</code></a>
 </p>
 
 <p align="center">
@@ -87,7 +87,7 @@
 
 ## 🚀 빠른 시작
 
-- **[Agent S 데스크톱 앱](./app/README.md)**은(는) 내 컴퓨터나 클라우드 컴퓨터에서 컴퓨터 사용 에이전트를 실행합니다. [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest)에서 서명된 데스크톱 앱을 설치하거나 — Apple Silicon(macOS 14 이상)용 [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/Agent-S-macOS-0.3.17-arm64.dmg) 또는 [Windows x64 설치 프로그램 `.exe`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Setup-v0.3.17.exe) — [Mac 앱을 소스에서 빌드](./app/macos/README.md)할 수 있습니다.
+- **[Agent S 데스크톱 앱](./app/README.md)**은(는) 내 컴퓨터나 클라우드 컴퓨터에서 컴퓨터 사용 에이전트를 실행합니다. [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest)에서 서명된 데스크톱 앱을 설치하거나 — Apple Silicon(macOS 14 이상)용 [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/Agent-S-macOS-0.3.18-arm64.dmg) 또는 [Windows x64 설치 프로그램 `.exe`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/AgentS-Windows-x64-Setup-v0.3.18.exe) — [Mac 앱을 소스에서 빌드](./app/macos/README.md)할 수 있습니다.
   - **이 Mac에서 샌드박스(Sandbox on This Mac)**는 Linux VM에서 도구를 실행합니다. 로컬 모델을 사용한 온디바이스 추론에는 Ollama를, 호스팅 추론에는 OpenRouter를 선택하세요.
   - **이 Mac(This Mac)**은 작업 승인과 함께 앱, 터미널, 파일에서 작동합니다. 온디바이스 추론을 위해 로컬 Ollama 모델과 함께 Claude Code 또는 DeepSeek를 선택하세요.
   - **클라우드 컴퓨터(Cloud Computer)**는 Sai 컴퓨터 또는 Simular Box에서 작동합니다.

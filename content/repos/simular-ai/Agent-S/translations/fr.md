@@ -9,15 +9,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/Agent-S-macOS-0.3.17-arm64.dmg">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/Agent-S-macOS-0.3.18-arm64.dmg">
     <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Télécharger Agent S pour macOS">
   </a>
   &nbsp;
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Setup-v0.3.17.exe">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/AgentS-Windows-x64-Setup-v0.3.18.exe">
     <img src="https://img.shields.io/badge/Download%20for%20Windows-0969da?style=for-the-badge" alt="Télécharger Agent S pour Windows">
   </a>
   <br>
-  Apple Silicon · macOS 14 ou version ultérieure &nbsp;·&nbsp; Windows 10/11 x64 — installateur <code>.exe</code> ou le <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Portable-v0.3.17.zip"><code>.zip</code> portable</a>
+  Apple Silicon · macOS 14 ou version ultérieure &nbsp;·&nbsp; Windows 10/11 x64 — installateur <code>.exe</code> ou le <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/AgentS-Windows-x64-Portable-v0.3.18.zip"><code>.zip</code> portable</a>
 </p>
 
 <p align="center">
@@ -87,7 +87,7 @@
 
 ## 🚀 Démarrage rapide
 
-- **[Applications de bureau Agent S](./app/README.md)** exécutent des agents d'utilisation d'ordinateur sur votre propre machine ou sur un ordinateur en nuage. Installez l'application de bureau signée depuis les [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/Agent-S-macOS-0.3.17-arm64.dmg) pour Apple Silicon (macOS 14 ou version ultérieure) ou l'[installateur `.exe` Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.17/AgentS-Windows-x64-Setup-v0.3.17.exe) — ou [compilez l'application Mac à partir des sources](./app/macos/README.md).
+- **[Applications de bureau Agent S](./app/README.md)** exécutent des agents d'utilisation d'ordinateur sur votre propre machine ou sur un ordinateur en nuage. Installez l'application de bureau signée depuis les [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/Agent-S-macOS-0.3.18-arm64.dmg) pour Apple Silicon (macOS 14 ou version ultérieure) ou l'[installateur `.exe` Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.18/AgentS-Windows-x64-Setup-v0.3.18.exe) — ou [compilez l'application Mac à partir des sources](./app/macos/README.md).
   - **Sandbox sur ce Mac** exécute des outils dans une VM Linux. Choisissez Ollama pour l'inférence sur l'appareil avec un modèle local ou OpenRouter pour l'inférence hébergée.
   - **Ce Mac** fonctionne dans vos applications, votre Terminal et vos fichiers avec approbation des actions. Choisissez Claude Code ou DeepSeek avec un modèle Ollama local pour l'inférence sur l'appareil.
   - **Ordinateur en nuage** fonctionne sur un ordinateur Sai ou un Simular Box.
