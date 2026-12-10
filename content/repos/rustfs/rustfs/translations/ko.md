@@ -75,7 +75,7 @@ RustFS는 전 세계에서 가장 사랑받는 프로그래밍 언어 중 하나
 - **RustFS KMS**: 프로덕션 환경에서는 Vault (KV2 / Transit) 및 AWS KMS 백엔드를 지원합니다. `Local` 및 `Static` 백엔드는 개발과 테스트 전용입니다. 자세한 내용은 [KMS 백엔드 보안 특성](docs/operations/kms-backend-security.md)을 참고하세요.
 - **Swift API / SFTP**: 선택적 Cargo 피처(`--features swift`, `--features sftp` 또는 `full`)로 활성화합니다. FTPS와 WebDAV는 기본 빌드에 포함되어 있습니다.
 - **S3 Tables**: PyIceberg와 DuckDB 자동 검증이 포함된 Iceberg REST Catalog로 제공되며, 기타 엔진 및 벤더 프로필의 지원 범위는 [S3 Tables 지원 매트릭스](docs/architecture/s3-tables-support-matrix.md)에 명시되어 있습니다.
-- **MinIO 온디스크 호환성**: `m-compatible` 피처 뒤에 비활성화되어 있으며 기본 빌드에 포함되지 않습니다. MinIO가 암호화한 오브젝트는 RustFS에서 읽을 수 없습니다. 자세한 내용은 [MinIO 파일 형식 상호운용성](docs/architecture/minio-file-format-compat.md)을 참고하세요.
+- **MinIO 온디스크 호환성**: 기본 빌드는 암호화되지 않은 MinIO `xl.meta`(meta_ver 1–3)를 읽고 `.minio.sys` 버킷 메타데이터와 평문 또는 루트 자격 증명으로 암호화된 IAM 레코드를 `.rustfs.sys`로 단방향 가져오며, MinIO로 암호화된 오브젝트에 대해서는 fail-closed로 동작합니다. `--features m-compatible`을 활성화한 소스 빌드(`default`, `full` 및 릴리스 바이너리/이미지에는 미포함)는 MinIO 내장 정적 KMS(공유 마스터 키를 사용하는 `SSE-S3` / `SSE-KMS`) 및 `SSE-C` 오브젝트와 정적 KMS IAM 레코드도 추가로 읽을 수 있으며, KES / MinKMS로 봉인된 오브젝트는 모든 빌드에서 지원되지 않습니다. 자세한 내용은 [MinIO 파일 형식 상호운용성](docs/architecture/minio-file-format-compat.md)을 참고하세요.
 
 ## RustFS vs MinIO 성능
 

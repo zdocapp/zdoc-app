@@ -75,7 +75,7 @@ RustFS 是使用全球广受喜爱的编程语言 Rust 打造的高性能分布�
 - **RustFS KMS**：生产环境支持 Vault（KV2 / Transit）与 AWS KMS 后端；`Local` 与 `Static` 后端仅用于开发和测试。详见 [KMS 后端安全特性](docs/operations/kms-backend-security.md)。
 - **Swift API / SFTP**：需通过 Cargo 可选特性启用（`--features swift`、`--features sftp` 或 `full`）；FTPS 与 WebDAV 在默认构建中已启用。
 - **S3 Tables**：以 Iceberg REST Catalog 形式提供，具备自动化 PyIceberg 与 DuckDB 测试覆盖；其他引擎与厂商配置的支持边界详见 [S3 Tables 支持矩阵](docs/architecture/s3-tables-support-matrix.md)。
-- **MinIO 磁盘格式兼容**：位于 `m-compatible` 特性开关后，未包含在默认构建中。由 MinIO 加密的对象无法被 RustFS 读取。详见 [MinIO 文件格式互操作性](docs/architecture/minio-file-format-compat.md)。
+- **MinIO 磁盘格式兼容**：默认构建支持读取未加密的 MinIO `xl.meta`（meta_ver 1–3），并可将 `.minio.sys` 桶元数据以及明文或使用根凭据加密的 IAM 记录单向导入 `.rustfs.sys`，遇到 MinIO 加密对象时按 fail-closed 策略拒绝读取。使用 `--features m-compatible` 从源码构建的版本（不包含在 `default`、`full` 以及官方发布的二进制/镜像中）还可额外读取 MinIO 内置静态 KMS（使用共享主密钥的 `SSE-S3` / `SSE-KMS`）对象、`SSE-C` 对象及静态 KMS IAM 记录；所有构建均不支持由 KES / MinKMS 封装的对象。详见 [MinIO 文件格式互操作性](docs/architecture/minio-file-format-compat.md)。
 
 ## RustFS 与 MinIO 性能对比
 
