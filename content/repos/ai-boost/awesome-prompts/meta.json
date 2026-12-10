@@ -3,7 +3,7 @@
   "owner": "ai-boost",
   "repo": "awesome-prompts",
   "default_branch": "main",
-  "stargazers_count": 9408,
+  "stargazers_count": 9418,
   "topics": [
     "agents",
     "awesome",
@@ -20,8 +20,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-    "committed_at": "2026-12-08T08:31:43Z"
+    "sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+    "committed_at": "2026-12-09T08:31:36Z"
   },
   "descriptions": {
     "en": "Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
@@ -36,36 +36,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     },
     "es": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     },
     "fr": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     },
     "ja": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     },
     "ko": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     },
     "pt": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     },
     "ru": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     },
     "zh": {
-      "source_sha": "9f7c6a7193a40096953a496b1310f35b71ab0f0e",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "1c63d6a397bbddc1dd903e808a40b61e84351b16",
+      "translated_at": "2026-12-10T01:07:32Z"
     }
   }
 }
