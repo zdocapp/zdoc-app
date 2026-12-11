@@ -21,7 +21,6 @@
   <a href="https://github.com/topoteretes/cognee-community">コミュニティプラグインとアドオン</a>
   </p>
 
-
   <p>
   <a href="https://GitHub.com/topoteretes/cognee/network/"><img src="https://img.shields.io/github/forks/topoteretes/cognee.svg?style=social&amp;label=Fork&amp;maxAge=2592000" alt="GitHub フォーク数"></a>
   <a href="https://github.com/topoteretes/cognee"><img src="https://img.shields.io/github/stars/topoteretes/cognee.svg?style=social&amp;label=Star&amp;maxAge=2592000" alt="GitHub スター数"></a>
@@ -41,8 +40,8 @@
 
   <p>Cognee は無料のオープンソース AI メモリプラットフォームで、AI エージェントにセッションをまたぐ永続的な長期メモリを提供します。ドキュメント、コード、会話を自己ホスト型の知識グラフに変換し、エージェントが検索して再利用できるようにします。</p>
 
-  <p><strong>ローカルで無料実行 —— API キーは不要です。</strong><br />
-  CPU を使用する無料の小さなモデルに依存しています。</p>
+  <p><strong>フル機能を使うには LLM API キーを用意してください。</strong><br />
+  キーがなくても、CPU 上の小さなローカルモデルで無料で動作します。</p>
 
   <p align="center">
   🌐 この README は以下の言語でも利用できます:<br />
@@ -58,11 +57,14 @@
   </p>
 
 <p align="center">
-  <img src="assets/cognee-demo.gif" alt="Cognee デモ" width="80%" />
+  <img src="assets/cognee-memory-demo.gif" alt="Claude Code のセッション。Cognee プラグインが同僚による競合する変更とオントロジーの Queue ルールを提示し、続いてオントロジーエディターがプラグインの提案した変更を適用します" width="100%" />
 </p>
 </div>
 
-📄 研究論文を読む: [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) — Markovic ら、2025
+**Cognee の研究基盤**
+
+- [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410), Santi et al., 2026
+- [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478), Markovic et al., 2025
 
 ## Cognee を使うタイミング
 
@@ -70,32 +72,33 @@
 - **エージェントに実行をまたぐメモリを持たせる。** プロジェクトのコンテキスト、過去の決定、修正内容、学習したルールを保持します。役立ったセッションの教訓を、別のセッションが取得できる永続的な知識に蒸留します。[エージェントを接続する](#connect-your-agent)。
 - **エージェントをあなたのドメインに根付かせる。** カスタムデータモデルとオントロジーを使い、アプリケーションに必要なエンティティとリレーションシップを中心にメモリを構造化します。[オントロジーを探索](https://docs.cognee.ai/guides/ontology-support)。
 
-## 出発点を選ぶ
-
-| やりたいこと | ここから始める |
-| --- | --- |
-| LLM なしでメモリを構築する | [ローカル Python クイックスタート](#run-locally-without-an-llm) |
-| モデルをダウンロードせずにプリビルド済みグラフを探索する | [同梱デモ](#explore-the-bundled-demo) |
-| ローカルまたはホスト型 LLM で回答を生成する | [任意の LLM 設定](#optional-configure-the-llm) |
-| 既存のエージェントにメモリを付与する | [プラグインと MCP](#connect-your-agent) |
-| 自分のインフラで Cognee を実行する | [デプロイオプション](#deploy-cognee) |
-| マネージドサービスを利用する | [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) |
-
 ## クイックスタート
 
-**Python 3.10–3.14** が必要です。
+数行のコードで Cognee を試せます。**Python 3.10–3.14** が必要です。
 
-**1. Cognee をインストールする** —— **pip**、**uv**、またはお好みの Python パッケージマネージャーを使用します。`gliner` extra は、LLM キーが設定されていないときに使用されるローカル抽出モデルを追加します:
+### ステップ 1：Cognee をインストール
+
+**pip**、**uv**、またはお好みの Python パッケージマネージャーを使用します：
 
 ```bash
-uv pip install "cognee[gliner]"
+uv pip install cognee
 ```
 
-### LLM なしでローカル実行する
+### ステップ 2：LLM API キーを追加
 
-**2. メモリを構築してクエリする。** LLM キーが設定されていない場合、Cognee はローカル GLiNER モデルでグラフを抽出し、ローカル埋め込みモデルで埋め込みます。両方とも初回使用時にダウンロードされます。
+実行するディレクトリに `.env` ファイルを作成し、キーを記入します。既定は OpenAI です：
 
-これを `quickstart.py` として保存し、昔ながらの方法がよければ `python quickstart.py` を実行するか、LLM に実行させてください:
+```bash
+LLM_API_KEY="your_openai_api_key"
+```
+
+Cognee はインポート時に `.env` を読み込みます（作業ディレクトリまたは任意の親ディレクトリ）。シェルで `LLM_API_KEY` をエクスポートする方法でも構いません。
+
+任意のプロバイダーが使えます：Anthropic、Gemini、Azure OpenAI、AWS Bedrock、Ollama、OpenRouter、その他の OpenAI 互換エンドポイント。[LLM プロバイダー](https://docs.cognee.ai/setup-configuration/llm-providers) と [`.env.template`](https://github.com/topoteretes/cognee/blob/main/.env.template) をご覧ください。
+
+### ステップ 3：パイプラインを実行
+
+Cognee の API は 4 つの操作を提供します —— `remember`、`recall`、`forget`、`improve`：
 
 ```python
 import asyncio
@@ -104,78 +107,78 @@ import cognee
 
 
 async def main():
-    # Extract a knowledge graph and embed the text with local models.
-    await cognee.remember(
-        "Marie Curie was born in Warsaw and worked at the University of Paris.",
-        dataset_name="local_quickstart",
-    )
+    # Store permanently in the knowledge graph (runs add + cognify + improve)
+    await cognee.remember("Cognee turns documents into AI memory.")
 
-    # Retrieve the matching source text; no LLM generates an answer.
-    results = await cognee.recall(
-        "Where was Marie Curie born?",
-        datasets=["local_quickstart"],
-    )
+    # Store in session memory (fast cache, syncs to graph in background)
+    await cognee.remember("User prefers detailed explanations.", session_id="chat_1")
+
+    # Query with auto-routing (picks best search strategy automatically)
+    results = await cognee.recall("What does Cognee do?")
     for result in results:
         print(result)
+
+    # Query session memory first, fall through to graph if needed
+    results = await cognee.recall("What does the user prefer?", session_id="chat_1")
+    for result in results:
+        print(result)
+
+    # Delete when done
+    await cognee.forget(dataset="main_dataset")
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-同じワークフローは CLI からも利用できます:
+同じワークフローは CLI からも利用できます：
 
 ```bash
-cognee-cli remember "Marie Curie was born in Warsaw." -d local_quickstart
-cognee-cli recall "Where was Marie Curie born?" -d local_quickstart
+cognee-cli remember "Cognee turns documents into AI memory."
+cognee-cli recall "What does Cognee do?"
+cognee-cli forget --all
 ```
 
-テキストの取り込み、検索、セッションストレージは LLM なしで動作します。LLM に依存する改善ステージは自動的にスキップされます。
+ローカル UI を開くには `cognee-cli -ui` を実行します。UI ランチャーには Node.js/npm が必要で、その MCP サービスには Docker が必要です。[ローカル UI の設定](https://docs.cognee.ai/cognee-cli/overview) をご覧ください。
 
-ビジョンモデルまたは文字起こしモデルを必要とする生成回答やメディア処理には、追加の LLM 設定が必要です。
+### 無料の代替手段：API キーなしで実行
 
-同梱の GLiNER 抽出器は、Cognee の小モデルパイプラインのデモです。精度が高くラベルカバレッジが広い本番対応バージョンについては、[お問い合わせください](mailto:social@cognee.ai)。
+LLM キーがなくても、CPU 上で動く小さなモデルを使って記憶の構築と検索ができます。`gliner` extra をインストールします：
 
-### 任意: LLM を設定する
-
-**3. LLM を追加する**と、検索された段落ではなく生成された回答を取得できます:
-
-```python
-import os
-
-os.environ["LLM_API_KEY"] = "YOUR_OPENAI_API_KEY"
+```bash
+uv pip install "cognee[gliner]"
 ```
-あるいは、私たちの[テンプレート](https://github.com/topoteretes/cognee/blob/main/.env.template)を使って `.env` ファイルを作成してください。
 
-キーを設定すると、Cognee は言語モデルと埋め込みに OpenAI を使用し、処理と生成回答はプロバイダー呼び出しを行います。その他のセットアップについては、[インストール](https://docs.cognee.ai/getting-started/installation)、[その他のプロバイダー](https://docs.cognee.ai/setup-configuration/llm-providers)、または[ローカル Ollama モデル](https://docs.cognee.ai/guides/local-ollama)を参照してください。
+その後ステップ 2 を飛ばし、ステップ 3 のコードをそのまま実行します。`LLM_API_KEY` が未設定の場合、同じ `remember` と `recall` 呼び出しがローカルの GLiNER モデルでグラフを抽出し、ローカルの埋め込みモデルで埋め込みます（どちらも初回利用時にダウンロード）。唯一の違いは、`recall` が生成された回答ではなく一致する抜粋を返すことです。
 
+キーなしで得られるもの：テキスト取り込み、グラフ抽出、一致する抜粋の検索、セッション保存。LLM に依存する改善段階は自動的にスキップされます。キーが必要なもの：生成された回答、および視覚・文字起こしモデルを要するメディア。いつでも `LLM_API_KEY` を追加すれば完全なパイプラインに切り替わります。
 
+同梱の GLiNER 抽出器は Cognee の小型モデルパイプラインのデモです。より高い精度と広いラベル coverage を備えた本番向け版については、[お問い合わせください](mailto:social@cognee.ai)。
 
-### 同梱デモを探索する
+### 同梱デモを試す
 
-抽出モデルや埋め込みモデルをダウンロードせずにプリビルド済みグラフを探索するには:
+モデルをダウンロードせず、キーも設定せずに構築済みのグラフを見るには：
 
 ```bash
 cognee-cli demo
 ```
 
-このコマンドはベースの `pip install cognee` パッケージで動作します。同梱のサンプルデータを読み込み、API キーなしでキーワード検索を実行します。自分のテキストからグラフを構築するには、上記のローカルクイックスタートを使用してください。
-
-
+これは基本の `pip install cognee` パッケージで動作します。同梱のサンプルデータを読み込み、キーワード検索を実行します。自分のテキストからグラフを構築するには、上記のクイックスタートをお使いください。
 
 ## Cognee の仕組み
 
-Cognee はさまざまなソースから接続されたメモリを構築します。テキストはエンティティ、リレーションシップ、検索可能なチャンクになり、コードはシンボルと依存関係のグラフになります。セッションの蒸留は、承認された教訓を永続メモリに整理します。
-
 <p align="center">
-  <img src="assets/remember.svg" alt="テキスト、コード、セッションガイダンスがそれぞれの取り込み経路を通って永続的な Cognee メモリへと流れる様子" width="100%">
+  <img src="assets/how-cognee-works.gif" alt="データソースは恒久メモリに取り込まれ、エージェントはそこから検索し、各セッションの記憶はセッション終了時に恒久メモリへと蒸留されます" width="100%">
 </p>
 
-クエリ時には、検索が関連するグラフ、ベクター、またはコードのコンテキストを選択します。アプリケーションは検索された証拠を検査し、それを使って質問に答えたりエージェントタスクを継続したりできます。
+エージェントは学んだことを Cognee に保存し、Cognee が処理・蒸留して、次に必要なものを返します。
 
-<p align="center">
-  <img src="assets/recall.svg" alt="Recall がエージェントの次のタスクのためにドキュメントの事実、コードシンボル、学習済みリリースルールを取得する様子" width="100%">
-</p>
+1. **保存。** `remember` はドキュメント、会話、コード、データベースのレコード、そしてエージェントが作業中に得たあらゆる情報を受け取ります。`session_id` を指定すると、まず高速なセッションメモリに書き込まれます。
+2. **処理。** 取り込みによって、テキストはエンティティ・関係・検索可能なチャンクに、コードはシンボルと依存関係のグラフになり、データセットごとに 1 つの恒久メモリに格納されます。
+3. **蒸留。** セッション終了時に `improve` がその中で起きたこと（質問・回答・修正）を読み、教訓を恒久メモリに書き込むため、次のセッションは前回学んだことから始まります。
+4. **理解。** `recall` は質問に応じた検索戦略を選び、関連するグラフ・ベクトル・コードのコンテキストを取り出して、そのまま、または生成した回答としてエージェントに返します。
+
+Claude Code と Codex のプラグインはこのループを代行します。各ターンはセッションメモリに入り、そこから教訓が蒸留され、次のセッション開始時と一致するプロンプトで呼び戻されます。
 
 | 操作 | 役割 | 詳細 |
 | --- | --- | --- |
@@ -230,14 +233,6 @@ codex plugin add cognee@cognee
 
 エージェントフレームワーク、プラグイン、ソースコネクタについては[統合リポジトリ](https://github.com/topoteretes/cognee-integrations)を閲覧してください。各ガイドにセットアップとメモリキャプチャの動作が記載されています。
 
-UI でローカルインストールを検査するには:
-
-```bash
-cognee-cli -ui
-```
-
-UI ランチャーには Node.js/npm が必要で、その MCP サービスには Docker が必要です。[ローカル UI セットアップ](https://docs.cognee.ai/cognee-cli/overview)を参照してください。
-
 ## 例を探索する
 
 - テキスト、コード、セッションの教訓から小さな Company Brain を構築する: [examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py](examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py)。
@@ -273,7 +268,7 @@ docker compose --profile ui --profile mcp up
 
 デフォルトポートは API **8000**、UI **3000**、MCP **8001** です。ローカルデモを超えるデプロイでは、[権限ガイド](https://docs.cognee.ai/setup-configuration/permissions)と[デプロイテンプレート](distributed/deploy/README.md)を使って認証、永続ストレージ、互換バックエンドを設定してください。[Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) はマネージドオプションを提供します。
 
-`cognee/cognee` イメージには GLiNER ランタイムが組み込まれているため、Docker では LLM キーなしでテキストの取り込みと検索が動作します。ローカルの抽出モデルと埋め込みモデルは初回使用時にダウンロードされます。生成回答が必要な場合は、上記のように `LLM_API_KEY` を設定してください。
+`cognee/cognee` イメージには GLiNER ランタイムが同梱されているため、[無料のローカル代替手段](#free-alternative-run-without-an-api-key) は Docker でも利用できます。`LLM_API_KEY` を未設定のままにすると、ローカルの抽出・埋め込みモデルが初回利用時にダウンロードされます。
 
 ## メモリレイヤー全体を Postgres 上で実行する
 
@@ -294,16 +289,16 @@ docker compose --profile ui --profile mcp up
 
 2 つの設定は異なる会話、取り込みモデル、検索選択手順を使用します。これらのスコアを他のシステムと比較する前に、[手法、モデル、制限、再現手順](cognee/eval_framework/beam/REPORT.md)を読んでください。レポートでは、分散 10M 取り込みに残る再現ギャップについても記録しています。
 
-Cognee のグラフ/LLM インターフェースの背後にある研究については、[Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478)（Markovic ら、2025）を参照してください。
+Cognee の検索を支える研究については、[Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410)（Santi ら、2026）を参照してください。グラフ構造をオフラインで埋め込みに織り込むことで、クエリ時にグラフに触れずとも中間エンティティを介した証拠をベクトル検索で取り戻せます。グラフ／LLM インターフェースについては [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478)（Markovic ら、2025）をご覧ください。
 
 ## 最新ニュース
 
 [![Watch Demo](https://img.youtube.com/vi/8hmqS2Y5RVQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=8hmqS2Y5RVQ&t=13s)
 
-- **[v1.6.1 — Google 同期と可視化](https://github.com/topoteretes/cognee/releases/tag/v1.6.1)**（2026 年 9 月 24 日）: Google Drive と Gmail の OAuth コネクタが SDK に同梱、大きなグラフ向けに `/visualize/json` をチャンクでストリーミング、GLiNER インストーラーをイベントループから移動し、初回使用時に CPU 版 torch をインストール。
-- ドキュメントの `external_metadata` が各チャンクにスタンプされ、ハイブリッド検索で表示されます。**破壊的変更:** `dlt` がコア依存関係になりました。手動で依存関係を管理する場合はインストールされていることを確認してください。
-- **[v1.6.0 — キー不要のワークフローとパイプラインの信頼性](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)**（2026 年 9 月 18 日）: クラウド LLM キーなしでローカルモデルによるテキストメモリの構築と検索が可能に。LLM が設定されていない場合は LLM 依存の改善ステージがスキップされ、パイプライン復旧がクラッシュ後も完了済みドキュメントを保持します。
-
+- **[v1.6.12 — ストレージバックエンドと統合の信頼性](https://github.com/topoteretes/cognee/releases/tag/v1.6.12)**（2026 年 12 月 4 日）：Azure Blob Storage バックエンド、より安全な Postgres グラフ移行、Slack と Asana コネクターの信頼性向上。**破壊的変更：** オブジェクトストレージ上のデータベースは LanceDB とサーバー型データベースに限定されます。
+- **[v1.6.11 — 検索とコネクターの改善](https://github.com/topoteretes/cognee/releases/tag/v1.6.11)**（2026 年 11 月 26 日）：Granola コネクター、BROAD 検索をイベントループから分離、ローカル埋め込みの既定を `pplx-embed-v1-0.6b` に変更、テキストエンコーディング処理の堅牢化、ワーカープロセス間でのパイプライン分割。
+- **[v1.6.10 — 信頼性と可観測性](https://github.com/topoteretes/cognee/releases/tag/v1.6.10)**（2026 年 11 月 18 日）：Postgres のデータセット単位の接続プール上限、呼び出し元メタデータ付きのネストした LLM 呼び出しの記録、より厳格なチャンク検証。
+- **[v1.6.0 — キー不要のワークフロー](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)**（2026 年 9 月 18 日）：クラウド LLM キーなしでローカルモデルによるテキスト記憶の構築と検索が可能に。LLM 未設定時は LLM 依存の改善段階が自動的にスキップされます。
 
 ## コミュニティとサポート
 
@@ -316,7 +311,21 @@ Cognee のグラフ/LLM インターフェースの背後にある研究につ�
 
 ## 研究と引用
 
-LLM 推論のための知識グラフ最適化に関する研究論文を最近発表しました:
+Cognee の研究を支える 2 本の論文があります。1 本目はグラフ構造を埋め込みに織り込み、通常のベクトル検索で中間エンティティを介した証拠を見つけられるようにします：
+
+```bibtex
+@misc{santi2026graphfreeretrieval,
+      title={Graph-free Retrieval with Graph-Modified Embeddings},
+      author={Federica Santi and Vasilije Markovic and Daniel Scott and Lazar Obradovic},
+      year={2026},
+      eprint={2610.18410},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2610.18410},
+}
+```
+
+2 本目は LLM 推論のための知識グラフ最適化についてです：
 
 ```bibtex
 @misc{markovic2025optimizinginterfaceknowledgegraphs,

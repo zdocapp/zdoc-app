@@ -3,7 +3,7 @@
   "owner": "topoteretes",
   "repo": "cognee",
   "default_branch": "main",
-  "stargazers_count": 33727,
+  "stargazers_count": 33936,
   "topics": [
     "agent-memory",
     "agent-skills",
@@ -30,12 +30,12 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca",
-    "committed_at": "2026-10-19T10:05:40Z"
+    "sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+    "committed_at": "2026-12-10T14:59:59Z"
   },
   "descriptions": {
     "de": "Cognee ist die Open-Source-KI-Speicherplattform für Agenten. Geben Sie Ihren KI-Agenten persistentes Langzeitgedächtnis mit kleinen Modellen – kostenlos.",
-    "en": "Cognee is the open-source AI memory platform for agents. Give your AI agents persistent long-term memory with small models for free",
+    "en": "Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free",
     "es": "Cognee es la plataforma de memoria de IA de código abierto para agentes. Dale a tus agentes de IA memoria persistente a largo plazo con modelos pequeños de forma gratuita.",
     "fr": "Cognee est la plateforme de mémoire IA open source pour les agents. Offrez à vos agents IA une mémoire persistante à long terme avec de petits modèles, gratuitement.",
     "ja": "Cognee はエージェント向けのオープンソース AI メモリプラットフォームです。小さなモデルで AI エージェントに永続的な長期メモリを無料で提供します。",
@@ -45,13 +45,37 @@
     "zh": "Cognee 是面向 Agent 的开源 AI 记忆平台。使用小模型免费为你的 AI Agent 提供持久化长期记忆。"
   },
   "translations": {
-    "de": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
-    "es": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
-    "fr": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
-    "ja": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
-    "ko": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
-    "pt": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
-    "ru": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" },
-    "zh": { "source_sha": "f59ba46b83f79864dd56bcfc95596b993c6ef8ca", "translated_at": "2026-11-30T05:04:16Z" }
+    "de": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    },
+    "es": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    },
+    "fr": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    },
+    "ja": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    },
+    "ko": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    },
+    "pt": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    },
+    "ru": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    },
+    "zh": {
+      "source_sha": "7f29a092eaeab614210ff98372219ac09fdb42f8",
+      "translated_at": "2026-12-11T02:05:12Z"
+    }
   }
 }

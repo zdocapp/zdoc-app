@@ -21,7 +21,6 @@
   <a href="https://github.com/topoteretes/cognee-community">社区插件与附加组件</a>
   </p>
 
-
   <p>
   <a href="https://GitHub.com/topoteretes/cognee/network/"><img src="https://img.shields.io/github/forks/topoteretes/cognee.svg?style=social&amp;label=Fork&amp;maxAge=2592000" alt="GitHub Fork 数"></a>
   <a href="https://github.com/topoteretes/cognee"><img src="https://img.shields.io/github/stars/topoteretes/cognee.svg?style=social&amp;label=Star&amp;maxAge=2592000" alt="GitHub Star 数"></a>
@@ -41,8 +40,8 @@
 
   <p>Cognee 是一个免费的开源 AI 记忆平台，可为 AI Agent 提供跨会话的持久化长期记忆。将文档、代码和对话转化为可自托管的知识图谱，供你的 Agent 搜索和复用。</p>
 
-  <p><strong>本地免费运行 —— 无需 API 密钥。</strong><br />
-  我们依赖使用 CPU 的免费小模型。</p>
+  <p><strong>带上 LLM API 密钥，体验完整功能。</strong><br />
+  没有密钥？Cognee 也能用 CPU 上的小型本地模型免费运行。</p>
 
   <p align="center">
   🌐 本 README 也提供以下语言版本：<br />
@@ -58,11 +57,14 @@
   </p>
 
 <p align="center">
-  <img src="assets/cognee-demo.gif" alt="Cognee 演示" width="80%" />
+  <img src="assets/cognee-memory-demo.gif" alt="一次 Claude Code 会话：Cognee 插件指出同事的冲突改动以及来自本体的 Queue 规则，随后由本体编辑器应用插件提议的改动" width="100%" />
 </p>
 </div>
 
-📄 阅读研究论文：[Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) — Markovic 等人，2025
+**Cognee 背后的研究**
+
+- [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410), Santi et al., 2026
+- [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478), Markovic et al., 2025
 
 ## 何时使用 Cognee
 
@@ -70,32 +72,33 @@
 - **让 Agent 跨运行拥有记忆。** 保留项目上下文、过往决策、修复方案和学到的规则。将有用的会话经验提炼为持久知识，供另一个会话检索。[连接你的 Agent](#connect-your-agent)。
 - **让 Agent 扎根于你的领域。** 用自定义数据模型和本体，围绕应用所需的实体与关系组织记忆。[探索本体](https://docs.cognee.ai/guides/ontology-support)。
 
-## 选择你的起点
-
-| 我想… | 从这里开始 |
-| --- | --- |
-| 不使用 LLM 构建记忆 | [本地 Python 快速入门](#run-locally-without-an-llm) |
-| 无需下载模型即可探索预构建图谱 | [内置演示](#explore-the-bundled-demo) |
-| 使用本地或托管 LLM 生成答案 | [可选的 LLM 配置](#optional-configure-the-llm) |
-| 为现有 Agent 赋予记忆 | [插件与 MCP](#connect-your-agent) |
-| 在我的基础设施上运行 Cognee | [部署选项](#deploy-cognee) |
-| 使用托管服务 | [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) |
-
 ## 快速入门
 
-需要 **Python 3.10–3.14**。
+用几行代码试用 Cognee。需要 **Python 3.10–3.14**。
 
-**1. 安装 Cognee**，使用 **pip**、**uv** 或你偏好的 Python 包管理器。`gliner` extra 会带来在未配置 LLM 密钥时使用的本地抽取模型：
+### 第 1 步：安装 Cognee
+
+使用 **pip**、**uv** 或你偏好的 Python 包管理器：
 
 ```bash
-uv pip install "cognee[gliner]"
+uv pip install cognee
 ```
 
-### 在不使用 LLM 的情况下本地运行
+### 第 2 步：添加 LLM API 密钥
 
-**2. 构建并查询记忆。** 未配置 LLM 密钥时，Cognee 使用本地 GLiNER 模型抽取图谱，并使用本地嵌入模型进行嵌入；两者均在首次使用时下载。
+在运行目录下创建 `.env` 文件并填入密钥，默认使用 OpenAI：
 
-将以下内容保存为 `quickstart.py`，如果你喜欢老派方式就运行 `python quickstart.py`，或者直接让你的 LLM 来做：
+```bash
+LLM_API_KEY="your_openai_api_key"
+```
+
+Cognee 在导入时读取 `.env`，会从工作目录或任意上级目录查找；也可以在 Shell 中直接导出 `LLM_API_KEY`。
+
+任何提供商都可以：Anthropic、Gemini、Azure OpenAI、AWS Bedrock、Ollama、OpenRouter 以及其他 OpenAI 兼容端点。参见 [LLM 提供商](https://docs.cognee.ai/setup-configuration/llm-providers) 和完整的 [`.env.template`](https://github.com/topoteretes/cognee/blob/main/.env.template)。
+
+### 第 3 步：运行流水线
+
+Cognee 的 API 提供四个操作 —— `remember`、`recall`、`forget` 和 `improve`：
 
 ```python
 import asyncio
@@ -104,19 +107,24 @@ import cognee
 
 
 async def main():
-    # Extract a knowledge graph and embed the text with local models.
-    await cognee.remember(
-        "Marie Curie was born in Warsaw and worked at the University of Paris.",
-        dataset_name="local_quickstart",
-    )
+    # Store permanently in the knowledge graph (runs add + cognify + improve)
+    await cognee.remember("Cognee turns documents into AI memory.")
 
-    # Retrieve the matching source text; no LLM generates an answer.
-    results = await cognee.recall(
-        "Where was Marie Curie born?",
-        datasets=["local_quickstart"],
-    )
+    # Store in session memory (fast cache, syncs to graph in background)
+    await cognee.remember("User prefers detailed explanations.", session_id="chat_1")
+
+    # Query with auto-routing (picks best search strategy automatically)
+    results = await cognee.recall("What does Cognee do?")
     for result in results:
         print(result)
+
+    # Query session memory first, fall through to graph if needed
+    results = await cognee.recall("What does the user prefer?", session_id="chat_1")
+    for result in results:
+        print(result)
+
+    # Delete when done
+    await cognee.forget(dataset="main_dataset")
 
 
 if __name__ == "__main__":
@@ -126,56 +134,51 @@ if __name__ == "__main__":
 同样的工作流也可通过 CLI 使用：
 
 ```bash
-cognee-cli remember "Marie Curie was born in Warsaw." -d local_quickstart
-cognee-cli recall "Where was Marie Curie born?" -d local_quickstart
+cognee-cli remember "Cognee turns documents into AI memory."
+cognee-cli recall "What does Cognee do?"
+cognee-cli forget --all
 ```
 
-文本摄取、检索和会话存储无需 LLM 即可工作。依赖 LLM 的改进阶段会自动跳过。
+要打开本地 UI，运行 `cognee-cli -ui`。UI 启动器需要 Node.js/npm；其 MCP 服务需要 Docker。参见[本地 UI 设置](https://docs.cognee.ai/cognee-cli/overview)。
 
-需要视觉或转录模型的生成答案和媒体处理，需要额外的 LLM 配置。
+### 免费方案：无需 API 密钥运行
+
+没有 LLM 密钥？Cognee 依然能构建和检索记忆，使用在 CPU 上运行的小模型。安装 `gliner` extra：
+
+```bash
+uv pip install "cognee[gliner]"
+```
+
+然后跳过第 2 步，直接运行第 3 步的代码。未设置 `LLM_API_KEY` 时，同样的 `remember` 与 `recall` 调用会用本地 GLiNER 模型抽取图谱、用本地嵌入模型进行嵌入，两者均在首次使用时下载。唯一可见的差别：`recall` 返回匹配的段落，而不是生成的答案。
+
+没有密钥时你能得到：文本摄取、图谱抽取、匹配段落检索与会话存储；依赖 LLM 的改进阶段会自动跳过。需要密钥的功能：生成的答案，以及需要视觉或转录模型的媒体处理。随时添加 `LLM_API_KEY` 即可切换到完整流水线。
 
 内置的 GLiNER 抽取器是 Cognee 小模型流水线的演示。若需要准确率更高、标签覆盖更广的生产就绪版本，请[联系我们](mailto:social@cognee.ai)。
 
-### 可选：配置 LLM
-
-**3. 添加 LLM**，以获得生成的答案而非检索到的段落：
-
-```python
-import os
-
-os.environ["LLM_API_KEY"] = "YOUR_OPENAI_API_KEY"
-```
-或者，使用我们的[模板](https://github.com/topoteretes/cognee/blob/main/.env.template)创建 `.env` 文件。
-
-设置密钥后，Cognee 会使用 OpenAI 提供语言模型和嵌入，处理与生成答案都会发起提供商调用。其他配置请参阅[安装](https://docs.cognee.ai/getting-started/installation)、[其他提供商](https://docs.cognee.ai/setup-configuration/llm-providers)或[本地 Ollama 模型](https://docs.cognee.ai/guides/local-ollama)。
-
-
-
 ### 探索内置演示
 
-若要在不下载抽取或嵌入模型的情况下探索预构建图谱：
+若要在不下载任何模型、也不设置密钥的情况下查看预构建图谱：
 
 ```bash
 cognee-cli demo
 ```
 
-该命令适用于基础的 `pip install cognee` 包。它会加载内置示例数据，并在没有 API 密钥的情况下运行关键词搜索。若要从你自己的文本构建图谱，请使用上面的本地快速入门。
-
-
+该命令适用于基础的 `pip install cognee` 包。它会加载内置示例数据并运行关键词搜索。若要从你自己的文本构建图谱，请使用上面的快速入门。
 
 ## Cognee 的工作原理
 
-Cognee 从不同来源构建相互连接的记忆。文本变为实体、关系和可搜索的数据块；代码变为符号与依赖的图谱。会话提炼会把经过确认的经验整理进永久记忆。
-
 <p align="center">
-  <img src="assets/remember.svg" alt="文本、代码和会话指引沿各自的摄取路径进入持久化的 Cognee 记忆" width="100%">
+  <img src="assets/how-cognee-works.gif" alt="数据源被摄取进永久记忆，Agent 从中检索，每次会话的记忆在会话结束时被提炼回永久记忆" width="100%">
 </p>
 
-在查询时，检索会选择相关的图谱、向量或代码上下文。你的应用可以检查检索到的证据，并据此回答问题或继续 Agent 任务。
+你的 Agent 把学到的东西存进 Cognee；Cognee 负责处理、提炼，并在需要时把下一步所需交还给 Agent。
 
-<p align="center">
-  <img src="assets/recall.svg" alt="Recall 为 Agent 的下一项任务检索文档事实、代码符号和学到的发布规则" width="100%">
-</p>
+1. **存储。** `remember` 接收文档、对话、代码与数据库记录，以及 Agent 在工作过程中获得的一切；带上 `session_id` 时，写入会先进入快速的会话记忆。
+2. **处理。** 摄取把文本变成实体、关系和可搜索的数据块，把代码变成符号与依赖的图谱，每个数据集对应一份永久记忆。
+3. **提炼。** 会话结束时，`improve` 读取其中发生的事——问题、回答与纠正——把经验写入永久记忆，于是下一次会话从上次学到的东西开始。
+4. **理解。** `recall` 为问题选择检索策略，拉取相关的图谱、向量或代码上下文，并把它们或生成的答案返回给 Agent。
+
+Claude Code 与 Codex 插件会替你跑这套循环：每一轮都进入会话记忆，经验从中提炼，并在下一次会话开始时以及命中的提示词上回灌。
 
 | 操作 | 作用 | 了解更多 |
 | --- | --- | --- |
@@ -230,14 +233,6 @@ codex plugin add cognee@cognee
 
 浏览[集成仓库](https://github.com/topoteretes/cognee-integrations)，获取 Agent 框架、插件和源连接器。每份指南都说明了其设置与记忆捕获行为。
 
-要在 UI 中检查本地安装：
-
-```bash
-cognee-cli -ui
-```
-
-UI 启动器需要 Node.js/npm；其 MCP 服务需要 Docker。参见[本地 UI 设置](https://docs.cognee.ai/cognee-cli/overview)。
-
 ## 探索示例
 
 - 基于文本、代码和会话经验构建一个小型 Company Brain：[examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py](examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py)。
@@ -273,7 +268,7 @@ docker compose --profile ui --profile mcp up
 
 默认端口为 API **8000**、UI **3000**、MCP **8001**。对于本地演示之外的部署，请使用[权限指南](https://docs.cognee.ai/setup-configuration/permissions)和[部署模板](distributed/deploy/README.md)配置认证、持久化存储和兼容后端。[Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) 提供托管选项。
 
-`cognee/cognee` 镜像内置 GLiNER 运行时，因此在 Docker 中无需 LLM 密钥即可进行文本摄取和检索；本地抽取与嵌入模型在首次使用时下载。当你需要生成答案时，按上述方式设置 `LLM_API_KEY`。
+`cognee/cognee` 镜像内置 GLiNER 运行时，因此[免费本地方案](#free-alternative-run-without-an-api-key)在 Docker 中同样可用：不设置 `LLM_API_KEY`，本地抽取与嵌入模型会在首次使用时下载。
 
 ## 在 Postgres 上运行整个记忆层
 
@@ -294,16 +289,16 @@ docker compose --profile ui --profile mcp up
 
 两种设置使用不同的对话、摄取模型和检索选择流程。在将这些分数与其他系统比较之前，请阅读[方法、模型、局限和复现说明](cognee/eval_framework/beam/REPORT.md)。该报告还记录了分布式 10M 摄取尚存的复现差距。
 
-关于 Cognee 图/LLM 接口背后的研究，参见 [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478)（Markovic 等人，2025）。
+关于 Cognee 检索背后的研究，参见 [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410)（Santi 等人，2026）：它在离线阶段把图结构折入嵌入，使向量检索无需在查询时访问图谱即可找回经由中间实体关联的证据；以及讨论图/LLM 接口的 [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478)（Markovic 等人，2025）。
 
 ## 最新动态
 
 [![Watch Demo](https://img.youtube.com/vi/8hmqS2Y5RVQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=8hmqS2Y5RVQ&t=13s)
 
-- **[v1.6.1 — Google 同步与可视化](https://github.com/topoteretes/cognee/releases/tag/v1.6.1)**（2026 年 9 月 24 日）：SDK 内置 Google Drive 和 Gmail OAuth 连接器，`/visualize/json` 针对大型图谱分块流式传输，GLiNER 安装程序移出事件循环，并在首次使用时安装 CPU 版 torch。
-- 文档 `external_metadata` 会被标记到每个数据块上，并在混合检索中呈现。**破坏性变更：** `dlt` 现在是核心依赖——如果你手动管理依赖，请确保已安装它。
-- **[v1.6.0 — 无密钥工作流与流水线可靠性](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)**（2026 年 9 月 18 日）：使用本地模型构建和搜索文本记忆，无需云端 LLM 密钥；未配置 LLM 时依赖 LLM 的改进阶段会跳过，流水线恢复可在崩溃后保留已完成的文档。
-
+- **[v1.6.12 — 存储后端与集成可靠性](https://github.com/topoteretes/cognee/releases/tag/v1.6.12)**（2026 年 12 月 4 日）：新增 Azure Blob Storage 后端，更安全的 Postgres 图谱迁移，更可靠的 Slack 与 Asana 连接器。**破坏性变更：** 托管在对象存储上的数据库仅限 LanceDB 与服务器型数据库。
+- **[v1.6.11 — 检索与连接器改进](https://github.com/topoteretes/cognee/releases/tag/v1.6.11)**（2026 年 11 月 26 日）：新增 Granola 连接器，BROAD 检索移出事件循环，本地嵌入默认使用 `pplx-embed-v1-0.6b`，更稳健的文本编码处理，流水线可跨工作进程分片。
+- **[v1.6.10 — 可靠性与可观测性](https://github.com/topoteretes/cognee/releases/tag/v1.6.10)**（2026 年 11 月 18 日）：Postgres 按数据集限制连接池，可捕获带调用方元数据的嵌套 LLM 调用，更严格的数据块校验。
+- **[v1.6.0 — 无密钥工作流](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)**（2026 年 9 月 18 日）：使用本地模型构建和搜索文本记忆，无需云端 LLM 密钥；未配置 LLM 时依赖 LLM 的改进阶段自动跳过。
 
 ## 社区与支持
 
@@ -316,7 +311,21 @@ docker compose --profile ui --profile mcp up
 
 ## 研究与引用
 
-我们最近发表了一篇关于为 LLM 推理优化知识图谱的研究论文：
+两篇论文介绍了 Cognee 背后的研究。第一篇把图结构折入嵌入，让普通向量检索就能找到经由中间实体关联的证据：
+
+```bibtex
+@misc{santi2026graphfreeretrieval,
+      title={Graph-free Retrieval with Graph-Modified Embeddings},
+      author={Federica Santi and Vasilije Markovic and Daniel Scott and Lazar Obradovic},
+      year={2026},
+      eprint={2610.18410},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2610.18410},
+}
+```
+
+第二篇讨论为 LLM 推理优化知识图谱：
 
 ```bibtex
 @misc{markovic2025optimizinginterfaceknowledgegraphs,

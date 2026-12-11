@@ -21,7 +21,6 @@
   <a href="https://github.com/topoteretes/cognee-community">Плагины и дополнения сообщества</a>
   </p>
 
-
   <p>
   <a href="https://GitHub.com/topoteretes/cognee/network/"><img src="https://img.shields.io/github/forks/topoteretes/cognee.svg?style=social&amp;label=Fork&amp;maxAge=2592000" alt="Форки GitHub"></a>
   <a href="https://github.com/topoteretes/cognee"><img src="https://img.shields.io/github/stars/topoteretes/cognee.svg?style=social&amp;label=Star&amp;maxAge=2592000" alt="Звёзды GitHub"></a>
@@ -41,8 +40,8 @@
 
   <p>Cognee — бесплатная платформа ИИ-памяти с открытым исходным кодом, которая даёт ИИ-агентам постоянную долговременную память между сессиями. Превращайте документы, код и разговоры в самостоятельно размещаемый граф знаний, который ваши агенты могут искать и повторно использовать.</p>
 
-  <p><strong>Работает локально бесплатно — ключ API не требуется.</strong><br />
-  Мы опираемся на бесплатные небольшие модели, использующие ваш CPU.</p>
+  <p><strong>Для полного набора возможностей нужен ключ API LLM.</strong><br />
+  Нет ключа? Cognee также бесплатно работает на вашем CPU с небольшими локальными моделями.</p>
 
   <p align="center">
   🌐 Этот README также доступен на:<br />
@@ -58,11 +57,14 @@
   </p>
 
 <p align="center">
-  <img src="assets/cognee-demo.gif" alt="Демо Cognee" width="80%" />
+  <img src="assets/cognee-memory-demo.gif" alt="Сессия Claude Code, где плагин Cognee выявляет конфликтующее изменение коллеги и правило очереди из онтологии, после чего редактор онтологий применяет предложенное плагином изменение" width="100%" />
 </p>
 </div>
 
-📄 Прочитайте исследовательскую статью: [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) — Markovic et al., 2025
+**Исследования в основе Cognee**
+
+- [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410), Santi et al., 2026
+- [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478), Markovic et al., 2025
 
 ## Когда использовать Cognee
 
@@ -70,32 +72,33 @@
 - **Дайте агентам память между запусками.** Сохраняйте контекст проекта, прошлые решения, исправления и выученные правила. Дистиллируйте полезные уроки сессий в долговечные знания, которые другая сессия может извлечь. [Подключите вашего агента](#connect-your-agent).
 - **Закрепите агентов в вашей предметной области.** Структурируйте память вокруг сущностей и отношений, необходимых вашему приложению, с помощью пользовательских моделей данных и онтологий. [Изучить онтологии](https://docs.cognee.ai/guides/ontology-support).
 
-## Выберите точку старта
-
-| Я хочу… | Начните здесь |
-| --- | --- |
-| Построить память без LLM | [Локальный быстрый старт на Python](#run-locally-without-an-llm) |
-| Исследовать готовый граф без загрузки моделей | [Встроенное демо](#explore-the-bundled-demo) |
-| Генерировать ответы с локальным или хостинговым LLM | [Необязательная настройка LLM](#optional-configure-the-llm) |
-| Дать память существующему агенту | [Плагины и MCP](#connect-your-agent) |
-| Запустить Cognee на моей инфраструктуре | [Варианты развёртывания](#deploy-cognee) |
-| Использовать управляемый сервис | [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) |
-
 ## Быстрый старт
 
-Требуется **Python 3.10–3.14**.
+Попробуйте Cognee в несколько строк кода. Требуется **Python 3.10–3.14**.
 
-**1. Установите Cognee** с помощью **pip**, **uv** или предпочитаемого менеджера пакетов Python. Дополнение `gliner` добавляет локальную модель извлечения, используемую когда ключ LLM не настроен:
+### Шаг 1: установите Cognee
+
+Используйте **pip**, **uv** или предпочитаемый менеджер пакетов Python:
 
 ```bash
-uv pip install "cognee[gliner]"
+uv pip install cognee
 ```
 
-### Запуск локально без LLM
+### Шаг 2: добавьте ключ API LLM
 
-**2. Стройте и запрашивайте память.** Без настроенного ключа LLM Cognee извлекает граф с помощью локальной модели GLiNER и выполняет эмбеддинг локальной моделью эмбеддингов; обе загружаются при первом использовании.
+Создайте файл `.env` в каталоге запуска и добавьте ключ. По умолчанию используется OpenAI:
 
-Сохраните это как `quickstart.py` и запустите `python quickstart.py`, если предпочитаете классический способ, или попросите ваш LLM сделать это:
+```bash
+LLM_API_KEY="your_openai_api_key"
+```
+
+Cognee читает `.env` при импорте — из рабочего каталога или любого родительского. Можно также экспортировать `LLM_API_KEY` в оболочке.
+
+Подходит любой провайдер: Anthropic, Gemini, Azure OpenAI, AWS Bedrock, Ollama, OpenRouter и другие OpenAI-совместимые эндпоинты. См. [провайдеры LLM](https://docs.cognee.ai/setup-configuration/llm-providers) и полный [`.env.template`](https://github.com/topoteretes/cognee/blob/main/.env.template).
+
+### Шаг 3: запустите конвейер
+
+API Cognee даёт четыре операции — `remember`, `recall`, `forget` и `improve`:
 
 ```python
 import asyncio
@@ -104,78 +107,78 @@ import cognee
 
 
 async def main():
-    # Extract a knowledge graph and embed the text with local models.
-    await cognee.remember(
-        "Marie Curie was born in Warsaw and worked at the University of Paris.",
-        dataset_name="local_quickstart",
-    )
+    # Store permanently in the knowledge graph (runs add + cognify + improve)
+    await cognee.remember("Cognee turns documents into AI memory.")
 
-    # Retrieve the matching source text; no LLM generates an answer.
-    results = await cognee.recall(
-        "Where was Marie Curie born?",
-        datasets=["local_quickstart"],
-    )
+    # Store in session memory (fast cache, syncs to graph in background)
+    await cognee.remember("User prefers detailed explanations.", session_id="chat_1")
+
+    # Query with auto-routing (picks best search strategy automatically)
+    results = await cognee.recall("What does Cognee do?")
     for result in results:
         print(result)
+
+    # Query session memory first, fall through to graph if needed
+    results = await cognee.recall("What does the user prefer?", session_id="chat_1")
+    for result in results:
+        print(result)
+
+    # Delete when done
+    await cognee.forget(dataset="main_dataset")
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Тот же рабочий процесс доступен через CLI:
+Тот же сценарий доступен из CLI:
 
 ```bash
-cognee-cli remember "Marie Curie was born in Warsaw." -d local_quickstart
-cognee-cli recall "Where was Marie Curie born?" -d local_quickstart
+cognee-cli remember "Cognee turns documents into AI memory."
+cognee-cli recall "What does Cognee do?"
+cognee-cli forget --all
 ```
 
-Приём текста, поиск и хранение сессий работают без LLM. Этапы улучшения, зависящие от LLM, автоматически пропускаются.
+Чтобы открыть локальный интерфейс, выполните `cognee-cli -ui`. Запуск UI требует Node.js/npm, а для его MCP-сервиса нужен Docker. См. [настройку локального UI](https://docs.cognee.ai/cognee-cli/overview).
 
-Сгенерированные ответы и обработка медиа, требующие модели зрения или транскрипции, нуждаются в дополнительной настройке LLM.
+### Бесплатная альтернатива: работа без ключа API
 
-Встроенный экстрактор GLiNER — это демо конвейера малых моделей Cognee. Для готовой к производству версии с более высокой точностью и более широким покрытием меток [свяжитесь с нами](mailto:social@cognee.ai).
+Нет ключа LLM? Cognee всё равно строит и ищет память, используя небольшие модели на вашем CPU. Установите extra `gliner`:
 
-### Необязательно: Настройте LLM
-
-**3. Добавьте LLM**, чтобы получать сгенерированные ответы вместо извлечённых отрывков:
-
-```python
-import os
-
-os.environ["LLM_API_KEY"] = "YOUR_OPENAI_API_KEY"
+```bash
+uv pip install "cognee[gliner]"
 ```
-Либо создайте файл `.env` с помощью нашего [шаблона](https://github.com/topoteretes/cognee/blob/main/.env.template).
 
-После установки ключа Cognee использует OpenAI для языковых моделей и эмбеддингов, а обработка и сгенерированные ответы выполняют вызовы провайдера. См. [установку](https://docs.cognee.ai/getting-started/installation), [других провайдеров](https://docs.cognee.ai/setup-configuration/llm-providers) или [локальные модели Ollama](https://docs.cognee.ai/guides/local-ollama) для других конфигураций.
+Затем пропустите шаг 2 и выполните код шага 3 без изменений. Без `LLM_API_KEY` те же вызовы `remember` и `recall` извлекают граф локальной моделью GLiNER и строят эмбеддинги локальной моделью; обе скачиваются при первом использовании. Единственное видимое отличие: `recall` возвращает подходящие фрагменты вместо сгенерированного ответа.
 
+Без ключа вы получаете: приём текста, извлечение графа, поиск подходящих фрагментов и хранение сессий; этапы улучшения, зависящие от LLM, пропускаются автоматически. Ключ нужен для: сгенерированных ответов и медиа, требующих модели зрения или транскрипции. Добавьте `LLM_API_KEY` в любой момент, чтобы перейти на полный конвейер.
 
+Встроенный экстрактор GLiNER — демонстрация конвейера малых моделей Cognee. Для готовой к продакшену версии с более высокой точностью и широким покрытием меток [свяжитесь с нами](mailto:social@cognee.ai).
 
-### Исследуйте встроенное демо
+### Изучите встроенную демо-версию
 
-Чтобы изучить готовый граф без загрузки моделей извлечения или эмбеддингов:
+Чтобы увидеть готовый граф, не скачивая моделей и не задавая ключ:
 
 ```bash
 cognee-cli demo
 ```
 
-Эта команда работает с базовым пакетом `pip install cognee`. Она загружает встроенные примеры данных и выполняет поиск по ключевым словам без ключа API. Используйте локальный быстрый старт выше, чтобы построить граф из собственного текста.
-
-
+Это работает с базовым пакетом `pip install cognee`. Команда загружает встроенные примеры данных и выполняет поиск по ключевым словам. Используйте быстрый старт выше, чтобы построить граф из своего текста.
 
 ## Как работает Cognee
 
-Cognee строит связанную память из разных источников. Текст становится сущностями, отношениями и доступными для поиска чанками; код становится графом символов и зависимостей. Дистилляция сессий организует принятые уроки в постоянную память.
-
 <p align="center">
-  <img src="assets/remember.svg" alt="Текст, код и рекомендации сессий следуют своим путям приёма в постоянную память Cognee" width="100%">
+  <img src="assets/how-cognee-works.gif" alt="Источники данных попадают в постоянную память, агенты извлекают из неё информацию, а память каждой сессии по её завершении перегоняется обратно в постоянную память" width="100%">
 </p>
 
-Во время запроса поиск выбирает релевантный контекст графа, векторов или кода. Ваше приложение может изучить извлечённые доказательства и использовать их для ответа на вопрос или продолжения задачи агента.
+Агент сохраняет в Cognee то, что узнал; Cognee обрабатывает это, перегоняет и возвращает то, что нужно агенту дальше.
 
-<p align="center">
-  <img src="assets/recall.svg" alt="Recall извлекает факт из документа, символ кода и выученное правило релиза для следующей задачи агента" width="100%">
-</p>
+1. **Хранение.** `remember` принимает документы, разговоры, код и записи баз данных, а также всё, что агент подмечает в работе. С `session_id` запись сначала попадает в быструю память сессии.
+2. **Обработка.** Приём превращает текст в сущности, связи и доступные для поиска фрагменты, а код — в граф символов и зависимостей, в одну постоянную память на набор данных.
+3. **Перегонка.** По завершении сессии `improve` читает, что в ней произошло — вопросы, ответы и исправления — и записывает выводы в постоянную память, чтобы следующая сессия начиналась с того, что узнала предыдущая.
+4. **Понимание.** `recall` выбирает стратегию поиска под вопрос, извлекает нужный контекст графа, векторов или кода и возвращает его либо сгенерированный ответ агенту.
+
+Плагины для Claude Code и Codex выполняют этот цикл за вас: каждый ход попадает в память сессии, из него извлекаются выводы, и они возвращаются в начале следующей сессии и в подходящих промптах.
 
 | Операция | Что она делает | Узнать больше |
 | --- | --- | --- |
@@ -230,14 +233,6 @@ codex plugin add cognee@cognee
 
 Просмотрите [репозиторий интеграций](https://github.com/topoteretes/cognee-integrations) для фреймворков агентов, плагинов и коннекторов источников. В каждом руководстве описаны настройка и поведение захвата памяти.
 
-Чтобы проверить локальную установку в UI:
-
-```bash
-cognee-cli -ui
-```
-
-Лаунчер UI требует Node.js/npm; для его MCP-сервиса нужен Docker. См. [локальную настройку UI](https://docs.cognee.ai/cognee-cli/overview).
-
 ## Изучите примеры
 
 - Постройте небольшой Company Brain из текста, кода и уроков сессий: [examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py](examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py).
@@ -273,7 +268,7 @@ docker compose --profile ui --profile mcp up
 
 Порты по умолчанию: API **8000**, UI **3000**, MCP **8001**. Для развёртывания за пределами локальной демо настройте аутентификацию, постоянное хранилище и совместимые бэкенды с помощью [руководства по правам](https://docs.cognee.ai/setup-configuration/permissions) и [шаблонов развёртывания](distributed/deploy/README.md). [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) предоставляет управляемый вариант.
 
-Образ `cognee/cognee` поставляется со встроенным рантаймом GLiNER, поэтому приём текста и поиск работают в Docker без ключа LLM; локальные модели извлечения и эмбеддингов загружаются при первом использовании. Задайте `LLM_API_KEY` (как указано выше), когда нужны сгенерированные ответы.
+Образ `cognee/cognee` включает среду выполнения GLiNER, поэтому [бесплатная локальная альтернатива](#free-alternative-run-without-an-api-key) работает и в Docker: не задавайте `LLM_API_KEY`, и локальные модели извлечения и эмбеддингов скачаются при первом использовании.
 
 ## Запустите весь слой памяти на Postgres
 
@@ -294,16 +289,16 @@ docker compose --profile ui --profile mcp up
 
 Две настройки используют разные разговоры, модели приёма и процедуры выбора поиска. Прочитайте [методологию, модели, ограничения и инструкции по воспроизведению](cognee/eval_framework/beam/REPORT.md), прежде чем сравнивать эти баллы с другими системами. Отчёт также документирует оставшийся разрыв воспроизведения для распределённого приёма 10M.
 
-Об исследовании, лежащем в основе интерфейса графа/LLM Cognee, см. [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) (Markovic et al., 2025).
+Об исследованиях, лежащих в основе поиска Cognee, см. [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410) (Santi и др., 2026): структура графа встраивается в эмбеддинги офлайн, поэтому векторный поиск находит свидетельства, связанные через промежуточные сущности, не обращаясь к графу во время запроса; а об интерфейсе граф/LLM — [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) (Markovic и др., 2025).
 
 ## Последние новости
 
 [![Watch Demo](https://img.youtube.com/vi/8hmqS2Y5RVQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=8hmqS2Y5RVQ&t=13s)
 
-- **[v1.6.1 — Синхронизация с Google и визуализация](https://github.com/topoteretes/cognee/releases/tag/v1.6.1)** (24 сентября 2026 г.): коннекторы OAuth Google Drive и Gmail в комплекте SDK, `/visualize/json` потоково передаётся чанками для больших графов, а установщик GLiNER вынесен из цикла событий с установкой CPU torch при первом использовании.
-- `external_metadata` документа штампуется в каждом чанке и отображается в гибридном поиске. **Breaking:** `dlt` теперь является основной зависимостью — убедитесь, что он установлен, если управляете зависимостями вручную.
-- **[v1.6.0 — Рабочие процессы без ключей и надёжность конвейера](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)** (18 сентября 2026 г.): стройте и ищите текстовую память с локальными моделями и без облачного ключа LLM; этапы улучшения, зависящие от LLM, пропускаются, когда LLM не настроен, а восстановление конвейера сохраняет завершённые документы после сбоев.
-
+- **[v1.6.12 — Бэкенды хранения и надёжность интеграций](https://github.com/topoteretes/cognee/releases/tag/v1.6.12)** (4 декабря 2026): бэкенд Azure Blob Storage, более безопасные миграции графа в Postgres, надёжные коннекторы Slack и Asana. **Несовместимое изменение:** базы данных на объектном хранилище ограничены LanceDB и серверными БД.
+- **[v1.6.11 — Улучшения поиска и коннекторов](https://github.com/topoteretes/cognee/releases/tag/v1.6.11)** (26 ноября 2026): коннектор Granola, поиск BROAD вынесен из цикла событий, локальные эмбеддинги по умолчанию `pplx-embed-v1-0.6b`, устойчивая обработка кодировок текста, шардирование конвейера между рабочими процессами.
+- **[v1.6.10 — Надёжность и наблюдаемость](https://github.com/topoteretes/cognee/releases/tag/v1.6.10)** (18 ноября 2026): ограниченные пулы соединений Postgres на набор данных, захват вложенных вызовов LLM с метаданными вызывающего, более строгая проверка чанков.
+- **[v1.6.0 — Работа без ключа](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)** (18 сентября 2026): построение и поиск текстовой памяти на локальных моделях без облачного ключа LLM; этапы улучшения, зависящие от LLM, пропускаются, если LLM не настроен.
 
 ## Сообщество и поддержка
 
@@ -316,7 +311,21 @@ docker compose --profile ui --profile mcp up
 
 ## Исследования и цитирование
 
-Недавно мы опубликовали исследовательскую статью об оптимизации графов знаний для рассуждений LLM:
+Исследования в основе Cognee описаны в двух статьях. Первая встраивает структуру графа в эмбеддинги, чтобы обычный векторный поиск находил свидетельства, связанные через промежуточные сущности:
+
+```bibtex
+@misc{santi2026graphfreeretrieval,
+      title={Graph-free Retrieval with Graph-Modified Embeddings},
+      author={Federica Santi and Vasilije Markovic and Daniel Scott and Lazar Obradovic},
+      year={2026},
+      eprint={2610.18410},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2610.18410},
+}
+```
+
+Вторая посвящена оптимизации графов знаний для рассуждений LLM:
 
 ```bibtex
 @misc{markovic2025optimizinginterfaceknowledgegraphs,

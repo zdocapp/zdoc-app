@@ -21,7 +21,6 @@
   <a href="https://github.com/topoteretes/cognee-community">Plugins y complementos de la comunidad</a>
   </p>
 
-
   <p>
   <a href="https://GitHub.com/topoteretes/cognee/network/"><img src="https://img.shields.io/github/forks/topoteretes/cognee.svg?style=social&amp;label=Fork&amp;maxAge=2592000" alt="Forks de GitHub"></a>
   <a href="https://github.com/topoteretes/cognee"><img src="https://img.shields.io/github/stars/topoteretes/cognee.svg?style=social&amp;label=Star&amp;maxAge=2592000" alt="Estrellas de GitHub"></a>
@@ -41,8 +40,8 @@
 
   <p>Cognee es una plataforma de memoria de IA gratuita y de código abierto que ofrece a los agentes de IA memoria persistente a largo plazo entre sesiones. Convierte documentos, código y conversaciones en un grafo de conocimiento autoalojado que tus agentes pueden buscar y reutilizar.</p>
 
-  <p><strong>Se ejecuta localmente de forma gratuita, sin clave de API.</strong><br />
-  Utilizamos pequeños modelos gratuitos que usan tu CPU.</p>
+  <p><strong>Usa una clave de API de LLM para la experiencia completa.</strong><br />
+  ¿Sin clave? Cognee también funciona gratis en tu CPU con pequeños modelos locales.</p>
 
   <p align="center">
   🌐 Este README también está disponible en:<br />
@@ -58,11 +57,14 @@
   </p>
 
 <p align="center">
-  <img src="assets/cognee-demo.gif" alt="Demo de Cognee" width="80%" />
+  <img src="assets/cognee-memory-demo.gif" alt="Una sesión de Claude Code en la que el plugin de Cognee detecta un cambio conflictivo de un compañero y una regla de cola de la ontología, y después el editor de ontologías aplica el cambio propuesto por el plugin" width="100%" />
 </p>
 </div>
 
-📄 Lee el artículo de investigación: [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) — Markovic et al., 2025
+**La investigación detrás de Cognee**
+
+- [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410), Santi et al., 2026
+- [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478), Markovic et al., 2025
 
 ## Cuándo usar Cognee
 
@@ -70,32 +72,33 @@
 - **Dota a los agentes de memoria entre ejecuciones.** Conserva el contexto del proyecto, decisiones pasadas, correcciones y reglas aprendidas. Destila las lecciones útiles de una sesión en conocimiento duradero que otra sesión pueda recuperar. [Conecta tu agente](#connect-your-agent).
 - **Fundamenta a los agentes en tu dominio.** Estructura la memoria en torno a las entidades y relaciones que tu aplicación necesita, con modelos de datos y ontologías personalizados. [Explora las ontologías](https://docs.cognee.ai/guides/ontology-support).
 
-## Elige tu punto de partida
-
-| Quiero… | Empieza aquí |
-| --- | --- |
-| Construir memoria sin un LLM | [Inicio rápido de Python local](#run-locally-without-an-llm) |
-| Explorar un grafo preconstruido sin descargar modelos | [Demo integrada](#explore-the-bundled-demo) |
-| Generar respuestas con un LLM local o alojado | [Configuración opcional del LLM](#optional-configure-the-llm) |
-| Dar memoria a un agente existente | [Plugins y MCP](#connect-your-agent) |
-| Ejecutar Cognee en mi infraestructura | [Opciones de despliegue](#deploy-cognee) |
-| Usar un servicio gestionado | [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) |
-
 ## Inicio rápido
 
-Requiere **Python 3.10–3.14**.
+Prueba Cognee con unas pocas líneas de código. Requiere **Python 3.10–3.14**.
 
-**1. Instala Cognee** con **pip**, **uv** o tu gestor de paquetes de Python preferido. El extra `gliner` aporta el modelo de extracción local que se usa cuando no hay ninguna clave de LLM configurada:
+### Paso 1: Instalar Cognee
+
+Usa **pip**, **uv** o tu gestor de paquetes de Python preferido:
 
 ```bash
-uv pip install "cognee[gliner]"
+uv pip install cognee
 ```
 
-### Ejecutar localmente sin un LLM
+### Paso 2: Añadir tu clave de API de LLM
 
-**2. Construye y consulta la memoria.** Sin una clave de LLM configurada, Cognee extrae el grafo con el modelo local GLiNER y genera embeddings con un modelo de embedding local; ambos se descargan en el primer uso.
+Crea un archivo `.env` en el directorio desde el que ejecutas y añade tu clave. OpenAI es el valor por defecto:
 
-Guarda esto como `quickstart.py` y ejecuta `python quickstart.py` si prefieres lo clásico, o pídele a tu LLM que lo haga:
+```bash
+LLM_API_KEY="your_openai_api_key"
+```
+
+Cognee lee `.env` al importarse, desde el directorio de trabajo o cualquier directorio superior. También puedes exportar `LLM_API_KEY` en tu shell.
+
+Funciona cualquier proveedor: Anthropic, Gemini, Azure OpenAI, AWS Bedrock, Ollama, OpenRouter y otros endpoints compatibles con OpenAI. Consulta [proveedores de LLM](https://docs.cognee.ai/setup-configuration/llm-providers) y el [`.env.template`](https://github.com/topoteretes/cognee/blob/main/.env.template) completo.
+
+### Paso 3: Ejecutar la canalización
+
+La API de Cognee ofrece cuatro operaciones: `remember`, `recall`, `forget` e `improve`:
 
 ```python
 import asyncio
@@ -104,19 +107,24 @@ import cognee
 
 
 async def main():
-    # Extract a knowledge graph and embed the text with local models.
-    await cognee.remember(
-        "Marie Curie was born in Warsaw and worked at the University of Paris.",
-        dataset_name="local_quickstart",
-    )
+    # Store permanently in the knowledge graph (runs add + cognify + improve)
+    await cognee.remember("Cognee turns documents into AI memory.")
 
-    # Retrieve the matching source text; no LLM generates an answer.
-    results = await cognee.recall(
-        "Where was Marie Curie born?",
-        datasets=["local_quickstart"],
-    )
+    # Store in session memory (fast cache, syncs to graph in background)
+    await cognee.remember("User prefers detailed explanations.", session_id="chat_1")
+
+    # Query with auto-routing (picks best search strategy automatically)
+    results = await cognee.recall("What does Cognee do?")
     for result in results:
         print(result)
+
+    # Query session memory first, fall through to graph if needed
+    results = await cognee.recall("What does the user prefer?", session_id="chat_1")
+    for result in results:
+        print(result)
+
+    # Delete when done
+    await cognee.forget(dataset="main_dataset")
 
 
 if __name__ == "__main__":
@@ -126,56 +134,51 @@ if __name__ == "__main__":
 El mismo flujo de trabajo está disponible desde la CLI:
 
 ```bash
-cognee-cli remember "Marie Curie was born in Warsaw." -d local_quickstart
-cognee-cli recall "Where was Marie Curie born?" -d local_quickstart
+cognee-cli remember "Cognee turns documents into AI memory."
+cognee-cli recall "What does Cognee do?"
+cognee-cli forget --all
 ```
 
-La ingesta de texto, la recuperación y el almacenamiento de sesiones funcionan sin un LLM. Las etapas de mejora que dependen del LLM se omiten automáticamente.
+Para abrir la interfaz local, ejecuta `cognee-cli -ui`. El lanzador de la UI requiere Node.js/npm; su servicio MCP necesita Docker. Consulta la [configuración local de la UI](https://docs.cognee.ai/cognee-cli/overview).
 
-Las respuestas generadas y el procesamiento de medios que requieren un modelo de visión o transcripción necesitan configuración adicional del LLM.
+### Alternativa gratuita: ejecutar sin clave de API
 
-El extractor GLiNER integrado es una demo del pipeline de modelos pequeños de Cognee. Para una versión lista para producción con mayor precisión y cobertura de etiquetas más amplia, [contáctanos](mailto:social@cognee.ai).
+¿Sin clave de LLM? Cognee sigue construyendo y buscando memoria con modelos pequeños que se ejecutan en tu CPU. Instala el extra `gliner`:
 
-### Opcional: Configura el LLM
-
-**3. Añade un LLM** para obtener respuestas generadas en lugar de pasajes recuperados:
-
-```python
-import os
-
-os.environ["LLM_API_KEY"] = "YOUR_OPENAI_API_KEY"
+```bash
+uv pip install "cognee[gliner]"
 ```
-Alternativamente, crea un archivo `.env` usando nuestra [plantilla](https://github.com/topoteretes/cognee/blob/main/.env.template).
 
-Una vez establecida la clave, Cognee usa OpenAI para los modelos de lenguaje y los embeddings, y el procesamiento y las respuestas generadas realizan llamadas al proveedor. Consulta [instalación](https://docs.cognee.ai/getting-started/installation), [otros proveedores](https://docs.cognee.ai/setup-configuration/llm-providers) o [modelos Ollama locales](https://docs.cognee.ai/guides/local-ollama) para otras configuraciones.
+Después omite el Paso 2 y ejecuta el código del Paso 3 tal cual. Sin `LLM_API_KEY` definida, las mismas llamadas a `remember` y `recall` extraen el grafo con el modelo GLiNER local y generan embeddings con un modelo local; ambos se descargan en el primer uso. La única diferencia visible: `recall` devuelve los pasajes coincidentes en lugar de una respuesta generada.
 
+Lo que obtienes sin clave: ingesta de texto, extracción de grafo, recuperación de pasajes coincidentes y almacenamiento de sesión; las etapas de mejora que dependen de un LLM se omiten automáticamente. Lo que necesita clave: respuestas generadas y medios que requieren un modelo de visión o transcripción. Añade `LLM_API_KEY` en cualquier momento para pasar a la canalización completa.
 
+El extractor GLiNER incluido es una demo de la canalización de modelos pequeños de Cognee. Para una versión lista para producción, con mayor precisión y cobertura de etiquetas más amplia, [contáctanos](mailto:social@cognee.ai).
 
-### Explora la demo integrada
+### Explorar la demo incluida
 
-Para explorar un grafo preconstruido sin descargar modelos de extracción o embedding:
+Para ver un grafo preconstruido sin descargar ningún modelo ni configurar una clave:
 
 ```bash
 cognee-cli demo
 ```
 
-Este comando funciona con el paquete base `pip install cognee`. Carga datos de ejemplo integrados y ejecuta búsqueda por palabras clave sin una clave de API. Usa el inicio rápido local anterior para construir un grafo a partir de tu propio texto.
-
-
+Esto funciona con el paquete base `pip install cognee`. Carga datos de ejemplo incluidos y ejecuta búsqueda por palabras clave. Usa el inicio rápido anterior para construir un grafo con tu propio texto.
 
 ## Cómo funciona Cognee
 
-Cognee construye memoria conectada a partir de distintas fuentes. El texto se convierte en entidades, relaciones y fragmentos buscables; el código se convierte en un grafo de símbolos y dependencias. La destilación de sesiones cura las lecciones aceptadas en memoria permanente.
-
 <p align="center">
-  <img src="assets/remember.svg" alt="El texto, el código y la orientación de sesiones siguen sus rutas de ingesta hacia la memoria persistente de Cognee" width="100%">
+  <img src="assets/how-cognee-works.gif" alt="Las fuentes de datos se ingieren en la memoria permanente, los agentes recuperan de ella y la memoria de cada sesión se destila de vuelta a la memoria permanente al terminar la sesión" width="100%">
 </p>
 
-En el momento de la consulta, la recuperación selecciona el contexto relevante de grafo, vectorial o de código. Tu aplicación puede inspeccionar la evidencia recuperada y usarla para responder una pregunta o continuar una tarea del agente.
+Tu agente guarda en Cognee lo que aprende; Cognee lo procesa, lo destila y le devuelve lo que necesita a continuación.
 
-<p align="center">
-  <img src="assets/recall.svg" alt="Recall recupera un hecho de un documento, un símbolo de código y una regla de lanzamiento aprendida para la siguiente tarea del agente" width="100%">
-</p>
+1. **Almacenar.** `remember` acepta documentos, conversaciones, código y registros de bases de datos, y todo lo que un agente capta mientras trabaja. Con un `session_id`, la escritura va primero a la memoria de sesión rápida.
+2. **Procesar.** La ingesta convierte el texto en entidades, relaciones y fragmentos buscables, y el código en un grafo de símbolos y dependencias, en una memoria permanente por conjunto de datos.
+3. **Destilar.** Al terminar una sesión, `improve` lee lo que ocurrió en ella —preguntas, respuestas y correcciones— y escribe las lecciones en la memoria permanente, de modo que la siguiente sesión parte de lo aprendido en la anterior.
+4. **Comprender.** `recall` elige una estrategia de recuperación para la pregunta, extrae el contexto de grafo, vectorial o de código relevante y lo devuelve, o una respuesta generada, al agente.
+
+Los plugins de Claude Code y Codex ejecutan este bucle por ti: cada turno entra en la memoria de sesión, de ahí se destilan lecciones, y vuelven al inicio de la siguiente sesión y en los prompts con los que coinciden.
 
 | Operación | Qué hace | Saber más |
 | --- | --- | --- |
@@ -230,14 +233,6 @@ Sigue la guía de configuración de [Claude Code](https://github.com/topoteretes
 
 Explora el [repositorio de integraciones](https://github.com/topoteretes/cognee-integrations) para ver frameworks de agentes, plugins y conectores de origen. Cada guía describe su configuración y su comportamiento de captura de memoria.
 
-Para inspeccionar una instalación local en la UI:
-
-```bash
-cognee-cli -ui
-```
-
-El lanzador de la UI requiere Node.js/npm; su servicio MCP necesita Docker. Consulta la [configuración local de la UI](https://docs.cognee.ai/cognee-cli/overview).
-
 ## Explora ejemplos
 
 - Construye un pequeño Company Brain a partir de texto, código y lecciones de sesiones: [examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py](examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py).
@@ -273,7 +268,7 @@ docker compose --profile ui --profile mcp up
 
 Los puertos por defecto son API **8000**, UI **3000** y MCP **8001**. Para un despliegue más allá de una demo local, configura la autenticación, el almacenamiento persistente y los backends compatibles usando la [guía de permisos](https://docs.cognee.ai/setup-configuration/permissions) y las [plantillas de despliegue](distributed/deploy/README.md). [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) ofrece la opción gestionada.
 
-La imagen `cognee/cognee` incluye el runtime de GLiNER integrado, por lo que la ingesta y la recuperación de texto funcionan en Docker sin una clave de LLM; los modelos locales de extracción y embedding se descargan en el primer uso. Define `LLM_API_KEY` (como se indicó arriba) cuando quieras respuestas generadas.
+La imagen `cognee/cognee` incluye el runtime de GLiNER, así que la [alternativa local gratuita](#free-alternative-run-without-an-api-key) también funciona en Docker: deja `LLM_API_KEY` sin definir y los modelos locales de extracción y embeddings se descargan en el primer uso.
 
 ## Ejecuta toda la capa de memoria en Postgres
 
@@ -294,16 +289,16 @@ La [evaluación BEAM](cognee/eval_framework/beam/REPORT.md) mide la memoria conv
 
 Los dos ajustes usan conversaciones, modelos de ingesta y procedimientos de selección de recuperación diferentes. Lee la [metodología, modelos, limitaciones e instrucciones de reproducción](cognee/eval_framework/beam/REPORT.md) antes de comparar estas puntuaciones con otros sistemas. El informe también documenta la brecha de reproducción restante para la ingesta distribuida de 10M.
 
-Para la investigación detrás de la interfaz grafo/LLM de Cognee, consulta [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) (Markovic et al., 2025).
+Para la investigación detrás de la recuperación de Cognee, consulta [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410) (Santi et al., 2026), que incorpora la estructura del grafo a los embeddings en modo offline para que la búsqueda vectorial recupere evidencia vinculada por entidades intermedias sin tocar el grafo en tiempo de consulta, y [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) (Markovic et al., 2025) sobre la interfaz grafo/LLM.
 
 ## Últimas noticias
 
 [![Watch Demo](https://img.youtube.com/vi/8hmqS2Y5RVQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=8hmqS2Y5RVQ&t=13s)
 
-- **[v1.6.1 — Sincronización con Google y visualización](https://github.com/topoteretes/cognee/releases/tag/v1.6.1)** (24 de septiembre de 2026): conectores OAuth de Google Drive y Gmail incluidos en el SDK, `/visualize/json` transmitido en fragmentos para grafos grandes, y el instalador de GLiNER movido fuera del bucle de eventos con torch para CPU instalado en el primer uso.
-- El `external_metadata` del documento se estampa en cada fragmento y se muestra en la recuperación híbrida. **Cambio importante:** `dlt` ahora es una dependencia central; asegúrate de que esté instalado si gestionas las dependencias manualmente.
-- **[v1.6.0 — Flujos de trabajo sin claves y fiabilidad de la pipeline](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)** (18 de septiembre de 2026): construye y busca memoria de texto con modelos locales y sin clave de LLM en la nube; las etapas de mejora dependientes del LLM se omiten cuando no hay ningún LLM configurado, y la recuperación de la pipeline conserva los documentos completados tras los fallos.
-
+- **[v1.6.12 — Backends de almacenamiento y fiabilidad de integraciones](https://github.com/topoteretes/cognee/releases/tag/v1.6.12)** (4 de diciembre de 2026): backend de Azure Blob Storage, migraciones de grafo en Postgres más seguras, conectores de Slack y Asana más fiables. **Cambio incompatible:** las bases de datos alojadas en un almacén de objetos se limitan a LanceDB y bases de datos de servidor.
+- **[v1.6.11 — Mejoras de recuperación y conectores](https://github.com/topoteretes/cognee/releases/tag/v1.6.11)** (26 de noviembre de 2026): conector Granola, recuperación BROAD fuera del bucle de eventos, embeddings locales por defecto en `pplx-embed-v1-0.6b`, manejo robusto de codificaciones de texto, particionado del pipeline entre procesos de trabajo.
+- **[v1.6.10 — Fiabilidad y observabilidad](https://github.com/topoteretes/cognee/releases/tag/v1.6.10)** (18 de noviembre de 2026): pools de conexión de Postgres acotados por conjunto de datos, captura de llamadas LLM anidadas con metadatos del llamador, validación de chunks más estricta.
+- **[v1.6.0 — Flujos sin clave](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)** (18 de septiembre de 2026): construir y buscar memoria de texto con modelos locales y sin clave de LLM en la nube; las etapas de mejora dependientes del LLM se omiten cuando no hay LLM configurado.
 
 ## Comunidad y soporte
 
@@ -316,7 +311,21 @@ Estamos comprometidos a fomentar una comunidad inclusiva y respetuosa. Lee nuest
 
 ## Investigación y citación
 
-Recientemente publicamos un artículo de investigación sobre la optimización de grafos de conocimiento para el razonamiento de LLM:
+Dos artículos describen la investigación detrás de Cognee. El primero incorpora la estructura del grafo a los embeddings para que la búsqueda vectorial simple encuentre evidencia vinculada por entidades intermedias:
+
+```bibtex
+@misc{santi2026graphfreeretrieval,
+      title={Graph-free Retrieval with Graph-Modified Embeddings},
+      author={Federica Santi and Vasilije Markovic and Daniel Scott and Lazar Obradovic},
+      year={2026},
+      eprint={2610.18410},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2610.18410},
+}
+```
+
+El segundo trata de optimizar grafos de conocimiento para el razonamiento de LLM:
 
 ```bibtex
 @misc{markovic2025optimizinginterfaceknowledgegraphs,

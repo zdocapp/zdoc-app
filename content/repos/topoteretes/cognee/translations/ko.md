@@ -21,7 +21,6 @@
   <a href="https://github.com/topoteretes/cognee-community">커뮤니티 플러그인 및 애드온</a>
   </p>
 
-
   <p>
   <a href="https://GitHub.com/topoteretes/cognee/network/"><img src="https://img.shields.io/github/forks/topoteretes/cognee.svg?style=social&amp;label=Fork&amp;maxAge=2592000" alt="GitHub 포크 수"></a>
   <a href="https://github.com/topoteretes/cognee"><img src="https://img.shields.io/github/stars/topoteretes/cognee.svg?style=social&amp;label=Star&amp;maxAge=2592000" alt="GitHub 스타 수"></a>
@@ -41,8 +40,8 @@
 
   <p>Cognee는 AI 에이전트에 세션 간 지속되는 장기 메모리를 제공하는 무료 오픈소스 AI 메모리 플랫폼입니다. 문서, 코드, 대화를 자체 호스팅 지식 그래프로 변환하여 에이전트가 검색하고 재사용할 수 있게 합니다.</p>
 
-  <p><strong>로컬에서 무료로 실행 — API 키가 필요 없습니다.</strong><br />
-  CPU를 사용하는 무료 소형 모델에 의존합니다.</p>
+  <p><strong>전체 기능을 사용하려면 LLM API 키를 준비하세요.</strong><br />
+  키가 없어도 CPU에서 작은 로컬 모델로 무료로 실행됩니다.</p>
 
   <p align="center">
   🌐 이 README는 다음 언어로도 제공됩니다:<br />
@@ -58,11 +57,14 @@
   </p>
 
 <p align="center">
-  <img src="assets/cognee-demo.gif" alt="Cognee 데모" width="80%" />
+  <img src="assets/cognee-memory-demo.gif" alt="Cognee 플러그인이 동료의 충돌하는 변경과 온톨로지의 Queue 규칙을 드러내고, 이어서 온톨로지 편집기가 플러그인이 제안한 변경을 적용하는 Claude Code 세션" width="100%" />
 </p>
 </div>
 
-📄 연구 논문 읽기: [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478) — Markovic et al., 2025
+**Cognee 뒤의 연구**
+
+- [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410), Santi et al., 2026
+- [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478), Markovic et al., 2025
 
 ## Cognee를 사용해야 할 때
 
@@ -70,32 +72,33 @@
 - **에이전트에 실행 간 메모리를 부여하세요.** 프로젝트 컨텍스트, 과거 결정, 수정 사항, 학습된 규칙을 유지합니다. 유용한 세션 교훈을 다른 세션이 검색할 수 있는 내구성 있는 지식으로 증류합니다. [에이전트 연결하기](#connect-your-agent).
 - **에이전트를 귀하의 도메인에 근거하게 하세요.** 맞춤 데이터 모델과 온톨로지를 사용해 애플리케이션에 필요한 엔티티와 관계를 중심으로 메모리를 구조화합니다. [온톨로지 둘러보기](https://docs.cognee.ai/guides/ontology-support).
 
-## 시작점 선택
-
-| 하고 싶은 일 | 여기서 시작 |
-| --- | --- |
-| LLM 없이 메모리 구축 | [로컬 Python 빠른 시작](#run-locally-without-an-llm) |
-| 모델 다운로드 없이 사전 구축 그래프 탐색 | [번들 데모](#explore-the-bundled-demo) |
-| 로컬 또는 호스팅 LLM으로 답변 생성 | [선택적 LLM 설정](#optional-configure-the-llm) |
-| 기존 에이전트에 메모리 부여 | [플러그인과 MCP](#connect-your-agent) |
-| 내 인프라에서 Cognee 실행 | [배포 옵션](#deploy-cognee) |
-| 관리형 서비스 사용 | [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview) |
-
 ## 빠른 시작
 
-**Python 3.10–3.14**가 필요합니다.
+몇 줄의 코드로 Cognee를 사용해 보세요. **Python 3.10–3.14**가 필요합니다.
 
-**1. Cognee 설치** — **pip**, **uv** 또는 선호하는 Python 패키지 관리자를 사용하세요. `gliner` extra는 LLM 키가 구성되지 않았을 때 사용되는 로컬 추출 모델을 가져옵니다:
+### 1단계: Cognee 설치
+
+**pip**, **uv** 또는 선호하는 Python 패키지 관리자를 사용하세요:
 
 ```bash
-uv pip install "cognee[gliner]"
+uv pip install cognee
 ```
 
-### LLM 없이 로컬에서 실행
+### 2단계: LLM API 키 추가
 
-**2. 메모리를 구축하고 쿼리하세요.** LLM 키가 구성되지 않은 경우 Cognee는 로컬 GLiNER 모델로 그래프를 추출하고 로컬 임베딩 모델로 임베딩하며, 둘 다 첫 사용 시 다운로드됩니다.
+실행하는 디렉터리에 `.env` 파일을 만들고 키를 넣습니다. 기본값은 OpenAI입니다:
 
-이것을 `quickstart.py`로 저장하고 구식 방식을 선호하면 `python quickstart.py`를 실행하거나 LLM에 시키세요:
+```bash
+LLM_API_KEY="your_openai_api_key"
+```
+
+Cognee는 임포트 시 `.env`를 읽으며 작업 디렉터리나 상위 디렉터리에서 찾습니다. 셸에서 `LLM_API_KEY`를 내보내도 됩니다.
+
+어떤 제공자든 사용할 수 있습니다: Anthropic, Gemini, Azure OpenAI, AWS Bedrock, Ollama, OpenRouter 및 기타 OpenAI 호환 엔드포인트. [LLM 제공자](https://docs.cognee.ai/setup-configuration/llm-providers)와 전체 [`.env.template`](https://github.com/topoteretes/cognee/blob/main/.env.template)을 참고하세요.
+
+### 3단계: 파이프라인 실행
+
+Cognee API는 네 가지 작업을 제공합니다 — `remember`, `recall`, `forget`, `improve`:
 
 ```python
 import asyncio
@@ -104,78 +107,78 @@ import cognee
 
 
 async def main():
-    # Extract a knowledge graph and embed the text with local models.
-    await cognee.remember(
-        "Marie Curie was born in Warsaw and worked at the University of Paris.",
-        dataset_name="local_quickstart",
-    )
+    # Store permanently in the knowledge graph (runs add + cognify + improve)
+    await cognee.remember("Cognee turns documents into AI memory.")
 
-    # Retrieve the matching source text; no LLM generates an answer.
-    results = await cognee.recall(
-        "Where was Marie Curie born?",
-        datasets=["local_quickstart"],
-    )
+    # Store in session memory (fast cache, syncs to graph in background)
+    await cognee.remember("User prefers detailed explanations.", session_id="chat_1")
+
+    # Query with auto-routing (picks best search strategy automatically)
+    results = await cognee.recall("What does Cognee do?")
     for result in results:
         print(result)
+
+    # Query session memory first, fall through to graph if needed
+    results = await cognee.recall("What does the user prefer?", session_id="chat_1")
+    for result in results:
+        print(result)
+
+    # Delete when done
+    await cognee.forget(dataset="main_dataset")
 
 
 if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-동일한 워크플로는 CLI에서도 사용할 수 있습니다:
+동일한 워크플로를 CLI에서도 사용할 수 있습니다:
 
 ```bash
-cognee-cli remember "Marie Curie was born in Warsaw." -d local_quickstart
-cognee-cli recall "Where was Marie Curie born?" -d local_quickstart
+cognee-cli remember "Cognee turns documents into AI memory."
+cognee-cli recall "What does Cognee do?"
+cognee-cli forget --all
 ```
 
-텍스트 수집, 검색, 세션 저장은 LLM 없이 작동합니다. LLM에 의존하는 개선 단계는 자동으로 건너뜁니다.
+로컬 UI를 열려면 `cognee-cli -ui`를 실행하세요. UI 런처에는 Node.js/npm이, MCP 서비스에는 Docker가 필요합니다. [로컬 UI 설정](https://docs.cognee.ai/cognee-cli/overview)을 참고하세요.
 
-비전 또는 전사 모델이 필요한 생성 답변과 미디어 처리에는 추가 LLM 구성이 필요합니다.
+### 무료 대안: API 키 없이 실행
 
-번들 GLiNER 추출기는 Cognee 소형 모델 파이프라인의 데모입니다. 정확도가 더 높고 레이블 커버리지가 넓은 프로덕션 준비 버전은 [문의하세요](mailto:social@cognee.ai).
+LLM 키가 없어도 Cognee는 CPU에서 실행되는 작은 모델로 기억을 구축하고 검색합니다. `gliner` extra를 설치하세요:
 
-### 선택 사항: LLM 구성
-
-**3. LLM을 추가**하면 검색된 문단 대신 생성된 답변을 얻을 수 있습니다:
-
-```python
-import os
-
-os.environ["LLM_API_KEY"] = "YOUR_OPENAI_API_KEY"
+```bash
+uv pip install "cognee[gliner]"
 ```
-또는 [템플릿](https://github.com/topoteretes/cognee/blob/main/.env.template)을 사용해 `.env` 파일을 만드세요.
 
-키가 설정되면 Cognee는 언어 모델과 임베딩에 OpenAI를 사용하고, 처리와 생성 답변은 제공업체 호출을 수행합니다. 다른 설정은 [설치](https://docs.cognee.ai/getting-started/installation), [다른 제공업체](https://docs.cognee.ai/setup-configuration/llm-providers), 또는 [로컬 Ollama 모델](https://docs.cognee.ai/guides/local-ollama)을 참조하세요.
+그런 다음 2단계를 건너뛰고 3단계 코드를 그대로 실행하세요. `LLM_API_KEY`가 없으면 동일한 `remember`와 `recall` 호출이 로컬 GLiNER 모델로 그래프를 추출하고 로컬 임베딩 모델로 임베딩합니다(둘 다 첫 사용 시 다운로드). 눈에 띄는 차이는 `recall`이 생성된 답변 대신 일치하는 구절을 반환한다는 점입니다.
 
+키 없이 얻는 것: 텍스트 수집, 그래프 추출, 일치 구절 검색, 세션 저장. LLM에 의존하는 개선 단계는 자동으로 건너뜁니다. 키가 필요한 것: 생성된 답변과 비전·전사 모델이 필요한 미디어. 언제든 `LLM_API_KEY`를 추가하면 전체 파이프라인으로 전환됩니다.
 
+번들된 GLiNER 추출기는 Cognee 소형 모델 파이프라인의 데모입니다. 더 높은 정확도와 넓은 레이블 범위를 갖춘 프로덕션 버전은 [문의해 주세요](mailto:social@cognee.ai).
 
-### 번들 데모 탐색
+### 번들 데모 살펴보기
 
-추출 또는 임베딩 모델을 다운로드하지 않고 사전 구축 그래프를 탐색하려면:
+모델을 내려받거나 키를 설정하지 않고 미리 구축된 그래프를 보려면:
 
 ```bash
 cognee-cli demo
 ```
 
-이 명령은 기본 `pip install cognee` 패키지에서 작동합니다. 번들 샘플 데이터를 로드하고 API 키 없이 키워드 검색을 실행합니다. 자신의 텍스트에서 그래프를 구축하려면 위의 로컬 빠른 시작을 사용하세요.
-
-
+이 명령은 기본 `pip install cognee` 패키지로 동작합니다. 번들된 샘플 데이터를 불러와 키워드 검색을 실행합니다. 자신의 텍스트로 그래프를 만들려면 위의 빠른 시작을 사용하세요.
 
 ## Cognee 작동 방식
 
-Cognee는 다양한 소스에서 연결된 메모리를 구축합니다. 텍스트는 엔티티, 관계, 검색 가능한 청크가 되고, 코드는 기호와 의존성의 그래프가 됩니다. 세션 증류는 승인된 교훈을 영구 메모리로 정리합니다.
-
 <p align="center">
-  <img src="assets/remember.svg" alt="텍스트, 코드, 세션 지침이 각 수집 경로를 따라 영구적인 Cognee 메모리로 들어가는 모습" width="100%">
+  <img src="assets/how-cognee-works.gif" alt="데이터 소스가 영구 메모리로 수집되고, 에이전트가 그로부터 검색하며, 각 세션의 기억은 세션 종료 시 영구 메모리로 다시 증류됩니다" width="100%">
 </p>
 
-쿼리 시 검색이 관련 그래프, 벡터 또는 코드 컨텍스트를 선택합니다. 애플리케이션은 검색된 증거를 검사하고 이를 사용해 질문에 답하거나 에이전트 작업을 계속할 수 있습니다.
+에이전트는 배운 것을 Cognee에 저장하고, Cognee는 이를 처리·증류해 다음에 필요한 것을 돌려줍니다.
 
-<p align="center">
-  <img src="assets/recall.svg" alt="Recall이 에이전트의 다음 작업을 위해 문서 사실, 코드 기호, 학습된 릴리스 규칙을 검색하는 모습" width="100%">
-</p>
+1. **저장.** `remember`는 문서, 대화, 코드, 데이터베이스 레코드와 에이전트가 작업 중 얻은 모든 것을 받습니다. `session_id`를 주면 먼저 빠른 세션 메모리에 기록됩니다.
+2. **처리.** 수집 단계에서 텍스트는 엔티티·관계·검색 가능한 청크로, 코드는 심볼과 의존성 그래프로 바뀌어 데이터셋마다 하나의 영구 메모리에 담깁니다.
+3. **증류.** 세션이 끝나면 `improve`가 그 안에서 일어난 일(질문, 답변, 교정)을 읽고 교훈을 영구 메모리에 기록하여, 다음 세션이 지난 세션에서 배운 것에서 시작하게 합니다.
+4. **이해.** `recall`은 질문에 맞는 검색 전략을 골라 관련 그래프·벡터·코드 컨텍스트를 가져와 그대로 또는 생성된 답변으로 에이전트에 반환합니다.
+
+Claude Code와 Codex 플러그인이 이 루프를 대신 수행합니다. 각 턴이 세션 메모리로 들어가고, 거기서 교훈이 증류되어 다음 세션 시작 시점과 일치하는 프롬프트에 다시 제공됩니다.
 
 | 작업 | 하는 일 | 자세히 보기 |
 | --- | --- | --- |
@@ -230,14 +233,6 @@ codex plugin add cognee@cognee
 
 에이전트 프레임워크, 플러그인, 소스 커넥터는 [통합 저장소](https://github.com/topoteretes/cognee-integrations)를 둘러보세요. 각 가이드는 설정과 메모리 캡처 동작을 설명합니다.
 
-UI에서 로컬 설치를 검사하려면:
-
-```bash
-cognee-cli -ui
-```
-
-UI 런처에는 Node.js/npm이 필요하고, MCP 서비스에는 Docker가 필요합니다. [로컬 UI 설정](https://docs.cognee.ai/cognee-cli/overview)을 참조하세요.
-
 ## 예제 탐색
 
 - 텍스트, 코드, 세션 교훈으로 작은 Company Brain 구축: [examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py](examples/cookbooks/company_brain/docs_code_conversations/company_brain_demo.py).
@@ -273,7 +268,7 @@ docker compose --profile ui --profile mcp up
 
 기본 포트는 API **8000**, UI **3000**, MCP **8001**입니다. 로컬 데모를 넘어서는 배포에서는 [권한 가이드](https://docs.cognee.ai/setup-configuration/permissions)와 [배포 템플릿](distributed/deploy/README.md)을 사용해 인증, 영구 스토리지, 호환 백엔드를 구성하세요. [Cognee Cloud](https://docs.cognee.ai/cognee-cloud/overview)는 관리형 옵션을 제공합니다.
 
-`cognee/cognee` 이미지에는 GLiNER 런타임이 내장되어 있어 Docker에서 LLM 키 없이 텍스트 수집과 검색이 작동합니다. 로컬 추출 및 임베딩 모델은 첫 사용 시 다운로드됩니다. 생성 답변이 필요하면 위와 같이 `LLM_API_KEY`를 설정하세요.
+`cognee/cognee` 이미지에는 GLiNER 런타임이 포함되어 있어 [무료 로컬 대안](#free-alternative-run-without-an-api-key)이 Docker에서도 동작합니다. `LLM_API_KEY`를 설정하지 않으면 로컬 추출·임베딩 모델이 첫 사용 시 다운로드됩니다.
 
 ## 전체 메모리 레이어를 Postgres에서 실행
 
@@ -294,16 +289,16 @@ docker compose --profile ui --profile mcp up
 
 두 설정은 서로 다른 대화, 수집 모델, 검색 선택 절차를 사용합니다. 이 점수를 다른 시스템과 비교하기 전에 [방법론, 모델, 한계, 재현 지침](cognee/eval_framework/beam/REPORT.md)을 읽으세요. 보고서는 분산 10M 수집에 남아 있는 재현 격차도 문서화합니다.
 
-Cognee 그래프/LLM 인터페이스 배후의 연구는 [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478)(Markovic et al., 2025)를 참조하세요.
+Cognee 검색의 연구 배경은 [Graph-free Retrieval with Graph-Modified Embeddings](https://arxiv.org/abs/2610.18410)(Santi 등, 2026)를 참고하세요. 그래프 구조를 오프라인에서 임베딩에 녹여, 쿼리 시점에 그래프를 건드리지 않고도 중간 엔티티를 거쳐 연결된 증거를 벡터 검색으로 찾아냅니다. 그래프/LLM 인터페이스에 대해서는 [Optimizing the Interface Between Knowledge Graphs and LLMs for Complex Reasoning](https://arxiv.org/abs/2505.24478)(Markovic 등, 2025)을 보세요.
 
 ## 최신 소식
 
 [![Watch Demo](https://img.youtube.com/vi/8hmqS2Y5RVQ/maxresdefault.jpg)](https://www.youtube.com/watch?v=8hmqS2Y5RVQ&t=13s)
 
-- **[v1.6.1 — Google 동기화 및 시각화](https://github.com/topoteretes/cognee/releases/tag/v1.6.1)**(2026년 9월 24일): Google Drive 및 Gmail OAuth 커넥터가 SDK에 번들됨, 대형 그래프용 `/visualize/json`이 청크로 스트리밍됨, GLiNER 설치 프로그램이 이벤트 루프에서 이동되었고 첫 사용 시 CPU torch가 설치됨.
-- 문서 `external_metadata`가 모든 청크에 스탬프되고 하이브리드 검색에 표시됩니다. **Breaking:** `dlt`가 이제 핵심 의존성입니다. 의존성을 수동으로 관리하는 경우 설치되어 있는지 확인하세요.
-- **[v1.6.0 — 키 없는 워크플로 및 파이프라인 안정성](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)**(2026년 9월 18일): 클라우드 LLM 키 없이 로컬 모델로 텍스트 메모리를 구축하고 검색; LLM이 구성되지 않은 경우 LLM 의존 개선 단계가 건너뛰어지고, 파이프라인 복구가 충돌 후 완료된 문서를 보존합니다.
-
+- **[v1.6.12 — 스토리지 백엔드 및 통합 안정성](https://github.com/topoteretes/cognee/releases/tag/v1.6.12)**(2026년 12월 4일): Azure Blob Storage 백엔드, 더 안전한 Postgres 그래프 마이그레이션, 더 안정적인 Slack·Asana 커넥터. **호환성 깨짐:** 객체 스토리지에 호스팅된 데이터베이스는 LanceDB와 서버형 데이터베이스로 제한됩니다.
+- **[v1.6.11 — 검색 및 커넥터 개선](https://github.com/topoteretes/cognee/releases/tag/v1.6.11)**(2026년 11월 26일): Granola 커넥터, 이벤트 루프 밖으로 분리된 BROAD 검색, 로컬 임베딩 기본값 `pplx-embed-v1-0.6b`, 견고해진 텍스트 인코딩 처리, 워커 프로세스 간 파이프라인 샤딩.
+- **[v1.6.10 — 안정성과 관측성](https://github.com/topoteretes/cognee/releases/tag/v1.6.10)**(2026년 11월 18일): 데이터셋별 Postgres 연결 풀 상한, 호출자 메타데이터를 포함한 중첩 LLM 호출 기록, 더 엄격한 청크 검증.
+- **[v1.6.0 — 키 없는 워크플로](https://github.com/topoteretes/cognee/releases/tag/v1.6.0)**(2026년 9월 18일): 클라우드 LLM 키 없이 로컬 모델로 텍스트 기억을 구축하고 검색. LLM이 구성되지 않으면 LLM 의존 개선 단계는 자동으로 건너뜁니다.
 
 ## 커뮤니티 및 지원
 
@@ -316,7 +311,21 @@ Cognee 그래프/LLM 인터페이스 배후의 연구는 [Optimizing the Interfa
 
 ## 연구 및 인용
 
-LLM 추론을 위한 지식 그래프 최적화에 관한 연구 논문을 최근 발표했습니다:
+Cognee 뒤의 연구를 다룬 두 편의 논문이 있습니다. 첫 번째는 그래프 구조를 임베딩에 녹여 일반 벡터 검색으로 중간 엔티티를 거친 증거를 찾게 합니다:
+
+```bibtex
+@misc{santi2026graphfreeretrieval,
+      title={Graph-free Retrieval with Graph-Modified Embeddings},
+      author={Federica Santi and Vasilije Markovic and Daniel Scott and Lazar Obradovic},
+      year={2026},
+      eprint={2610.18410},
+      archivePrefix={arXiv},
+      primaryClass={cs.IR},
+      url={https://arxiv.org/abs/2610.18410},
+}
+```
+
+두 번째는 LLM 추론을 위한 지식 그래프 최적화에 관한 것입니다:
 
 ```bibtex
 @misc{markovic2025optimizinginterfaceknowledgegraphs,
