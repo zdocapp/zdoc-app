@@ -417,6 +417,7 @@
 - [PySR](https://github.com/MilesCranmer/PySR) - 高性能符号回归，可从数据中发现可解释的科学方程，采用多种群进化搜索并提供 Python/Julia 后端，广泛用于物理与天文学（Cambridge，NeurIPS 2023）
 - [LLM-SR](https://github.com/deep-symbolic-mathematics/LLM-SR) - 使用 LLM 进行科学方程发现与符号回归，把代码生成与进化搜索结合（ICLR 2025 Oral）
 - [PSRN](https://github.com/x66ccff/PSRN) - 并行符号回归网络，可在 GPU 上评估数百万个表达式并自动复用子树，为 Nature Computational Science 封面文章（MIT，2026）
+- [AutoSim (Sakana AI, arXiv 2026)](https://github.com/SakanaAI/AutoSim) - 从轨迹数据发现物理动力学的程序化回归系统：编程智能体（Claude Code、Codex、Gemini CLI、OpenCode）对照验证测量结果编写、执行并迭代修订完整的模拟器程序——方程、边界条件、数值格式与拟合参数一起处理——并将版本化程序与分数存入本地 SQLite 知识库；在 20 个物理数据集中的 9 个上取得八种对比方法中最低的中位终端预测误差，附带 bubblewrap 沙箱评估器、Web 查看器与 npm CLI（arXiv 2612.11280，130+ stars，Apache 2.0）
 - [pykan](https://github.com/KindXiaoming/pykan) - Kolmogorov-Arnold 网络，把可学习激活函数放在边上而非固定的节点激活，在函数拟合、PDE 求解与科学发现中表现优异，同时可解释性更强，是 MLP 的替代方案（MIT，16.3K+ stars，2024）
 - [JEPA-Anything (Gen-Verse, arXiv 2026)](https://github.com/Gen-Verse/JEPA-Anything) - 基于联合嵌入预测架构（JEPA）的领域无关预测式世界模型框架，通过正交预测分解（OPF）把潜在世界状态组织为互补因子，并为下游读出、干预预测、规划与多步推演复用专门的预测通路；在细胞、分子、物理场、控制环境与临床轨迹之间共享同一预测核心与潜在状态接口，附带可复用核心库、任务设计工具与 HuggingFace 模型集合（377+ stars，Apache 2.0，2026）
 - [Fourier Neural Operator](https://github.com/neuraloperator/neuraloperator) - 在傅里叶空间中学习算子

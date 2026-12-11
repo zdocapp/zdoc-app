@@ -416,6 +416,7 @@
 - [PySR](https://github.com/MilesCranmer/PySR) - 데이터로부터 해석 가능한 과학 방정식을 발견하는 고성능 기호 회귀로, 다중 개체군 진화 탐색과 Python/Julia 백엔드를 제공하며 물리학과 천문학에서 널리 사용됩니다 (Cambridge, NeurIPS 2023)
 - [LLM-SR](https://github.com/deep-symbolic-mathematics/LLM-SR) - LLM을 활용한 과학 방정식 발견과 기호 회귀로, 코드 생성과 진화 탐색을 결합합니다 (ICLR 2025 Oral)
 - [PSRN](https://github.com/x66ccff/PSRN) - GPU에서 수백만 개의 수식을 평가하고 부분 트리를 자동으로 재사용하는 병렬 기호 회귀 네트워크로, Nature Computational Science 표지 논문입니다 (MIT, 2026)
+- [AutoSim (Sakana AI, arXiv 2026)](https://github.com/SakanaAI/AutoSim) - 궤적 데이터로부터 물리 동역학을 발견하는 프로그래밍 회귀 시스템: 코딩 에이전트(Claude Code, Codex, Gemini CLI, OpenCode)가 검증 측정값에 맞춰 완전한 시뮬레이터 프로그램—방정식, 경계 조건, 수치 스킴, 피팅 파라미터를 함께—을 작성·실행·반복 수정하며 버전화된 프로그램과 점수를 로컬 SQLite 지식 베이스에 저장한다. 20개 물리 데이터셋 중 9개에서 비교한 8개 방법 중 가장 낮은 중간값 말단 예측 오차를 달성했으며 bubblewrap 샌드박스 평가기, 웹 뷰어, npm CLI를 제공한다(arXiv 2612.11280, 130+ stars, Apache 2.0)
 - [pykan](https://github.com/KindXiaoming/pykan) - 고정된 노드 활성화 대신 엣지에 학습 가능한 활성화 함수를 두는 Kolmogorov-Arnold 네트워크로, 함수 근사, PDE 해법, 과학적 발견에서 뛰어난 성능을 보이며 MLP의 대안으로서 해석 가능성도 높입니다 (MIT, 16.3K+ stars, 2024)
 - [JEPA-Anything (Gen-Verse, arXiv 2026)](https://github.com/Gen-Verse/JEPA-Anything) - 결합 임베딩 예측 아키텍처(JEPA)를 기반으로 한 도메인 독립적 예측형 세계 모델 프레임워크입니다. 직교 예측 분해(OPF)로 잠재 세계 상태를 상보적 요인으로 정리하고, 하위 판독, 개입 예측, 계획, 다단계 롤아웃을 위해 전용 예측 경로를 재결합합니다. 세포, 분자, 물리장, 제어 환경, 임상 궤적에 걸쳐 하나의 예측 코어와 잠재 상태 인터페이스를 공유하며, 재사용 가능한 코어 라이브러리, 태스크 설계 도구, HuggingFace 모델 컬렉션을 제공합니다 (377+ stars, Apache 2.0, 2026)
 - [Fourier Neural Operator](https://github.com/neuraloperator/neuraloperator) - 푸리에 공간에서의 연산자 학습

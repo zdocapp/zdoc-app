@@ -416,6 +416,7 @@
 - [PySR](https://github.com/MilesCranmer/PySR) - データから解釈可能な科学方程式を発見する高性能な記号回帰で、多母集団進化探索と Python/Julia バックエンドを備え、物理学や天文学で広く使われています（Cambridge、NeurIPS 2023）
 - [LLM-SR](https://github.com/deep-symbolic-mathematics/LLM-SR) - LLM を用いた科学方程式の発見と記号回帰で、コード生成と進化探索を組み合わせています（ICLR 2025 Oral）
 - [PSRN](https://github.com/x66ccff/PSRN) - GPU 上で数百万の式を評価し、部分木を自動的に再利用する並列記号回帰ネットワークです。Nature Computational Science のカバー論文（MIT、2026）
+- [AutoSim (Sakana AI, arXiv 2026)](https://github.com/SakanaAI/AutoSim) - 軌跡データから物理ダイナミクスを発見するプログラム回帰システム：コーディングエージェント（Claude Code、Codex、Gemini CLI、OpenCode）が検証測定に対し、完全なシミュレータプログラム——方程式、境界条件、数値スキーム、フィットパラメータをまとめて——を記述・実行・反復修正し、バージョン管理されたプログラムとスコアをローカル SQLite 知識ベースに保存する。20 の物理データセットのうち 9 つで、比較 8 手法中最低の中央値末端予測誤差を達成。bubblewrap サンドボックス評価器、Web ビューア、npm CLI を同梱（arXiv 2612.11280、130+ stars、Apache 2.0）
 - [pykan](https://github.com/KindXiaoming/pykan) - ノードの固定活性化ではなくエッジ上の学習可能な活性化関数を用いる Kolmogorov-Arnold ネットワークです。関数近似、PDE 解法、科学的発見で高い性能を発揮し、MLP の代替として解釈性も向上します（MIT、16.3K+ stars、2024）
 - [JEPA-Anything (Gen-Verse, arXiv 2026)](https://github.com/Gen-Verse/JEPA-Anything) - 結合埋め込み予測アーキテクチャ（JEPA）に基づくドメイン非依存の予測型世界モデルフレームワークです。直交予測分解（OPF）によって潜在的な世界状態を相補的な因子に整理し、下流の読み出し、介入予測、計画、多段ロールアウトのために専用の予測経路を再結合します。細胞、分子、物理場、制御環境、臨床軌跡にわたって共通の予測コアと潜在状態インターフェースを共有し、再利用可能なコアライブラリ、タスク設計ツール、HuggingFace モデルコレクションを提供します（377+ stars、Apache 2.0、2026）
 - [Fourier Neural Operator](https://github.com/neuraloperator/neuraloperator) - フーリエ空間でのオペレータ学習
