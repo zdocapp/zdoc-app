@@ -90,6 +90,7 @@ streamlit run travel_agent.py
 *   [🩺 Dependency Doctor](agent_skills/dependency-doctor/) - 의존성 매니페스트에서 표준 라이브러리 고정, 구식 백포트, 버전 미고정 항목, 중복 제약 조건, 철회된 릴리스를 점검합니다
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - Claude Fable 5.1을 어드바이저, GPT-6 Astra를 오케스트레이터, Gemini 3.8 Flash를 워커로 구성한 메타 루프
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 음성으로 늘어놓은 생각을 읽기 쉬운 브리프로 정리하고, 모델의 추측은 분리하며 본인의 입장 변경을 표시합니다
+*   [🧾 Notary](agent_skills/notary/) - 에이전트가 보고하는 모든 숫자에 대해 확인 가능한 영수증을 표시하도록 하여, 오래되거나 날조된 수치가 요약에 포함되지 않게 합니다
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Gemini와 ADK를 사용해 Agent Skills를 자동으로 최적화합니다
 
 ### 🛠️ 독립형 앱 및 도구

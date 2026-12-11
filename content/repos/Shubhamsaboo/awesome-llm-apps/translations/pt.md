@@ -90,6 +90,7 @@ streamlit run travel_agent.py
 *   [🩺 Dependency Doctor](agent_skills/dependency-doctor/) - Analisa um manifesto de dependências em busca de fixações da biblioteca padrão, backports obsoletos, entradas sem versão fixa, restrições duplicadas e versões removidas
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - Meta-loop com Claude Fable 5.1 como consultor, GPT-6 Astra como orquestrador e Gemini 3.8 Flash como executor
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - Transforma um áudio livre de ideias em um resumo objetivo, isolando as suposições do modelo e sinalizando suas mudanças de direção
+*   [🧾 Notary](agent_skills/notary/) - Faz seu agente mostrar um recibo verificável para cada número que ele relata, para que um dado obsoleto ou inventado nunca chegue ao seu resumo
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Otimiza automaticamente Agent Skills usando Gemini e ADK
 
 ### 🛠️ Aplicativos e ferramentas independentes

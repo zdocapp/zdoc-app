@@ -90,6 +90,7 @@ streamlit run travel_agent.py
 *   [🩺 Dependency Doctor](agent_skills/dependency-doctor/) - 检查依赖清单中的标准库锁定、过时 backport、未固定版本项、重复约束及已撤回版本
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - 以 Claude Fable 5.1 为顾问、GPT-6 Astra 为编排器、Gemini 3.8 Flash 为执行器的 Meta Loop
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 将语音碎碎念整理为易于浏览的简报，隔离模型猜测并标记你的观点反转
+*   [🧾 Notary](agent_skills/notary/) - 让 Agent 为它报告的每个数字出示可核验的凭据，避免过时或编造的数据进入你的总结
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - 使用 Gemini 与 ADK 自动优化 Agent Skills
 
 ### 🛠️ 独立应用与工具

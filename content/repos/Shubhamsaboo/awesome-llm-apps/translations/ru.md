@@ -90,6 +90,7 @@ streamlit run travel_agent.py
 *   [🩺 Dependency Doctor](agent_skills/dependency-doctor/) — Проверяет манифест зависимостей на фиксацию модулей стандартной библиотеки, устаревшие бэкпорты, незафиксированные версии, дублирующиеся ограничения и отозванные релизы
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) — Мета-цикл с Claude Fable 5.1 в роли советника, GPT-6 Astra в роли оркестратора и Gemini 3.8 Flash в роли исполнителя
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) — Превращает поток голосовых мыслей в структурированную сводку, отделяя догадки модели и отмечая ваши изменения позиции
+*   [🧾 Notary](agent_skills/notary/) — Заставляет агента показывать проверяемую квитанцию по каждому сообщаемому числу, чтобы устаревшая или выдуманная цифра не попала в вашу сводку
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) — Автоматически оптимизирует Agent Skills с помощью Gemini и ADK
 
 ### 🛠️ Автономные приложения и инструменты
