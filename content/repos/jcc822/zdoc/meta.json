@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "jcc822",
+  "repo": "zdoc",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+    "committed_at": "2026-12-10T14:56:50Z"
+  },
+  "descriptions": {
+    "de": "Synchronisiert mit den Empfehlungen von zdoc.app",
+    "en": "Synced with zdoc.app recommendations",
+    "es": "Sincronizado con las recomendaciones de zdoc.app",
+    "fr": "Synchronisé avec les recommandations de zdoc.app",
+    "ja": "zdoc.app のおすすめと同期",
+    "ko": "zdoc.app 추천과 동기화",
+    "pt": "Sincronizado com as recomendações do zdoc.app",
+    "ru": "Синхронизировано с рекомендациями zdoc.app",
+    "zh": "同步zdoc.app推荐"
+  },
+  "translations": {
+    "en": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    },
+    "de": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    },
+    "es": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    },
+    "fr": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    },
+    "ja": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    },
+    "ko": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    },
+    "pt": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    },
+    "ru": {
+      "source_sha": "a09b7d1c9313b95544aea1e169cc63e07de88bf5",
+      "translated_at": "2026-12-11T01:52:46Z"
+    }
+  }
+}
