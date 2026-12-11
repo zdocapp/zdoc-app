@@ -687,6 +687,7 @@
 - [DeepLabCut](https://github.com/DeepLabCut/DeepLabCut) - 使用深度学习对包括人类在内的所有动物进行用户自定义特征的无标记姿态估计，支撑神经科学与动物行为学中的定量行为分析（Nature Neuroscience 2018，5.6K+ stars）
 - [SLEAP](https://github.com/talmolab/sleap) - 基于深度学习的多动物姿态追踪与行为分类，可跨物种自动量化社会互动与群体行为（Nature Methods 2022，2.2K+ stars）
 - [NeuroAI (Meta FAIR)](https://github.com/facebookresearch/neuroai) - 面向全模态神经-AI 研究的模块化 Python 套件，提供高效数据加载器（NeuralSet）、精选数据集（NeuralFetch）、可扩展训练（NeuralTrain）与统一基准测试（NeuralBench），用于构建和评估神经科学基础模型（Meta FAIR，270+ stars，MIT License，2026）
+- [Universal Brain Model (Meta FAIR, 2026)](https://github.com/facebookresearch/universal-brain) - 面向五种脑记录模态（EEG、MEG、iEEG、fMRI 与 fNIRS）的统一基础模型，基于 11.3 万小时人类大脑活动，通过掩码信号重建与刺激预测（各模态独立输入层）预训练；在 NeuralBench 的 74 项任务、60 个模型中于各类设备均排名第一，并开放 1.6M 至 85M 参数的开源权重编码器（308M 大型版本即将推出）、可 pip 安装的包，以及可在 CPU 上运行的 Colab 解码教程（Meta FAIR，729+ stars，MIT 代码 / CC BY-NC 4.0 权重）
 - [CEBRA (Nature 2023)](https://github.com/AdaptiveMotorControlLab/CEBRA) - 用于行为与神经联合分析的潜在嵌入学习，可跨模态、物种与实验实现神经活动到行为的一致且可解释的映射（EPFL & Harvard，1K+ stars）
 - [Kilosort (Nature Methods 2024)](https://github.com/MouseLand/Kilosort) - 面向细胞外电生理的快速尖峰分选与漂移校正，通过在高密度神经探针记录上进行深度学习，实现通用的神经尖峰分选（MouseLand，609+ stars）
 - [SpikeInterface](https://github.com/SpikeInterface/spikeinterface) - 细胞外电生理的统一 Python 框架，为包括 Kilosort 在内的 10 多种基于机器学习的尖峰分选算法提供标准化接口，支持可复现的神经尖峰分选工作流（792+ stars，持续维护）

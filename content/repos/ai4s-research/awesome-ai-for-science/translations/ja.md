@@ -686,6 +686,7 @@
 - [DeepLabCut](https://github.com/DeepLabCut/DeepLabCut) - ヒトを含むあらゆる動物を対象に、ユーザー定義の特徴点を深層学習でマーカーレスに姿勢推定するツールで、神経科学や動物行動学における定量的な行動解析を可能にします（Nature Neuroscience 2018、5.6K+ stars）
 - [SLEAP](https://github.com/talmolab/sleap) - 深層学習による多動物の姿勢追跡と行動分類を行い、種を超えた社会的相互作用や集団行動の自動定量化を可能にします（Nature Methods 2022、2.2K+ stars）
 - [NeuroAI (Meta FAIR)](https://github.com/facebookresearch/neuroai) - あらゆるモダリティに対応する Neuro-AI 研究向けのモジュール式 Python スイートです。効率的なデータローダ（NeuralSet）、キュレーション済みデータセット（NeuralFetch）、スケーラブルな学習（NeuralTrain）、統一ベンチマーク（NeuralBench）を提供し、神経科学の基盤モデルの構築と評価を支援します（Meta FAIR、270+ stars、MIT License、2026）
+- [Universal Brain Model (Meta FAIR, 2026)](https://github.com/facebookresearch/universal-brain) - 5 種類の脳記録モダリティ（EEG、MEG、iEEG、fMRI、fNIRS）に対応する統合基盤モデル。11.3 万時間のヒト脳活動をマスク信号再構成と刺激予測（モダリティ別の入力層）で事前学習し、NeuralBench の 74 タスク・60 モデルで全デバイス首位を獲得。1.6M〜85M パラメータのオープンウェイト・エンコーダ（308M の大規模版は近日公開）、pip で導入できるパッケージ、CPU で実行可能な Colab デコーディングチュートリアルを公開（Meta FAIR、729+ スター、MIT コード / CC BY-NC 4.0 ウェイト）
 - [CEBRA (Nature 2023)](https://github.com/AdaptiveMotorControlLab/CEBRA) - 行動と神経活動の同時解析のための学習可能な潜在埋め込みです。モダリティ、種、実験を超えて、神経活動から行動への一貫した解釈可能な対応付けを可能にします（EPFL & Harvard、1K+ stars）
 - [Kilosort (Nature Methods 2024)](https://github.com/MouseLand/Kilosort) - 細胞外電気生理向けの、ドリフト補正を備えた高速スパイクソーティングです。高密度神経プローブ記録に対する深層学習により、汎用的な神経スパイクソーティングを可能にします（MouseLand、609+ stars）
 - [SpikeInterface](https://github.com/SpikeInterface/spikeinterface) - 細胞外電気生理のための統一 Python フレームワークです。Kilosort を含む 10 以上の機械学習ベースのスパイクソーティングアルゴリズムへの標準化されたインターフェースを提供し、再現可能なワークフローを実現します（792+ stars、活発に維持）
