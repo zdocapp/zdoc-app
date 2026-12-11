@@ -20,8 +20,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-    "committed_at": "2026-12-10T09:17:09Z"
+    "sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+    "committed_at": "2026-12-11T09:16:20Z"
   },
   "descriptions": {
     "en": "Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, permissions, observability, and orchestration.",
@@ -36,36 +36,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     },
     "es": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     },
     "fr": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     },
     "ja": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     },
     "ko": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     },
     "pt": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     },
     "ru": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     },
     "zh": {
-      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
-      "translated_at": "2026-12-11T02:01:13Z"
+      "source_sha": "9793f652a4b7a2c1544ba6de94d6f9a3eed61e8f",
+      "translated_at": "2026-12-11T14:06:14Z"
     }
   }
 }
