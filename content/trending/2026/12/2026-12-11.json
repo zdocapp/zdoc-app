@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "updated_at": "2026-12-11T01:51:38.664Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "langbot-app",
+      "repo": "LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "descriptions": {
+        "de": "KI-Agenten, die direkt in Ihren Chats arbeiten – mit Workflows, Agenten, Wissensdatenbank-Orchestrierung und Plugin-System. Bots für Discord, Slack, LINE, Telegram, WeChat (WeCom, WeCom-Bot, Official Accounts), Feishu/Lark, DingTalk, QQ und Matrix, integriert mit ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow und Kimi.",
+        "en": "AI agents that work inside your chats, with workflows, agents, knowledge-base orchestration and a plugin system. Bots for Discord, Slack, LINE, Telegram, WeChat (WeCom, WeCom bot, Official Accounts), Feishu/Lark, DingTalk, QQ and Matrix, integrated with ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi and more.",
+        "es": "Agentes de IA que trabajan dentro de tus chats: flujos de trabajo, agentes, orquestación de bases de conocimiento y sistema de plugins. Bots para Discord, Slack, LINE, Telegram, WeChat (WeCom, bot de WeCom, cuentas oficiales), Feishu/Lark, DingTalk, QQ y Matrix, integrados con ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow y Kimi.",
+        "fr": "Des agents IA qui travaillent directement dans vos discussions : workflows, agents, orchestration de bases de connaissances et système de plugins. Bots pour Discord, Slack, LINE, Telegram, WeChat (WeCom, bot WeCom, comptes officiels), Feishu/Lark, DingTalk, QQ et Matrix, intégrés à ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow et Kimi.",
+        "ja": "チャットの中で働く AI エージェント。ワークフロー、エージェント、ナレッジベースのオーケストレーション、プラグインシステムを備え、Discord、Slack、LINE、Telegram、WeChat（WeCom、WeCom ボット、公式アカウント）、Feishu/Lark、DingTalk、QQ、Matrix に対応。ChatGPT、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi などと連携できます。",
+        "ko": "채팅 안에서 일하는 AI 에이전트. 워크플로, 에이전트, 지식베이스 오케스트레이션, 플러그인 시스템을 갖추고 Discord, Slack, LINE, Telegram, WeChat(WeCom, WeCom 봇, 공식 계정), Feishu/Lark, DingTalk, QQ, Matrix를 지원합니다. ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi 등과 연동됩니다.",
+        "pt": "Agentes de IA que trabalham dentro dos seus chats: workflows, agentes, orquestração de bases de conhecimento e sistema de plugins. Bots para Discord, Slack, LINE, Telegram, WeChat (WeCom, bot do WeCom, contas oficiais), Feishu/Lark, DingTalk, QQ e Matrix, integrados com ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow e Kimi.",
+        "ru": "ИИ-агенты, работающие прямо в ваших чатах: workflow, агенты, оркестрация баз знаний и система плагинов. Боты для Discord, Slack, LINE, Telegram, WeChat (WeCom, бот WeCom, официальные аккаунты), Feishu/Lark, DingTalk, QQ и Matrix с интеграцией ChatGPT, DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow и Kimi.",
+        "zh": "在你的聊天里干活的 AI Agent：支持 Workflow、Agent、知识库编排与插件系统，可接入 Discord、Slack、LINE、Telegram、微信（企业微信、企微智能机器人、公众号）、飞书、钉钉、QQ、Matrix 等平台，并集成 ChatGPT、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi 等模型与工具。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 21852,
+      "forks": 2047,
+      "today_stars": 832,
+      "built_by": [
+        {
+          "username": "RockChinQ",
+          "profile_url": "https://github.com/RockChinQ",
+          "avatar": "https://avatars.githubusercontent.com/u/45992437?s=40&v=4"
+        },
+        {
+          "username": "huanghuoguoguo",
+          "profile_url": "https://github.com/huanghuoguoguo",
+          "avatar": "https://avatars.githubusercontent.com/u/60681390?s=40&v=4"
+        },
+        {
+          "username": "multica-agent",
+          "profile_url": "https://github.com/multica-agent",
+          "avatar": "https://avatars.githubusercontent.com/u/280515704?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "dadachann",
+          "profile_url": "https://github.com/dadachann",
+          "avatar": "https://avatars.githubusercontent.com/u/185672915?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "magnitudedev",
+      "repo": "magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "descriptions": {
+        "de": "Open-Source-Inferenz-Engine, die Modelle auf GPU, RAM und SSD verteilt, sodass sie auf alltäglichen Macs und PCs laufen. Funktioniert auf Apple Silicon, NVIDIA, AMD, Intel oder einfach nur auf einer CPU.",
+        "en": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+        "es": "Motor de inferencia de código abierto que distribuye modelos entre GPU, RAM y SSD para que funcionen en Macs y PCs convencionales. Compatible con Apple Silicon, NVIDIA, AMD, Intel o solo CPU.",
+        "fr": "Moteur d'inférence open source qui répartit les modèles sur votre GPU, RAM et SSD pour les exécuter sur des Mac et PC courants. Fonctionne sur Apple Silicon, NVIDIA, AMD, Intel ou simplement sur un CPU.",
+        "ja": "GPU・RAM・SSD にモデルを分散配置し、日常的な Mac や PC で動作させるオープンソース推論エンジン。Apple Silicon、NVIDIA、AMD、Intel、または CPU のみでも動作します。",
+        "ko": "GPU, RAM, SSD에 모델을 분산해 일반 Mac 및 PC에서도 실행할 수 있는 오픈소스 추론 엔진. Apple Silicon, NVIDIA, AMD, Intel 또는 CPU만으로도 동작합니다.",
+        "pt": "Motor de inferência open-source que distribui modelos entre GPU, RAM e SSD para executá-los em Macs e PCs comuns. Funciona em Apple Silicon, NVIDIA, AMD, Intel ou apenas na CPU.",
+        "ru": "Движок инференса с открытым исходным кодом, распределяющий модели между GPU, RAM и SSD для запуска на обычных Mac и ПК. Работает на Apple Silicon, NVIDIA, AMD, Intel или просто на CPU.",
+        "zh": "开源推理引擎，可将模型分布到 GPU、RAM 和 SSD 上运行，让日常 Mac 和 PC 也能流畅使用。支持 Apple Silicon、NVIDIA、AMD、Intel 或纯 CPU。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 16546,
+      "forks": 1393,
+      "today_stars": 1741,
+      "built_by": [
+        {
+          "username": "anerli",
+          "profile_url": "https://github.com/anerli",
+          "avatar": "https://avatars.githubusercontent.com/u/28166244?s=40&v=4"
+        },
+        {
+          "username": "thrgreenwald",
+          "profile_url": "https://github.com/thrgreenwald",
+          "avatar": "https://avatars.githubusercontent.com/u/32600629?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ambikeesshh",
+          "profile_url": "https://github.com/ambikeesshh",
+          "avatar": "https://avatars.githubusercontent.com/u/224122452?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "mksglu",
+      "repo": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "descriptions": {
+        "de": "Kostenloses lokales Plugin, das Tool-Ausgaben aus dem Kontextfenster Ihres Coding-Agents heraushält. Sandbox und SQLite-FTS5-Suche, 99 % weniger Bytes im Kontext. Funktioniert mit Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI und 4 weiteren Agents. Keine Telemetrie.",
+        "en": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+        "es": "Complemento local gratuito que mantiene la salida de herramientas fuera de la ventana de contexto de tu agente de programación. Sandbox y búsqueda SQLite FTS5, 99 % menos bytes en contexto. Compatible con Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI y 4 agentes más. Cero telemetría.",
+        "fr": "Plugin local gratuit qui maintient les sorties d'outils hors de la fenêtre de contexte de votre agent de codage. Sandbox et recherche SQLite FTS5, 99 % d'octets en moins dans le contexte. Compatible avec Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI et 4 autres agents. Zéro télémétrie.",
+        "ja": "ツール出力をコーディングエージェントのコンテキストウィンドウから除外する無料のローカルプラグイン。サンドボックスと SQLite FTS5 検索によりコンテキスト消費を 99% 削減。Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI など計 11 種のエージェントに対応。テレメトリなし。",
+        "ko": "도구 출력을 코딩 에이전트의 컨텍스트 창 밖으로 분리해 주는 무료 로컬 플러그인. 샌드박스와 SQLite FTS5 검색으로 컨텍스트 바이트를 99% 절감합니다. Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI 외 4개 에이전트를 지원하며 텔레메트리가 전혀 없습니다.",
+        "pt": "Plugin local gratuito que mantém a saída de ferramentas fora da janela de contexto do seu agente de programação. Sandbox e busca SQLite FTS5, 99% menos bytes no contexto. Funciona com Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI e mais 4 agentes. Zero telemetria.",
+        "ru": "Бесплатный локальный плагин, который выносит вывод инструментов за пределы контекстного окна вашего coding-агента. Песочница и поиск SQLite FTS5 — на 99% меньше байт в контексте. Работает с Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI и ещё 4 агентами. Без телеметрии.",
+        "zh": "免费本地插件，将工具输出隔离在编程 Agent 的上下文窗口之外。内置沙箱与 SQLite FTS5 搜索，上下文体积减少 99%。支持 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 等 11 款 Agent，零遥测。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 35880,
+      "forks": 2452,
+      "today_stars": 438,
+      "built_by": [
+        {
+          "username": "mksglu",
+          "profile_url": "https://github.com/mksglu",
+          "avatar": "https://avatars.githubusercontent.com/u/6067714?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ipedro",
+          "profile_url": "https://github.com/ipedro",
+          "avatar": "https://avatars.githubusercontent.com/u/380338?s=40&v=4"
+        },
+        {
+          "username": "ousamabenyounes",
+          "profile_url": "https://github.com/ousamabenyounes",
+          "avatar": "https://avatars.githubusercontent.com/u/2910651?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "forcedotcom",
+      "repo": "sf-skills",
+      "url": "https://github.com/forcedotcom/sf-skills",
+      "description": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+      "descriptions": {
+        "de": "Salesforces kuratierte Sammlung von Agent-Skills für den App-Bau. Optimiert für Agentforce Vibes, kompatibel mit allen KI-Tools.",
+        "en": "Salesforce's curated collection of agent skills for building applications. Optimized for Agentforce Vibes, compatible with all AI tools.",
+        "es": "La colección seleccionada de Salesforce de habilidades de agentes para crear aplicaciones. Optimizada para Agentforce Vibes y compatible con todas las herramientas de IA.",
+        "fr": "La collection sélectionnée par Salesforce de compétences d'agents pour créer des applications. Optimisée pour Agentforce Vibes, compatible avec tous les outils d'IA.",
+        "ja": "アプリケーション構築のための Salesforce 厳選エージェントスキル集。Agentforce Vibes に最適化され、あらゆる AI ツールと互換性があります。",
+        "ko": "애플리케이션 구축을 위한 Salesforce의 엄선된 에이전트 스킬 모음. Agentforce Vibes에 최적화되어 있으며 모든 AI 도구와 호환됩니다.",
+        "pt": "A coleção selecionada da Salesforce de habilidades de agentes para criar aplicações. Otimizada para o Agentforce Vibes e compatível com todas as ferramentas de IA.",
+        "ru": "Отобранная Salesforce коллекция навыков агентов для создания приложений. Оптимизирована для Agentforce Vibes и совместима со всеми ИИ-инструментами.",
+        "zh": "Salesforce 官方精选的 Agent 技能集合，用于构建应用。针对 Agentforce Vibes 优化，兼容各类 AI 工具。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 1357,
+      "forks": 456,
+      "today_stars": 6,
+      "built_by": [
+        {
+          "username": "svc-idee-bot",
+          "profile_url": "https://github.com/svc-idee-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/116660077?s=40&v=4"
+        },
+        {
+          "username": "actions-user",
+          "profile_url": "https://github.com/actions-user",
+          "avatar": "https://avatars.githubusercontent.com/u/65916846?s=40&v=4"
+        },
+        {
+          "username": "hsinghbisht-sfdc",
+          "profile_url": "https://github.com/hsinghbisht-sfdc",
+          "avatar": "https://avatars.githubusercontent.com/u/235436070?s=40&v=4"
+        },
+        {
+          "username": "k-j-kim",
+          "profile_url": "https://github.com/k-j-kim",
+          "avatar": "https://avatars.githubusercontent.com/u/17989954?s=40&v=4"
+        },
+        {
+          "username": "gbockus-sf",
+          "profile_url": "https://github.com/gbockus-sf",
+          "avatar": "https://avatars.githubusercontent.com/u/76090802?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "NousResearch",
+      "repo": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "descriptions": {
+        "de": "Der Agent, der mit Ihnen wächst",
+        "en": "The agent that grows with you",
+        "es": "El agente que crece contigo",
+        "fr": "L'agent qui grandit avec vous",
+        "ja": "あなたとともに成長するエージェント",
+        "ko": "당신과 함께 성장하는 에이전트",
+        "pt": "O agente que cresce com você",
+        "ru": "Агент, который растёт вместе с вами",
+        "zh": "与你共同成长的 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 270262,
+      "forks": 61733,
+      "today_stars": 384,
+      "built_by": [
+        {
+          "username": "teknium1",
+          "profile_url": "https://github.com/teknium1",
+          "avatar": "https://avatars.githubusercontent.com/u/127238744?s=40&v=4"
+        },
+        {
+          "username": "kshitijk4poor",
+          "profile_url": "https://github.com/kshitijk4poor",
+          "avatar": "https://avatars.githubusercontent.com/u/82637225?s=40&v=4"
+        },
+        {
+          "username": "OutThisLife",
+          "profile_url": "https://github.com/OutThisLife",
+          "avatar": "https://avatars.githubusercontent.com/u/770929?s=40&v=4"
+        },
+        {
+          "username": "c2h5oh",
+          "profile_url": "https://github.com/c2h5oh",
+          "avatar": "https://avatars.githubusercontent.com/u/446070?s=40&v=4"
+        },
+        {
+          "username": "BearHuddleston",
+          "profile_url": "https://github.com/BearHuddleston",
+          "avatar": "https://avatars.githubusercontent.com/u/196404565?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "hindsightai",
+      "repo": "hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "description": "Hindsight: Agent Memory That Learns",
+      "descriptions": {
+        "de": "Hindsight: Lernfähiger Agentenspeicher",
+        "en": "Hindsight: Agent Memory That Learns",
+        "es": "Hindsight: Memoria de agentes que aprende",
+        "fr": "Hindsight : Une mémoire d'agent qui apprend",
+        "ja": "Hindsight：学習するエージェントメモリ",
+        "ko": "Hindsight: 스스로 학습하는 에이전트 메모리",
+        "pt": "Hindsight: Memória de agentes que aprende",
+        "ru": "Hindsight: обучаемая память для агентов",
+        "zh": "Hindsight：会学习的 Agent 记忆系统"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 69700,
+      "forks": 8443,
+      "today_stars": 2235,
+      "built_by": [
+        {
+          "username": "nicoloboschi",
+          "profile_url": "https://github.com/nicoloboschi",
+          "avatar": "https://avatars.githubusercontent.com/u/23314389?s=40&v=4"
+        },
+        {
+          "username": "benfrank241",
+          "profile_url": "https://github.com/benfrank241",
+          "avatar": "https://avatars.githubusercontent.com/u/62250174?s=40&v=4"
+        },
+        {
+          "username": "cdbartholomew",
+          "profile_url": "https://github.com/cdbartholomew",
+          "avatar": "https://avatars.githubusercontent.com/u/22917476?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "r266-tech",
+          "profile_url": "https://github.com/r266-tech",
+          "avatar": "https://avatars.githubusercontent.com/u/233881301?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "XiaomingX",
+      "repo": "ai-money-maker-handbook",
+      "url": "https://github.com/XiaomingX/ai-money-maker-handbook",
+      "description": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+      "descriptions": {
+        "de": "Der ultimative Leitfaden zum Geldverdienen mit KI-Nebenprojekten: Erfahren Sie, wie Sie KI für lukrative Nebenprojekte nutzen und zusätzliches Einkommen erzielen können.",
+        "en": "ai副业赚钱大集合，教你如何利用ai做一些副业项目，赚取更多额外收益。The Ultimate Guide to Making Money with AI Side Hustles: Learn how to leverage AI for some cool side gigs and rake in some extra cash. Check out the English version for more insights.",
+        "es": "La guía definitiva para ganar dinero con proyectos paralelos de IA: aprende cómo aprovechar la IA para crear proyectos secundarios y generar ingresos adicionales.",
+        "fr": "Le guide ultime pour gagner de l'argent grâce aux activités complémentaires basées sur l'IA : découvrez comment exploiter l'IA pour lancer des projets parallèles et générer des revenus supplémentaires.",
+        "ja": "AI 副業で稼ぐための完全ガイド：AI を活用した副業プロジェクトの始め方と追加収入を得るノウハウを網羅的に解説。",
+        "ko": "AI 부업으로 수익을 창출하는 완벽 가이드: AI를 활용해 다양한 사이드 프로젝트를 시작하고 추가 수입을 얻는 방법을 소개합니다.",
+        "pt": "O guia definitivo para ganhar dinheiro com projetos paralelos de IA: aprenda a usar a IA para criar rendas extras com projetos paralelos.",
+        "ru": "Полное руководство по заработку на сторонних проектах с помощью ИИ: узнайте, как использовать ИИ для подработки и получения дополнительного дохода.",
+        "zh": "AI 副业赚钱大集合，教你如何利用 AI 开展副业项目、赚取更多额外收益。"
+      },
+      "language": "CSS",
+      "language_color": "#663399",
+      "stars": 11049,
+      "forks": 1013,
+      "today_stars": 1184,
+      "built_by": [
+        {
+          "username": "XiaomingX",
+          "profile_url": "https://github.com/XiaomingX",
+          "avatar": "https://avatars.githubusercontent.com/u/5387930?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "zed-industries",
+      "repo": "gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "descriptions": {
+        "de": "Ein GPU-beschleunigtes Open-Source-UI-Framework für Rust, das Immediate- und Retained-Modus kombiniert. 🚀",
+        "en": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+        "es": "Un framework de UI de código abierto acelerado por GPU para Rust que combina los modos inmediato y retenido. 🚀",
+        "fr": "Un framework d'interface graphique open source accéléré par GPU pour Rust, combinant les modes immédiat et retenu. 🚀",
+        "ja": "イミディエイトモードとリテインドモードを組み合わせた、Rust 向け GPU アクセラレーション対応のオープンソース UI フレームワーク。🚀",
+        "ko": "즉시 모드와 유지 모드를 결합한 Rust용 GPU 가속 오픈소스 UI 프레임워크. 🚀",
+        "pt": "Um framework de UI open source acelerado por GPU para Rust que combina os modos imediato e retido. 🚀",
+        "ru": "Открытый UI-фреймворк для Rust с ускорением на GPU, объединяющий immediate- и retained-режимы. 🚀",
+        "zh": "面向 Rust 的 GPU 加速开源 UI 框架，融合立即模式与保留模式。🚀"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 4580,
+      "forks": 149,
+      "today_stars": 948,
+      "built_by": [
+        {
+          "username": "Veykril",
+          "profile_url": "https://github.com/Veykril",
+          "avatar": "https://avatars.githubusercontent.com/u/3757771?s=40&v=4"
+        },
+        {
+          "username": "Anthony-Eid",
+          "profile_url": "https://github.com/Anthony-Eid",
+          "avatar": "https://avatars.githubusercontent.com/u/56899983?s=40&v=4"
+        },
+        {
+          "username": "reflectronic",
+          "profile_url": "https://github.com/reflectronic",
+          "avatar": "https://avatars.githubusercontent.com/u/27514983?s=40&v=4"
+        },
+        {
+          "username": "SomeoneToIgnore",
+          "profile_url": "https://github.com/SomeoneToIgnore",
+          "avatar": "https://avatars.githubusercontent.com/u/2690773?s=40&v=4"
+        },
+        {
+          "username": "ConradIrwin",
+          "profile_url": "https://github.com/ConradIrwin",
+          "avatar": "https://avatars.githubusercontent.com/u/94272?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "koala73",
+      "repo": "worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "descriptions": {
+        "de": "Open-Source-Dashboard für globale Echtzeit-Aufklärung, REST-API und MCP-Server – live Geopolitik, Konflikte, Schifffahrtsengpässe, Märkte und Länderrisiken.",
+        "en": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+        "es": "Panel de inteligencia global en tiempo real de código abierto, API REST y servidor MCP: geopolítica, conflictos, cuellos de botella marítimos, mercados y riesgo país en vivo.",
+        "fr": "Tableau de bord de renseignement mondial en temps réel open source, API REST et serveur MCP : géopolitique, conflits, goulets d'étranglement maritimes, marchés et risque pays en direct.",
+        "ja": "オープンソースのリアルタイム世界情勢ダッシュボード、REST API、MCP サーバー。地政学、紛争、海上チョークポイント、市場、カントリーリスクをリアルタイムに可視化します。",
+        "ko": "오픈소스 실시간 글로벌 정보 대시보드, REST API, MCP 서버로 지정학, 분쟁, 해상 요충지, 시장, 국가 리스크를 실시간으로 보여줍니다.",
+        "pt": "Painel de inteligência global em tempo real de código aberto, API REST e servidor MCP: geopolítica, conflitos, gargalos marítimos, mercados e risco-país ao vivo.",
+        "ru": "Открытая панель глобальной аналитики в реальном времени, REST API и MCP-сервер: геополитика, конфликты, морские узкие места, рынки и страновые риски.",
+        "zh": "开源的实时全球情报看板、REST API 与 MCP 服务器——实时呈现地缘政治、冲突、航运要道、市场与国家风险。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 92312,
+      "forks": 14480,
+      "today_stars": 239,
+      "built_by": [
+        {
+          "username": "koala73",
+          "profile_url": "https://github.com/koala73",
+          "avatar": "https://avatars.githubusercontent.com/u/996596?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "SebastienMelki",
+          "profile_url": "https://github.com/SebastienMelki",
+          "avatar": "https://avatars.githubusercontent.com/u/5787993?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "MiniMax-AI",
+      "repo": "minimax-code",
+      "url": "https://github.com/MiniMax-AI/minimax-code",
+      "description": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+      "descriptions": {
+        "de": "MiniMax Code: Intelligenz unter Kosten- und Aufmerksamkeitsbeschränkungen",
+        "en": "MiniMax Code: Delivering Intelligence Under Cost and Attention Constraints",
+        "es": "MiniMax Code: inteligencia bajo restricciones de coste y atención",
+        "fr": "MiniMax Code : livrer de l'intelligence sous contraintes de coût et d'attention",
+        "ja": "MiniMax Code：コストとアテンションの制約下で知能を提供",
+        "ko": "MiniMax Code: 비용과 어텐션 제약 속에서 지능 제공",
+        "pt": "MiniMax Code: entregando inteligência sob restrições de custo e atenção",
+        "ru": "MiniMax Code: интеллект в условиях ограничений по стоимости и вниманию",
+        "zh": "MiniMax Code：在成本与注意力约束下交付智能"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 3016,
+      "forks": 398,
+      "today_stars": 201,
+      "built_by": [
+        {
+          "username": "hetaoBackend",
+          "profile_url": "https://github.com/hetaoBackend",
+          "avatar": "https://avatars.githubusercontent.com/u/45447813?s=40&v=4"
+        },
+        {
+          "username": "SaladDay",
+          "profile_url": "https://github.com/SaladDay",
+          "avatar": "https://avatars.githubusercontent.com/u/92240037?s=40&v=4"
+        },
+        {
+          "username": "yujiachen-y",
+          "profile_url": "https://github.com/yujiachen-y",
+          "avatar": "https://avatars.githubusercontent.com/u/28509046?s=40&v=4"
+        },
+        {
+          "username": "1anZhang",
+          "profile_url": "https://github.com/1anZhang",
+          "avatar": "https://avatars.githubusercontent.com/u/7406491?s=40&v=4"
+        },
+        {
+          "username": "zephyr-fallow",
+          "profile_url": "https://github.com/zephyr-fallow",
+          "avatar": "https://avatars.githubusercontent.com/u/283546196?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "elastic",
+      "repo": "elasticsearch",
+      "url": "https://github.com/elastic/elasticsearch",
+      "description": "Free and Open Source, Distributed, RESTful Search Engine",
+      "descriptions": {
+        "de": "Kostenlose, quelloffene, verteilte RESTful-Suchmaschine",
+        "en": "Free and Open Source, Distributed, RESTful Search Engine",
+        "es": "Motor de búsqueda RESTful distribuido, gratuito y de código abierto",
+        "fr": "Moteur de recherche RESTful distribué, gratuit et open source",
+        "ja": "無料でオープンソースの分散型 RESTful 検索エンジン",
+        "ko": "무료 오픈소스 분산 RESTful 검색 엔진",
+        "pt": "Mecanismo de busca RESTful distribuído, gratuito e de código aberto",
+        "ru": "Бесплатная распределённая RESTful-поисковая система с открытым исходным кодом",
+        "zh": "免费开源的分布式 RESTful 搜索引擎"
+      },
+      "language": "Java",
+      "language_color": "#b07219",
+      "stars": 79434,
+      "forks": 26221,
+      "today_stars": 238,
+      "built_by": [
+        {
+          "username": "elasticsearchmachine",
+          "profile_url": "https://github.com/elasticsearchmachine",
+          "avatar": "https://avatars.githubusercontent.com/u/58790826?s=40&v=4"
+        },
+        {
+          "username": "kimchy",
+          "profile_url": "https://github.com/kimchy",
+          "avatar": "https://avatars.githubusercontent.com/u/41300?s=40&v=4"
+        },
+        {
+          "username": "martijnvg",
+          "profile_url": "https://github.com/martijnvg",
+          "avatar": "https://avatars.githubusercontent.com/u/580421?s=40&v=4"
+        },
+        {
+          "username": "nik9000",
+          "profile_url": "https://github.com/nik9000",
+          "avatar": "https://avatars.githubusercontent.com/u/215970?s=40&v=4"
+        },
+        {
+          "username": "s1monw",
+          "profile_url": "https://github.com/s1monw",
+          "avatar": "https://avatars.githubusercontent.com/u/973334?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "PurpleDoubleD",
+      "repo": "locally-uncensored",
+      "url": "https://github.com/PurpleDoubleD/locally-uncensored",
+      "description": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+      "descriptions": {
+        "de": "Das All-in-One-Studio für lokale KI auf dem Desktop: Chat, Bild- und Videogenerierung sowie ein Coding-Agent in einer kostenlosen Open-Source-App. Für Windows und Linux. Kein Docker, kein Terminal, keine Cloud erforderlich.",
+        "en": "The all-in-one local AI studio for your desktop: chat, image and video generation and a coding agent in one free, open source app. Windows and Linux. No Docker, no terminal, no cloud required.",
+        "es": "El estudio de IA local todo en uno para tu escritorio: chat, generación de imágenes y videos y un agente de programación en una aplicación gratuita y de código abierto. Para Windows y Linux. Sin Docker, sin terminal y sin nube.",
+        "fr": "Le studio d'IA locale tout-en-un pour votre ordinateur : chat, génération d'images et de vidéos et agent de codage dans une seule application gratuite et open source. Windows et Linux. Sans Docker, sans terminal ni cloud.",
+        "ja": "デスクトップ向けオールインワン・ローカル AI スタジオ。チャット、画像・動画生成、コーディングエージェントを 1 つの無料オープンソースアプリに統合。Windows・Linux 対応、Docker・ターミナル・クラウド不要。",
+        "ko": "데스크톱을 위한 올인원 로컬 AI 스튜디오: 채팅, 이미지·동영상 생성, 코딩 에이전트를 하나의 무료 오픈소스 앱으로 제공합니다. Windows 및 Linux 지원, Docker·터미널·클라우드 불필요.",
+        "pt": "O estúdio de IA local tudo-em-um para desktop: chat, geração de imagens e vídeos e um agente de programação em um único aplicativo gratuito e open source. Windows e Linux. Sem Docker, sem terminal e sem nuvem.",
+        "ru": "Универсальная локальная ИИ-студия для рабочего стола: чат, генерация изображений и видео, а также coding-агент в одном бесплатном приложении с открытым исходным кодом. Windows и Linux. Без Docker, терминала и облака.",
+        "zh": "面向桌面端的一体化本地 AI 工作室：将对话、图像与视频生成及编程 Agent 集于一款免费开源应用。支持 Windows 和 Linux，无需 Docker、终端或云端服务。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 7430,
+      "forks": 1050,
+      "today_stars": 1102,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "PurpleDoubleD",
+          "profile_url": "https://github.com/PurpleDoubleD",
+          "avatar": "https://avatars.githubusercontent.com/u/224399100?s=40&v=4"
+        },
+        {
+          "username": "Kizerfluid",
+          "profile_url": "https://github.com/Kizerfluid",
+          "avatar": "https://avatars.githubusercontent.com/u/311560202?s=40&v=4"
+        },
+        {
+          "username": "dorengstearns",
+          "profile_url": "https://github.com/dorengstearns",
+          "avatar": "https://avatars.githubusercontent.com/u/74570837?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
