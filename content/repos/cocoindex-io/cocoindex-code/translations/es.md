@@ -10,15 +10,13 @@
 
 CocoIndex Code ofrece búsqueda semántica basada en AST para tu base de código, construida sobre el motor de transformación de datos en Rust [CocoIndex](https://github.com/cocoindex-io/cocoindex). Úsalo desde la CLI o conecta Claude, Codex, Cursor y otros agentes de programación mediante un [Skill](#skill-recommended) o [MCP](#mcp-server).
 
-- 70 % de ahorro en tokens.
-- Configuración en 1 minuto con ajustes predeterminados.
-
 <div align="center">
 
 [![Discord](https://img.shields.io/discord/1314801574169673738?logo=discord&color=5B5BD6&logoColor=white)](https://discord.com/invite/zpA9S2DR7s)
 [![GitHub](https://img.shields.io/github/stars/cocoindex-io/cocoindex?color=5B5BD6)](https://github.com/cocoindex-io/cocoindex)
 [![Documentation](https://img.shields.io/badge/Documentation-394e79?logo=readthedocs&logoColor=00B9FF)](https://cocoindex.io/docs/getting_started/quickstart)
 [![License](https://img.shields.io/badge/license-Apache%202.0-5B5BD6?logoColor=white)](https://opensource.org/licenses/Apache-2.0)
+[![cocoindex-code MCP server](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code/badge)](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code)
 <!--[![PyPI - Downloads](https://img.shields.io/pypi/dm/cocoindex)](https://pypistats.org/packages/cocoindex) -->
 [![PyPI Downloads](https://static.pepy.tech/badge/cocoindex/month)](https://pepy.tech/projects/cocoindex)
 [![CI](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml/badge.svg?event=push&color=5B5BD6)](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml)
@@ -90,7 +88,11 @@ Para usuarios de Claude Code, este repositorio también es un [marketplace de pl
 /plugin install cocoindex-code@cocoindex-code
 ```
 
-Incluye el mismo skill `ccc`, con fijación de versiones y `/plugin marketplace update` para actualizar. El repositorio también distribuye `hooks/hooks.json` y `.mcp.json` para Grok (e instalaciones de plugin de Claude Code que cargan esos archivos); los usuarios de Claude que quieran búsqueda solo con skill pueden usar únicamente el skill y añadir MCP manualmente en la sección [Servidor MCP](#mcp-server) de abajo en lugar de usar el `.mcp.json` incluido.
+Esto incluye la misma skill `ccc`, con fijación de versión y `/plugin marketplace update` para actualizar.
+
+Existe una copia del plugin solo con la skill, sin hooks ni servidor MCP, en [`plugins/cocoindex-code/`](plugins/cocoindex-code/) para el directorio de plugins de Claude: la misma skill `ccc`, un icono y un README breve, nada más.
+
+El repositorio también incluye `hooks/hooks.json` y `.mcp.json` para Grok (y para las instalaciones del plugin en Claude Code que cargan esos archivos); los usuarios de Claude que solo quieran la búsqueda por skill pueden usar la skill por sí sola y añadir MCP manualmente en la sección [Servidor MCP](#mcp-server) de abajo en lugar de usar el `.mcp.json` incluido.
 
 #### Plugin de Grok
 
@@ -160,6 +162,20 @@ Después reinicia la sesión (`/reload-plugins` no recarga extensiones). Requier
 OMP **no** ejecuta hooks de comandos `hooks/hooks.json` de Claude. La extensión TypeScript es el equivalente en OMP al par SessionStart + PostToolUse de Claude/Grok.
 
 Solo skill (sin MCP, sin autoindexación): instala el skill mediante `npx skills add cocoindex-io/cocoindex-code`, o ejecuta `ccc search` / `ccc index` desde la shell.
+
+#### Extensión de Gemini CLI
+
+[Gemini CLI](https://github.com/google-gemini/gemini-cli) instala el repositorio como extensión (`gemini-extension.json`): el servidor `ccc mcp`, además de `GEMINI.md`, las instrucciones de la skill `ccc` como archivo de contexto de la extensión.
+
+```bash
+gemini extensions install https://github.com/cocoindex-io/cocoindex-code
+```
+
+Requiere `ccc` en el `PATH` (`uv tool install --upgrade 'cocoindex-code[full]'`). Actualiza con `gemini extensions update cocoindex-code`.
+
+#### Manifiestos de Agent Plugins
+
+La raíz del repositorio también incluye `plugin.json` y `mcp.json` en el formato [Agent Plugins](https://agent-plugins.org/), para Codex y otros clientes que leen ese estándar: la skill `ccc` en `skills/` y el mismo servidor `ccc mcp` que la línea de Codex en la sección [Servidor MCP](#mcp-server) registra a mano.
 
 ### Servidor MCP
 

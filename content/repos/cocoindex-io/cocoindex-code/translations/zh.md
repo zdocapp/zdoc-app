@@ -10,15 +10,13 @@
 
 CocoIndex Code 为你的代码库提供基于 AST 的语义搜索，构建于 [CocoIndex](https://github.com/cocoindex-io/cocoindex) Rust 数据转换引擎之上。可通过 CLI 直接使用，或通过 [Skill](#skill-recommended) 或 [MCP](#mcp-server) 接入 Claude、Codex、Cursor 等编程智能体。
 
-- 节省 70% Token。
-- 默认配置 1 分钟完成部署。
-
 <div align="center">
 
 [![Discord](https://img.shields.io/discord/1314801574169673738?logo=discord&color=5B5BD6&logoColor=white)](https://discord.com/invite/zpA9S2DR7s)
 [![GitHub](https://img.shields.io/github/stars/cocoindex-io/cocoindex?color=5B5BD6)](https://github.com/cocoindex-io/cocoindex)
 [![Documentation](https://img.shields.io/badge/Documentation-394e79?logo=readthedocs&logoColor=00B9FF)](https://cocoindex.io/docs/getting_started/quickstart)
 [![License](https://img.shields.io/badge/license-Apache%202.0-5B5BD6?logoColor=white)](https://opensource.org/licenses/Apache-2.0)
+[![cocoindex-code MCP server](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code/badge)](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code)
 <!--[![PyPI - Downloads](https://img.shields.io/pypi/dm/cocoindex)](https://pypistats.org/packages/cocoindex) -->
 [![PyPI Downloads](https://static.pepy.tech/badge/cocoindex/month)](https://pepy.tech/projects/cocoindex)
 [![CI](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml/badge.svg?event=push&color=5B5BD6)](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml)
@@ -90,7 +88,11 @@ npx skills add cocoindex-io/cocoindex-code
 /plugin install cocoindex-code@cocoindex-code
 ```
 
-其中包含相同的 `ccc` Skill，支持版本锁定以及通过 `/plugin marketplace update` 更新。本仓库还为 Grok（以及会加载这些文件的 Claude Code 插件安装）提供了 `hooks/hooks.json` 和 `.mcp.json`；若 Claude 用户只想仅用 Skill 搜索，可以只依赖 Skill，并在下方 [MCP 服务器](#mcp-server) 部分手动添加 MCP，而无需使用内置的 `.mcp.json`。
+其中包含相同的 `ccc` Skill，支持版本锁定以及通过 `/plugin marketplace update` 更新。
+
+另有一份仅含 Skill 的插件副本位于 [`plugins/cocoindex-code/`](plugins/cocoindex-code/)，不含钩子也不含 MCP 服务器，供 Claude 插件目录使用：包含相同的 `ccc` Skill、一个图标和一份简短 README，别无其他。
+
+本仓库还为 Grok（以及会加载这些文件的 Claude Code 插件安装）提供了 `hooks/hooks.json` 和 `.mcp.json`；若 Claude 用户只想仅用 Skill 搜索，可以只依赖 Skill，并在下方 [MCP 服务器](#mcp-server) 部分手动添加 MCP，而无需使用内置的 `.mcp.json`。
 
 #### Grok 插件
 
@@ -160,6 +162,20 @@ omp plugin install cocoindex-code@cocoindex-code --scope project
 OMP **不会**执行 Claude 的 `hooks/hooks.json` 命令钩子。该 TypeScript 扩展正是 Claude/Grok 中 SessionStart + PostToolUse 组合在 OMP 中的等价实现。
 
 仅使用 Skill（无 MCP、无自动索引）：可通过 `npx skills add cocoindex-io/cocoindex-code` 安装 Skill，或在 Shell 中直接运行 `ccc search` / `ccc index`。
+
+#### Gemini CLI 扩展
+
+[Gemini CLI](https://github.com/google-gemini/gemini-cli) 可将本仓库作为扩展安装（`gemini-extension.json`）：包含 `ccc mcp` 服务器，以及作为扩展上下文文件的 `GEMINI.md`，即 `ccc` Skill 的说明。
+
+```bash
+gemini extensions install https://github.com/cocoindex-io/cocoindex-code
+```
+
+需要 `ccc` 位于 `PATH` 中（`uv tool install --upgrade 'cocoindex-code[full]'`）。更新命令：`gemini extensions update cocoindex-code`。
+
+#### Agent Plugins 清单
+
+仓库根目录还提供符合 [Agent Plugins](https://agent-plugins.org/) 格式的 `plugin.json` 与 `mcp.json`，供 Codex 及其他遵循该标准的客户端使用：`skills/` 下的 `ccc` Skill，以及 [MCP 服务器](#mcp-server) 一节中 Codex 那一行手动注册的同一个 `ccc mcp` 服务器。
 
 ### MCP 服务器
 

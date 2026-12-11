@@ -10,15 +10,13 @@
 
 O CocoIndex Code oferece busca semântica baseada em AST para sua base de código, construída sobre o motor de transformação de dados em Rust [CocoIndex](https://github.com/cocoindex-io/cocoindex). Use-o pela CLI ou conecte Claude, Codex, Cursor e outros agentes de codificação por meio de uma [Skill](#skill-recommended) ou [MCP](#mcp-server).
 
-- 70% de economia de tokens.
-- Configuração em 1 min com as definições padrão.
-
 <div align="center">
 
 [![Discord](https://img.shields.io/discord/1314801574169673738?logo=discord&color=5B5BD6&logoColor=white)](https://discord.com/invite/zpA9S2DR7s)
 [![GitHub](https://img.shields.io/github/stars/cocoindex-io/cocoindex?color=5B5BD6)](https://github.com/cocoindex-io/cocoindex)
 [![Documentation](https://img.shields.io/badge/Documentation-394e79?logo=readthedocs&logoColor=00B9FF)](https://cocoindex.io/docs/getting_started/quickstart)
 [![License](https://img.shields.io/badge/license-Apache%202.0-5B5BD6?logoColor=white)](https://opensource.org/licenses/Apache-2.0)
+[![cocoindex-code MCP server](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code/badge)](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code)
 <!--[![PyPI - Downloads](https://img.shields.io/pypi/dm/cocoindex)](https://pypistats.org/packages/cocoindex) -->
 [![PyPI Downloads](https://static.pepy.tech/badge/cocoindex/month)](https://pepy.tech/projects/cocoindex)
 [![CI](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml/badge.svg?event=push&color=5B5BD6)](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml)
@@ -90,7 +88,11 @@ Para usuários do Claude Code, este repositório também é um [marketplace de p
 /plugin install cocoindex-code@cocoindex-code
 ```
 
-Isso empacota a mesma skill `ccc`, com fixação de versão e `/plugin marketplace update` para atualizações. O repositório também envia `hooks/hooks.json` e `.mcp.json` para o Grok (e instalações de plugin do Claude Code que carregam esses arquivos); usuários do Claude que desejam busca apenas por skill podem contar só com a skill e adicionar o MCP manualmente na seção [Servidor MCP](#mcp-server) abaixo em vez de usar o `.mcp.json` incluído.
+Isso inclui a mesma skill `ccc`, com fixação de versão e `/plugin marketplace update` para atualizações.
+
+Há uma cópia do plugin apenas com a skill, sem hooks e sem servidor MCP, em [`plugins/cocoindex-code/`](plugins/cocoindex-code/) para o diretório de plugins do Claude: a mesma skill `ccc`, um ícone e um README curto, nada mais.
+
+O repositório também fornece `hooks/hooks.json` e `.mcp.json` para o Grok (e para instalações do plugin no Claude Code que carregam esses arquivos); usuários do Claude que querem apenas a busca por skill podem usar a skill sozinha e adicionar MCP manualmente na seção [Servidor MCP](#mcp-server) abaixo, em vez de usar o `.mcp.json` incluído.
 
 #### Plugin do Grok
 
@@ -160,6 +162,20 @@ Em seguida, reinicie a sessão (`/reload-plugins` não recarrega extensões). Re
 O OMP **não** executa hooks de comando `hooks/hooks.json` do Claude. A extensão TypeScript é o equivalente no OMP ao par SessionStart + PostToolUse do Claude/Grok.
 
 Apenas skill (sem MCP, sem autoindexação): instale a skill via `npx skills add cocoindex-io/cocoindex-code`, ou execute `ccc search` / `ccc index` pelo shell.
+
+#### Extensão do Gemini CLI
+
+O [Gemini CLI](https://github.com/google-gemini/gemini-cli) instala o repositório como extensão (`gemini-extension.json`): o servidor `ccc mcp`, além de `GEMINI.md`, as instruções da skill `ccc` como arquivo de contexto da extensão.
+
+```bash
+gemini extensions install https://github.com/cocoindex-io/cocoindex-code
+```
+
+Requer `ccc` no `PATH` (`uv tool install --upgrade 'cocoindex-code[full]'`). Atualize com `gemini extensions update cocoindex-code`.
+
+#### Manifestos Agent Plugins
+
+A raiz do repositório também traz `plugin.json` e `mcp.json` no formato [Agent Plugins](https://agent-plugins.org/), para o Codex e outros clientes que leem esse padrão: a skill `ccc` em `skills/` e o mesmo servidor `ccc mcp` que a linha do Codex na seção [Servidor MCP](#mcp-server) registra manualmente.
 
 ### Servidor MCP
 

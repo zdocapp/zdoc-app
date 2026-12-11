@@ -10,15 +10,13 @@
 
 CocoIndex Code обеспечивает семантический поиск по вашей кодовой базе на основе AST, построенный на движке преобразования данных на Rust [CocoIndex](https://github.com/cocoindex-io/cocoindex). Используйте его из CLI или подключайте Claude, Codex, Cursor и других ИИ-агентов программирования через [Skill](#skill-recommended) или [MCP](#mcp-server).
 
-- Экономия 70 % токенов.
-- Настройка за 1 минуту со значениями по умолчанию.
-
 <div align="center">
 
 [![Discord](https://img.shields.io/discord/1314801574169673738?logo=discord&color=5B5BD6&logoColor=white)](https://discord.com/invite/zpA9S2DR7s)
 [![GitHub](https://img.shields.io/github/stars/cocoindex-io/cocoindex?color=5B5BD6)](https://github.com/cocoindex-io/cocoindex)
 [![Documentation](https://img.shields.io/badge/Documentation-394e79?logo=readthedocs&logoColor=00B9FF)](https://cocoindex.io/docs/getting_started/quickstart)
 [![License](https://img.shields.io/badge/license-Apache%202.0-5B5BD6?logoColor=white)](https://opensource.org/licenses/Apache-2.0)
+[![cocoindex-code MCP server](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code/badge)](https://glama.ai/mcp/servers/cocoindex-io/cocoindex-code)
 <!--[![PyPI - Downloads](https://img.shields.io/pypi/dm/cocoindex)](https://pypistats.org/packages/cocoindex) -->
 [![PyPI Downloads](https://static.pepy.tech/badge/cocoindex/month)](https://pepy.tech/projects/cocoindex)
 [![CI](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml/badge.svg?event=push&color=5B5BD6)](https://github.com/cocoindex-io/cocoindex/actions/workflows/CI.yml)
@@ -90,7 +88,11 @@ Skill обучает агента выполнять инициализацию,
 /plugin install cocoindex-code@cocoindex-code
 ```
 
-Он включает тот же skill `ccc` с фиксацией версий и обновлением через `/plugin marketplace update`. В репозитории также поставляются `hooks/hooks.json` и `.mcp.json` для Grok (и установок плагина Claude Code, загружающих эти файлы); пользователи Claude, которым нужен поиск только через skill, могут полагаться только на skill и добавить MCP вручную в разделе [MCP-сервер](#mcp-server) ниже вместо использования встроенного `.mcp.json`.
+Этот вариант включает тот же навык `ccc`, с фиксацией версии и обновлением через `/plugin marketplace update`.
+
+Копия плагина только с навыком, без хуков и MCP-сервера, находится в [`plugins/cocoindex-code/`](plugins/cocoindex-code/) для каталога плагинов Claude: тот же навык `ccc`, иконка и короткий README, больше ничего.
+
+Репозиторий также содержит `hooks/hooks.json` и `.mcp.json` для Grok (и установок плагина в Claude Code, которые загружают эти файлы); пользователи Claude, которым нужен только поиск через навык, могут обойтись навыком и добавить MCP вручную в разделе [MCP-сервер](#mcp-server) ниже вместо встроенного `.mcp.json`.
 
 #### Плагин Grok
 
@@ -160,6 +162,20 @@ omp plugin install cocoindex-code@cocoindex-code --scope project
 OMP **не** выполняет командные хуки `hooks/hooks.json` от Claude. TypeScript-расширение является эквивалентом пары SessionStart + PostToolUse из Claude/Grok в OMP.
 
 Только skill (без MCP, без автоиндексации): установите skill через `npx skills add cocoindex-io/cocoindex-code` или запускайте `ccc search` / `ccc index` из оболочки.
+
+#### Расширение Gemini CLI
+
+[Gemini CLI](https://github.com/google-gemini/gemini-cli) устанавливает репозиторий как расширение (`gemini-extension.json`): сервер `ccc mcp` плюс `GEMINI.md` — инструкции навыка `ccc` в качестве контекстного файла расширения.
+
+```bash
+gemini extensions install https://github.com/cocoindex-io/cocoindex-code
+```
+
+Требуется `ccc` в `PATH` (`uv tool install --upgrade 'cocoindex-code[full]'`). Обновление: `gemini extensions update cocoindex-code`.
+
+#### Манифесты Agent Plugins
+
+В корне репозитория также есть `plugin.json` и `mcp.json` в формате [Agent Plugins](https://agent-plugins.org/) для Codex и других клиентов, читающих этот стандарт: навык `ccc` в `skills/` и тот же сервер `ccc mcp`, который строка Codex в разделе [MCP-сервер](#mcp-server) регистрирует вручную.
 
 ### MCP-сервер
 

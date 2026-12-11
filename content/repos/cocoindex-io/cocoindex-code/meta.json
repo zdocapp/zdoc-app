@@ -3,11 +3,12 @@
   "owner": "cocoindex-io",
   "repo": "cocoindex-code",
   "default_branch": "main",
-  "stargazers_count": 3002,
+  "stargazers_count": 3009,
   "topics": [
     "agents",
     "ast",
     "claude-code",
+    "claude-code-plugin",
     "cocoindex",
     "code-search",
     "codex",
@@ -15,8 +16,11 @@
     "context-engineering",
     "context-window",
     "context-window-optimization",
+    "gemini-cli",
+    "gemini-cli-extension",
     "indexing",
     "mcp",
+    "mcp-server",
     "open-code",
     "python",
     "rust",
@@ -27,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "da66b689c513b1795efa759501be45142d56b6c8",
-    "committed_at": "2026-11-24T07:20:44Z"
+    "sha": "73387078829beb647a4a6f08c4631549ba130570",
+    "committed_at": "2026-12-10T23:13:10Z"
   },
   "descriptions": {
     "de": "Eine extrem leichtgewichtige, eingebettete Codesuch-Engine-CLI (AST-basiert), die einfach funktioniert – verbessert Geschwindigkeit und Effizienz für Coding-Agenten 🌟 Gib einen Stern, wenn sie dir gefällt!",
@@ -43,36 +47,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     },
     "es": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     },
     "fr": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     },
     "ja": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     },
     "ko": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     },
     "pt": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     },
     "ru": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     },
     "zh": {
-      "source_sha": "da66b689c513b1795efa759501be45142d56b6c8",
-      "translated_at": "2026-11-30T06:28:00Z"
+      "source_sha": "73387078829beb647a4a6f08c4631549ba130570",
+      "translated_at": "2026-12-11T01:56:14Z"
     }
   }
 }
