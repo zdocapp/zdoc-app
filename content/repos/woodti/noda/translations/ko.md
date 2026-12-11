@@ -9,6 +9,12 @@
 *Excalidraw의 손그림 감성 × Draw.io의 정밀한 아키텍처 × 로컬 우선(Local-First) × AI 네이티브*
 
 <p>
+  <a href="https://woodui.com/noda/">
+    <img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="공식 웹사이트" />
+  </a>
+  <a href="https://woodui.com/noda/docs/">
+    <img src="https://img.shields.io/badge/Docs-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-0EA5E9?style=flat-square" alt="사용자 가이드" />
+  </a>
   <a href="https://github.com/woodti/noda/releases/latest">
     <img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="Latest Release" />
   </a>
@@ -24,11 +30,12 @@
 </p>
 
 <p>
-  <a href="#双风格与主题工作室">시각 효과</a> ·
-  <a href="#丝滑创作思维导图表格与排版">작업 경험</a> ·
-  <a href="#ai-原生画廊与毫秒级拼音搜索">AI & 검색</a> ·
+  <a href="https://woodui.com/noda/"><b>공식 사이트</b></a> ·
+  <a href="https://woodui.com/noda/docs/"><b>사용자 가이드</b></a> ·
+  <a href="https://woodui.com/noda/download/"><b>직접 다운로드</b></a> ·
+  <a href="#双风格与主题工作室">비주얼</a> ·
   <a href="#为什么选择诺达画板">비교</a> ·
-  <a href="#安装与使用">다운로드</a> ·
+  <a href="#安装与使用">설치</a> ·
   <a href="#常用快捷键">단축키</a>
 </p>
 
@@ -50,7 +57,10 @@
 
 ---
 
-> **무거운 웹 래퍼(Web Wrapper)는 이제 그만.** Noda는 **Swift + SwiftUI + AppKit**만으로 완전 네이티브로 구현되어 macOS 26 Liquid Glass 디자인 언어를 따릅니다. Electron 제로, 즉각 실행, 120Hz의 부드러운 확대/축소를 경험하세요. 모든 보드는 내 Mac 디스크에 오픈 파일로 저장되며 영구적으로 무료 및 오픈소스입니다.
+> **Excalidraw의 손그림 화이트보드 + Draw.io의 아키텍처 정밀도에 네이티브 마인드맵, Markdown 표, AI Skills를 더했습니다.**
+> Noda는 **Swift + SwiftUI + AppKit** 기반으로 서드파티 의존성 없이 완전 네이티브로 구현되었으며 macOS 26 Liquid Glass 디자인 언어를 따릅니다. 설치 파일은 약 **3.5 MB**에 불과하고 Electron 없이 즉시 실행되며 120Hz의 부드러운 확대/축소를 제공합니다. 모든 보드는 사용자의 Mac에 열린 파일로 저장되며 영구 무료 오픈소스입니다.
+>
+> 🌐 **공식 사이트**: [woodui.com/noda](https://woodui.com/noda/) ｜ 📖 **전체 사용자 가이드**: [woodui.com/noda/docs](https://woodui.com/noda/docs/) ｜ ⬇️ **다운로드**: [woodui.com/noda/download](https://woodui.com/noda/download/)
 
 ---
 
@@ -112,7 +122,7 @@
 - **AI & Skills 아키텍처 스튜디오(`⇧⌘A`)**
   - **4가지 모드**: 한 문장으로 **아키텍처 다이어그램**, **마인드맵**, **데이터 표**를 생성하고, 기존 캔버스의 일부를 추가·수정·삭제하는 **정밀 부분 편집**을 지원합니다(모든 변경 사항은 `⌘Z` 한 번으로 실행 취소 가능).
   - **조합 가능한 `SKILL.md` 스킬 체계**: 클라우드 네이티브 아키텍트, AI Agent & RAG 블루프린트, 프로덕트 플로우차트, DB ER 다이어그램, Apple 네이티브 아키텍처, 장애 분석 등 8가지 전문 스킬이 내장되어 있으며, 언제든 Markdown Skill을 새로 만들거나 가져와 팀 표준을 정립할 수 있습니다.
-  - **유연한 모델 연동**: DeepSeek, Apple Intelligence 온디바이스 모델 및 모든 OpenAI 호환 API를 지원합니다.
+  - **유연한 모델 연동**: DeepSeek, Apple Intelligence 온디바이스 모델, 임의의 OpenAI 호환 API(`/v1` 자동 보완), 키가 필요 없는 로컬 **Ollama**를 지원하며 설정에서 원클릭 「연결 테스트」를 제공합니다.
 - **비주얼 갤러리 & 로컬 폴더(`⇧⌘O`)**
   - `~/Documents/Noda/` 아래의 실제 중첩 폴더와 직접 매핑되는 WYSIWYG 실시간 썸네일 갤러리로, 고정, 카테고리 이동, 복제를 지원하며 Finder, Git, iCloud로 자유롭게 백업·관리할 수 있습니다.
 - **밀리초 풀스택 병음 검색(`⌘F`) & 시스템 Spotlight**
@@ -151,7 +161,7 @@ brew install --cask woodti/tap/noda
 
 ### 방법 2: 설치 파일 직접 다운로드
 
-[Releases 페이지](https://github.com/woodti/noda/releases/latest)에서 최신 `Noda-x.y.z-arm64.dmg`(Apple Developer ID 서명 및 공증 완료, 보안 경고 없음)를 다운로드해 실행한 뒤 **诺达画板.app**을 **Applications** 폴더로 드래그하세요.
+[공식 다운로드 페이지](https://woodui.com/noda/download/) 또는 [GitHub Releases](https://github.com/woodti/noda/releases/latest)에서 최신 `Noda-x.y.z-arm64.dmg`(Apple Developer ID로 서명·공증되어 경고 없음)를 내려받아 열고 **Noda.app**(중국어 환경에서는 **诺达画板**으로 표시)을 **Applications**로 끌어다 놓으면 됩니다. Spotlight에서 `noda` 또는 `诺达画板`으로 실행할 수 있고, Finder에서 `.noda` / `.excalidraw` 파일을 바로 열 수도 있습니다.
 
 ### 방법 3: 소스 코드에서 빌드 및 실행
 
@@ -176,7 +186,9 @@ API 키를 설정하지 않아도 모든 캔버스, 마인드맵, 표, 갤러리
    ```bash
    DEEPSEEK_API="sk-your-key"
    ```
-2. 또는 `⌘,`를 눌러 설정 창을 열고 **Apple Intelligence 온디바이스 모델**이나 원하는 **OpenAI 호환 인터페이스**로 전환하세요.
+2. 또는 `⌘,`로 설정을 열어 **Apple Intelligence 온디바이스 모델**, 임의의 **OpenAI 호환 엔드포인트**, 키가 필요 없는 로컬 **Ollama**로 전환하고 「연결 테스트」로 확인할 수 있습니다.
+
+> 더 많은 그림 튜토리얼은 온라인 사용자 가이드에서 확인하세요: [https://woodui.com/noda/docs/](https://woodui.com/noda/docs/)
 
 ---
 
@@ -188,7 +200,7 @@ API 키를 설정하지 않아도 모든 캔버스, 마인드맵, 표, 갤러리
 | 분류 | 단축키 | 기능 |
 | :--- | :--- | :--- |
 | **캔버스 탐색** | `Space + 拖拽` / 두 손가락 스크롤 | 무한 캔버스 이동 |
-| | `⌘0` / `⇧1` | 확대/축소 초기화 / 전체 콘텐츠 맞추기 |
+| | `⌘0` / `⌘1` | 확대/축소 초기화 / 전체 콘텐츠 맞추기 |
 | | `⌘T` | 새 캔버스 페이지 만들기 |
 | **핵심 도구** | `V` / `H` | 선택 도구 / 손바닥 이동 |
 | | `R` / `U` / `O` / `D` / `B` | 사각형 / 둥근 카드 / 타원 / 마름모 / 데이터베이스 |

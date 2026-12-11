@@ -9,6 +9,12 @@
 *Excalidraw の手描き感 × Draw.io の正確なアーキテクチャ精度 × ローカルファースト × AI ネイティブ*
 
 <p>
+  <a href="https://woodui.com/noda/">
+    <img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="公式サイト" />
+  </a>
+  <a href="https://woodui.com/noda/docs/">
+    <img src="https://img.shields.io/badge/Docs-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-0EA5E9?style=flat-square" alt="ユーザーガイド" />
+  </a>
   <a href="https://github.com/woodti/noda/releases/latest">
     <img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="Latest Release" />
   </a>
@@ -24,11 +30,12 @@
 </p>
 
 <p>
+  <a href="https://woodui.com/noda/"><b>公式サイト</b></a> ·
+  <a href="https://woodui.com/noda/docs/"><b>ユーザーガイド</b></a> ·
+  <a href="https://woodui.com/noda/download/"><b>直接ダウンロード</b></a> ·
   <a href="#双风格与主题工作室">ビジュアル</a> ·
-  <a href="#丝滑创作思维导图表格与排版">制作体験</a> ·
-  <a href="#ai-原生画廊与毫秒级拼音搜索">AI & 検索</a> ·
   <a href="#为什么选择诺达画板">比較</a> ·
-  <a href="#安装与使用">ダウンロード</a> ·
+  <a href="#安装与使用">インストール</a> ·
   <a href="#常用快捷键">ショートカット</a>
 </p>
 
@@ -50,7 +57,10 @@
 
 ---
 
-> **重い Web ラッパーはもう不要。** Noda は **Swift + SwiftUI + AppKit** のみでネイティブ構築され、macOS 26 の Liquid Glass デザイン言語に準拠しています。Electron ゼロ、瞬時起動、120Hz の滑らかなズームを実現。すべてのボードは Mac のローカルストレージにオープンな形式で保存され、永続的に無料かつオープンソースです。
+> **Excalidraw の手描きホワイトボード + Draw.io のアーキテクチャ精度に、ネイティブのマインドマップ、Markdown テーブル、AI Skills を加えたもの。**
+> Noda は **Swift + SwiftUI + AppKit** によるサードパーティ依存ゼロの完全ネイティブ実装で、macOS 26 Liquid Glass のデザイン言語に準拠しています。インストーラは約 **3.5 MB** のみ、Electron なし、即起動、120Hz の滑らかなズームを実現。すべてのボードはご自身の Mac にオープンなファイルとして保存され、永久に無料・オープンソースです。
+>
+> 🌐 **公式サイト**：[woodui.com/noda](https://woodui.com/noda/) ｜ 📖 **完全ユーザーガイド**：[woodui.com/noda/docs](https://woodui.com/noda/docs/) ｜ ⬇️ **ダウンロード**：[woodui.com/noda/download](https://woodui.com/noda/download/)
 
 ---
 
@@ -112,7 +122,7 @@
 - **AI & Skills アーキテクチャスタジオ（`⇧⌘A`）**
   - **4 つのモード**: 一文から **アーキテクチャ図**・**マインドマップ**・**データ表** を生成できるほか、既存キャンバスに対する部分的な追加・変更・削除を行う **精密部分編集** に対応（すべての変更は `⌘Z` で 1 ステップ取り消し可能）。
   - **重ね合わせ可能な `SKILL.md` スキル体系**: クラウドネイティブ設計、AI Agent & RAG ブループリント、プロダクトフロー図、DB ER 図、Apple ネイティブ構成、障害切り分けなど 8 種類の専門スキルを内蔵。チーム独自の Markdown Skill も随時作成・インポートできます。
-  - **柔軟なモデル連携**: DeepSeek、Apple Intelligence オンデバイスモデル、任意の OpenAI 互換 API に対応しています。
+  - **柔軟なモデル連携**: DeepSeek、Apple Intelligence オンデバイスモデル、任意の OpenAI 互換 API（`/v1` を自動補完）、キー不要のローカル **Ollama** に対応し、設定画面でワンクリックの「接続テスト」が可能です。
 - **ビジュアルギャラリー＆ローカルフォルダ（`⇧⌘O`）**
   - `~/Documents/Noda/` 配下の実際のネストフォルダをそのまま反映する WYSIWYG リアルタイムサムネイルギャラリー。ピン留め、カテゴリ移動、複製に対応し、Finder・Git・iCloud で自由にバックアップ管理できます。
 - **ミリ秒フルスタック・ピンイン検索（`⌘F`）＆ Spotlight**
@@ -151,7 +161,7 @@ brew install --cask woodti/tap/noda
 
 ### 方法 2：インストーラーを直接ダウンロード
 
-[Releases ページ](https://github.com/woodti/noda/releases/latest) から最新の `Noda-x.y.z-arm64.dmg`（Apple Developer ID 署名・公証済みで警告なし）をダウンロードして開き、**诺达画板.app** を **Applications** にドラッグしてください。
+[公式ダウンロードページ](https://woodui.com/noda/download/) または [GitHub Releases](https://github.com/woodti/noda/releases/latest) から最新の `Noda-x.y.z-arm64.dmg`（Apple Developer ID で署名・公証済み、警告なし）をダウンロードして開き、**Noda.app**（中国語環境では **诺达画板** と表示）を **Applications** にドラッグしてください。Spotlight では `noda` または `诺达画板` で起動でき、Finder から `.noda` / `.excalidraw` ファイルを直接開くこともできます。
 
 ### 方法 3：ソースコードからビルドして実行
 
@@ -176,7 +186,9 @@ API キーを設定しなくても、キャンバス・マインドマップ・�
    ```bash
    DEEPSEEK_API="sk-your-key"
    ```
-2. または `⌘,` で設定を開き、**Apple Intelligence オンデバイスモデル** または任意の **OpenAI 互換エンドポイント** に切り替えます。
+2. または `⌘,` で設定を開き、**Apple Intelligence オンデバイスモデル**、任意の **OpenAI 互換エンドポイント**、キー不要のローカル **Ollama** に切り替え、「接続テスト」で確認できます。
+
+> 図解付きのチュートリアルはオンラインユーザーガイドをご覧ください：[https://woodui.com/noda/docs/](https://woodui.com/noda/docs/)
 
 ---
 
@@ -188,7 +200,7 @@ API キーを設定しなくても、キャンバス・マインドマップ・�
 | 分類 | ショートカット | 機能 |
 | :--- | :--- | :--- |
 | **キャンバス移動** | `Space + 拖拽` / 2 本指スワイプ | 無限キャンバスのパン移動 |
-| | `⌘0` / `⇧1` | ズームリセット / 全体にフィット |
+| | `⌘0` / `⌘1` | ズームリセット / 全体にフィット |
 | | `⌘T` | 新規キャンバスページ作成 |
 | **主要ツール** | `V` / `H` | 選択ツール / 手のひらツール |
 | | `R` / `U` / `O` / `D` / `B` | 四角形 / 角丸カード / 楕円 / ひし形 / データベース |

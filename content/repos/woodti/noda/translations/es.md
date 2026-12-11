@@ -9,6 +9,12 @@
 *La calidez de trazo manual de Excalidraw × La precisión arquitectónica de Draw.io × Local-First × IA nativa*
 
 <p>
+  <a href="https://woodui.com/noda/">
+    <img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="Sitio oficial" />
+  </a>
+  <a href="https://woodui.com/noda/docs/">
+    <img src="https://img.shields.io/badge/Docs-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-0EA5E9?style=flat-square" alt="Guía de usuario" />
+  </a>
   <a href="https://github.com/woodti/noda/releases/latest">
     <img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="Latest Release" />
   </a>
@@ -24,11 +30,12 @@
 </p>
 
 <p>
-  <a href="#双风格与主题工作室">Efectos visuales</a> ·
-  <a href="#丝滑创作思维导图表格与排版">Flujo creativo</a> ·
-  <a href="#ai-原生画廊与毫秒级拼音搜索">IA y búsqueda</a> ·
+  <a href="https://woodui.com/noda/"><b>Sitio oficial</b></a> ·
+  <a href="https://woodui.com/noda/docs/"><b>Guía de usuario</b></a> ·
+  <a href="https://woodui.com/noda/download/"><b>Descarga directa</b></a> ·
+  <a href="#双风格与主题工作室">Aspecto visual</a> ·
   <a href="#为什么选择诺达画板">Comparativa</a> ·
-  <a href="#安装与使用">Descargar</a> ·
+  <a href="#安装与使用">Instalación</a> ·
   <a href="#常用快捷键">Atajos</a>
 </p>
 
@@ -50,7 +57,10 @@
 
 ---
 
-> **Di no a los envoltorios web pesados.** Noda está construido de forma 100 % nativa con **Swift + SwiftUI + AppKit**, siguiendo el lenguaje de diseño Liquid Glass de macOS 26: cero Electron, apertura instantánea y zoom fluido a 120 Hz. Todas las pizarras se guardan como archivos abiertos en el disco de tu propio Mac, gratis y de código abierto para siempre.
+> **La pizarra dibujada a mano de Excalidraw + la precisión de arquitectura de Draw.io, más mapas mentales nativos, tablas Markdown y AI Skills.**
+> Noda está construido de forma totalmente nativa con **Swift + SwiftUI + AppKit**, sin dependencias de terceros, siguiendo el lenguaje de diseño macOS 26 Liquid Glass. El instalador ocupa solo unos **3,5 MB**, sin Electron, con arranque instantáneo y zoom fluido a 120 Hz. Todos los tableros se guardan como archivos abiertos en tu propio Mac, gratis y de código abierto para siempre.
+>
+> 🌐 **Sitio web**: [woodui.com/noda](https://woodui.com/noda/) ｜ 📖 **Manual completo**: [woodui.com/noda/docs](https://woodui.com/noda/docs/) ｜ ⬇️ **Descargas**: [woodui.com/noda/download](https://woodui.com/noda/download/)
 
 ---
 
@@ -112,7 +122,7 @@ De la chispa al diagrama, de unos pocos bocetos a cientos de documentos de arqui
 - **Estudio de arquitectura AI & Skills (`⇧⌘A`)**
   - **Cuatro modos**: Genera **diagramas de arquitectura**, **mapas mentales** y **tablas de datos** con una sola frase, además de **edición parcial de precisión** para añadir, modificar o eliminar elementos en lienzos existentes (cada cambio puede deshacerse en un paso con `⌘Z`).
   - **Sistema apilable `SKILL.md`**: Incluye 8 habilidades integradas (Arquitecto Cloud-Native, AI Agent & RAG Blueprint, Diagrama de flujo de producto, ER de base de datos, Arquitectura nativa de Apple, Resolución de fallos, etc.) y permite crear o importar Markdown Skills en cualquier momento para estandarizar el trabajo del equipo.
-  - **Conexión flexible de modelos**: Compatible con DeepSeek, modelos locales de Apple Intelligence y cualquier API compatible con OpenAI.
+  - **Soporte flexible de modelos**: funciona con DeepSeek, modelos Apple Intelligence en el dispositivo, cualquier API compatible con OpenAI (añade `/v1` automáticamente) y **Ollama** local sin clave, con «Probar conexión» de un clic en Ajustes.
 - **Galería visual y carpetas locales (`⇧⌘O`)**
   - Galería de miniaturas WYSIWYG en tiempo real mapeada directamente a carpetas anidadas reales en `~/Documents/Noda/`, con soporte para fijar, mover de categoría y duplicar; gestiona y respalda libremente con Finder, Git o iCloud.
 - **Búsqueda completa con Pinyin en milisegundos (`⌘F`) y Spotlight**
@@ -151,7 +161,7 @@ brew install --cask woodti/tap/noda
 
 ### Opción 2: Descarga directa del instalador
 
-Ve a la [página de Releases](https://github.com/woodti/noda/releases/latest) para descargar el último `Noda-x.y.z-arm64.dmg` (firmado y notarizado con Apple Developer ID, sin alertas de bloqueo), ábrelo y arrastra **诺达画板.app** a **Applications**.
+Ve a la [página oficial de descargas](https://woodui.com/noda/download/) o a [GitHub Releases](https://github.com/woodti/noda/releases/latest) para descargar el `Noda-x.y.z-arm64.dmg` más reciente (firmado y notarizado con Apple Developer ID, sin avisos de Gatekeeper), ábrelo y arrastra **Noda.app** (se muestra como **诺达画板** en sistemas en chino) a **Applications**; Spotlight lo encuentra con `noda` o `诺达画板`, y el Finder abre los archivos `.noda` / `.excalidraw` directamente.
 
 ### Opción 3: Compilar desde el código fuente
 
@@ -176,7 +186,9 @@ Todas las funciones de lienzo, mapas mentales, tablas, galería y búsqueda func
    ```bash
    DEEPSEEK_API="sk-your-key"
    ```
-2. O pulsa `⌘,` para abrir Ajustes y cambiar al **modelo local Apple Intelligence** o a cualquier **API compatible con OpenAI**.
+2. O bien pulsa `⌘,` para abrir Ajustes y cambiar a **Apple Intelligence en el dispositivo**, cualquier **endpoint compatible con OpenAI** o **Ollama** local sin clave; pulsa «Probar conexión» para verificarlo.
+
+> Para más tutoriales ilustrados, consulta el manual en línea: [https://woodui.com/noda/docs/](https://woodui.com/noda/docs/)
 
 ---
 
@@ -188,7 +200,7 @@ Todas las funciones de lienzo, mapas mentales, tablas, galería y búsqueda func
 | Categoría | Atajo | Acción |
 | :--- | :--- | :--- |
 | **Navegación del lienzo** | `Space + 拖拽` / Deslizamiento con dos dedos | Desplazar el lienzo infinito |
-| | `⌘0` / `⇧1` | Restablecer zoom / Ajustar todo el contenido |
+| | `⌘0` / `⌘1` | Restablecer zoom / Ajustar todo el contenido |
 | | `⌘T` | Crear nueva página de lienzo |
 | **Herramientas principales** | `V` / `H` | Herramienta de selección / Mano para desplazar |
 | | `R` / `U` / `O` / `D` / `B` | Rectángulo / Tarjeta redondeada / Elipse / Rombo / Base de datos |

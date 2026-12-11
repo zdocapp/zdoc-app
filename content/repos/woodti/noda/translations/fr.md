@@ -9,6 +9,12 @@
 *La chaleur du dessin à main levée d'Excalidraw × La précision architecturale de Draw.io × Local-First × IA native*
 
 <p>
+  <a href="https://woodui.com/noda/">
+    <img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="Site officiel" />
+  </a>
+  <a href="https://woodui.com/noda/docs/">
+    <img src="https://img.shields.io/badge/Docs-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-0EA5E9?style=flat-square" alt="Guide d'utilisation" />
+  </a>
   <a href="https://github.com/woodti/noda/releases/latest">
     <img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="Latest Release" />
   </a>
@@ -24,11 +30,12 @@
 </p>
 
 <p>
-  <a href="#双风格与主题工作室">Rendu visuel</a> ·
-  <a href="#丝滑创作思维导图表格与排版">Expérience créative</a> ·
-  <a href="#ai-原生画廊与毫秒级拼音搜索">IA & Recherche</a> ·
-  <a href="#为什么选择诺达画板">Comparatif</a> ·
-  <a href="#安装与使用">Télécharger</a> ·
+  <a href="https://woodui.com/noda/"><b>Site officiel</b></a> ·
+  <a href="https://woodui.com/noda/docs/"><b>Guide d'utilisation</b></a> ·
+  <a href="https://woodui.com/noda/download/"><b>Téléchargement direct</b></a> ·
+  <a href="#双风格与主题工作室">Visuels</a> ·
+  <a href="#为什么选择诺达画板">Comparaison</a> ·
+  <a href="#安装与使用">Installation</a> ·
   <a href="#常用快捷键">Raccourcis</a>
 </p>
 
@@ -50,7 +57,10 @@
 
 ---
 
-> **Fini les wrappers web lourds.** Noda est intégralement conçu en natif avec **Swift + SwiftUI + AppKit**, dans le respect du langage de design Liquid Glass de macOS 26 : zéro Electron, lancement instantané et zoom fluide à 120 Hz. Tous vos tableaux sont enregistrés sous forme de fichiers ouverts sur votre propre disque Mac, gratuits et open source pour toujours.
+> **Le tableau blanc dessiné à la main d'Excalidraw + la précision d'architecture de Draw.io, plus des cartes mentales natives, des tableaux Markdown et des AI Skills.**
+> Noda est entièrement construit en natif avec **Swift + SwiftUI + AppKit**, sans dépendance tierce, selon le langage de design macOS 26 Liquid Glass. L'installeur ne pèse qu'environ **3,5 Mo**, sans Electron, avec un lancement instantané et un zoom fluide à 120 Hz. Tous les tableaux restent sous forme de fichiers ouverts sur votre Mac, gratuit et open source pour toujours.
+>
+> 🌐 **Site web** : [woodui.com/noda](https://woodui.com/noda/) ｜ 📖 **Manuel complet** : [woodui.com/noda/docs](https://woodui.com/noda/docs/) ｜ ⬇️ **Téléchargements** : [woodui.com/noda/download](https://woodui.com/noda/download/)
 
 ---
 
@@ -112,7 +122,7 @@ De l'étincelle au diagramme final, de quelques brouillons à des centaines de d
 - **Studio d'architecture AI & Skills (`⇧⌘A`)**
   - **Quatre modes** : Générez des **diagrammes d'architecture**, **cartes mentales** et **tableaux de données** en une phrase, et effectuez des **retouches partielles de précision** pour ajouter, modifier ou supprimer des éléments sur un canevas existant (chaque modification est annulable d'un seul `⌘Z`).
   - **Système modulaire `SKILL.md`** : 8 compétences intégrées (Architecte Cloud-Native, AI Agent & RAG Blueprint, Flux produit, Modèle ER base de données, Architecture native Apple, Diagnostic d'incidents, etc.) avec possibilité de créer ou importer vos propres Markdown Skills à tout moment.
-  - **Modèles flexibles** : Compatible avec DeepSeek, les modèles locaux Apple Intelligence et toute API compatible OpenAI.
+  - **Prise en charge flexible des modèles** : compatible avec DeepSeek, les modèles Apple Intelligence sur l'appareil, toute API compatible OpenAI (ajout automatique de `/v1`) et **Ollama** local sans clé, avec un « Tester la connexion » en un clic dans les réglages.
 - **Galerie visuelle et dossiers locaux (`⇧⌘O`)**
   - Galerie de miniatures WYSIWYG en temps réel directement reliée aux véritables dossiers imbriqués sous `~/Documents/Noda/`, avec épinglage, classement et duplication — sauvegardez librement via Finder, Git ou iCloud.
 - **Recherche Pinyin plein texte instantanée (`⌘F`) & Spotlight**
@@ -151,7 +161,7 @@ brew install --cask woodti/tap/noda
 
 ### Méthode 2 : Téléchargement direct
 
-Rendez-vous sur la [page Releases](https://github.com/woodti/noda/releases/latest) pour télécharger le dernier `Noda-x.y.z-arm64.dmg` (signé et notarié avec Apple Developer ID, sans alerte de sécurité), ouvrez-le et glissez **诺达画板.app** dans **Applications**.
+Rendez-vous sur la [page de téléchargement officielle](https://woodui.com/noda/download/) ou sur [GitHub Releases](https://github.com/woodti/noda/releases/latest) pour télécharger le dernier `Noda-x.y.z-arm64.dmg` (signé et notarié avec Apple Developer ID, sans avertissement Gatekeeper), ouvrez-le et glissez **Noda.app** (affiché **诺达画板** sur les systèmes en chinois) dans **Applications** ; Spotlight le trouve avec `noda` ou `诺达画板`, et le Finder ouvre directement les fichiers `.noda` / `.excalidraw`.
 
 ### Méthode 3 : Compiler depuis les sources
 
@@ -176,7 +186,9 @@ Toutes les fonctionnalités de canevas, cartes mentales, tableaux, galerie et re
    ```bash
    DEEPSEEK_API="sk-your-key"
    ```
-2. Ou appuyez sur `⌘,` pour ouvrir les Réglages et basculer vers le **modèle local Apple Intelligence** ou toute **API compatible OpenAI**.
+2. Ou appuyez sur `⌘,` pour ouvrir les réglages et passer à **Apple Intelligence sur l'appareil**, à tout **point de terminaison compatible OpenAI** ou à **Ollama** local sans clé ; cliquez sur « Tester la connexion » pour vérifier.
+
+> Pour plus de tutoriels illustrés, consultez le manuel en ligne : [https://woodui.com/noda/docs/](https://woodui.com/noda/docs/)
 
 ---
 
@@ -188,7 +200,7 @@ Toutes les fonctionnalités de canevas, cartes mentales, tableaux, galerie et re
 | Catégorie | Raccourci | Action |
 | :--- | :--- | :--- |
 | **Navigation du canevas** | `Space + 拖拽` / Balayage à deux doigts | Déplacer le canevas infini |
-| | `⌘0` / `⇧1` | Réinitialiser le zoom / Ajuster à tout le contenu |
+| | `⌘0` / `⌘1` | Réinitialiser le zoom / Ajuster à tout le contenu |
 | | `⌘T` | Créer une nouvelle page de canevas |
 | **Outils principaux** | `V` / `H` | Outil de sélection / Main de déplacement |
 | | `R` / `U` / `O` / `D` / `B` | Rectangle / Carte arrondie / Ellipse / Losange / Base de données |

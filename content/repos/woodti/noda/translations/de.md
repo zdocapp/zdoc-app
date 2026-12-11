@@ -9,6 +9,12 @@
 *Das handgezeichnete Gefühl von Excalidraw × Die Architekturpräzision von Draw.io × Local-First × AI-Native*
 
 <p>
+  <a href="https://woodui.com/noda/">
+    <img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="Offizielle Website" />
+  </a>
+  <a href="https://woodui.com/noda/docs/">
+    <img src="https://img.shields.io/badge/Docs-%E4%BD%BF%E7%94%A8%E6%89%8B%E5%86%8C-0EA5E9?style=flat-square" alt="Benutzerhandbuch" />
+  </a>
   <a href="https://github.com/woodti/noda/releases/latest">
     <img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="Latest Release" />
   </a>
@@ -24,11 +30,12 @@
 </p>
 
 <p>
-  <a href="#双风格与主题工作室">Visuelle Effekte</a> ·
-  <a href="#丝滑创作思维导图表格与排版">Kreativ-Erlebnis</a> ·
-  <a href="#ai-原生画廊与毫秒级拼音搜索">KI & Suche</a> ·
+  <a href="https://woodui.com/noda/"><b>Offizielle Website</b></a> ·
+  <a href="https://woodui.com/noda/docs/"><b>Benutzerhandbuch</b></a> ·
+  <a href="https://woodui.com/noda/download/"><b>Direktdownload</b></a> ·
+  <a href="#双风格与主题工作室">Optik</a> ·
   <a href="#为什么选择诺达画板">Vergleich</a> ·
-  <a href="#安装与使用">Herunterladen</a> ·
+  <a href="#安装与使用">Installation</a> ·
   <a href="#常用快捷键">Tastenkürzel</a>
 </p>
 
@@ -50,7 +57,10 @@
 
 ---
 
-> **Schluss mit schwerfälligen Web-Wrappern.** Noda ist vollständig nativ auf Basis von **Swift + SwiftUI + AppKit** entwickelt, folgt der Designsprache macOS 26 Liquid Glass, verzichtet komplett auf Electron, startet sofort und zoomt butterweich mit 120 Hz. Alle Boards werden als offene Dateien lokal auf deiner eigenen Mac-Festplatte gespeichert — dauerhaft kostenlos und Open Source.
+> **Excalidraws handgezeichnetes Whiteboard + Draw.ios Architekturpräzision, dazu native Mindmaps, Markdown-Tabellen und AI Skills.**
+> Noda ist vollständig nativ auf **Swift + SwiftUI + AppKit** ohne Drittanbieter-Abhängigkeiten gebaut und folgt der Designsprache macOS 26 Liquid Glass. Das Installationspaket ist nur etwa **3,5 MB** groß – kein Electron, sofortiger Start, butterweiches 120-Hz-Zoomen. Alle Boards liegen als offene Dateien auf Ihrer eigenen Mac-Festplatte, dauerhaft kostenlos und Open Source.
+>
+> 🌐 **Website**: [woodui.com/noda](https://woodui.com/noda/) ｜ 📖 **Vollständiges Handbuch**: [woodui.com/noda/docs](https://woodui.com/noda/docs/) ｜ ⬇️ **Download-Seite**: [woodui.com/noda/download](https://woodui.com/noda/download/)
 
 ---
 
@@ -112,7 +122,7 @@ Von der ersten Idee bis zum fertigen Diagramm, von wenigen Entwürfen bis zu hun
 - **AI & Skills Architektur-Studio (`⇧⌘A`)**
   - **Vier Modi**: Per Eingabe **Architekturdiagramme**, **Mindmaps** und **Datentabellen** generieren oder bestehende Canvas-Inhalte per **präziser Teilbearbeitung** ergänzen, ändern und löschen (jede Änderung lässt sich mit `⌘Z` in einem Schritt rückgängig machen).
   - **Kombinierbares `SKILL.md`-System**: 8 integrierte Fach-Skills (Cloud-Native-Architekt, AI Agent & RAG Blueprint, Produkt-Flowchart, Datenbank-ER, Apple-Native-Architektur, Fehleranalyse usw.); jederzeit neue Markdown-Skills erstellen oder importieren, um Team-Standards festzuhalten.
-  - **Flexible Modellanbindung**: Unterstützt DeepSeek, lokale Apple-Intelligence-Modelle sowie beliebige OpenAI-kompatible Endpunkte.
+  - **Flexible Modellanbindung**: unterstützt DeepSeek, Apple-Intelligence-Modelle auf dem Gerät, jede OpenAI-kompatible API (ergänzt `/v1` automatisch) sowie schlüsselloses lokales **Ollama**; in den Einstellungen gibt es ein Ein-Klick-„Verbindung testen“.
 - **Visuelle Galerie & lokale Ordner (`⇧⌘O`)**
   - WYSIWYG-Echtzeit-Miniaturgalerie, die direkt auf echte verschachtelte Ordner unter `~/Documents/Noda/` abgebildet wird; unterstützt Anpinnen, Verschieben in Kategorien und Duplizieren — jederzeit frei mit Finder, Git oder iCloud verwalt- und sicherbar.
 - **Millisekunden-Volltextsuche mit Pinyin (`⌘F`) & System-Spotlight**
@@ -151,7 +161,7 @@ brew install --cask woodti/tap/noda
 
 ### Option 2: Direktdownload des Installationspakets
 
-Auf der [Releases-Seite](https://github.com/woodti/noda/releases/latest) die neueste `Noda-x.y.z-arm64.dmg` herunterladen (mit Apple Developer ID signiert und notarisiert, keine Gatekeeper-Warnung), per Doppelklick öffnen und **诺达画板.app** in **Applications** ziehen.
+Laden Sie auf der [offiziellen Download-Seite](https://woodui.com/noda/download/) oder bei [GitHub Releases](https://github.com/woodti/noda/releases/latest) die neueste `Noda-x.y.z-arm64.dmg` herunter (mit Apple Developer ID signiert und notarisiert, keine Gatekeeper-Warnung), öffnen Sie sie und ziehen Sie **Noda.app** (auf chinesischen Systemen als **诺达画板** angezeigt) in **Applications**; Spotlight findet sie über `noda` oder `诺达画板`, und der Finder öffnet `.noda`- / `.excalidraw`-Dateien direkt.
 
 ### Option 3: Aus dem Quellcode kompilieren
 
@@ -176,7 +186,9 @@ Alle Canvas-, Mindmap-, Tabellen-, Galerie- und Suchfunktionen lassen sich kompl
    ```bash
    DEEPSEEK_API="sk-your-key"
    ```
-2. Oder mit `⌘,` die Einstellungen öffnen und auf das **lokale Apple-Intelligence-Modell** bzw. eine beliebige **OpenAI-kompatible Schnittstelle** umschalten.
+2. Oder öffnen Sie mit `⌘,` die Einstellungen und wechseln Sie zu **Apple Intelligence auf dem Gerät**, einem beliebigen **OpenAI-kompatiblen Endpunkt** oder schlüssellosem lokalem **Ollama**; „Verbindung testen“ prüft die Einrichtung.
+
+> Weitere bebilderte Anleitungen finden Sie im Online-Handbuch: [https://woodui.com/noda/docs/](https://woodui.com/noda/docs/)
 
 ---
 
@@ -188,7 +200,7 @@ Alle Canvas-, Mindmap-, Tabellen-, Galerie- und Suchfunktionen lassen sich kompl
 | Kategorie | Tastenkürzel | Funktion |
 | :--- | :--- | :--- |
 | **Canvas-Navigation** | `Space + 拖拽` / Zwei-Finger-Wischen | Unendliche Leinwand verschieben |
-| | `⌘0` / `⇧1` | Zoom zurücksetzen / Alles einpassen |
+| | `⌘0` / `⌘1` | Zoom zurücksetzen / Alles einpassen |
 | | `⌘T` | Neue Canvas-Seite erstellen |
 | **Kernwerkzeuge** | `V` / `H` | Auswahlwerkzeug / Hand-Werkzeug |
 | | `R` / `U` / `O` / `D` / `B` | Rechteck / Abgerundete Karte / Ellipse / Raute / Datenbank |
