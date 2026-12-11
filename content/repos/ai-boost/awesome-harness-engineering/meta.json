@@ -3,7 +3,7 @@
   "owner": "ai-boost",
   "repo": "awesome-harness-engineering",
   "default_branch": "main",
-  "stargazers_count": 5331,
+  "stargazers_count": 5345,
   "topics": [
     "agent-harness",
     "agent-memory",
@@ -20,8 +20,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-    "committed_at": "2026-12-09T09:18:42Z"
+    "sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+    "committed_at": "2026-12-10T09:17:09Z"
   },
   "descriptions": {
     "en": "Awesome list for AI agent harness engineering: tools, patterns, evals, memory, MCP, permissions, observability, and orchestration.",
@@ -36,36 +36,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     },
     "es": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     },
     "fr": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     },
     "ja": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     },
     "ko": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     },
     "pt": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     },
     "ru": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     },
     "zh": {
-      "source_sha": "ba06613f75cf5aa400b6cb61825cd1a8b14d6d9a",
-      "translated_at": "2026-12-10T01:09:22Z"
+      "source_sha": "1093dc642d6d851f765d2d1fa3781cefb139ee3c",
+      "translated_at": "2026-12-11T02:01:13Z"
     }
   }
 }
