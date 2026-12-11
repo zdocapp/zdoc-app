@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "Ludvig-Hedin",
+  "repo": "Weblab",
+  "default_branch": "main",
+  "stargazers_count": 7,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+    "committed_at": "2026-10-05T19:14:52Z"
+  },
+  "descriptions": {
+    "de": "Der Cursor für Designer • Ein quelloffenes AI-First-Design-Tool • Erstelle, style und bearbeite deine React-App visuell mit KI",
+    "en": "The Cursor for Designers • An Open-Source AI-First Design tool • Visually build, style, and edit your React App with AI",
+    "es": "El Cursor para diseñadores • Una herramienta de diseño AI-First de código abierto • Crea, estiliza y edita visualmente tu aplicación React con IA",
+    "fr": "Le Cursor des designers • Un outil de design AI-First open source • Créez, stylisez et modifiez visuellement votre application React avec l'IA",
+    "ja": "デザイナーのための Cursor • オープンソースの AI ファーストなデザインツール • AI で React アプリを視覚的に構築・スタイリング・編集",
+    "ko": "디자이너를 위한 Cursor • 오픈소스 AI-First 디자인 도구 • AI로 React 앱을 시각적으로 구축, 스타일링 및 편집",
+    "pt": "O Cursor para designers • Uma ferramenta de design AI-First open source • Crie, estilize e edite visualmente seu app React com IA",
+    "ru": "Cursor для дизайнеров • Открытый AI-First инструмент дизайна • Визуально создавайте, стилизуйте и редактируйте ваше React-приложение с помощью ИИ",
+    "zh": "设计师的 Cursor • 开源 AI 优先设计工具 • 使用 AI 可视化构建、设计样式并编辑你的 React 应用"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    },
+    "es": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    },
+    "fr": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    },
+    "ja": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    },
+    "ko": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    },
+    "pt": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    },
+    "ru": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    },
+    "zh": {
+      "source_sha": "68fdb225533c1b8bbcc86b38120da36d80abe37f",
+      "translated_at": "2026-12-11T02:37:00Z"
+    }
+  }
+}
