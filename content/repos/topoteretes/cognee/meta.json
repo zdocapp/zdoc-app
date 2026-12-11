@@ -34,15 +34,15 @@
     "committed_at": "2026-12-10T14:59:59Z"
   },
   "descriptions": {
-    "de": "Cognee ist die Open-Source-KI-Speicherplattform für Agenten. Geben Sie Ihren KI-Agenten persistentes Langzeitgedächtnis mit kleinen Modellen – kostenlos.",
+    "de": "Cognee ist das Open-Source-SDK für Agentenspeicher. Geben Sie Ihren KI-Agenten kostenlos persistentes Langzeitgedächtnis.",
     "en": "Cognee is the open-source agent memory SDK. Give your AI agents persistent long-term for free",
-    "es": "Cognee es la plataforma de memoria de IA de código abierto para agentes. Dale a tus agentes de IA memoria persistente a largo plazo con modelos pequeños de forma gratuita.",
-    "fr": "Cognee est la plateforme de mémoire IA open source pour les agents. Offrez à vos agents IA une mémoire persistante à long terme avec de petits modèles, gratuitement.",
-    "ja": "Cognee はエージェント向けのオープンソース AI メモリプラットフォームです。小さなモデルで AI エージェントに永続的な長期メモリを無料で提供します。",
-    "ko": "Cognee는 에이전트를 위한 오픈소스 AI 메모리 플랫폼입니다. 소형 모델로 AI 에이전트에 영구적인 장기 메모리를 무료로 제공하세요.",
-    "pt": "O Cognee é a plataforma de memória de IA open source para agentes. Dê aos seus agentes de IA memória persistente de longo prazo com pequenos modelos gratuitamente.",
-    "ru": "Cognee — платформа ИИ-памяти с открытым исходным кодом для агентов. Дайте вашим ИИ-агентам постоянную долговременную память с помощью небольших моделей бесплатно.",
-    "zh": "Cognee 是面向 Agent 的开源 AI 记忆平台。使用小模型免费为你的 AI Agent 提供持久化长期记忆。"
+    "es": "Cognee es el SDK de memoria para agentes de código abierto. Dale a tus agentes de IA memoria persistente a largo plazo de forma gratuita.",
+    "fr": "Cognee est le SDK open source de mémoire pour agents. Offrez gratuitement à vos agents IA une mémoire persistante à long terme.",
+    "ja": "Cognee はオープンソースのエージェントメモリ SDK です。AI エージェントに永続的な長期メモリを無料で提供します。",
+    "ko": "Cognee는 오픈소스 에이전트 메모리 SDK입니다. AI 에이전트에 영구적인 장기 메모리를 무료로 제공하세요.",
+    "pt": "O Cognee é o SDK de memória para agentes open source. Dê aos seus agentes de IA memória persistente a largo prazo gratuitamente.",
+    "ru": "Cognee — SDK памяти для агентов с открытым исходным кодом. Предоставьте вашим ИИ-агентам постоянную долговременную память бесплатно.",
+    "zh": "Cognee 是开源 Agent 记忆 SDK。免费为你的 AI Agent 提供持久化长期记忆。"
   },
   "translations": {
     "de": {
