@@ -1,21 +1,18 @@
-<picture align="center">
-  <source media="(prefers-color-scheme: dark)" srcset="./static/mobilerun-dark.png">
-  <source media="(prefers-color-scheme: light)" srcset="./static/mobilerun.png">
-  <img src="./static/mobilerun.png"  width="full">
-</picture>
-
-<p align="center">
-  <strong>Mobilerun 是一个开源框架，用于在真实 Android 和 iOS 设备上进行移动应用测试、QA 以及运行 AI Agent。</strong><br>
-  它为 Agent 提供移动端原生工具，使其能够检查 UI 状态、理解屏幕截图、点击、滑动、输入文本、规划多步骤工作流，并通过 CLI 或 Python API 返回结果。
-</p>
-
 <div align="center">
 
-<a href="https://docs.mobilerun.ai">📕 文档</a>
-·
-<a href="https://cloud.mobilerun.ai">☁️ Mobilerun Cloud</a>
-·
-<a href="https://github.com/droidrun/mobile-harness">🛡️ Mobile Harness</a>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./assets/static-images/mobilerun-dark.png">
+  <source media="(prefers-color-scheme: light)" srcset="./assets/static-images/mobilerun.png">
+  <img src="./assets/static-images/mobilerun.png" width="560" alt="Mobilerun">
+</picture>
+
+<h3>面向 Android 和 iOS 的 Computer Use：为 AI Agent 配一部手机。</h3>
+
+<p>
+  一个面向本地手机与云手机的开源移动端 Agent 框架。<br>
+  让 AI Agent 根据自然语言目标操作任意应用：自动化测试、账号注册和数据采集。<br>
+  在对话中通过 MCP Server 控制 Android 和 iOS 手机，或用 Python 脚本控制每一次点击。
+</p>
 
 [![GitHub stars](https://img.shields.io/github/stars/droidrun/mobilerun?style=social)](https://github.com/droidrun/mobilerun/stargazers)
 [![mobilerun.ai](https://img.shields.io/badge/mobilerun.ai-white)](https://mobilerun.ai)
@@ -24,247 +21,691 @@
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
 
+[MCP](#mcp-server-for-android-and-ios) · [连接手机](#connect-a-phone) · [核心功能](#features) · [示例](#examples) · [扩展 Mobilerun](#extend-mobilerun) · [文档](https://docs.mobilerun.ai)
 
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=983810&theme=dark&period=daily&t=1753948032207">
-  <source media="(prefers-color-scheme: light)" srcset="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=983810&theme=neutral&period=daily&t=1753948125523">
-  <a href="https://www.producthunt.com/products/droidrun-framework-for-mobile-agent?embed=true&utm_source=badge-top-post-badge&utm_medium=badge&utm_source=badge-droidrun" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/top-post-badge.svg?post_id=983810&theme=neutral&period=daily&t=1753948125523" alt="Droidrun - 赋予 AI 对实体和虚拟手机的原生控制能力 | Product Hunt" style="width: 200px; height: 54px;" width="200" height="54" /></a>
-</picture>
-
-
-[Deutsch](https://zdoc.app/de/droidrun/mobilerun) | 
-[Español](https://zdoc.app/es/droidrun/mobilerun) | 
-[français](https://zdoc.app/fr/droidrun/mobilerun) | 
-[日本語](https://zdoc.app/ja/droidrun/mobilerun) | 
-[한국어](https://zdoc.app/ko/droidrun/mobilerun) | 
-[Português](https://zdoc.app/pt/droidrun/mobilerun) | 
-[Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
-[中文](https://zdoc.app/zh/droidrun/mobilerun)
+<img src="./assets/static-images/mobilerun-demo.gif" alt="AI 手机 Agent 在手机屏幕上执行自然语言指令" width="320">
 
 </div>
 
+## 手机操作 Agent 能做什么？
 
-<p align="center">
-  <img src="./static/mobilerun-demo.gif" alt="Mobilerun 使用自然语言自动化操作手机" width="320">
-</p>
+Mobilerun 是一个开源框架，用于在本地或云端控制真实的 Android 手机和 iPhone，从一开始就专为 AI Agent 设计。只需用自然语言为手机操作 Agent 设定目标：它会自动打开应用、读取屏幕内容，并决定下一步点击哪里或输入什么。它可以[测试购物车流程](#mobile-qa-with-a-cloud-agent)，也可以[从没有 API 的应用中采集数据](#mobile-scraping-check-prices-by-country)。同一套设备 API 同样支持在不使用 LLM 的情况下工作：直接通过脚本执行点击和输入，或将一次成功运行保存为[宏（Macro）](#macros)并反复回放。
 
-- 🤖 使用自然语言指令控制 Android 和 iOS 设备
-- 🔀 支持 OpenAI、Anthropic、Gemini、xAI、Ollama、DeepSeek、OpenRouter 以及兼容 OpenAI 的模型
-- 🧠 直接执行任务，或开启推理模式（reasoning mode）完成复杂的多步骤自动化
-- 💻 支持从 CLI、终端 UI、Docker 或 Python 代码进行自动化
-- 🐍 使用自定义工具、结构化输出、应用卡片和凭据扩展 Agent
-- 📸 结合无障碍树（accessibility trees）与屏幕截图实现视觉理解
-- 🫆 使用 Arize Phoenix 或 Langfuse 追踪执行过程
+你可以从[一部手机](#connect-a-phone)起步，也可以在整组设备集群上运行相同的工作流。每台云手机都可以拥有独立的身份信息：
 
-当你希望在自己的机器上运行 Agent 时，请使用本框架。当你希望获得开箱即用的解决方案——支持本地手机或云端托管的虚拟/实体手机、托管基础设施以及 API 驱动的设备工作流，而无需在本地机器运行 Agent 时，请使用 [Mobilerun Cloud](https://cloud.mobilerun.ai)。[查看我们的基准测试结果](https://mobilerun.ai/benchmark)。
+- [手机号](#phone-numbers)和[邮箱](#mailboxes)让 Agent 能够接收验证码并[完成注册](#sign-up-with-a-fresh-phone-number)。
+- [已保存凭据](#credential-vault)让托管 Agent 无需在提示词中暴露密码即可重新登录。
+- [代理](#proxies)为手机分配指定地区的 IP 地址，方便 Agent 对比同一应用在不同国家/地区的定价。
 
-## 🎯 平台支持
-
-| 目标平台 | 支持 | 配置方式 |
-| --- | :---: | --- |
-| Android 真机 | ✅ | `adb` 或 [Portal](https://github.com/droidrun/mobilerun-portal) 应用 |
-| Android 模拟器 | ✅ | 运行中的模拟器 (`adb`) |
-| iOS 真机 | ✅ | 通过 USB 连接 [`mobilerun-ios`](https://docs.mobilerun.ai/framework/guides/device-setup) |
-| iOS 模拟器 | ✅ | [iOS Portal](https://github.com/droidrun/ios-portal) 应用 |
-| [Mobilerun Cloud](https://mobilerun.ai) 上的 Android | ✅ | 托管手机或你自己的设备 |
-| [Mobilerun Cloud](https://mobilerun.ai) 上的 iOS | ✅ | 托管 iPhone 或你自己的设备 |
-
-## 📦 安装
-
-> **注意：** 目前暂不支持 Python 3.14。请使用 Python `>=3.11,<3.14`。
-
-使用 [`uv`](https://docs.astral.sh/uv/) 安装 Mobilerun：
+## 安装
 
 ```bash
-# CLI usage
-uv tool install mobilerun
+pip install mobilerun
 ```
+
+需要 Python 3.11–3.13。在 uv 项目中可执行：`uv add mobilerun`。
+
+要在手机上运行本地 AI Agent，请安装 [`mobilerun-agents` 插件](#agent-tasks)。它提供 `mobilerun agent run` 命令（原 `mobilerun run`）。
+
+## 面向 Android 和 iOS 的 MCP Server
+
+通过托管的 MCP Server 让 Claude 接入手机。以下命令会自动配置 Claude Code 并输出登录步骤：
 
 ```bash
-# CLI + Python integration
-uv pip install mobilerun
+mobilerun mcp install --agent claude-code
 ```
 
-大多数 LLM 提供商已默认包含在内。如需支持 Anthropic，请安装可选扩展：
+接着只需对 Agent 说：*“打开手机上的设置并开启深色模式。”*
+
+| 客户端 | 配置方式 |
+| --- | --- |
+| Claude Code | `mobilerun mcp install --agent claude-code` |
+| Codex | 要让 Codex 控制 Android 手机或 iPhone，请先运行 `mobilerun mcp install --agent codex`，再执行 `codex mcp login mobilerun`。ChatGPT 插件同样适用于 Codex。 |
+| Cursor | `mobilerun mcp install --agent cursor`，或在 Cursor Directory 中安装 [Mobilerun 插件](https://cursor.directory/plugins/mobilerun) |
+| OpenCode | `mobilerun mcp install --agent opencode` |
+| ChatGPT | 通过 Mobilerun 插件[让 ChatGPT 接入手机](https://chatgpt.com/plugins/plugin_asdk_app_6af1abbe3dcc81919b76acb7300887db)。 |
+
+添加 `--project` 参数可仅针对单个项目安装。该服务器在 [Mobilerun Cloud](https://cloud.mobilerun.ai) 上运行手机；手机与 AI 用量优先消耗套餐内额度，随后按预付额度及允许的超额付费计费。详见 [MCP 配置指南](mobilerun/mcp/README.md)。
+
+### 移动端操作 Agent Skills
+
+在 Claude Code、Codex、OpenCode 或 Cursor 中安装 Mobilerun 的 Agent Skills：
 
 ```bash
-uv tool install "mobilerun[anthropic]"
+mobilerun skills install --all --agent claude-code
 ```
 
-## 🚀 快速开始
+如需直接在编辑器中操控移动设备，请参阅 [mobile harness](https://github.com/droidrun/mobile-harness)。更多内容见 [skills](mobilerun/skills/README.md)。
+
+## 连接手机
+
+进行本地 Android 自动化时，请连接真机或启动 Android 模拟器。进行 iPhone 自动化时，请通过 USB 连接 iPhone 或使用云设备。后文示例均基于云手机。
+
+### 本地手机
+
+启动一个 Android 模拟器。首次运行时，`mobilerun device setup emulator-5554` 会安装 Portal，以便 Agent 读取屏幕标签。当“Settings”图标可见时：
+
+```python
+from mobilerun_core import Mobilerun
+
+phone = Mobilerun().connect("emulator-5554")   # -> Device wrapping AsyncAdbAndroidDevice
+phone.tap_text("Settings")
+```
+
+### 连接你自己的手机
+
+**通过 USB 连接 Android。** 开启 USB 调试，连接手机并允许调试授权弹窗。运行 `mobilerun device list` 获取设备序列号。将 `SERIAL` 替换为该序列号；如需读取屏幕标签，运行一次 `mobilerun device setup SERIAL`。
+
+```python
+phone = Mobilerun().connect("SERIAL")
+```
+
+**通过 Wi-Fi（ADB）连接 Android。** 在手机上开启无线调试。首次配对时，选择**使用配对码配对设备**并在 ADB 提示时输入配对码。然后使用无线调试主界面显示的地址进行连接（该端口与配对端口不同）。
 
 ```bash
-uv tool install mobilerun
-mobilerun setup
-mobilerun configure
-mobilerun run "Open settings and turn on dark mode"
+adb pair HOST:PAIRING_PORT
+mobilerun device set-default HOST:PORT
 ```
 
-开始之前，请确保你已安装 [ADB](https://developer.android.com/studio/releases/platform-tools)，并且有一台已开启开发者选项和 USB 调试的 Android 设备。对于 iOS，请为 iPhone 配置 [`mobilerun-ios`](https://docs.mobilerun.ai/framework/guides/device-setup)，或为模拟器安装 [iOS Portal](https://github.com/droidrun/ios-portal) 应用。
+**通过 Portal HTTP 连接 Android。** 在 Android Portal 应用中启用 HTTP 服务器。在受信任的网络中，使用手机地址以及 Portal 主界面显示的必填 Token：
 
-### 1. 在设备上安装 Portal
+```python
+phone = Mobilerun().connect(url="http://PHONE_IP:8080", platform="android", token=portal_token)
+```
+
+**通过 iOS Portal 连接 iPhone。** 通过 USB 连接 iPhone，并使用 `mobilerun-ios --local UDID` 启动 [mobilerun-ios](https://github.com/droidrun/mobilerun-ios-releases)，然后连接下方本地端点。对于运行 Portal 的 iOS Simulator，请改用端口 `6643`。
+
+```python
+phone = Mobilerun().connect(url="http://localhost:8080", platform="ios")
+```
+
+### 面向 AI Agent 的云手机
+
+先从一台面向 AI Agent 的云手机起步，后续按需扩容，无需自行维护机房设备群。
+
+**1. 登录账号**
 
 ```bash
-mobilerun setup
+mobilerun account login
 ```
 
-此命令会安装 Mobilerun Portal 应用、启用其无障碍服务，并为本地控制做好设备准备。
-
-### 2. 验证连接
+**2. 创建手机**
 
 ```bash
-mobilerun ping
+mobilerun proxy create --country US --type residential                     # prints PROXY_ID
+mobilerun device cloud create --name demo --plan minute --proxy PROXY_ID   # prints DEVICE_ID
 ```
 
-你应该会看到 Portal 已安装且可访问的确认信息。
+你可以复用已有的 Connect 代理 ID，而不必每次新建；运行 `mobilerun proxy list` 可查看可用代理。创建云手机需要传入 Connect 代理 ID，不支持自定义代理 URL。
 
-### 3. 配置你的 LLM 提供商
+重复运行 `create` 即可按需添加更多手机，快速组建设备集群。
+
+手机使用时长与住宅代理流量优先扣除套餐内配额，随后扣除预付余额及允许的超额付费。
+
+**3. 连接到云手机**
+
+配置 [`MOBILERUN_API_KEY`](https://docs.mobilerun.ai/api-keys)，然后按 ID 连接。可用操作取决于设备类型与后端：
+
+```python
+from mobilerun_core import Mobilerun
+
+with Mobilerun() as run:
+    phone = run.connect("DEVICE_ID")
+    phone.tap_text("Settings")
+```
+
+如需驱动多部手机，逐个连接对应的 ID 即可：
+
+```python
+with Mobilerun() as run:
+    for device_id in ["DEVICE_1", "DEVICE_2", "DEVICE_3"]:
+        run.connect(device_id).tap_text("Settings")
+```
+
+CLI 同样接收该设备 ID：`mobilerun device input tap 100 200 DEVICE_ID`。
+
+**4. 停止或删除云手机**
+
+| 目标 | 命令 |
+| --- | --- |
+| 停止云端 Android 并保留数据 | `mobilerun device cloud stop DEVICE_ID` |
+| 删除手机及其全部数据 | `mobilerun device cloud terminate DEVICE_ID` |
+
+更多详情见[云设备指南](https://docs.mobilerun.ai/cloud-devices)。
+终止云手机后，仅当代理是专门为本示例创建且不再使用时，才执行释放：`mobilerun proxy release PROXY_ID`。切勿释放复用的代理。
+
+## 核心功能
+
+以下示例均基于已连接的云手机，其中 `DEVICE` 为其云手机 ID。具体能力因设备和后端而异；仅限 Android 的示例已在下方标明。
+
+| 功能 | 说明 |
+| --- | --- |
+| [设备控制](#control) | 点击、输入、滑动、启动应用、截屏、读取屏幕内容。 |
+| [操作录制](#recordings) | 保存运行过程中的每一步操作及前后截图。 |
+| [宏（Macros）](#macros) | 无需 LLM 即可回放已录制的操作流程。 |
+| [凭据管理](#credentials) | 按名称输入已保存的密码，密码值不会出现在脚本中。 |
+| [敏感信息遮罩](#masking) | 在屏幕视图和录制内容中隐藏已保存的敏感凭据。 |
+| [Agent 任务](#agent-tasks) | 由本地或托管 Agent 根据自然语言目标自动完成任务。 |
+| [手机号](#phone-numbers)与[邮箱](#mailboxes) | 自动接收验证码。 |
+| [代理](#proxies) | 为云手机分配指定国家/地区的 IP 地址。 |
+| [Webhooks](#webhooks) | 将任务结果推送到你的后端服务。 |
+| [工作区（Workspace）](#workspace) | 预存应用和文件，供云手机随时调用。 |
+| [凭据保险库](#credential-vault) | 让托管 Agent 在不接触明文密码的情况下完成登录。 |
+
+### 设备控制
+
+下方的系统设置包名仅适用于 Android：
+
+```python
+phone.start_app("com.android.settings")
+phone.tap_text("Network")
+phone.type("hello")
+phone.scroll("down")
+phone.key("back")
+image = phone.screenshot()
+```
+
+每一项操作同样对应一条 CLI 命令：
 
 ```bash
-mobilerun configure
+mobilerun device app start com.android.settings DEVICE
+mobilerun device input type "hello" DEVICE
+mobilerun device screen screenshot DEVICE
+mobilerun device screen ui DEVICE
 ```
 
-向导会引导你选择提供商、认证方式和模型。你也可以使用提供商环境变量，例如 `GOOGLE_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY`、`XAI_API_KEY` 或 `MINIMAX_API_KEY`。
+`tap_text` 通过可见文本标签定位元素，因此脚本能够跨不同屏幕尺寸稳定运行。完整列表见 [SDK 参考文档](https://docs.mobilerun.ai/framework/sdk/reference)和 [CLI 指南](mobilerun/cli/README.md)。
 
-### 4. 运行你的第一条命令
+> [!NOTE]
+> 操作录制、宏、凭据管理和敏感信息遮罩均使用异步 API。以下示例采用顶层 `await`：请在 Notebook 中或使用 `python -m asyncio` 运行。对于使用 `phone` 的代码片段，请使用 `async with` 保持异步连接打开，如下文托管资源部分所示。
+
+### 操作录制
+
+录制一次设备操作即可生成可复用的[宏](#macros)。录制器会自动捕获通过已连接 `phone` 句柄执行的所有操作：
+
+```python
+from mobilerun_core import AsyncMobilerun
+from mobilerun.core.runs import ScreenRecording
+
+async with AsyncMobilerun() as run:
+    phone = await run.connect("DEVICE")
+    async with ScreenRecording(phone) as recorded:
+        await phone.start_app("com.android.settings")  # Android
+        recorded.finish("succeeded")
+    print(recorded.run_dir)
+```
+
+`ScreenRecording` 会同时记录每一步操作及其前后的屏幕截图；`ActionRecording` 仅记录操作本身。详见 [runs](mobilerun/core/runs/README.md)。
+
+### 宏（Macros）
+
+将一次录制转换为宏：
+
+```python
+from mobilerun.macro import build_macro
+
+build_macro(recorded.run_dir / "steps.jsonl", "open-settings")
+```
+
+将手机切回起始界面后即可回放——无需 LLM，零 Token 消耗：
 
 ```bash
-mobilerun run "Open the settings app and tell me the Android version"
+mobilerun macro replay open-settings DEVICE
 ```
 
-常用运行选项：
+回放或分享前请务必检查录制的操作内容。详见 [macros](mobilerun/macro/README.md)。
+
+### 凭据管理
+
+将登录信息保存在[私有 `credentials.yaml`](mobilerun/core/credentials/README.md) 中，聚焦密码输入框后按名称输入即可。在 core 2.0 中，`type_secret` 需要 Android Portal 后端支持，并非所有手机都可用：
+
+```python
+from mobilerun.core.credentials import FileCredentials
+
+vault = FileCredentials("credentials.yaml", device=phone)
+await vault.type_secret("login")
+```
+
+对于应用登录凭据，可使用 `FileCredentials` 读取本地私有 YAML/JSON 文件（在 POSIX 系统上建议 `chmod 600`），或使用 `EnvCredentials` 读取以 `MOBILERUN_SECRET_` 为前缀的环境变量。托管 Agent 任务请使用 [CloudCredentials](#credential-vault)：它们接收的是保险库引用，而非本地文件或环境变量中的明文值。这些应用凭据与代理鉴权相互独立。
+
+### 敏感信息遮罩
+
+将凭据库传入屏幕视图或录制器并设置 `mask=True`。已保存的密钥和密码输入框会在屏幕文本中被替换，并在截图中涂黑遮挡：
+
+```python
+from mobilerun.core.credentials import FileCredentials
+from mobilerun.core.screen import ScreenProvider
+
+vault = FileCredentials("credentials.yaml", device=phone)
+screen = ScreenProvider(phone, extensions=[vault], mask=True)
+snapshot = await screen.observe(screenshot=True)
+```
+
+遮罩功能默认关闭且存在[使用限制](mobilerun/core/credentials/README.md#limits)；`phone.screenshot()` 始终返回原始未遮罩的屏幕截图。
+
+本地 Agent 插件不需要 Mobilerun Cloud 账号，但托管任务与云资源需要。套餐内配额会优先消耗；付费租用需要完成结账，实际使用可能产生允许的超额费用。下方使用 `phone` 的 Python 代码片段均假设已建立异步手机连接，请在异步上下文中运行以确保即使出错也能正确关闭句柄：
+
+```python
+from mobilerun_core import AsyncMobilerun
+
+async with AsyncMobilerun() as run:
+    phone = await run.connect("DEVICE_ID")
+    # Run async phone examples here.
+```
+
+### Agent 任务
+
+#### 本地 Agent
+
+本地 LLM Agent 位于 `mobilerun-agents` 插件中（`pip install mobilerun-agents`），提供 `mobilerun agent run "goal"` 命令（原 `mobilerun run`）。对 Claude、GPT 等前沿模型直接作为 Operator 操控手机的支持即将推出。
+
+#### 托管 Agent
+
+只需描述期望结果，即可让 AI Agent 操控 Android 手机或 iPhone。托管 Agent 会自动逐步浏览界面并完成操作：
 
 ```bash
-mobilerun run "Open settings and turn on dark mode"
-mobilerun run "What app is currently open?" --vision
-mobilerun run "Find a contact named John and send him an email" --reasoning
-mobilerun run "Take a screenshot" --ios
-mobilerun run "Open Settings" --steps 30 --debug
+mobilerun task run "Open Settings and turn on dark mode" --device DEVICE_ID
+mobilerun task list --status running --json
+mobilerun task trajectory TASK_ID
 ```
 
-阅读完整的[框架文档](https://docs.mobilerun.ai/framework/quickstart)。
+```python
+from mobilerun.core.operator.cloud import CloudAgentOperator
 
-## ⚙️ 功能特性
+agent = CloudAgentOperator()
+result = await agent.do(phone, "Open Settings and turn on dark mode")
+print(result.success, result.answer)
 
-- **CLI：** 从终端执行一次性自然语言任务、检查设备、回放宏以及调试。
-- **Python API：** 使用 Python 构建自定义移动自动化工作流并使用自定义工具。
-- **Android 和 iOS 支持：** 通过 Portal 应用控制 Android，通过 `mobilerun-ios` 控制 iPhone，或通过 iOS Portal 应用控制 iOS 模拟器。
-- **基于 Portal 的控制：** 从 Portal 运行时获取并使用 UI 树、屏幕截图、文本输入、手势、应用启动和设备状态。
-- **视觉模式：** 使用 `--vision` 将截图发送给 LLM，或使用 `--vision-only` 进行纯截图控制（适用于没有无障碍树信息的应用）。
-- **推理模式：** 在较长或更复杂的任务中使用 `--reasoning` 进行管理者-执行者规划。
-- **追踪与遥测：** 使用 Arize Phoenix、Langfuse、保存的轨迹和详细日志调试执行过程。
-- **结构化输出：** 从移动工作流中返回结构化数据。
-- **应用卡片与自定义工具：** 添加特定应用的指导说明，让 Agent 在你的场景下表现更佳。
-- **Docker：** 在容器中运行 Mobilerun，获得可复现的本地环境。
+await agent.expect(phone, "Dark mode is on")
+```
 
-## ☁️ 框架 vs 云服务
+`task trajectory` 会展示 Agent 执行的每一步轨迹；当条件未满足时，`expect` 会抛出异常。详见 [operators](mobilerun/core/operator/README.md)。
 
-| | Mobilerun Framework | Mobilerun Cloud |
+使用 `--model` 指定[任务模型](https://docs.mobilerun.ai/tasks#model-selection)，例如 `--model mobilerun/mobile-agent-fast`。如果任务需要理解屏幕上的图像内容，请加上 `--vision`。如需定时重复执行某项任务，可将其作为步骤添加到 [Cloud routine](https://docs.mobilerun.ai/routines) 中。Agent 步骤每次运行都会调用模型，而[宏回放](#macros)则无需模型即可重复执行已录制的设备操作。
+
+### 手机号
+
+```bash
+mobilerun number create --country US
+mobilerun number code NUMBER_ID
+mobilerun number release NUMBER_ID  # only a number created for this example
+```
+
+```python
+from mobilerun.core.phone_number import CloudPhoneNumber
+
+async with CloudPhoneNumber(country="US") as number:
+    print(number.phone_number)
+    code = await number.wait_for_code()
+# The owned number is released on exit.
+```
+
+| 选项 | Python / CLI | 说明 |
 | --- | --- | --- |
-| 最适合 | 在你自己的机器和设备上本地运行 Agent | 开箱即用的本地手机控制、托管真实或虚拟设备、API 工作流以及托管设备运维 |
-| 运行环境 | 你的机器 | Mobilerun 托管基础设施 |
-| 接口 | CLI、Docker 和 Python API | 控制台、REST API、SDK 和托管设备 |
+| 优先使用套餐额度 | `billing_preference="included"` / `--plan included` | 优先消耗套餐配额，用完后再租用。 |
+| 仅使用套餐额度 | `billing_preference="included_only"` / `--plan included_only` | 仅消耗套餐配额，绝不额外租用。 |
+| 直接租用 | `billing_preference="rent"` / `--plan rent` | 始终采用租用方式。 |
+| 复用已有 ID | `CloudPhoneNumber("NUMBER_ID")` / `number status NUMBER_ID` | 复用已有号码（退出时不释放）。 |
 
-当你需要对 Agent 运行时拥有完全的本地控制权时，请使用框架。当你需要托管设备、设备集群工作流或云端 API，而不想在本地运行 Agent 时，请使用 [Mobilerun Cloud](https://cloud.mobilerun.ai)。在[框架概览](https://docs.mobilerun.ai/framework/overview)和[云服务文档](https://docs.mobilerun.ai)中了解更多信息。
+省略计费偏好时将使用服务端默认设置。手机号仅可绑定到支持通话/短信功能的云手机。
 
-### 我该选择哪一个？
+详见 [numbers](mobilerun/core/phone_number/README.md)。
 
-- 选择 **Mobilerun Framework** 进行本地 Agent 执行与代码级控制。
-- 选择 **Mobilerun Cloud** 使用托管手机、API 并轻松扩展，无需在本地运行 Agent。
-
-### 云设备类型
-
-| 设备类型 | 简介 | 最适合 |
-| --- | --- | --- |
-| Personal | 连接到 Mobilerun Cloud 的你自己的硬件 | 在你拥有的设备上快速实现自动化 |
-| Cloud Phone（托管） | 即开即用的云端托管手机 | 可扩展的托管自动化 |
-| Physical Phone（托管） | 真实硬件，非模拟器 | 需要真实设备行为（传感器、相机、推送通知、支付）的 QA 与工作流 |
-
-### 在 Cloud Phone 上运行 Agent
-
-让 Agent 测试你应用中的引导流程：打开应用、完成欢迎页面、使用测试账号登录，并确认主屏幕加载成功。实时观看每一步并检查结果以诊断故障。
-
-### 在 Cloud Phone 上使用 Google Maps 挖掘潜在客户
-
-<a href="https://www.youtube.com/watch?v=CaL71WorysA">
-  <img src="./static/google-maps.gif" alt="Mobilerun 在云端设备上使用 Google Maps 生成商业潜在客户" width="800">
-</a>
-
-## 🧩 Agent 技能
-
-使用 [mobile-harness](https://github.com/droidrun/mobile-harness) 技能，让 Claude Code、Codex 或其他编程 Agent 直接控制 Android 和 iOS 设备。将以下内容复制粘贴到你的 Agent 中：
-
-```text
-Set up https://github.com/droidrun/mobile-harness for me.
-
-Read `install.md` and follow the steps to install `mobile-harness`.
-```
-
-该技能会教会 Agent 驱动本地设备（ADB、Portal、iPhone、iOS 模拟器）以及 Mobilerun Cloud 手机。
-
-## 🎬 演示视频
-
-### 通过提示词预订住宿
-
-展示 Mobilerun 搜索住宿时的多步骤导航、文本输入以及应用状态推理。
-
-<a href="https://youtu.be/VUpCyq1PSXw">
-  <img src="./static/demo-apartment-search.gif" alt="Mobilerun 通过提示词预订住宿" width="800">
-</a>
-
-### 查找热门内容
-
-展示根据自然语言任务进行浏览、应用导航和结果提取的过程。
-
-<a href="https://youtu.be/7V8S2f8PnkQ">
-  <img src="./static/demo-reddit-trends.gif" alt="Mobilerun 通过提示词查找热门内容" width="800">
-</a>
-
-## 💡 使用场景示例
-
-- 移动应用 QA 与回归测试
-- 面向非技术用户的引导式工作流
-- 移动设备上的重复性任务自动化
-- 基于定时任务、通知或自定义触发器的事件驱动自动化
-- 从原生移动应用中提取数据
-- 在多个设备和操作系统版本上并行测试同一流程
-
-## 🌐 Mobilerun 生态组件
-
-Mobilerun 是用 AI Agent 驱动真实手机的工具套件之一：
-
-- **[Mobilerun Portal](https://github.com/droidrun/mobilerun-portal)**：让你能够控制和自动化手机的 Android 应用。
-- **[mobilerun-ios](https://github.com/droidrun/mobilerun-ios-releases)**：通过 USB 将 iPhone 连接到本框架（`--local`）或 Mobilerun Cloud。
-- **[iOS Portal](https://github.com/droidrun/ios-portal)**：让框架能够驱动 iOS 模拟器的 iOS 应用。
-- **[mobile-harness](https://github.com/droidrun/mobile-harness)**：让 Claude Code、Codex 和 OpenClaw 控制 Android、iOS 和云端手机的 Agent 技能。应用卡片会教 Agent 了解每个应用的运作方式，共享内存则会跨任务保留学到的经验。它在 AndroidWorld 上达到 100%，在 iOSWorld 上达到 98.34%（[基准测试结果](https://mobilerun.ai/benchmark/)）。
-- **[Mobilerun Cloud](https://mobilerun.ai)**：面向 AI Agent 的云手机。提供托管 Android 手机和专用 iPhone，用于在真实设备上测试和运行你的 Agent；配备电话号码和收件箱，确保登录和验证等端到端流程能在你的应用中正常运行；提供多区域设备用于本地化测试，并支持定时与事件触发器。可通过 REST API、[Python](https://github.com/droidrun/mobilerun-sdk-python) 和 [TypeScript](https://github.com/droidrun/mobilerun-sdk-typescript) SDK 或 MCP 进行驱动，并实时查看每一步。
-
-## 📚 文档
-
-- [框架快速开始](https://docs.mobilerun.ai/framework/quickstart)
-- [Mobilerun Cloud 快速开始](https://docs.mobilerun.ai/quickstart)
-- [设备配置](https://docs.mobilerun.ai/framework/guides/device-setup)
-- [CLI 指南](https://docs.mobilerun.ai/framework/guides/cli)
-- [SDK 参考](https://docs.mobilerun.ai/framework/sdk/reference)
-- [自定义工具](https://docs.mobilerun.ai/framework/features/custom-tools)
-- [Agent 架构](https://docs.mobilerun.ai/framework/concepts/architecture)
-- [结构化输出](https://docs.mobilerun.ai/framework/features/structured-output)
-- [追踪](https://docs.mobilerun.ai/framework/features/tracing)
-
-## 👥 参与贡献
-
-欢迎贡献代码。请随时提交 Pull Request 或创建 Issue。
-
-## 📄 许可证
-
-本项目基于 MIT 许可证发布。详情请见 [LICENSE](./LICENSE)。
-
-## 安全检查
-
-为帮助在提交更改前发现安全问题，请运行：
+### 邮箱
 
 ```bash
-bandit -r mobilerun
-safety scan
+mobilerun mailbox create
+mobilerun mailbox code MAILBOX_ID
+mobilerun mailbox release MAILBOX_ID  # only a mailbox created for this example
 ```
+
+```python
+from mobilerun.core.mailbox import CloudMailbox
+
+async with CloudMailbox() as mailbox:
+    print(mailbox.address)
+    code = await mailbox.wait_for_code()
+# The owned mailbox is released on exit.
+```
+
+| 选项 | Python / CLI | 说明 |
+| --- | --- | --- |
+| 优先使用套餐额度 | `billing_preference="included"` / `--plan included` | 优先消耗套餐配额，用完后再租用。 |
+| 仅使用套餐额度 | `billing_preference="included_only"` / `--plan included_only` | 仅消耗套餐配额，绝不额外租用。 |
+| 直接租用 | `billing_preference="rent"` / `--plan rent` | 始终采用租用方式。 |
+| 复用已有 ID | `CloudMailbox("MAILBOX_ID")` / `mailbox status MAILBOX_ID` | 复用已有邮箱（退出时不释放）。 |
+
+省略计费偏好时将使用服务端默认设置。
+
+详见 [mailboxes](mobilerun/core/mailbox/README.md)。
+
+> [!NOTE]
+> 超出套餐配额的手机号或邮箱需要付费。传入 `checkout="browser"` 可自动打开结账页面并等待完成；若未传入，创建时会抛出 `PaymentRequired` 异常。
+
+### 代理
+
+```bash
+mobilerun proxy create --country US --type residential
+mobilerun proxy bind PROXY_ID DEVICE_ID
+# After use, release only the proxy created above, not a reused proxy:
+mobilerun proxy release PROXY_ID
+```
+
+在 Python 中创建标准住宅代理。返回的 Connect ID 可用于创建云手机：
+
+```python
+from mobilerun.core.proxy import CloudRotatingProxy
+
+proxy = await CloudRotatingProxy(country="US")
+print(proxy.id)
+# Use the proxy while it is needed.
+```
+
+| 选项 | 创建方式 | 适用环境 |
+| --- | --- | --- |
+| 标准住宅代理 | `await CloudRotatingProxy(country="US")` / `proxy create --type residential` | 云手机；云手机创建 |
+| 独享住宅代理 | `await CloudFixedProxy(country="US")` / `proxy create --type dedicated_residential` | 云手机；云手机创建 |
+| 移动网络代理 | `proxy create --type mobile` | 云手机；云手机创建 |
+| 已有 Connect ID | `CloudRotatingProxy("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | 云手机；云手机创建 |
+| 自定义 SOCKS5 | `CloudSocks5Proxy.from_url(...)` | 云手机 |
+| 自定义 HTTP | `await phone.set_proxy(HttpProxy(...))` | 本地 Android ADB |
+
+详见 [proxies](mobilerun/core/proxy/README.md)。
+
+### Webhooks
+
+注册一个 HTTPS 端点，然后发送带签名的测试推送：
+
+```bash
+mobilerun webhook register https://receiver.example/results
+mobilerun webhook ping ENDPOINT_ID
+```
+
+```python
+from mobilerun.core.webhooks import DEFAULT_WEBHOOK_EVENT, CloudWebhooks
+
+hooks = CloudWebhooks()
+registration = await hooks.register(
+    "https://receiver.example/results", event_types=[DEFAULT_WEBHOOK_EVENT]
+)
+delivered, http_status = await hooks.ping(registration.endpoint.id)
+```
+
+请妥善保存一次性签名密钥（`registration.secret`）。详见 [webhooks](mobilerun/core/webhooks/README.md)。
+
+### 工作区（Workspace）
+
+只需上传一次应用或文件，即可在多台云手机间复用。下方的 APK 和 `/sdcard` 目标路径仅适用于 Android：
+
+```bash
+mobilerun workspace apps upload app.apk
+mobilerun workspace files upload photo.jpg
+```
+
+```python
+from mobilerun import Workspace
+
+workspace = Workspace()
+file = await workspace.upload_file("photo.jpg")
+await workspace.push_file(file, phone, "/sdcard/Download/photo.jpg")
+```
+
+详见 [workspace](mobilerun/core/WORKSPACE.md)。
+
+### 凭据保险库
+
+将登录信息保存到云端保险库。托管 Agent 只会收到凭据引用，永远不会接触到明文值：
+
+```bash
+mobilerun credentials save com.example.shop login
+```
+
+```python
+from mobilerun.core.credentials import CloudCredentials
+from mobilerun.core.operator.cloud import CloudAgentOperator
+
+vault = CloudCredentials()
+agent = CloudAgentOperator(extensions=[vault])
+await agent.do(phone, "Sign in to the Shop app")
+```
+
+| 来源 | 类 / CLI | 适用场景 | 选择建议 |
+| --- | --- | --- | --- |
+| 云端保险库 | `CloudCredentials` / `credentials save` | 托管云端任务；通过 Android Portal 本地输入 | 托管式保险库引用。 |
+| 私有本地文件 | `FileCredentials` / `credentials save --local` | 通过 Android Portal 本地输入 | 凭据存储在私有文件中。 |
+| 环境变量 | `EnvCredentials` / `MOBILERUN_SECRET_` 变量 | 通过 Android Portal 本地输入 | 凭据由环境变量提供。 |
+
+详见 [credentials](mobilerun/core/credentials/README.md)。
+
+## 示例
+
+以下 Python 代码片段使用顶层 `await`；除非另有说明，`phone` 均指已建立的异步云手机连接，并按[托管资源](#agent-tasks)中的方式关闭。
+
+### 使用云端 Agent 进行移动端 QA 测试
+
+在真机上进行移动应用测试时，只需给 AI Agent 提供用户路径和预期结果。下面这个端到端测试示例使用 Android AI Agent 完成登录、将一件 T 恤加入购物车，并校验购物车中包含 1 件商品。
+
+```bash
+mobilerun workspace apps upload app.apk  # prints the workspace App ID
+mobilerun device app install --app-id APP_ID --device DEVICE_ID
+mobilerun task run "Open Shop, sign in, add a T-shirt to the cart" --device DEVICE_ID
+mobilerun task trajectory TASK_ID
+mobilerun workspace apps remove APP_ID  # remove only the app uploaded above
+```
+
+```python
+from mobilerun import Workspace
+from mobilerun_core import AsyncMobilerun
+from mobilerun.core.operator.cloud import CloudAgentOperator
+
+async with AsyncMobilerun(hitl_gate=lambda action, args: action == "device.install_app") as run:
+    phone = await run.connect("DEVICE_ID")
+    app = await Workspace().upload_app("app.apk")
+    await phone.install_app(app.identity)
+    agent = CloudAgentOperator()
+    result = await agent.do(phone, "Open Shop, sign in, add a T-shirt to the cart")
+    print(result.success)
+    await agent.expect(phone, "The cart shows 1 item")
+```
+
+任务与存储优先使用套餐内配额，超出后可使用预付 AI 额度及允许的超额付费；不再需要时请移除已上传的应用。
+
+### 移动端数据采集：按国家查看商品价格
+
+移动端数据采集可以从没有 API 的应用中提取数据。下面这个示例中，AI 手机 Agent 会从德国站点读取商品价格，并将商品名称、价格和币种作为独立字段结构化返回。
+
+```bash
+mobilerun proxy create --country DE --type residential
+mobilerun device cloud create --country DE --plan minute --proxy PROXY_ID
+mobilerun task run "Find the price of a T-shirt on Amazon Germany" --device DEVICE_ID
+mobilerun task trajectory TASK_ID
+mobilerun device cloud terminate DEVICE_ID
+mobilerun proxy release PROXY_ID
+```
+
+```python
+from pydantic import BaseModel
+from mobilerun_core import AsyncMobilerun
+from mobilerun.core.operator.cloud import CloudAgentOperator
+from mobilerun.core.proxy import CloudRotatingProxy
+
+class Price(BaseModel):
+    product: str
+    price: str
+    currency: str
+
+proxy = await CloudRotatingProxy(country="DE")
+async with AsyncMobilerun(hitl_gate=lambda action, args: action == "device.create_cloud") as run:
+    phone = await run.create_cloud(country="DE", plan="minute", proxy=proxy.as_device_proxy())
+    result = await CloudAgentOperator().do(phone, "Find the price of a T-shirt on Amazon Germany", output=Price)
+    print(result.output)
+# The owned phone is terminated on exit.
+```
+
+手机时长、住宅代理流量和 AI 用量均优先扣除套餐内配额，随后按预付余额和允许的超额付费计费。
+
+### 使用新手机号完成注册
+
+接收短信验证码并让 Agent 自动填写。
+
+```bash
+mobilerun number create --country US
+```
+
+在运行注册任务**之前**，先在第二个终端启动验证码监听：
+
+```bash
+mobilerun number code NUMBER_ID
+```
+
+回到第一个终端执行注册，再输入第二个终端打印出的验证码：
+
+```bash
+mobilerun task run "Sign up in the Shop app with +1... and stop at the code screen" --device DEVICE_ID
+mobilerun task run "Enter the code CODE" --device DEVICE_ID
+mobilerun number release NUMBER_ID
+```
+
+```python
+from datetime import datetime, timezone
+
+from mobilerun.core.operator.cloud import CloudAgentOperator
+from mobilerun.core.phone_number import CloudPhoneNumber
+
+async with CloudPhoneNumber(country="US") as number:
+    agent = CloudAgentOperator()
+    since = datetime.now(timezone.utc)
+    await agent.do(phone, f"Sign up in the Shop app with {number.phone_number} and stop at the code screen")
+    code = await number.wait_for_code(after=since)
+    await agent.do(phone, f"Enter the code {code}")
+```
+
+手机号优先消耗套餐配额，超出则需付费结账；任务优先消耗套餐内 AI 额度，随后使用预付额度及允许的超额付费；读取短信验证码无需将号码绑定到手机。
+
+### Agent 仅凭提示词就能完成哪些任务
+
+点击视频观看完整演示。
+
+**预订住宿**
+
+[![移动端操作 Agent 在手机上搜索住宿](assets/static-images/demo-apartment-search.gif)](https://youtu.be/VUpCyq1PSXw)
+
+**发现热门趋势内容**
+
+[![Mobilerun 查找热门趋势内容](assets/static-images/demo-reddit-trends.gif)](https://youtu.be/7V8S2f8PnkQ)
+
+**从 Google Maps 获取商机线索**
+
+[![Mobilerun 在云设备上使用 Google Maps 生成商业线索](assets/static-images/google-maps.gif)](https://www.youtube.com/watch?v=CaL71WorysA)
+
+## 扩展 Mobilerun
+
+Mobilerun 由模块化小组件构成，你可以按需替换或扩展。
+
+### 添加工具
+
+扩展本质上是一个类。每个带有 `@function` 装饰器的方法都会成为可供 Operator 调用、并可由宏回放的工具：
+
+```python
+from mobilerun.core.extensions import Extension, function
+
+class Orders(Extension):
+    default_name = "orders"
+
+    @function
+    async def status(self, order_id: str) -> str:
+        """Return the shipping status of an order."""
+        return "shipped"
+```
+
+详见 [extensions](mobilerun/core/extensions/README.md#build-and-record-an-extension)。
+
+### 编写自定义 Operator
+
+Operator 决定任务如何在手机上执行。实现 `_execute` 方法后，调用方即可通过 `await TapOperator().do(phone, "tap")` 执行：
+
+```python
+from mobilerun.core.operator import Operator
+from mobilerun.models.results import ExecutionResult
+
+class TapOperator(Operator):
+    async def _execute(self, device, instruction, *, output=None, max_steps=None, timeout=None):
+        await device.tap(10, 20)
+        return ExecutionResult(success=True, answer=instruction, device=device.info().device_id)
+```
+
+详见 [operators](mobilerun/core/operator/README.md#build-your-own-operator)。
+
+### 发布 CLI 命令
+
+在插件的 `pyproject.toml` 中将 [Click](https://click.palletsprojects.com) 命令注册为入口点：
+
+```toml
+[project.entry-points."mobilerun.cli"]
+hello = "example_plugin.cli:hello"
+```
+
+```python
+# example_plugin/cli.py
+import click
+
+PLUGIN_API_VERSION = 1
+
+@click.command()
+def hello():
+    click.echo("Hello from a plugin")
+```
+
+现在运行 `mobilerun hello` 即可输出问候语。详见 [plugins](mobilerun/addons/README.md#write-a-plugin)。
+
+## 配置项
+
+所有配置项均通过环境变量控制，可在 Shell 或 CI 中设置：
+
+| 变量 | 作用 | 默认值 |
+| --- | --- | --- |
+| `MOBILERUN_API_KEY` | 用于 Python 和 CI 的云端 API 密钥。 | 已保存的登录凭据 |
+| `MOBILERUN_LOG_LEVEL` | `quiet`、`normal`、`verbose` 或 `debug`。 | `normal` |
+| `MOBILERUN_USER_CONFIG_DIR` | 存放配置、凭据、录制文件与宏的目录。 | 用户配置目录 |
+| `MOBILERUN_CONFIG` | 指向另一个 `config.yaml` 的路径。 | 配置目录中的 `config.yaml` |
+| `MOBILERUN_RUNS_DIR` | 录制文件的保存目录。 | 配置目录中的 `runs` |
+| `MOBILERUN_MACRO_DIRECTORY` | 宏文件的保存目录。 | 配置目录中的 `macros` |
+| `MOBILERUN_MACRO_DELAY` | 回放宏操作之间的间隔秒数。 | `1.0` |
+| `MOBILERUN_CREDENTIALS_FILE` | 本地凭据文件路径。 | 配置目录中的 `credentials.yaml` |
+| `MOBILERUN_CLOUD_TASK_TIMEOUT_SECONDS` | 云端任务的最长等待时间（秒）。 | `1800` |
+
+如需省略 `DEVICE` 参数，可设置默认设备：
+
+```bash
+mobilerun device set-default DEVICE
+```
+
+框架本身不发送任何遥测事件。详见[配置](mobilerun/config/README.md)、[宏配置](mobilerun/macro/README.md)和[遥测](mobilerun/telemetry/README.md)。
+
+## 常见问题
+
+- **必须要有实体手机吗？** 不需要。你可以从[本地 Android 模拟器](#local-phone)或[面向 AI Agent 的云手机](#cloud-phone-for-ai-agents)开始。
+- **Android 和 iOS 的 Computer Use 工作方式相同吗？** 两个平台共用同一套设备接口，但支持的操作有所差异。如需控制真实 iPhone，请[连接现有设备](#connect-your-own-phone)或选用专属云端硬件。
+- **如何让对话助手作为 Android 和 iOS 的 Computer Use Agent？** [通过 MCP 连接](#mcp-server-for-android-and-ios)，即可让 LLM 通过提示词直接控制 Android 手机或 iPhone。
+- **Agent 在哪里运行？** [Agent 插件](#agent-tasks)运行在本地；托管任务运行在 Mobilerun Cloud 上，需要云端账号。
+- **这是免费的吗？** 框架本身采用 [MIT 许可证](#license)开源。本地设备脚本无需模型或云端密钥。云手机与托管任务优先消耗套餐内额度，随后使用预付额度及允许的超额付费。
+
+## 文档
+
+| 指南 | 参考 |
+| --- | --- |
+| [框架快速入门](https://docs.mobilerun.ai/framework/quickstart) | [SDK 参考](https://docs.mobilerun.ai/framework/sdk/reference) |
+| [云端快速入门](https://docs.mobilerun.ai/quickstart) | [CLI 指南](mobilerun/cli/README.md) |
+| [设备配置](https://docs.mobilerun.ai/framework/guides/device-setup) | [包结构总览](mobilerun/README.md) · [更新日志](CHANGELOG.md) |
+
+## 反馈与社区
+
+非常欢迎你的反馈：哪些手机工作流运行顺畅，哪些地方遇到了阻碍。你可以在 [GitHub Issues](https://github.com/droidrun/mobilerun/issues) 提交 Bug 或功能建议，或加入 [Discord](https://discord.gg/ZZbKEZZkwK)、[Telegram](https://t.me/+_r43WkbbyiA1OGUy) 或 [X](https://x.com/mobilerun_ai) 参与讨论。
+
+## 贡献
+
+有关开发环境搭建、测试及安全检查（`bandit -r mobilerun`、`safety scan`），请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+## 许可证
+
+Mobilerun 基于 [MIT License](LICENSE) 开源。

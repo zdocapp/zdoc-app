@@ -3,67 +3,80 @@
   "owner": "droidrun",
   "repo": "mobilerun",
   "default_branch": "main",
-  "stargazers_count": 10156,
+  "stargazers_count": 10260,
   "topics": [
+    "ai-agent",
     "ai-agents",
     "android",
     "android-automation",
-    "hacktoberfest",
+    "benchmarking",
+    "benchmarking-framework",
+    "gui-agent",
+    "ios",
+    "ios-automation",
+    "llm",
+    "mcp",
+    "mcp-server",
+    "mobile-agent",
+    "mobile-agent-framework",
     "mobile-automation",
+    "mobile-testing",
     "mobile-use",
-    "mobile-use-agent"
+    "mobile-use-agent",
+    "phone-automation",
+    "python"
   ],
   "featured": true,
   "has_zdoc_link": true,
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-    "committed_at": "2026-10-27T16:52:15Z"
+    "sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+    "committed_at": "2026-12-11T19:00:37Z"
   },
   "descriptions": {
-    "de": "Automatisieren Sie Ihre Mobilgeräte mit Befehlen in natürlicher Sprache – ein LLM-agnostischer mobiler Agent 🤖",
-    "en": "Automate your mobile devices with natural language commands - an LLM agnostic mobile Agent 🤖",
-    "es": "Automatiza tus dispositivos móviles con comandos en lenguaje natural: un agente móvil agnóstico al LLM 🤖",
-    "fr": "Automatisez vos appareils mobiles avec des commandes en langage naturel — un agent mobile indépendant des LLM 🤖",
-    "ja": "自然言語コマンドでモバイルデバイスを自動化 — LLM に依存しないモバイルエージェント 🤖",
-    "ko": "자연어 명령으로 모바일 기기를 자동화하세요 — LLM에 구애받지 않는 모바일 에이전트 🤖",
-    "pt": "Automatize seus dispositivos móveis com comandos em linguagem natural - um agente móvel agnóstico a LLM 🤖",
-    "ru": "Автоматизируйте мобильные устройства командами на естественном языке — мобильный агент, не зависящий от LLM 🤖",
-    "zh": "用自然语言指令自动化操作你的移动设备——与 LLM 无关的移动端 Agent 🤖"
+    "de": "Open-Source-Framework für mobile Automatisierung unter Android und iOS. Nutze Python, CLI oder MCP, um lokale Geräte und Emulatoren zu steuern oder Cloud-Smartphone-Flotten im großen Maßstab zu automatisieren. Automatisiere App-Workflows, teste Apps, führe Benchmarks aus und entwickle LLM-gestützte Mobile-Use-KI-Agenten. 🤖",
+    "en": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate cloud phone fleets at scale. Automate app workflows, test apps, run benchmarks, and build LLM-powered mobile-use AI agents. 🤖",
+    "es": "Framework de código abierto de automatización móvil para Android e iOS. Usa Python, la CLI o MCP para controlar dispositivos locales y emuladores o automatizar flotas de teléfonos en la nube a escala. Automatiza flujos de apps, prueba apps, ejecuta benchmarks y crea agentes de IA móviles impulsados por LLM. 🤖",
+    "fr": "Framework open source d'automatisation mobile pour Android et iOS. Utilisez Python, la CLI ou MCP pour contrôler des appareils locaux et des émulateurs ou automatiser des flottes de téléphones cloud à grande échelle. Automatisez vos workflows d'applications, testez vos apps, exécutez des benchmarks et créez des agents IA mobiles propulsés par des LLM. 🤖",
+    "ja": "Android および iOS 向けのオープンソースモバイル自動化フレームワーク。Python、CLI、または MCP を使用してローカル端末やエミュレータを制御し、クラウドフォンフリートを大規模に自動化できます。アプリワークフローの自動化、アプリテスト、ベンチマーク実行、LLM 駆動のモバイル操作 AI エージェント構築を実現します。🤖",
+    "ko": "Android 및 iOS용 오픈소스 모바일 자동화 프레임워크입니다. Python, CLI 또는 MCP를 사용해 로컬 기기와 에뮬레이터를 제어하거나 클라우드 폰 플릿을 대규모로 자동화하세요. 앱 워크플로 자동화, 앱 테스트, 벤치마크 실행, LLM 기반 모바일 사용 AI 에이전트 구축을 지원합니다. 🤖",
+    "pt": "Framework de código aberto de automação móvel para Android e iOS. Use Python, a CLI ou MCP para controlar dispositivos locais e emuladores ou automatizar frotas de smartphones na nuvem em escala. Automatize fluxos de aplicativos, teste apps, execute benchmarks e crie agentes de IA móveis alimentados por LLM. 🤖",
+    "ru": "Фреймворк с открытым исходным кодом для мобильной автоматизации на Android и iOS. Используйте Python, CLI или MCP для управления локальными устройствами и эмуляторами или масштабной автоматизации парков облачных смартфонов. Автоматизируйте сценарии приложений, тестируйте приложения, запускайте бенчмарки и создавайте мобильных ИИ-агентов на базе LLM. 🤖",
+    "zh": "面向 Android 和 iOS 的开源移动端自动化框架。使用 Python、CLI 或 MCP 控制本地设备与模拟器，或大规模自动化云手机集群。支持自动化应用工作流、测试应用、运行基准测试以及构建基于 LLM 的移动端操作 AI Agent。🤖"
   },
   "translations": {
     "de": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     },
     "es": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     },
     "fr": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     },
     "ja": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     },
     "ko": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     },
     "pt": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     },
     "ru": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     },
     "zh": {
-      "source_sha": "beb28e207a06e656c811bf1653893c2e749cb834",
-      "translated_at": "2026-11-30T05:50:00Z"
+      "source_sha": "7c6bdbbbcabdf49e08b863772b96643d5dbc19dc",
+      "translated_at": "2026-12-12T06:36:50Z"
     }
   }
 }
