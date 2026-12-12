@@ -1,0 +1,567 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "updated_at": "2026-12-12T23:55:45.414Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "mksglu",
+      "repo": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "descriptions": {
+        "de": "Kostenloses lokales Plugin, das Tool-Ausgaben aus dem Kontextfenster Ihres Coding-Agents heraushält. Sandbox und SQLite-FTS5-Suche, 99 % weniger Bytes im Kontext. Funktioniert mit Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI und 4 weiteren Agents. Keine Telemetrie.",
+        "en": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+        "es": "Complemento local gratuito que mantiene la salida de herramientas fuera de la ventana de contexto de tu agente de programación. Sandbox y búsqueda SQLite FTS5, 99 % menos bytes en contexto. Compatible con Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI y 4 agentes más. Cero telemetría.",
+        "fr": "Plugin local gratuit qui maintient les sorties d'outils hors de la fenêtre de contexte de votre agent de codage. Sandbox et recherche SQLite FTS5, 99 % d'octets en moins dans le contexte. Compatible avec Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI et 4 autres agents. Zéro télémétrie.",
+        "ja": "ツール出力をコーディングエージェントのコンテキストウィンドウから除外する無料のローカルプラグイン。サンドボックスと SQLite FTS5 検索によりコンテキスト消費を 99% 削減。Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI など計 11 種のエージェントに対応。テレメトリなし。",
+        "ko": "도구 출력을 코딩 에이전트의 컨텍스트 창 밖으로 분리해 주는 무료 로컬 플러그인. 샌드박스와 SQLite FTS5 검색으로 컨텍스트 바이트를 99% 절감합니다. Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI 외 4개 에이전트를 지원하며 텔레메트리가 전혀 없습니다.",
+        "pt": "Plugin local gratuito que mantém a saída de ferramentas fora da janela de contexto do seu agente de programação. Sandbox e busca SQLite FTS5, 99% menos bytes no contexto. Funciona com Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI e mais 4 agentes. Zero telemetria.",
+        "ru": "Бесплатный локальный плагин, который выносит вывод инструментов за пределы контекстного окна вашего coding-агента. Песочница и поиск SQLite FTS5 — на 99% меньше байт в контексте. Работает с Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI и ещё 4 агентами. Без телеметрии.",
+        "zh": "免费本地插件，将工具输出隔离在编程 Agent 的上下文窗口之外。内置沙箱与 SQLite FTS5 搜索，上下文体积减少 99%。支持 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 等 11 款 Agent，零遥测。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 37887,
+      "forks": 2759,
+      "today_stars": 1273,
+      "built_by": [
+        {
+          "username": "mksglu",
+          "profile_url": "https://github.com/mksglu",
+          "avatar": "https://avatars.githubusercontent.com/u/6067714?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ipedro",
+          "profile_url": "https://github.com/ipedro",
+          "avatar": "https://avatars.githubusercontent.com/u/380338?s=40&v=4"
+        },
+        {
+          "username": "ousamabenyounes",
+          "profile_url": "https://github.com/ousamabenyounes",
+          "avatar": "https://avatars.githubusercontent.com/u/2910651?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "zed-industries",
+      "repo": "gpui",
+      "url": "https://github.com/zed-industries/gpui",
+      "description": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+      "descriptions": {
+        "de": "Ein GPU-beschleunigtes Open-Source-UI-Framework für Rust, das Immediate- und Retained-Modus kombiniert. 🚀",
+        "en": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+        "es": "Un framework de UI de código abierto acelerado por GPU para Rust que combina los modos inmediato y retenido. 🚀",
+        "fr": "Un framework d'interface graphique open source accéléré par GPU pour Rust, combinant les modes immédiat et retenu. 🚀",
+        "ja": "イミディエイトモードとリテインドモードを組み合わせた、Rust 向け GPU アクセラレーション対応のオープンソース UI フレームワーク。🚀",
+        "ko": "즉시 모드와 유지 모드를 결합한 Rust용 GPU 가속 오픈소스 UI 프레임워크. 🚀",
+        "pt": "Um framework de UI open source acelerado por GPU para Rust que combina os modos imediato e retido. 🚀",
+        "ru": "Открытый UI-фреймворк для Rust с ускорением на GPU, объединяющий immediate- и retained-режимы. 🚀",
+        "zh": "面向 Rust 的 GPU 加速开源 UI 框架，融合立即模式与保留模式。🚀"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 5996,
+      "forks": 589,
+      "today_stars": 648,
+      "built_by": [
+        {
+          "username": "Veykril",
+          "profile_url": "https://github.com/Veykril",
+          "avatar": "https://avatars.githubusercontent.com/u/3757771?s=40&v=4"
+        },
+        {
+          "username": "Anthony-Eid",
+          "profile_url": "https://github.com/Anthony-Eid",
+          "avatar": "https://avatars.githubusercontent.com/u/56899983?s=40&v=4"
+        },
+        {
+          "username": "reflectronic",
+          "profile_url": "https://github.com/reflectronic",
+          "avatar": "https://avatars.githubusercontent.com/u/27514983?s=40&v=4"
+        },
+        {
+          "username": "SomeoneToIgnore",
+          "profile_url": "https://github.com/SomeoneToIgnore",
+          "avatar": "https://avatars.githubusercontent.com/u/2690773?s=40&v=4"
+        },
+        {
+          "username": "ConradIrwin",
+          "profile_url": "https://github.com/ConradIrwin",
+          "avatar": "https://avatars.githubusercontent.com/u/94272?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "langbot-app",
+      "repo": "LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
+      "descriptions": {
+        "en": "AI agents that work in your chats — workflow, Agent and knowledge-base orchestration, plugin system; bots for Discord, Slack, LINE, Telegram, WeChat (Enterprise WeChat, WeCom bot, Official Account), Feishu, DingTalk, QQ, WhatsApp, Matrix; integrated with ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
+        "de": "KI-Agenten, die in deinen Chats arbeiten – Workflow-, Agent- und Wissensbasis-Orchestrierung sowie Plugin-System; Bots für Discord, Slack, LINE, Telegram, WeChat (Unternehmens-WeChat, WeCom-Bot, Official Account), Feishu, DingTalk, QQ, WhatsApp, Matrix; integriert mit ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes-Agent, Multica",
+        "es": "Agentes de IA que trabajan en tus chats: orquestación de flujo de trabajo, agentes y base de conocimientos, sistema de plugins; bots para Discord, Slack, LINE, Telegram, WeChat (WeChat empresarial, bot WeCom, cuenta oficial), Feishu, DingTalk, QQ, WhatsApp, Matrix; integrado con ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
+        "fr": "Des agents IA qui travaillent dans vos chats : orchestration de workflows, d'agents et de bases de connaissances, système de plugins ; bots pour Discord, Slack, LINE, Telegram, WeChat (WeChat d'entreprise, bot WeCom, compte officiel), Feishu, DingTalk, QQ, WhatsApp, Matrix ; intégration avec ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
+        "ja": "チャット内で動作する AI エージェント。ワークフロー・エージェント・ナレッジベースのオーケストレーションとプラグインシステムを備え、Discord / Slack / LINE / Telegram / WeChat（企業 WeChat、WeCom ボット、公式アカウント）/ Feishu / DingTalk / QQ / WhatsApp / Matrix 向けボットに対応。ChatGPT (GPT)、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、OpenClaw / Hermes agent、Multica と連携。",
+        "ko": "채팅에서 바로 동작하는 AI 에이전트. 워크플로우·에이전트·지식 베이스 오케스트레이션과 플러그인 시스템을 제공하며, Discord, Slack, LINE, Telegram, WeChat(기업 WeChat, WeCom 봇, 공식 계정), Feishu, DingTalk, QQ, WhatsApp, Matrix용 봇을 지원합니다. ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica와 연동.",
+        "pt": "Agentes de IA que trabalham nos seus chats: orquestração de workflow, agentes e base de conhecimento, sistema de plugins; bots para Discord, Slack, LINE, Telegram, WeChat (WeChat empresarial, bot WeCom, conta oficial), Feishu, DingTalk, QQ, WhatsApp, Matrix; integrado com ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
+        "ru": "ИИ-агенты, которые работают в ваших чатах: оркестрация рабочих процессов, агентов и баз знаний, система плагинов; боты для Discord, Slack, LINE, Telegram, WeChat (корпоративный WeChat, бот WeCom, официальный аккаунт), Feishu, DingTalk, QQ, WhatsApp, Matrix; интеграция с ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
+        "zh": "让 AI 在对话里干活：Workflow、Agent、知识库编排、插件系统；支持 Discord / Slack / LINE / Telegram / WeChat（企业微信、企微智能机器人、公众号）/ 飞书 / 钉钉 / QQ / WhatsApp / Matrix 机器人；集成 ChatGPT(GPT)、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、OpenClaw / Hermes agent、Multica"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 23893,
+      "forks": 2542,
+      "today_stars": 926,
+      "built_by": [
+        {
+          "username": "RockChinQ",
+          "profile_url": "https://github.com/RockChinQ",
+          "avatar": "https://avatars.githubusercontent.com/u/45992437?s=40&v=4"
+        },
+        {
+          "username": "huanghuoguoguo",
+          "profile_url": "https://github.com/huanghuoguoguo",
+          "avatar": "https://avatars.githubusercontent.com/u/60681390?s=40&v=4"
+        },
+        {
+          "username": "multica-agent",
+          "profile_url": "https://github.com/multica-agent",
+          "avatar": "https://avatars.githubusercontent.com/u/280515704?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "dadachann",
+          "profile_url": "https://github.com/dadachann",
+          "avatar": "https://avatars.githubusercontent.com/u/185672915?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "BaaRai",
+      "repo": "ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+      "descriptions": {
+        "en": "ARTEX: autonomous AI penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
+        "de": "ARTEX: autonomes KI-System für Penetrationstests. Selbstgehostet, modellunabhängig, Befunde mit nachweisbarer Evidenz. Community-Weiterführung von Autumn-27/ARTEX, AGPL-3.0.",
+        "es": "ARTEX: sistema autónomo de pruebas de penetración con IA. Autoalojado, independiente del modelo, hallazgos respaldados por evidencia. Continuación comunitaria de Autumn-27/ARTEX, AGPL-3.0.",
+        "fr": "ARTEX : système autonome de test d'intrusion par IA. Auto-hébergé, indépendant du modèle, résultats étayés par des preuves. Continuation communautaire d'Autumn-27/ARTEX, AGPL-3.0.",
+        "ja": "ARTEX: AI による自律的な侵入テストシステム。セルフホスト型、モデル非依存、エビデンスに裏付けられた結果。Autumn-27/ARTEX のコミュニティ継承プロジェクト、AGPL-3.0.",
+        "ko": "ARTEX: 자율형 AI 침투 테스트 시스템. 자체 호스팅, 모델 무관, 증거 기반 결과 제공. Autumn-27/ARTEX의 커뮤니티 계속 프로젝트, AGPL-3.0.",
+        "pt": "ARTEX: sistema autônomo de testes de penetração com IA. Auto-hospedado, independente do modelo, descobertas respaldadas por evidência. Continuação comunitária do Autumn-27/ARTEX, AGPL-3.0.",
+        "ru": "ARTEX: автономная система ИИ для тестирования на проникновение. Самостоятельный хостинг, независимость от модели, находки, подкреплённые доказательствами. Общественное продолжение Autumn-27/ARTEX, AGPL-3.0.",
+        "zh": "ARTEX：AI 自主渗透测试系统。自托管、模型无关、结论有据可查。Autumn-27/ARTEX 的社区延续项目，AGPL-3.0。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 39182,
+      "forks": 14350,
+      "today_stars": 1068,
+      "built_by": [
+        {
+          "username": "BaaRai",
+          "profile_url": "https://github.com/BaaRai",
+          "avatar": "https://avatars.githubusercontent.com/u/130491490?s=40&v=4"
+        },
+        {
+          "username": "Autumn-27",
+          "profile_url": "https://github.com/Autumn-27",
+          "avatar": "https://avatars.githubusercontent.com/u/53844290?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Coff0xc",
+          "profile_url": "https://github.com/Coff0xc",
+          "avatar": "https://avatars.githubusercontent.com/u/184964491?s=40&v=4"
+        },
+        {
+          "username": "neouks",
+          "profile_url": "https://github.com/neouks",
+          "avatar": "https://avatars.githubusercontent.com/u/26845888?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "PathOfBuildingCommunity",
+      "repo": "PathOfBuilding-PoE2",
+      "url": "https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2",
+      "description": "",
+      "descriptions": {
+        "de": "",
+        "en": "",
+        "es": "",
+        "fr": "",
+        "ja": "",
+        "ko": "",
+        "pt": "",
+        "ru": "",
+        "zh": ""
+      },
+      "language": "Lua",
+      "language_color": "#000080",
+      "stars": 2192,
+      "forks": 910,
+      "today_stars": 108,
+      "built_by": [
+        {
+          "username": "Wires77",
+          "profile_url": "https://github.com/Wires77",
+          "avatar": "https://avatars.githubusercontent.com/u/1209372?s=40&v=4"
+        },
+        {
+          "username": "LocalIdentity",
+          "profile_url": "https://github.com/LocalIdentity",
+          "avatar": "https://avatars.githubusercontent.com/u/31035929?s=40&v=4"
+        },
+        {
+          "username": "ppoelzl",
+          "profile_url": "https://github.com/ppoelzl",
+          "avatar": "https://avatars.githubusercontent.com/u/33464174?s=40&v=4"
+        },
+        {
+          "username": "Blitz54",
+          "profile_url": "https://github.com/Blitz54",
+          "avatar": "https://avatars.githubusercontent.com/u/7105377?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "cloudflare",
+      "repo": "security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "descriptions": {
+        "de": "Ein Coding-Agent-Skill für mehrphasige Sicherheitsaudits mit unabhängig verifizierten, maschinenlesbaren Ergebnissen",
+        "en": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+        "es": "Una skill de agente de programación para auditorías de seguridad multifase con hallazgos verificados de forma independiente y legibles por máquina",
+        "fr": "Une skill d'agent de codage pour des audits de sécurité multi-phases avec des résultats vérifiés indépendamment et lisibles par machine",
+        "ja": "独立検証済みの機械可読な結果を出力する、多段階セキュリティ監査向けのコーディングエージェント skill",
+        "ko": "독립적으로 검증된 기계 판독 가능한 결과를 제공하는 다단계 보안 감사용 코딩 에이전트 skill",
+        "pt": "Uma skill de agente de programação para auditorias de segurança multifásicas com resultados verificados de forma independente e legíveis por máquina",
+        "ru": "Навык кодинг-агента для многоэтапных аудитов безопасности с независимо проверяемыми машиночитаемыми результатами",
+        "zh": "用于多阶段安全审计的编码 Agent Skill，产出经独立验证、机器可读的审计结果"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 86287,
+      "forks": 6264,
+      "today_stars": 1418,
+      "built_by": [
+        {
+          "username": "literally-dan",
+          "profile_url": "https://github.com/literally-dan",
+          "avatar": "https://avatars.githubusercontent.com/u/9935415?s=40&v=4"
+        },
+        {
+          "username": "CooperSheroy",
+          "profile_url": "https://github.com/CooperSheroy",
+          "avatar": "https://avatars.githubusercontent.com/u/59650384?s=40&v=4"
+        },
+        {
+          "username": "kennysarnoski-jarvis",
+          "profile_url": "https://github.com/kennysarnoski-jarvis",
+          "avatar": "https://avatars.githubusercontent.com/u/228360615?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "koala73",
+      "repo": "worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "descriptions": {
+        "de": "Open-Source-Dashboard für globale Echtzeit-Aufklärung, REST-API und MCP-Server – live Geopolitik, Konflikte, Schifffahrtsengpässe, Märkte und Länderrisiken.",
+        "en": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+        "es": "Panel de inteligencia global en tiempo real de código abierto, API REST y servidor MCP: geopolítica, conflictos, cuellos de botella marítimos, mercados y riesgo país en vivo.",
+        "fr": "Tableau de bord de renseignement mondial en temps réel open source, API REST et serveur MCP : géopolitique, conflits, goulets d'étranglement maritimes, marchés et risque pays en direct.",
+        "ja": "オープンソースのリアルタイム世界情勢ダッシュボード、REST API、MCP サーバー。地政学、紛争、海上チョークポイント、市場、カントリーリスクをリアルタイムに可視化します。",
+        "ko": "오픈소스 실시간 글로벌 정보 대시보드, REST API, MCP 서버로 지정학, 분쟁, 해상 요충지, 시장, 국가 리스크를 실시간으로 보여줍니다.",
+        "pt": "Painel de inteligência global em tempo real de código aberto, API REST e servidor MCP: geopolítica, conflitos, gargalos marítimos, mercados e risco-país ao vivo.",
+        "ru": "Открытая панель глобальной аналитики в реальном времени, REST API и MCP-сервер: геополитика, конфликты, морские узкие места, рынки и страновые риски.",
+        "zh": "开源的实时全球情报看板、REST API 与 MCP 服务器——实时呈现地缘政治、冲突、航运要道、市场与国家风险。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 93512,
+      "forks": 14894,
+      "today_stars": 608,
+      "built_by": [
+        {
+          "username": "koala73",
+          "profile_url": "https://github.com/koala73",
+          "avatar": "https://avatars.githubusercontent.com/u/996596?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "SebastienMelki",
+          "profile_url": "https://github.com/SebastienMelki",
+          "avatar": "https://avatars.githubusercontent.com/u/5787993?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "CopilotKit",
+      "repo": "OpenBot",
+      "url": "https://github.com/CopilotKit/OpenBot",
+      "description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+      "descriptions": {
+        "en": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+        "de": "Die offene, selbst hostbare Alternative zu geschlossenen KI-Bots. Produktionsreif, vollständig anpassbar und lässt sich in jeden Stack einbinden: beliebiger Agent, beliebiges Modell, beliebiges Tool.",
+        "es": "La alternativa abierta y autoalojable a los bots de IA cerrados. Lista para producción, totalmente personalizable y se integra en cualquier pila: cualquier agente, cualquier modelo, cualquier herramienta.",
+        "fr": "L'alternative ouverte et auto-hébergeable aux bots IA fermés. Prêt pour la production, entièrement personnalisable et compatible avec toutes les piles : n'importe quel agent, n'importe quel modèle, n'importe quel outil.",
+        "ja": "クローズドな AI ボットに対する、オープンでセルフホスト可能な代替品。本番環境対応、完全カスタマイズ可能で、あらゆるスタックに接続できます：任意のエージェント、任意のモデル、任意のツール。",
+        "ko": "폐쇄형 AI 봇을 대체하는 오픈 소스 셀프 호스팅 솔루션. 프로덕션 준비가 완료되고 완전히 커스텀 가능하며, 어떤 에이전트·모델·도구든 모든 스택에 연결할 수 있습니다.",
+        "pt": "A alternativa aberta e auto-hospedável aos bots de IA fechados. Pronta para produção, totalmente personalizável e conectável a qualquer stack: qualquer agente, qualquer modelo, qualquer ferramenta.",
+        "ru": "Открытая, самостоятельно размещаемая альтернатива закрытым ИИ-ботам. Готово к продакшену, полностью настраивается и подключается к любому стеку: любой агент, любая модель, любой инструмент.",
+        "zh": "面向闭源 AI 机器人的开源、可自托管替代方案。生产就绪、高度可定制，可接入任意技术栈：任意 Agent、任意模型、任意工具。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 15524,
+      "forks": 2239,
+      "today_stars": 223,
+      "built_by": [
+        {
+          "username": "davidmckayv",
+          "profile_url": "https://github.com/davidmckayv",
+          "avatar": "https://avatars.githubusercontent.com/u/1574202?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "guidovizoso",
+          "profile_url": "https://github.com/guidovizoso",
+          "avatar": "https://avatars.githubusercontent.com/u/27702539?s=40&v=4"
+        },
+        {
+          "username": "kevin9327",
+          "profile_url": "https://github.com/kevin9327",
+          "avatar": "https://avatars.githubusercontent.com/u/5299031?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "NousResearch",
+      "repo": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "descriptions": {
+        "de": "Der Agent, der mit Ihnen wächst",
+        "en": "The agent that grows with you",
+        "es": "El agente que crece contigo",
+        "fr": "L'agent qui grandit avec vous",
+        "ja": "あなたとともに成長するエージェント",
+        "ko": "당신과 함께 성장하는 에이전트",
+        "pt": "O agente que cresce com você",
+        "ru": "Агент, который растёт вместе с вами",
+        "zh": "与你共同成长的 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 271121,
+      "forks": 62196,
+      "today_stars": 336,
+      "built_by": [
+        {
+          "username": "teknium1",
+          "profile_url": "https://github.com/teknium1",
+          "avatar": "https://avatars.githubusercontent.com/u/127238744?s=40&v=4"
+        },
+        {
+          "username": "kshitijk4poor",
+          "profile_url": "https://github.com/kshitijk4poor",
+          "avatar": "https://avatars.githubusercontent.com/u/82637225?s=40&v=4"
+        },
+        {
+          "username": "OutThisLife",
+          "profile_url": "https://github.com/OutThisLife",
+          "avatar": "https://avatars.githubusercontent.com/u/770929?s=40&v=4"
+        },
+        {
+          "username": "c2h5oh",
+          "profile_url": "https://github.com/c2h5oh",
+          "avatar": "https://avatars.githubusercontent.com/u/446070?s=40&v=4"
+        },
+        {
+          "username": "BearHuddleston",
+          "profile_url": "https://github.com/BearHuddleston",
+          "avatar": "https://avatars.githubusercontent.com/u/196404565?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "DietrichGebert",
+      "repo": "ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "descriptions": {
+        "de": "Lässt Ihren KI-Agenten wie den faulsten Senior-Entwickler im Raum denken. Der beste Code ist der Code, den Sie nie geschrieben haben.",
+        "en": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+        "es": "Hace que tu agente de IA piense como el desarrollador senior más vago de la sala. El mejor código es el que nunca escribiste.",
+        "fr": "Fait réfléchir votre agent IA comme le développeur senior le plus paresseux de la salle. Le meilleur code est celui que vous n'avez jamais écrit.",
+        "ja": "AI エージェントを、その場で一番面倒くさがりなシニア開発者のように考えさせます。最高のコードは、書かずに済ませたコードです。",
+        "ko": "AI 에이전트가 방 안에서 가장 게으른 시니어 개발자처럼 생각하게 합니다. 최고의 코드는 쓰지 않아도 되는 코드입니다.",
+        "pt": "Faz seu agente de IA pensar como o desenvolvedor sênior mais preguiçoso da sala. O melhor código é aquele que você nunca escreveu.",
+        "ru": "Заставляет ваш ИИ-агент мыслить как самый ленивый старший разработчик в комнате. Лучший код — это код, который вы никогда не писали.",
+        "zh": "让你的 AI Agent 像屋里最懒的资深开发一样思考：最好的代码，就是你从没写过的代码。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 210585,
+      "forks": 12613,
+      "today_stars": 1110,
+      "built_by": [
+        {
+          "username": "DietrichGebert",
+          "profile_url": "https://github.com/DietrichGebert",
+          "avatar": "https://avatars.githubusercontent.com/u/137048761?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ousamabenyounes",
+          "profile_url": "https://github.com/ousamabenyounes",
+          "avatar": "https://avatars.githubusercontent.com/u/2910651?s=40&v=4"
+        },
+        {
+          "username": "Lakshya77089",
+          "profile_url": "https://github.com/Lakshya77089",
+          "avatar": "https://avatars.githubusercontent.com/u/169168095?s=40&v=4"
+        },
+        {
+          "username": "dhedhialy",
+          "profile_url": "https://github.com/dhedhialy",
+          "avatar": "https://avatars.githubusercontent.com/u/91044156?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "weave-os",
+      "repo": "router",
+      "url": "https://github.com/weave-os/router",
+      "description": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+      "descriptions": {
+        "de": "Modell-Router für agentische Systeme. Leitet jeden Prompt in unter 50 ms an das passende Modell. Senken Sie die Kosten um 40–70 % mit nur einer Endpunkt-Änderung.",
+        "en": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+        "es": "Enrutador de modelos para sistemas agénticos. Dirige cada prompt al modelo adecuado en menos de 50 ms. Reduce los costos un 40–70 % con solo cambiar un endpoint.",
+        "fr": "Routeur de modèles pour systèmes agentiques. Achemine chaque prompt vers le bon modèle en moins de 50 ms. Réduisez vos coûts de 40–70 % avec un simple changement d'endpoint.",
+        "ja": "エージェントシステム向けモデルルーター。すべてのプロンプトを 50 ミリ秒以内に適切なモデルへ振り分けます。エンドポイントの変更だけでコストを 40–70 % 削減。",
+        "ko": "에이전틱 시스템을 위한 모델 라우터. 모든 프롬프트를 50ms 이내에 적절한 모델로 라우팅합니다. 엔드포인트 변경만으로 비용을 40–70% 절감.",
+        "pt": "Roteador de modelos para sistemas agênticos. Encaminha cada prompt para o modelo certo em menos de 50 ms. Reduza os custos em 40–70 % com apenas uma mudança de endpoint.",
+        "ru": "Маршрутизатор моделей для агентных систем. Направляет каждый запрос к нужной модели менее чем за 50 мс. Снижение затрат на 40–70 % одним изменением endpoint.",
+        "zh": "面向 Agent 系统的模型路由，在 50ms 内把每个 prompt 分发到合适的模型；仅需更换 endpoint，即可降低 40–70% 成本。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 6292,
+      "forks": 507,
+      "today_stars": 293,
+      "built_by": [
+        {
+          "username": "steventohme",
+          "profile_url": "https://github.com/steventohme",
+          "avatar": "https://avatars.githubusercontent.com/u/56594084?s=40&v=4"
+        },
+        {
+          "username": "aminsamir45",
+          "profile_url": "https://github.com/aminsamir45",
+          "avatar": "https://avatars.githubusercontent.com/u/115834029?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "weave-router",
+          "profile_url": "https://github.com/weave-router",
+          "avatar": "https://avatars.githubusercontent.com/u/316744942?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "twobirdsfly",
+      "repo": "Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "descriptions": {
+        "en": "Cross-platform adult content client for image galleries, videos, audio, novels and game resources; unified search, rankings, reading and playback, subscription tracking, offline downloads and privacy controls.",
+        "de": "Plattformübergreifender Client für Erwachseneninhalte mit Bildergalerien, Videos, Audio, Romanen und Spielen; einheitliche Suche, Ranglisten, Lesen und Wiedergabe, Abonnement-Tracking, Offline-Downloads und Datenschutz.",
+        "es": "Cliente multiplataforma de contenido para adultos para galerías de imágenes, vídeos, audio, novelas y juegos; búsqueda unificada, rankings, lectura y reproducción, suscripciones, descargas sin conexión y controles de privacidad.",
+        "fr": "Client multiplateforme de contenu adulte pour galeries d'images, vidéos, audio, romans et jeux : recherche unifiée, classements, lecture et écoute, abonnements, téléchargements hors ligne et contrôles de confidentialité.",
+        "ja": "画像ギャラリー、動画、音声、小説、ゲーム向けのクロスプラットフォーム成人向けコンテンツクライアント。統合検索、ランキング、閲覧・再生、フォロー購読、オフラインダウンロード、プライバシー保護に対応。",
+        "ko": "이미지 갤러리, 동영상, 오디오, 소설, 게임을 위한 크로스 플랫폼 성인 콘텐츠 클라이언트. 통합 검색, 순위, 읽기 및 재생, 구독 업데이트, 오프라인 다운로드, 개인정보 보호 기능을 제공합니다.",
+        "pt": "Cliente multiplataforma de conteúdo adulto para galerias de imagens, vídeos, áudio, romances e jogos; pesquisa unificada, rankings, leitura e reprodução, assinaturas, downloads offline e controles de privacidade.",
+        "ru": "Кроссплатформенный клиент контента для взрослых: галереи изображений, видео, аудио, романы и игры; единый поиск, рейтинги, чтение и воспроизведение, подписки, загрузка офлайн и настройки конфиденциальности.",
+        "zh": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 9791,
+      "forks": 1250,
+      "today_stars": 1638,
+      "built_by": [
+        {
+          "username": "twobirdsfly",
+          "profile_url": "https://github.com/twobirdsfly",
+          "avatar": "https://avatars.githubusercontent.com/u/96719161?s=40&v=4"
+        },
+        {
+          "username": "wym572",
+          "profile_url": "https://github.com/wym572",
+          "avatar": "https://avatars.githubusercontent.com/u/3462704?s=40&v=4"
+        },
+        {
+          "username": "rangerTao",
+          "profile_url": "https://github.com/rangerTao",
+          "avatar": "https://avatars.githubusercontent.com/u/980101?s=40&v=4"
+        },
+        {
+          "username": "dclindev",
+          "profile_url": "https://github.com/dclindev",
+          "avatar": "https://avatars.githubusercontent.com/u/273524347?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
