@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "owner": "CopilotKit",
+  "repo": "OpenBot",
+  "default_branch": "main",
+  "stargazers_count": 15688,
+  "topics": [
+    "ag-ui",
+    "agent-governance",
+    "ai-agents",
+    "browser-automation",
+    "copilotkit",
+    "generative-ui",
+    "mcp"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "74f08c649b4b2023f010d906c2b8d910c7310316",
+    "committed_at": "2026-12-12T09:29:38Z"
+  },
+  "descriptions": {
+    "de": "Die offene, selbst hostbare Alternative zu geschlossenen KI-Bots. Produktionsreif, vollständig anpassbar und lässt sich in jeden Stack einbinden: beliebiger Agent, beliebiges Modell, beliebiges Tool.",
+    "en": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
+    "es": "La alternativa abierta y autoalojable a los bots de IA cerrados. Lista para producción, totalmente personalizable y se integra en cualquier pila: cualquier agente, cualquier modelo, cualquier herramienta.",
+    "fr": "L'alternative ouverte et auto-hébergeable aux bots IA fermés. Prêt pour la production, entièrement personnalisable et compatible avec toutes les piles : n'importe quel agent, n'importe quel modèle, n'importe quel outil.",
+    "ja": "クローズドな AI ボットに対する、オープンでセルフホスト可能な代替品。本番環境対応、完全カスタマイズ可能で、あらゆるスタックに接続できます：任意のエージェント、任意のモデル、任意のツール。",
+    "ko": "폐쇄형 AI 봇을 대체하는 오픈 소스 셀프 호스팅 솔루션. 프로덕션 준비가 완료되고 완전히 커스텀 가능하며, 어떤 에이전트·모델·도구든 모든 스택에 연결할 수 있습니다.",
+    "pt": "A alternativa aberta e auto-hospedável aos bots de IA fechados. Pronta para produção, totalmente personalizável e conectável a qualquer stack: qualquer agente, qualquer modelo, qualquer ferramenta.",
+    "ru": "Открытая, самостоятельно размещаемая альтернатива закрытым ИИ-ботам. Готово к продакшену, полностью настраивается и подключается к любому стеку: любой агент, любая модель, любой инструмент.",
+    "zh": "面向闭源 AI 机器人的开源、可自托管替代方案。生产就绪、高度可定制，可接入任意技术栈：任意 Agent、任意模型、任意工具。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "74f08c649b4b2023f010d906c2b8d910c7310316",
+      "translated_at": "2026-12-13T15:46:00Z"
+    }
+  }
+}
