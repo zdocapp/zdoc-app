@@ -1,16 +1,26 @@
 #!/usr/bin/env node
 /**
- * Local maintainer onboarding helper for GitHub Issues labeled `approved`.
+ * Local maintainer onboarding & triage helper for GitHub Issues (`repo-request` / `approved`).
  * Zero external dependencies, zero LLM API calls — designed to pair with a local Coding Agent.
  *
  * Modes:
- *   1. Inspect open `approved` Issues (read-only, idempotent):
+ *   1. Triage open `repo-request` Issues (read-only hard checks + review payload, idempotent):
+ *      node content/scripts/local-onboard-issues.mjs --triage [--json]
+ *
+ *   2. Apply triage decisions with built-in hard-check guardrails (idempotent):
+ *      node content/scripts/local-onboard-issues.mjs --triage-approve <issue_number>
+ *      node content/scripts/local-onboard-issues.mjs --triage-needs-info <issue_number>
+ *      node content/scripts/local-onboard-issues.mjs --triage-reject <issue_number> [--reason "<text>"]
+ *      node content/scripts/local-onboard-issues.mjs --triage-human-review <issue_number>
+ *      node content/scripts/local-onboard-issues.mjs --triage-close-indexed <issue_number>
+ *
+ *   3. Inspect open `approved` Issues ready for onboarding (read-only, idempotent):
  *      node content/scripts/local-onboard-issues.mjs [--json]
  *
- *   2. Register a repo into content/registry.json (appends to end, idempotent):
- *      node content/scripts/local-onboard-issues.mjs --register owner/repo [--preview]
+ *   4. Register a repo into content/registry.json (appends to end, idempotent):
+ *      node content/scripts/local-onboard-issues.mjs --register owner/repo [--preview] [--preserve-terms "A,B"]
  *
- *   3. Comment live URLs and close `approved` Issues already published on origin/main:
+ *   5. Comment live URLs and close `approved` Issues already published on origin/main:
  *      node content/scripts/local-onboard-issues.mjs --close-published [--dry-run] [--allow-local]
  */
 
@@ -41,7 +51,15 @@ const LANG_DISPLAY_NAMES = {
   zh: "简体中文",
 };
 const MIN_README_BYTES = 500;
+const README_EXCERPT_CHARS = 4000;
 const SLUG_RE = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
+
+const LABEL_REQUEST = "repo-request";
+const LABEL_APPROVED = "approved";
+const LABEL_NEEDS_INFO = "needs-info";
+const LABEL_HUMAN_REVIEW = "needs-human-review";
+const LABEL_REJECTED = "rejected";
+const LABEL_ONBOARD_FAILED = "onboard-failed";
 
 const LATIN_STOPWORDS = {
   en: new Set([
@@ -66,10 +84,23 @@ const LATIN_STOPWORDS = {
   ]),
 };
 
+function parsePositiveIssueNumber(raw) {
+  const n = Number.parseInt(String(raw || "").trim(), 10);
+  return Number.isInteger(n) && n > 0 ? n : 0;
+}
+
 function parseArgs(argv) {
   const args = {
     json: false,
+    triage: false,
+    triageApprove: 0,
+    triageNeedsInfo: 0,
+    triageReject: 0,
+    triageHumanReview: 0,
+    triageCloseIndexed: 0,
+    reason: "",
     register: "",
+    preserveTerms: [],
     preview: false,
     closePublished: false,
     dryRun: false,
@@ -79,7 +110,22 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--json") args.json = true;
+    else if (a === "--triage") args.triage = true;
+    else if (a === "--triage-approve" && argv[i + 1]) args.triageApprove = parsePositiveIssueNumber(argv[++i]);
+    else if (a === "--triage-needs-info" && argv[i + 1]) args.triageNeedsInfo = parsePositiveIssueNumber(argv[++i]);
+    else if (a === "--triage-reject" && argv[i + 1]) args.triageReject = parsePositiveIssueNumber(argv[++i]);
+    else if (a === "--triage-human-review" && argv[i + 1]) args.triageHumanReview = parsePositiveIssueNumber(argv[++i]);
+    else if (a === "--triage-close-indexed" && argv[i + 1]) args.triageCloseIndexed = parsePositiveIssueNumber(argv[++i]);
+    else if (a === "--reason" && argv[i + 1]) args.reason = argv[++i].trim();
     else if (a === "--register" && argv[i + 1]) args.register = argv[++i].trim();
+    else if (a === "--preserve-terms" && argv[i + 1]) {
+      args.preserveTerms.push(
+        ...argv[++i]
+          .split(",")
+          .map((s) => s.trim())
+          .filter(Boolean)
+      );
+    }
     else if (a === "--preview") args.preview = true;
     else if (a === "--close-published") args.closePublished = true;
     else if (a === "--dry-run") args.dryRun = true;
@@ -356,27 +402,222 @@ function hasCompleteLocalTranslations(entry) {
   }
 }
 
-async function inspectUpstreamRepo(slug) {
+export function extractIssueNotes(bodyRaw) {
+  const body = String(bodyRaw || "").trim();
+  if (!body) return "";
+  if (/Auto-submitted via zdoc\.app/i.test(body)) return "";
+
+  const notesMatch = body.match(/###\s*Notes(?:\s*\(Optional\))?\s*\r?\n+([\s\S]*?)(?:\r?\n###\s+|$)/i);
+  if (notesMatch) {
+    const extracted = notesMatch[1].trim();
+    if (!extracted || /^_no response_$/i.test(extracted)) return "";
+    return extracted.slice(0, 1000);
+  }
+
+  // Fallback for free-form manual issues (strip boilerplate form sections if any)
+  return body.slice(0, 1000);
+}
+
+export function buildNeedsInfoComment(reasonCode, context = {}) {
+  const slug = context.canonicalSlug || context.requestedSlug || "";
+  const addUrl = slug
+    ? `https://zdoc.app/en/add?repo=${encodeURIComponent(slug)}`
+    : "https://zdoc.app/en/add";
+
+  switch (reasonCode) {
+    case "missing_zdoc_link": {
+      const lines = [
+        `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
+        "",
+        "Before we can approve and publish multilingual README translations, the repository's official README must embed a `zdoc.app` translation link pointing to this repository.",
+        "",
+        `- Generate your ready-to-paste badge or language links here: ${addUrl}`,
+      ];
+      if (context.isFork) {
+        const parentNote = context.parentSlug ? ` (upstream: \`${context.parentSlug}\`)` : "";
+        lines.push(
+          `- Since this is a fork${parentNote}, please make sure the embedded link points directly to \`${slug}\` rather than the upstream repository.`
+        );
+      }
+      lines.push(
+        "",
+        "Once you add the link to your README, there is no need to open a new issue — our daily review will automatically re-check this issue and approve it."
+      );
+      return lines.join("\n");
+    }
+    case "no_readme":
+    case "readme_too_short": {
+      const sizeNote =
+        typeof context.readmeBytes === "number"
+          ? ` (currently ${context.readmeBytes} bytes)`
+          : "";
+      return [
+        `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
+        "",
+        `We require a readable README file with at least ${MIN_README_BYTES} bytes of content${sizeNote} (plus an embedded \`zdoc.app\` link) so we can generate high-quality multilingual translations.`,
+        "",
+        `- Badge & link generator: ${addUrl}`,
+        "",
+        "Once your README is updated, there is no need to open a new issue — our daily review will automatically re-check this issue.",
+      ].join("\n");
+    }
+    case "not_found":
+    case "repo_unavailable": {
+      return [
+        `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
+        "",
+        "We could not access this repository via the GitHub API — it may not exist yet, or it may be private, archived, or disabled.",
+        "",
+        "Please make sure the repository is public and active, verify the `owner/repo` slug in this issue, and embed a `zdoc.app` link in its README. Our daily review will automatically re-check this issue once updated.",
+      ].join("\n");
+    }
+    case "invalid_slug":
+    default: {
+      return [
+        "Thanks for submitting a repository to **zdoc.app**!",
+        "",
+        "We could not find a valid GitHub `owner/repo` slug in this issue. Please update the issue title or description with the full repository URL (for example, `https://github.com/owner/repo`) and make sure its README embeds a `zdoc.app` link.",
+        "",
+        `- Badge & link generator: ${addUrl}`,
+        "",
+        "Our daily review will automatically re-check this issue once updated.",
+      ].join("\n");
+    }
+  }
+}
+
+export function buildRejectedComment(slug, reason = "") {
+  const safeReason = String(reason || "")
+    .replace(/[\r\n]+/g, " ")
+    .replace(/[`<>]/g, "")
+    .trim()
+    .slice(0, 240);
+
+  const lines = [
+    `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**.`,
+    "",
+    "After reviewing the repository, it does not currently meet our guidelines for open-source documentation indexing on zdoc.app.",
+  ];
+  if (safeReason) {
+    lines.push("", `> ${safeReason}`);
+  }
+  lines.push(
+    "",
+    "If you believe this was a mistake or after the repository documentation is updated, feel free to reply here and a maintainer will take another look."
+  );
+  return lines.join("\n");
+}
+
+function getIssueLabelNames(issue) {
+  return (issue?.labels || [])
+    .map((l) => (typeof l === "string" ? l : l?.name))
+    .filter(Boolean);
+}
+
+function hasLabel(issue, labelName) {
+  const target = labelName.toLowerCase();
+  return getIssueLabelNames(issue).some((n) => n.toLowerCase() === target);
+}
+
+async function addIssueLabels(issueNumber, labels) {
+  const list = [...new Set((labels || []).filter(Boolean))];
+  if (list.length === 0) return;
+  await ghRequest(
+    `/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/issues/${issueNumber}/labels`,
+    { method: "POST", body: { labels: list } }
+  );
+}
+
+async function removeIssueLabelSafe(issueNumber, labelName) {
+  await ghRequest(
+    `/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/issues/${issueNumber}/labels/${encodeURIComponent(labelName)}`,
+    { method: "DELETE", allow404: true }
+  ).catch(() => {});
+}
+
+async function createIssueComment(issueNumber, body) {
+  await ghRequest(
+    `/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/issues/${issueNumber}/comments`,
+    { method: "POST", body: { body } }
+  );
+}
+
+async function fetchOpenRepoRequestIssueOrExit(issueNumber, actionName) {
+  if (!GITHUB_TOKEN) {
+    console.error(
+      `[local-onboard] Missing GITHUB_TOKEN in content/.env (required for ${actionName}; fallback to process.env/gh is disabled).`
+    );
+    process.exit(1);
+  }
+  if (!Number.isInteger(issueNumber) || issueNumber <= 0) {
+    console.error(`[local-onboard] Invalid issue number for ${actionName}.`);
+    process.exit(1);
+  }
+  const issue = await ghRequest(
+    `/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/issues/${issueNumber}`,
+    { allow404: true }
+  );
+  if (!issue) {
+    console.error(`[local-onboard] Issue #${issueNumber} not found.`);
+    process.exit(1);
+  }
+  if (issue.pull_request) {
+    console.error(`[local-onboard] #${issueNumber} is a pull request, not an issue.`);
+    process.exit(1);
+  }
+  if (issue.state !== "open") {
+    console.error(`[local-onboard] Issue #${issueNumber} is already ${issue.state}.`);
+    process.exit(1);
+  }
+  if (!hasLabel(issue, LABEL_REQUEST)) {
+    console.error(
+      `[local-onboard] Refusing ${actionName} on #${issueNumber}: issue does not carry required "${LABEL_REQUEST}" label.`
+    );
+    process.exit(1);
+  }
+  return issue;
+}
+
+async function inspectUpstreamRepo(slug, { includeDetails = false } = {}) {
   const [reqOwner, reqRepo] = slug.split("/");
   const info = await ghRequest(`/repos/${encodeURIComponent(reqOwner)}/${encodeURIComponent(reqRepo)}`, {
     allow404: true,
   });
-  if (!info) return { ok: false, reason: "Repository not found (404)" };
-  if (info.private || info.archived || info.disabled) {
-    return { ok: false, reason: "Repository is private, archived, or disabled" };
-  }
+  if (!info) return { ok: false, reasonCode: "not_found", reason: "Repository not found (404)" };
 
   const canonicalOwner = info.owner?.login || reqOwner;
   const canonicalRepo = info.name || reqRepo;
   const canonicalSlug = `${canonicalOwner}/${canonicalRepo}`;
   const stars = Number(info.stargazers_count) || 0;
+  const isFork = Boolean(info.fork);
+  const parentSlug = typeof info.parent?.full_name === "string" ? info.parent.full_name : "";
+
+  if (info.private || info.archived || info.disabled) {
+    return {
+      ok: false,
+      reasonCode: "repo_unavailable",
+      canonicalSlug,
+      stars,
+      isFork,
+      parentSlug,
+      reason: "Repository is private, archived, or disabled",
+    };
+  }
 
   const readmeInfo = await ghRequest(
     `/repos/${encodeURIComponent(canonicalOwner)}/${encodeURIComponent(canonicalRepo)}/readme`,
     { allow404: true }
   );
   if (!readmeInfo?.content) {
-    return { ok: false, canonicalSlug, stars, reason: "Repository has no README file" };
+    return {
+      ok: false,
+      reasonCode: "no_readme",
+      canonicalSlug,
+      stars,
+      isFork,
+      parentSlug,
+      reason: "Repository has no README file",
+    };
   }
 
   const readmeText = Buffer.from(readmeInfo.content, "base64").toString("utf8");
@@ -384,8 +625,11 @@ async function inspectUpstreamRepo(slug) {
   if (readmeBytes < MIN_README_BYTES) {
     return {
       ok: false,
+      reasonCode: "readme_too_short",
       canonicalSlug,
       stars,
+      isFork,
+      parentSlug,
       readmeBytes,
       reason: `README too short (${readmeBytes} B < ${MIN_README_BYTES} B)`,
     };
@@ -399,18 +643,33 @@ async function inspectUpstreamRepo(slug) {
   const embeddedLangs = extractEmbeddedLangsFromReadme(readmeText, [canonicalSlug, slug]);
   const targetLangs = resolveTargetLangs(embeddedLangs, detectedSourceLang);
 
-  return {
+  const result = {
     ok: true,
     canonicalOwner,
     canonicalRepo,
     canonicalSlug,
     stars,
+    isFork,
+    parentSlug,
     readmeBytes,
     hasZdocLink,
     detectedSourceLang,
     embeddedLangs,
     targetLangs,
   };
+
+  if (includeDetails) {
+    result.description = typeof info.description === "string" ? info.description.trim() : "";
+    result.topics = Array.isArray(info.topics) ? info.topics : [];
+    result.language = typeof info.language === "string" ? info.language : "";
+    result.license = typeof info.license?.spdx_id === "string" ? info.license.spdx_id : "";
+    result.homepage = typeof info.homepage === "string" ? info.homepage.trim() : "";
+    result.createdAt = typeof info.created_at === "string" ? info.created_at : "";
+    result.pushedAt = typeof info.pushed_at === "string" ? info.pushed_at : "";
+    result.readmeExcerpt = readmeText.slice(0, README_EXCERPT_CHARS);
+  }
+
+  return result;
 }
 
 function readOriginMainFile(relPath) {
@@ -601,6 +860,410 @@ async function cmdInspect(args) {
   }
 }
 
+async function cmdTriage(args) {
+  const issues = await listOpenApprovedIssues(LABEL_REQUEST);
+  const registry = readRegistry();
+  const originMainRegistry = readOriginMainRegistry();
+
+  const readyForReview = [];
+  const needsInfo = [];
+  const waitingInfo = [];
+  const alreadyIndexed = [];
+  const duplicates = [];
+  const errors = [];
+  let skippedLabeled = 0;
+
+  const seenCanonicalToIssue = new Map();
+
+  for (const iss of issues) {
+    if (
+      hasLabel(iss, LABEL_APPROVED) ||
+      hasLabel(iss, LABEL_REJECTED) ||
+      hasLabel(iss, LABEL_HUMAN_REVIEW)
+    ) {
+      skippedLabeled++;
+      continue;
+    }
+
+    const hadNeedsInfo = hasLabel(iss, LABEL_NEEDS_INFO);
+    const slug = extractSlugFromIssue(iss.title, iss.body);
+
+    if (!slug) {
+      const item = {
+        issue_number: iss.number,
+        issue_url: iss.html_url,
+        title: iss.title,
+        reason_code: "invalid_slug",
+        reason: "No valid owner/repo slug found in issue title or body",
+      };
+      if (hadNeedsInfo) waitingInfo.push(item);
+      else needsInfo.push(item);
+      continue;
+    }
+
+    const existing = findRegistryEntry(registry, slug);
+    if (existing && hasCompleteLocalTranslations(existing)) {
+      const canonicalSlug = `${existing.owner}/${existing.repo}`;
+      const publishedEntry = originMainRegistry ? findRegistryEntry(originMainRegistry, canonicalSlug) : null;
+      alreadyIndexed.push({
+        issue_number: iss.number,
+        issue_url: iss.html_url,
+        slug: canonicalSlug,
+        published_on_origin_main: Boolean(publishedEntry && publishedEntry.enabled !== false),
+      });
+      if (!seenCanonicalToIssue.has(canonicalSlug.toLowerCase())) {
+        seenCanonicalToIssue.set(canonicalSlug.toLowerCase(), iss.number);
+      }
+      continue;
+    }
+
+    let upstream;
+    try {
+      upstream = await inspectUpstreamRepo(slug, { includeDetails: true });
+    } catch (err) {
+      errors.push({
+        issue_number: iss.number,
+        issue_url: iss.html_url,
+        requested_slug: slug,
+        error: err instanceof Error ? err.message : String(err),
+      });
+      continue;
+    }
+    if (!upstream.ok) {
+      const item = {
+        issue_number: iss.number,
+        issue_url: iss.html_url,
+        requested_slug: slug,
+        slug: upstream.canonicalSlug || slug,
+        is_fork: Boolean(upstream.isFork),
+        parent_slug: upstream.parentSlug || "",
+        readme_bytes: upstream.readmeBytes ?? null,
+        reason_code: upstream.reasonCode || "repo_unavailable",
+        reason: upstream.reason,
+      };
+      if (hadNeedsInfo) waitingInfo.push(item);
+      else needsInfo.push(item);
+      continue;
+    }
+
+    const existingCanonical = findRegistryEntry(registry, upstream.canonicalSlug);
+    if (existingCanonical && hasCompleteLocalTranslations(existingCanonical)) {
+      const canonicalSlug = `${existingCanonical.owner}/${existingCanonical.repo}`;
+      const publishedEntry = originMainRegistry ? findRegistryEntry(originMainRegistry, canonicalSlug) : null;
+      alreadyIndexed.push({
+        issue_number: iss.number,
+        issue_url: iss.html_url,
+        slug: canonicalSlug,
+        published_on_origin_main: Boolean(publishedEntry && publishedEntry.enabled !== false),
+      });
+      if (!seenCanonicalToIssue.has(canonicalSlug.toLowerCase())) {
+        seenCanonicalToIssue.set(canonicalSlug.toLowerCase(), iss.number);
+      }
+      continue;
+    }
+
+    if (!upstream.hasZdocLink) {
+      const item = {
+        issue_number: iss.number,
+        issue_url: iss.html_url,
+        requested_slug: slug,
+        slug: upstream.canonicalSlug,
+        stars: upstream.stars,
+        is_fork: upstream.isFork,
+        parent_slug: upstream.parentSlug,
+        readme_bytes: upstream.readmeBytes,
+        reason_code: "missing_zdoc_link",
+        reason: "README does not embed a zdoc.app or readme-i18n.com link pointing to this repository",
+      };
+      if (hadNeedsInfo) waitingInfo.push(item);
+      else needsInfo.push(item);
+      continue;
+    }
+
+    const key = upstream.canonicalSlug.toLowerCase();
+    if (seenCanonicalToIssue.has(key)) {
+      duplicates.push({
+        issue_number: iss.number,
+        issue_url: iss.html_url,
+        slug: upstream.canonicalSlug,
+        duplicate_of: seenCanonicalToIssue.get(key),
+      });
+      continue;
+    }
+    seenCanonicalToIssue.set(key, iss.number);
+
+    readyForReview.push({
+      issue_number: iss.number,
+      issue_url: iss.html_url,
+      title: iss.title,
+      author: iss.user?.login || "",
+      issue_created_at: iss.created_at || "",
+      labels: getIssueLabelNames(iss),
+      had_needs_info: hadNeedsInfo,
+      issue_notes: extractIssueNotes(iss.body),
+      requested_slug: slug,
+      slug: upstream.canonicalSlug,
+      stars: upstream.stars,
+      is_fork: upstream.isFork,
+      parent_slug: upstream.parentSlug,
+      language: upstream.language || "",
+      license: upstream.license || "",
+      description: upstream.description || "",
+      topics: upstream.topics || [],
+      homepage: upstream.homepage || "",
+      repo_created_at: upstream.createdAt || "",
+      repo_pushed_at: upstream.pushedAt || "",
+      readme_bytes: upstream.readmeBytes,
+      detected_source_lang: upstream.detectedSourceLang,
+      embedded_langs: upstream.embeddedLangs,
+      target_langs: upstream.targetLangs,
+      has_zdoc_link: true,
+      readme_excerpt: upstream.readmeExcerpt || "",
+    });
+  }
+
+  const report = {
+    checked_at: new Date().toISOString(),
+    total_open_repo_request: issues.length,
+    skipped_labeled: skippedLabeled,
+    ready_for_review: readyForReview,
+    needs_info: needsInfo,
+    waiting_info: waitingInfo,
+    already_indexed: alreadyIndexed,
+    duplicates,
+    errors,
+  };
+
+  if (args.json) {
+    console.log(JSON.stringify(report, null, 2));
+    return;
+  }
+
+  console.log(
+    `[local-onboard] Triaged ${issues.length} open "${LABEL_REQUEST}" issue(s) (${skippedLabeled} already labeled): ${readyForReview.length} ready for review, ${needsInfo.length} needs-info, ${waitingInfo.length} waiting-info, ${alreadyIndexed.length} already indexed, ${duplicates.length} duplicate, ${errors.length} error.`
+  );
+  for (const r of readyForReview) {
+    const kb = (r.readme_bytes / 1024).toFixed(1);
+    const langsLabel = Array.isArray(r.target_langs) && r.target_langs.length > 0 ? r.target_langs.join(",") : "all(8)";
+    const forkTag = r.is_fork ? `, fork of ${r.parent_slug || "unknown"}` : "";
+    const recoveredTag = r.had_needs_info ? " [recovered from needs-info]" : "";
+    console.log(
+      `  REVIEW   #${r.issue_number}  ${r.slug}  (${r.stars}★, ${kb} KB, src=${r.detected_source_lang}, langs=${langsLabel}${forkTag})${recoveredTag}`
+    );
+  }
+  for (const n of needsInfo) {
+    console.log(`  NEEDS    #${n.issue_number}  ${n.slug || n.title}  [${n.reason_code}] — ${n.reason}`);
+  }
+  for (const w of waitingInfo) {
+    console.log(`  WAITING  #${w.issue_number}  ${w.slug || w.title}  [${w.reason_code}] (already labeled needs-info)`);
+  }
+  for (const a of alreadyIndexed) {
+    console.log(
+      `  INDEXED  #${a.issue_number}  ${a.slug}  (origin/main=${a.published_on_origin_main})`
+    );
+  }
+  for (const d of duplicates) {
+    console.log(`  DUP      #${d.issue_number}  ${d.slug}  (duplicate of #${d.duplicate_of})`);
+  }
+  for (const e of errors) {
+    console.log(`  ERROR    #${e.issue_number}  ${e.requested_slug}  — ${e.error}`);
+  }
+}
+
+async function cmdTriageApprove(args) {
+  const issue = await fetchOpenRepoRequestIssueOrExit(args.triageApprove, "--triage-approve");
+  const slug = extractSlugFromIssue(issue.title, issue.body);
+  if (!slug) {
+    console.error(`[local-onboard] Refusing --triage-approve #${issue.number}: no valid owner/repo slug found.`);
+    process.exit(1);
+  }
+
+  // Independent hard-check guardrail (never bypassed even if caller was prompt-injected)
+  const upstream = await inspectUpstreamRepo(slug);
+  if (!upstream.ok) {
+    console.error(
+      `[local-onboard] Refusing --triage-approve #${issue.number} (${slug}): ${upstream.reason}`
+    );
+    process.exit(1);
+  }
+  if (!upstream.hasZdocLink) {
+    console.error(
+      `[local-onboard] Refusing --triage-approve #${issue.number} (${upstream.canonicalSlug}): README does not embed a zdoc.app / readme-i18n.com link pointing to this repository.`
+    );
+    process.exit(1);
+  }
+
+  const alreadyApproved = hasLabel(issue, LABEL_APPROVED);
+  if (!alreadyApproved) {
+    await addIssueLabels(issue.number, [LABEL_APPROVED]);
+  }
+  for (const staleLabel of [LABEL_NEEDS_INFO, LABEL_HUMAN_REVIEW, LABEL_REJECTED]) {
+    if (hasLabel(issue, staleLabel)) {
+      await removeIssueLabelSafe(issue.number, staleLabel);
+    }
+  }
+
+  console.log(
+    `[local-onboard] ${alreadyApproved ? "Already approved" : "Approved"} #${issue.number} (${upstream.canonicalSlug}, ${upstream.stars}★, ${(upstream.readmeBytes / 1024).toFixed(1)} KB${upstream.isFork ? ", fork" : ""}).`
+  );
+}
+
+async function cmdTriageNeedsInfo(args) {
+  const issue = await fetchOpenRepoRequestIssueOrExit(args.triageNeedsInfo, "--triage-needs-info");
+  if (hasLabel(issue, LABEL_APPROVED)) {
+    console.log(`[local-onboard] Skipping --triage-needs-info #${issue.number}: already labeled "${LABEL_APPROVED}".`);
+    return;
+  }
+  if (hasLabel(issue, LABEL_NEEDS_INFO)) {
+    console.log(
+      `[local-onboard] Skipping --triage-needs-info #${issue.number}: already labeled "${LABEL_NEEDS_INFO}" (avoiding duplicate comment).`
+    );
+    return;
+  }
+
+  const slug = extractSlugFromIssue(issue.title, issue.body);
+  let reasonCode = "invalid_slug";
+  let commentCtx = {};
+
+  if (slug) {
+    const registry = readRegistry();
+    const existing = findRegistryEntry(registry, slug);
+    if (existing && hasCompleteLocalTranslations(existing)) {
+      console.error(
+        `[local-onboard] Refusing --triage-needs-info #${issue.number}: ${existing.owner}/${existing.repo} is already indexed locally. Use --triage-close-indexed instead.`
+      );
+      process.exit(1);
+    }
+
+    const upstream = await inspectUpstreamRepo(slug);
+    if (!upstream.ok) {
+      reasonCode = upstream.reasonCode || "repo_unavailable";
+      commentCtx = {
+        requestedSlug: slug,
+        canonicalSlug: upstream.canonicalSlug || slug,
+        isFork: Boolean(upstream.isFork),
+        parentSlug: upstream.parentSlug || "",
+        readmeBytes: upstream.readmeBytes,
+      };
+    } else if (!upstream.hasZdocLink) {
+      const existingCanonical = findRegistryEntry(registry, upstream.canonicalSlug);
+      if (existingCanonical && hasCompleteLocalTranslations(existingCanonical)) {
+        console.error(
+          `[local-onboard] Refusing --triage-needs-info #${issue.number}: ${existingCanonical.owner}/${existingCanonical.repo} is already indexed locally. Use --triage-close-indexed instead.`
+        );
+        process.exit(1);
+      }
+      reasonCode = "missing_zdoc_link";
+      commentCtx = {
+        requestedSlug: slug,
+        canonicalSlug: upstream.canonicalSlug,
+        isFork: Boolean(upstream.isFork),
+        parentSlug: upstream.parentSlug || "",
+        readmeBytes: upstream.readmeBytes,
+      };
+    } else {
+      console.error(
+        `[local-onboard] Refusing --triage-needs-info #${issue.number} (${upstream.canonicalSlug}): repository now passes all hard checks (including zdoc link). Review and use --triage-approve instead.`
+      );
+      process.exit(1);
+    }
+  }
+
+  const commentBody = buildNeedsInfoComment(reasonCode, commentCtx);
+  await addIssueLabels(issue.number, [LABEL_NEEDS_INFO]);
+  await createIssueComment(issue.number, commentBody);
+  console.log(
+    `[local-onboard] Labeled #${issue.number} "${LABEL_NEEDS_INFO}" [${reasonCode}] and posted guidance comment.`
+  );
+}
+
+async function cmdTriageReject(args) {
+  const issue = await fetchOpenRepoRequestIssueOrExit(args.triageReject, "--triage-reject");
+  if (hasLabel(issue, LABEL_REJECTED)) {
+    console.log(
+      `[local-onboard] Skipping --triage-reject #${issue.number}: already labeled "${LABEL_REJECTED}" (avoiding duplicate comment).`
+    );
+    return;
+  }
+
+  const slug = extractSlugFromIssue(issue.title, issue.body);
+  const commentBody = buildRejectedComment(slug, args.reason);
+
+  await addIssueLabels(issue.number, [LABEL_REJECTED]);
+  for (const staleLabel of [LABEL_APPROVED, LABEL_NEEDS_INFO, LABEL_HUMAN_REVIEW]) {
+    if (hasLabel(issue, staleLabel)) {
+      await removeIssueLabelSafe(issue.number, staleLabel);
+    }
+  }
+  await createIssueComment(issue.number, commentBody);
+  console.log(
+    `[local-onboard] Labeled #${issue.number}${slug ? ` (${slug})` : ""} "${LABEL_REJECTED}" and posted polite guidance comment.`
+  );
+}
+
+async function cmdTriageHumanReview(args) {
+  const issue = await fetchOpenRepoRequestIssueOrExit(args.triageHumanReview, "--triage-human-review");
+  if (hasLabel(issue, LABEL_HUMAN_REVIEW)) {
+    console.log(
+      `[local-onboard] Skipping --triage-human-review #${issue.number}: already labeled "${LABEL_HUMAN_REVIEW}".`
+    );
+    return;
+  }
+
+  await addIssueLabels(issue.number, [LABEL_HUMAN_REVIEW]);
+  console.log(`[local-onboard] Labeled #${issue.number} "${LABEL_HUMAN_REVIEW}" for maintainer follow-up.`);
+}
+
+async function cmdTriageCloseIndexed(args) {
+  const issue = await fetchOpenRepoRequestIssueOrExit(args.triageCloseIndexed, "--triage-close-indexed");
+  const slug = extractSlugFromIssue(issue.title, issue.body);
+  if (!slug) {
+    console.error(`[local-onboard] Refusing --triage-close-indexed #${issue.number}: no valid owner/repo slug found.`);
+    process.exit(1);
+  }
+
+  const originRegistry = readOriginMainRegistry();
+  if (!originRegistry) {
+    console.error("[local-onboard] Could not read origin/main:content/registry.json.");
+    process.exit(1);
+  }
+
+  let publishedEntry = findRegistryEntry(originRegistry, slug);
+  if (!publishedEntry) {
+    const [reqOwner, reqRepo] = slug.split("/");
+    const info = await ghRequest(`/repos/${encodeURIComponent(reqOwner)}/${encodeURIComponent(reqRepo)}`, {
+      allow404: true,
+    }).catch(() => null);
+    if (info?.owner?.login && info?.name) {
+      publishedEntry = findRegistryEntry(originRegistry, `${info.owner.login}/${info.name}`);
+    }
+  }
+
+  if (!publishedEntry || publishedEntry.enabled === false) {
+    console.error(
+      `[local-onboard] Refusing --triage-close-indexed #${issue.number} (${slug}): repository is not yet published and enabled on origin/main.`
+    );
+    process.exit(1);
+  }
+
+  const canonicalSlug = `${publishedEntry.owner}/${publishedEntry.repo}`;
+  const publishedMeta = readPublishedMeta(publishedEntry.owner, publishedEntry.repo, false);
+  const commentBody = buildPublishedComment(canonicalSlug, publishedEntry, publishedMeta);
+
+  await createIssueComment(issue.number, commentBody);
+  for (const staleLabel of [LABEL_NEEDS_INFO, LABEL_ONBOARD_FAILED, LABEL_HUMAN_REVIEW]) {
+    if (hasLabel(issue, staleLabel)) {
+      await removeIssueLabelSafe(issue.number, staleLabel);
+    }
+  }
+  await ghRequest(
+    `/repos/${encodeURIComponent(GITHUB_OWNER)}/${encodeURIComponent(GITHUB_REPO)}/issues/${issue.number}`,
+    { method: "PATCH", body: { state: "closed", state_reason: "completed" } }
+  );
+
+  console.log(`[local-onboard] Commented live URLs and closed already-indexed issue #${issue.number} (${canonicalSlug}).`);
+}
+
 async function cmdRegister(args) {
   const raw = args.register;
   if (!isValidSlug(raw)) {
@@ -625,6 +1288,10 @@ async function cmdRegister(args) {
     existing.repo = upstream.canonicalRepo;
     existing.enabled = true;
     existing.has_zdoc_link = upstream.hasZdocLink;
+    if (args.preserveTerms.length > 0) {
+      const mergedTerms = [...new Set([...(existing.preserve_terms || []), ...args.preserveTerms])];
+      existing.preserve_terms = mergedTerms;
+    }
     for (const candidateAlias of [prevSlug, raw]) {
       if (candidateAlias.toLowerCase() !== upstream.canonicalSlug.toLowerCase()) {
         const aliases = Array.isArray(existing.aliases) ? existing.aliases : [];
@@ -668,7 +1335,7 @@ async function cmdRegister(args) {
     enabled: true,
     featured: false,
     has_zdoc_link: upstream.hasZdocLink,
-    preserve_terms: [],
+    preserve_terms: [...new Set(args.preserveTerms)],
   };
   if (raw.toLowerCase() !== upstream.canonicalSlug.toLowerCase()) {
     entry.aliases = [raw];
@@ -781,7 +1448,19 @@ async function cmdClosePublished(args) {
 
 async function main() {
   const args = parseArgs(process.argv.slice(2));
-  if (args.register) {
+  if (args.triage) {
+    await cmdTriage(args);
+  } else if (args.triageApprove) {
+    await cmdTriageApprove(args);
+  } else if (args.triageNeedsInfo) {
+    await cmdTriageNeedsInfo(args);
+  } else if (args.triageReject) {
+    await cmdTriageReject(args);
+  } else if (args.triageHumanReview) {
+    await cmdTriageHumanReview(args);
+  } else if (args.triageCloseIndexed) {
+    await cmdTriageCloseIndexed(args);
+  } else if (args.register) {
     await cmdRegister(args);
   } else if (args.closePublished) {
     await cmdClosePublished(args);
