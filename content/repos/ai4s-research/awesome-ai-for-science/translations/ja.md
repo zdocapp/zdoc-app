@@ -600,6 +600,7 @@
 - [TorchDrug](https://github.com/DeepGraphLearning/torchdrug) - 創薬のための強力で柔軟な機械学習プラットフォームで、PyTorch バックエンドによる分子性質予測、生成モデル、知識グラフ推論、反応予測の包括的なツールを提供します（1.5K+ stars）
 - [DeepMol](https://github.com/BioSystemsUM/DeepMol) - 創薬ワークフローのための統合 ML/DL フレームワークで、RDKit、DeepChem、scikit-learn を SHAP による説明性とともに統合します
 - [Chemprop](https://github.com/chemprop/chemprop) - 分子性質予測、ADMET モデリング、反応予測のためのメッセージパッシングニューラルネットワークで、MoleculeNet で SOTA を達成し、製薬の創薬で広く使われています（MIT、2.3K+ stars）
+- [KERMT (NVIDIA BioNeMo, arXiv 2025/2026)](https://github.com/NVIDIA-BioNeMo/KERMT) - 低分子医薬品の物性予測（ADMET および速度論）向けの事前学習済み Graph-Transformer モデル。GROVER をマルチ GPU 分散事前学習、タスク親和性グループ化マルチタスクファインチューニング、および cuik-molmaker による GPU 高速化特徴量化で拡張。HuggingFace で対照学習済み重み NV-KERMT-70M v2.1 を公開し、KERMT ベースライン比で Biogen 7.6%、ExpansionRX 9.9%、ChEMBL-MT 9.5% の精度向上を達成。さらに 2 種類のマルチタスク ADMET ベンチマーク分割とエージェントスキルを提供（109+ stars、コードは Apache 2.0 / 重みは NVIDIA Open Model Agreement）
 - [RDKit](https://github.com/rdkit/rdkit) - ケモインフォマティクスツールキット
 - [nvMolKit (NVIDIA BioNeMo, 2025)](https://github.com/NVIDIA-BioNeMo/nvMolKit) - 分子類似性、コンホマー生成、幾何緩和などの計算化学の主要タスク向けの高性能 GPU 加速ライブラリで、創薬や分子モデリングのワークフローを加速するために設計されています（264+ stars、Apache 2.0）
 - [Open Targets](https://www.opentargets.org/) - 創薬標的の体系的同定と優先順位付けのためのオープンソースデータ統合プラットフォームで、EMBL-EBI、Wellcome Sanger Institute、製薬パートナーの遺伝学、ゲノミクス、化学、薬理学のデータを組み合わせ、治療薬の発見を加速します

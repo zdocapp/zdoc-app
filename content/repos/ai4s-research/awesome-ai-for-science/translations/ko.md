@@ -600,6 +600,7 @@
 - [TorchDrug](https://github.com/DeepGraphLearning/torchdrug) - 신약 발견을 위한 강력하고 유연한 머신러닝 플랫폼으로, PyTorch 백엔드 기반의 분자 성질 예측, 생성 모델, 지식 그래프 추론, 반응 예측 도구를 제공합니다 (1.5K+ stars)
 - [DeepMol](https://github.com/BioSystemsUM/DeepMol) - 신약 발견 워크플로를 위한 통합 ML/DL 프레임워크로, RDKit, DeepChem, scikit-learn을 SHAP 설명 가능성과 함께 통합합니다
 - [Chemprop](https://github.com/chemprop/chemprop) - 분자 성질 예측, ADMET 모델링, 반응 예측을 위한 메시지 패싱 신경망으로, MoleculeNet에서 SOTA를 달성하고 제약 신약 발견에서 널리 사용됩니다 (MIT, 2.3K+ stars)
+- [KERMT (NVIDIA BioNeMo, arXiv 2025/2026)](https://github.com/NVIDIA-BioNeMo/KERMT) - 저분자 약물 물성 예측(ADMET 및 동역학)을 위한 사전 학습된 Graph-Transformer 모델로, 멀티 GPU 분산 사전 학습, 작업 친화도 기반 그룹화 멀티태스크 파인튜닝, cuik-molmaker 기반 GPU 가속 피처화로 GROVER를 확장; HuggingFace에 대조 사전 학습된 NV-KERMT-70M v2.1 가중치를 공개해 KERMT 베이스라인 대비 Biogen 7.6%, ExpansionRX 9.9%, ChEMBL-MT 9.5% 성능을 향상했으며 두 가지 멀티태스크 ADMET 벤치마크 분할과 에이전트 스킬을 함께 제공 (109+ stars, Apache 2.0 코드 / NVIDIA Open Model Agreement 가중치)
 - [RDKit](https://github.com/rdkit/rdkit) - 케모인포매틱스 툴킷
 - [nvMolKit (NVIDIA BioNeMo, 2025)](https://github.com/NVIDIA-BioNeMo/nvMolKit) - 분자 유사도, 컨포머 생성, 기하 완화 등 계산 화학의 핵심 작업을 위한 고성능 GPU 가속 라이브러리로, 신약 발견과 분자 모델링 워크플로를 가속하도록 설계되었습니다 (264+ stars, Apache 2.0)
 - [Open Targets](https://www.opentargets.org/) - 약물 표적을 체계적으로 식별하고 우선순위를 정하기 위한 오픈소스 데이터 통합 플랫폼으로, EMBL-EBI, Wellcome Sanger Institute, 제약 파트너의 유전학, 유전체학, 화학, 약리학 데이터를 결합해 치료제 발견을 가속합니다

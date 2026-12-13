@@ -601,6 +601,7 @@
 - [TorchDrug](https://github.com/DeepGraphLearning/torchdrug) - 功能强大且灵活的药物发现机器学习平台，基于 PyTorch 提供分子性质预测、生成模型、知识图谱推理与反应预测的完整工具（1.5K+ stars）
 - [DeepMol](https://github.com/BioSystemsUM/DeepMol) - 面向药物发现工作流的统一 ML/DL 框架，整合 RDKit、DeepChem 与 scikit-learn，并提供 SHAP 可解释性
 - [Chemprop](https://github.com/chemprop/chemprop) - 用于分子性质预测、ADMET 建模与反应预测的消息传递神经网络，在 MoleculeNet 上达到 SOTA，广泛用于制药药物发现（MIT，2.3K+ stars）
+- [KERMT (NVIDIA BioNeMo, arXiv 2025/2026)](https://github.com/NVIDIA-BioNeMo/KERMT) - 面向小分子药物性质预测（ADMET 与动力学）的预训练图 Transformer 模型，基于 GROVER 扩展了多 GPU 分布式预训练、按任务亲和度分组的多任务微调以及 cuik-molmaker GPU 加速特征化；在 HuggingFace 开源 NV-KERMT-70M v2.1 对比预训练权重，相比 KERMT 基线在 Biogen、ExpansionRX 和 ChEMBL-MT 上分别提升 7.6%、9.9% 和 9.5%，并提供两组多任务 ADMET 基准划分与 Agent Skills（109+ stars，代码采用 Apache 2.0 / 权重采用 NVIDIA Open Model Agreement）
 - [RDKit](https://github.com/rdkit/rdkit) - 化学信息学工具包
 - [nvMolKit (NVIDIA BioNeMo, 2025)](https://github.com/NVIDIA-BioNeMo/nvMolKit) - 高性能 GPU 加速库，覆盖分子相似性、构象生成与几何弛豫等关键计算化学任务，旨在加速药物发现与分子建模工作流（264+ stars，Apache 2.0）
 - [Open Targets](https://www.opentargets.org/) - 开源数据整合平台，用于系统性地识别与排序药物靶标，整合 EMBL-EBI、Wellcome Sanger Institute 与制药伙伴的遗传学、基因组学、化学与药理学数据，以加速疗法发现
