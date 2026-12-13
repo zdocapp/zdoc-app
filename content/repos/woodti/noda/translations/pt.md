@@ -27,12 +27,16 @@
   <a href="https://linux.do/">
     <img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" />
   </a>
+  <a href="https://t.me/noda_mac">
+    <img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Grupo do Telegram" />
+  </a>
 </p>
 
 <p>
   <a href="https://woodui.com/noda/"><b>Site oficial</b></a> ·
   <a href="https://woodui.com/noda/docs/"><b>Guia do usuário</b></a> ·
   <a href="https://woodui.com/noda/download/"><b>Download direto</b></a> ·
+  <a href="https://t.me/noda_mac"><b>Grupo do Telegram</b></a> ·
   <a href="#双风格与主题工作室">Visual</a> ·
   <a href="#为什么选择诺达画板">Comparação</a> ·
   <a href="#安装与使用">Instalação</a> ·
@@ -232,11 +236,18 @@ O Noda foi construído nativamente em Swift puro com zero dependências de terce
 
 ## Contribuição e licença
 
-- Sinta-se à vontade para abrir uma [Issue](https://github.com/woodti/noda/issues) com sugestões, enviar um Pull Request ou compartilhar seus modelos `SKILL.md` de arquitetura/produto.
+- Junte-se ao [grupo do Telegram](https://t.me/noda_mac) para trocar dicas de uso, dar feedback ou compartilhar seus modelos `SKILL.md`.
+- Sinta-se à vontade para abrir um [Issue](https://github.com/woodti/noda/issues) ou enviar um Pull Request para melhorar o Noda juntos.
 - Para entender os módulos internos e o design dos formatos de dados, leia a [documentação de arquitetura](docs/ARCHITECTURE.md).
 - Este projeto é distribuído sob a [MIT License](LICENSE).
 
 <div align="center">
   <br />
+  <a href="https://t.me/noda_mac">
+    <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="Escaneie para entrar no grupo do Telegram do Noda" />
+  </a>
+  <br />
+  <sub>Escaneie ou clique para entrar no <a href="https://t.me/noda_mac">grupo do Telegram (t.me/noda_mac)</a></sub>
+  <br /><br />
   <sub>Se o Noda ajudou você a criar um ótimo diagrama de arquitetura ou mapa mental, deixe uma <b>⭐ Star</b> para apoiar softwares open-source nativos para macOS!</sub>
 </div>

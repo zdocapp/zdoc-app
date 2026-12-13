@@ -27,12 +27,16 @@
   <a href="https://linux.do/">
     <img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" />
   </a>
+  <a href="https://t.me/noda_mac">
+    <img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Groupe Telegram" />
+  </a>
 </p>
 
 <p>
   <a href="https://woodui.com/noda/"><b>Site officiel</b></a> ·
   <a href="https://woodui.com/noda/docs/"><b>Guide d'utilisation</b></a> ·
   <a href="https://woodui.com/noda/download/"><b>Téléchargement direct</b></a> ·
+  <a href="https://t.me/noda_mac"><b>Groupe Telegram</b></a> ·
   <a href="#双风格与主题工作室">Visuels</a> ·
   <a href="#为什么选择诺达画板">Comparaison</a> ·
   <a href="#安装与使用">Installation</a> ·
@@ -232,11 +236,18 @@ Noda est développé nativement en pur Swift sans dépendance tierce, et s'inspi
 
 ## Contribuer & Licence
 
-- N'hésitez pas à ouvrir une [Issue](https://github.com/woodti/noda/issues) pour proposer des améliorations, soumettre une Pull Request ou partager vos modèles `SKILL.md`.
+- Rejoignez le [groupe Telegram](https://t.me/noda_mac) pour échanger des astuces d’utilisation, donner votre retour ou partager vos modèles `SKILL.md`.
+- N’hésitez pas à ouvrir une [Issue](https://github.com/woodti/noda/issues) ou à soumettre une Pull Request pour améliorer Noda ensemble.
 - Pour découvrir l'architecture interne et les formats de données, consultez la [documentation d'architecture](docs/ARCHITECTURE.md).
 - Ce projet est publié sous licence [MIT License](LICENSE).
 
 <div align="center">
   <br />
+  <a href="https://t.me/noda_mac">
+    <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="Scannez pour rejoindre le groupe Telegram de Noda" />
+  </a>
+  <br />
+  <sub>Scannez ou cliquez pour rejoindre le <a href="https://t.me/noda_mac">groupe Telegram (t.me/noda_mac)</a></sub>
+  <br /><br />
   <sub>Si Noda vous a aidé à dessiner un beau diagramme d'architecture ou une carte mentale, pensez à laisser une <b>⭐ Star</b> pour soutenir le logiciel open source natif macOS !</sub>
 </div>

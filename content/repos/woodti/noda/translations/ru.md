@@ -27,12 +27,16 @@
   <a href="https://linux.do/">
     <img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" />
   </a>
+  <a href="https://t.me/noda_mac">
+    <img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram-группа" />
+  </a>
 </p>
 
 <p>
   <a href="https://woodui.com/noda/"><b>Официальный сайт</b></a> ·
   <a href="https://woodui.com/noda/docs/"><b>Руководство</b></a> ·
   <a href="https://woodui.com/noda/download/"><b>Прямая загрузка</b></a> ·
+  <a href="https://t.me/noda_mac"><b>Telegram-группа</b></a> ·
   <a href="#双风格与主题工作室">Визуал</a> ·
   <a href="#为什么选择诺达画板">Сравнение</a> ·
   <a href="#安装与使用">Установка</a> ·
@@ -232,11 +236,18 @@ Noda написана нативно на чистом Swift без сторон
 
 ## Участие в разработке и лицензия
 
-- Будем рады вашим отзывам в [Issue](https://github.com/woodti/noda/issues), Pull Request-ам и вашим собственным шаблонам `SKILL.md` для архитектуры и продуктов.
+- Присоединяйтесь к [Telegram-группе](https://t.me/noda_mac), чтобы обмениваться советами по использованию, оставлять отзывы или делиться своими шаблонами `SKILL.md`.
+- Откройте [Issue](https://github.com/woodti/noda/issues) или отправьте Pull Request, чтобы вместе улучшать Noda.
 - Подробности о внутренних модулях и форматах данных доступны в [документации по архитектуре](docs/ARCHITECTURE.md).
 - Проект распространяется под лицензией [MIT License](LICENSE).
 
 <div align="center">
   <br />
+  <a href="https://t.me/noda_mac">
+    <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="Отсканируйте QR-код, чтобы присоединиться к Telegram-группе Noda" />
+  </a>
+  <br />
+  <sub>Отсканируйте или нажмите, чтобы присоединиться к <a href="https://t.me/noda_mac">Telegram-группе (t.me/noda_mac)</a></sub>
+  <br /><br />
   <sub>Если Noda помогла вам нарисовать отличную архитектурную схему или интеллект-карту, поддержите нативный open-source софт для macOS звёздочкой <b>⭐ Star</b>!</sub>
 </div>

@@ -3,7 +3,7 @@
   "owner": "woodti",
   "repo": "noda",
   "default_branch": "main",
-  "stargazers_count": 35,
+  "stargazers_count": 91,
   "topics": [
     "ai",
     "diagram",
@@ -23,8 +23,8 @@
   "source": {
     "lang": "zh",
     "path": "README.md",
-    "sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-    "committed_at": "2026-12-10T14:39:52Z"
+    "sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+    "committed_at": "2026-12-12T05:47:39Z"
   },
   "descriptions": {
     "de": "Noda — Natives, reines Swift-App für macOS mit unendlicher Zeichenfläche und Architekturdiagrammen: Handzeichnungs-/Architekturstil, Mindmaps, Tabellen und AI Skills.",
@@ -39,36 +39,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     },
     "en": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     },
     "es": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     },
     "fr": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     },
     "ja": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     },
     "ko": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     },
     "pt": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     },
     "ru": {
-      "source_sha": "94d7e899edf2d8e9879050642740cd9a798ea587",
-      "translated_at": "2026-12-11T01:57:36Z"
+      "source_sha": "4bcb54f13cfdea7bb1c85385041561ff116989c1",
+      "translated_at": "2026-12-13T00:04:12.921Z"
     }
   }
 }

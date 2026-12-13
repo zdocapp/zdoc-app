@@ -27,12 +27,16 @@
   <a href="https://linux.do/">
     <img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" />
   </a>
+  <a href="https://t.me/noda_mac">
+    <img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram-Gruppe" />
+  </a>
 </p>
 
 <p>
   <a href="https://woodui.com/noda/"><b>Offizielle Website</b></a> ·
   <a href="https://woodui.com/noda/docs/"><b>Benutzerhandbuch</b></a> ·
   <a href="https://woodui.com/noda/download/"><b>Direktdownload</b></a> ·
+  <a href="https://t.me/noda_mac"><b>Telegram-Gruppe</b></a> ·
   <a href="#双风格与主题工作室">Optik</a> ·
   <a href="#为什么选择诺达画板">Vergleich</a> ·
   <a href="#安装与使用">Installation</a> ·
@@ -232,11 +236,18 @@ Noda ist in reinem Swift ohne Drittanbieter-Abhängigkeiten nativ entwickelt und
 
 ## Mitwirken & Lizenz
 
-- Gerne kannst du ein [Issue](https://github.com/woodti/noda/issues) für Feedback eröffnen, einen Pull Request einreichen oder deine eigenen `SKILL.md`-Vorlagen für Architektur und Produktdesign teilen.
+- Tritt der [Telegram-Gruppe](https://t.me/noda_mac) bei, um Anwendungstipps auszutauschen, Feedback zu geben oder eigene `SKILL.md`-Vorlagen zu teilen.
+- Öffne gerne ein [Issue](https://github.com/woodti/noda/issues) oder sende einen Pull Request, um Noda gemeinsam zu verbessern.
 - Details zu internen Modulen und Datenformaten findest du in der [Architekturdokumentation](docs/ARCHITECTURE.md).
 - Dieses Projekt steht unter der [MIT License](LICENSE).
 
 <div align="center">
   <br />
+  <a href="https://t.me/noda_mac">
+    <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="Scannen, um der Noda-Telegram-Gruppe beizutreten" />
+  </a>
+  <br />
+  <sub>Scannen oder klicken, um der <a href="https://t.me/noda_mac">Telegram-Gruppe (t.me/noda_mac)</a> beizutreten</sub>
+  <br /><br />
   <sub>Wenn dir Noda geholfen hat, ein überzeugendes Architekturdiagramm oder eine Mindmap zu erstellen, freuen wir uns über einen <b>⭐ Star</b> zur Unterstützung nativer macOS-Open-Source-Software!</sub>
 </div>

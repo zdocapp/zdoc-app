@@ -27,12 +27,16 @@
   <a href="https://linux.do/">
     <img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" />
   </a>
+  <a href="https://t.me/noda_mac">
+    <img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram Group" />
+  </a>
 </p>
 
 <p>
   <a href="https://woodui.com/noda/"><b>Official Site</b></a> ·
   <a href="https://woodui.com/noda/docs/"><b>User Guide</b></a> ·
   <a href="https://woodui.com/noda/download/"><b>Direct Download</b></a> ·
+  <a href="https://t.me/noda_mac"><b>Telegram Group</b></a> ·
   <a href="#双风格与主题工作室">Visuals</a> ·
   <a href="#为什么选择诺达画板">Comparison</a> ·
   <a href="#安装与使用">Install</a> ·
@@ -232,11 +236,18 @@ Noda is built natively in pure Swift with zero third-party dependencies, and its
 
 ## Contributing & License
 
-- Feel free to open an [Issue](https://github.com/woodti/noda/issues) with feedback, submit a Pull Request, or share your own architecture/product `SKILL.md` templates.
+- Join the [Telegram group](https://t.me/noda_mac) to share usage tips, feedback, or the `SKILL.md` templates you wrote.
+- Feel free to open an [Issue](https://github.com/woodti/noda/issues) or submit a Pull Request to improve Noda together.
 - To learn about internal modules and data format design, read the [Architecture Documentation](docs/ARCHITECTURE.md).
 - This project is open-sourced under the [MIT License](LICENSE).
 
 <div align="center">
   <br />
+  <a href="https://t.me/noda_mac">
+    <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="Scan to join the Noda Telegram group" />
+  </a>
+  <br />
+  <sub>Scan or click to join the <a href="https://t.me/noda_mac">Telegram group (t.me/noda_mac)</a></sub>
+  <br /><br />
   <sub>If Noda helped you draw a great architecture diagram or mind map, consider giving it a <b>⭐ Star</b> to support pure native macOS open-source software!</sub>
 </div>

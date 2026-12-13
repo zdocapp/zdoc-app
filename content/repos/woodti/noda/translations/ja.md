@@ -27,12 +27,16 @@
   <a href="https://linux.do/">
     <img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" />
   </a>
+  <a href="https://t.me/noda_mac">
+    <img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram グループ" />
+  </a>
 </p>
 
 <p>
   <a href="https://woodui.com/noda/"><b>公式サイト</b></a> ·
   <a href="https://woodui.com/noda/docs/"><b>ユーザーガイド</b></a> ·
   <a href="https://woodui.com/noda/download/"><b>直接ダウンロード</b></a> ·
+  <a href="https://t.me/noda_mac"><b>Telegram グループ</b></a> ·
   <a href="#双风格与主题工作室">ビジュアル</a> ·
   <a href="#为什么选择诺达画板">比較</a> ·
   <a href="#安装与使用">インストール</a> ·
@@ -232,11 +236,18 @@ Noda はサードパーティ依存ゼロの純粋 Swift でネイティブ構�
 
 ## コントリビュート＆ライセンス
 
-- ご意見やご要望の [Issue](https://github.com/woodti/noda/issues) 登録、Pull Request の送信、または自作の `SKILL.md` テンプレートの共有を歓迎します。
+- [Telegram グループ](https://t.me/noda_mac) に参加して、利用のヒントの交換、フィードバック、自作の `SKILL.md` テンプレートを共有しましょう。
+- [Issue](https://github.com/woodti/noda/issues) を作成するか Pull Request を送信して、Noda を一緒に改善してください。
 - 内部モジュールやデータ形式の設計については [アーキテクチャドキュメント](docs/ARCHITECTURE.md) をご覧ください。
 - 本プロジェクトは [MIT License](LICENSE) のもとで公開されています。
 
 <div align="center">
   <br />
+  <a href="https://t.me/noda_mac">
+    <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="スキャンして Noda の Telegram グループに参加" />
+  </a>
+  <br />
+  <sub>スキャンまたはクリックで <a href="https://t.me/noda_mac">Telegram グループ (t.me/noda_mac)</a> に参加</sub>
+  <br /><br />
   <sub>Noda が納得のいくアーキテクチャ図やマインドマップ作成に役立ったら、純粋ネイティブ macOS オープンソースソフトウェアへの応援としてぜひ <b>⭐ Star</b> をお願いします！</sub>
 </div>
