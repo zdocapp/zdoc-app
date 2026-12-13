@@ -238,7 +238,6 @@ Noda est développé nativement en pur Swift sans dépendance tierce, et s'inspi
 
 - Rejoignez le [groupe Telegram](https://t.me/noda_mac) pour échanger des astuces d’utilisation, donner votre retour ou partager vos modèles `SKILL.md`.
 - N’hésitez pas à ouvrir une [Issue](https://github.com/woodti/noda/issues) ou à soumettre une Pull Request pour améliorer Noda ensemble.
-- Pour découvrir l'architecture interne et les formats de données, consultez la [documentation d'architecture](docs/ARCHITECTURE.md).
 - Ce projet est publié sous licence [MIT License](LICENSE).
 
 <div align="center">

@@ -238,7 +238,6 @@ Noda is built natively in pure Swift with zero third-party dependencies, and its
 
 - Join the [Telegram group](https://t.me/noda_mac) to share usage tips, feedback, or the `SKILL.md` templates you wrote.
 - Feel free to open an [Issue](https://github.com/woodti/noda/issues) or submit a Pull Request to improve Noda together.
-- To learn about internal modules and data format design, read the [Architecture Documentation](docs/ARCHITECTURE.md).
 - This project is open-sourced under the [MIT License](LICENSE).
 
 <div align="center">

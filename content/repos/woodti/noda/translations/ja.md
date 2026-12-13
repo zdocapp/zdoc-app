@@ -238,7 +238,6 @@ Noda はサードパーティ依存ゼロの純粋 Swift でネイティブ構�
 
 - [Telegram グループ](https://t.me/noda_mac) に参加して、利用のヒントの交換、フィードバック、自作の `SKILL.md` テンプレートを共有しましょう。
 - [Issue](https://github.com/woodti/noda/issues) を作成するか Pull Request を送信して、Noda を一緒に改善してください。
-- 内部モジュールやデータ形式の設計については [アーキテクチャドキュメント](docs/ARCHITECTURE.md) をご覧ください。
 - 本プロジェクトは [MIT License](LICENSE) のもとで公開されています。
 
 <div align="center">
