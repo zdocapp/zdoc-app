@@ -78,6 +78,27 @@ git pull --rebase origin main
   git commit -m "chore(trending): sync GitHub Trending YYYY-MM-DD"
   ```
 
+### 3b. 自动预收录今日英文 Trending 仓（仅 `en -> zh`，跳过自带中文 README）
+1. 先只读扫描今日 Trending 中尚未收录、源 README 为英文（500 B～100 KB）且仓库本身未自带中文 README（如 `README_zh.md`）的候选仓：
+   ```bash
+   node content/scripts/prepare-trending-onboard.mjs --json
+   ```
+2. 若 `eligible` 为空则跳过；否则对每个候选仓按单仓原子流程依次执行：
+   1. 单仓注册到 `content/registry.json` 末尾（`origin: "trending"`, `target_langs: ["zh"]`, `preview_since: YYYY-MM-DD`）并预拉取 `source/README.md` 与 `meta.json`（自动复用 Trending 9 语种简介；`--repo` 传入候选条目的 `trending_slug`）：
+      ```bash
+      node content/scripts/prepare-trending-onboard.mjs --apply --repo {trending_slug} --json
+      ```
+   2. 按 [AGENTS.md](../../../AGENTS.md) 翻译规范仅翻译 `translations/zh.md` 并更新 `meta.json.translations.zh`（若脚本输出 `missing_description_langs` 非空，同时补齐 `meta.json.descriptions` 缺失语种，至少确保 `zh` 与全部 9 语种完整）；
+   3. 运行严格校验（必须 0 errors & 0 warnings）：
+      ```bash
+      node content/scripts/validate.mjs --strict --repo {owner}/{repo}
+      ```
+   4. 原子单仓提交：
+      ```bash
+      git add content/registry.json content/repos/{owner}/{repo}
+      git commit -m "translation({owner}/{repo}): initial 1 language (trending zh preview)"
+      ```
+
 ### 4. 批量上架已 `approved` 的新仓 Issues（幂等）
 1. 获取待上架清单（已收录完整的仓库归类为 `already_indexed` 自动跳过；`pending` 按 README 从小到大排序）：
    ```bash

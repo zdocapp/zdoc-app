@@ -627,6 +627,9 @@ function main() {
     if (r.preview_since !== undefined && (typeof r.preview_since !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(r.preview_since))) {
       errors.push(`registry.json: ${slug} preview_since must be YYYY-MM-DD`);
     }
+    if (r.origin !== undefined && (typeof r.origin !== "string" || !/^[a-z0-9_-]{1,32}$/.test(r.origin))) {
+      errors.push(`registry.json: ${slug} origin must be a lowercase slug (e.g. "trending")`);
+    }
     registryMap.set(key, r);
   }
   for (const r of registry.repos || []) {

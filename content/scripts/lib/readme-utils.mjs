@@ -151,3 +151,68 @@ export function resolveTargetLangs(embeddedLangs, sourceLang) {
   }
   return filtered;
 }
+
+const NATIVE_ZH_FILENAME_RE =
+  /^readme[._-]?(?:zh(?:[._-]?(?:cn|hans|sg|tw|hk|hant))?|cn|chs|sc|chinese|中文)\.md$/i;
+const NATIVE_ZH_PATH_RE =
+  /(?:^|\/)(?:readme[._-]?(?:zh(?:[._-]?(?:cn|hans|sg|tw|hk|hant))?|cn|chs|sc|chinese|中文)\.md|(?:zh|zh[-_]cn|zh[-_]hans|cn)\/readme\.md)$/i;
+const ZDOC_HOST_RE = /^https?:\/\/(?:www\.)?(?:zdoc\.app|readme-i18n\.com)\//i;
+
+const GITHUB_REPO_URL_RE =
+  /^https?:\/\/(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)\/([^/]+)\/([^/]+)\/(.+)$/i;
+
+/**
+ * Detects whether a repository already maintains its own native Chinese README
+ * (either as a root-level file or linked from the main README, excluding zdoc.app links
+ * and links pointing to unrelated GitHub repositories when `repoSlugs` is provided).
+ */
+export function hasNativeChineseReadme(readmeText, rootFileNames = [], repoSlugs = []) {
+  const matches = new Set();
+  const allowedSlugs = new Set(
+    (Array.isArray(repoSlugs) ? repoSlugs : [repoSlugs])
+      .filter((s) => typeof s === "string" && s.includes("/"))
+      .map((s) => s.trim().toLowerCase())
+  );
+
+  for (const name of rootFileNames || []) {
+    if (typeof name === "string" && NATIVE_ZH_FILENAME_RE.test(name.trim())) {
+      matches.add(`file:${name.trim()}`);
+    }
+  }
+
+  const text = String(readmeText || "");
+  const hrefCandidates = [];
+  for (const m of text.matchAll(/\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g)) {
+    hrefCandidates.push(m[1]);
+  }
+  for (const m of text.matchAll(/\bhref\s*=\s*["']([^"']+)["']/gi)) {
+    hrefCandidates.push(m[1]);
+  }
+
+  for (const rawHref of hrefCandidates) {
+    const href = String(rawHref || "").trim();
+    if (!href || ZDOC_HOST_RE.test(href)) continue;
+    const clean = href.split(/[?#]/)[0].replace(/^\.\/+/, "");
+    if (!clean) continue;
+    if (/^https?:\/\//i.test(clean)) {
+      const ghMatch = clean.match(GITHUB_REPO_URL_RE);
+      if (!ghMatch) continue;
+      const targetSlug = `${ghMatch[1]}/${ghMatch[2]}`.toLowerCase();
+      if (allowedSlugs.size > 0 && !allowedSlugs.has(targetSlug)) {
+        continue;
+      }
+      if (NATIVE_ZH_PATH_RE.test(ghMatch[3])) {
+        matches.add(`link:${clean}`);
+      }
+      continue;
+    }
+    if (NATIVE_ZH_PATH_RE.test(clean)) {
+      matches.add(`link:${clean}`);
+    }
+  }
+
+  return {
+    detected: matches.size > 0,
+    matches: [...matches].sort(),
+  };
+}

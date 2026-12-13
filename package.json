@@ -10,6 +10,7 @@
     "content:validate:strict": "node content/scripts/validate.mjs --strict",
     "content:auto-sync": "node content/scripts/daily-agent-sync.mjs",
     "content:trending": "node content/scripts/sync-trending.mjs",
+    "content:trending:onboard": "node content/scripts/prepare-trending-onboard.mjs",
     "dev": "pnpm --dir web dev",
     "dev:worker": "pnpm --dir web dev:worker",
     "check": "pnpm --dir web check",
