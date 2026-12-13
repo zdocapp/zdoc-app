@@ -301,7 +301,40 @@
     });
   }
 
+  function initTrendingTracking(): void {
+    const root = document.querySelector<HTMLElement>("[data-trending-page]");
+    if (!root) return;
+    const locale = (root.getAttribute("data-locale") || "").trim().toLowerCase();
+    if (!SUPPORTED_LOCALES.has(locale)) return;
+
+    emitQueued({ t: "fn", ev: "trending_view", locale });
+
+    const links = Array.from(root.querySelectorAll<HTMLElement>("[data-trending-click]"));
+    for (const link of links) {
+      const kind = (link.getAttribute("data-trending-click") || "").trim().toLowerCase();
+      const repo = (link.getAttribute("data-trending-repo") || "").trim();
+      if (!repo || (kind !== "zdoc" && kind !== "github")) continue;
+      const hasZdoc = link.getAttribute("data-has-zdoc") === "1";
+
+      const handleClick = () => {
+        if (kind === "zdoc") {
+          emit({ t: "fn", ev: "trending_click_zdoc", locale, repo });
+        } else {
+          emit({ t: "fn", ev: "trending_click_github", locale, repo, has_zdoc: hasZdoc });
+        }
+      };
+
+      link.addEventListener("click", handleClick);
+      link.addEventListener("auxclick", (event) => {
+        if ((event as MouseEvent).button === 1) {
+          handleClick();
+        }
+      });
+    }
+  }
+
   initAcquisitionTracking();
   initSlotTracking();
   initAdvertiseFunnel();
+  initTrendingTracking();
 </script>

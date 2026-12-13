@@ -2,13 +2,14 @@
 import BaseLayout from "@/layouts/BaseLayout.astro";
 
 interface Props {
-  activeNav: "traffic" | "metrics";
+  activeNav: "traffic" | "metrics" | "trending";
 }
 
 const { activeNav } = Astro.props;
 
 const NAV_ITEMS = [
   { id: "traffic" as const, label: "流量总览", href: "/admin/traffic" },
+  { id: "trending" as const, label: "Trending 转化", href: "/admin/trending" },
   { id: "metrics" as const, label: "广告与招商", href: "/admin/metrics" },
 ];
 ---

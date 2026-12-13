@@ -1,0 +1,836 @@
+---
+import AdminShell from "@/components/AdminShell.astro";
+import { SUPPORTED_LOCALES } from "@/i18n/config";
+import { getAllRepos } from "@/lib/content";
+
+const repos = getAllRepos();
+
+interface BuildRepoInfo {
+  owner: string;
+  repo: string;
+  hasZdocLink: boolean;
+  autoSync: boolean;
+  origin: string | null;
+  previewSince: string | null;
+  sourceLang: string;
+  langs: string[];
+}
+
+const repoMetaMap: Record<string, BuildRepoInfo> = {};
+let trendingOriginTotal = 0;
+let trendingConverted = 0;
+let trendingPreviewing = 0;
+let trendingPaused = 0;
+
+for (const r of repos) {
+  const key = `${r.meta.owner}/${r.meta.repo}`.toLowerCase();
+  const origin = r.origin || null;
+  const previewSince = r.previewSince || null;
+  repoMetaMap[key] = {
+    owner: r.meta.owner,
+    repo: r.meta.repo,
+    hasZdocLink: Boolean(r.meta.has_zdoc_link),
+    autoSync: r.autoSync,
+    origin,
+    previewSince,
+    sourceLang: r.meta.source.lang,
+    langs: r.availableLangs,
+  };
+  if (origin === "trending") {
+    trendingOriginTotal++;
+    if (r.meta.has_zdoc_link) trendingConverted++;
+    else if (!r.autoSync) trendingPaused++;
+    else trendingPreviewing++;
+  }
+}
+
+const localeLabels: Record<string, string> = {
+  zh: "简体中文",
+  en: "英语",
+  ja: "日语",
+  ko: "韩语",
+  de: "德语",
+  fr: "法语",
+  es: "西班牙语",
+  pt: "葡萄牙语",
+  ru: "俄语",
+};
+
+const pageMeta = {
+  indexedRepos: repos.length,
+  trendingOrigin: {
+    total: trendingOriginTotal,
+    converted: trendingConverted,
+    previewing: trendingPreviewing,
+    paused: trendingPaused,
+  },
+  localeLabels,
+  repoMetaMap,
+};
+---
+
+<AdminShell activeNav="trending">
+  <div data-trending-admin-root data-page-meta={JSON.stringify(pageMeta)} class="space-y-6">
+    <!-- Toolbar -->
+    <div class="border-border bg-surface flex flex-col gap-3 rounded-[8px] border p-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+            <button type="button" data-range-days="7" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              7天
+            </button>
+            <button type="button" data-range-days="14" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              14天
+            </button>
+            <button type="button" data-range-days="30" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              30天
+            </button>
+            <button type="button" data-range-days="90" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              90天
+            </button>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-xs">
+            <input
+              type="date"
+              data-date-start
+              class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+            />
+            <span class="text-text-secondary">→</span>
+            <input
+              type="date"
+              data-date-end
+              class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+            />
+          </div>
+
+          <select
+            data-filter-locale
+            class="border-border bg-main text-text-main h-8 rounded-[6px] border px-2 text-xs"
+          >
+            <option value="">全部语种</option>
+            {SUPPORTED_LOCALES.map((loc) => <option value={loc}>{loc} ({localeLabels[loc] || loc})</option>)}
+          </select>
+
+          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs select-none">
+            <input type="checkbox" data-exclude-today class="accent-[var(--color-accent)]" />
+            <span>仅完整日（排除今日）</span>
+          </label>
+
+          <button
+            type="button"
+            data-refresh-btn
+            class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+          >
+            查询
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            data-copy-json
+            class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+          >
+            复制 JSON
+          </button>
+          <button
+            type="button"
+            data-export-json
+            class="border-border bg-main hover:bg-component text-text-main h-8 cursor-pointer rounded-[6px] border px-3 text-xs font-medium transition-colors"
+          >
+            导出 JSON
+          </button>
+        </div>
+      </div>
+
+      <div class="text-text-secondary flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span data-status-line>加载中...</span>
+        <span data-coverage-line class="font-mono-code"></span>
+      </div>
+    </div>
+
+    <!-- Error banner -->
+    <div
+      data-error-banner
+      class="hidden rounded-[8px] border border-red-500/30 bg-red-500/10 px-4 py-3 text-xs text-red-700 dark:text-red-300"
+    >
+    </div>
+
+    <!-- KPI Grid -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div class="border-border bg-surface rounded-[8px] border p-4">
+        <div class="text-text-secondary text-xs">Trending UV</div>
+        <div data-kpi="uv" class="text-text-main mt-1.5 text-2xl font-semibold tabular-nums">—</div>
+        <div data-kpi="uv-sub" class="text-text-secondary mt-1 text-xs tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-4">
+        <div class="text-text-secondary text-xs">Trending PV</div>
+        <div data-kpi="pv" class="text-text-main mt-1.5 text-2xl font-semibold tabular-nums">—</div>
+        <div data-kpi="pv-sub" class="text-text-secondary mt-1 text-xs tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-4">
+        <div class="text-text-secondary text-xs">站内译文点击（zdoc）</div>
+        <div data-kpi="zdoc-clicks" class="text-text-main mt-1.5 text-2xl font-semibold tabular-nums">—</div>
+        <div data-kpi="zdoc-sub" class="text-text-secondary mt-1 text-xs tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-4">
+        <div class="text-text-secondary text-xs">有译文卡片分流率</div>
+        <div data-kpi="capture-rate" class="text-text-main mt-1.5 text-2xl font-semibold tabular-nums">—</div>
+        <div data-kpi="capture-sub" class="text-text-secondary mt-1 text-xs tabular-nums">—</div>
+      </div>
+
+      <div class="border-border bg-surface rounded-[8px] border p-4">
+        <div class="text-text-secondary text-xs">Trending 预收录仓库</div>
+        <div class="text-text-main mt-1.5 text-2xl font-semibold tabular-nums">{trendingOriginTotal}</div>
+        <div class="text-text-secondary mt-1 text-xs tabular-nums">
+          转正 {trendingConverted} · 预览 {trendingPreviewing} · 暂停 {trendingPaused}
+        </div>
+      </div>
+    </div>
+
+    <!-- Language Opportunity Matrix -->
+    <section class="border-border bg-surface rounded-[8px] border">
+      <div class="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
+        <div>
+          <h2 class="text-text-main text-sm font-semibold">语种机会矩阵（决定下一批扩展哪个语种）</h2>
+          <p class="text-text-secondary mt-0.5 text-xs">
+            对比各语种 Trending 访问量、译文点击、无译文外跳 GitHub 次数及全站缺语种请求（missing_lang）
+          </p>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="border-border bg-main/60 text-text-secondary border-b">
+            <tr>
+              <th class="px-4 py-2.5 font-medium">语种</th>
+              <th class="px-3 py-2.5 text-right font-medium">Trending UV</th>
+              <th class="px-3 py-2.5 text-right font-medium">UV 占比</th>
+              <th class="px-3 py-2.5 text-right font-medium">Trending PV</th>
+              <th class="px-3 py-2.5 text-right font-medium">译文点击</th>
+              <th class="px-3 py-2.5 text-right font-medium">译文 CTR</th>
+              <th class="px-3 py-2.5 text-right font-medium">GitHub（有/无译文）</th>
+              <th class="px-3 py-2.5 text-right font-medium">缺语种请求</th>
+              <th class="px-4 py-2.5 font-medium">信号</th>
+            </tr>
+          </thead>
+          <tbody data-locale-tbody class="divide-border divide-y">
+            <tr>
+              <td colspan="9" class="text-text-secondary px-4 py-6 text-center">加载中...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Daily Trend + Acquisition -->
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+      <section class="border-border bg-surface rounded-[8px] border lg:col-span-2">
+        <div class="border-border flex items-center justify-between border-b px-4 py-3">
+          <h2 class="text-text-main text-sm font-semibold">每日 Trending 流量与点击走势</h2>
+          <div class="text-text-secondary flex items-center gap-3 text-[11px]">
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-2 w-2 rounded-sm bg-[var(--color-accent)]"></span>UV
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-2 w-2 rounded-sm bg-emerald-500"></span>译文点击
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-2 w-2 rounded-sm bg-amber-500/80"></span>GitHub 外跳
+            </span>
+          </div>
+        </div>
+        <div data-daily-chart class="p-4">
+          <p class="text-text-secondary py-8 text-center text-xs">加载中...</p>
+        </div>
+      </section>
+
+      <section class="border-border bg-surface rounded-[8px] border">
+        <div class="border-border border-b px-4 py-3">
+          <h2 class="text-text-main text-sm font-semibold">外部获客来源（Trending 入口）</h2>
+          <p class="text-text-secondary mt-0.5 text-xs">来自外部 Referrer 或 UTM 参数的会话</p>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="border-border bg-main/60 text-text-secondary border-b">
+              <tr>
+                <th class="px-4 py-2 font-medium">来源 / 媒介</th>
+                <th class="px-3 py-2 text-right font-medium">Sessions</th>
+                <th class="px-4 py-2 text-right font-medium">Views</th>
+              </tr>
+            </thead>
+            <tbody data-acq-tbody class="divide-border divide-y">
+              <tr>
+                <td colspan="3" class="text-text-secondary px-4 py-6 text-center">加载中...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- Repo Conversion Table -->
+    <section class="border-border bg-surface rounded-[8px] border">
+      <div class="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
+        <div>
+          <h2 class="text-text-main text-sm font-semibold">Trending 仓库点击与整站阅读转化榜</h2>
+          <p class="text-text-secondary mt-0.5 text-xs">
+            按点击量排序，结合收录状态与整站 README UV，辅助挑选高价值 PR 目标及识别 30 天低效归档仓
+          </p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button
+            type="button"
+            data-repo-filter="all"
+            class="border-border bg-main text-text-main cursor-pointer rounded-[6px] border px-2.5 py-1 font-medium"
+          >
+            全部
+          </button>
+          <button
+            type="button"
+            data-repo-filter="trending"
+            class="border-border text-text-secondary hover:text-text-main cursor-pointer rounded-[6px] border px-2.5 py-1"
+          >
+            仅 Trending 预收录
+          </button>
+          <button
+            type="button"
+            data-repo-filter="unindexed"
+            class="border-border text-text-secondary hover:text-text-main cursor-pointer rounded-[6px] border px-2.5 py-1"
+          >
+            未收录热门
+          </button>
+        </div>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="border-border bg-main/60 text-text-secondary border-b">
+            <tr>
+              <th class="px-4 py-2.5 font-medium">仓库</th>
+              <th class="px-3 py-2.5 font-medium">收录状态</th>
+              <th class="px-3 py-2.5 font-medium">已译语种</th>
+              <th class="px-3 py-2.5 text-right font-medium">译文点击</th>
+              <th class="px-3 py-2.5 text-right font-medium">GitHub（有/无译文）</th>
+              <th class="px-3 py-2.5 text-right font-medium">分流率</th>
+              <th class="px-4 py-2.5 text-right font-medium">整站阅读 UV / PV</th>
+            </tr>
+          </thead>
+          <tbody data-repos-tbody class="divide-border divide-y">
+            <tr>
+              <td colspan="7" class="text-text-secondary px-4 py-6 text-center">加载中...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</AdminShell>
+
+<script>
+  import {
+    downloadFile,
+    escHtml,
+    fmtLocalTime,
+    fmtNum,
+    fmtPct,
+    fmtSignedPct,
+    initAdminShell,
+    setText,
+    type AdminShellController,
+  } from "@/lib/admin-auth";
+
+  interface BuildRepoInfo {
+    owner: string;
+    repo: string;
+    hasZdocLink: boolean;
+    autoSync: boolean;
+    origin: string | null;
+    previewSince: string | null;
+    sourceLang: string;
+    langs: string[];
+  }
+
+  interface PageMeta {
+    indexedRepos: number;
+    trendingOrigin: { total: number; converted: number; previewing: number; paused: number };
+    localeLabels: Record<string, string>;
+    repoMetaMap: Record<string, BuildRepoInfo>;
+  }
+
+  interface TrendingResponse {
+    meta: {
+      generated_at: string;
+      today_utc: string;
+      range: { start: string; end: string; days: number; exclude_today: boolean };
+      filters: { locale: string | null };
+      coverage_since: string | null;
+    };
+    summary: {
+      pv: number;
+      uv: number;
+      avg_daily_uv: number;
+      zh_uv: number;
+      zh_uv_share: number | null;
+      zdoc_clicks: number;
+      zdoc_unique_clicks: number;
+      github_clicks: number;
+      github_clicks_has_zdoc: number;
+      github_clicks_no_zdoc: number;
+      total_clicks: number;
+      zdoc_ctr: number | null;
+      total_ctr: number | null;
+      zdoc_capture_rate: number | null;
+      growth_comparable: boolean;
+      uv_growth_rate: number | null;
+      zdoc_click_growth_rate: number | null;
+    };
+    daily_series: Array<{
+      date: string;
+      pv: number;
+      uv: number;
+      zdoc_clicks: number;
+      github_clicks_has_zdoc: number;
+      github_clicks_no_zdoc: number;
+      is_today: boolean;
+    }>;
+    by_locale: Array<{
+      locale: string;
+      pv: number;
+      uv: number;
+      uv_share: number | null;
+      zdoc_clicks: number;
+      zdoc_ctr: number | null;
+      github_clicks: number;
+      github_clicks_has_zdoc: number;
+      github_clicks_no_zdoc: number;
+      zdoc_capture_rate: number | null;
+      missing_lang_requests: number;
+      missing_lang_unique: number;
+    }>;
+    top_repos: Array<{
+      repo_slug: string;
+      zdoc_clicks: number;
+      zdoc_unique_clicks: number;
+      github_clicks: number;
+      github_clicks_has_zdoc: number;
+      github_clicks_no_zdoc: number;
+      total_clicks: number;
+      zdoc_capture_rate: number | null;
+      site_repo_uv: number;
+      site_repo_pv: number;
+    }>;
+    repo_reads?: Record<string, { uv: number; pv: number }>;
+    acquisition: Array<{
+      source: string;
+      medium: string;
+      campaign: string;
+      sessions: number;
+      views: number;
+    }>;
+  }
+
+  const root = document.querySelector("[data-trending-admin-root]") as HTMLElement | null;
+  const pageMeta: PageMeta = JSON.parse(root?.getAttribute("data-page-meta") || "{}");
+
+  const startInput = document.querySelector("[data-date-start]") as HTMLInputElement | null;
+  const endInput = document.querySelector("[data-date-end]") as HTMLInputElement | null;
+  const localeSelect = document.querySelector("[data-filter-locale]") as HTMLSelectElement | null;
+  const excludeTodayCb = document.querySelector("[data-exclude-today]") as HTMLInputElement | null;
+  const refreshBtn = document.querySelector("[data-refresh-btn]") as HTMLButtonElement | null;
+  const copyJsonBtn = document.querySelector("[data-copy-json]") as HTMLButtonElement | null;
+  const exportJsonBtn = document.querySelector("[data-export-json]") as HTMLButtonElement | null;
+  const errorBanner = document.querySelector("[data-error-banner]") as HTMLElement | null;
+  const rangeBtns = Array.from(document.querySelectorAll("[data-range-days]")) as HTMLButtonElement[];
+  const repoFilterBtns = Array.from(document.querySelectorAll("[data-repo-filter]")) as HTMLButtonElement[];
+
+  let activeDays: number | null = 30;
+  let activeRepoFilter: "all" | "trending" | "unindexed" = "all";
+  let lastPayload: TrendingResponse | null = null;
+  let shellRef: AdminShellController | null = null;
+
+  function highlightRangeBtn(): void {
+    for (const btn of rangeBtns) {
+      const days = Number(btn.getAttribute("data-range-days"));
+      const isActive = activeDays === days;
+      btn.classList.toggle("bg-surface", isActive);
+      btn.classList.toggle("text-text-main", isActive);
+      btn.classList.toggle("font-medium", isActive);
+      btn.classList.toggle("text-text-secondary", !isActive);
+    }
+  }
+
+  function highlightRepoFilterBtn(): void {
+    for (const btn of repoFilterBtns) {
+      const mode = btn.getAttribute("data-repo-filter");
+      const isActive = mode === activeRepoFilter;
+      btn.classList.toggle("bg-main", isActive);
+      btn.classList.toggle("text-text-main", isActive);
+      btn.classList.toggle("font-medium", isActive);
+      btn.classList.toggle("text-text-secondary", !isActive);
+    }
+  }
+
+  function showError(msg: string): void {
+    if (!errorBanner) return;
+    if (!msg) {
+      errorBanner.classList.add("hidden");
+      errorBanner.textContent = "";
+    } else {
+      errorBanner.textContent = msg;
+      errorBanner.classList.remove("hidden");
+    }
+  }
+
+  function renderLocaleTable(data: TrendingResponse): void {
+    const tbody = document.querySelector<HTMLElement>("[data-locale-tbody]");
+    if (!tbody) return;
+    const rows = data.by_locale || [];
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="9" class="text-text-secondary px-4 py-6 text-center">暂无数据</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map((r) => {
+        const label = pageMeta.localeLabels?.[r.locale] || r.locale;
+        let signalBadge = `<span class="text-text-secondary">观察中</span>`;
+        if (r.locale === "zh") {
+          signalBadge = `<span class="rounded-full bg-[var(--color-accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-accent)]">阶段一主推</span>`;
+        } else if (r.locale === "en") {
+          signalBadge = `<span class="border-border bg-main text-text-secondary rounded-full border px-2 py-0.5 text-[11px]">英文源页</span>`;
+        } else if (
+          (r.uv_share !== null && r.uv_share >= 0.1 && r.uv >= 20) ||
+          r.missing_lang_requests >= 20 ||
+          r.github_clicks_no_zdoc >= 15
+        ) {
+          signalBadge = `<span class="rounded-full bg-amber-500/15 px-2 py-0.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">高潜扩展候选</span>`;
+        }
+
+        return `<tr class="hover:bg-main/40">
+          <td class="px-4 py-2.5 font-medium text-text-main">
+            <span class="font-mono-code">${escHtml(r.locale)}</span>
+            <span class="text-text-secondary ml-1.5 font-normal">${escHtml(label)}</span>
+          </td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-main font-medium">${fmtNum(r.uv)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-secondary">${fmtPct(r.uv_share, 1)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-secondary">${fmtNum(r.pv)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-main">${fmtNum(r.zdoc_clicks)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-secondary">${fmtPct(r.zdoc_ctr, 1)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-secondary">
+            ${fmtNum(r.github_clicks_has_zdoc)} / <span class="text-text-main">${fmtNum(r.github_clicks_no_zdoc)}</span>
+          </td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-secondary">${fmtNum(r.missing_lang_requests)}</td>
+          <td class="px-4 py-2.5">${signalBadge}</td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderDailyChart(data: TrendingResponse): void {
+    const container = document.querySelector<HTMLElement>("[data-daily-chart]");
+    if (!container) return;
+    const series = data.daily_series || [];
+    if (series.length === 0) {
+      container.innerHTML = `<p class="text-text-secondary py-8 text-center text-xs">暂无每日趋势数据</p>`;
+      return;
+    }
+
+    const maxVal = Math.max(
+      1,
+      ...series.map((d) => Math.max(d.uv, d.zdoc_clicks, d.github_clicks_has_zdoc + d.github_clicks_no_zdoc)),
+    );
+
+    const bars = series
+      .map((d) => {
+        const ghTotal = d.github_clicks_has_zdoc + d.github_clicks_no_zdoc;
+        const uvH = Math.round((d.uv / maxVal) * 100);
+        const zdocH = Math.round((d.zdoc_clicks / maxVal) * 100);
+        const ghH = Math.round((ghTotal / maxVal) * 100);
+        const label = d.date.slice(5);
+        const tip = `${d.date}${d.is_today ? " (今日进行中)" : ""}\nUV: ${d.uv} / PV: ${d.pv}\n译文点击: ${d.zdoc_clicks}\nGitHub 外跳: ${ghTotal} (有译文 ${d.github_clicks_has_zdoc} / 无译文 ${d.github_clicks_no_zdoc})`;
+        return `<div class="group flex min-w-[14px] flex-1 flex-col items-center gap-1" title="${escHtml(tip)}">
+          <div class="flex h-36 w-full items-end justify-center gap-[2px]">
+            <div class="w-1/3 rounded-t-[2px] bg-[var(--color-accent)] transition-opacity group-hover:opacity-80" style="height: ${Math.max(d.uv > 0 ? 3 : 0, uvH)}%"></div>
+            <div class="w-1/3 rounded-t-[2px] bg-emerald-500 transition-opacity group-hover:opacity-80" style="height: ${Math.max(d.zdoc_clicks > 0 ? 3 : 0, zdocH)}%"></div>
+            <div class="w-1/3 rounded-t-[2px] bg-amber-500/80 transition-opacity group-hover:opacity-80" style="height: ${Math.max(ghTotal > 0 ? 3 : 0, ghH)}%"></div>
+          </div>
+          <span class="font-mono-code text-text-secondary text-[10px] ${series.length > 20 ? "hidden sm:inline" : ""}">${escHtml(label)}</span>
+        </div>`;
+      })
+      .join("");
+
+    container.innerHTML = `<div class="overflow-x-auto"><div class="flex min-w-[420px] items-end gap-1 pt-2">${bars}</div></div>`;
+  }
+
+  function renderAcquisitionTable(data: TrendingResponse): void {
+    const tbody = document.querySelector<HTMLElement>("[data-acq-tbody]");
+    if (!tbody) return;
+    const rows = data.acquisition || [];
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="3" class="text-text-secondary px-4 py-6 text-center">暂无外部来源记录</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = rows
+      .map((r) => {
+        const meta = r.campaign && r.campaign !== "none" ? `${r.medium} / ${r.campaign}` : r.medium;
+        return `<tr class="hover:bg-main/40">
+          <td class="px-4 py-2">
+            <div class="text-text-main font-medium">${escHtml(r.source)}</div>
+            <div class="text-text-secondary text-[11px]">${escHtml(meta)}</div>
+          </td>
+          <td class="px-3 py-2 text-right tabular-nums text-text-main">${fmtNum(r.sessions)}</td>
+          <td class="px-4 py-2 text-right tabular-nums text-text-secondary">${fmtNum(r.views)}</td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderReposTable(data: TrendingResponse): void {
+    const tbody = document.querySelector<HTMLElement>("[data-repos-tbody]");
+    if (!tbody) return;
+
+    let rows = data.top_repos || [];
+    if (activeRepoFilter === "trending") {
+      const clickByKey = new Map(rows.map((r) => [r.repo_slug.toLowerCase(), r]));
+      const merged: TrendingResponse["top_repos"] = [];
+      for (const [key, info] of Object.entries(pageMeta.repoMetaMap || {})) {
+        if (info.origin !== "trending") continue;
+        const existing = clickByKey.get(key);
+        const readStats = data.repo_reads?.[key];
+        if (existing) {
+          merged.push(existing);
+        } else {
+          merged.push({
+            repo_slug: `${info.owner}/${info.repo}`,
+            zdoc_clicks: 0,
+            zdoc_unique_clicks: 0,
+            github_clicks: 0,
+            github_clicks_has_zdoc: 0,
+            github_clicks_no_zdoc: 0,
+            total_clicks: 0,
+            zdoc_capture_rate: null,
+            site_repo_uv: readStats?.uv || 0,
+            site_repo_pv: readStats?.pv || 0,
+          });
+        }
+      }
+      rows = merged.sort(
+        (a, b) =>
+          b.zdoc_clicks - a.zdoc_clicks ||
+          b.site_repo_uv - a.site_repo_uv ||
+          b.total_clicks - a.total_clicks ||
+          a.repo_slug.localeCompare(b.repo_slug),
+      );
+    } else if (activeRepoFilter === "unindexed") {
+      rows = rows.filter((r) => !pageMeta.repoMetaMap?.[r.repo_slug.toLowerCase()]);
+    }
+
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="7" class="text-text-secondary px-4 py-6 text-center">当前筛选下暂无仓库记录</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = rows
+      .map((r) => {
+        const info = pageMeta.repoMetaMap?.[r.repo_slug.toLowerCase()];
+        let statusBadge = `<span class="border-border text-text-secondary rounded-full border px-2 py-0.5 text-[11px]">未收录</span>`;
+        if (info) {
+          if (info.hasZdocLink) {
+            statusBadge = `<span class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-700 dark:text-emerald-300">${info.origin === "trending" ? "Trending 转正" : "已挂链"}</span>`;
+          } else if (!info.autoSync) {
+            statusBadge = `<span class="rounded-full bg-zinc-500/15 px-2 py-0.5 text-[11px] text-zinc-600 dark:text-zinc-300">已暂停归档</span>`;
+          } else if (info.origin === "trending") {
+            statusBadge = `<span class="rounded-full bg-[var(--color-accent-soft)] px-2 py-0.5 text-[11px] font-medium text-[var(--color-accent)]">Trending 预览${info.previewSince ? ` (${escHtml(info.previewSince.slice(5))})` : ""}</span>`;
+          } else {
+            statusBadge = `<span class="border-border bg-main text-text-secondary rounded-full border px-2 py-0.5 text-[11px]">预览中</span>`;
+          }
+        }
+
+        const langsText = info
+          ? info.langs.length > 0
+            ? info.langs.join(", ")
+            : `${info.sourceLang} (仅原文)`
+          : "—";
+
+        const preferredLocale = info
+          ? info.langs.includes("zh") || info.sourceLang === "zh"
+            ? "zh"
+            : info.langs[0] || info.sourceLang || "en"
+          : "zh";
+        const repoHref = info
+          ? `/${encodeURIComponent(preferredLocale)}/${encodeURIComponent(info.owner)}/${encodeURIComponent(info.repo)}`
+          : `https://github.com/${r.repo_slug}`;
+        const repoTarget = info ? "" : ` target="_blank" rel="noopener noreferrer"`;
+
+        return `<tr class="hover:bg-main/40">
+          <td class="px-4 py-2.5 font-medium">
+            <a href="${escHtml(repoHref)}"${repoTarget} class="text-accent hover:underline">${escHtml(r.repo_slug)}</a>
+          </td>
+          <td class="px-3 py-2.5">${statusBadge}</td>
+          <td class="px-3 py-2.5 font-mono-code text-text-secondary">${escHtml(langsText)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-main font-medium">${fmtNum(r.zdoc_clicks)}</td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-secondary">
+            ${fmtNum(r.github_clicks_has_zdoc)} / ${fmtNum(r.github_clicks_no_zdoc)}
+          </td>
+          <td class="px-3 py-2.5 text-right tabular-nums text-text-secondary">${fmtPct(r.zdoc_capture_rate, 1)}</td>
+          <td class="px-4 py-2.5 text-right tabular-nums text-text-main">
+            ${fmtNum(r.site_repo_uv)} <span class="text-text-secondary">/ ${fmtNum(r.site_repo_pv)}</span>
+          </td>
+        </tr>`;
+      })
+      .join("");
+  }
+
+  function renderAll(data: TrendingResponse): void {
+    lastPayload = data;
+    const { meta, summary } = data;
+
+    if (startInput) startInput.value = meta.range.start;
+    if (endInput) endInput.value = meta.range.end;
+
+    setText(
+      "[data-status-line]",
+      `区间 ${meta.range.start} → ${meta.range.end}（${meta.range.days} 天）· 更新于 ${fmtLocalTime(meta.generated_at)}`,
+    );
+    setText(
+      "[data-coverage-line]",
+      meta.coverage_since ? `埋点覆盖始于 ${meta.coverage_since}` : "等待首批 Trending 埋点数据",
+    );
+
+    setText('[data-kpi="uv"]', fmtNum(summary.uv));
+    setText(
+      '[data-kpi="uv-sub"]',
+      `日均 ${fmtNum(summary.avg_daily_uv)} · 环比 ${fmtSignedPct(summary.uv_growth_rate)}`,
+    );
+
+    setText('[data-kpi="pv"]', fmtNum(summary.pv));
+    const activeLocale = meta.filters?.locale;
+    setText(
+      '[data-kpi="pv-sub"]',
+      activeLocale
+        ? `当前筛选语种：${activeLocale} (${pageMeta.localeLabels?.[activeLocale] || activeLocale})`
+        : `中文页 UV ${fmtNum(summary.zh_uv)} (${fmtPct(summary.zh_uv_share, 1)})`,
+    );
+
+    setText('[data-kpi="zdoc-clicks"]', fmtNum(summary.zdoc_clicks));
+    setText(
+      '[data-kpi="zdoc-sub"]',
+      `CTR ${fmtPct(summary.zdoc_ctr, 1)} · 环比 ${fmtSignedPct(summary.zdoc_click_growth_rate)}`,
+    );
+
+    setText('[data-kpi="capture-rate"]', fmtPct(summary.zdoc_capture_rate, 1));
+    setText(
+      '[data-kpi="capture-sub"]',
+      `GitHub 外跳 ${fmtNum(summary.github_clicks)}（有译文 ${fmtNum(summary.github_clicks_has_zdoc)} / 无译文 ${fmtNum(summary.github_clicks_no_zdoc)}）`,
+    );
+
+    renderLocaleTable(data);
+    renderDailyChart(data);
+    renderAcquisitionTable(data);
+    renderReposTable(data);
+  }
+
+  async function loadTrending(shell: AdminShellController): Promise<void> {
+    showError("");
+    const params = new URLSearchParams();
+    if (activeDays !== null) {
+      params.set("days", String(activeDays));
+    } else if (startInput?.value && endInput?.value) {
+      params.set("start", startInput.value);
+      params.set("end", endInput.value);
+    } else {
+      params.set("days", "30");
+    }
+    if (localeSelect?.value) params.set("locale", localeSelect.value);
+    if (excludeTodayCb?.checked) params.set("exclude_today", "1");
+
+    try {
+      const data = await shell.fetchJson<TrendingResponse>(`/api/internal/trending?${params.toString()}`);
+      if (!data) return;
+      shell.showDashboard();
+      renderAll(data);
+    } catch (err) {
+      shell.showDashboard();
+      showError(`查询失败：${err instanceof Error ? err.message : String(err)}`);
+    }
+  }
+
+  for (const btn of rangeBtns) {
+    btn.addEventListener("click", () => {
+      activeDays = Number(btn.getAttribute("data-range-days")) || 30;
+      highlightRangeBtn();
+      if (shellRef) void loadTrending(shellRef);
+    });
+  }
+
+  for (const input of [startInput, endInput]) {
+    input?.addEventListener("change", () => {
+      activeDays = null;
+      highlightRangeBtn();
+    });
+  }
+
+  refreshBtn?.addEventListener("click", () => {
+    if (shellRef) void loadTrending(shellRef);
+  });
+
+  localeSelect?.addEventListener("change", () => {
+    if (shellRef) void loadTrending(shellRef);
+  });
+
+  excludeTodayCb?.addEventListener("change", () => {
+    if (shellRef) void loadTrending(shellRef);
+  });
+
+  for (const btn of repoFilterBtns) {
+    btn.addEventListener("click", () => {
+      const mode = btn.getAttribute("data-repo-filter");
+      if (mode === "all" || mode === "trending" || mode === "unindexed") {
+        activeRepoFilter = mode;
+        highlightRepoFilterBtn();
+        if (lastPayload) renderReposTable(lastPayload);
+      }
+    });
+  }
+
+  copyJsonBtn?.addEventListener("click", async () => {
+    if (!lastPayload) return;
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(lastPayload, null, 2));
+      const orig = copyJsonBtn.textContent;
+      copyJsonBtn.textContent = "已复制";
+      window.setTimeout(() => {
+        copyJsonBtn.textContent = orig;
+      }, 1500);
+    } catch {
+      showError("复制失败，请使用导出 JSON");
+    }
+  });
+
+  exportJsonBtn?.addEventListener("click", () => {
+    if (!lastPayload) return;
+    const { start, end } = lastPayload.meta.range;
+    downloadFile(
+      `zdoc-trending-${start}_to_${end}.json`,
+      JSON.stringify(lastPayload, null, 2),
+      "application/json;charset=utf-8",
+    );
+  });
+
+  highlightRangeBtn();
+  highlightRepoFilterBtn();
+
+  initAdminShell({
+    pageTitle: "Trending 转化 | Admin | zdoc.app",
+    onReady: async (shell) => {
+      shellRef = shell;
+      await loadTrending(shell);
+    },
+    onLogout: () => {
+      lastPayload = null;
+    },
+  });
+</script>

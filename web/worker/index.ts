@@ -1,5 +1,10 @@
 import { handleStatsRequest, handleUvRequest } from "./analytics";
-import { handleEventRequest, handleInternalMetricsRequest, handleInternalTrafficRequest } from "./metrics";
+import {
+  handleEventRequest,
+  handleInternalMetricsRequest,
+  handleInternalTrafficRequest,
+  handleInternalTrendingRequest,
+} from "./metrics";
 import {
   handleActivateRequest,
   handleInternalQueueComplete,
@@ -126,6 +131,9 @@ export default {
       }
       if (url.pathname === "/api/internal/traffic") {
         return handleInternalTrafficRequest(request, url, env, SUPPORTED_LOCALES);
+      }
+      if (url.pathname === "/api/internal/trending") {
+        return handleInternalTrendingRequest(request, url, env, SUPPORTED_LOCALES);
       }
       if (url.pathname === "/api/repo-info") {
         return handleRepoInfoRequest(request, url, env, ctx, resolveCanonicalRepo, resolveSourceLang);

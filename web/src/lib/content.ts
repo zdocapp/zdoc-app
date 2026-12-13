@@ -31,6 +31,8 @@ export interface RepoRecord {
   availableLangs: Locale[];
   allRenderableLangs: Locale[];
   autoSync: boolean;
+  origin?: string;
+  previewSince?: string;
   dirPath: string;
 }
 
@@ -44,6 +46,8 @@ interface RegistryFile {
     featured?: boolean;
     has_zdoc_link?: boolean;
     auto_sync?: boolean;
+    preview_since?: string;
+    origin?: string;
     aliases?: string[];
   }>;
 }
@@ -61,13 +65,19 @@ export function getContentRoot(): string {
 function readRegistryIndex(contentRoot: string): {
   disabledSet: Set<string>;
   pausedSyncSet: Set<string>;
+  originMap: Map<string, string>;
+  previewSinceMap: Map<string, string>;
   orderMap: Map<string, number>;
 } {
   const disabledSet = new Set<string>();
   const pausedSyncSet = new Set<string>();
+  const originMap = new Map<string, string>();
+  const previewSinceMap = new Map<string, string>();
   const orderMap = new Map<string, number>();
   const registryPath = path.join(contentRoot, "registry.json");
-  if (!fs.existsSync(registryPath)) return { disabledSet, pausedSyncSet, orderMap };
+  if (!fs.existsSync(registryPath)) {
+    return { disabledSet, pausedSyncSet, originMap, previewSinceMap, orderMap };
+  }
   try {
     const reg = JSON.parse(fs.readFileSync(registryPath, "utf8")) as RegistryFile;
     (reg.repos || []).forEach((item, index) => {
@@ -81,11 +91,17 @@ function readRegistryIndex(contentRoot: string): {
       if (item.auto_sync === false) {
         pausedSyncSet.add(key);
       }
+      if (typeof item.origin === "string" && item.origin.trim()) {
+        originMap.set(key, item.origin.trim());
+      }
+      if (typeof item.preview_since === "string" && item.preview_since.trim()) {
+        previewSinceMap.set(key, item.preview_since.trim());
+      }
     });
   } catch {
     // Ignore malformed registry here; validator enforces it in content/
   }
-  return { disabledSet, pausedSyncSet, orderMap };
+  return { disabledSet, pausedSyncSet, originMap, previewSinceMap, orderMap };
 }
 
 export function getAllRepos(): RepoRecord[] {
@@ -97,7 +113,7 @@ export function getAllRepos(): RepoRecord[] {
     throw new Error(`zdoc content repos directory not found at: ${reposDir}. Set ZDOC_CONTENT_DIR to override.`);
   }
 
-  const { disabledSet, pausedSyncSet, orderMap } = readRegistryIndex(contentRoot);
+  const { disabledSet, pausedSyncSet, originMap, previewSinceMap, orderMap } = readRegistryIndex(contentRoot);
   const records: RepoRecord[] = [];
 
   for (const owner of fs.readdirSync(reposDir)) {
@@ -124,11 +140,14 @@ export function getAllRepos(): RepoRecord[] {
         renderSet.add(meta.source.lang as Locale);
       }
 
+      const slugKey = `${owner}/${repo}`.toLowerCase();
       records.push({
         meta,
         availableLangs,
         allRenderableLangs: [...renderSet].sort(),
-        autoSync: !pausedSyncSet.has(`${owner}/${repo}`.toLowerCase()),
+        autoSync: !pausedSyncSet.has(slugKey),
+        origin: originMap.get(slugKey),
+        previewSince: previewSinceMap.get(slugKey),
         dirPath: repoDir,
       });
     }
@@ -300,12 +319,16 @@ export function getTrendingDescription(item: TrendingRepoItem, locale: Locale): 
   return item.descriptions?.[locale] || item.descriptions?.en || item.description || "";
 }
 
-export function getIndexedRepoMap(): Map<string, { owner: string; repo: string; langs: Set<Locale> }> {
-  const map = new Map<string, { owner: string; repo: string; langs: Set<Locale> }>();
+export function getIndexedRepoMap(): Map<
+  string,
+  { owner: string; repo: string; sourceLang: string; langs: Set<Locale> }
+> {
+  const map = new Map<string, { owner: string; repo: string; sourceLang: string; langs: Set<Locale> }>();
   for (const r of getAllRepos()) {
     map.set(`${r.meta.owner}/${r.meta.repo}`.toLowerCase(), {
       owner: r.meta.owner,
       repo: r.meta.repo,
+      sourceLang: r.meta.source.lang,
       langs: new Set(r.allRenderableLangs),
     });
   }

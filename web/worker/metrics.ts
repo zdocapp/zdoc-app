@@ -24,10 +24,14 @@ const VALID_FUNNEL_EVENTS = new Set([
   "advertise_mailto_click",
   "missing_lang",
   "ai_cta_click",
+  "trending_view",
+  "trending_click_zdoc",
+  "trending_click_github",
 ]);
 const VALID_AI_ACTIONS = new Set(["chatgpt", "copy_md", "download_md"]);
 const VALID_ENTRY_TYPES = new Set(["home", "repo", "trending", "advertise", "add", "other"]);
 const VALID_ITEM_ID_RE = /^[a-z0-9][a-z0-9_-]{0,63}$/i;
+const VALID_REPO_SLUG_RE = /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?\/[A-Za-z0-9._-]{1,100}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 
 function timingSafeEqual(a: string, b: string): boolean {
@@ -250,6 +254,23 @@ async function processSingleEvent(
         return false;
       }
       targetKey = action;
+    } else if (eventName === "trending_view") {
+      targetKey = "page";
+    } else if (eventName === "trending_click_zdoc") {
+      const rawRepo = typeof body.repo === "string" ? body.repo.trim() : "";
+      const canonicalRepo = rawRepo ? await resolveCanonicalRepo(rawRepo) : null;
+      if (!canonicalRepo) {
+        return false;
+      }
+      targetKey = canonicalRepo;
+    } else if (eventName === "trending_click_github") {
+      const rawRepo = typeof body.repo === "string" ? body.repo.trim() : "";
+      if (!rawRepo || !VALID_REPO_SLUG_RE.test(rawRepo)) {
+        return false;
+      }
+      const canonicalRepo = (await resolveCanonicalRepo(rawRepo)) || rawRepo;
+      const hasZdoc = body.has_zdoc === true ? "1" : "0";
+      targetKey = `${canonicalRepo}|${hasZdoc}`;
     } else {
       // advertise_view / advertise_copy_email / advertise_mailto_click
       const rawRepo = typeof body.ref_repo === "string" ? body.ref_repo.trim() : "";
@@ -1532,5 +1553,443 @@ export async function handleInternalTrafficRequest(
   } catch (err) {
     console.error("[api/internal/traffic] D1 error:", err);
     return jsonResponse({ error: "Traffic query failed" }, 500);
+  }
+}
+
+interface TrendingBucketDailyRow {
+  date: string;
+  bucket: string;
+  count: number;
+  unique_count: number;
+}
+
+interface TrendingBucketLocaleRow {
+  locale: string;
+  bucket: string;
+  count: number;
+  unique_count: number;
+}
+
+interface MissingLangLocaleRow {
+  req_lang: string;
+  count: number;
+  unique_count: number;
+}
+
+interface TrendingRepoEventRow {
+  event_name: string;
+  target_key: string;
+  count: number;
+  unique_count: number;
+}
+
+interface TrendingPrevRow {
+  event_name: string;
+  count: number;
+  unique_count: number;
+}
+
+interface TrendingAcqRow {
+  source: string;
+  medium: string;
+  campaign: string;
+  sessions: number;
+  views: number;
+}
+
+interface RepoReadRow {
+  repo_slug: string;
+  uv: number;
+  pv: number;
+}
+
+export async function handleInternalTrendingRequest(
+  request: Request,
+  url: URL,
+  env: AnalyticsEnv,
+  supportedLocales: Set<string>,
+): Promise<Response> {
+  if (request.method !== "GET") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  if (!isAuthorizedMetricsAdmin(request, env)) {
+    return jsonResponse({ error: "Unauthorized" }, 401);
+  }
+  if (!env.DB) {
+    return jsonResponse({ error: "Database not configured" }, 503);
+  }
+
+  const { start, end, dates, excludeToday, includesToday, todayUtc } = resolveTrafficDateRange(url);
+  const days = dates.length;
+  const prevEnd = shiftUtcDate(start, -1);
+  const prevStart = shiftUtcDate(start, -days);
+
+  const rawLocale = url.searchParams.get("locale")?.trim().toLowerCase() || "";
+  const localeFilter = rawLocale && supportedLocales.has(rawLocale) ? rawLocale : null;
+  const localeWhere = localeFilter ? " AND locale = ?" : "";
+  const localeParams = localeFilter ? [localeFilter] : [];
+
+  const bucketExpr = `CASE
+    WHEN event_name = 'trending_view' THEN 'view'
+    WHEN event_name = 'trending_click_zdoc' THEN 'zdoc'
+    WHEN event_name = 'trending_click_github' AND target_key LIKE '%|1' THEN 'gh_has'
+    ELSE 'gh_no'
+  END`;
+
+  try {
+    const [
+      coverageRes,
+      prevRes,
+      dailyRes,
+      localeRes,
+      missingLangRes,
+      repoClickRes,
+      repoReadRes,
+      acqRes,
+    ] = await env.DB.batch([
+      env.DB.prepare(
+        `SELECT MIN(date) AS min_date
+         FROM daily_funnel_stats
+         WHERE event_name IN ('trending_view', 'trending_click_zdoc', 'trending_click_github')`,
+      ),
+      env.DB.prepare(
+        `SELECT event_name, SUM(count) AS count, SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ?
+           AND event_name IN ('trending_view', 'trending_click_zdoc', 'trending_click_github')${localeWhere}
+         GROUP BY event_name`,
+      ).bind(prevStart, prevEnd, ...localeParams),
+      env.DB.prepare(
+        `SELECT date, ${bucketExpr} AS bucket, SUM(count) AS count, SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ?
+           AND event_name IN ('trending_view', 'trending_click_zdoc', 'trending_click_github')${localeWhere}
+         GROUP BY date, bucket
+         ORDER BY date ASC`,
+      ).bind(start, end, ...localeParams),
+      env.DB.prepare(
+        `SELECT locale, ${bucketExpr} AS bucket, SUM(count) AS count, SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ?
+           AND event_name IN ('trending_view', 'trending_click_zdoc', 'trending_click_github')${localeWhere}
+         GROUP BY locale, bucket`,
+      ).bind(start, end, ...localeParams),
+      env.DB.prepare(
+        `SELECT SUBSTR(target_key, INSTR(target_key, '|') + 1) AS req_lang,
+                SUM(count) AS count,
+                SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ?
+           AND event_name = 'missing_lang'
+           AND INSTR(target_key, '|') > 0
+         GROUP BY req_lang`,
+      ).bind(start, end),
+      env.DB.prepare(
+        `SELECT event_name, target_key, SUM(count) AS count, SUM(unique_count) AS unique_count
+         FROM daily_funnel_stats
+         WHERE date >= ? AND date <= ?
+           AND event_name IN ('trending_click_zdoc', 'trending_click_github')${localeWhere}
+         GROUP BY event_name, target_key`,
+      ).bind(start, end, ...localeParams),
+      env.DB.prepare(
+        `SELECT repo_slug, SUM(uv) AS uv, SUM(pv) AS pv
+         FROM daily_stats
+         WHERE date >= ? AND date <= ?${localeWhere}
+         GROUP BY repo_slug`,
+      ).bind(start, end, ...localeParams),
+      env.DB.prepare(
+        `SELECT source, medium, campaign, SUM(sessions) AS sessions, SUM(views) AS views
+         FROM daily_acquisition_stats
+         WHERE date >= ? AND date <= ? AND entry_type = 'trending'${localeWhere}
+         GROUP BY source, medium, campaign
+         ORDER BY sessions DESC, views DESC
+         LIMIT 20`,
+      ).bind(start, end, ...localeParams),
+    ]);
+
+    const firstTrendingDate = (coverageRes.results?.[0] as CoverageRow | undefined)?.min_date || null;
+
+    let prevPv = 0;
+    let prevUv = 0;
+    let prevZdocClicks = 0;
+    for (const row of (prevRes.results || []) as TrendingPrevRow[]) {
+      if (row.event_name === "trending_view") {
+        prevPv += Number(row.count) || 0;
+        prevUv += Number(row.unique_count) || 0;
+      } else if (row.event_name === "trending_click_zdoc") {
+        prevZdocClicks += Number(row.count) || 0;
+      }
+    }
+
+    const dailyMap = new Map<
+      string,
+      {
+        date: string;
+        pv: number;
+        uv: number;
+        zdoc_clicks: number;
+        github_clicks_has_zdoc: number;
+        github_clicks_no_zdoc: number;
+        is_today: boolean;
+      }
+    >();
+    for (const d of dates) {
+      dailyMap.set(d, {
+        date: d,
+        pv: 0,
+        uv: 0,
+        zdoc_clicks: 0,
+        github_clicks_has_zdoc: 0,
+        github_clicks_no_zdoc: 0,
+        is_today: d === todayUtc,
+      });
+    }
+
+    let totalPv = 0;
+    let totalUv = 0;
+    let totalZdocClicks = 0;
+    let totalZdocUniqueClicks = 0;
+    let totalGhHasZdoc = 0;
+    let totalGhNoZdoc = 0;
+
+    for (const row of (dailyRes.results || []) as TrendingBucketDailyRow[]) {
+      const cnt = Number(row.count) || 0;
+      const uniq = Number(row.unique_count) || 0;
+      const bucket = dailyMap.get(row.date);
+      if (row.bucket === "view") {
+        totalPv += cnt;
+        totalUv += uniq;
+        if (bucket) {
+          bucket.pv += cnt;
+          bucket.uv += uniq;
+        }
+      } else if (row.bucket === "zdoc") {
+        totalZdocClicks += cnt;
+        totalZdocUniqueClicks += uniq;
+        if (bucket) bucket.zdoc_clicks += cnt;
+      } else if (row.bucket === "gh_has") {
+        totalGhHasZdoc += cnt;
+        if (bucket) bucket.github_clicks_has_zdoc += cnt;
+      } else if (row.bucket === "gh_no") {
+        totalGhNoZdoc += cnt;
+        if (bucket) bucket.github_clicks_no_zdoc += cnt;
+      }
+    }
+
+    const missingLangMap = new Map<string, { count: number; unique_count: number }>();
+    for (const row of (missingLangRes.results || []) as MissingLangLocaleRow[]) {
+      const lang = (row.req_lang || "").trim().toLowerCase();
+      if (!supportedLocales.has(lang)) continue;
+      missingLangMap.set(lang, {
+        count: Number(row.count) || 0,
+        unique_count: Number(row.unique_count) || 0,
+      });
+    }
+
+    const localeMap = new Map<
+      string,
+      {
+        locale: string;
+        pv: number;
+        uv: number;
+        zdoc_clicks: number;
+        zdoc_unique_clicks: number;
+        github_clicks_has_zdoc: number;
+        github_clicks_no_zdoc: number;
+        missing_lang_requests: number;
+        missing_lang_unique: number;
+      }
+    >();
+
+    const targetLocales = localeFilter ? [localeFilter] : Array.from(supportedLocales);
+    for (const loc of targetLocales) {
+      const miss = missingLangMap.get(loc);
+      localeMap.set(loc, {
+        locale: loc,
+        pv: 0,
+        uv: 0,
+        zdoc_clicks: 0,
+        zdoc_unique_clicks: 0,
+        github_clicks_has_zdoc: 0,
+        github_clicks_no_zdoc: 0,
+        missing_lang_requests: miss?.count || 0,
+        missing_lang_unique: miss?.unique_count || 0,
+      });
+    }
+
+    for (const row of (localeRes.results || []) as TrendingBucketLocaleRow[]) {
+      const entry = localeMap.get(row.locale);
+      if (!entry) continue;
+      const cnt = Number(row.count) || 0;
+      const uniq = Number(row.unique_count) || 0;
+      if (row.bucket === "view") {
+        entry.pv += cnt;
+        entry.uv += uniq;
+      } else if (row.bucket === "zdoc") {
+        entry.zdoc_clicks += cnt;
+        entry.zdoc_unique_clicks += uniq;
+      } else if (row.bucket === "gh_has") {
+        entry.github_clicks_has_zdoc += cnt;
+      } else if (row.bucket === "gh_no") {
+        entry.github_clicks_no_zdoc += cnt;
+      }
+    }
+
+    const byLocale = Array.from(localeMap.values())
+      .map((r) => {
+        const ghTotal = r.github_clicks_has_zdoc + r.github_clicks_no_zdoc;
+        const zdocVsGhTotal = r.zdoc_clicks + r.github_clicks_has_zdoc;
+        return {
+          ...r,
+          github_clicks: ghTotal,
+          uv_share: safeRate(r.uv, totalUv),
+          zdoc_ctr: safeRate(r.zdoc_clicks, r.pv),
+          zdoc_capture_rate: safeRate(r.zdoc_clicks, zdocVsGhTotal),
+        };
+      })
+      .sort((a, b) => b.uv - a.uv || b.pv - a.pv || b.missing_lang_requests - a.missing_lang_requests);
+
+    const repoReadMap = new Map<string, { repo_slug: string; uv: number; pv: number }>();
+    for (const row of (repoReadRes.results || []) as RepoReadRow[]) {
+      repoReadMap.set(row.repo_slug.toLowerCase(), {
+        repo_slug: row.repo_slug,
+        uv: Number(row.uv) || 0,
+        pv: Number(row.pv) || 0,
+      });
+    }
+
+    const repoClickMap = new Map<
+      string,
+      {
+        repo_slug: string;
+        zdoc_clicks: number;
+        zdoc_unique_clicks: number;
+        github_clicks_has_zdoc: number;
+        github_clicks_no_zdoc: number;
+      }
+    >();
+
+    for (const row of (repoClickRes.results || []) as TrendingRepoEventRow[]) {
+      const cnt = Number(row.count) || 0;
+      const uniq = Number(row.unique_count) || 0;
+      let slug = row.target_key;
+      let hasZdoc = false;
+
+      if (row.event_name === "trending_click_github") {
+        const pipeIdx = row.target_key.lastIndexOf("|");
+        if (pipeIdx > 0) {
+          slug = row.target_key.slice(0, pipeIdx);
+          hasZdoc = row.target_key.slice(pipeIdx + 1) === "1";
+        }
+      }
+
+      const key = slug.toLowerCase();
+      const canonicalFromRead = repoReadMap.get(key)?.repo_slug;
+      let entry = repoClickMap.get(key);
+      if (!entry) {
+        entry = {
+          repo_slug: canonicalFromRead || slug,
+          zdoc_clicks: 0,
+          zdoc_unique_clicks: 0,
+          github_clicks_has_zdoc: 0,
+          github_clicks_no_zdoc: 0,
+        };
+        repoClickMap.set(key, entry);
+      } else if (row.event_name === "trending_click_zdoc") {
+        entry.repo_slug = slug;
+      }
+
+      if (row.event_name === "trending_click_zdoc") {
+        entry.zdoc_clicks += cnt;
+        entry.zdoc_unique_clicks += uniq;
+      } else if (hasZdoc) {
+        entry.github_clicks_has_zdoc += cnt;
+      } else {
+        entry.github_clicks_no_zdoc += cnt;
+      }
+    }
+
+    const topRepos = Array.from(repoClickMap.values())
+      .map((r) => {
+        const readStats = repoReadMap.get(r.repo_slug.toLowerCase());
+        const githubClicks = r.github_clicks_has_zdoc + r.github_clicks_no_zdoc;
+        const totalClicks = r.zdoc_clicks + githubClicks;
+        return {
+          ...r,
+          github_clicks: githubClicks,
+          total_clicks: totalClicks,
+          zdoc_capture_rate: safeRate(r.zdoc_clicks, r.zdoc_clicks + r.github_clicks_has_zdoc),
+          site_repo_uv: readStats?.uv || 0,
+          site_repo_pv: readStats?.pv || 0,
+        };
+      })
+      .sort((a, b) => b.zdoc_clicks - a.zdoc_clicks || b.total_clicks - a.total_clicks || b.site_repo_uv - a.site_repo_uv)
+      .slice(0, 100);
+
+    const acquisition = ((acqRes.results || []) as TrendingAcqRow[]).map((r) => ({
+      source: r.source,
+      medium: r.medium,
+      campaign: r.campaign,
+      sessions: Number(r.sessions) || 0,
+      views: Number(r.views) || 0,
+    }));
+
+    const totalGhClicks = totalGhHasZdoc + totalGhNoZdoc;
+    const totalClicks = totalZdocClicks + totalGhClicks;
+    const growthComparable = Boolean(firstTrendingDate && prevStart >= firstTrendingDate && prevPv > 0 && prevUv > 0);
+    const uvGrowthRate = growthComparable ? Math.round(((totalUv - prevUv) / prevUv) * 10000) / 10000 : null;
+    const zdocClickGrowthRate =
+      growthComparable && prevZdocClicks > 0
+        ? Math.round(((totalZdocClicks - prevZdocClicks) / prevZdocClicks) * 10000) / 10000
+        : null;
+
+    const zhLocale = localeMap.get("zh");
+
+    const repoReads: Record<string, { uv: number; pv: number }> = {};
+    for (const [slugKey, stats] of repoReadMap.entries()) {
+      repoReads[slugKey] = { uv: stats.uv, pv: stats.pv };
+    }
+
+    return jsonResponse({
+      meta: {
+        generated_at: new Date().toISOString(),
+        timezone: "UTC",
+        today_utc: todayUtc,
+        range: { start, end, days, exclude_today: excludeToday, includes_today: includesToday },
+        previous_range: { start: prevStart, end: prevEnd, days },
+        filters: { locale: localeFilter },
+        coverage_since: firstTrendingDate,
+      },
+      summary: {
+        pv: totalPv,
+        uv: totalUv,
+        avg_daily_uv: days > 0 ? Math.round(totalUv / days) : 0,
+        zh_uv: zhLocale?.uv || 0,
+        zh_uv_share: safeRate(zhLocale?.uv || 0, totalUv),
+        zdoc_clicks: totalZdocClicks,
+        zdoc_unique_clicks: totalZdocUniqueClicks,
+        github_clicks: totalGhClicks,
+        github_clicks_has_zdoc: totalGhHasZdoc,
+        github_clicks_no_zdoc: totalGhNoZdoc,
+        total_clicks: totalClicks,
+        zdoc_ctr: safeRate(totalZdocClicks, totalPv),
+        total_ctr: safeRate(totalClicks, totalPv),
+        zdoc_capture_rate: safeRate(totalZdocClicks, totalZdocClicks + totalGhHasZdoc),
+        prev_uv: prevUv,
+        prev_pv: prevPv,
+        prev_zdoc_clicks: prevZdocClicks,
+        growth_comparable: growthComparable,
+        uv_growth_rate: uvGrowthRate,
+        zdoc_click_growth_rate: zdocClickGrowthRate,
+      },
+      daily_series: Array.from(dailyMap.values()),
+      by_locale: byLocale,
+      top_repos: topRepos,
+      repo_reads: repoReads,
+      acquisition,
+    });
+  } catch (err) {
+    console.error("[api/internal/trending] D1 error:", err);
+    return jsonResponse({ error: "Trending query failed" }, 500);
   }
 }

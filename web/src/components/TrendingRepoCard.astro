@@ -22,6 +22,9 @@ const fmt = new Intl.NumberFormat("en-US");
         href={item.url}
         target="_blank"
         rel="noopener noreferrer"
+        data-trending-click="github"
+        data-trending-repo={`${item.owner}/${item.repo}`}
+        data-has-zdoc={zdocHref ? "1" : "0"}
         class="text-accent inline-flex max-w-full flex-wrap items-center break-words hover:underline"
       >
         <span class="font-normal">{item.owner}</span>
@@ -34,6 +37,8 @@ const fmt = new Intl.NumberFormat("en-US");
       zdocHref && (
         <a
           href={zdocHref}
+          data-trending-click="zdoc"
+          data-trending-repo={`${item.owner}/${item.repo}`}
           class="text-accent inline-flex shrink-0 items-center gap-1 rounded-full border border-[var(--color-accent)]/30 bg-[var(--color-accent-soft)] px-2.5 py-0.5 text-xs font-medium transition-opacity hover:opacity-85"
         >
           <span>{t(locale, "trending.readTranslation")}</span>
