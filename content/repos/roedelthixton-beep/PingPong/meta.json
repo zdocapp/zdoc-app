@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "owner": "roedelthixton-beep",
+  "repo": "PingPong",
+  "default_branch": "master",
+  "stargazers_count": 9,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+    "committed_at": "2026-04-01T02:57:17Z"
+  },
+  "descriptions": {
+    "en": "PingPong - AI agent communication framework",
+    "de": "PingPong – Kommunikationsframework für KI-Agenten",
+    "es": "PingPong: framework de comunicación para agentes de IA",
+    "fr": "PingPong : cadre de communication pour agents IA",
+    "ja": "PingPong: AI エージェント向け通信フレームワーク",
+    "ko": "PingPong: AI 에이전트 통신 프레임워크",
+    "pt": "PingPong: framework de comunicação para agentes de IA",
+    "zh": "PingPong：AI Agent 通信框架",
+    "ru": "PingPong: фреймворк связи для ИИ-агентов"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+      "translated_at": "2026-12-13T00:01:13.944Z"
+    },
+    "es": {
+      "source_sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+      "translated_at": "2026-12-13T00:01:13.944Z"
+    },
+    "fr": {
+      "source_sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+      "translated_at": "2026-12-13T00:01:13.944Z"
+    },
+    "ja": {
+      "source_sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+      "translated_at": "2026-12-13T00:01:13.944Z"
+    },
+    "ko": {
+      "source_sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+      "translated_at": "2026-12-13T00:01:13.944Z"
+    },
+    "pt": {
+      "source_sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+      "translated_at": "2026-12-13T00:01:13.944Z"
+    },
+    "zh": {
+      "source_sha": "a824de18307e351ae4da1002b1b2ba2b57123546",
+      "translated_at": "2026-12-13T00:01:13.944Z"
+    }
+  }
+}
