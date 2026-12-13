@@ -28,9 +28,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  GITHUB_TOKEN,
+  GITHUB_TOKEN_SOURCE,
   closeIssueAsCompleted,
   createIssueComment,
+  ensureWriteAuthOrExit,
   getIssueLabelNames,
   ghRequest,
   inspectUpstreamRepo,
@@ -397,16 +398,11 @@ async function cmdRegister(args) {
 }
 
 async function cmdClosePublished(args) {
-  if (!GITHUB_TOKEN) {
-    console.error(
-      "[local-onboard] Missing GITHUB_TOKEN in content/.env (required for --close-published; fallback to process.env/gh is disabled)."
-    );
-    process.exit(1);
-  }
+  const verifiedActor = await ensureWriteAuthOrExit("--close-published");
 
-  const actor = await ghRequest("/user").catch(() => null);
+  const actor = verifiedActor || (await ghRequest("/user").catch(() => null));
   if (actor?.login) {
-    console.log(`[local-onboard] Authenticated via content/.env GITHUB_TOKEN as @${actor.login}.`);
+    console.log(`[local-onboard] Authenticated via ${GITHUB_TOKEN_SOURCE} as @${actor.login}.`);
   }
 
   const issues = await listOpenIssuesByLabel(args.label);

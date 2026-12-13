@@ -1,8 +1,11 @@
 /**
  * GitHub API client & upstream repository inspector for local onboarding/triage.
- * Strictly reads GITHUB_TOKEN from content/.env only (never process.env, root .env, or `gh auth token`).
+ * Token resolution order: content/.env -> process.env.GITHUB_TOKEN -> `gh auth token`.
+ * Write actions using the `gh auth token` fallback verify the actor matches GITHUB_OWNER (or ZDOC_GITHUB_ACTOR)
+ * to avoid accidentally mutating issues under a personal local `gh` account.
  */
 
+import { execSync } from "node:child_process";
 import fs from "node:fs";
 import { GITHUB_OWNER, GITHUB_REPO, LABEL_REQUEST } from "./issue-templates.mjs";
 import {
@@ -14,6 +17,8 @@ import {
   resolveTargetLangs,
 } from "./readme-utils.mjs";
 import { CONTENT_ENV_PATH } from "./registry.mjs";
+
+export const EXPECTED_GH_WRITE_ACTOR = process.env.ZDOC_GITHUB_ACTOR?.trim() || GITHUB_OWNER;
 
 export function readGithubTokenFromContentEnv() {
   if (!fs.existsSync(CONTENT_ENV_PATH)) return null;
@@ -38,7 +43,39 @@ export function readGithubTokenFromContentEnv() {
   return null;
 }
 
-export const GITHUB_TOKEN = readGithubTokenFromContentEnv();
+function readGithubTokenFromGhCli() {
+  try {
+    const token = execSync("gh auth token", { stdio: ["ignore", "pipe", "ignore"] })
+      .toString("utf8")
+      .trim();
+    return token || null;
+  } catch {
+    return null;
+  }
+}
+
+export function resolveGithubToken({
+  env = process.env,
+  contentEnvToken = readGithubTokenFromContentEnv(),
+  readGhToken = readGithubTokenFromGhCli,
+} = {}) {
+  if (contentEnvToken) {
+    return { token: contentEnvToken, source: "content/.env" };
+  }
+  const envToken = env?.GITHUB_TOKEN?.trim();
+  if (envToken) {
+    return { token: envToken, source: "process.env.GITHUB_TOKEN" };
+  }
+  const ghToken = readGhToken();
+  if (ghToken) {
+    return { token: ghToken, source: "gh auth token" };
+  }
+  return { token: null, source: null };
+}
+
+const resolvedToken = resolveGithubToken();
+export const GITHUB_TOKEN = resolvedToken.token;
+export const GITHUB_TOKEN_SOURCE = resolvedToken.source;
 
 export async function ghRequest(apiPath, { method = "GET", body = null, allow404 = false } = {}) {
   const headers = {
@@ -122,13 +159,29 @@ export async function closeIssueAsCompleted(issueNumber) {
   );
 }
 
-export async function fetchOpenRepoRequestIssueOrExit(issueNumber, actionName) {
+export async function ensureWriteAuthOrExit(actionName) {
   if (!GITHUB_TOKEN) {
     console.error(
-      `[local-onboard] Missing GITHUB_TOKEN in content/.env (required for ${actionName}; fallback to process.env/gh is disabled).`
+      `[local-onboard] Missing GitHub token for ${actionName}. Provide GITHUB_TOKEN in content/.env, set process.env.GITHUB_TOKEN, or sign in via \`gh auth login\`.`
     );
     process.exit(1);
   }
+  if (GITHUB_TOKEN_SOURCE === "gh auth token") {
+    const actor = await ghRequest("/user").catch(() => null);
+    const login = typeof actor?.login === "string" ? actor.login.trim() : "";
+    if (!login || login.toLowerCase() !== EXPECTED_GH_WRITE_ACTOR.toLowerCase()) {
+      console.error(
+        `[local-onboard] Refusing ${actionName}: \`gh auth token\` is authenticated as @${login || "unknown"}, expected @${EXPECTED_GH_WRITE_ACTOR}. Set GITHUB_TOKEN in content/.env, switch gh account, or override ZDOC_GITHUB_ACTOR.`
+      );
+      process.exit(1);
+    }
+    return actor;
+  }
+  return null;
+}
+
+export async function fetchOpenRepoRequestIssueOrExit(issueNumber, actionName) {
+  await ensureWriteAuthOrExit(actionName);
   if (!Number.isInteger(issueNumber) || issueNumber <= 0) {
     console.error(`[local-onboard] Invalid issue number for ${actionName}.`);
     process.exit(1);
