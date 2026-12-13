@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "owner": "abhinavxd",
+  "repo": "libredesk",
+  "default_branch": "main",
+  "stargazers_count": 3924,
+  "topics": [
+    "ai-agent",
+    "chat-widget",
+    "customer-service",
+    "customer-success",
+    "customer-support",
+    "customer-support-automation",
+    "golang",
+    "helpcenter",
+    "helpdesk",
+    "intercom",
+    "knowledge-base",
+    "livechat",
+    "omnichannel",
+    "self-hosted",
+    "support",
+    "ticketing-system",
+    "vue",
+    "zendesk"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "62141b5bf6ab80d58eba9a952d1099036d0b6066",
+    "committed_at": "2026-09-23T19:58:52Z"
+  },
+  "descriptions": {
+    "de": "Open-Source-, selbst gehosteter Kundensupport-Desk in einer einzigen Binärdatei. Eine leichtgewichtige Alternative zu Intercom, Zendesk und Chatwoot.",
+    "en": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+    "es": "Mesa de soporte al cliente de código abierto y autoalojada en un único binario. Una alternativa ligera a Intercom, Zendesk y Chatwoot.",
+    "fr": "Service d'assistance client open source et auto-hébergé dans un seul binaire. Une alternative légère à Intercom, Zendesk et Chatwoot.",
+    "ja": "単一バイナリで動作するオープンソースのセルフホスト型カスタマーサポートデスク。Intercom、Zendesk、Chatwoot の軽量な代替手段。",
+    "ko": "단일 바이너리로 제공되는 오픈소스 셀프 호스팅 고객 지원 데스크. Intercom, Zendesk, Chatwoot의 가벼운 대안.",
+    "pt": "Central de suporte ao cliente open-source e auto-hospedada em um único binário. Uma alternativa leve ao Intercom, Zendesk e Chatwoot.",
+    "ru": "Открытая система клиентской поддержки с самостоятельным хостингом в одном бинарном файле. Лёгкая альтернатива Intercom, Zendesk и Chatwoot.",
+    "zh": "单二进制文件的开源自托管客服支持台，Intercom、Zendesk 与 Chatwoot 的轻量级替代方案。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "62141b5bf6ab80d58eba9a952d1099036d0b6066",
+      "translated_at": "2026-12-13T15:20:20Z"
+    }
+  }
+}
