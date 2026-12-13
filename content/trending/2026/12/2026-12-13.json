@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-13",
-  "updated_at": "2026-12-12T23:55:45.414Z",
+  "updated_at": "2026-12-13T06:42:57.609Z",
   "repos": [
     {
       "rank": 1,
@@ -22,9 +22,9 @@
       },
       "language": "JavaScript",
       "language_color": "#f1e05a",
-      "stars": 37887,
-      "forks": 2759,
-      "today_stars": 1273,
+      "stars": 38114,
+      "forks": 2722,
+      "today_stars": 1274,
       "built_by": [
         {
           "username": "mksglu",
@@ -67,9 +67,9 @@
       },
       "language": "Rust",
       "language_color": "#dea584",
-      "stars": 5996,
-      "forks": 589,
-      "today_stars": 648,
+      "stars": 6148,
+      "forks": 506,
+      "today_stars": 649,
       "built_by": [
         {
           "username": "Veykril",
@@ -105,8 +105,8 @@
       "url": "https://github.com/langbot-app/LangBot",
       "description": "AI agents that work in your chats - 让 AI 在对话里干活 / Workflow、Agent、知识库编排、插件系统 / Bots for Discord / Slack / LINE / Telegram / WeChat(企业微信, 企微智能机器人, 公众号) / 飞书 / 钉钉 / QQ / WhatsApp / Matrix e.g. Integrated with ChatGPT(GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, openclaw / hermes agent, Multica",
       "descriptions": {
-        "en": "AI agents that work in your chats — workflow, Agent and knowledge-base orchestration, plugin system; bots for Discord, Slack, LINE, Telegram, WeChat (Enterprise WeChat, WeCom bot, Official Account), Feishu, DingTalk, QQ, WhatsApp, Matrix; integrated with ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
         "de": "KI-Agenten, die in deinen Chats arbeiten – Workflow-, Agent- und Wissensbasis-Orchestrierung sowie Plugin-System; Bots für Discord, Slack, LINE, Telegram, WeChat (Unternehmens-WeChat, WeCom-Bot, Official Account), Feishu, DingTalk, QQ, WhatsApp, Matrix; integriert mit ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes-Agent, Multica",
+        "en": "AI agents that work in your chats — workflow, Agent and knowledge-base orchestration, plugin system; bots for Discord, Slack, LINE, Telegram, WeChat (Enterprise WeChat, WeCom bot, Official Account), Feishu, DingTalk, QQ, WhatsApp, Matrix; integrated with ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
         "es": "Agentes de IA que trabajan en tus chats: orquestación de flujo de trabajo, agentes y base de conocimientos, sistema de plugins; bots para Discord, Slack, LINE, Telegram, WeChat (WeChat empresarial, bot WeCom, cuenta oficial), Feishu, DingTalk, QQ, WhatsApp, Matrix; integrado con ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
         "fr": "Des agents IA qui travaillent dans vos chats : orchestration de workflows, d'agents et de bases de connaissances, système de plugins ; bots pour Discord, Slack, LINE, Telegram, WeChat (WeChat d'entreprise, bot WeCom, compte officiel), Feishu, DingTalk, QQ, WhatsApp, Matrix ; intégration avec ChatGPT (GPT), DeepSeek, Dify, n8n, Langflow, Coze, Claude, Gemini, GLM, Ollama, SiliconFlow, Kimi, OpenClaw / Hermes agent, Multica",
         "ja": "チャット内で動作する AI エージェント。ワークフロー・エージェント・ナレッジベースのオーケストレーションとプラグインシステムを備え、Discord / Slack / LINE / Telegram / WeChat（企業 WeChat、WeCom ボット、公式アカウント）/ Feishu / DingTalk / QQ / WhatsApp / Matrix 向けボットに対応。ChatGPT (GPT)、DeepSeek、Dify、n8n、Langflow、Coze、Claude、Gemini、GLM、Ollama、SiliconFlow、Kimi、OpenClaw / Hermes agent、Multica と連携。",
@@ -117,9 +117,9 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 23893,
-      "forks": 2542,
-      "today_stars": 926,
+      "stars": 24095,
+      "forks": 2487,
+      "today_stars": 927,
       "built_by": [
         {
           "username": "RockChinQ",
@@ -155,8 +155,8 @@
       "url": "https://github.com/BaaRai/ARTEX",
       "description": "ARTEX: AI autonomous penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
       "descriptions": {
-        "en": "ARTEX: autonomous AI penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
         "de": "ARTEX: autonomes KI-System für Penetrationstests. Selbstgehostet, modellunabhängig, Befunde mit nachweisbarer Evidenz. Community-Weiterführung von Autumn-27/ARTEX, AGPL-3.0.",
+        "en": "ARTEX: autonomous AI penetration testing system. Self-hosted, model-agnostic, evidence-backed findings. Community continuation of Autumn-27/ARTEX, AGPL-3.0.",
         "es": "ARTEX: sistema autónomo de pruebas de penetración con IA. Autoalojado, independiente del modelo, hallazgos respaldados por evidencia. Continuación comunitaria de Autumn-27/ARTEX, AGPL-3.0.",
         "fr": "ARTEX : système autonome de test d'intrusion par IA. Auto-hébergé, indépendant du modèle, résultats étayés par des preuves. Continuation communautaire d'Autumn-27/ARTEX, AGPL-3.0.",
         "ja": "ARTEX: AI による自律的な侵入テストシステム。セルフホスト型、モデル非依存、エビデンスに裏付けられた結果。Autumn-27/ARTEX のコミュニティ継承プロジェクト、AGPL-3.0.",
@@ -167,9 +167,9 @@
       },
       "language": "Go",
       "language_color": "#00ADD8",
-      "stars": 39182,
-      "forks": 14350,
-      "today_stars": 1068,
+      "stars": 39517,
+      "forks": 14386,
+      "today_stars": 1090,
       "built_by": [
         {
           "username": "BaaRai",
@@ -217,8 +217,8 @@
       },
       "language": "Lua",
       "language_color": "#000080",
-      "stars": 2192,
-      "forks": 910,
+      "stars": 2217,
+      "forks": 838,
       "today_stars": 108,
       "built_by": [
         {
@@ -262,9 +262,9 @@
       },
       "language": "JavaScript",
       "language_color": "#f1e05a",
-      "stars": 86287,
-      "forks": 6264,
-      "today_stars": 1418,
+      "stars": 86434,
+      "forks": 6201,
+      "today_stars": 1416,
       "built_by": [
         {
           "username": "literally-dan",
@@ -302,9 +302,9 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 93512,
-      "forks": 14894,
-      "today_stars": 608,
+      "stars": 93666,
+      "forks": 14795,
+      "today_stars": 607,
       "built_by": [
         {
           "username": "koala73",
@@ -335,8 +335,8 @@
       "url": "https://github.com/CopilotKit/OpenBot",
       "description": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
       "descriptions": {
-        "en": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
         "de": "Die offene, selbst hostbare Alternative zu geschlossenen KI-Bots. Produktionsreif, vollständig anpassbar und lässt sich in jeden Stack einbinden: beliebiger Agent, beliebiges Modell, beliebiges Tool.",
+        "en": "The open, self-hostable alternative to closed AI bots. Production-ready, fully customizable, and plugs into every stack: any agent, any model, any tool.",
         "es": "La alternativa abierta y autoalojable a los bots de IA cerrados. Lista para producción, totalmente personalizable y se integra en cualquier pila: cualquier agente, cualquier modelo, cualquier herramienta.",
         "fr": "L'alternative ouverte et auto-hébergeable aux bots IA fermés. Prêt pour la production, entièrement personnalisable et compatible avec toutes les piles : n'importe quel agent, n'importe quel modèle, n'importe quel outil.",
         "ja": "クローズドな AI ボットに対する、オープンでセルフホスト可能な代替品。本番環境対応、完全カスタマイズ可能で、あらゆるスタックに接続できます：任意のエージェント、任意のモデル、任意のツール。",
@@ -347,9 +347,9 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 15524,
-      "forks": 2239,
-      "today_stars": 223,
+      "stars": 15604,
+      "forks": 2187,
+      "today_stars": 229,
       "built_by": [
         {
           "username": "davidmckayv",
@@ -392,9 +392,9 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 271121,
-      "forks": 62196,
-      "today_stars": 336,
+      "stars": 271247,
+      "forks": 62149,
+      "today_stars": 342,
       "built_by": [
         {
           "username": "teknium1",
@@ -442,9 +442,9 @@
       },
       "language": "JavaScript",
       "language_color": "#f1e05a",
-      "stars": 210585,
-      "forks": 12613,
-      "today_stars": 1110,
+      "stars": 210887,
+      "forks": 12566,
+      "today_stars": 1109,
       "built_by": [
         {
           "username": "DietrichGebert",
@@ -492,8 +492,8 @@
       },
       "language": "Go",
       "language_color": "#00ADD8",
-      "stars": 6292,
-      "forks": 507,
+      "stars": 6364,
+      "forks": 467,
       "today_stars": 293,
       "built_by": [
         {
@@ -525,8 +525,8 @@
       "url": "https://github.com/twobirdsfly/Hentai-Park",
       "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
       "descriptions": {
-        "en": "Cross-platform adult content client for image galleries, videos, audio, novels and game resources; unified search, rankings, reading and playback, subscription tracking, offline downloads and privacy controls.",
         "de": "Plattformübergreifender Client für Erwachseneninhalte mit Bildergalerien, Videos, Audio, Romanen und Spielen; einheitliche Suche, Ranglisten, Lesen und Wiedergabe, Abonnement-Tracking, Offline-Downloads und Datenschutz.",
+        "en": "Cross-platform adult content client for image galleries, videos, audio, novels and game resources; unified search, rankings, reading and playback, subscription tracking, offline downloads and privacy controls.",
         "es": "Cliente multiplataforma de contenido para adultos para galerías de imágenes, vídeos, audio, novelas y juegos; búsqueda unificada, rankings, lectura y reproducción, suscripciones, descargas sin conexión y controles de privacidad.",
         "fr": "Client multiplateforme de contenu adulte pour galeries d'images, vidéos, audio, romans et jeux : recherche unifiée, classements, lecture et écoute, abonnements, téléchargements hors ligne et contrôles de confidentialité.",
         "ja": "画像ギャラリー、動画、音声、小説、ゲーム向けのクロスプラットフォーム成人向けコンテンツクライアント。統合検索、ランキング、閲覧・再生、フォロー購読、オフラインダウンロード、プライバシー保護に対応。",
@@ -537,9 +537,9 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 9791,
-      "forks": 1250,
-      "today_stars": 1638,
+      "stars": 10186,
+      "forks": 1233,
+      "today_stars": 1618,
       "built_by": [
         {
           "username": "twobirdsfly",
@@ -547,19 +547,24 @@
           "avatar": "https://avatars.githubusercontent.com/u/96719161?s=40&v=4"
         },
         {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
           "username": "wym572",
           "profile_url": "https://github.com/wym572",
           "avatar": "https://avatars.githubusercontent.com/u/3462704?s=40&v=4"
         },
         {
+          "username": "1395490241lhj-code",
+          "profile_url": "https://github.com/1395490241lhj-code",
+          "avatar": "https://avatars.githubusercontent.com/u/241889220?s=40&v=4"
+        },
+        {
           "username": "rangerTao",
           "profile_url": "https://github.com/rangerTao",
           "avatar": "https://avatars.githubusercontent.com/u/980101?s=40&v=4"
-        },
-        {
-          "username": "dclindev",
-          "profile_url": "https://github.com/dclindev",
-          "avatar": "https://avatars.githubusercontent.com/u/273524347?s=40&v=4"
         }
       ]
     }
