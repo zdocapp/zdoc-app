@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "owner": "antoniaci",
+  "repo": "blackbird",
+  "default_branch": "main",
+  "stargazers_count": 10641,
+  "topics": [
+    "cybersecurity",
+    "osint",
+    "pentesting",
+    "python"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "9d2ca646a63890d815ffc87d694ee04bdb230e82",
+    "committed_at": "2026-10-16T18:47:35Z"
+  },
+  "descriptions": {
+    "de": "Ein OSINT-Tool zur Suche nach Konten über Benutzernamen und E-Mail-Adressen in sozialen Netzwerken.",
+    "en": "An OSINT tool to search for accounts by username and email in social networks.",
+    "es": "Una herramienta OSINT para buscar cuentas por nombre de usuario y correo electrónico en redes sociales.",
+    "fr": "Un outil OSINT pour rechercher des comptes par nom d'utilisateur et adresse e-mail sur les réseaux sociaux.",
+    "ja": "SNS 上のアカウントをユーザー名やメールアドレスで検索するための OSINT ツール。",
+    "ko": "소셜 네트워크에서 사용자 이름과 이메일로 계정을 검색하는 OSINT 도구.",
+    "pt": "Uma ferramenta OSINT para buscar contas por nome de usuário e e-mail em redes sociais.",
+    "ru": "OSINT-инструмент для поиска аккаунтов в социальных сетях по имени пользователя и адресу электронной почты.",
+    "zh": "一款通过用户名和电子邮箱在社交网络中检索账号的 OSINT 工具。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "9d2ca646a63890d815ffc87d694ee04bdb230e82",
+      "translated_at": "2026-12-13T15:18:23Z"
+    }
+  }
+}
