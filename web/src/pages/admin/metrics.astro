@@ -9,6 +9,9 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div class="flex flex-wrap items-center gap-2">
               <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+                <button type="button" data-range-days="1" title="UTC+0 当日（北京时间 08:00 起）" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+                  今日
+                </button>
                 <button type="button" data-range-days="7" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
                   7天
                 </button>
@@ -145,7 +148,7 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
           <!-- Daily Trend Chart -->
           <div class="border-border bg-surface rounded-[8px] border p-4">
             <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div class="text-text-main text-xs font-semibold">每日趋势（UTC）</div>
+              <div class="text-text-main text-xs font-semibold">每日趋势（UTC+0）</div>
               <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
                 <button type="button" data-chart-mode="ads" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
                   广告曝光 / 点击
@@ -394,6 +397,7 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
       meta: {
         generated_at: string;
         timezone: string;
+        today_utc?: string;
         range: { start: string; end: string; days: number };
         filters: { locale: string | null; item_id: string | null };
         coverage_since: {
@@ -745,8 +749,9 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
         g.addEventListener("mouseenter", () => {
           hit.setAttribute("opacity", "0.06");
           if (tooltipEl) {
+            const isToday = Boolean(latestData?.meta.today_utc && p.date === latestData.meta.today_utc);
             tooltipEl.innerHTML = `
-              <div class="font-semibold">${esc(p.date)}</div>
+              <div class="font-semibold">${esc(isToday ? `${p.date}（今日进行中）` : p.date)}</div>
               <div class="mt-1 flex items-center justify-between gap-3">
                 <span class="text-text-secondary">${esc(v.pLabel)}</span>
                 <span class="font-medium tabular-nums">${fmtNum(v.primary)}</span>
@@ -803,8 +808,12 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
       }
 
       if (coverageNote) {
+        const isTodayOnly = Boolean(meta.today_utc && meta.range.days === 1 && meta.range.start === meta.today_utc);
+        const rangeSummary = isTodayOnly
+          ? `今日 · ${meta.today_utc}（UTC+0，北京时间 08:00 起，统计进行中）`
+          : `区间 ${meta.range.start} ~ ${meta.range.end}（${meta.range.days} 天，UTC+0）`;
         const parts = [
-          `区间 ${meta.range.start} ~ ${meta.range.end}（${meta.range.days} 天，UTC）`,
+          rangeSummary,
           `桌面端采集始于 ${meta.coverage_since.desktop || "尚未有数据"}`,
           `广告埋点始于 ${meta.coverage_since.ad || "尚未有数据"}`,
         ];

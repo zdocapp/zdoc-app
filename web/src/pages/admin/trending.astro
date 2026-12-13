@@ -76,6 +76,9 @@ const pageMeta = {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+            <button type="button" data-range-days="1" title="UTC+0 当日（北京时间 08:00 起）" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              今日
+            </button>
             <button type="button" data-range-days="7" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
               7天
             </button>
@@ -112,7 +115,7 @@ const pageMeta = {
             {SUPPORTED_LOCALES.map((loc) => <option value={loc}>{loc} ({localeLabels[loc] || loc})</option>)}
           </select>
 
-          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs select-none">
+          <label data-exclude-today-label class="text-text-secondary inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs select-none">
             <input type="checkbox" data-exclude-today class="accent-[var(--color-accent)]" />
             <span>仅完整日（排除今日）</span>
           </label>
@@ -383,6 +386,9 @@ const pageMeta = {
       zdoc_ctr: number | null;
       total_ctr: number | null;
       zdoc_capture_rate: number | null;
+      prev_uv?: number;
+      prev_pv?: number;
+      prev_zdoc_clicks?: number;
       growth_comparable: boolean;
       uv_growth_rate: number | null;
       zdoc_click_growth_rate: number | null;
@@ -439,6 +445,7 @@ const pageMeta = {
   const endInput = document.querySelector("[data-date-end]") as HTMLInputElement | null;
   const localeSelect = document.querySelector("[data-filter-locale]") as HTMLSelectElement | null;
   const excludeTodayCb = document.querySelector("[data-exclude-today]") as HTMLInputElement | null;
+  const excludeTodayLabel = document.querySelector<HTMLElement>("[data-exclude-today-label]");
   const refreshBtn = document.querySelector("[data-refresh-btn]") as HTMLButtonElement | null;
   const copyJsonBtn = document.querySelector("[data-copy-json]") as HTMLButtonElement | null;
   const exportJsonBtn = document.querySelector("[data-export-json]") as HTMLButtonElement | null;
@@ -452,6 +459,20 @@ const pageMeta = {
   let shellRef: AdminShellController | null = null;
 
   function highlightRangeBtn(): void {
+    const isTodayPreset = activeDays === 1;
+    if (excludeTodayCb) {
+      if (isTodayPreset) {
+        excludeTodayCb.checked = false;
+      }
+      excludeTodayCb.disabled = isTodayPreset;
+    }
+    if (excludeTodayLabel) {
+      excludeTodayLabel.classList.toggle("opacity-45", isTodayPreset);
+      excludeTodayLabel.classList.toggle("cursor-not-allowed", isTodayPreset);
+      excludeTodayLabel.classList.toggle("cursor-pointer", !isTodayPreset);
+      excludeTodayLabel.title = isTodayPreset ? "查看「今日」数据时不可排除今日" : "";
+    }
+
     for (const btn of rangeBtns) {
       const days = Number(btn.getAttribute("data-range-days"));
       const isActive = activeDays === days;
@@ -551,7 +572,7 @@ const pageMeta = {
         const ghH = Math.round((ghTotal / maxVal) * 100);
         const label = d.date.slice(5);
         const tip = `${d.date}${d.is_today ? " (今日进行中)" : ""}\nUV: ${d.uv} / PV: ${d.pv}\n译文点击: ${d.zdoc_clicks}\nGitHub 外跳: ${ghTotal} (有译文 ${d.github_clicks_has_zdoc} / 无译文 ${d.github_clicks_no_zdoc})`;
-        return `<div class="group flex min-w-[14px] flex-1 flex-col items-center gap-1" title="${escHtml(tip)}">
+        return `<div class="group flex min-w-[14px] max-w-[72px] flex-1 flex-col items-center gap-1" title="${escHtml(tip)}">
           <div class="flex h-36 w-full items-end justify-center gap-[2px]">
             <div class="w-1/3 rounded-t-[2px] bg-[var(--color-accent)] transition-opacity group-hover:opacity-80" style="height: ${Math.max(d.uv > 0 ? 3 : 0, uvH)}%"></div>
             <div class="w-1/3 rounded-t-[2px] bg-emerald-500 transition-opacity group-hover:opacity-80" style="height: ${Math.max(d.zdoc_clicks > 0 ? 3 : 0, zdocH)}%"></div>
@@ -562,7 +583,8 @@ const pageMeta = {
       })
       .join("");
 
-    container.innerHTML = `<div class="overflow-x-auto"><div class="flex min-w-[420px] items-end gap-1 pt-2">${bars}</div></div>`;
+    const alignClass = series.length <= 3 ? "justify-center gap-4" : "gap-1";
+    container.innerHTML = `<div class="overflow-x-auto"><div class="flex min-w-[420px] items-end pt-2 ${alignClass}">${bars}</div></div>`;
   }
 
   function renderAcquisitionTable(data: TrendingResponse): void {
@@ -687,13 +709,16 @@ const pageMeta = {
   function renderAll(data: TrendingResponse): void {
     lastPayload = data;
     const { meta, summary } = data;
+    const isTodayOnly = meta.range.days === 1 && meta.range.start === meta.today_utc;
 
     if (startInput) startInput.value = meta.range.start;
     if (endInput) endInput.value = meta.range.end;
 
     setText(
       "[data-status-line]",
-      `区间 ${meta.range.start} → ${meta.range.end}（${meta.range.days} 天）· 更新于 ${fmtLocalTime(meta.generated_at)}`,
+      isTodayOnly
+        ? `今日 · ${meta.today_utc}（UTC+0，北京时间 08:00 起，统计进行中）· 更新于 ${fmtLocalTime(meta.generated_at)}`
+        : `区间 ${meta.range.start} → ${meta.range.end}（${meta.range.days} 天）· 更新于 ${fmtLocalTime(meta.generated_at)}`,
     );
     setText(
       "[data-coverage-line]",
@@ -703,7 +728,11 @@ const pageMeta = {
     setText('[data-kpi="uv"]', fmtNum(summary.uv));
     setText(
       '[data-kpi="uv-sub"]',
-      `日均 ${fmtNum(summary.avg_daily_uv)} · 环比 ${fmtSignedPct(summary.uv_growth_rate)}`,
+      isTodayOnly
+        ? summary.prev_uv
+          ? `昨日全天 UV ${fmtNum(summary.prev_uv)} · 今日进行中`
+          : "UTC+0 当日累计（进行中）"
+        : `日均 ${fmtNum(summary.avg_daily_uv)} · 环比 ${fmtSignedPct(summary.uv_growth_rate)}`,
     );
 
     setText('[data-kpi="pv"]', fmtNum(summary.pv));
@@ -718,7 +747,9 @@ const pageMeta = {
     setText('[data-kpi="zdoc-clicks"]', fmtNum(summary.zdoc_clicks));
     setText(
       '[data-kpi="zdoc-sub"]',
-      `CTR ${fmtPct(summary.zdoc_ctr, 1)} · 环比 ${fmtSignedPct(summary.zdoc_click_growth_rate)}`,
+      isTodayOnly
+        ? `CTR ${fmtPct(summary.zdoc_ctr, 1)} · ${summary.prev_zdoc_clicks ? `昨日全天 ${fmtNum(summary.prev_zdoc_clicks)}` : "今日进行中"}`
+        : `CTR ${fmtPct(summary.zdoc_ctr, 1)} · 环比 ${fmtSignedPct(summary.zdoc_click_growth_rate)}`,
     );
 
     setText('[data-kpi="capture-rate"]', fmtPct(summary.zdoc_capture_rate, 1));
@@ -745,7 +776,7 @@ const pageMeta = {
       params.set("days", "30");
     }
     if (localeSelect?.value) params.set("locale", localeSelect.value);
-    if (excludeTodayCb?.checked) params.set("exclude_today", "1");
+    if (excludeTodayCb?.checked && activeDays !== 1) params.set("exclude_today", "1");
 
     try {
       const data = await shell.fetchJson<TrendingResponse>(`/api/internal/trending?${params.toString()}`);

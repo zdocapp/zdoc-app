@@ -2,7 +2,7 @@ const TOKEN_KEY = "zdoc_metrics_token";
 
 export function getAdminToken(): string {
   try {
-    return sessionStorage.getItem(TOKEN_KEY) || "";
+    return localStorage.getItem(TOKEN_KEY) || "";
   } catch {
     return "";
   }
@@ -10,8 +10,8 @@ export function getAdminToken(): string {
 
 export function setAdminToken(val: string): void {
   try {
-    if (val) sessionStorage.setItem(TOKEN_KEY, val);
-    else sessionStorage.removeItem(TOKEN_KEY);
+    if (val) localStorage.setItem(TOKEN_KEY, val);
+    else localStorage.removeItem(TOKEN_KEY);
   } catch {
     // Ignore storage errors
   }
@@ -79,6 +79,7 @@ export function setText(selector: string, text: string): void {
 
 export interface AdminShellController {
   showAuth: (message?: string) => void;
+  showLoading: () => void;
   showDashboard: () => void;
   fetchJson: <T>(url: string) => Promise<T | null>;
 }
@@ -88,12 +89,9 @@ export function initAdminShell(options: {
   onReady: (shell: AdminShellController) => void | Promise<void>;
   onLogout?: () => void;
 }): AdminShellController {
-  const authPanel = document.querySelector<HTMLElement>("[data-auth-panel]");
   const authForm = document.querySelector<HTMLFormElement>("[data-auth-form]");
   const authError = document.querySelector<HTMLElement>("[data-auth-error]");
   const tokenInput = document.querySelector<HTMLInputElement>("#admin-token-input");
-  const dashboardHeader = document.querySelector<HTMLElement>("[data-dashboard-header]");
-  const dashboard = document.querySelector<HTMLElement>("[data-dashboard]");
   const logoutBtn = document.querySelector<HTMLButtonElement>("[data-logout-btn]");
   const themeToggle = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
 
@@ -105,12 +103,13 @@ export function initAdminShell(options: {
     } catch {}
   });
 
+  const setAuthState = (state: "auth" | "loading" | "ready") => {
+    document.documentElement.dataset.adminAuth = state;
+  };
+
   const showAuth = (message = "") => {
     document.title = "Sign in | zdoc.app";
-    authPanel?.classList.remove("hidden");
-    dashboardHeader?.classList.add("hidden");
-    dashboard?.classList.add("hidden");
-    logoutBtn?.classList.add("hidden");
+    setAuthState("auth");
     if (authError) {
       if (message) {
         authError.textContent = message;
@@ -121,12 +120,19 @@ export function initAdminShell(options: {
     }
   };
 
-  const showDashboard = () => {
+  const showLoading = () => {
     document.title = options.pageTitle;
-    authPanel?.classList.add("hidden");
-    dashboardHeader?.classList.remove("hidden");
-    dashboard?.classList.remove("hidden");
-    logoutBtn?.classList.remove("hidden");
+    setAuthState("loading");
+    authError?.classList.add("hidden");
+  };
+
+  const showDashboard = () => {
+    if (!getAdminToken()) {
+      showAuth();
+      return;
+    }
+    document.title = options.pageTitle;
+    setAuthState("ready");
   };
 
   const fetchJson = async <T,>(url: string): Promise<T | null> => {
@@ -135,11 +141,24 @@ export function initAdminShell(options: {
       showAuth();
       return null;
     }
-    const res = await fetch(url, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+    let res: Response;
+    try {
+      res = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch (err) {
+      if (getAdminToken() !== token) {
+        return null;
+      }
+      throw err;
+    }
+    // Guard against stale responses if user logged out while request was in flight
+    if (getAdminToken() !== token) {
+      return null;
+    }
     if (res.status === 401) {
       setAdminToken("");
+      options.onLogout?.();
       showAuth("Token 无效");
       return null;
     }
@@ -150,7 +169,7 @@ export function initAdminShell(options: {
     return (await res.json()) as T;
   };
 
-  const controller: AdminShellController = { showAuth, showDashboard, fetchJson };
+  const controller: AdminShellController = { showAuth, showLoading, showDashboard, fetchJson };
 
   authForm?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -158,6 +177,7 @@ export function initAdminShell(options: {
     if (!val) return;
     setAdminToken(val);
     if (tokenInput) tokenInput.value = "";
+    showLoading();
     void options.onReady(controller);
   });
 
@@ -167,9 +187,20 @@ export function initAdminShell(options: {
     showAuth();
   });
 
+  window.addEventListener("storage", (e) => {
+    if (e.key !== null && e.key !== TOKEN_KEY) return;
+    const current = getAdminToken();
+    if (!current) {
+      options.onLogout?.();
+      showAuth();
+    } else if (document.documentElement.dataset.adminAuth === "auth") {
+      showLoading();
+      void options.onReady(controller);
+    }
+  });
+
   if (getAdminToken()) {
-    // Hide auth panel immediately during token verification to avoid flash when navigating tabs
-    authPanel?.classList.add("hidden");
+    showLoading();
     queueMicrotask(() => {
       void options.onReady(controller);
     });

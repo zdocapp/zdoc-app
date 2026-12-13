@@ -1023,6 +1023,7 @@ export async function handleInternalMetricsRequest(
       meta: {
         generated_at: new Date().toISOString(),
         timezone: "UTC",
+        today_utc: utcDateString(0),
         range: { start, end, days: dates.length },
         filters: { locale: localeFilter, item_id: itemFilter },
         coverage_since: coverageSince,

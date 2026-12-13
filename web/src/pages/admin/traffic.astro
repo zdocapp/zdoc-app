@@ -46,6 +46,9 @@ const siteMeta = {
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2">
           <div class="border-border bg-main inline-flex rounded-[6px] border p-0.5 text-xs">
+            <button type="button" data-range-days="1" title="UTC+0 当日（北京时间 08:00 起）" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
+              今日
+            </button>
             <button type="button" data-range-days="7" class="cursor-pointer rounded-[4px] px-2.5 py-1 transition-colors">
               7天
             </button>
@@ -82,7 +85,7 @@ const siteMeta = {
             {SUPPORTED_LOCALES.map((loc) => <option value={loc}>{loc}</option>)}
           </select>
 
-          <label class="text-text-secondary inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs select-none">
+          <label data-exclude-today-label class="text-text-secondary inline-flex cursor-pointer items-center gap-1.5 px-1 text-xs select-none">
             <input type="checkbox" data-exclude-today class="accent-[var(--color-accent)]" />
             <span>仅完整日（排除今日）</span>
           </label>
@@ -348,7 +351,7 @@ const siteMeta = {
           data-pitch-canvas
           class="border-border bg-main space-y-5 rounded-[10px] border p-6 sm:p-8"
         ></div>
-        <p class="text-text-secondary mt-2.5 text-center text-[11px]">
+        <p data-pitch-footnote class="text-text-secondary mt-2.5 text-center text-[11px]">
           上方卡片已自动排除未完结的 UTC 今日数据与空指标，可直接截图发送给合作方。
         </p>
       </div>
@@ -460,6 +463,7 @@ const siteMeta = {
   const endInput = document.querySelector("[data-date-end]") as HTMLInputElement | null;
   const localeSelect = document.querySelector("[data-filter-locale]") as HTMLSelectElement | null;
   const excludeTodayCheckbox = document.querySelector("[data-exclude-today]") as HTMLInputElement | null;
+  const excludeTodayLabel = document.querySelector<HTMLElement>("[data-exclude-today-label]");
   const refreshBtn = document.querySelector<HTMLButtonElement>("[data-refresh-btn]");
   const repoSearchInput = document.querySelector("[data-repo-search]") as HTMLInputElement | null;
   const repoSortSelect = document.querySelector("[data-repo-sort]") as HTMLSelectElement | null;
@@ -477,6 +481,7 @@ const siteMeta = {
   const copyPitchTextBtn = document.querySelector<HTMLButtonElement>("[data-copy-pitch-text]");
   const pitchModal = document.querySelector<HTMLElement>("[data-pitch-modal]");
   const pitchCanvas = document.querySelector<HTMLElement>("[data-pitch-canvas]");
+  const pitchFootnote = document.querySelector<HTMLElement>("[data-pitch-footnote]");
   const pitchLangButtons = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-pitch-lang]"));
   const pitchOptInputs = Array.from(document.querySelectorAll("[data-pitch-opt]")) as HTMLInputElement[];
 
@@ -488,6 +493,26 @@ const siteMeta = {
   let shellCtrl: AdminShellController | null = null;
 
   function updateToggleButtons(): void {
+    const isTodayPreset = activeDays === 1;
+    const isSingleDay = isTodayPreset || (latestData !== null && latestData.meta.range.days <= 1);
+
+    if (isSingleDay && activeGranularity === "weekly") {
+      activeGranularity = "daily";
+    }
+
+    if (excludeTodayCheckbox) {
+      if (isTodayPreset) {
+        excludeTodayCheckbox.checked = false;
+      }
+      excludeTodayCheckbox.disabled = isTodayPreset;
+    }
+    if (excludeTodayLabel) {
+      excludeTodayLabel.classList.toggle("opacity-45", isTodayPreset);
+      excludeTodayLabel.classList.toggle("cursor-not-allowed", isTodayPreset);
+      excludeTodayLabel.classList.toggle("cursor-pointer", !isTodayPreset);
+      excludeTodayLabel.title = isTodayPreset ? "查看「今日」数据时不可排除今日" : "";
+    }
+
     for (const btn of rangeButtons) {
       const d = Number(btn.getAttribute("data-range-days"));
       const active = activeDays === d;
@@ -497,11 +522,17 @@ const siteMeta = {
       btn.classList.toggle("text-text-secondary", !active);
     }
     for (const btn of granularityButtons) {
-      const active = btn.getAttribute("data-granularity") === activeGranularity;
+      const g = btn.getAttribute("data-granularity");
+      const disabled = g === "weekly" && isSingleDay;
+      const active = !disabled && g === activeGranularity;
+      btn.disabled = disabled;
       btn.classList.toggle("bg-surface", active);
       btn.classList.toggle("text-text-main", active);
       btn.classList.toggle("font-semibold", active);
       btn.classList.toggle("text-text-secondary", !active);
+      btn.classList.toggle("opacity-40", disabled);
+      btn.classList.toggle("cursor-not-allowed", disabled);
+      btn.classList.toggle("cursor-pointer", !disabled);
     }
     for (const btn of metricModeButtons) {
       const active = btn.getAttribute("data-metric-mode") === activeMetricMode;
@@ -709,13 +740,19 @@ const siteMeta = {
   function renderDashboard(data: TrafficResponse): void {
     latestData = data;
     const { meta, summary, by_locale } = data;
+    const isTodayOnly = meta.range.days === 1 && meta.range.start === meta.today_utc;
+
+    updateToggleButtons();
 
     if (startInput) startInput.value = meta.range.start;
     if (endInput) endInput.value = meta.range.end;
 
     if (coverageNote) {
+      const rangeSummary = isTodayOnly
+        ? `今日 · ${meta.today_utc}（UTC+0，北京时间 08:00 起，统计进行中）`
+        : `统计区间 ${meta.range.start} ~ ${meta.range.end}（${meta.range.days} 天，UTC+0）`;
       coverageNote.textContent = [
-        `统计区间 ${meta.range.start} ~ ${meta.range.end}（${meta.range.days} 天，UTC+0）`,
+        rangeSummary,
         `最早流量记录 ${meta.coverage_since.first_stat_date || "暂无"}`,
         `桌面占比始于 ${meta.coverage_since.desktop || "尚未有数据"}`,
       ].join(" · ");
@@ -725,12 +762,30 @@ const siteMeta = {
     }
 
     setText("[data-kpi-pv]", fmtNum(summary.pv));
-    applyGrowthBadge("[data-kpi-pv-growth]", summary.pv_growth_rate, summary.growth_comparable);
-    setText("[data-kpi-pv-sub]", `日均 ${fmtNum(summary.avg_daily_pv)} PV`);
+    if (isTodayOnly) {
+      const pvGrowthEl = document.querySelector<HTMLElement>("[data-kpi-pv-growth]");
+      if (pvGrowthEl) {
+        pvGrowthEl.className = "text-[11px] font-medium tabular-nums text-text-secondary";
+        pvGrowthEl.textContent = "今日进行中";
+      }
+      setText("[data-kpi-pv-sub]", summary.prev_pv > 0 ? `昨日全天 ${fmtNum(summary.prev_pv)} PV` : "UTC+0 当日累计");
+    } else {
+      applyGrowthBadge("[data-kpi-pv-growth]", summary.pv_growth_rate, summary.growth_comparable);
+      setText("[data-kpi-pv-sub]", `日均 ${fmtNum(summary.avg_daily_pv)} PV`);
+    }
 
     setText("[data-kpi-uv]", fmtNum(summary.uv));
-    applyGrowthBadge("[data-kpi-uv-growth]", summary.uv_growth_rate, summary.growth_comparable);
-    setText("[data-kpi-uv-sub]", `日均 ${fmtNum(summary.avg_daily_uv)} UV`);
+    if (isTodayOnly) {
+      const uvGrowthEl = document.querySelector<HTMLElement>("[data-kpi-uv-growth]");
+      if (uvGrowthEl) {
+        uvGrowthEl.className = "text-[11px] font-medium tabular-nums text-text-secondary";
+        uvGrowthEl.textContent = "今日进行中";
+      }
+      setText("[data-kpi-uv-sub]", summary.prev_uv > 0 ? `昨日全天 ${fmtNum(summary.prev_uv)} UV` : "UTC+0 当日累计");
+    } else {
+      applyGrowthBadge("[data-kpi-uv-growth]", summary.uv_growth_rate, summary.growth_comparable);
+      setText("[data-kpi-uv-sub]", `日均 ${fmtNum(summary.avg_daily_uv)} UV`);
+    }
 
     setText("[data-kpi-online]", fmtNum(summary.online_now));
     setText("[data-kpi-online-sub]", `当前全站 5 分钟活跃读者`);
@@ -814,7 +869,12 @@ const siteMeta = {
         `- Document Pageviews: ${fmtNum(pv)} (~${fmtNum(Math.round(pv / Math.max(1, days)))}/day)`,
         `- Active Developer Readers: ${fmtNum(uv)} cumulative daily readers`,
       ];
-      if (data.summary.growth_comparable && data.summary.pv_growth_rate !== null && data.summary.pv_growth_rate > 0) {
+      if (
+        useCompletedOnly &&
+        data.summary.growth_comparable &&
+        data.summary.pv_growth_rate !== null &&
+        data.summary.pv_growth_rate > 0
+      ) {
         lines.push(`- Period Growth: ${fmtSignedPct(data.summary.pv_growth_rate, 1)} vs. previous ${data.meta.range.days}d`);
       }
       if (data.summary.desktop_pv_share !== null) {
@@ -833,7 +893,12 @@ const siteMeta = {
       `- 文档阅读量（PV）：${fmtNum(pv)}（日均约 ${fmtNum(Math.round(pv / Math.max(1, days)))}）`,
       `- 开发者阅读人次（UV）：${fmtNum(uv)}`,
     ];
-    if (data.summary.growth_comparable && data.summary.pv_growth_rate !== null && data.summary.pv_growth_rate > 0) {
+    if (
+      useCompletedOnly &&
+      data.summary.growth_comparable &&
+      data.summary.pv_growth_rate !== null &&
+      data.summary.pv_growth_rate > 0
+    ) {
       lines.push(`- 周期环比增速：${fmtSignedPct(data.summary.pv_growth_rate, 1)}（对比上 ${data.meta.range.days} 天）`);
     }
     if (data.summary.desktop_pv_share !== null) {
@@ -881,7 +946,7 @@ const siteMeta = {
         sub: isEn ? "Cookie-free, bot-filtered" : "已过滤爬虫与自动化流量",
       });
     }
-    if (opts.growth && data.summary.growth_comparable && data.summary.pv_growth_rate !== null) {
+    if (opts.growth && useCompletedOnly && data.summary.growth_comparable && data.summary.pv_growth_rate !== null) {
       metrics.push({
         label: isEn ? "Period Growth" : "周期环比增速",
         value: fmtSignedPct(data.summary.pv_growth_rate, 1),
@@ -992,6 +1057,12 @@ const siteMeta = {
       ? `Multilingual GitHub README platform · ${start} to ${end} (${series.length} days, UTC${useCompletedOnly ? "" : ", incl. today"})`
       : `多语言 GitHub 文档阅读平台 · ${start} ~ ${end}（${series.length} 天，UTC${useCompletedOnly ? " 完整日" : "，含今日"}）`;
 
+    if (pitchFootnote) {
+      pitchFootnote.textContent = useCompletedOnly
+        ? "上方卡片已自动排除未完结的 UTC 今日数据与空指标，可直接截图发送给合作方。"
+        : "当前区间仅包含进行中的 UTC 今日数据；如需对外展示完整趋势，建议切换到 7 天或 30 天后再生成预览。";
+    }
+
     pitchCanvas.innerHTML = `
       <div class="border-border flex flex-wrap items-start justify-between gap-3 border-b pb-4">
         <div>
@@ -1033,7 +1104,7 @@ const siteMeta = {
       params.set("days", "30");
     }
     if (localeSelect?.value) params.set("locale", localeSelect.value);
-    if (excludeTodayCheckbox?.checked) params.set("exclude_today", "1");
+    if (excludeTodayCheckbox?.checked && activeDays !== 1) params.set("exclude_today", "1");
 
     if (statusLine) statusLine.textContent = "加载中…";
     errorBanner?.classList.add("hidden");
@@ -1042,7 +1113,6 @@ const siteMeta = {
       const data = await ctrl.fetchJson<TrafficResponse>(`/api/internal/traffic?${params.toString()}`);
       if (!data) return;
       ctrl.showDashboard();
-      updateToggleButtons();
       renderDashboard(data);
     } catch (err) {
       ctrl.showDashboard();
@@ -1077,6 +1147,7 @@ const siteMeta = {
 
   for (const btn of granularityButtons) {
     btn.addEventListener("click", () => {
+      if (btn.disabled) return;
       const g = btn.getAttribute("data-granularity");
       if (g === "daily" || g === "weekly") {
         activeGranularity = g;
