@@ -21,6 +21,16 @@
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/droidrun/mobilerun) | 
+[Español](https://zdoc.app/es/droidrun/mobilerun) | 
+[Français](https://zdoc.app/fr/droidrun/mobilerun) | 
+[日本語](https://zdoc.app/ja/droidrun/mobilerun) | 
+[한국어](https://zdoc.app/ko/droidrun/mobilerun) | 
+[Português](https://zdoc.app/pt/droidrun/mobilerun) | 
+[Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
+[中文](https://zdoc.app/zh/droidrun/mobilerun)
+
 [MCP](#mcp-server-for-android-and-ios) · [连接手机](#connect-a-phone) · [核心功能](#features) · [示例](#examples) · [扩展 Mobilerun](#extend-mobilerun) · [文档](https://docs.mobilerun.ai)
 
 <img src="./assets/static-images/mobilerun-demo.gif" alt="AI 手机 Agent 在手机屏幕上执行自然语言指令" width="320">
@@ -283,7 +293,7 @@ snapshot = await screen.observe(screenshot=True)
 
 遮罩功能默认关闭且存在[使用限制](mobilerun/core/credentials/README.md#limits)；`phone.screenshot()` 始终返回原始未遮罩的屏幕截图。
 
-本地 Agent 插件不需要 Mobilerun Cloud 账号，但托管任务与云资源需要。套餐内配额会优先消耗；付费租用需要完成结账，实际使用可能产生允许的超额费用。下方使用 `phone` 的 Python 代码片段均假设已建立异步手机连接，请在异步上下文中运行以确保即使出错也能正确关闭句柄：
+本地 Agent 插件不需要 Mobilerun Cloud 账号，但托管任务与云资源需要。套餐内配额会优先消耗；付费租用需要完成支付，实际使用可能产生允许的超额费用。下方使用 `phone` 的 Python 代码片段均假设已建立异步手机连接，请在异步上下文中运行以确保即使出错也能正确关闭句柄：
 
 ```python
 from mobilerun_core import AsyncMobilerun
@@ -380,7 +390,7 @@ async with CloudMailbox() as mailbox:
 详见 [mailboxes](mobilerun/core/mailbox/README.md)。
 
 > [!NOTE]
-> 超出套餐配额的手机号或邮箱需要付费。传入 `checkout="browser"` 可自动打开结账页面并等待完成；若未传入，创建时会抛出 `PaymentRequired` 异常。
+> 超出套餐配额的手机号或邮箱需要付费。传入 `checkout="browser"` 可自动打开支付页面并等待完成；若未传入，创建时会抛出 `PaymentRequired` 异常。
 
 ### 代理
 
@@ -580,7 +590,7 @@ async with CloudPhoneNumber(country="US") as number:
     await agent.do(phone, f"Enter the code {code}")
 ```
 
-手机号优先消耗套餐配额，超出则需付费结账；任务优先消耗套餐内 AI 额度，随后使用预付额度及允许的超额付费；读取短信验证码无需将号码绑定到手机。
+手机号优先消耗套餐配额，超出则需付费结算；任务优先消耗套餐内 AI 额度，随后使用预付额度及允许的超额付费；读取短信验证码无需将号码绑定到手机。
 
 ### Agent 仅凭提示词就能完成哪些任务
 
@@ -596,7 +606,7 @@ async with CloudPhoneNumber(country="US") as number:
 
 **从 Google Maps 获取商机线索**
 
-[![Mobilerun 在云设备上使用 Google Maps 生成商业线索](assets/static-images/google-maps.gif)](https://www.youtube.com/watch?v=CaL71WorysA)
+[![Mobilerun 在云设备上使用 Google Maps 获取商机线索](assets/static-images/google-maps.gif)](https://www.youtube.com/watch?v=CaL71WorysA)
 
 ## 扩展 Mobilerun
 

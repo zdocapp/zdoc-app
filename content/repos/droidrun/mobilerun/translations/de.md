@@ -11,7 +11,7 @@
 <p>
   Ein Open-Source-Framework für mobile Agenten auf lokalen und Cloud-Smartphones.<br>
   Lass einen KI-Agenten beliebige Apps anhand eines Ziels in natürlicher Sprache bedienen: automatisiertes Testen, Registrierungen und Datenerfassung.<br>
-  Nutze den MCP-Server für Android- und iOS-Smartphones direkt aus dem Chat oder skripte jeden Tippvorgang in Python.
+  Nutze den MCP-Server für Android- und iOS-Smartphones direkt aus dem Chat oder skripte jeden einzelnen Tap in Python.
 </p>
 
 [![GitHub stars](https://img.shields.io/github/stars/droidrun/mobilerun?style=social)](https://github.com/droidrun/mobilerun/stargazers)
@@ -21,6 +21,16 @@
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/droidrun/mobilerun) | 
+[Español](https://zdoc.app/es/droidrun/mobilerun) | 
+[Français](https://zdoc.app/fr/droidrun/mobilerun) | 
+[日本語](https://zdoc.app/ja/droidrun/mobilerun) | 
+[한국어](https://zdoc.app/ko/droidrun/mobilerun) | 
+[Português](https://zdoc.app/pt/droidrun/mobilerun) | 
+[Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
+[中文](https://zdoc.app/zh/droidrun/mobilerun)
+
 [MCP](#mcp-server-for-android-and-ios) · [Smartphone verbinden](#connect-a-phone) · [Funktionen](#features) · [Beispiele](#examples) · [Mobilerun erweitern](#extend-mobilerun) · [Dokumentation](https://docs.mobilerun.ai)
 
 <img src="./assets/static-images/mobilerun-demo.gif" alt="Ein KI-Smartphone-Agent führt eine Anweisung in natürlicher Sprache auf einem Smartphone-Bildschirm aus" width="320">
@@ -29,7 +39,7 @@
 
 ## Was macht ein Phone-Use-Agent?
 
-Mobilerun ist ein Open-Source-Framework zur Steuerung echter Android-Smartphones und iPhones – lokal oder in der Cloud – und wurde von Grund auf für KI-Agenten entwickelt. Gib einem Phone-Use-Agenten ein Ziel in natürlicher Sprache: Er öffnet die App, liest den Bildschirm aus und entscheidet, wohin als Nächstes getippt oder was eingegeben wird. Er kann [einen Warenkorb testen](#mobile-qa-with-a-cloud-agent) oder [Daten aus Apps ohne API erfassen](#mobile-scraping-check-prices-by-country). Dieselbe Geräte-API funktioniert auch ohne LLM: Skripte Tippvorgänge und Eingaben direkt oder speichere einen erfolgreichen Durchlauf als [Makro](#macros) und spiele ihn erneut ab.
+Mobilerun ist ein Open-Source-Framework zur Steuerung echter Android-Smartphones und iPhones – lokal oder in der Cloud – und wurde von Grund auf für KI-Agenten entwickelt. Gib einem Phone-Use-Agenten ein Ziel in natürlicher Sprache: Er öffnet die App, liest den Bildschirm aus und entscheidet, wohin er als Nächstes tippt oder was er eingibt. Er kann [einen Warenkorb testen](#mobile-qa-with-a-cloud-agent) oder [Daten aus Apps ohne API erfassen](#mobile-scraping-check-prices-by-country). Dieselbe Geräte-API funktioniert auch ohne LLM: Skripte Taps und Texteingaben direkt oder speichere einen erfolgreichen Durchlauf als [Makro](#macros) und spiele ihn erneut ab.
 
 Starte mit [einem Smartphone](#connect-a-phone) oder führe denselben Workflow auf einer ganzen Geräteflotte aus. Jedes Cloud-Smartphone kann eine eigene Identität erhalten:
 
@@ -75,7 +85,7 @@ Installiere die Agent-Skills für Mobilerun in Claude Code, Codex, OpenCode oder
 mobilerun skills install --all --agent claude-code
 ```
 
-Für Mobile Use direkt aus einem Editor siehe [mobile harness](https://github.com/droidrun/mobile-harness). Weitere Informationen unter [skills](mobilerun/skills/README.md).
+Für Mobile Use direkt aus einem Editor siehe [Mobile Harness](https://github.com/droidrun/mobile-harness). Weitere Informationen unter [Skills](mobilerun/skills/README.md).
 
 ## Smartphone verbinden
 
@@ -194,7 +204,7 @@ Die Beispiele verwenden ein verbundenes Cloud-Smartphone. `DEVICE` ist dessen Cl
 
 ### Steuerung
 
-Das folgende Einstellungs-Paket ist Android-spezifisch:
+Der folgende Paketname für die Einstellungen ist Android-spezifisch:
 
 ```python
 phone.start_app("com.android.settings")
@@ -281,9 +291,9 @@ screen = ScreenProvider(phone, extensions=[vault], mask=True)
 snapshot = await screen.observe(screenshot=True)
 ```
 
-Die Maskierung ist opt-in und unterliegt [Einschränkungen](mobilerun/core/credentials/README.md#limits); `phone.screenshot()` liefert stets den unbearbeiteten Bildschirm zurück.
+Die Maskierung erfolgt per Opt-in und unterliegt [Einschränkungen](mobilerun/core/credentials/README.md#limits); `phone.screenshot()` liefert stets den unbearbeiteten Bildschirm zurück.
 
-Das lokale Agent-Add-on benötigt kein Mobilerun-Cloud-Konto. Gehostete Aufgaben und Cloud-Ressourcen hingegen schon. Enthaltene Kontingente werden zuerst genutzt; kostenpflichtige Mieten erfordern einen Checkout und die Nutzung kann zulässige Mehrkosten verursachen. Python-Ausschnitte mit `phone` setzen ein verbundenes asynchrones Smartphone voraus. Führe sie in einem asynchronen Kontext aus, damit das Handle auch bei Fehlern geschlossen wird:
+Das lokale Agent-Add-on benötigt kein Mobilerun-Cloud-Konto. Gehostete Aufgaben und Cloud-Ressourcen hingegen schon. Enthaltene Kontingente werden zuerst genutzt; kostenpflichtige Buchungen erfordern einen Checkout und die Nutzung kann zulässige kostenpflichtige Mehrnutzung verursachen. Python-Ausschnitte mit `phone` setzen ein verbundenes asynchrones Smartphone voraus. Führe sie in einem asynchronen Kontext aus, damit das Handle auch bei Fehlern geschlossen wird:
 
 ```python
 from mobilerun_core import AsyncMobilerun
@@ -297,7 +307,7 @@ async with AsyncMobilerun() as run:
 
 #### Lokaler Agent
 
-Lokale LLM-Agenten befinden sich im Add-on `mobilerun-agents` (`pip install mobilerun-agents`). Es stellt `mobilerun agent run "goal"` bereit (vormals `mobilerun run`). Unterstützung für Spitzenmodelle wie Claude und GPT, die das Smartphone direkt als Operator steuern, folgt als Nächstes.
+Lokale LLM-Agenten sind im Add-on `mobilerun-agents` (`pip install mobilerun-agents`) enthalten. Es stellt `mobilerun agent run "goal"` bereit (vormals `mobilerun run`). Unterstützung für Spitzenmodelle wie Claude und GPT, die das Smartphone direkt als Operator steuern, folgt als Nächstes.
 
 #### Gehosteter Agent
 
@@ -347,7 +357,7 @@ async with CloudPhoneNumber(country="US") as number:
 | Mieten | `billing_preference="rent"` / `--plan rent` | Mietet immer. |
 | Vorhandene ID | `CloudPhoneNumber("NUMBER_ID")` / `number status NUMBER_ID` | Verwendet eine vorhandene Nummer wieder (wird beim Beenden nicht freigegeben). |
 
-Wird keine Präferenz angegeben, gilt die Server-Standardeinstellung. Nummern lassen sich nur an Cloud-Smartphones mit Telefoniefunktion anhängen.
+Wird keine Präferenz angegeben, gilt die Server-Standardeinstellung. Nummern lassen sich nur mit Cloud-Smartphones mit Telefoniefunktion verknüpfen.
 
 Siehe [numbers](mobilerun/core/phone_number/README.md).
 
@@ -431,7 +441,7 @@ registration = await hooks.register(
 delivered, http_status = await hooks.ping(registration.endpoint.id)
 ```
 
-Bewahre das einmalige Signiergeheimnis (`registration.secret`) sicher auf. Siehe [webhooks](mobilerun/core/webhooks/README.md).
+Bewahre das einmalige Signing-Secret (`registration.secret`) sicher auf. Siehe [webhooks](mobilerun/core/webhooks/README.md).
 
 ### Workspace
 
@@ -512,7 +522,7 @@ Aufgaben und Speicher nutzen zuerst enthaltene Kontingente; danach können Prepa
 
 ### Mobile Scraping: Preise nach Ländern prüfen
 
-Mit Mobile Scraping lassen sich Daten aus Apps ohne API erfassen. Hier liest der KI-Smartphone-Agent einen Preis im deutschen Storefront aus und gibt Produkt, Preis und Währung als getrennte Felder zurück.
+Mit Mobile Scraping lassen sich Daten aus Apps ohne API erfassen. Hier liest der KI-Smartphone-Agent einen Preis in der deutschen Storefront aus und gibt Produkt, Preis und Währung als getrennte Felder zurück.
 
 ```bash
 mobilerun proxy create --country DE --type residential
@@ -580,7 +590,7 @@ async with CloudPhoneNumber(country="US") as number:
     await agent.do(phone, f"Enter the code {code}")
 ```
 
-Nummern nutzen zuerst die enthaltene Kapazität oder erfordern einen kostenpflichtigen Checkout; Aufgaben verbrauchen zuerst enthaltene KI-Credits, danach Prepaid-Credits und zulässige kostenpflichtige Mehrnutzung; zum Auslesen des SMS-Codes ist kein Anhängen an das Gerät erforderlich.
+Nummern nutzen zuerst die enthaltene Kapazität oder erfordern einen kostenpflichtigen Checkout; Aufgaben verbrauchen zuerst enthaltene KI-Credits, danach Prepaid-Credits und zulässige kostenpflichtige Mehrnutzung; zum Auslesen des SMS-Codes muss die Nummer nicht mit dem Gerät verknüpft werden.
 
 ### Was Agenten mit einem Prompt erledigen
 
@@ -594,9 +604,9 @@ Wähle ein Video für den vollständigen Durchlauf aus.
 
 [![Mobilerun findet Trendinhalte](assets/static-images/demo-reddit-trends.gif)](https://youtu.be/7V8S2f8PnkQ)
 
-**Geschäftsleads aus Google Maps generieren**
+**B2B-Leads aus Google Maps generieren**
 
-[![Mobilerun generiert Geschäftsleads mit Google Maps auf einem Cloud-Gerät](assets/static-images/google-maps.gif)](https://www.youtube.com/watch?v=CaL71WorysA)
+[![Mobilerun generiert B2B-Leads mit Google Maps auf einem Cloud-Gerät](assets/static-images/google-maps.gif)](https://www.youtube.com/watch?v=CaL71WorysA)
 
 ## Mobilerun erweitern
 
@@ -670,7 +680,7 @@ Einstellungen erfolgen über Umgebungsvariablen. Setze sie in der Shell oder in 
 | `MOBILERUN_CONFIG` | Pfad zu einer anderen `config.yaml`. | `config.yaml` im Konfigurationsordner |
 | `MOBILERUN_RUNS_DIR` | Speicherort für Aufzeichnungen. | `runs` im Konfigurationsordner |
 | `MOBILERUN_MACRO_DIRECTORY` | Speicherort für Makros. | `macros` im Konfigurationsordner |
-| `MOBILERUN_MACRO_DELAY` | Sekunden zwischen wiedergegebenen Makroaktionen. | `1.0` |
+| `MOBILERUN_MACRO_DELAY` | Sekunden zwischen den einzelnen Makroaktionen bei der Wiedergabe. | `1.0` |
 | `MOBILERUN_CREDENTIALS_FILE` | Lokale Zugangsdatendatei. | `credentials.yaml` im Konfigurationsordner |
 | `MOBILERUN_CLOUD_TASK_TIMEOUT_SECONDS` | Maximale Wartezeit für eine Cloud-Aufgabe. | `1800` |
 

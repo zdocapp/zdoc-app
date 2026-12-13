@@ -21,6 +21,16 @@
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/droidrun/mobilerun) | 
+[Español](https://zdoc.app/es/droidrun/mobilerun) | 
+[Français](https://zdoc.app/fr/droidrun/mobilerun) | 
+[日本語](https://zdoc.app/ja/droidrun/mobilerun) | 
+[한국어](https://zdoc.app/ko/droidrun/mobilerun) | 
+[Português](https://zdoc.app/pt/droidrun/mobilerun) | 
+[Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
+[中文](https://zdoc.app/zh/droidrun/mobilerun)
+
 [MCP](#mcp-server-for-android-and-ios) · [Connecter un téléphone](#connect-a-phone) · [Fonctionnalités](#features) · [Exemples](#examples) · [Étendre Mobilerun](#extend-mobilerun) · [Documentation](https://docs.mobilerun.ai)
 
 <img src="./assets/static-images/mobilerun-demo.gif" alt="Un agent IA mobile exécutant une instruction en langage naturel sur l'écran d'un téléphone" width="320">
@@ -283,7 +293,7 @@ snapshot = await screen.observe(screenshot=True)
 
 Le masquage est activable à la demande et comporte des [limites](mobilerun/core/credentials/README.md#limits) ; `phone.screenshot()` renvoie toujours l'écran brut.
 
-L'extension d'agent local ne nécessite pas de compte Mobilerun Cloud. Les tâches hébergées et les ressources cloud en nécessitent un. Les quotas inclus sont consommés en premier ; les locations payantes nécessitent un passage en caisse et l'utilisation peut entraîner un dépassement payant autorisé. Les extraits Python utilisant `phone` supposent un téléphone asynchrone connecté. Exécutez-les dans un contexte asynchrone afin de fermer le handle même en cas d'erreur :
+L'extension d'agent local ne nécessite pas de compte Mobilerun Cloud. Les tâches hébergées et les ressources cloud en nécessitent un. Les quotas inclus sont consommés en premier ; les locations payantes nécessitent un paiement et l'utilisation peut entraîner un dépassement payant autorisé. Les extraits Python utilisant `phone` supposent un téléphone asynchrone connecté. Exécutez-les dans un contexte asynchrone afin de fermer le handle même en cas d'erreur :
 
 ```python
 from mobilerun_core import AsyncMobilerun

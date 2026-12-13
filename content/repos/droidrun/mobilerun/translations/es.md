@@ -21,6 +21,16 @@
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/droidrun/mobilerun) | 
+[Español](https://zdoc.app/es/droidrun/mobilerun) | 
+[Français](https://zdoc.app/fr/droidrun/mobilerun) | 
+[日本語](https://zdoc.app/ja/droidrun/mobilerun) | 
+[한국어](https://zdoc.app/ko/droidrun/mobilerun) | 
+[Português](https://zdoc.app/pt/droidrun/mobilerun) | 
+[Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
+[中文](https://zdoc.app/zh/droidrun/mobilerun)
+
 [MCP](#mcp-server-for-android-and-ios) · [Conectar un teléfono](#connect-a-phone) · [Características](#features) · [Ejemplos](#examples) · [Extender Mobilerun](#extend-mobilerun) · [Documentación](https://docs.mobilerun.ai)
 
 <img src="./assets/static-images/mobilerun-demo.gif" alt="Un agente móvil de IA siguiendo una instrucción en lenguaje natural en la pantalla de un teléfono" width="320">
@@ -283,7 +293,7 @@ snapshot = await screen.observe(screenshot=True)
 
 El enmascaramiento es opcional y tiene [límites](mobilerun/core/credentials/README.md#limits); `phone.screenshot()` siempre devuelve la pantalla sin procesar.
 
-El complemento de agente local no necesita una cuenta de Mobilerun Cloud. Las tareas alojadas y los recursos en la nube sí la requieren. Las cuotas incluidas se utilizan primero; los alquileres de pago requieren pasar por caja y el uso puede generar excedentes de pago permitidos. Los fragmentos de Python que usan `phone` suponen un teléfono asíncrono conectado. Ejecútalos dentro de un contexto asíncrono para cerrar el manejador incluso ante errores:
+El complemento de agente local no necesita una cuenta de Mobilerun Cloud. Las tareas alojadas y los recursos en la nube sí la requieren. Las cuotas incluidas se utilizan primero; los alquileres de pago requieren completar el pago y el uso puede generar excedentes de pago permitidos. Los fragmentos de Python que usan `phone` suponen un teléfono asíncrono conectado. Ejecútalos dentro de un contexto asíncrono para cerrar el manejador incluso ante errores:
 
 ```python
 from mobilerun_core import AsyncMobilerun

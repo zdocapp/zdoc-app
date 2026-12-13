@@ -11,7 +11,7 @@
 <p>
   로컬 및 클라우드 폰을 위한 오픈소스 모바일 에이전트 프레임워크입니다.<br>
   자연어 목표만으로 AI 에이전트가 모든 앱을 탐색하여 테스트, 회원가입, 데이터 수집을 자동화할 수 있습니다.<br>
-  채팅에서 Android 및 iOS용 MCP 서버를 사용하거나 Python으로 모든 탭 동작을 직접 스크립트로 작성할 수 있습니다.
+  채팅에서 Android 및 iOS용 MCP 서버를 사용하거나 Python으로 각 탭 동작을 직접 스크립트로 작성할 수 있습니다.
 </p>
 
 [![GitHub stars](https://img.shields.io/github/stars/droidrun/mobilerun?style=social)](https://github.com/droidrun/mobilerun/stargazers)
@@ -20,6 +20,16 @@
 [![Discord](https://img.shields.io/discord/1360219330318696488?color=white&label=Discord&logo=discord&logoColor=white)](https://discord.gg/ZZbKEZZkwK)
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
+
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/droidrun/mobilerun) | 
+[Español](https://zdoc.app/es/droidrun/mobilerun) | 
+[Français](https://zdoc.app/fr/droidrun/mobilerun) | 
+[日本語](https://zdoc.app/ja/droidrun/mobilerun) | 
+[한국어](https://zdoc.app/ko/droidrun/mobilerun) | 
+[Português](https://zdoc.app/pt/droidrun/mobilerun) | 
+[Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
+[中文](https://zdoc.app/zh/droidrun/mobilerun)
 
 [MCP](#mcp-server-for-android-and-ios) · [폰 연결](#connect-a-phone) · [기능](#features) · [예제](#examples) · [Mobilerun 확장](#extend-mobilerun) · [문서](https://docs.mobilerun.ai)
 
@@ -403,10 +413,10 @@ print(proxy.id)
 
 | 옵션 | 생성 방법 | 실행 대상 |
 | --- | --- | --- |
-| 표준 레지덴셜 | `await CloudRotatingProxy(country="US")` / `proxy create --type residential` | 클라우드 폰; 클라우드 폰 생성 |
-| 전용 레지덴셜 | `await CloudFixedProxy(country="US")` / `proxy create --type dedicated_residential` | 클라우드 폰; 클라우드 폰 생성 |
-| 모바일 | `proxy create --type mobile` | 클라우드 폰; 클라우드 폰 생성 |
-| 기존 Connect ID | `CloudRotatingProxy("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | 클라우드 폰; 클라우드 폰 생성 |
+| 표준 레지덴셜 | `await CloudRotatingProxy(country="US")` / `proxy create --type residential` | 클라우드 폰, 클라우드 폰 생성 |
+| 전용 레지덴셜 | `await CloudFixedProxy(country="US")` / `proxy create --type dedicated_residential` | 클라우드 폰, 클라우드 폰 생성 |
+| 모바일 | `proxy create --type mobile` | 클라우드 폰, 클라우드 폰 생성 |
+| 기존 Connect ID | `CloudRotatingProxy("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | 클라우드 폰, 클라우드 폰 생성 |
 | 사용자 지정 SOCKS5 | `CloudSocks5Proxy.from_url(...)` | 클라우드 폰 |
 | 사용자 지정 HTTP | `await phone.set_proxy(HttpProxy(...))` | 로컬 Android ADB |
 
@@ -471,7 +481,7 @@ await agent.do(phone, "Sign in to the Shop app")
 
 | 소스 | 클래스 / CLI | 사용 가능 환경 | 선택 기준 |
 | --- | --- | --- | --- |
-| 클라우드 볼트 | `CloudCredentials` / `credentials save` | 호스팅 클라우드 작업; Android Portal을 통한 로컬 입력 | 관리형 볼트 참조. |
+| 클라우드 볼트 | `CloudCredentials` / `credentials save` | 호스팅 클라우드 작업, Android Portal을 통한 로컬 입력 | 관리형 볼트 참조. |
 | 비공개 로컬 파일 | `FileCredentials` / `credentials save --local` | Android Portal을 통한 로컬 입력 | 비공개 파일에 저장된 자격 증명. |
 | 환경 변수 | `EnvCredentials` / `MOBILERUN_SECRET_` 변수 | Android Portal을 통한 로컬 입력 | 환경 변수로 제공되는 자격 증명. |
 
@@ -588,7 +598,7 @@ async with CloudPhoneNumber(country="US") as number:
 
 **숙소 예약**
 
-[![스마트폰에서 숙소를 검색하는 모바일 사용 에이전트](assets/static-images/demo-apartment-search.gif)](https://youtu.be/VUpCyq1PSXw)
+[![스마트폰에서 숙소를 검색하는 모바일 에이전트](assets/static-images/demo-apartment-search.gif)](https://youtu.be/VUpCyq1PSXw)
 
 **트렌드 콘텐츠 찾기**
 

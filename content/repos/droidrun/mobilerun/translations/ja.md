@@ -21,6 +21,16 @@
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/droidrun/mobilerun) | 
+[Español](https://zdoc.app/es/droidrun/mobilerun) | 
+[Français](https://zdoc.app/fr/droidrun/mobilerun) | 
+[日本語](https://zdoc.app/ja/droidrun/mobilerun) | 
+[한국어](https://zdoc.app/ko/droidrun/mobilerun) | 
+[Português](https://zdoc.app/pt/droidrun/mobilerun) | 
+[Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
+[中文](https://zdoc.app/zh/droidrun/mobilerun)
+
 [MCP](#mcp-server-for-android-and-ios) · [端末を接続](#connect-a-phone) · [機能](#features) · [サンプル](#examples) · [Mobilerun を拡張](#extend-mobilerun) · [ドキュメント](https://docs.mobilerun.ai)
 
 <img src="./assets/static-images/mobilerun-demo.gif" alt="スマートフォンの画面上で自然言語の指示に従って操作する AI モバイルエージェント" width="320">
@@ -31,7 +41,7 @@
 
 Mobilerun は、ローカルまたはクラウド上の実機 Android スマートフォンおよび iPhone を制御するためのオープンソースフレームワークであり、AI エージェント向けにゼロから設計されています。モバイル操作エージェントに自然言語で目標を渡すと、アプリを開き、画面を読み取り、次にどこをタップして何を入力するかを自律的に判断します。[ショッピングカートのテスト](#mobile-qa-with-a-cloud-agent)や、[API のないアプリからのデータ収集](#mobile-scraping-check-prices-by-country)も可能です。同じデバイス API は LLM なしでも動作するため、タップや文字入力を直接スクリプト化したり、成功した実行を[マクロ](#macros)として保存して再生したりできます。
 
-まずは[1 台のスマートフォン](#connect-a-phone)から始め、必要に応じて多数の端末フリートへ同じワークフローをスケールできます。各クラウドフォンには固有のアイデンティティを持たせられます。
+まずは [1 台のスマートフォン](#connect-a-phone) から始め、必要に応じて多数の端末フリートへ同じワークフローをスケールできます。各クラウドフォンには固有のアイデンティティを持たせられます。
 
 - [電話番号](#phone-numbers)と[メールボックス](#mailboxes)により、エージェントが認証コードを受け取って[サインアップを完了](#sign-up-with-a-fresh-phone-number)できます。
 - [保存済み認証情報](#credential-vault)により、ホスト型エージェントはプロンプトにパスワードを含めずに再ログインできます。
@@ -283,7 +293,7 @@ snapshot = await screen.observe(screenshot=True)
 
 マスキングはオプトイン機能であり[制限事項](mobilerun/core/credentials/README.md#limits)があります。`phone.screenshot()` は常に未加工の画面を返します。
 
-ローカルエージェントアドオンには Mobilerun Cloud アカウントは不要ですが、ホスト型タスクとクラウドリソースには必要です。付属枠が優先的に使用され、有料レンタルにはチェックアウトが必要で、利用状況に応じて許可された超過料金が発生する場合があります。`phone` を使用する Python スニペットは接続済みの非同期端末を前提としています。エラー時にも確実にハンドルを閉じるため、非同期コンテキスト内で実行してください。
+ローカルエージェントアドオンには Mobilerun Cloud アカウントは不要ですが、ホスト型タスクとクラウドリソースには必要です。付属枠が優先的に使用され、有料レンタルには決済手続きが必要で、利用状況に応じて許可された超過料金が発生する場合があります。`phone` を使用する Python スニペットは接続済みの非同期端末を前提としています。エラー時にも確実にハンドルを閉じるため、非同期コンテキスト内で実行してください。
 
 ```python
 from mobilerun_core import AsyncMobilerun
@@ -403,10 +413,10 @@ print(proxy.id)
 
 | オプション | 作成方法 | 動作対象 |
 | --- | --- | --- |
-| 標準レジデンシャル | `await CloudRotatingProxy(country="US")` / `proxy create --type residential` | クラウドフォン；クラウドフォン作成 |
-| 専用レジデンシャル | `await CloudFixedProxy(country="US")` / `proxy create --type dedicated_residential` | クラウドフォン；クラウドフォン作成 |
-| モバイル | `proxy create --type mobile` | クラウドフォン；クラウドフォン作成 |
-| 既存 Connect ID | `CloudRotatingProxy("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | クラウドフォン；クラウドフォン作成 |
+| 標準レジデンシャル | `await CloudRotatingProxy(country="US")` / `proxy create --type residential` | クラウドフォン、クラウドフォン作成 |
+| 専用レジデンシャル | `await CloudFixedProxy(country="US")` / `proxy create --type dedicated_residential` | クラウドフォン、クラウドフォン作成 |
+| モバイル | `proxy create --type mobile` | クラウドフォン、クラウドフォン作成 |
+| 既存 Connect ID | `CloudRotatingProxy("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | クラウドフォン、クラウドフォン作成 |
 | カスタム SOCKS5 | `CloudSocks5Proxy.from_url(...)` | クラウドフォン |
 | カスタム HTTP | `await phone.set_proxy(HttpProxy(...))` | ローカル Android ADB |
 
@@ -471,7 +481,7 @@ await agent.do(phone, "Sign in to the Shop app")
 
 | ソース | クラス / CLI | 対応範囲 | 使い分け |
 | --- | --- | --- | --- |
-| クラウドボールト | `CloudCredentials` / `credentials save` | ホスト型クラウドタスク；Android Portal 経由のローカル入力 | マネージドなボールト参照。 |
+| クラウドボールト | `CloudCredentials` / `credentials save` | ホスト型クラウドタスク、Android Portal 経由のローカル入力 | マネージドなボールト参照。 |
 | プライベートローカルファイル | `FileCredentials` / `credentials save --local` | Android Portal 経由のローカル入力 | プライベートファイルに保存された認証情報。 |
 | 環境変数 | `EnvCredentials` / `MOBILERUN_SECRET_` 変数 | Android Portal 経由のローカル入力 | 環境変数から提供される認証情報。 |
 
