@@ -11,7 +11,7 @@ description: >-
 
 # zdoc.app 本地每日例行维护流程
 
-本流程**完全幂等**（重复执行不会重复审查/重复评论已处理的 Issue、不会重翻今日已完整的 Trending、不会重翻已收录的新仓、不会重翻 `UP_TO_DATE` 的旧仓）。执行翻译与校验时须严格遵守根目录 [AGENTS.md](../../../AGENTS.md) 中的格式红线与质量标准。
+本流程**完全幂等**（重复执行不会重复审查/重复评论已处理的 Issue、会合并去重今日多次抓取的 Trending 且不重翻已有译文、不会重翻已收录的新仓、不会重翻 `UP_TO_DATE` 的旧仓）。执行翻译与校验时须严格遵守根目录 [AGENTS.md](../../../AGENTS.md) 中的格式红线与质量标准。
 
 ## 红线约束
 
@@ -62,13 +62,17 @@ git pull --rebase origin main
        ```
        自动打 `needs-human-review` 标签（不发评论），在最终汇报中列给人工拍板。
 
-### 3. 同步今日 Trending（幂等）
-* 检查今日北京时间对应的 `content/trending/YYYY/MM/YYYY-MM-DD.json`：若已存在且所有非空 `description` 均已具备完整 9 语种 `descriptions`，则**直接跳过（0 消耗）**。
-* 否则运行：
+### 3. 同步今日 Trending（合并去重、幂等）
+* 每次运行都执行抓取与合并（同一北京时间日期多次执行时，脚本会自动将最新抓取榜单排前、当日更早抓到但本次已下榜的仓库按原顺序追加在后，按 `owner/repo` 不区分大小写去重并重排 `rank`，同时复用当日及近 7 天已有 9 语种译文，避免重复翻译；若合并结果与现有文件完全一致则不会修改文件）：
   ```bash
   node content/scripts/sync-trending.mjs --fetch-only
   ```
-  补全缺失的 9 语种 `descriptions`（严禁改动其他字段，保持 2 空格缩进合法 JSON），校验后提交：
+* 若输出显示仍有待翻译仓库（`need translation > 0`），仅补全对应仓库缺失的 9 语种 `descriptions`（严禁改动其他字段，保持 2 空格缩进合法 JSON）。
+* 运行校验确认 JSON 合法、无重复仓库、`rank` 连续且 9 语种完整：
+  ```bash
+  node content/scripts/sync-trending.mjs --validate-only
+  ```
+* 若 `git status --porcelain content/trending/` 无变动则跳过提交；有变动则提交：
   ```bash
   git add content/trending/YYYY/MM/YYYY-MM-DD.json
   git commit -m "chore(trending): sync GitHub Trending YYYY-MM-DD"

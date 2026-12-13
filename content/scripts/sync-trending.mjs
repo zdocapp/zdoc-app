@@ -3,12 +3,14 @@
  * Zero-dependency GitHub Trending fetcher + Gemini CLI 9-language description translator.
  *
  * Writes `content/trending/YYYY/MM/YYYY-MM-DD.json` (single source of truth, append-only daily archive):
- *   - Latest GitHub Trending repositories (~16-25/day)
- *   - Reuses existing 9-language translations from the most recent 7 daily archive files when description is unchanged
+ *   - Latest GitHub Trending repositories (~16-25/day), merged and deduplicated across multiple runs on the same day
+ *   - Latest fetched ranking appears first; earlier-today repos no longer on the live list are retained at the end
+ *   - Reuses existing 9-language translations from today's file and the most recent 7 daily archive files when description is unchanged
  *   - Invokes headless Gemini CLI (`gemini -p ... --yolo`) only for new/changed descriptions
  *
  * Usage:
  *   node content/scripts/sync-trending.mjs --fetch-only
+ *   node content/scripts/sync-trending.mjs --validate-only [--date YYYY-MM-DD]
  *   node content/scripts/sync-trending.mjs [--model <model>] [--commit]
  */
 
@@ -25,6 +27,8 @@ const SUPPORTED_LANGS = ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"];
 function parseArgs(argv) {
   const args = {
     fetchOnly: false,
+    validateOnly: false,
+    date: "",
     commit: false,
     model: process.env.GEMINI_MODEL?.trim() || "",
     timeoutMs: 300000,
@@ -33,6 +37,8 @@ function parseArgs(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--fetch-only") args.fetchOnly = true;
+    else if (a === "--validate-only") args.validateOnly = true;
+    else if (a === "--date" && argv[i + 1]) args.date = argv[++i].trim();
     else if (a === "--commit") args.commit = true;
     else if (a === "--model" && argv[i + 1]) args.model = argv[++i].trim();
     else if (a === "--timeout-ms" && argv[i + 1]) args.timeoutMs = Math.max(30000, Number(argv[++i]) || 300000);
@@ -187,13 +193,148 @@ function readExistingCache(cacheDays) {
   return cache;
 }
 
-function validateTrendingData(data) {
+function hasCompleteDescriptions(descriptions) {
+  if (!descriptions || typeof descriptions !== "object") return false;
+  return SUPPORTED_LANGS.every(
+    (l) => typeof descriptions[l] === "string" && descriptions[l].trim().length > 0
+  );
+}
+
+function normalizeEmptyDescriptions() {
+  const out = {};
+  for (const l of SUPPORTED_LANGS) out[l] = "";
+  return out;
+}
+
+function resolveDescriptions(item, prevItem, cache) {
+  const key = `${item.owner}/${item.repo}`.toLowerCase();
+  if (!item.description) {
+    return { descriptions: normalizeEmptyDescriptions(), reused: false, needsTranslation: false };
+  }
+
+  if (prevItem && prevItem.description === item.description && hasCompleteDescriptions(prevItem.descriptions)) {
+    const copied = {};
+    for (const l of SUPPORTED_LANGS) copied[l] = prevItem.descriptions[l];
+    return { descriptions: copied, reused: true, needsTranslation: false };
+  }
+
+  const cached = cache.get(key);
+  if (cached && cached.description === item.description) {
+    const copied = {};
+    for (const l of SUPPORTED_LANGS) copied[l] = cached.descriptions[l];
+    return { descriptions: copied, reused: true, needsTranslation: false };
+  }
+
+  const partial = {};
+  if (
+    prevItem &&
+    prevItem.description === item.description &&
+    prevItem.descriptions &&
+    typeof prevItem.descriptions === "object"
+  ) {
+    for (const l of SUPPORTED_LANGS) {
+      if (typeof prevItem.descriptions[l] === "string" && prevItem.descriptions[l].trim().length > 0) {
+        partial[l] = prevItem.descriptions[l];
+      }
+    }
+  }
+  if (!partial.en) {
+    partial.en = item.description;
+  }
+
+  return { descriptions: partial, reused: false, needsTranslation: true };
+}
+
+export function mergeTrendingRepos(fetchedRepos, existingRepos = [], cache = new Map()) {
+  const prevByKey = new Map();
+  for (const prev of existingRepos) {
+    if (!prev || !prev.owner || !prev.repo) continue;
+    const key = `${prev.owner}/${prev.repo}`.toLowerCase();
+    if (!prevByKey.has(key)) {
+      prevByKey.set(key, prev);
+    }
+  }
+
+  const seen = new Set();
+  const merged = [];
+  let reusedCount = 0;
+  let newCount = 0;
+  let updatedCount = 0;
+  let retainedCount = 0;
+  const needTranslation = [];
+
+  // Latest fetched repos appear first in their fresh ranking order, deduplicated by owner/repo.
+  for (const item of fetchedRepos) {
+    if (!item || !item.owner || !item.repo) continue;
+    const key = `${item.owner}/${item.repo}`.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+
+    const prevItem = prevByKey.get(key);
+    if (prevItem) updatedCount++;
+    else newCount++;
+
+    const { descriptions, reused, needsTranslation } = resolveDescriptions(item, prevItem, cache);
+    if (reused) reusedCount++;
+    if (needsTranslation) needTranslation.push(`${item.owner}/${item.repo}`);
+
+    merged.push({
+      ...item,
+      rank: merged.length + 1,
+      descriptions,
+    });
+  }
+
+  // Append earlier-today repos not present in the latest fetch, preserving their previous order.
+  for (const prev of existingRepos) {
+    if (!prev || !prev.owner || !prev.repo) continue;
+    const key = `${prev.owner}/${prev.repo}`.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    retainedCount++;
+
+    const { descriptions, reused, needsTranslation } = resolveDescriptions(prev, prev, cache);
+    if (reused) reusedCount++;
+    if (needsTranslation) needTranslation.push(`${prev.owner}/${prev.repo}`);
+
+    merged.push({
+      ...prev,
+      rank: merged.length + 1,
+      descriptions,
+    });
+  }
+
+  return {
+    repos: merged,
+    stats: {
+      fetchedCount: fetchedRepos.length,
+      existingCount: existingRepos.length,
+      newCount,
+      updatedCount,
+      retainedCount,
+      reusedCount,
+    },
+    needTranslation,
+  };
+}
+
+export function validateTrendingData(data) {
   if (!data || !Array.isArray(data.repos) || data.repos.length === 0) {
     return "trending file has empty or missing repos array";
   }
-  for (const item of data.repos) {
+  const seen = new Set();
+  for (let i = 0; i < data.repos.length; i++) {
+    const item = data.repos[i];
     if (!item.owner || !item.repo || !item.url) {
-      return `Invalid repo item at rank ${item.rank}`;
+      return `Invalid repo item at index ${i} (rank ${item.rank})`;
+    }
+    const key = `${item.owner}/${item.repo}`.toLowerCase();
+    if (seen.has(key)) {
+      return `Duplicate repo ${item.owner}/${item.repo} at rank ${item.rank}`;
+    }
+    seen.add(key);
+    if (item.rank !== i + 1) {
+      return `Non-contiguous rank for ${item.owner}/${item.repo}: expected ${i + 1}, got ${item.rank}`;
     }
     if (item.description && item.description.trim().length > 0) {
       for (const lang of SUPPORTED_LANGS) {
@@ -245,47 +386,88 @@ function restoreTarget(targetPath, prevRaw) {
 async function main() {
   const args = parseArgs(process.argv.slice(2));
   const now = new Date();
-  const bjtDate = new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const bjtDate = args.date || new Date(now.getTime() + 8 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(bjtDate)) {
+    console.error(`[trending] Invalid --date value "${bjtDate}"; expected YYYY-MM-DD.`);
+    process.exit(1);
+  }
   const [year, month] = bjtDate.split("-");
   const relTarget = `content/trending/${year}/${month}/${bjtDate}.json`;
   const targetPath = path.join(REPO_ROOT, relTarget);
+
+  if (args.validateOnly) {
+    if (!fs.existsSync(targetPath)) {
+      console.error(`[trending] File not found: ${relTarget}`);
+      process.exit(1);
+    }
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(targetPath, "utf8"));
+    } catch (err) {
+      console.error(`[trending] Invalid JSON in ${relTarget}:`, err.message);
+      process.exit(1);
+    }
+    const errMsg = validateTrendingData(data);
+    if (errMsg) {
+      console.error(`[trending] Validation failed (${relTarget}): ${errMsg}`);
+      process.exit(1);
+    }
+    console.log(`[trending] Validated ${relTarget} (${data.repos.length} repos, unique, contiguous ranks, all 9 languages).`);
+    return;
+  }
+
   const prevRaw = fs.existsSync(targetPath) ? fs.readFileSync(targetPath, "utf8") : null;
+  let prevData = null;
+  let existingRepos = [];
+  if (prevRaw) {
+    try {
+      const parsed = JSON.parse(prevRaw);
+      if (parsed && Array.isArray(parsed.repos)) {
+        prevData = parsed;
+        existingRepos = parsed.repos;
+      }
+    } catch (err) {
+      console.warn(`[trending] Warning: existing ${relTarget} is invalid JSON (${err.message}); rebuilding from fresh fetch.`);
+    }
+  }
   const cache = readExistingCache(args.cacheDays);
 
   console.log("[trending] Fetching https://github.com/trending ...");
-  const repos = await fetchTrendingRepos();
+  const fetchedRepos = await fetchTrendingRepos();
 
-  let reusedCount = 0;
-  const needTranslation = [];
+  const { repos, stats, needTranslation } = mergeTrendingRepos(fetchedRepos, existingRepos, cache);
 
-  for (const item of repos) {
-    const key = `${item.owner}/${item.repo}`.toLowerCase();
-    if (!item.description) {
-      for (const l of SUPPORTED_LANGS) item.descriptions[l] = "";
-      continue;
-    }
-    const cached = cache.get(key);
-    if (cached && cached.description === item.description) {
-      item.descriptions = { ...cached.descriptions };
-      reusedCount++;
-    } else {
-      item.descriptions = { en: item.description };
-      needTranslation.push(`${item.owner}/${item.repo}`);
-    }
+  const reposUnchanged =
+    prevData !== null &&
+    prevData.schema_version === 1 &&
+    prevData.date === bjtDate &&
+    JSON.stringify(prevData.repos) === JSON.stringify(repos);
+
+  if (reposUnchanged) {
+    console.log(
+      `[trending] No changes for ${relTarget}: ${repos.length} repos (${needTranslation.length} need translation).`
+    );
+  } else {
+    const payload = {
+      schema_version: 1,
+      date: bjtDate,
+      updated_at: now.toISOString(),
+      repos,
+    };
+
+    fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+    fs.writeFileSync(targetPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+    const mergeSummary =
+      stats.existingCount > 0
+        ? `${stats.fetchedCount} fetched: ${stats.newCount} new, ${stats.updatedCount} updated; ${stats.retainedCount} retained from earlier today`
+        : `${stats.fetchedCount} fetched`;
+    console.log(
+      `[trending] Wrote ${relTarget}: ${repos.length} repos (${mergeSummary}; reused ${stats.reusedCount} cached translations, ${needTranslation.length} need translation).`
+    );
   }
-
-  const payload = {
-    schema_version: 1,
-    date: bjtDate,
-    updated_at: now.toISOString(),
-    repos,
-  };
-
-  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
-  fs.writeFileSync(targetPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
-  console.log(
-    `[trending] Wrote ${relTarget}: ${repos.length} repos (reused ${reusedCount} cached translations, ${needTranslation.length} need translation).`
-  );
+  if (needTranslation.length > 0) {
+    console.log(`[trending] Needs translation: ${needTranslation.join(", ")}`);
+  }
 
   if (args.fetchOnly) {
     console.log("[trending] --fetch-only complete.");
@@ -363,7 +545,12 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error("[trending] Fatal:", err.message);
-  process.exit(1);
-});
+const isDirectRun =
+  process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isDirectRun) {
+  main().catch((err) => {
+    console.error("[trending] Fatal:", err.message);
+    process.exit(1);
+  });
+}
