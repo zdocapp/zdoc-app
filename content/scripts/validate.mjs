@@ -43,31 +43,143 @@ function isIsoDate(val) {
   return typeof val === "string" && !Number.isNaN(Date.parse(val)) && val.includes("T");
 }
 
-function countFencedCodeBlocks(md) {
+function parseMarkdownStructure(md) {
   const lines = md.split(/\r?\n/);
   let inFence = false;
   let fenceChar = "";
   let fenceLen = 0;
-  let blockCount = 0;
+  const proseLines = [];
+  const blocks = [];
+  let currentBlock = null;
 
   for (const line of lines) {
     const trimmed = line.replace(/^\s{0,3}/, "");
-    const match = trimmed.match(/^(`{3,}|~{3,})/);
-    if (!match) continue;
-    const marker = match[1];
-    if (!inFence) {
-      inFence = true;
-      fenceChar = marker[0];
-      fenceLen = marker.length;
-      blockCount++;
-    } else if (marker[0] === fenceChar && marker.length >= fenceLen && trimmed.slice(marker.length).trim() === "") {
-      inFence = false;
-      fenceChar = "";
-      fenceLen = 0;
+    const match = trimmed.match(/^(`{3,}|~{3,})(.*)$/);
+    if (match) {
+      const marker = match[1];
+      const rest = match[2].trim();
+      if (!inFence) {
+        inFence = true;
+        fenceChar = marker[0];
+        fenceLen = marker.length;
+        currentBlock = {
+          lang: (rest.split(/\s+/)[0] || "").toLowerCase(),
+          lines: [],
+          nonEmptyCount: 0,
+        };
+        blocks.push(currentBlock);
+        continue;
+      } else if (marker[0] === fenceChar && marker.length >= fenceLen && rest === "") {
+        inFence = false;
+        fenceChar = "";
+        fenceLen = 0;
+        currentBlock = null;
+        continue;
+      }
+    }
+
+    if (inFence) {
+      currentBlock.lines.push(line);
+      if (line.trim()) currentBlock.nonEmptyCount++;
+    } else {
+      proseLines.push(line);
     }
   }
 
-  return { blockCount, unclosed: inFence };
+  return {
+    prose: proseLines.join("\n"),
+    blocks,
+    blockCount: blocks.length,
+    unclosed: inFence,
+  };
+}
+
+function isCodeIdentifier(tok) {
+  if (!/^[\x21-\x7e]+$/.test(tok)) return false; // single non-whitespace ASCII token
+  if (/^[+-]?\d[\d.,%]*$/.test(tok)) return false; // pure number / percentage
+  if (!/[A-Za-z]/.test(tok)) return false; // must contain letters
+  if (tok.startsWith("\\")) return false; // LaTeX command
+  return (
+    /^--?[A-Za-z0-9]/.test(tok) ||
+    /[/_.:$=()[\]]/.test(tok) ||
+    /[a-z][A-Z]/.test(tok) ||
+    /^[A-Z][a-z]+[A-Z]/.test(tok) ||
+    /^[A-Z][A-Z0-9_]{2,}$/.test(tok)
+  );
+}
+
+function extractInlineCodeIdentifiers(prose) {
+  const tokens = new Set();
+  for (const m of prose.matchAll(/(`+)([^`\n]+?)\1/g)) {
+    const tok = m[2].trim();
+    if (isCodeIdentifier(tok)) tokens.add(tok);
+  }
+  return tokens;
+}
+
+function extractHeadings(prose) {
+  const levels = [];
+  for (const line of prose.split(/\r?\n/)) {
+    const m = line.match(/^(#{1,6})\s+\S/);
+    if (m) levels.push(m[1].length);
+  }
+  return levels;
+}
+
+function extractTables(prose) {
+  const lines = prose.split(/\r?\n/);
+  const tables = [];
+  for (let i = 0; i < lines.length - 1; i++) {
+    const sep = lines[i + 1].trim();
+    if (/^\|?(\s*:?-{3,}:?\s*\|)+\s*:?-{3,}:?\s*\|?$/.test(sep) && lines[i].includes("|")) {
+      const cols = sep.replace(/^\|/, "").replace(/\|$/, "").split("|").length;
+      let rows = 0;
+      let badRow = false;
+      let j = i + 2;
+      while (j < lines.length && lines[j].trim() !== "" && lines[j].includes("|")) {
+        const cleaned = lines[j]
+          .trim()
+          .replace(/`[^`]*`/g, "X")
+          .replace(/\\\|/g, "X")
+          .replace(/^\|/, "")
+          .replace(/\|$/, "");
+        if (cleaned.split("|").length !== cols) badRow = true;
+        rows++;
+        j++;
+      }
+      tables.push({ cols, rows, badRow });
+      i = j - 1;
+    }
+  }
+  return tables;
+}
+
+function extractRelativeLinks(prose) {
+  const rels = new Set();
+  for (const m of prose.matchAll(/\]\(([^)\s]+)(?:\s+["'][^"']*["'])?\)/g)) {
+    const target = m[1].trim();
+    if (!target || target.startsWith("#") || /^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(target)) continue;
+    rels.add(target);
+  }
+  for (const m of prose.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
+    const target = m[1].trim();
+    if (!target || target.startsWith("#") || /^(?:https?:|mailto:|tel:|data:|javascript:)/i.test(target)) continue;
+    rels.add(target);
+  }
+  return rels;
+}
+
+const STRUCTURAL_HTML_TAGS = ["details", "summary", "picture", "table"];
+
+function countStructuralHtmlTags(prose) {
+  const counts = {};
+  for (const tag of STRUCTURAL_HTML_TAGS) {
+    counts[tag] = {
+      open: (prose.match(new RegExp(`<${tag}\\b`, "gi")) || []).length,
+      close: (prose.match(new RegExp(`</${tag}>`, "gi")) || []).length,
+    };
+  }
+  return counts;
 }
 
 function countCallouts(md) {
@@ -86,6 +198,8 @@ function extractUrls(md) {
     const normalized = m[0]
       .replace(/&amp;/g, "&")
       .replace(/[.,;!?。，、；：！？）》】]+$/, "");
+    // Skip placeholder template hosts like http://[your-ip] (per RFC 3986, `[` in host is only valid for IPv6 literals)
+    if (/^https?:\/\/\[(?!(?=[0-9a-fA-F:.]*:)[0-9a-fA-F:.]+$)/.test(normalized)) continue;
     if (normalized) urls.add(normalized);
   }
   return urls;
@@ -229,9 +343,14 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
     if (!sourceMd.trim()) errors.push(`${tag}: source/README.md is empty`);
   }
 
-  const sourceFences = sourceMd ? countFencedCodeBlocks(sourceMd) : { blockCount: 0, unclosed: false };
+  const sourceStructure = sourceMd ? parseMarkdownStructure(sourceMd) : { prose: "", blocks: [], blockCount: 0, unclosed: false };
   const sourceCallouts = sourceMd ? countCallouts(sourceMd) : {};
   const sourceUrls = sourceMd ? extractUrls(sourceMd) : new Set();
+  const sourceInlineIds = sourceMd ? extractInlineCodeIdentifiers(sourceStructure.prose) : new Set();
+  const sourceHeadings = sourceMd ? extractHeadings(sourceStructure.prose) : [];
+  const sourceTables = sourceMd ? extractTables(sourceStructure.prose) : [];
+  const sourceRelLinks = sourceMd ? extractRelativeLinks(sourceStructure.prose) : new Set();
+  const sourceHtmlTags = sourceMd ? countStructuralHtmlTags(sourceStructure.prose) : null;
 
   // Expected target languages
   const baseLangs =
@@ -245,9 +364,12 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
     if (src.lang && src.lang !== "und" && typeof meta.descriptions[src.lang] !== "string") {
       errors.push(`${tag}: descriptions missing source lang "${src.lang}"`);
     }
+    const hasSrcDesc = src.lang && typeof meta.descriptions[src.lang] === "string" && meta.descriptions[src.lang].trim().length > 0;
     for (const lang of expectedTargets) {
       if (typeof meta.descriptions[lang] !== "string") {
         errors.push(`${tag}: descriptions missing target lang "${lang}"`);
+      } else if (hasSrcDesc && !meta.descriptions[lang].trim()) {
+        warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
       }
     }
   }
@@ -322,14 +444,94 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
     // Untranslated copy & target script sanity check
     errors.push(...checkTranslationSubstance(tag, lang, src.lang, sourceMd, content));
 
-    // Fenced code block balance
-    const fences = countFencedCodeBlocks(content);
-    if (fences.unclosed) {
+    // Fenced code block balance, language tags, and structural parity
+    const structure = parseMarkdownStructure(content);
+    if (structure.unclosed) {
       errors.push(`${tag}[${lang}]: unclosed fenced code block detected`);
-    } else if (sourceMd && fences.blockCount !== sourceFences.blockCount) {
+    } else if (sourceMd && structure.blockCount !== sourceStructure.blockCount) {
       warnings.push(
-        `${tag}[${lang}]: fenced code block count mismatch (source=${sourceFences.blockCount}, translated=${fences.blockCount})`
+        `${tag}[${lang}]: fenced code block count mismatch (source=${sourceStructure.blockCount}, translated=${structure.blockCount})`
       );
+    } else if (sourceMd) {
+      const langDiffs = [];
+      const lineDiffs = [];
+      for (let i = 0; i < structure.blocks.length; i++) {
+        const sBlock = sourceStructure.blocks[i];
+        const tBlock = structure.blocks[i];
+        if (sBlock.lang !== tBlock.lang) {
+          langDiffs.push(`#${i + 1}:${sBlock.lang || "(none)"}->${tBlock.lang || "(none)"}`);
+        }
+        if (sBlock.nonEmptyCount > 0 && tBlock.nonEmptyCount === 0) {
+          errors.push(`${tag}[${lang}]: fenced code block #${i + 1} is empty (source has ${sBlock.nonEmptyCount} lines)`);
+        } else if (
+          sBlock.nonEmptyCount >= 5 &&
+          Math.abs(tBlock.nonEmptyCount - sBlock.nonEmptyCount) / sBlock.nonEmptyCount > 0.3
+        ) {
+          lineDiffs.push(`#${i + 1}(${sBlock.lang || "text"}:${sBlock.nonEmptyCount}->${tBlock.nonEmptyCount})`);
+        }
+      }
+      if (langDiffs.length > 0) {
+        warnings.push(`${tag}[${lang}]: fenced code block language mismatch (${langDiffs.slice(0, 3).join(", ")}${langDiffs.length > 3 ? " ..." : ""})`);
+      }
+      if (lineDiffs.length > 0) {
+        warnings.push(`${tag}[${lang}]: fenced code block line-count drift (${lineDiffs.slice(0, 3).join(", ")}${lineDiffs.length > 3 ? " ..." : ""})`);
+      }
+    }
+
+    // Inline code identifier preservation (CLI flags, paths, camelCase/PascalCase, env vars, etc.)
+    if (sourceMd && sourceInlineIds.size > 0) {
+      const transInlineIds = extractInlineCodeIdentifiers(structure.prose);
+      const missingIds = [...sourceInlineIds].filter((tok) => !transInlineIds.has(tok));
+      if (missingIds.length > 0) {
+        const sample = missingIds.slice(0, 4).join(", ");
+        warnings.push(
+          `${tag}[${lang}]: missing inline code identifier(s) (${missingIds.length}): ${sample}${missingIds.length > 4 ? " ..." : ""}`
+        );
+      }
+    }
+
+    // Heading count & level hierarchy parity
+    if (sourceMd && sourceHeadings.length > 0) {
+      const transHeadings = extractHeadings(structure.prose);
+      if (transHeadings.length !== sourceHeadings.length) {
+        warnings.push(`${tag}[${lang}]: heading count mismatch (source=${sourceHeadings.length}, translated=${transHeadings.length})`);
+      } else if (transHeadings.join(",") !== sourceHeadings.join(",")) {
+        warnings.push(`${tag}[${lang}]: heading level hierarchy mismatch vs source`);
+      }
+    }
+
+    // Markdown table count, column parity & malformed row check
+    if (sourceMd) {
+      const transTables = extractTables(structure.prose);
+      if (transTables.length !== sourceTables.length) {
+        warnings.push(`${tag}[${lang}]: Markdown table count mismatch (source=${sourceTables.length}, translated=${transTables.length})`);
+      } else {
+        for (let i = 0; i < transTables.length; i++) {
+          if (transTables[i].cols !== sourceTables[i].cols) {
+            warnings.push(
+              `${tag}[${lang}]: Markdown table #${i + 1} column count mismatch (source=${sourceTables[i].cols}, translated=${transTables[i].cols})`
+            );
+            break;
+          }
+        }
+      }
+      if (transTables.some((t) => t.badRow) && !sourceTables.some((t) => t.badRow)) {
+        warnings.push(`${tag}[${lang}]: malformed Markdown table row detected (column count differs from header)`);
+      }
+    }
+
+    // Structural HTML tag open/close parity (<details>, <summary>, <picture>, <table>)
+    if (sourceMd && sourceHtmlTags) {
+      const transHtmlTags = countStructuralHtmlTags(structure.prose);
+      for (const htmlTag of STRUCTURAL_HTML_TAGS) {
+        const s = sourceHtmlTags[htmlTag];
+        const t = transHtmlTags[htmlTag];
+        if (t.open !== s.open || t.close !== s.close) {
+          warnings.push(
+            `${tag}[${lang}]: <${htmlTag}> tag count mismatch (source=${s.open}/${s.close}, translated=${t.open}/${t.close})`
+          );
+        }
+      }
     }
 
     // GitHub Callout preservation
@@ -365,6 +567,23 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
           parts.push(`extra(${extraUrls.length}): ${sample}${extraUrls.length > 3 ? " ..." : ""}`);
         }
         warnings.push(`${tag}[${lang}]: URL mismatch (${parts.join("; ")})`);
+      }
+
+      // Relative link & image path consistency check
+      const transRelLinks = extractRelativeLinks(structure.prose);
+      const missingRels = [...sourceRelLinks].filter((u) => !transRelLinks.has(u));
+      const extraRels = [...transRelLinks].filter((u) => !sourceRelLinks.has(u));
+      if (missingRels.length > 0 || extraRels.length > 0) {
+        const parts = [];
+        if (missingRels.length > 0) {
+          const sample = missingRels.slice(0, 3).join(", ");
+          parts.push(`missing(${missingRels.length}): ${sample}${missingRels.length > 3 ? " ..." : ""}`);
+        }
+        if (extraRels.length > 0) {
+          const sample = extraRels.slice(0, 3).join(", ");
+          parts.push(`extra(${extraRels.length}): ${sample}${extraRels.length > 3 ? " ..." : ""}`);
+        }
+        warnings.push(`${tag}[${lang}]: relative path mismatch (${parts.join("; ")})`);
       }
     }
   }
