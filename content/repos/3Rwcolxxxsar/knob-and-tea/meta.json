@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "owner": "3Rwcolxxxsar",
+  "repo": "knob-and-tea",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [
+    "creative-coding",
+    "digital-art",
+    "diy-electronics",
+    "embedded-systems",
+    "esp-idf",
+    "esp32",
+    "esp32-s3",
+    "interactive-art"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+    "committed_at": "2026-12-12T17:16:34Z"
+  },
+  "descriptions": {
+    "de": "Ein interaktives digitales Teeritual auf Basis von ESP32-S3 mit Drehregler-Steuerung, Touch-Interaktion und Echtzeit-Animation.",
+    "en": "An interactive digital tea ritual powered by ESP32-S3, with rotary controls, touch interaction and real-time animation.",
+    "es": "Un ritual de té digital interactivo impulsado por ESP32-S3, con controles rotativos, interacción táctil y animación en tiempo real.",
+    "fr": "Un rituel de thé numérique interactif propulsé par ESP32-S3, avec commandes rotatives, interaction tactile et animation en temps réel.",
+    "ja": "ESP32-S3 を搭載し、ロータリー操作・タッチインタラクション・リアルタイムアニメーションを備えたインタラクティブなデジタル茶芸体験。",
+    "ko": "ESP32-S3 기반으로 로터리 컨트롤, 터치 인터랙션, 실시간 애니메이션을 구현한 인터랙티브 디지털 다도 체험.",
+    "pt": "Um ritual de chá digital interativo alimentado por ESP32-S3, com controles rotativos, interação por toque e animação em tempo real.",
+    "ru": "Интерактивный цифровой чайный ритуал на базе ESP32-S3 с поворотным управлением, сенсорным взаимодействием и анимацией в реальном времени.",
+    "zh": "基于 ESP32-S3 的交互式数字茶艺体验，支持旋钮控制、触控交互与实时动画。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    },
+    "en": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    },
+    "es": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    },
+    "fr": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    },
+    "ja": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    },
+    "ko": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    },
+    "pt": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    },
+    "ru": {
+      "source_sha": "d5c456a4616fddb779cb9f4680bac2a1b776ede2",
+      "translated_at": "2026-12-13T04:55:00Z"
+    }
+  }
+}
