@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "owner": "weave-os",
+  "repo": "router",
+  "default_branch": "main",
+  "stargazers_count": 6437,
+  "topics": [
+    "agentic-coding",
+    "ai-gateway",
+    "anthropic",
+    "claude-code",
+    "codex",
+    "model-router",
+    "openai-compatible"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "63a13056a80038923c644d078fda00e9991589fc",
+    "committed_at": "2026-12-13T01:18:10Z"
+  },
+  "descriptions": {
+    "de": "Modell-Router für agentische Systeme. Leitet jeden Prompt in unter 50 ms an das passende Modell. Senken Sie die Kosten um 40–70 % mit nur einer Endpunkt-Änderung.",
+    "en": "Model router for agentic systems. Routes every prompt to the right model in <50ms. Cut costs 40-70% with just an endpoint change.",
+    "es": "Enrutador de modelos para sistemas agénticos. Dirige cada prompt al modelo adecuado en menos de 50 ms. Reduce los costos un 40–70 % con solo cambiar un endpoint.",
+    "fr": "Routeur de modèles pour systèmes agentiques. Achemine chaque prompt vers le bon modèle en moins de 50 ms. Réduisez vos coûts de 40–70 % avec un simple changement d'endpoint.",
+    "ja": "エージェントシステム向けモデルルーター。すべてのプロンプトを 50 ミリ秒以内に適切なモデルへ振り分けます。エンドポイントの変更だけでコストを 40–70 % 削減。",
+    "ko": "에이전틱 시스템을 위한 모델 라우터. 모든 프롬프트를 50ms 이내에 적절한 모델로 라우팅합니다. 엔드포인트 변경만으로 비용을 40–70% 절감.",
+    "pt": "Roteador de modelos para sistemas agênticos. Encaminha cada prompt para o modelo certo em menos de 50 ms. Reduza os custos em 40–70 % com apenas uma mudança de endpoint.",
+    "ru": "Маршрутизатор моделей для агентных систем. Направляет каждый запрос к нужной модели менее чем за 50 мс. Снижение затрат на 40–70 % одним изменением endpoint.",
+    "zh": "面向 Agent 系统的模型路由，在 50ms 内把每个 prompt 分发到合适的模型；仅需更换 endpoint，即可降低 40–70% 成本。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "63a13056a80038923c644d078fda00e9991589fc",
+      "translated_at": "2026-12-13T15:52:00Z"
+    }
+  }
+}
