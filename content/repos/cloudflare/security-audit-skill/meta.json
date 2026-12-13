@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "cloudflare",
+  "repo": "security-audit-skill",
+  "default_branch": "main",
+  "stargazers_count": 86736,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fb9ea87ae968976196ec24a0a4ac06a9f2eb2c2d",
+    "committed_at": "2026-12-09T20:28:01Z"
+  },
+  "descriptions": {
+    "de": "Ein Coding-Agent-Skill für mehrphasige Sicherheitsaudits mit unabhängig verifizierten, maschinenlesbaren Ergebnissen",
+    "en": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+    "es": "Una skill de agente de programación para auditorías de seguridad multifase con hallazgos verificados de forma independiente y legibles por máquina",
+    "fr": "Une skill d'agent de codage pour des audits de sécurité multi-phases avec des résultats vérifiés indépendamment et lisibles par machine",
+    "ja": "独立検証済みの機械可読な結果を出力する、多段階セキュリティ監査向けのコーディングエージェント skill",
+    "ko": "독립적으로 검증된 기계 판독 가능한 결과를 제공하는 다단계 보안 감사용 코딩 에이전트 skill",
+    "pt": "Uma skill de agente de programação para auditorias de segurança multifásicas com resultados verificados de forma independente e legíveis por máquina",
+    "ru": "Навык кодинг-агента для многоэтапных аудитов безопасности с независимо проверяемыми машиночитаемыми результатами",
+    "zh": "用于多阶段安全审计的编码 Agent Skill，产出经独立验证、机器可读的审计结果"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "fb9ea87ae968976196ec24a0a4ac06a9f2eb2c2d",
+      "translated_at": "2026-12-13T15:01:51Z"
+    }
+  }
+}
