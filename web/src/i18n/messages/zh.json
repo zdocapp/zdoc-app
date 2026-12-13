@@ -85,7 +85,7 @@
     "description": "每日更新 GitHub Trending 热门开源仓库榜单，提供中文简介、Star 增长趋势与多语言 README 译文。",
     "todayStars": "今日获星 {count}",
     "BuiltBy": "构建者",
-    "readTranslation": "查看 zdoc 译文",
+    "readTranslation": "阅读中文 README",
     "metadata": {
       "title": "今日 GitHub 热门项目排行（Trending 中文版）"
     }

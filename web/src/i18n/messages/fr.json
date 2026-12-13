@@ -78,7 +78,7 @@
     "description": "Classement quotidien des projets open source tendance sur GitHub avec résumés en français, étoiles du jour et READMEs traduits.",
     "todayStars": "{count} étoiles aujourd'hui",
     "BuiltBy": "Créé par",
-    "readTranslation": "Lire la traduction sur zdoc",
+    "readTranslation": "Lire le README en français",
     "metadata": {
       "title": "Dépôts GitHub Trending aujourd’hui (Français)"
     }

@@ -86,7 +86,7 @@
     "description": "Daily GitHub Trending open-source projects with localized summaries, star growth, and multi-language READMEs.",
     "todayStars": "{count} stars today",
     "BuiltBy": "Built by",
-    "readTranslation": "Read on zdoc",
+    "readTranslation": "Read English README",
     "metadata": {
       "title": "GitHub Trending Repositories Today"
     }

@@ -78,7 +78,7 @@
     "description": "Lista diaria de proyectos open source en tendencia en GitHub con resúmenes en español, estrellas diarias y READMEs traducidos.",
     "todayStars": "{count} estrellas hoy",
     "BuiltBy": "Creado por",
-    "readTranslation": "Leer traducción en zdoc",
+    "readTranslation": "Leer README en español",
     "metadata": {
       "title": "Repositorios GitHub Trending hoy (Español)"
     }

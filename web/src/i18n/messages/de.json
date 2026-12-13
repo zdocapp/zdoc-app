@@ -78,7 +78,7 @@
     "description": "Täglich aktualisierte GitHub-Trending-Projekte mit deutschen Zusammenfassungen, Star-Trends und mehrsprachigen READMEs.",
     "todayStars": "{count} Sterne heute",
     "BuiltBy": "Erstellt von",
-    "readTranslation": "zdoc-Übersetzung lesen",
+    "readTranslation": "README auf Deutsch lesen",
     "metadata": {
       "title": "GitHub Trending Repositories heute (Deutsch)"
     }

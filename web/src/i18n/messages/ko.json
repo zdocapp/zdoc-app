@@ -78,7 +78,7 @@
     "description": "매일 업데이트되는 GitHub Trending 인기 오픈소스 프로젝트 순위. 한국어 요약, 스타 증가량 및 다국어 README 번역을 제공합니다.",
     "todayStars": "오늘 스타 {count}개",
     "BuiltBy": "기여자",
-    "readTranslation": "zdoc 번역 보기",
+    "readTranslation": "한국어 README 보기",
     "metadata": {
       "title": "오늘의 GitHub 트렌딩 인기 저장소 (한국어)"
     }

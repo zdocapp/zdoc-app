@@ -78,7 +78,7 @@
     "description": "Lista diária de projetos open source em alta no GitHub com resumos em português, estrelas do dia e READMEs traduzidos.",
     "todayStars": "{count} estrelas hoje",
     "BuiltBy": "Criado por",
-    "readTranslation": "Ler tradução no zdoc",
+    "readTranslation": "Ler README em português",
     "metadata": {
       "title": "Repositórios GitHub Trending hoje (Português)"
     }

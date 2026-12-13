@@ -78,7 +78,7 @@
     "description": "Ежедневно обновляемый рейтинг популярных open-source проектов на GitHub с описаниями на русском, ростом звёзд и переводом README.",
     "todayStars": "{count} звёзд сегодня",
     "BuiltBy": "Авторы",
-    "readTranslation": "Читать перевод на zdoc",
+    "readTranslation": "Читать README на русском",
     "metadata": {
       "title": "GitHub Trending сегодня — популярные репозитории"
     }
