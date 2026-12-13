@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "owner": "zed-industries",
+  "repo": "gpui",
+  "default_branch": "main",
+  "stargazers_count": 6302,
+  "topics": [
+    "cross-platform",
+    "desktop",
+    "framework",
+    "gpu",
+    "gpu-acceleration",
+    "gpui",
+    "gui",
+    "mobile",
+    "rust",
+    "web"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "b54ace922d5e809edaf399a3d502019758db4be1",
+    "committed_at": "2026-12-11T22:08:51Z"
+  },
+  "descriptions": {
+    "de": "Ein GPU-beschleunigtes Open-Source-UI-Framework für Rust, das Immediate- und Retained-Modus kombiniert. 🚀",
+    "en": "A GPU-accelerated, open-source UI framework for Rust that combines immediate and retained modes. 🚀",
+    "es": "Un framework de UI de código abierto acelerado por GPU para Rust que combina los modos inmediato y retenido. 🚀",
+    "fr": "Un framework d'interface graphique open source accéléré par GPU pour Rust, combinant les modes immédiat et retenu. 🚀",
+    "ja": "イミディエイトモードとリテインドモードを組み合わせた、Rust 向け GPU アクセラレーション対応のオープンソース UI フレームワーク。🚀",
+    "ko": "즉시 모드와 유지 모드를 결합한 Rust용 GPU 가속 오픈소스 UI 프레임워크. 🚀",
+    "pt": "Um framework de UI open source acelerado por GPU para Rust que combina os modos imediato e retido. 🚀",
+    "ru": "Открытый UI-фреймворк для Rust с ускорением на GPU, объединяющий immediate- и retained-режимы. 🚀",
+    "zh": "面向 Rust 的 GPU 加速开源 UI 框架，融合立即模式与保留模式。🚀"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "b54ace922d5e809edaf399a3d502019758db4be1",
+      "translated_at": "2026-12-13T15:21:51Z"
+    }
+  }
+}
