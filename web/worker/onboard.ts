@@ -578,11 +578,9 @@ async function findExistingOpenReviewIssue(
 
 async function createAutoReviewIssue(
   inspection: GithubInspection,
-  triggerReason: string,
   token: string,
 ): Promise<{ number: number; htmlUrl: string } | null> {
   const sizeKb = (inspection.readmeBytes / 1024).toFixed(1);
-  const sizeNote = inspection.readmeBytes > MAX_README_BYTES ? `${sizeKb} KB (>80 KB)` : `${sizeKb} KB`;
   const forkNote = inspection.isFork
     ? `Yes (parent: \`${inspection.parentSlug || "unknown"}\`)`
     : "No";
@@ -598,9 +596,8 @@ async function createAutoReviewIssue(
     `| Repository | \`${inspection.canonicalSlug}\` |`,
     `| Stars | ${inspection.stars} |`,
     `| Fork | ${forkNote} |`,
-    `| README Size | ${sizeNote} |`,
+    `| README Size | ${sizeKb} KB |`,
     `| Detected Source Language | \`${inspection.detectedLang}\` |`,
-    `| Review Reason | ${triggerReason || "Standard review"} |`,
     "",
     "---",
     "_Maintainer action: add the `approved` label to queue this repository for the next local translation & publish run._",
@@ -785,7 +782,7 @@ async function ensureAutoReviewIssue(
   }
 
   // 6. Create the GitHub Issue automatically
-  const created = await createAutoReviewIssue(inspection, triggerReason, token);
+  const created = await createAutoReviewIssue(inspection, token);
   if (!created) {
     await releaseQuotaKey(db, issueQuotaKey);
     await db
