@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "PathOfBuildingCommunity",
+  "repo": "PathOfBuilding-PoE2",
+  "default_branch": "dev",
+  "stargazers_count": 2249,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "8e4cc222fd2d3bda512d8b53c247f3ac87eb168c",
+    "committed_at": "2025-01-27T04:19:58Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "8e4cc222fd2d3bda512d8b53c247f3ac87eb168c",
+      "translated_at": "2026-12-13T15:38:00Z"
+    }
+  }
+}
