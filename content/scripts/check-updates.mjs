@@ -13,6 +13,8 @@ import { execSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { guessSourceLang } from "./lib/readme-utils.mjs";
+import { formatRegistry } from "./lib/registry.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(ROOT, "..");
@@ -97,82 +99,6 @@ async function ghFetch(apiPath) {
   return res.json();
 }
 
-const LATIN_STOPWORDS = {
-  en: new Set([
-    "the", "and", "for", "with", "this", "that", "from", "your", "are", "you",
-    "can", "use", "using", "install", "run", "build", "how", "more", "all", "into",
-  ]),
-  de: new Set([
-    "und", "der", "die", "das", "für", "mit", "ist", "ein", "eine", "nicht",
-    "oder", "auf", "aus", "wird", "werden", "sind", "kann", "über", "auch", "zum",
-  ]),
-  fr: new Set([
-    "les", "des", "pour", "avec", "dans", "une", "est", "vous", "sur", "par",
-    "nous", "sont", "plus", "tout", "cette", "être", "faire", "peut", "aux", "qui",
-  ]),
-  es: new Set([
-    "los", "las", "para", "con", "una", "por", "del", "que", "como", "más",
-    "este", "esta", "son", "puede", "desde", "sobre", "entre", "todos", "hacer", "usar",
-  ]),
-  pt: new Set([
-    "não", "para", "com", "uma", "por", "dos", "das", "que", "como", "mais",
-    "você", "este", "esta", "são", "pode", "sobre", "também", "entre", "todos", "usar",
-  ]),
-};
-
-/**
- * Heuristic for initial source.lang detection on brand-new repos across all 9 supported languages.
- * Agent should still verify source.lang on first ingest.
- */
-function guessSourceLang(markdown) {
-  // Strip fenced code blocks, inline code, URLs, HTML tags, and markdown link targets before scoring
-  const cleaned = markdown
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/~~~[\s\S]*?~~~/g, " ")
-    .replace(/`[^`]*`/g, " ")
-    .replace(/https?:\/\/\S+/g, " ")
-    .replace(/<[^>]+>/g, " ")
-    .replace(/\]\([^)]*\)/g, " ");
-
-  const kana = (cleaned.match(/[\u3040-\u30ff]/g) || []).length;
-  const hangul = (cleaned.match(/[\uac00-\ud7af]/g) || []).length;
-  const cyrillic = (cleaned.match(/[\u0400-\u04ff]/g) || []).length;
-  const han = (cleaned.match(/[\u4e00-\u9fff]/g) || []).length;
-  const latin = (cleaned.match(/[A-Za-z]/g) || []).length;
-
-  if (kana >= 20) return "ja";
-  if (hangul >= 20) return "ko";
-  if (cyrillic >= 40) return "ru";
-  if (han >= 40 && han * 3 >= latin) return "zh";
-
-  const words = cleaned.toLowerCase().match(/\p{L}+/gu) || [];
-  if (words.length < 15) return "en";
-
-  const scores = { en: 0, de: 0, fr: 0, es: 0, pt: 0 };
-  for (const w of words) {
-    if (LATIN_STOPWORDS.en.has(w)) scores.en++;
-    if (LATIN_STOPWORDS.de.has(w)) scores.de++;
-    if (LATIN_STOPWORDS.fr.has(w)) scores.fr++;
-    if (LATIN_STOPWORDS.es.has(w)) scores.es++;
-    if (LATIN_STOPWORDS.pt.has(w)) scores.pt++;
-  }
-
-  scores.de += Math.min(8, (cleaned.match(/[äöüßÄÖÜ]/g) || []).length);
-  scores.es += Math.min(8, (cleaned.match(/[ñÑ¿¡]/g) || []).length * 2);
-  scores.pt += Math.min(8, (cleaned.match(/[ãõÃÕ]/g) || []).length * 2);
-  scores.fr += Math.min(6, (cleaned.match(/[œŒêëîïûùàè]/g) || []).length);
-
-  let bestNonEn = "de";
-  for (const lang of ["de", "fr", "es", "pt"]) {
-    if (scores[lang] > scores[bestNonEn]) bestNonEn = lang;
-  }
-
-  if (scores[bestNonEn] >= 6 && scores[bestNonEn] > scores.en * 1.15) {
-    return bestNonEn;
-  }
-  return "en";
-}
-
 function readJsonIfExists(filePath) {
   if (!fs.existsSync(filePath)) return null;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -230,42 +156,6 @@ function moveRepoDirectory(oldDir, newDir) {
       // Non-fatal cleanup failure
     }
   }
-}
-
-function formatRegistry(registry) {
-  const repoLines = (registry.repos || []).map((entry) => {
-    const ordered = {
-      owner: entry.owner,
-      repo: entry.repo,
-      enabled: entry.enabled,
-      featured: entry.featured,
-      has_zdoc_link: entry.has_zdoc_link,
-      preserve_terms: entry.preserve_terms || [],
-    };
-    if (Array.isArray(entry.aliases) && entry.aliases.length > 0) {
-      ordered.aliases = entry.aliases;
-    }
-    if (Array.isArray(entry.target_langs) && entry.target_langs.length > 0) {
-      ordered.target_langs = entry.target_langs;
-    }
-    // Preserve any additional custom fields if present
-    for (const [k, v] of Object.entries(entry)) {
-      if (!(k in ordered)) ordered[k] = v;
-    }
-    const pairs = Object.entries(ordered).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`);
-    return `    { ${pairs.join(", ")} }`;
-  });
-
-  return [
-    "{",
-    `  "schema_version": ${JSON.stringify(registry.schema_version ?? 1)},`,
-    `  "supported_langs": ${JSON.stringify(registry.supported_langs || ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"])},`,
-    '  "repos": [',
-    repoLines.join(",\n"),
-    "  ]",
-    "}",
-    "",
-  ].join("\n");
 }
 
 function applyRegistryRenames(registry, renames) {

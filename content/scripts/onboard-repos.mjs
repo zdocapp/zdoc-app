@@ -22,6 +22,10 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { readmeContainsRepoZdocLink } from "./lib/readme-utils.mjs";
+import { findRegistryEntry, formatRegistry } from "./lib/registry.mjs";
+
+export { readmeContainsRepoZdocLink };
 
 const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
@@ -92,10 +96,6 @@ export function parseArgs(argv) {
   return args;
 }
 
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -114,51 +114,6 @@ export function extractRepoSlug(raw) {
     return `${urlMatch[1]}/${urlMatch[2].replace(/\.git$/, "")}`;
   }
   return null;
-}
-
-export function readmeContainsRepoZdocLink(readmeText, owner, repo) {
-  const escOwner = escapeRegex(owner);
-  const escRepo = escapeRegex(repo);
-  const re = new RegExp(
-    `https?:\\/\\/(?:www\\.)?(?:zdoc\\.app|readme-i18n\\.com)\\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\\/)?${escOwner}\\/${escRepo}(?:[/?#)\\]"'\\s>]|$)`,
-    "i"
-  );
-  return re.test(readmeText);
-}
-
-function formatRegistry(registry) {
-  const repoLines = (registry.repos || []).map((entry) => {
-    const ordered = {
-      owner: entry.owner,
-      repo: entry.repo,
-      enabled: entry.enabled,
-      featured: entry.featured,
-      has_zdoc_link: entry.has_zdoc_link,
-      preserve_terms: entry.preserve_terms || [],
-    };
-    if (Array.isArray(entry.aliases) && entry.aliases.length > 0) {
-      ordered.aliases = entry.aliases;
-    }
-    if (Array.isArray(entry.target_langs) && entry.target_langs.length > 0) {
-      ordered.target_langs = entry.target_langs;
-    }
-    for (const [k, v] of Object.entries(entry)) {
-      if (!(k in ordered)) ordered[k] = v;
-    }
-    const pairs = Object.entries(ordered).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`);
-    return `    { ${pairs.join(", ")} }`;
-  });
-
-  return [
-    "{",
-    `  "schema_version": ${JSON.stringify(registry.schema_version ?? 1)},`,
-    `  "supported_langs": ${JSON.stringify(registry.supported_langs || ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"])},`,
-    '  "repos": [',
-    repoLines.join(",\n"),
-    "  ]",
-    "}",
-    "",
-  ].join("\n");
 }
 
 function run(cmd, cmdArgs, options = {}) {
@@ -249,15 +204,6 @@ async function inspectCandidate(rawSlug, { maxBytes, requireLink, minStars }) {
     hasZdocLink,
     readmeBytes,
   };
-}
-
-function findRegistryEntry(registry, slug) {
-  const target = slug.toLowerCase();
-  return (registry.repos || []).find((entry) => {
-    if (`${entry.owner}/${entry.repo}`.toLowerCase() === target) return true;
-    if (Array.isArray(entry.aliases) && entry.aliases.some((a) => String(a).toLowerCase() === target)) return true;
-    return false;
-  });
 }
 
 async function fetchEdgeQueue(apiBase, limit) {

@@ -19,7 +19,12 @@ import { execSync, spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { extractEmbeddedLangsFromReadme, resolveTargetLangs } from "./local-onboard-issues.mjs";
+import {
+  extractEmbeddedLangsFromReadme,
+  readmeContainsRepoZdocLink,
+  resolveTargetLangs,
+} from "./lib/readme-utils.mjs";
+import { formatRegistry } from "./lib/registry.mjs";
 
 const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
@@ -27,53 +32,6 @@ const REGISTRY_PATH = path.join(CONTENT_ROOT, "registry.json");
 const REPOS_DIR = path.join(CONTENT_ROOT, "repos");
 
 const DEFAULT_PAUSE_DAYS = 14;
-
-function escapeRegex(str) {
-  return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
-function readmeContainsRepoZdocLink(readmeText, owner, repo) {
-  const re = new RegExp(
-    `https?:\\/\\/(?:www\\.)?(?:zdoc\\.app|readme-i18n\\.com)\\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\\/)?${escapeRegex(owner)}\\/${escapeRegex(repo)}(?:[/?#)\\]"'\\s>]|$)`,
-    "i"
-  );
-  return re.test(String(readmeText || ""));
-}
-
-function formatRegistry(registry) {
-  const repoLines = (registry.repos || []).map((entry) => {
-    const ordered = {
-      owner: entry.owner,
-      repo: entry.repo,
-      enabled: entry.enabled,
-      featured: entry.featured,
-      has_zdoc_link: entry.has_zdoc_link,
-      preserve_terms: entry.preserve_terms || [],
-    };
-    if (Array.isArray(entry.aliases) && entry.aliases.length > 0) {
-      ordered.aliases = entry.aliases;
-    }
-    if (Array.isArray(entry.target_langs) && entry.target_langs.length > 0) {
-      ordered.target_langs = entry.target_langs;
-    }
-    for (const [k, v] of Object.entries(entry)) {
-      if (!(k in ordered)) ordered[k] = v;
-    }
-    const pairs = Object.entries(ordered).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`);
-    return `    { ${pairs.join(", ")} }`;
-  });
-
-  return [
-    "{",
-    `  "schema_version": ${JSON.stringify(registry.schema_version ?? 1)},`,
-    `  "supported_langs": ${JSON.stringify(registry.supported_langs || ["de", "en", "es", "fr", "ja", "ko", "pt", "ru", "zh"])},`,
-    '  "repos": [',
-    repoLines.join(",\n"),
-    "  ]",
-    "}",
-    "",
-  ].join("\n");
-}
 
 export function daysBetweenIso(startIso, endIso) {
   const a = Date.parse(`${startIso}T00:00:00Z`);
