@@ -66,13 +66,16 @@ Para obtener información detallada, lee directamente la documentación: [AGENTS
 
 #### RFC
 
--   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - STUN «clásico»
--   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - especificaciones base del «nuevo» STUN
+-   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - STUN «clásico», solo solicitudes Binding
+-   [RFC 8489](https://datatracker.ietf.org/doc/html/rfc8489) - STUN actual, incluyendo MESSAGE-INTEGRITY-SHA256 y negociación de algoritmo de contraseña
+-   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - especificaciones base del «nuevo» STUN, reemplazada por RFC 8489
 -   [RFC 5769](https://datatracker.ietf.org/doc/html/rfc5769) - vectores de prueba para pruebas del protocolo STUN
--   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - especificaciones base de TURN
--   [RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062) - extensión TURN para retransmisión TCP
+-   [RFC 8656](https://datatracker.ietf.org/doc/html/rfc8656) - TURN actual: permisos por IP de par, tiempos de vida de canales y permisos, manejo de nonce y errores
+-   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - especificaciones base de TURN, reemplazada por RFC 8656
 -   [RFC 6156](https://datatracker.ietf.org/doc/html/rfc6156) - extensión IPv6 para TURN
 -   [TURN REST API](http://tools.ietf.org/html/draft-uberti-behave-turn-rest-00)
+
+Las asignaciones de retransmisión TCP ([RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062)) no son compatibles: las retransmisiones son virtuales y conectan entre sí a los clientes TURN de este servidor. Los clientes TURN aún pueden conectarse al servidor mediante TCP o TLS.
 
 ## Uso
 

@@ -66,13 +66,16 @@ WebRTC 業務向けに純粋な TURN サーバーだけが必要で、優れた�
 
 #### RFC
 
--   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - 「クラシック」STUN
--   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - ベースとなる「新しい」STUN 仕様
+-   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - 「クラシック」STUN、Binding リクエストのみ対応
+-   [RFC 8489](https://datatracker.ietf.org/doc/html/rfc8489) - 現行 STUN（MESSAGE-INTEGRITY-SHA256 およびパスワードアルゴリズムネゴシエーションを含む）
+-   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - ベースとなる「新しい」STUN 仕様（RFC 8489 により廃止）
 -   [RFC 5769](https://datatracker.ietf.org/doc/html/rfc5769) - STUN プロトコルテスト用テストベクター
--   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - ベースとなる TURN 仕様
--   [RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062) - TCP リレー用 TURN 拡張
+-   [RFC 8656](https://datatracker.ietf.org/doc/html/rfc8656) - 現行 TURN：ピア IP ごとのパーミッション、チャネルおよびパーミッションの有効期間、nonce およびエラー処理
+-   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - ベースとなる TURN 仕様（RFC 8656 により廃止）
 -   [RFC 6156](https://datatracker.ietf.org/doc/html/rfc6156) - TURN 用 IPv6 拡張
 -   [TURN REST API](http://tools.ietf.org/html/draft-uberti-behave-turn-rest-00)
+
+TCP リレー割り当て（[RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062)）には対応していません。リレーは仮想的であり、このサーバーの TURN クライアント同士を接続します。なお、TURN クライアントは TCP または TLS 経由でサーバーに接続することは引き続き可能です。
 
 ## 使い方
 

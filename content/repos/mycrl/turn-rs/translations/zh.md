@@ -66,13 +66,16 @@
 
 #### RFC
 
--   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - “经典” STUN
--   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - 基础“新版” STUN 规范
+-   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - “经典” STUN，仅支持 Binding 请求
+-   [RFC 8489](https://datatracker.ietf.org/doc/html/rfc8489) - 当前 STUN 规范，包含 MESSAGE-INTEGRITY-SHA256 与密码算法协商
+-   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - 基础“新版” STUN 规范，已被 RFC 8489 取代
 -   [RFC 5769](https://datatracker.ietf.org/doc/html/rfc5769) - STUN 协议测试向量
--   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - 基础 TURN 规范
--   [RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062) - TCP 中继 TURN 扩展
+-   [RFC 8656](https://datatracker.ietf.org/doc/html/rfc8656) - 当前 TURN 规范：按对端 IP 管理的权限、通道与权限生命周期、nonce 与错误处理
+-   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - 基础 TURN 规范，已被 RFC 8656 取代
 -   [RFC 6156](https://datatracker.ietf.org/doc/html/rfc6156) - TURN 的 IPv6 扩展
 -   [TURN REST API](http://tools.ietf.org/html/draft-uberti-behave-turn-rest-00)
+
+不支持 TCP 中继分配（[RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062)）：中继为虚拟中继，仅用于连接本服务器上的各个 TURN 客户端。TURN 客户端仍可通过 TCP 或 TLS 连接服务器。
 
 ## 用法
 

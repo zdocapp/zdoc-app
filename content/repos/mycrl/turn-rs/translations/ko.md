@@ -66,13 +66,16 @@ WebRTC 비즈니스를 처리하기 위해 순수 TURN 서버만 필요하고 �
 
 #### RFC
 
--   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - "클래식" STUN
--   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - 기본 "신규" STUN 사양
+-   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) - "클래식" STUN, Binding 요청만 지원
+-   [RFC 8489](https://datatracker.ietf.org/doc/html/rfc8489) - 최신 STUN, MESSAGE-INTEGRITY-SHA256 및 비밀번호 알고리즘 협상 포함
+-   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) - 기본 "신규" STUN 사양, RFC 8489로 대체됨
 -   [RFC 5769](https://datatracker.ietf.org/doc/html/rfc5769) - STUN 프로토콜 테스트용 테스트 벡터
--   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - 기본 TURN 사양
--   [RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062) - TCP 릴레이용 TURN 확장
+-   [RFC 8656](https://datatracker.ietf.org/doc/html/rfc8656) - 최신 TURN: 피어 IP별 권한, 채널 및 권한 수명, nonce 및 오류 처리
+-   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) - 기본 TURN 사양, RFC 8656으로 대체됨
 -   [RFC 6156](https://datatracker.ietf.org/doc/html/rfc6156) - TURN용 IPv6 확장
 -   [TURN REST API](http://tools.ietf.org/html/draft-uberti-behave-turn-rest-00)
+
+TCP 릴레이 할당([RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062))은 지원되지 않습니다. 릴레이는 가상으로 동작하며 이 서버의 TURN 클라이언트들을 서로 연결합니다. 다만 TURN 클라이언트는 여전히 TCP 또는 TLS를 통해 서버에 접속할 수 있습니다.
 
 ## 사용법
 

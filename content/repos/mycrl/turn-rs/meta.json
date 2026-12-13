@@ -3,7 +3,7 @@
   "owner": "mycrl",
   "repo": "turn-rs",
   "default_branch": "main",
-  "stargazers_count": 522,
+  "stargazers_count": 526,
   "topics": [
     "p2p",
     "rust-lang",
@@ -16,8 +16,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "520db706c36e1dddc06be32a17c4692798521992",
-    "committed_at": "2026-07-12T03:24:28Z"
+    "sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+    "committed_at": "2026-12-13T03:04:09Z"
   },
   "descriptions": {
     "en": "A pure rust implemented turn server.",
@@ -32,36 +32,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     },
     "es": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     },
     "fr": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     },
     "ja": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     },
     "ko": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     },
     "pt": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     },
     "ru": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     },
     "zh": {
-      "source_sha": "520db706c36e1dddc06be32a17c4692798521992",
-      "translated_at": "2026-11-30T07:28:00Z"
+      "source_sha": "9ac1e39548bace56ea04af2bc164742e2c3a5e74",
+      "translated_at": "2026-12-13T04:53:00Z"
     }
   }
 }

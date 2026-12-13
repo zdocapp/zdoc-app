@@ -66,13 +66,16 @@
 
 #### RFC
 
--   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) — «классический» STUN
--   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) — базовая «новая» спецификация STUN
+-   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) — «классический» STUN, только запросы Binding
+-   [RFC 8489](https://datatracker.ietf.org/doc/html/rfc8489) — актуальный STUN, включая MESSAGE-INTEGRITY-SHA256 и согласование алгоритма пароля
+-   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) — базовая «новая» спецификация STUN, заменена на RFC 8489
 -   [RFC 5769](https://datatracker.ietf.org/doc/html/rfc5769) — тестовые векторы для тестирования протокола STUN
--   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) — базовая спецификация TURN
--   [RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062) — расширение TURN для TCP-ретрансляции
+-   [RFC 8656](https://datatracker.ietf.org/doc/html/rfc8656) — актуальный TURN: разрешения по IP пира, время жизни каналов и разрешений, обработка nonce и ошибок
+-   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) — базовая спецификация TURN, заменена на RFC 8656
 -   [RFC 6156](https://datatracker.ietf.org/doc/html/rfc6156) — расширение IPv6 для TURN
 -   [TURN REST API](http://tools.ietf.org/html/draft-uberti-behave-turn-rest-00)
+
+Выделение TCP-ретрансляции ([RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062)) не поддерживается: ретрансляторы виртуальны и соединяют друг с другом TURN-клиенты этого сервера. При этом TURN-клиенты по-прежнему могут подключаться к серверу по TCP или TLS.
 
 ## Использование
 

@@ -66,13 +66,16 @@ Ausführliche Informationen finden Sie direkt in der Dokumentation: [AGENTS.md](
 
 #### RFC
 
--   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) – „klassisches“ STUN
--   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) – grundlegende „neue“ STUN-Spezifikation
+-   [RFC 3489](https://datatracker.ietf.org/doc/html/rfc3489) – „klassisches“ STUN, nur Binding-Anfragen
+-   [RFC 8489](https://datatracker.ietf.org/doc/html/rfc8489) – aktuelles STUN, einschließlich MESSAGE-INTEGRITY-SHA256 und Aushandlung des Passwortalgorithmus
+-   [RFC 5389](https://datatracker.ietf.org/doc/html/rfc5389) – grundlegende „neue“ STUN-Spezifikation, abgelöst durch RFC 8489
 -   [RFC 5769](https://datatracker.ietf.org/doc/html/rfc5769) – Testvektoren für STUN-Protokolltests
--   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) – grundlegende TURN-Spezifikation
--   [RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062) – TURN-Erweiterung für TCP-Relaying
+-   [RFC 8656](https://datatracker.ietf.org/doc/html/rfc8656) – aktuelles TURN: Berechtigungen pro Peer-IP, Lebensdauern von Kanälen und Berechtigungen, Nonce- und Fehlerbehandlung
+-   [RFC 5766](https://datatracker.ietf.org/doc/html/rfc5766) – grundlegende TURN-Spezifikation, abgelöst durch RFC 8656
 -   [RFC 6156](https://datatracker.ietf.org/doc/html/rfc6156) – IPv6-Erweiterung für TURN
 -   [TURN REST API](http://tools.ietf.org/html/draft-uberti-behave-turn-rest-00)
+
+TCP-Relay-Allokationen ([RFC 6062](https://datatracker.ietf.org/doc/html/rfc6062)) werden nicht unterstützt: Relays sind virtuell und verbinden TURN-Clients dieses Servers miteinander. TURN-Clients können den Server dennoch über TCP oder TLS erreichen.
 
 ## Verwendung
 
