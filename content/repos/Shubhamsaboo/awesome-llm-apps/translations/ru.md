@@ -37,12 +37,6 @@
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: навыки, которые переписывают сами себя по результатам оценок"></a>
-
-### 🔌 Плагины для агентов программирования
-
-*Полнофункциональные плагины, объединяющие MCP-серверы, Agent Skills и CLI для Antigravity, Claude Code, Codex и Cursor.*
-
-*   [🎬 Open Capture](plugins/open-capture/) - Позволяет вашему агенту программирования записывать изменения UI, монтировать их в чёткие демо-видео или сравнения «До/После» со скрытием конфиденциальных данных и сразу готовить их для PR
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
@@ -92,6 +86,12 @@ streamlit run travel_agent.py
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) — Превращает поток голосовых мыслей в структурированную сводку, отделяя догадки модели и отмечая ваши изменения позиции
 *   [🧾 Notary](agent_skills/notary/) — Заставляет агента показывать проверяемую квитанцию по каждому сообщаемому числу, чтобы устаревшая или выдуманная цифра не попала в вашу сводку
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) — Автоматически оптимизирует Agent Skills с помощью Gemini и ADK
+
+### 🔌 Плагины для агентов программирования
+
+*Полнофункциональные плагины, объединяющие MCP-серверы, Agent Skills и CLI для Antigravity, Claude Code, Codex и Cursor.*
+
+*   [🎬 Open Capture](plugins/open-capture/) - Позволяет вашему агенту программирования записывать изменения UI, монтировать их в чёткие демо-видео или сравнения «До/После» со скрытием конфиденциальных данных и сразу готовить их для PR
 
 ### 🛠️ Автономные приложения и инструменты
 

@@ -50,10 +50,10 @@ Para obtener información detallada, lee directamente la documentación: [AGENTS
     -   [servicio linux](#linux-service)
 -   [compilación](#building)
 -   [documentación](./docs)
-    -   [instalar](#docs/install.md)
-    -   [compilar](#docs/build.md)
-    -   [iniciar el servidor](#docs/start-the-server.md)
-    -   [configurar](#docs/configure.md)
+    -   [instalar](./docs/install.md)
+    -   [compilar](./docs/build.md)
+    -   [iniciar el servidor](./docs/start-the-server.md)
+    -   [configurar](./docs/configure.md)
     -   [api](./sdk/protos/server.proto)
 
 ## Características

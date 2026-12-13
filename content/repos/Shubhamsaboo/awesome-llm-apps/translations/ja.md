@@ -37,12 +37,6 @@ Claude、Gemini、GPT、DeepSeek、Llama、Qwen などのオープンソース�
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills：評価結果に基づいて自ら書き換えるスキル"></a>
-
-### 🔌 コーディングエージェント向けプラグイン
-
-*Antigravity、Claude Code、Codex、Cursor 向けに MCP サーバー、Agent Skills、CLI をまとめたフル機能プラグイン。*
-
-*   [🎬 Open Capture](plugins/open-capture/) - コーディングエージェントに UI の変更を録画させ、プライバシー保護のマスキング付きで鮮明なデモ動画や Before/After 比較に編集し、PR 用に仕上げるプラグイン
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
@@ -92,6 +86,12 @@ streamlit run travel_agent.py
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 音声の独り言を読みやすい要約に整理し、モデルの推測部分を切り分けつつ方針転換も明示します
 *   [🧾 Notary](agent_skills/notary/) - Agent が報告する数値ごとに検証可能なレシートを提示し、古い数値や創作された数値がサマリーに混入しないようにします
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Gemini と ADK を使って Agent Skills を自動最適化します
+
+### 🔌 コーディングエージェント向けプラグイン
+
+*Antigravity、Claude Code、Codex、Cursor 向けに MCP サーバー、Agent Skills、CLI をまとめたフル機能プラグイン。*
+
+*   [🎬 Open Capture](plugins/open-capture/) - コーディングエージェントに UI の変更を録画させ、プライバシー保護のマスキング付きで鮮明なデモ動画や Before/After 比較に編集し、PR 用に仕上げるプラグイン
 
 ### 🛠️ スタンドアロンアプリ＆ツール
 

@@ -37,12 +37,6 @@ Claude, Gemini, GPT, DeepSeek, Llama, Qwen 및 기타 오픈소스 모델과 함
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: 평가 결과에 따라 스스로 코드를 개선하는 스킬"></a>
-
-### 🔌 코딩 에이전트 플러그인
-
-*Antigravity, Claude Code, Codex, Cursor를 위해 MCP 서버, Agent Skills, CLI를 하나로 묶은 풀 기능 플러그인.*
-
-*   [🎬 Open Capture](plugins/open-capture/) - 코딩 에이전트가 UI 변경 사항을 녹화하고 개인정보 가림 처리가 포함된 깔끔한 데모 영상이나 Before/After 비교 영상으로 편집해 PR에 바로 활용할 수 있도록 지원
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
@@ -92,6 +86,12 @@ streamlit run travel_agent.py
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 음성으로 늘어놓은 생각을 읽기 쉬운 브리프로 정리하고, 모델의 추측은 분리하며 본인의 입장 변경을 표시합니다
 *   [🧾 Notary](agent_skills/notary/) - 에이전트가 보고하는 모든 숫자에 대해 확인 가능한 영수증을 표시하도록 하여, 오래되거나 날조된 수치가 요약에 포함되지 않게 합니다
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Gemini와 ADK를 사용해 Agent Skills를 자동으로 최적화합니다
+
+### 🔌 코딩 에이전트 플러그인
+
+*Antigravity, Claude Code, Codex, Cursor를 위해 MCP 서버, Agent Skills, CLI를 하나로 묶은 풀 기능 플러그인.*
+
+*   [🎬 Open Capture](plugins/open-capture/) - 코딩 에이전트가 UI 변경 사항을 녹화하고 개인정보 가림 처리가 포함된 깔끔한 데모 영상이나 Before/After 비교 영상으로 편집해 PR에 바로 활용할 수 있도록 지원
 
 ### 🛠️ 독립형 앱 및 도구
 

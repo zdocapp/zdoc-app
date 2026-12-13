@@ -37,12 +37,6 @@
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills：根据评测结果自我改写的 Skills"></a>
-
-### 🔌 编程 Agent 插件
-
-*面向 Antigravity、Claude Code、Codex 和 Cursor 的全功能插件，集成 MCP 服务器、Agent Skills 与 CLI。*
-
-*   [🎬 Open Capture](plugins/open-capture/) - 让你的编程 Agent 自动录制 UI 变更，剪辑为清晰的演示视频或带隐私脱敏的 Before/After 对比，并直接准备就绪用于 PR
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
@@ -92,6 +86,12 @@ streamlit run travel_agent.py
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 将语音碎碎念整理为易于浏览的简报，隔离模型猜测并标记你的观点反转
 *   [🧾 Notary](agent_skills/notary/) - 让 Agent 为它报告的每个数字出示可核验的凭据，避免过时或编造的数据进入你的总结
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - 使用 Gemini 与 ADK 自动优化 Agent Skills
+
+### 🔌 编程 Agent 插件
+
+*面向 Antigravity、Claude Code、Codex 和 Cursor 的全功能插件，集成 MCP 服务器、Agent Skills 与 CLI。*
+
+*   [🎬 Open Capture](plugins/open-capture/) - 让你的编程 Agent 自动录制 UI 变更，剪辑为清晰的演示视频或带隐私脱敏的 Before/After 对比，并直接准备就绪用于 PR
 
 ### 🛠️ 独立应用与工具
 

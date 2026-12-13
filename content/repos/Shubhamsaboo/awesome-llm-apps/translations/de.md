@@ -37,12 +37,6 @@ Funktioniert mit Claude, Gemini, GPT, DeepSeek, Llama, Qwen und weiteren Open-So
   <tr>
     <td align="center">
       <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: Skills, die sich anhand von Evals selbst umschreiben"></a>
-
-### 🔌 Coding-Agent-Plugins
-
-*Vollständige Plugins, die MCP-Server, Agent Skills und CLIs für Antigravity, Claude Code, Codex und Cursor bündeln.*
-
-*   [🎬 Open Capture](plugins/open-capture/) - Lass deinen Coding-Agent UI-Änderungen aufzeichnen, sie zu knackigen Demo-Videos oder Vorher/Nachher-Vergleichen mit Datenschutz-Schwärzungen schneiden und direkt für deinen PR vorbereiten
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
@@ -92,6 +86,12 @@ streamlit run travel_agent.py
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) – Verwandelt gesprochene Gedankengänge in ein übersichtliches Briefing, wobei Modellvermutungen getrennt markiert und eigene Kurskorrekturen hervorgehoben werden
 *   [🧾 Notary](agent_skills/notary/) – Lässt Ihren Agenten für jede gemeldete Zahl einen prüfbaren Beleg vorzeigen, damit veraltete oder erfundene Zahlen nie in Ihre Zusammenfassung gelangen
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) – Optimiert Agent Skills automatisch mit Gemini und ADK
+
+### 🔌 Coding-Agent-Plugins
+
+*Vollständige Plugins, die MCP-Server, Agent Skills und CLIs für Antigravity, Claude Code, Codex und Cursor bündeln.*
+
+*   [🎬 Open Capture](plugins/open-capture/) - Lass deinen Coding-Agent UI-Änderungen aufzeichnen, sie zu knackigen Demo-Videos oder Vorher/Nachher-Vergleichen mit Datenschutz-Schwärzungen schneiden und direkt für deinen PR vorbereiten
 
 ### 🛠️ Eigenständige Apps & Tools
 

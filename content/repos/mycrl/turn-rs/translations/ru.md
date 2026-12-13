@@ -50,10 +50,10 @@
     -   [служба linux](#linux-service)
 -   [сборка](#building)
 -   [документация](./docs)
-    -   [установка](#docs/install.md)
-    -   [сборка](#docs/build.md)
-    -   [запуск сервера](#docs/start-the-server.md)
-    -   [настройка](#docs/configure.md)
+    -   [установка](./docs/install.md)
+    -   [сборка](./docs/build.md)
+    -   [запуск сервера](./docs/start-the-server.md)
+    -   [настройка](./docs/configure.md)
     -   [api](./sdk/protos/server.proto)
 
 ## Возможности

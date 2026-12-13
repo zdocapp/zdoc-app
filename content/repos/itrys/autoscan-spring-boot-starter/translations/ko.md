@@ -274,6 +274,9 @@ auto-scan:
   base-packages:
     - org.example.boot        # Include technical infrastructure
     - org.example.framework   # Business framework package
+    - org.example.security    # Security components package
+  # business-packages is optional, only configure when serving as infrastructure for other projects
+  business-packages:
     - org.example.business    # Common business package
 ```
 

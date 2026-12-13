@@ -372,7 +372,6 @@ RDFExporter().export(kg, "audit_trail.ttl", format="turtle")
 展开下面任意模块即可查看其可运行示例。
 
 <details>
-<summary><b><code>semantica.ingest</code></b>: Multi-Source Ingestion</summary>
 <a id="semanticaingest-multi-source-ingestion"></a>
 
 <summary><b><code>semantica.ingest</code></b>：多源摄取</summary>
@@ -525,6 +524,8 @@ fact = BiTemporalFact(
 )
 ```
 
+</details>
+
 
 <details>
 <summary><b><code>semantica.reasoning</code></b>：前向链、Rete、Datalog、SPARQL</summary>
@@ -594,8 +595,9 @@ explanation = explainer.generate_explanation(result)
 # → Explanation(conclusion="...", steps=[ReasoningStep(...)], justification=Justification(...))
 ```
 
+</details>
+
 <details>
-<summary><b><code>semantica.vector_store</code></b>: Hybrid & Filtered Semantic Search</summary>
 <summary><b><code>semantica.vector_store</code></b>：混合与带过滤的语义搜索</summary>
 <a id="semanticavector_store-hybrid--filtered-semantic-search"></a>
 
@@ -632,6 +634,8 @@ explanation = vs.explain_decision(results[0]["id"])
 ```
 
 **后端：** `faiss` · `qdrant` · `weaviate` · `milvus` · `pinecone` · `pgvector` · `sqlite` · `inmemory`
+
+</details>
 
 
 <details>
@@ -697,6 +701,8 @@ trail   = prov.trace_lineage("alice_chen")   # full ancestor chain
 entry   = prov.get_provenance("acme_corp")
 ```
 
+</details>
+
 
 <details>
 <summary><b><code>semantica.ontology</code></b>：OWL 生成、SHACL 校验</summary>
@@ -728,6 +734,8 @@ validator = OntologyValidator()
 report    = validator.validate(ontology)
 # → ValidationResult(valid=True, consistent=True, satisfiable=True, errors=[], warnings=[])
 ```
+
+</details>
 
 
 <details>
@@ -764,6 +772,8 @@ tracker.register_source("source_a", source_type="document", credibility_score=0.
 tracker.register_source("source_b", source_type="document", credibility_score=0.72)
 ```
 
+</details>
+
 
 <details>
 <summary><b><code>semantica.deduplication</code></b>：大规模实体消解</summary>
@@ -790,6 +800,8 @@ merger  = EntityMerger(preserve_provenance=True)
 ops     = merger.merge_duplicates(entities, strategy="keep_most_complete")
 history = merger.get_merge_history()
 ```
+
+</details>
 
 
 <details>
@@ -826,6 +838,8 @@ price = NumberNormalizer().normalize_number("$1.25M")
 # Deduplicate, validate, and impute missing values across a dataset
 clean = DataCleaner().clean_data(records, remove_duplicates=True, handle_missing=True)
 ```
+
+</details>
 
 
 <details>
@@ -920,6 +934,8 @@ norm = TemporalNormalizer(reference_date=datetime(2026, 1, 1))
 start, end = norm.normalize("last quarter")
 ```
 
+</details>
+
 
 <details>
 <summary><b><code>semantica.export</code></b>：RDF、OWL、Parquet、Cypher、JSON-LD</summary>
@@ -963,6 +979,8 @@ ReportGenerator().generate_report(
     format="html",
 )
 ```
+
+</details>
 
 
 <details>
