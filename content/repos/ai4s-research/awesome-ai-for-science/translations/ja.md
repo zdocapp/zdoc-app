@@ -337,11 +337,14 @@
 - [ResearchClawBench (InternScience, arXiv 2026)](https://github.com/InternScience/ResearchClawBench) - 再発見から新規発見まで、エンドツーエンドの自動研究を行う AI エージェントを評価するベンチマークで、10 分野にわたる 40 の実科学タスク、公開論文から整備したデータセット、専門家が作成したマルチモーダルなルーブリックを備えます（170+ スター、MIT License）
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - ターミナル環境における複雑で現実的な科学ワークフローで AI エージェントを評価するベンチマークで、生命科学、物理科学、地球科学、数理科学を対象とします。Claude Opus 4.7、GPT-5.5、Gemini 3.1 Pro のモデルカードに掲載されています（200+ スター、Apache 2.0）
 - [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam：構造、土木、電気、機械工学にわたる実務エンジニアリング作業の 85 タスクからなるベンチマークで、エージェントは隔離されたコンテナ内で計算書パッケージ、設計レビュー、図面、技術メモなどのプロジェクト成果物を作成し、自動チェックと LLM ルーブリック評価者によって 0〜1 で採点されます。準備チェックとオフライン再採点を備えた Harbor ベースの評価キット、ゲート付き HuggingFace 開発タスクデータセット（公開 29 タスク / 非公開テスト 56 タスク）、リーダーボード付きコンペティションを提供します（arXiv 2610.30537、146+ スター、Apache 2.0）
+- [Dream-Folding-Bench (Google Research, 2026)](https://github.com/google-research/dream-folding-bench) - 汎用コーディングエージェントが、ニューラルネットワークを呼び出し・訓練せずに（構造予測器やタンパク質言語モデルなしで）アミノ酸配列のみからタンパク質 3D 構造を予測できるかを測るベンチマーク。Landlock/seccomp または Docker サンドボックスの各セッションに CASP16 または CASP12 ターゲット、ターミナル、CPU 1 コア、時間予算（既定 3 時間）を割り当て、クローズドブック/オープンブック（時間分割 PDB + HH-suite/MMseqs2/HMMER）設定、3D 構造レンダラー、形状/力場チェックを備え、実験構造に対し GDT_TS でスコアリング。CASP16 で最良エージェントはオープンブック平均 GDT_TS 56.9、クローズドブック 24.1（AlphaFold 3 は 85.4）、2016 年 CASP12 データではターゲットあたり 10 時間で 57.4 に達し Zhang-Server の 54.9 を上回る（8+ stars, Apache 2.0）
+- [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - オフライン・依存関係ゼロの Python 標準ライブラリ製投稿前検証ツールキット（CLI サブコマンド 16、読み取り専用 MCP ツール 16、PyPI パッケージ）。GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 統計的整合性の厳密チェック、区間閉じた検定統計量 ↔ p 値の検証、ClinicalTrials.gov 監査、ベクター PDF ↔ .xlsx 図の突合に対応。906 件の公開実証検証台帳付き（MIT License, 2026）
 
 ### 学術査読と評価
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 研究論文を、引用付きの技術成熟度、特許ランドスケープ、市場、リスクスクリーニングのレポートに変換するマルチエージェントパイプラインで、技術移転に用います。CrewAI + FastAPI による再現可能なベンチマークとセルフホスト可能な Web アプリを提供します（shuxiachai、809+ スター、MIT、2026）
 - [AgentReview](https://agentreview.github.io/) - LLM エージェントで学術査読のエコシステムをシミュレーションします
 - [LLM-Peer-Review](https://github.com/VijayGKR/LLM-Peer-Review) - LLM 支援による原稿査読と注釈のための Web アプリケーション
+- [manuscript-skills](https://github.com/dna-seq/manuscript-skills) - Claude Code と Codex 向けのオープンソース 21 スキル集。投稿前の科学手稿をレビューし: 主張と数値の確認、出典に対する参考文献の検証、図の読解、報告ガイドラインの適用、および目標ジャーナル査読者のシミュレーション（防御役が論文に対し各懸念を検証）。eLife 審査済みプレプリント 4 件で知識カットオフ後の査読報告と盲検ベンチマーク（74 点中 44 点を完全に、16 点を部分的に指摘）、撤稿論文 4 件で撤稿通知と対照（DNA Seq, 6+ stars, MIT License, 2026）
 - [PremiseCheck](https://github.com/OpenLAIR/PremiseCheck) - 人間および AI による査読向けのファクトチェックフレームワークと ReviewFact ベンチマーク：LLM が各査読コメントを明示的な前提へと書き換え、小規模なオープンウェイト判定モデルが論文と照合検証することで、NLP・機械学習・自然科学にわたる 217 論文・9,200 件以上の専門家ラベル付き査読コメントにおいて GPT-5.5 並みの精度を約半分のコストで達成（arXiv 2610.21046、OpenLAIR、MIT、2026年）
 
 ### 分野特化型研究エージェント

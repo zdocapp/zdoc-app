@@ -338,11 +338,14 @@
 - [ResearchClawBench (InternScience, arXiv 2026)](https://github.com/InternScience/ResearchClawBench) - 从再发现到新发现，评估 AI 智能体端到端自动化研究的基准，含 10 个学科的 40 个真实科学任务、源自已发表论文的整理数据集与专家策划的多模态评分细则（170+ stars，MIT License）
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - 在终端环境中评估 AI 智能体处理生命科学、物理科学、地球科学与数学科学等真实复杂科研工作流的基准；已出现在 Claude Opus 4.7、GPT-5.5 与 Gemini 3.1 Pro 的模型卡中（200+ stars，Apache 2.0）
 - [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam：涵盖结构、土木、电气与机械工程的 85 项真实工程任务基准，要求智能体在隔离容器中产出项目交付物——计算书包、设计评审、图纸与技术备忘录，并由自动检查与 LLM 评分标准裁判按 0-1 分制评分；提供基于 Harbor 的评估套件（含就绪检查与离线重评）、需申请访问的 HuggingFace 开发任务数据集（29 个公开任务 / 56 个隐藏测试任务）以及带排行榜的竞赛（arXiv 2610.30537，146+ stars，Apache 2.0）
+- [Dream-Folding-Bench (Google Research, 2026)](https://github.com/google-research/dream-folding-bench) - 基准测试通用编码 Agent 能否仅从氨基酸序列预测 3D 蛋白质结构，且不调用或训练任何神经网络（不使用结构预测器或蛋白质语言模型）：每个 Landlock/seccomp 或 Docker 沙箱会话分配一个 CASP16 或 CASP12 靶标、一个终端、一个 CPU 核和时间预算（默认 3 小时），含闭卷与开卷（分时 PDB + HH-suite/MMseqs2/HMMER）设置、3D 结构渲染器，以及几何/力场检查，按 GDT_TS 对照实验结构评分；CASP16 上最佳 Agent 开卷平均 GDT_TS 56.9、闭卷 24.1（AlphaFold 3 为 85.4），2016 年 CASP12 数据上每靶标 10 小时达到 57.4，超过 Zhang-Server 的 54.9（8+ stars，Apache 2.0）
+- [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - 离线、零依赖的 Python 标准库提交前核验工具包（16 个 CLI 子命令、16 个只读 MCP 工具和 PyPI 包），用于 GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 统计一致性精确检查、闭区间检验统计量 ↔ p 值核验、ClinicalTrials.gov 审计、矢量 PDF ↔ .xlsx 图表对账，并附 906 条记录的公开实证核验台账（MIT License，2026）
 
 ### 学术评审与评估
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 把研究论文转化为带引证的技术成熟度、专利格局、市场与风险筛查报告的多智能体流水线，服务于技术转移；基于 CrewAI + FastAPI，配有可复现基准与可自托管 Web 应用（shuxiachai，809+ stars，MIT，2026）
 - [AgentReview](https://agentreview.github.io/) - 用 LLM 智能体模拟学术同行评审生态
 - [LLM-Peer-Review](https://github.com/VijayGKR/LLM-Peer-Review) - 用于大模型辅助稿件评审与批注的 Web 应用
+- [manuscript-skills](https://github.com/dna-seq/manuscript-skills) - 面向 Claude Code 与 Codex 的 21 个开源技能集合，用于投稿前评审科学手稿：核查论断与数字、对照来源验证参考文献、读图、套用报告规范，以及模拟目标期刊审稿人，并配备“辩护者”针对论文逐条检验每项意见；在四篇 eLife 评审预印本上与知识截止日期后的审稿报告盲测对照（提出 74 点中的 44 点完整、16 点部分），并在四篇撤稿论文上对照撤稿通知（DNA Seq，6+ stars，MIT License，2026）
 - [PremiseCheck](https://github.com/OpenLAIR/PremiseCheck) - 面向人工与 AI 同行评审的事实核查框架及 ReviewFact 基准：由 LLM 将每条审稿意见改写为显式前提，再由小型开源权重判定模型对照论文逐项验证，在覆盖 NLP、机器学习与自然科学的 217 篇论文及 9,200+ 条专家标注审稿意见上，以约一半成本达到 GPT-5.5 级别准确率（arXiv 2610.21046，OpenLAIR，MIT，2026）
 
 ### 领域专用研究智能体
