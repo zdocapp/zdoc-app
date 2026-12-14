@@ -46,7 +46,7 @@ description: >-
 
 ### 3. 同步今日 Trending（幂等）
 1. 抓取合并：`node content/scripts/sync-trending.mjs --fetch-only`
-2. 若 `need translation > 0`，仅补全缺失的 9 语种 `descriptions`（不改其他字段，2 空格缩进合法 JSON）。
+2. 若 `need translation > 0`，先由主会话补全缺失的 9 语种 `descriptions`（不改其他字段，2 空格缩进合法 JSON），随后派发 **1 个轻量独立审校子会话**，**仅审校本次 `Needs translation` 新翻译的条目**（不改已缓存复用的老条目；重点核验罗曼/斯拉夫语形容词性数一致、`framework`/`agent`/`SDK`/`CLI` 等通用技术词不生硬直译、中日全角标点统一）并直接就地修复确认问题。
 3. 校验：`node content/scripts/sync-trending.mjs --validate-only`
 4. 若 `git status --porcelain content/trending/` 有变动则提交：
    ```bash
