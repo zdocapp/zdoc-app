@@ -6,6 +6,16 @@
 
 [Website](https://zdoc.app) · [Add Your Repo (30s)](https://zdoc.app/en/add) · [GitHub Trending](https://zdoc.app/en/trending) · [Submit via Issue](https://github.com/zdocapp/zdoc-app/issues/new?template=submit-repo.yml)
 
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/zdocapp/zdoc-app) | 
+[Español](https://zdoc.app/es/zdocapp/zdoc-app) | 
+[Français](https://zdoc.app/fr/zdocapp/zdoc-app) | 
+[日本語](https://zdoc.app/ja/zdocapp/zdoc-app) | 
+[한국어](https://zdoc.app/ko/zdocapp/zdoc-app) | 
+[Português](https://zdoc.app/pt/zdocapp/zdoc-app) | 
+[Русский](https://zdoc.app/ru/zdocapp/zdoc-app) | 
+[中文](https://zdoc.app/zh/zdocapp/zdoc-app)
+
 </div>
 
 ---
