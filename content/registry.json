@@ -1374,6 +1374,19 @@
       ],
       "origin": "trending",
       "preview_since": "2026-12-14"
+    },
+    {
+      "owner": "openai",
+      "repo": "skills",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-14"
     }
   ]
 }

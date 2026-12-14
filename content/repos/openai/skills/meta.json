@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "openai",
+  "repo": "skills",
+  "default_branch": "main",
+  "stargazers_count": 29640,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "c205d307226b98189c28cbcce6ff792cbb7b2d05",
+    "committed_at": "2026-06-22T20:36:37Z"
+  },
+  "descriptions": {
+    "de": "Skills-Katalog für Codex",
+    "en": "Skills Catalog for Codex",
+    "es": "Catálogo de Skills para Codex",
+    "fr": "Catalogue de Skills pour Codex",
+    "ja": "Codex 向け Skills カタログ",
+    "ko": "Codex용 Skills 카탈로그",
+    "pt": "Catálogo de Skills para Codex",
+    "ru": "Каталог Skills для Codex",
+    "zh": "面向 Codex 的 Skills 目录"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "c205d307226b98189c28cbcce6ff792cbb7b2d05",
+      "translated_at": "2026-12-14T12:30:45.630Z"
+    }
+  }
+}
