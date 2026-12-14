@@ -3,7 +3,7 @@
   "owner": "mksglu",
   "repo": "context-mode",
   "default_branch": "main",
-  "stargazers_count": 38568,
+  "stargazers_count": 39883,
   "topics": [
     "antigravity",
     "claude",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "25a066355766d7088651b266f1a96cc5d5006ad5",
-    "committed_at": "2026-12-13T13:53:39Z"
+    "sha": "69f14950ddc581bd295a187664a99be819538d44",
+    "committed_at": "2026-12-14T03:35:37Z"
   },
   "descriptions": {
     "de": "Kostenloses lokales Plugin, das Tool-Ausgaben aus dem Kontextfenster Ihres Coding-Agents heraushält. Sandbox und SQLite-FTS5-Suche, 99 % weniger Bytes im Kontext. Funktioniert mit Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI und 4 weiteren Agents. Keine Telemetrie.",
@@ -47,8 +47,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "25a066355766d7088651b266f1a96cc5d5006ad5",
-      "translated_at": "2026-12-13T14:58:46Z"
+      "source_sha": "69f14950ddc581bd295a187664a99be819538d44",
+      "translated_at": "2026-12-14T12:42:48Z"
     }
   }
 }
