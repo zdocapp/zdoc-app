@@ -17,12 +17,6 @@
     "Please enter a valid GitHub repository URL": "有効なGitHubリポジトリのURLを入力してください。",
     "Paste a github repo url": "GitHubリポジトリのURLを貼り付けてください"
   },
-  "AiCtaDropdown": {
-    "prompt": "このページ（{url}）を調査・分析してください。その後、質問があれば私に投げかけてください。ページの内容をそのまま表示しないでください。以降の質問はすべて私が指定したページに関連するものでなければなりません。",
-    "Ask in ChatGPT": "ChatGPTで質問する",
-    "Copy page for LLMs": "LLM用にページをコピー",
-    "Download md file": "MDファイルをダウンロード"
-  },
   "TranslatedFilesList": {
     "Title": "翻訳済みファイル",
     "Explore Files": "ファイルを閲覧"
@@ -149,7 +143,7 @@
     "heroH1": "GitHub READMEを9言語で毎日同期",
     "heroLead": "Gitリポジトリに翻訳ファイルを増やさず、公開READMEを9言語に無料翻訳。{count}件のリポジトリを毎日差分同期しています。",
     "readerH2": "翻訳済みGitHub READMEを1画面で閲覧",
-    "readerLead": "9言語の切り替え、最新コミットとの同期状態確認、AIツール向けのクリーンなMarkdownコピーに対応しています。",
+    "readerLead": "9言語の切り替えと最新コミットとの同期状態確認に対応し、見やすい中央配置で快適に閲覧できます。",
     "readerLink": "今日のGitHubトレンドを見る",
     "featuresH2Main": "コミットごとにREADME翻訳を自動同期。",
     "featuresH2Muted": "毎日稼働する4つの仕組み。",
@@ -158,7 +152,7 @@
     "f2Title": "対象言語を柔軟に選択",
     "f2Desc": "原文の言語を自動除外し、必要なターゲット言語だけを9言語から選べます。",
     "f3Title": "1つのREADMEを9言語へ配信",
-    "f3Desc": "1つのMarkdownから9言語の静的ページ、Raw出力、読者統計を同時に提供します。",
+    "f3Desc": "1つのMarkdownから9言語の静的ページと多言語の読者統計を同時に提供します。",
     "f4Title": "公開前にMarkdown構造を検証",
     "f4Desc": "コードブロック、相対リンク、HTMLタグを自動検査し、崩れのない訳文を公開します。",
     "workflowH2": "30秒でリポジトリに9言語READMEを導入",
@@ -215,11 +209,11 @@
     "title": "zdoc に広告を掲載",
     "subtitle": "9 言語の GitHub オープンソース開発者にリーチしながら、無料の README 自動同期の継続を支援できます。",
     "placementTitle": "掲載位置と透明性",
-    "placementDesc": "デスクトップ版 README ページの右サイドバーのみに掲載します。本文への挿入やポップアップは一切行わず、zdoc の広告であり対象リポジトリとは無関係であることを明記します。",
+    "placementDesc": "ワイド画面の左右サイドバー下部にのみ控えめに固定表示します。README 本文や本文直下への挿入、ポップアップは一切行わず、zdoc の広告であり対象リポジトリとは無関係であることを明記します。",
     "audienceTitle": "対象読者と言語",
     "audienceDesc": "9 言語で GitHub ドキュメントを読む開発者層。日本語・英語・中国語など、言語ごとの枠指定が可能です。",
     "formatTitle": "広告フォーマット",
-    "formatDesc": "静的な画像＋テキストカード（幅 272px・バナー高さ 120px・短いタイトルと 2 行の説明文）と外部リンク。",
+    "formatDesc": "ミニマルな静的画像＋テキストカード（幅約 212px・2:1 バナー・短いタイトルと 2 行の説明文）をワイド画面の左右下部に配置。UTM 付き外部リンクに対応します。",
     "contactLabel": "お問い合わせメール",
     "copyEmail": "メールアドレスをコピー",
     "copied": "コピーしました",

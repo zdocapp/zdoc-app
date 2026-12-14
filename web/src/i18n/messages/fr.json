@@ -17,12 +17,6 @@
     "Please enter a valid GitHub repository URL": "Veuillez entrer une URL valide de dépôt GitHub.",
     "Paste a github repo url": "Collez une URL de dépôt GitHub"
   },
-  "AiCtaDropdown": {
-    "prompt": "Veuillez analyser cette page : {url} afin que je puisse vous poser des questions à son sujet. Une fois l'analyse faite, posez-moi toutes les questions que vous avez. Ne publiez pas le contenu de la page dans votre réponse. Toutes mes questions ultérieures doivent faire référence au site que je vous ai fourni.",
-    "Ask in ChatGPT": "Demander dans ChatGPT",
-    "Copy page for LLMs": "Copier la page pour les LLMs",
-    "Download md file": "Télécharger le fichier MD"
-  },
   "TranslatedFilesList": {
     "Title": "Fichiers traduits",
     "Explore Files": "Explorer les fichiers"
@@ -149,7 +143,7 @@
     "heroH1": "READMEs GitHub en neuf langues",
     "heroLead": "Traduisez vos README publics sans ajouter de fichiers dans Git. Synchronisé chaque jour sur {count} dépôts, gratuitement.",
     "readerH2": "Lire les READMEs GitHub traduits dans une vue",
-    "readerLead": "Passez d’une langue à l’autre, vérifiez la synchronisation du dernier commit et copiez le Markdown propre pour vos outils IA.",
+    "readerLead": "Passez d’une langue à l’autre, vérifiez la synchronisation du dernier commit et profitez d’une lecture centrée et épurée.",
     "readerLink": "Voir GitHub Trending",
     "featuresH2Main": "Synchronisez vos README à chaque commit.",
     "featuresH2Muted": "Quatre mécanismes actifs chaque jour.",
@@ -158,7 +152,7 @@
     "f2Title": "Choisir les langues cibles",
     "f2Desc": "Exclut automatiquement la langue source et laisse les mainteneurs activer les langues voulues.",
     "f3Title": "Diffuser un README en neuf langues",
-    "f3Desc": "Une source Markdown publie neuf pages statiques, un export brut et des statistiques de lecture.",
+    "f3Desc": "Une source Markdown publie neuf pages statiques et des statistiques de lecture par langue.",
     "f4Title": "Valider le Markdown avant publication",
     "f4Desc": "Des contrôles vérifient les blocs de code, les liens relatifs et le HTML avant mise en ligne.",
     "workflowH2": "Ajoutez neuf langues au README en trente secondes",
@@ -215,11 +209,11 @@
     "title": "Annoncer sur zdoc",
     "subtitle": "Touchez les développeurs open source GitHub en 9 langues tout en aidant à garder la traduction des README gratuite.",
     "placementTitle": "Emplacement et transparence",
-    "placementDesc": "Uniquement dans la barre latérale droite sur ordinateur — jamais dans le contenu du README, sans popups. Clairement identifié comme publicité zdoc et sans lien avec le dépôt affiché.",
+    "placementDesc": "Affichage discret en bas des barres latérales (gauche/droite) sur grand écran — jamais dans le README ni juste en dessous, sans popups. Clairement identifié comme publicité zdoc et sans lien avec le dépôt affiché.",
     "audienceTitle": "Audience et langues",
     "audienceDesc": "Développeurs consultant des documentations GitHub en 9 langues. Emplacements ciblables par langue (français, anglais, chinois, japonais, etc.).",
     "formatTitle": "Format de l’annonce",
-    "formatDesc": "Carte statique image + texte (272 px de large, bannière 120 px, titre court et description sur deux lignes) avec lien externe.",
+    "formatDesc": "Carte statique minimaliste image + texte (~212 px de large, bannière 2:1, titre court et description sur deux lignes) ancrée en bas des barres latérales sur grand écran, avec lien externe.",
     "contactLabel": "E-mail de contact",
     "copyEmail": "Copier l’e-mail",
     "copied": "Copié",

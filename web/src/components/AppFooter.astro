@@ -23,6 +23,12 @@ const { locale } = Astro.props;
 
     <div class="text-text-secondary flex items-center gap-4">
       <a
+        class="hover:text-text-main transition-colors"
+        href={`/${locale}/advertise`}
+      >
+        {t(locale, "Sponsor.become")}
+      </a>
+      <a
         class="hover:text-text-main inline-flex items-center gap-1 transition-colors"
         href="https://github.com/zdocapp/zdoc-app"
         target="_blank"

@@ -169,6 +169,38 @@ html.dark ::selection {
   }
 }
 
+/* Repo reading page: strictly centered 896px sheet with symmetric optional wide-screen ad rails */
+.zdoc-repo-layout {
+  width: min(100% - 48px, 896px);
+  margin-inline: auto;
+}
+
+@media (max-width: 639px) {
+  .zdoc-repo-layout {
+    width: calc(100% - 32px);
+  }
+}
+
+.zdoc-repo-rail {
+  display: none;
+}
+
+@media (min-width: 1400px) {
+  .zdoc-repo-layout--with-rails {
+    width: min(100% - 48px, 1368px);
+    display: grid;
+    grid-template-columns: minmax(188px, 212px) minmax(0, 896px) minmax(188px, 212px);
+    column-gap: 24px;
+  }
+
+  .zdoc-repo-layout--with-rails .zdoc-repo-rail {
+    display: block;
+    align-self: end;
+    position: sticky;
+    bottom: 1.5rem;
+  }
+}
+
 /* Unified buttons & link primitives */
 @layer components {
   .btn {

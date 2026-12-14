@@ -556,7 +556,7 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
 
     const KIND_LABELS: Record<string, string> = {
       sponsor: "赞助商广告",
-      cta_empty: "空位招租卡",
+      cta_empty: "页脚/空位招商",
       cta_header: "顶部招租链",
     };
 
@@ -890,12 +890,12 @@ import { SUPPORTED_LOCALES } from "@/i18n/config";
       setText("[data-funnel-cta-imp]", fmtNum(af.cta_impressions));
       setText(
         "[data-funnel-cta-imp-sub]",
-        `空位卡 ${fmtNum(ctaByKind.cta_empty.impressions)} · 顶部链 ${fmtNum(ctaByKind.cta_header.impressions)}`,
+        `页脚/空位 ${fmtNum(ctaByKind.cta_empty.impressions)} · 顶部链 ${fmtNum(ctaByKind.cta_header.impressions)}`,
       );
       setText("[data-funnel-cta-click]", fmtNum(af.cta_clicks));
       setText(
         "[data-funnel-cta-click-sub]",
-        `CTR ${fmtPct(summary.sponsor_cta.ctr)}（空位 ${fmtNum(ctaByKind.cta_empty.clicks)} · 顶部 ${fmtNum(ctaByKind.cta_header.clicks)}）`,
+        `CTR ${fmtPct(summary.sponsor_cta.ctr)}（页脚/空位 ${fmtNum(ctaByKind.cta_empty.clicks)} · 顶部 ${fmtNum(ctaByKind.cta_header.clicks)}）`,
       );
       setText("[data-funnel-adv-view]", fmtNum(af.advertise_views));
       setText(

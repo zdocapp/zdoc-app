@@ -22,12 +22,6 @@
     "Please enter a valid GitHub repository URL": "Please enter a valid GitHub repository URL.",
     "Paste a github repo url": "Paste a github repo url"
   },
-  "AiCtaDropdown": {
-    "prompt": "Please research and analyze this page: {url} so I can ask you questions about it. Once you have read it, prompt me with any questions I have. Do not post content from the page in your response. Any of my follow up questions must reference the site I gave you.",
-    "Ask in ChatGPT": "Ask in ChatGPT",
-    "Copy page for LLMs": "Copy page for LLMs",
-    "Download md file": "Download md file"
-  },
   "TranslatedFilesList": {
     "Title": "Translated Files",
     "Explore Files": "Explore files"
@@ -157,7 +151,7 @@
     "heroH1": "GitHub docs synced in 9 languages",
     "heroLead": "Translate public repository READMEs without committing extra files to Git. Synced daily across {count} indexed repositories, free.",
     "readerH2": "Read translated GitHub READMEs in one view",
-    "readerLead": "Switch between nine locales, check freshness against the latest upstream commit, and copy clean Markdown for any AI tool.",
+    "readerLead": "Switch between nine locales, check freshness against the latest upstream commit, and read in a clean centered view.",
     "readerLink": "See GitHub Trending today",
     "featuresH2Main": "Sync README translations on every commit.",
     "featuresH2Muted": "Four mechanics that run daily.",
@@ -166,7 +160,7 @@
     "f2Title": "Select target README languages",
     "f2Desc": "Auto-excludes the source language and lets maintainers pick any of nine locales.",
     "f3Title": "Route one README to nine locales",
-    "f3Desc": "One Markdown source publishes nine static pages, raw exports, and reader stats.",
+    "f3Desc": "One Markdown source publishes nine static pages and per-language reader stats.",
     "f4Title": "Validate Markdown before release",
     "f4Desc": "Automated checks verify code blocks, relative links, and HTML tags before publishing.",
     "workflowH2": "Add nine README languages in thirty seconds",
@@ -223,11 +217,11 @@
     "title": "Advertise on zdoc",
     "subtitle": "Reach GitHub open-source developers across 9 languages while helping keep README translation free.",
     "placementTitle": "Placement & transparency",
-    "placementDesc": "Shown only in the desktop right sidebar of README pages — never inside README content, never popups. Clearly labeled as a zdoc ad and unrelated to the hosted repository.",
+    "placementDesc": "Shown unobtrusively at the bottom of wide-desktop side rails (left/right) — never inside or below README content, never popups. Clearly labeled as a zdoc ad and unrelated to the hosted repository.",
     "audienceTitle": "Audience & languages",
     "audienceDesc": "Developers reading GitHub documentation across 9 locales. Slots can be targeted by language (Chinese, English, Japanese, German, and more).",
     "formatTitle": "Ad format",
-    "formatDesc": "Static image-and-text card (272px wide, 120px banner, concise title, and two-line description) with clean external link tracking.",
+    "formatDesc": "Minimal static image-and-text sponsor card (~212px wide, 2:1 banner, concise title, and two-line description) anchored at the bottom of wide-desktop side rails, with clean external link tracking.",
     "contactLabel": "Contact email",
     "copyEmail": "Copy email",
     "copied": "Copied",

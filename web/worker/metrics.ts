@@ -15,7 +15,12 @@ const MAX_BODY_BYTES = 4096;
 const MAX_BATCH_EVENTS = 8;
 const MAX_RANGE_DAYS = 180;
 
-const VALID_SLOTS = new Set(["repo_sidebar"]);
+const VALID_SLOTS = new Set([
+  "repo_sidebar",
+  "repo_rail_left",
+  "repo_rail_right",
+  "repo_footer",
+]);
 const VALID_AD_KINDS = new Set(["sponsor", "cta_empty", "cta_header"]);
 const VALID_SLOT_ACTIONS = new Set(["eligible", "imp", "click"]);
 const VALID_FUNNEL_EVENTS = new Set([
@@ -1032,9 +1037,9 @@ export async function handleInternalMetricsRequest(
           geo_exclusion:
             "Country/IP geo dimensions are intentionally omitted because mainland China developer users commonly browse via VPNs; use locale + desktop viewport instead.",
           desktop_viewport:
-            "window.innerWidth >= 1024px (Tailwind lg breakpoint where the right-hand sponsor sidebar is visible). desktop_pv_share is computed only across days where desktop_pv > 0 to avoid historical zero dilution.",
+            "window.innerWidth >= 1024px (historical desktop traffic baseline; actual wide-desktop >=1400px rail ad inventory is measured via slot eligible_views). desktop_pv_share is computed only across days where desktop_pv > 0 to avoid historical zero dilution.",
           eligible_views:
-            "Desktop (>=1024px) page loads where a given ad or sponsor-CTA slot was actually mounted in DOM.",
+            "Page loads where a given ad or sponsor-CTA slot was mounted and visible in the current viewport.",
           impressions:
             "MRC viewable impressions: slot >= 50% visible in viewport for >= 1000ms while document is visible, deduplicated once per page load. Viewability = impressions / eligible_views.",
           unique_counts:

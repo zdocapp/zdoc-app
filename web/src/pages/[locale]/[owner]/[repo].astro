@@ -1,12 +1,12 @@
 ---
-import AdBanner from "@/components/AdBanner.astro";
-import AiCtaDropdown from "@/components/AiCtaDropdown.astro";
+import AdSlot from "@/components/AdSlot.astro";
 import AppHeader from "@/components/AppHeader.astro";
 import MarkdownViewer from "@/components/MarkdownViewer.astro";
 import UvStatsWidget from "@/components/UvStatsWidget.astro";
 import { formatDate, t } from "@/i18n";
 import { SUPPORTED_LOCALES, getLanguageLocalName, isSupportedLocale, type Locale } from "@/i18n/config";
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import { getAdsForRepo } from "@/lib/ads";
 import { getAllRepos, getRepoDescription, getRepoMarkdown, type RepoRecord } from "@/lib/content";
 import { renderMarkdown } from "@/lib/markdown/render";
 
@@ -142,7 +142,9 @@ const fallbackNotices: Record<string, string> = {};
 for (const lang of SUPPORTED_LOCALES) {
   fallbackNotices[lang] = t(lang, "FallbackNotice.message");
 }
-const rawUrl = `/raw/${locale}/${owner}/${repo}.md`;
+const repoSlug = `${owner}/${repo}`;
+const adSlots = getAdsForRepo({ locale, hasZdocLink: has_zdoc_link });
+const hasRailAds = adSlots.left.length > 0 || adSlots.right.length > 0;
 const footerTemplate = t(locale, "Footer.message");
 const [footerBeforeRepo, footerAfterRepo = ""] = footerTemplate.split("<repolink></repolink>");
 const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink></readmei18nlink>");
@@ -169,8 +171,30 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
     fallbackLocale={fallbackLocale}
   />
 
-  <main id="top" class="zdoc-app-wrap flex justify-between gap-8 pb-16 pt-6 md:py-10">
-    <section class="min-w-0 flex-1 max-w-[896px]">
+  <main
+    id="top"
+    class:list={[
+      "zdoc-repo-layout pb-16 pt-6 md:py-10",
+      hasRailAds && "zdoc-repo-layout--with-rails",
+    ]}
+  >
+    {
+      hasRailAds &&
+        (adSlots.left.length > 0 ? (
+          <aside class="zdoc-repo-rail" aria-label={t(locale, "Sponsor.label")}>
+            <AdSlot
+              locale={locale}
+              repoSlug={repoSlug}
+              slot="repo_rail_left"
+              ads={adSlots.left}
+            />
+          </aside>
+        ) : (
+          <div class="zdoc-repo-rail" aria-hidden="true" />
+        ))
+    }
+
+    <section class="min-w-0">
       <div class="zdoc-readme-sheet rounded-[6px] border px-4 sm:px-6 md:px-8">
         <!-- Language Switch Bar + Sync Metadata -->
         <div class="zdoc-readme-sheet__bar min-h-12 w-full border-b py-4">
@@ -539,11 +563,6 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
         </div>
       </div>
 
-      <!-- Mobile AI CTA -->
-      <div class="mt-4 flex justify-center px-4 lg:hidden">
-        <AiCtaDropdown locale={locale} owner={owner} repo={repo} rawUrl={rawUrl} />
-      </div>
-
       <!-- Footer -->
       <footer class="border-border-default mt-8 flex flex-col items-center gap-2.5 border-t pt-6 text-center text-sm">
         <UvStatsWidget locale={locale} owner={owner} repo={repo} />
@@ -580,27 +599,45 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
           </a>
           <span aria-hidden="true" class="opacity-40">·</span>
           <a
-            href={has_zdoc_link ? `/${locale}/add` : `/${locale}/add?repo=${encodeURIComponent(`${owner}/${repo}`)}`}
+            href={has_zdoc_link ? `/${locale}/add` : `/${locale}/add?repo=${encodeURIComponent(repoSlug)}`}
             class="hover:text-text-main transition-colors hover:underline"
           >
             {
               has_zdoc_link
                 ? t(locale, "AddRepo.footerCta")
-                : t(locale, "AddRepo.footerCtaCurrentRepo").replace("{repo}", `${owner}/${repo}`)
+                : t(locale, "AddRepo.footerCtaCurrentRepo").replace("{repo}", repoSlug)
             }
+          </a>
+          <span aria-hidden="true" class="opacity-40">·</span>
+          <a
+            href={`/${locale}/advertise`}
+            data-z-slot="repo_footer"
+            data-z-item="sponsor_cta_footer"
+            data-z-kind="cta_empty"
+            data-z-repo={repoSlug}
+            data-z-locale={locale}
+            class="hover:text-text-main transition-colors hover:underline"
+          >
+            {t(locale, "Sponsor.become")}
           </a>
         </p>
       </footer>
     </section>
 
-    <!-- Desktop Sidebar -->
-    <aside class="sticky top-24 hidden h-fit w-[272px] shrink-0 space-y-5 lg:block">
-      <AiCtaDropdown locale={locale} owner={owner} repo={repo} rawUrl={rawUrl} fullWidth={true} />
-      {
-        locale === "zh"
-          ? has_zdoc_link && <AdBanner locale={locale} repoSlug={`${owner}/${repo}`} showActiveSponsor={true} />
-          : <AdBanner locale={locale} repoSlug={`${owner}/${repo}`} showActiveSponsor={false} />
-      }
-    </aside>
+    {
+      hasRailAds &&
+        (adSlots.right.length > 0 ? (
+          <aside class="zdoc-repo-rail" aria-label={t(locale, "Sponsor.label")}>
+            <AdSlot
+              locale={locale}
+              repoSlug={repoSlug}
+              slot="repo_rail_right"
+              ads={adSlots.right}
+            />
+          </aside>
+        ) : (
+          <div class="zdoc-repo-rail" aria-hidden="true" />
+        ))
+    }
   </main>
 </BaseLayout>

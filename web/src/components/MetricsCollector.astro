@@ -157,7 +157,6 @@
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-z-slot]"));
     if (elements.length === 0) return;
 
-    const isDesktop = window.innerWidth >= 1024;
     const seenImpressions = new Set<HTMLElement>();
     const activeTimers = new Map<HTMLElement, number>();
     const currentlyIntersecting = new Set<HTMLElement>();
@@ -227,7 +226,8 @@
       const meta = readMeta(el);
       if (!meta) continue;
 
-      if (isDesktop) {
+      const rect = el.getBoundingClientRect();
+      if (rect.width > 0 && rect.height > 0) {
         emitQueued({ t: "slot", a: "eligible", ...meta });
       }
 

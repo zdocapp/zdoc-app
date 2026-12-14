@@ -22,12 +22,6 @@
     "Please enter a valid GitHub repository URL": "请输入有效的 GitHub 仓库链接。",
     "Paste a github repo url": "粘贴一个 GitHub 仓库链接"
   },
-  "AiCtaDropdown": {
-    "prompt": "请研究并分析此页面：{url}，这样我可以就其内容向你提问。阅读完后，请向我提出我可能有的问题。不要在回答中粘贴页面内容。后续问题必须引用我提供的链接。",
-    "Ask in ChatGPT": "在 ChatGPT 提问",
-    "Copy page for LLMs": "为大语言模型复制页面",
-    "Download md file": "下载 Markdown 文件"
-  },
   "TranslatedFilesList": {
     "Title": "已翻译文档",
     "Explore Files": "浏览文件"
@@ -156,7 +150,7 @@
     "heroH1": "9 语种 GitHub README 自动同步",
     "heroLead": "无需往 Git 仓库塞入多语言文件，免费将公开仓库 README 翻译为 9 种语言并每日增量同步，已收录 {count} 个仓库。",
     "readerH2": "在一个视图中阅读多语言 GitHub README",
-    "readerLead": "在 9 种语言之间随时切换，核对上游最新提交状态，并一键复制纯净 Markdown 给任意 AI 工具。",
+    "readerLead": "在 9 种语言之间随时切换，核对上游最新提交状态，享受专注清爽的居中阅读体验。",
     "readerLink": "查看今日 GitHub 热门趋势",
     "featuresH2Main": "跟随每次上游提交自动同步译文。",
     "featuresH2Muted": "四项每日自动运转的核心机制。",
@@ -165,7 +159,7 @@
     "f2Title": "自由勾选目标语言",
     "f2Desc": "自动识别并排除原文语种，维护者可按需勾选任意目标语言。",
     "f3Title": "单份原文发布九语种页面",
-    "f3Desc": "一份 Markdown 原文同步产出 9 语种静态页面、原始文件导出与读者统计。",
+    "f3Desc": "一份 Markdown 原文同步产出 9 语种静态页面与多语言读者统计。",
     "f4Title": "发布前严格校验格式",
     "f4Desc": "自动门禁核查代码块、相对路径链接与 HTML 结构，0 报错方才发布。",
     "workflowH2": "30 秒为仓库接入 9 语种 README",
@@ -222,11 +216,11 @@
     "title": "在 zdoc 投放广告",
     "subtitle": "触达 9 语种 GitHub 开源开发者，同时支持开源项目免费同步多语言 README。",
     "placementTitle": "展示位置与透明原则",
-    "placementDesc": "仅在桌面端译文页右侧栏克制展示，绝不侵入 README 正文、不做弹窗；明确标注为 zdoc 广告且与当前开源仓库项目无关。",
+    "placementDesc": "仅在译文页宽屏左右两侧栏底部克制展示，绝不侵入 README 正文或正文下方、不做弹窗；明确标注为 zdoc 广告且与当前开源仓库项目无关。",
     "audienceTitle": "覆盖受众与语种",
     "audienceDesc": "阅读 GitHub 开源文档的开发者群体，支持按语种定向投放（简体中文、English、日本語、Deutsch 等 9 种语言）。",
     "formatTitle": "广告形态",
-    "formatDesc": "静态图文卡片（宽 272px，120px 横图 + 简短标题与两行简介），支持自带 UTM 追踪链接。",
+    "formatDesc": "极简静态图文卡片（宽约 212px，2:1 横图 + 简短标题与两行简介），固定于宽屏左右侧栏底部，支持自带 UTM 追踪链接。",
     "contactLabel": "联系邮箱",
     "copyEmail": "复制邮箱",
     "copied": "已复制",
