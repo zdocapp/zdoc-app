@@ -3,7 +3,7 @@
   "owner": "simular-ai",
   "repo": "Agent-S",
   "default_branch": "main",
-  "stargazers_count": 13169,
+  "stargazers_count": 13178,
   "topics": [
     "agent-computer-interface",
     "ai-agents",
@@ -24,8 +24,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-    "committed_at": "2026-12-12T19:31:51Z"
+    "sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+    "committed_at": "2026-12-13T23:17:55Z"
   },
   "descriptions": {
     "de": "Agent S: hochmoderne Open-Source-Agenten für die Computer-Nutzung",
@@ -40,36 +40,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     },
     "es": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     },
     "fr": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     },
     "ja": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     },
     "ko": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     },
     "pt": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     },
     "ru": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     },
     "zh": {
-      "source_sha": "76c0924833566554eceaaf3a7cf87ed5880529de",
-      "translated_at": "2026-12-13T00:02:32.121Z"
+      "source_sha": "6f5048c78877a21b84db257b14ceac9df2c172b5",
+      "translated_at": "2026-12-14T12:42:48Z"
     }
   }
 }
