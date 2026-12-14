@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "owner": "horizon-rust",
+  "repo": "horizon",
+  "default_branch": "main",
+  "stargazers_count": 12280,
+  "topics": [
+    "game-engine",
+    "gamedev",
+    "linux",
+    "minecraft",
+    "minecraft-java",
+    "reimplementation",
+    "rust",
+    "voxel",
+    "vulkan",
+    "wgpu"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "54b9be4fb15c25cf19dfa7eb88bb84805728c40a",
+    "committed_at": "2026-12-12T02:01:49Z"
+  },
+  "descriptions": {
+    "de": "Minecraft 26.3, neu geschrieben in Rust.",
+    "en": "Minecraft 26.3 rewritten in Rust.",
+    "es": "Minecraft 26.3 reescrito en Rust.",
+    "fr": "Minecraft 26.3 réécrit en Rust.",
+    "ja": "Rust で書き直された Minecraft 26.3。",
+    "ko": "Rust로 재작성된 Minecraft 26.3.",
+    "pt": "Minecraft 26.3 reescrito em Rust.",
+    "ru": "Minecraft 26.3, переписанный на Rust.",
+    "zh": "使用 Rust 重写的 Minecraft 26.3。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "54b9be4fb15c25cf19dfa7eb88bb84805728c40a",
+      "translated_at": "2026-12-14T12:30:45.630Z"
+    }
+  }
+}
