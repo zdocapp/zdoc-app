@@ -49,6 +49,7 @@ function parseMarkdownStructure(md) {
   let fenceChar = "";
   let fenceLen = 0;
   const proseLines = [];
+  const nonFenceLines = [];
   const blocks = [];
   let currentBlock = null;
 
@@ -68,12 +69,14 @@ function parseMarkdownStructure(md) {
           nonEmptyCount: 0,
         };
         blocks.push(currentBlock);
+        nonFenceLines.push("");
         continue;
       } else if (marker[0] === fenceChar && marker.length >= fenceLen && rest === "") {
         inFence = false;
         fenceChar = "";
         fenceLen = 0;
         currentBlock = null;
+        nonFenceLines.push("");
         continue;
       }
     }
@@ -81,17 +84,264 @@ function parseMarkdownStructure(md) {
     if (inFence) {
       currentBlock.lines.push(line);
       if (line.trim()) currentBlock.nonEmptyCount++;
+      nonFenceLines.push("");
     } else {
       proseLines.push(line);
+      nonFenceLines.push(line);
     }
   }
 
   return {
     prose: proseLines.join("\n"),
+    nonFenceLines,
     blocks,
     blockCount: blocks.length,
     unclosed: inFence,
   };
+}
+
+function stripHtmlCommentsPreserveLines(text) {
+  return text.replace(/<!--[\s\S]*?-->/g, (m) => m.replace(/[^\n]/g, ""));
+}
+
+function getBlockquoteDepth(line) {
+  const m = line.match(/^(\s*(?:>\s*)+)/);
+  if (!m) return 0;
+  return (m[1].match(/>/g) || []).length;
+}
+
+function stripBlockquotePrefix(line) {
+  return line.replace(/^\s*(?:>\s?)+/, "");
+}
+
+function findUnmatchedBackticks(nonFenceLines) {
+  const lines = stripHtmlCommentsPreserveLines(nonFenceLines.join("\n")).split("\n");
+  const blocks = [];
+  let curLines = [];
+  let curBqDepth = -1;
+
+  const flush = () => {
+    if (curLines.length > 0) {
+      blocks.push(curLines);
+      curLines = [];
+      curBqDepth = -1;
+    }
+  };
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const lineNum = i + 1;
+    if (!raw.trim()) {
+      flush();
+      continue;
+    }
+
+    const bqDepth = getBlockquoteDepth(raw);
+    const body = stripBlockquotePrefix(raw);
+    const isStandaloneBlock =
+      /^\s{0,3}#{1,6}\s/.test(body) ||
+      /^\s{0,3}(?:---+|\*\*\*+|___+)\s*$/.test(body) ||
+      /^\s*\|.*\|\s*$/.test(body);
+
+    if (isStandaloneBlock) {
+      flush();
+      blocks.push([{ text: body, lineNum }]);
+      continue;
+    }
+
+    const isListStart = /^\s*(?:[-*+]|\d+\.)\s+/.test(body);
+    if (isListStart || (curLines.length > 0 && bqDepth !== curBqDepth)) {
+      flush();
+    }
+
+    curBqDepth = bqDepth;
+    curLines.push({ text: body, lineNum });
+  }
+  flush();
+
+  const unmatched = [];
+  for (const blk of blocks) {
+    let text = "";
+    const charLine = [];
+    for (let idx = 0; idx < blk.length; idx++) {
+      if (idx > 0) {
+        text += "\n";
+        charLine.push(blk[idx].lineNum);
+      }
+      const part = blk[idx].text;
+      text += part;
+      for (let c = 0; c < part.length; c++) charLine.push(blk[idx].lineNum);
+    }
+
+    let i = 0;
+    while (i < text.length) {
+      if (text[i] === "\\" && i + 1 < text.length) {
+        i += 2;
+        continue;
+      }
+      if (text[i] !== "`") {
+        i++;
+        continue;
+      }
+      let j = i;
+      while (j < text.length && text[j] === "`") j++;
+      const runLen = j - i;
+      let k = j;
+      let matched = false;
+      while (k < text.length) {
+        if (text[k] === "`") {
+          let m = k;
+          while (m < text.length && text[m] === "`") m++;
+          if (m - k === runLen) {
+            matched = true;
+            i = m;
+            break;
+          }
+          k = m;
+        } else {
+          k++;
+        }
+      }
+      if (!matched) {
+        const snippet = text
+          .slice(Math.max(0, i - 20), Math.min(text.length, j + 25))
+          .replace(/\s+/g, " ")
+          .trim();
+        unmatched.push({ line: charLine[i] || blk[0].lineNum, snippet });
+        i = j;
+      }
+    }
+  }
+
+  return unmatched;
+}
+
+function findCjkHardWraps(nonFenceLines, lang) {
+  if (lang !== "zh" && lang !== "ja") return [];
+  const lines = stripHtmlCommentsPreserveLines(nonFenceLines.join("\n")).split("\n");
+  const cjkEnd =
+    lang === "zh"
+      ? /[\u4e00-\u9fff，。、；：！？）》】」』]$/
+      : /[\u3040-\u30ff\u4e00-\u9fff、。「」『』（）！？]$/;
+  const cjkStart =
+    lang === "zh"
+      ? /^(?:[\u4e00-\u9fff（《【「『`]|\[)/
+      : /^(?:[\u3040-\u30ff\u4e00-\u9fff（「『`]|\[)/;
+
+  const hits = [];
+  let htmlDepth = 0;
+  const openContainerRe = /<(?:table|pre|svg|style|script)\b[^>]*>/gi;
+  const closeContainerRe = /<\/(?:table|pre|svg|style|script)>/gi;
+
+  for (let i = 0; i < lines.length - 1; i++) {
+    const a = lines[i];
+    const b = lines[i + 1];
+
+    const opens = (a.match(openContainerRe) || []).length;
+    const closes = (a.match(closeContainerRe) || []).length;
+    htmlDepth = Math.max(0, htmlDepth + opens - closes);
+    if (htmlDepth > 0) continue;
+
+    if (!a.trim() || !b.trim()) continue;
+    // Preserve explicit Markdown hard line breaks (2+ trailing spaces, trailing backslash, or <br>)
+    if (/(?: {2,}|\\)$/.test(a) || /<br\s*\/?>\s*$/i.test(a)) continue;
+    if (getBlockquoteDepth(a) !== getBlockquoteDepth(b)) continue;
+
+    const aText = stripBlockquotePrefix(a);
+    const bText = stripBlockquotePrefix(b);
+    if (/^\s*(?:#|\||<|\[[^\]]+\]:)/.test(aText) || /<\/?[a-z][^>]*>\s*$/i.test(aText)) continue;
+    if (/^\s*(?:#|\||[-*+]\s|\d+\.\s|<|\[!\[|!\[|\[[^\]]+\]:|(?:---+|\*\*\*+|___+)\s*$)/.test(bText)) continue;
+
+    if (cjkEnd.test(aText.trimEnd()) && cjkStart.test(bText.trimStart())) {
+      hits.push(i + 1);
+    }
+  }
+  return hits;
+}
+
+const BADGE_IMAGE_RE =
+  /(?:img\.shields\.io|badgen\.net|badge\.fury\.io|codecov\.io|coveralls\.io|komarev\.com|visitor-badge|hits\.seeyoufarm|api\.producthunt\.com|\/badge\.svg(?:[?#]|$)|\/badges?\/)/i;
+
+function hasTargetScriptForLang(text, lang) {
+  if (lang === "zh") return /[\u4e00-\u9fff]/.test(text);
+  if (lang === "ja") return /[\u3040-\u30ff\u4e00-\u9fff]/.test(text);
+  if (lang === "ko") return /[\uac00-\ud7af]/.test(text);
+  if (lang === "ru") return /[\u0400-\u04ff]/.test(text);
+  return false;
+}
+
+function findUntranslatedLongAltAndSummary(nonFenceLines, srcClean, lang, srcLang) {
+  if (srcLang !== "en" || lang === "en" || !srcClean) return { alts: [], summaries: [] };
+  const clean = stripHtmlCommentsPreserveLines(nonFenceLines.join("\n"));
+  const srcNormalized = srcClean.replace(/\s+/g, " ");
+  const isNonLatin = ["zh", "ja", "ko", "ru"].includes(lang);
+  const minAltWords = isNonLatin ? 8 : 10;
+  const alts = [];
+  const summaries = [];
+
+  for (const m of clean.matchAll(/<img\b([^>]*)>/gi)) {
+    const attrs = m[1];
+    const srcM = attrs.match(/\bsrc=(?:"([^"]*)"|'([^']*)')/i);
+    const imgSrc = srcM?.[1] || srcM?.[2] || "";
+    if (BADGE_IMAGE_RE.test(imgSrc)) continue;
+    const altM = attrs.match(/\balt=(?:"([^"]*)"|'([^']*)')/i);
+    const alt = (altM?.[1] || altM?.[2] || "").replace(/\s+/g, " ").trim();
+    if (!alt) continue;
+    const words = alt.match(/[A-Za-z]{2,}/g) || [];
+    if (words.length >= minAltWords && !hasTargetScriptForLang(alt, lang) && srcNormalized.includes(alt)) {
+      alts.push(alt);
+    }
+  }
+
+  for (const m of clean.matchAll(/!\[([^\]\n]{20,})\]\(([^)\s]+)/g)) {
+    const alt = m[1].replace(/\s+/g, " ").trim();
+    const imgSrc = m[2];
+    if (BADGE_IMAGE_RE.test(imgSrc)) continue;
+    const words = alt.match(/[A-Za-z]{2,}/g) || [];
+    if (words.length >= minAltWords && !hasTargetScriptForLang(alt, lang) && srcNormalized.includes(alt)) {
+      alts.push(alt);
+    }
+  }
+
+  for (const m of clean.matchAll(/<summary\b[^>]*>([\s\S]*?)<\/summary>/gi)) {
+    const inner = m[1].replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const words = inner.match(/[A-Za-z]{2,}/g) || [];
+    if (words.length >= 10 && !hasTargetScriptForLang(inner, lang) && srcNormalized.includes(inner)) {
+      summaries.push(inner);
+    }
+  }
+
+  return { alts, summaries };
+}
+
+function validateDescriptionsQuality(tag, descriptions) {
+  const errors = [];
+  const warnings = [];
+  if (!descriptions || typeof descriptions !== "object") return { errors, warnings };
+
+  const scriptChecks = {
+    zh: { re: /[\u4e00-\u9fff]/, name: "Chinese characters" },
+    ja: { re: /[\u3040-\u30ff\u4e00-\u9fff]/, name: "Japanese kana/kanji" },
+    ko: { re: /[\uac00-\ud7af]/, name: "Korean Hangul" },
+    ru: { re: /[\u0400-\u04ff]/, name: "Cyrillic characters" },
+  };
+
+  for (const [lang, raw] of Object.entries(descriptions)) {
+    if (typeof raw !== "string") continue;
+    const v = raw.trim();
+    if (!v) continue;
+
+    if ((lang === "zh" || lang === "ja") && v.includes("。") && /\.$/.test(v) && !/\.\.\.$/.test(v)) {
+      warnings.push(`${tag}[${lang}]: descriptions.${lang} mixes full-width "。" with trailing ASCII "."`);
+    }
+
+    const check = scriptChecks[lang];
+    if (check && v.length >= 20 && !check.re.test(v)) {
+      errors.push(`${tag}[${lang}]: descriptions.${lang} lacks ${check.name} (possible wrong language or untranslated)`);
+    }
+  }
+
+  return { errors, warnings };
 }
 
 function isCodeIdentifier(tok) {
@@ -343,7 +593,11 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
     if (!sourceMd.trim()) errors.push(`${tag}: source/README.md is empty`);
   }
 
-  const sourceStructure = sourceMd ? parseMarkdownStructure(sourceMd) : { prose: "", blocks: [], blockCount: 0, unclosed: false };
+  const sourceStructure = sourceMd
+    ? parseMarkdownStructure(sourceMd)
+    : { prose: "", nonFenceLines: [], blocks: [], blockCount: 0, unclosed: false };
+  const sourceCleanText = sourceMd ? stripHtmlCommentsPreserveLines(sourceStructure.nonFenceLines.join("\n")) : "";
+  const sourceUnmatchedBackticks = sourceMd ? findUnmatchedBackticks(sourceStructure.nonFenceLines) : [];
   const sourceCallouts = sourceMd ? countCallouts(sourceMd) : {};
   const sourceUrls = sourceMd ? extractUrls(sourceMd) : new Set();
   const sourceInlineIds = sourceMd ? extractInlineCodeIdentifiers(sourceStructure.prose) : new Set();
@@ -372,6 +626,9 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
         warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
       }
     }
+    const descQuality = validateDescriptionsQuality(tag, meta.descriptions);
+    errors.push(...descQuality.errors);
+    warnings.push(...descQuality.warnings);
   }
 
   // Check translations metadata vs filesystem
@@ -584,6 +841,46 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
           parts.push(`extra(${extraRels.length}): ${sample}${extraRels.length > 3 ? " ..." : ""}`);
         }
         warnings.push(`${tag}[${lang}]: relative path mismatch (${parts.join("; ")})`);
+      }
+
+      // Unmatched inline backtick check (CommonMark block-level code span parity)
+      const transUnmatchedBackticks = findUnmatchedBackticks(structure.nonFenceLines);
+      if (transUnmatchedBackticks.length > sourceUnmatchedBackticks.length) {
+        const first = transUnmatchedBackticks[0];
+        errors.push(
+          `${tag}[${lang}]: unmatched inline backtick detected (source=${sourceUnmatchedBackticks.length}, translated=${transUnmatchedBackticks.length}, first at L${first.line}: "${first.snippet}")`
+        );
+      }
+
+      // Untranslated long image alt / long <summary> text check
+      const { alts: untranslatedAlts, summaries: untranslatedSummaries } = findUntranslatedLongAltAndSummary(
+        structure.nonFenceLines,
+        sourceCleanText,
+        lang,
+        src.lang
+      );
+      if (untranslatedAlts.length > 0) {
+        const sample = untranslatedAlts[0].slice(0, 70);
+        warnings.push(
+          `${tag}[${lang}]: untranslated long image alt (${untranslatedAlts.length}): "${sample}${untranslatedAlts[0].length > 70 ? "..." : ""}"`
+        );
+      }
+      if (untranslatedSummaries.length > 0) {
+        const sample = untranslatedSummaries[0].slice(0, 70);
+        warnings.push(
+          `${tag}[${lang}]: untranslated long <summary> (${untranslatedSummaries.length}): "${sample}${untranslatedSummaries[0].length > 70 ? "..." : ""}"`
+        );
+      }
+    }
+
+    // CJK soft line-break check (zh/ja prose paragraphs should not keep 80-col hard wraps)
+    if (lang === "zh" || lang === "ja") {
+      const wrapLines = findCjkHardWraps(structure.nonFenceLines, lang);
+      if (wrapLines.length > 0) {
+        const sampleLines = wrapLines.slice(0, 5).map((n) => `L${n}`).join(", ");
+        warnings.push(
+          `${tag}[${lang}]: ${lang} prose contains ${wrapLines.length} hard-wrapped line break(s) (${sampleLines}${wrapLines.length > 5 ? " ..." : ""})`
+        );
       }
     }
   }

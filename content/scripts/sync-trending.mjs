@@ -337,9 +337,24 @@ export function validateTrendingData(data) {
       return `Non-contiguous rank for ${item.owner}/${item.repo}: expected ${i + 1}, got ${item.rank}`;
     }
     if (item.description && item.description.trim().length > 0) {
+      const scriptChecks = {
+        zh: { re: /[\u4e00-\u9fff]/, name: "Chinese characters" },
+        ja: { re: /[\u3040-\u30ff\u4e00-\u9fff]/, name: "Japanese kana/kanji" },
+        ko: { re: /[\uac00-\ud7af]/, name: "Korean Hangul" },
+        ru: { re: /[\u0400-\u04ff]/, name: "Cyrillic characters" },
+      };
       for (const lang of SUPPORTED_LANGS) {
-        if (typeof item.descriptions?.[lang] !== "string" || !item.descriptions[lang].trim()) {
+        const raw = item.descriptions?.[lang];
+        if (typeof raw !== "string" || !raw.trim()) {
           return `Missing descriptions.${lang} for ${item.owner}/${item.repo}`;
+        }
+        const v = raw.trim();
+        if ((lang === "zh" || lang === "ja") && v.includes("。") && /\.$/.test(v) && !/\.\.\.$/.test(v)) {
+          return `Mixed punctuation in descriptions.${lang} for ${item.owner}/${item.repo} (full-width "。" with trailing ".")`;
+        }
+        const check = scriptChecks[lang];
+        if (check && v.length >= 20 && !check.re.test(v)) {
+          return `descriptions.${lang} for ${item.owner}/${item.repo} lacks ${check.name}`;
         }
       }
     }
