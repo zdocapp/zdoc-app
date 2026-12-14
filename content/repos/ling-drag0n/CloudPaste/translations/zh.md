@@ -320,8 +320,7 @@ Published cloudpaste-spa (X.XX sec)
 
 4️⃣ **记录后端 URL**
 
-部署成功后，记下你的后端 Worker URL：
-`https://cloudpaste-backend.your-account.workers.dev`
+部署成功后，记下你的后端 Worker URL：`https://cloudpaste-backend.your-account.workers.dev`
 
 **<span style="color:red">⚠️ 重要：请记住你的后端域名，前端部署时需要使用！</span>**
 
@@ -536,8 +535,7 @@ cd CloudPaste/backend
 
    记下输出中的 URL，这就是你的后端 API 地址。
 
-7. 初始化数据库（自动）
-   访问你的 Worker URL 触发初始化：
+7. 初始化数据库（自动）访问你的 Worker URL 触发初始化：
 
    ```
    https://cloudpaste-backend.your-username.workers.dev
@@ -556,8 +554,7 @@ cd CloudPaste/backend
    npm install
    ```
 
-2. 配置环境变量
-   创建或修改 `.env.production` 文件：
+2. 配置环境变量创建或修改 `.env.production` 文件：
 
    ```
    VITE_BACKEND_URL=https://cloudpaste-backend.your-username.workers.dev
@@ -623,8 +620,7 @@ cd CloudPaste/backend
 
 ###### 第 1 步：
 
-注册链接：[Claw Cloud](https://ap-northeast-1.run.claw.cloud/signin)（无 #AFF）
-无需信用卡，只要你的 GitHub 注册时间超过 180 天，每月即可获赠 $5 额度。
+注册链接：[Claw Cloud](https://ap-northeast-1.run.claw.cloud/signin)（无 #AFF）无需信用卡，只要你的 GitHub 注册时间超过 180 天，每月即可获赠 $5 额度。
 
 ###### 第 2 步：
 

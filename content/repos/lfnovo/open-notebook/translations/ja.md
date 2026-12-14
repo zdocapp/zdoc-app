@@ -134,8 +134,7 @@ docker compose up -d
 
 これで完了です！ノートブックを作成し、ソースを追加してチャットを始めましょう。詳しい手順：[プロバイダーの接続](docs/4-AI-PROVIDERS/index.md#connect-a-provider)。
 
-> **API キーが必要な場合**：以下から取得できます。
-> [OpenAI](https://platform.openai.com/api-keys) · [Anthropic](https://console.anthropic.com/settings/keys) · [Google](https://aistudio.google.com/app/apikey) · [Groq](https://console.groq.com/keys)
+> **API キーが必要な場合**：以下から取得できます。[OpenAI](https://platform.openai.com/api-keys) · [Anthropic](https://console.anthropic.com/settings/keys) · [Google](https://aistudio.google.com/app/apikey) · [Groq](https://console.groq.com/keys)
 >
 > Anthropic と Groq には Embedding モデルがないため、対応プロバイダーと組み合わせて使用してください（[対応表](#provider-support-matrix)を参照）。
 

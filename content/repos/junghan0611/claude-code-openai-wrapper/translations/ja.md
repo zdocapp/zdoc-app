@@ -196,12 +196,10 @@ poetry run python test_endpoints.py
    ```
 
 3. **認証**: 以下のいずれかの方法を選択してください：
-   - **オプション A**: 環境変数を設定（推奨）
-     ```bash
+   - **オプション A**: 環境変数を設定（推奨）```bash
      export ANTHROPIC_API_KEY=your-api-key
      ```
-   - **オプション B**: CLI 経由で認証
-     ```bash
+   - **オプション B**: CLI 経由で認証 ```bash
      claude auth login
      ```
    - **オプション C**: AWS Bedrock または Google Vertex AI を使用（設定セクションを参照）

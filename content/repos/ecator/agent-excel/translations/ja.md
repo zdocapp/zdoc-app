@@ -46,8 +46,7 @@ AgentExcel は、ライブのスプレッドシート上で人間と AI がシ�
 
 ## インストール
 
-[use-agent-excel.zip](https://github.com/ecator/agent-excel/releases/latest) をダウンロードし、エージェントの skills フォルダ（例：`.agents/skills`）に展開してください。
-インストール後、エージェントに次のような質問ができます：
+[use-agent-excel.zip](https://github.com/ecator/agent-excel/releases/latest) をダウンロードし、エージェントの skills フォルダ（例：`.agents/skills`）に展開してください。インストール後、エージェントに次のような質問ができます：
 ```
 What workbooks are currently open?
 ```

@@ -42,8 +42,7 @@ Steer の中核は、連携して動作する一連の Kyverno `ClusterPolicy` �
 
 - 稼働中の Kubernetes クラスター
 - `kubectl` および `helm` がインストール・設定済みであること
-- クラスターに Kyverno がインストールされており、cleanup controller が有効であること（`cleanup.kyverno.io/ttl` に基づいて Namespace や履歴 ConfigMap を削除するため）。
-  クラスターにまだ Kyverno がない場合は、Steer のデプロイ時に `values.yaml` で Kyverno 依存関係を有効にできます（下記の例を参照）。
+- クラスターに Kyverno がインストールされており、cleanup controller が有効であること（`cleanup.kyverno.io/ttl` に基づいて Namespace や履歴 ConfigMap を削除するため）。クラスターにまだ Kyverno がない場合は、Steer のデプロイ時に `values.yaml` で Kyverno 依存関係を有効にできます（下記の例を参照）。
 
 ### インストール
 
@@ -91,15 +90,13 @@ Steer の中核は、連携して動作する一連の Kyverno `ClusterPolicy` �
 
 3.  **動作を確認する**
 
-    - **Namespace TTL**：`my-helm-test` Namespace を確認すると、`cleanup.kyverno.io/ttl: 2h` ラベルが自動的に追加されていることがわかります。
-      ```bash
+    - **Namespace TTL**：`my-helm-test` Namespace を確認すると、`cleanup.kyverno.io/ttl: 2h` ラベルが自動的に追加されていることがわかります。```bash
       kubectl get namespace my-helm-test --show-labels
       ```
 
 - **テスト完了**：`helm test` がすべて終了しテストフックリソースが削除された後、再度その Namespace を確認すると、`cleanup.kyverno.io/ttl` ラベルがより短い値（デフォルト `10m`、設定可能）に更新されています。
 
-    - **履歴記録**：Namespace が削除された後、Steer がインストールされている Namespace（または `values.yaml` で指定した履歴用 Namespace）を確認すると、`my-helm-test` という名前の ConfigMap が作成されています。
-      ```bash
+    - **履歴記録**：Namespace が削除された後、Steer がインストールされている Namespace（または `values.yaml` で指定した履歴用 Namespace）を確認すると、`my-helm-test` という名前の ConfigMap が作成されています。```bash
       # 假设 steer 安装在 "steer" 命名空间
       kubectl get configmap my-helm-test -n steer -o yaml
       ```

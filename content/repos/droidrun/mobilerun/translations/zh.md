@@ -181,8 +181,7 @@ CLI 同样接收该设备 ID：`mobilerun device input tap 100 200 DEVICE_ID`。
 | 停止云端 Android 并保留数据 | `mobilerun device cloud stop DEVICE_ID` |
 | 删除手机及其全部数据 | `mobilerun device cloud terminate DEVICE_ID` |
 
-更多详情见[云设备指南](https://docs.mobilerun.ai/cloud-devices)。
-终止云手机后，仅当代理是专门为本示例创建且不再使用时，才执行释放：`mobilerun proxy release PROXY_ID`。切勿释放复用的代理。
+更多详情见[云设备指南](https://docs.mobilerun.ai/cloud-devices)。终止云手机后，仅当代理是专门为本示例创建且不再使用时，才执行释放：`mobilerun proxy release PROXY_ID`。切勿释放复用的代理。
 
 ## 核心功能
 

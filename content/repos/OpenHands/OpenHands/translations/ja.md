@@ -121,8 +121,7 @@ docker run -it --rm \
 </details>
 
 > [!NOTE]
-> エントリポイントは、Agent Server が `/alive` チェックに約 30 秒間応答しない場合に終了コード 1 でコンテナを停止します。これにより、すべてのリクエストに 502 を返し続ける状態を防ぎ、クラッシュやハングを明確に検知できます。
-> 自動復旧には再起動ポリシーが必要です。`--rm` の代わりに `--restart unless-stopped` を使用するか、Docker Compose で `restart: unless-stopped` を指定してください。
+> エントリポイントは、Agent Server が `/alive` チェックに約 30 秒間応答しない場合に終了コード 1 でコンテナを停止します。これにより、すべてのリクエストに 502 を返し続ける状態を防ぎ、クラッシュやハングを明確に検知できます。自動復旧には再起動ポリシーが必要です。`--rm` の代わりに `--restart unless-stopped` を使用するか、Docker Compose で `restart: unless-stopped` を指定してください。
 
 エージェントは `PROJECTS_PATH` 配下のすべてのプロジェクトにアクセスできます。
 

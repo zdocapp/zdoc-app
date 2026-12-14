@@ -20,8 +20,7 @@
   <a href="https://www.readme-i18n.com/lihowfun/O-ALL-WANT?lang=es">Español</a>
 </div>
 
-> すべて手に入るのに、なぜ選ぶ必要があるのでしょう？
-> 子どもは選びます。ビルダーはスタック全体を望みます。
+> すべて手に入るのに、なぜ選ぶ必要があるのでしょう？子どもは選びます。ビルダーはスタック全体を望みます。
 
 <p align="center">
   <img src="docs/assets/oboi_meme.png" width="400" alt="ハーネス工学：全部欲しい">
@@ -29,16 +28,12 @@
 
 > **v2.0.1 は V2 ラインの最初のリリースです。2.0.0 はリリースされていません。** [アップグレードガイド](docs/UPGRADING.md) · [CLI リファレンス](docs/CLI_Reference.md) · [実行計画](docs/plans/v2.0.1-release-path.md)
 
-**OAW v2 には EGM**、プロジェクト証拠、任意の wiki、改善ゲートが含まれます。
-デフォルトのレシピでは、ピン留めされた 7 つの EGM スキルに加えて `oaw-add`、`oaw-codemap`、`oaw-evidence`、`oaw-review` が公開されます。
-ユーザーは独自のレシピを選択できます。EGM は上流の仕様どおり明示的に呼び出されます。ワークフローを同梱しても、品質やトークン優位性が証明されるわけではありません。
-[Codex の結果と制約](docs/validation/egm-oaw-codex-2026-10-30.md) ·
+**OAW v2 には EGM**、プロジェクト証拠、任意の wiki、改善ゲートが含まれます。デフォルトのレシピでは、ピン留めされた 7 つの EGM スキルに加えて `oaw-add`、`oaw-codemap`、`oaw-evidence`、`oaw-review` が公開されます。ユーザーは独自のレシピを選択できます。EGM は上流の仕様どおり明示的に呼び出されます。ワークフローを同梱しても、品質やトークン優位性が証明されるわけではありません。[Codex の結果と制約](docs/validation/egm-oaw-codex-2026-10-30.md) ·
 [Codex/Claude 共通受け入れプロトコル](docs/SHARED_ACCEPTANCE_PROTOCOL.md)。
 
 M1（セッション終了時の保存）、M2（空リコール時のホストガイダンス）、R2（1 回の深いコードレビューラウンド）は実装されましたが、唯一の FIXCHECK チェックで事前登録された回帰しきい値を満たさず、差し戻されました。M3（権限のみの保留メモリ）、R1（明示的なクロスファミリーコマンドを伴うネイティブな同ファミリー Codex レビュー）、#18 リテラルパス監査修正が出荷されます。
 
-FIXCHECK は凍結された H1 診断タスク、O アーム、タスクごとに 1 つのカウント対象回答を使用します。24 行すべてがカウントされ、凍結された計算機は `fail` を報告します。2 つの小変更トークン上限（`codex/t01`、`claude/t12`）と、両セルのメモリしきい値です。タスクごとに 1 回答では、これらの失敗も逆方向で測定された差も、実行ごとのばらつきから分離できません。これは有効性の判定ではなく、回帰ゲートです。
-[結果記録](https://github.com/lihowfun/O-ALL-WANT/blob/e05c4d5a9238fe3ef4529552a27ce9095ead6a3b/records/v2.0.1-experiments/FIXCHECK/RESULT.md) ·
+FIXCHECK は凍結された H1 診断タスク、O アーム、タスクごとに 1 つのカウント対象回答を使用します。24 行すべてがカウントされ、凍結された計算機は `fail` を報告します。2 つの小変更トークン上限（`codex/t01`、`claude/t12`）と、両セルのメモリしきい値です。タスクごとに 1 回答では、これらの失敗も逆方向で測定された差も、実行ごとのばらつきから分離できません。これは有効性の判定ではなく、回帰ゲートです。[結果記録](https://github.com/lihowfun/O-ALL-WANT/blob/e05c4d5a9238fe3ef4529552a27ce9095ead6a3b/records/v2.0.1-experiments/FIXCHECK/RESULT.md) ·
 [処置と検証](docs/validation/v2.0.1-final.md)。
 
 ## 20 秒ピッチ
@@ -262,10 +257,7 @@ python3 scripts/harness_check.py
 python3 scripts/sync_examples.py --write
 ```
 
-OAW がハーネスまたはスキルを測定する 4 つの方法と、それらが共有するルールは、
-[測定ルール](docs/EVAL_PROTOCOL.md)（繁体中国語）を開きます。
-ソースチェックアウトから、[評価台帳](docs/EVAL_LEDGER.md) は
-計画カバレッジ、失敗試行コスト、欠落した研究オーバーヘッドを報告し、既存のペア比較器への任意のブリッジを備えます。モデルを実行せず、インストール済みの起動ルールも追加しません：
+OAW がハーネスまたはスキルを測定する 4 つの方法と、それらが共有するルールは、[測定ルール](docs/EVAL_PROTOCOL.md)（繁体中国語）を開きます。ソースチェックアウトから、[評価台帳](docs/EVAL_LEDGER.md) は計画カバレッジ、失敗試行コスト、欠落した研究オーバーヘッドを報告し、既存のペア比較器への任意のブリッジを備えます。モデルを実行せず、インストール済みの起動ルールも追加しません：
 
 ```bash
 python3 scripts/eval_ledger.py report bundle.json --format markdown
@@ -279,10 +271,7 @@ python3 scripts/eval_ledger.py report bundle.json --format markdown
 
 正確なバージョンと使用状況：[v2.0.1 ソース台帳](docs/releases/2.0.1-sources.md)。
 EGM **0.1.0** は [`f0ba151b252c9abf1318d9fe857a43265d06de89`](https://github.com/google/elephant-goldfish-model/tree/f0ba151b252c9abf1318d9fe857a43265d06de89) にあり、
-V2 に同梱され、レシピが EGM スキルを選択したときに `.oaw/integrations/egm/` へインストールされます。上流ランタイムファイルは
-正確なバイト、Apache-2.0 ライセンス、個別ハッシュを保持します。ネイティブエントリポイント
-アダプタはソース台帳に別途文書化されています。
-[レビューと置換の決定](docs/reviews/2026-10-29-pr4-egm.md) を参照。
+V2 に同梱され、レシピが EGM スキルを選択したときに `.oaw/integrations/egm/` へインストールされます。上流ランタイムファイルは正確なバイト、Apache-2.0 ライセンス、個別ハッシュを保持します。ネイティブエントリポイントアダプタはソース台帳に別途文書化されています。[レビューと置換の決定](docs/reviews/2026-10-29-pr4-egm.md) を参照。
 
 ピン留めソースと同梱された EGM ガイド：[入門](vendor/egm/docs/getting_started.md)、[Codex](vendor/egm/docs/codex.md)、[Claude](vendor/egm/docs/claude.md)、[サポート環境](vendor/egm/docs/harnesses.md)。インストール済みプロジェクトはこれらを `.oaw/integrations/egm/docs/` の下に保持し、そのディレクトリから上流ガイドリンクを解決します。
 

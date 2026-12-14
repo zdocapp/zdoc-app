@@ -65,8 +65,7 @@ echo 'ROUTER_ADMIN_PASSWORD=replace-with-a-strong-password' >> .env.local
 make full-setup
 ```
 
-该命令会启动路由器和 Postgres、创建一个路由密钥，并提示是否配置 Claude Code。路由器监听在 <http://localhost:8080> ，仪表盘地址为 <http://localhost:8080/ui/> 。路由密钥（`rk_...`）会在配置过程中打印出来，用于客户端身份验证。你的模型提供商密钥是独立的，保存在
-`.env.local` 中。未设置管理员密码时，推理功能仍可正常工作，但仪表盘管理功能将被禁用。
+该命令会启动路由器和 Postgres、创建一个路由密钥，并提示是否配置 Claude Code。路由器监听在 <http://localhost:8080> ，仪表盘地址为 <http://localhost:8080/ui/> 。路由密钥（`rk_...`）会在配置过程中打印出来，用于客户端身份验证。你的模型提供商密钥是独立的，保存在 `.env.local` 中。未设置管理员密码时，推理功能仍可正常工作，但仪表盘管理功能将被禁用。
 
 > [!NOTE]
 > `make full-setup` 会根据根目录的 `docker-compose.yml` 启动本地开发栈，使用桩分类器（stub classifier）和固定凭据。它仅适用于在本地试用路由器，切勿用于生产部署。如需在自有主机上部署生产环境，请参阅 [自托管生产指南](docs/SELF_HOSTED.md)。

@@ -46,8 +46,7 @@ AgentExcel 基于人机在实时电子表格上无缝、实时协作的原则构
 
 ## 安装
 
-请下载 [use-agent-excel.zip](https://github.com/ecator/agent-excel/releases/latest) 并解压到你的 Agent 技能目录中（例如 `.agents/skills`）。
-安装完成后，你可以向 Agent 提出如下问题：
+请下载 [use-agent-excel.zip](https://github.com/ecator/agent-excel/releases/latest) 并解压到你的 Agent 技能目录中（例如 `.agents/skills`）。安装完成后，你可以向 Agent 提出如下问题：
 ```
 What workbooks are currently open?
 ```

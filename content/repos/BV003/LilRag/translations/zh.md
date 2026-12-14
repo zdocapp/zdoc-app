@@ -89,8 +89,7 @@ git clone https://github.com/BV003/LilRag.git
 cd LilRag
 ```
 
-创建并激活虚拟环境。
-推荐使用 `conda` 管理依赖。
+创建并激活虚拟环境。推荐使用 `conda` 管理依赖。
 
 ```
 conda create -n lilrag python=3.10 -y
@@ -147,9 +146,7 @@ python scripts/run_qa.py --query "什么是 RAG？"
 ```
 
 ### 🧪 演示
-我进行了一个简单的实验。
-我在 `data/raw/rag-mini-bioasq` 下放置了一个 `test.json` 文件，其中包含 30 条专业医学知识条目。
-其中一条数据示例如下：
+我进行了一个简单的实验。我在 `data/raw/rag-mini-bioasq` 下放置了一个 `test.json` 文件，其中包含 30 条专业医学知识条目。其中一条数据示例如下：
 ```
 {
          "body": "Is Hirschsprung disease a mendelian or a multifactorial disorder?", 

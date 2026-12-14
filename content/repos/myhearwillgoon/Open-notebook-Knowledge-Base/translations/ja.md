@@ -107,8 +107,7 @@ AI が支配する現代において、思考する力 🧠 と新しい知識�
 curl -o docker-compose.yml https://raw.githubusercontent.com/myhearwillgoon/Open-notebook-Knowledge-Base/main/docker-compose.yml
 ```
 
-**方法 B：** 手動でファイルを作成する
-以下の内容を `docker-compose.yml` という新しいファイルにコピーしてください：
+**方法 B：** 手動でファイルを作成する以下の内容を `docker-compose.yml` という新しいファイルにコピーしてください：
 
 ```yaml
 services:

@@ -287,11 +287,8 @@ npm rm -g context-mode
 <details><summary><b>我们如何测试安装流程</b></summary>
 
 每个 Agent 都会获得 Hook、MCP 服务器与插件技能，上方各折叠块的最后一行说明了具体接入方式。
-Hook 通过以下三种方式之一接入 Agent：内置于插件包（Claude Code、Gemini CLI、Qwen Code）、通过 Hook 文件（Codex、Copilot CLI、Kiro、VS Code、ZCode），或作为 Agent 内部插件（OpenCode、Pi、OMP）。各 Agent 的实际运行机制见 [Agents 指南](https://contextmode.ai/docs/engine/agents?utm_source=github&utm_medium=readme&utm_content=install-agents)。
-我们使用真实二进制文件对各 Agent 进行了插件 Hook 实测：Claude Code、Codex、Gemini CLI、Qwen Code、Pi、OpenCode、Copilot CLI 和 ZCode。每次测试均在 2.0.0-next.15 上使用干净的临时主目录与本地测试模型运行。OMP 18.20.0 按照 ADR-0026 以同样方式验证，CI 也会在 Linux、macOS 和 Windows 上安装真实的 OMP。
-对于 VS Code 与 Kiro，检查覆盖 Hook 配置验证：VS Code 使用文档定义的载荷运行 Hook 命令，kiro-cli 2.35.2 加载全部 6 个 Hook 条目。
-CI 会在 Linux、macOS 和 Windows 上基于打包产物对全部 11 款 Agent 运行 setup、doctor、Hook 触发与 MCP 握手测试。测试记录见 [HOOKS-FIRE.md](docs/architecture/release/HOOKS-FIRE.md)。
-为何每个 Agent 使用各自的原生安装命令，原因见 [ADR-0023](docs/architecture/adr/ADR-0023-native-install.md)。
+Hook 通过以下三种方式之一接入 Agent：内置于插件包（Claude Code、Gemini CLI、Qwen Code）、通过 Hook 文件（Codex、Copilot CLI、Kiro、VS Code、ZCode），或作为 Agent 内部插件（OpenCode、Pi、OMP）。各 Agent 的实际运行机制见 [Agents 指南](https://contextmode.ai/docs/engine/agents?utm_source=github&utm_medium=readme&utm_content=install-agents)。我们使用真实二进制文件对各 Agent 进行了插件 Hook 实测：Claude Code、Codex、Gemini CLI、Qwen Code、Pi、OpenCode、Copilot CLI 和 ZCode。每次测试均在 2.0.0-next.15 上使用干净的临时主目录与本地测试模型运行。OMP 18.20.0 按照 ADR-0026 以同样方式验证，CI 也会在 Linux、macOS 和 Windows 上安装真实的 OMP。对于 VS Code 与 Kiro，检查覆盖 Hook 配置验证：VS Code 使用文档定义的载荷运行 Hook 命令，kiro-cli 2.35.2 加载全部 6 个 Hook 条目。
+CI 会在 Linux、macOS 和 Windows 上基于打包产物对全部 11 款 Agent 运行 setup、doctor、Hook 触发与 MCP 握手测试。测试记录见 [HOOKS-FIRE.md](docs/architecture/release/HOOKS-FIRE.md)。为何每个 Agent 使用各自的原生安装命令，原因见 [ADR-0023](docs/architecture/adr/ADR-0023-native-install.md)。
 
 </details>
 
@@ -299,8 +296,7 @@ CI 会在 Linux、macOS 和 Windows 上基于打包产物对全部 11 款 Agent 
 
 ## 快速体验
 
-安装完成后，将以下任意一条提示词粘贴到你的 Agent 中。每条提示词均在 Claude Code 2.1.312 中实测运行一次，且回答与源数据一致（[实测证据与复现步骤](bench/evidence/try-it-2026-11-02/README.md)）。[基准测试](#benchmarks)中的核心指标采用 5 次运行的中位数。其他 Agent 使用相同的工具完成同样工作：`ctx_execute`、`ctx_index` 与 `ctx_search`。
-执行提示词后，运行统计技能即可亲自查看报告（[查看节省效果](#see-the-saving)）。
+安装完成后，将以下任意一条提示词粘贴到你的 Agent 中。每条提示词均在 Claude Code 2.1.312 中实测运行一次，且回答与源数据一致（[实测证据与复现步骤](bench/evidence/try-it-2026-11-02/README.md)）。[基准测试](#benchmarks)中的核心指标采用 5 次运行的中位数。其他 Agent 使用相同的工具完成同样工作：`ctx_execute`、`ctx_index` 与 `ctx_search`。执行提示词后，运行统计技能即可亲自查看报告（[查看节省效果](#see-the-saving)）。
 ```text
 On https://react.dev/reference/react/useEffect, show me the example that connects to a chat server and cleans up, and list the rules for the dependency array.
 ```
@@ -379,11 +375,9 @@ This session · 1 call · <1m active
 | [读取 60 KB 源码文件](bench/f-hook-redirect/README.md#f-read-big-source) | Read，由 Hook 重定向至 `ctx_execute` | 61,576 B | 374 B | 99.4% |
 | [完整调试会话：8 次输出，3 次搜索](bench/g-overhead/README.md#g-session-total) | 全部 Hook 与工具 | 281,261 B | 3,266 B | 98.8% |
 
-数据来源：[bench/results/2026-11-01-darwin-arm64.json](bench/results/2026-11-01-darwin-arm64.json)（每行对应一条用例）；各输入数据的来源见 [SOURCE.md](bench/fixtures/data/SOURCE.md)。
-点击任意任务即可打开对应用例：包含执行命令、带 sha256 校验的输入文件以及复现命令，方便你在本机运行同一用例。
+数据来源：[bench/results/2026-11-01-darwin-arm64.json](bench/results/2026-11-01-darwin-arm64.json)（每行对应一条用例）；各输入数据的来源见 [SOURCE.md](bench/fixtures/data/SOURCE.md)。点击任意任务即可打开对应用例：包含执行命令、带 sha256 校验的输入文件以及复现命令，方便你在本机运行同一用例。
 
-Agent 只接收其查询所需的内容，完整输出保留在本地索引中，可通过 `ctx_search` 随时读回。
-包含命令的用例运行在[沙箱](https://contextmode.ai/docs/engine/sandbox?utm_source=github&utm_medium=readme&utm_content=usecases)中；随后 Agent 通过[搜索](https://contextmode.ai/docs/engine/search?utm_source=github&utm_medium=readme&utm_content=usecases)检索其余内容。
+Agent 只接收其查询所需的内容，完整输出保留在本地索引中，可通过 `ctx_search` 随时读回。包含命令的用例运行在[沙箱](https://contextmode.ai/docs/engine/sandbox?utm_source=github&utm_medium=readme&utm_content=usecases)中；随后 Agent 通过[搜索](https://contextmode.ai/docs/engine/search?utm_source=github&utm_medium=readme&utm_content=usecases)检索其余内容。
 Context7 用例原始输出为 6,917 B，低于核心指标统计规则的 10 KB 门槛，因此未计入顶部汇总数据。
 
 接下来在[基准测试](#benchmarks)中查看这些字节数的统计方式。
@@ -395,8 +389,7 @@ Context7 用例原始输出为 6,917 B，低于核心指标统计规则的 10 KB
   <img src="docs/assets/readme/fig-saving-light.png" alt="柱状图：原始输出不少于 10 KB 的各类用例节省字节中位数。Sandbox 99.5%，Batch 93.1%，Externalize 98.3%，Hook redirect 99.8%，Session total 98.8%。下方表格另列出 Retrieval 为 77.2%。">
 </picture>
 
-本 README 所有核心指标遵循统一统计规则：仅统计原始输出达到或超过 10 KB 的用例，每条用例取 5 次运行的中位数，以 `ctx_bytes` 对比 `raw_bytes` 计算；分类指标为其下各用例的中位数；1 KB = 1,024 B。
-汇总下方六大类共 36 条符合条件的用例：插件将中位数 99.4% 的输出字节隔离在上下文之外。基准测试版本为 2.0.0-next.23（commit 16a4bcc5 及记录在结果文件中的本地改动），环境为 macOS arm64，日期 2026-11-01。
+本 README 所有核心指标遵循统一统计规则：仅统计原始输出达到或超过 10 KB 的用例，每条用例取 5 次运行的中位数，以 `ctx_bytes` 对比 `raw_bytes` 计算；分类指标为其下各用例的中位数；1 KB = 1,024 B。汇总下方六大类共 36 条符合条件的用例：插件将中位数 99.4% 的输出字节隔离在上下文之外。基准测试版本为 2.0.0-next.23（commit 16a4bcc5 及记录在结果文件中的本地改动），环境为 macOS arm64，日期 2026-11-01。
 
 | 分类 | 执行内容 | 用例数 | 节省比例中位数 |
 |---|---|---:|---:|
@@ -407,9 +400,7 @@ Context7 用例原始输出为 6,917 B，低于核心指标统计规则的 10 KB
 | f. Hook redirect | 将大型 Read、curl 或 WebFetch 重定向至沙箱 | 7 | 99.8% |
 | g. Session total | 一次完整的脚本化会话 | 1 | 98.8% |
 
-搜索返回（b 类）本身需携带匹配文本，因此节省比例为 77.2%。e 类（长会话）见[更长会话](#longer-sessions)。完整结果文件列出了包括小体积用例在内的全部条目：[2026-11-01-darwin-arm64.md](bench/results/2026-11-01-darwin-arm64.md)。
-运行 `cd bench && node run.mjs` 即可复现：只需原生 Node，支持离线运行；各场景及参数详见 [bench/README.md](bench/README.md)。
-测试方法、数据文件与复现步骤见[基准测试指南](https://contextmode.ai/docs/engine/benchmarks?utm_source=github&utm_medium=readme&utm_content=benchmarks)。
+搜索返回（b 类）本身需携带匹配文本，因此节省比例为 77.2%。e 类（长会话）见[更长会话](#longer-sessions)。完整结果文件列出了包括小体积用例在内的全部条目：[2026-11-01-darwin-arm64.md](bench/results/2026-11-01-darwin-arm64.md)。运行 `cd bench && node run.mjs` 即可复现：只需原生 Node，支持离线运行；各场景及参数详见 [bench/README.md](bench/README.md)。测试方法、数据文件与复现步骤见[基准测试指南](https://contextmode.ai/docs/engine/benchmarks?utm_source=github&utm_medium=readme&utm_content=benchmarks)。
 
 ### 更长会话
 
@@ -422,9 +413,7 @@ Context7 用例原始输出为 6,917 B，低于核心指标统计规则的 10 KB
 
 Context Mode 会把每次大型工具调用的完整输出保存在本机的 `context.db` 中，只给 Agent 返回精简答复。触发压缩时，一份不超过 2,048 B 的快照会保存会话状态。压缩完成后，Agent 调用 `ctx_resume` 读回该快照，并通过 `ctx_search` 按关键词找回此前的任意输出。
 
-在基准测试中，一次包含 40 次工具输出与 1 次压缩的脚本化会话产生了 442,893 B 的会话记录，而帮 Agent 恢复现场的 `ctx_resume` 状态块仅占 2,019 B（基准文件中的 `e-long-session` 用例，[打开用例](bench/e-continuity/README.md#e-long-session)）。
-在同一基准测试中，一份 666,796 B 的大日志仅向上下文写入 3,380 B，完整日志保留在索引中供 `ctx_search` 检索（`d-synth-1m` 用例，[打开用例](bench/d-externalize/README.md#d-synth-1m)）。
-关于快照如何筛选保留内容，参阅[长会话指南](https://contextmode.ai/docs/engine/long-sessions?utm_source=github&utm_medium=readme&utm_content=longer-sessions)与 [ADR-0009](docs/architecture/adr/0009-compaction-and-memory.md)。
+在基准测试中，一次包含 40 次工具输出与 1 次压缩的脚本化会话产生了 442,893 B 的会话记录，而帮 Agent 恢复现场的 `ctx_resume` 状态块仅占 2,019 B（基准文件中的 `e-long-session` 用例，[打开用例](bench/e-continuity/README.md#e-long-session)）。在同一基准测试中，一份 666,796 B 的大日志仅向上下文写入 3,380 B，完整日志保留在索引中供 `ctx_search` 检索（`d-synth-1m` 用例，[打开用例](bench/d-externalize/README.md#d-synth-1m)）。关于快照如何筛选保留内容，参阅[长会话指南](https://contextmode.ai/docs/engine/long-sessions?utm_source=github&utm_medium=readme&utm_content=longer-sessions)与 [ADR-0009](docs/architecture/adr/0009-compaction-and-memory.md)。
 
 ### 速度
 
@@ -599,16 +588,12 @@ Agent 内置命令：`/ctx-stats` 显示 `ctx_stats` 结果，`/ctx-doctor` 运�
 - Doctor 与调试报告在打印前会按结构自动脱敏敏感凭据。
 
 `ctx_execute` 中的代码以你的本机用户身份在宿主机上运行，可访问你的文件、网络与环境变量（除预加载变量外），因此请保持开启 Agent 自身的权限确认提示。这里的“沙箱”指输出被隔离在沙箱内、不进入上下文。
-Agent 的 Bash 拒绝与询问规则同样适用于 `ctx_execute` 和 `ctx_batch`：不仅覆盖每条 Shell 命令，也覆盖写在其他语言代码或行内解释器代码（如 `python -c`，例如 `os.system('git push')`）中的命令。这些规则针对 Agent 发送的代码文本进行匹配。代码在运行时通过字符串拼接或解码动态构造的命令不在文本匹配范围内，且最终由操作系统决定代码可以打开哪些文件。
-当某个 Claude Code 配置文件解析失败时，其余文件的规则仍会生效，且 `ctx_doctor` 会指出该故障文件。
-关于插件存储的内容、位置与删除方式，见[隐私说明](https://contextmode.ai/docs/engine/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。
+Agent 的 Bash 拒绝与询问规则同样适用于 `ctx_execute` 和 `ctx_batch`：不仅覆盖每条 Shell 命令，也覆盖写在其他语言代码或行内解释器代码（如 `python -c`，例如 `os.system('git push')`）中的命令。这些规则针对 Agent 发送的代码文本进行匹配。代码在运行时通过字符串拼接或解码动态构造的命令不在文本匹配范围内，且最终由操作系统决定代码可以打开哪些文件。当某个 Claude Code 配置文件解析失败时，其余文件的规则仍会生效，且 `ctx_doctor` 会指出该故障文件。关于插件存储的内容、位置与删除方式，见[隐私说明](https://contextmode.ai/docs/engine/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。
 
 ## Context Mode Gateway
 
-插件专注于本机的工具输出隔离，本身即功能完整。Context Mode Gateway 是独立的托管服务，拥有单独的账号与订阅，作用于你所有 Agent 的每一次请求。其全部 11 项功能包括：Context Saving、Recall、Memory、Skills、Search、Session resume、Active Context、Instructions、Protect、Prompt caching、Live and Analytics。
-当你需要对每次请求节省开销、跨会话与跨 Agent 共享记忆或生成团队成本报表时，可接入 Gateway；对于单机单项目，插件本身已能胜任。两者可协同工作：[Gateway 指南](https://contextmode.ai/docs/engine/gateway?utm_source=github&utm_medium=readme&utm_content=gateway)。
-Gateway 的 Recall、Search 与 Session resume 运行在 Gateway 服务端，跨会话与跨 Agent 生效；插件的 `ctx_search` 与 `ctx_resume` 则读取单个项目的本地 `context.db`。
-开启 Gateway 后，你的请求会经由其服务器转发；插件自身的数据仍保留在你的本机。
+插件专注于本机的工具输出隔离，本身即功能完整。Context Mode Gateway 是独立的托管服务，拥有单独的账号与订阅，作用于你所有 Agent 的每一次请求。其全部 11 项功能包括：Context Saving、Recall、Memory、Skills、Search、Session resume、Active Context、Instructions、Protect、Prompt caching、Live and Analytics。当你需要对每次请求节省开销、跨会话与跨 Agent 共享记忆或生成团队成本报表时，可接入 Gateway；对于单机单项目，插件本身已能胜任。两者可协同工作：[Gateway 指南](https://contextmode.ai/docs/engine/gateway?utm_source=github&utm_medium=readme&utm_content=gateway)。
+Gateway 的 Recall、Search 与 Session resume 运行在 Gateway 服务端，跨会话与跨 Agent 生效；插件的 `ctx_search` 与 `ctx_resume` 则读取单个项目的本地 `context.db`。开启 Gateway 后，你的请求会经由其服务器转发；插件自身的数据仍保留在你的本机。
 
 | 产品 | 运行位置 | 作用范围 | 计费方式 |
 |---|---|---|---|
@@ -621,8 +606,7 @@ Gateway 的 Recall、Search 与 Session resume 运行在 Gateway 服务端，跨
 npx @context-mode/cli
 ```
 
-`npx @context-mode/cli` 会登录你的 Gateway 账号（使用独立订阅），并为每个 Agent 写入一项配置变更。
-支持的应用：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 和 Pi。Gateway CLI 要求 Node 20.12 或更高版本（见其 npm `engines` 字段）。
+`npx @context-mode/cli` 会登录你的 Gateway 账号（使用独立订阅），并为每个 Agent 写入一项配置变更。支持的应用：Claude Code、Claude Desktop、Codex、Codex Desktop、T3 Code、OpenCode 和 Pi。Gateway CLI 要求 Node 20.12 或更高版本（见其 npm `engines` 字段）。
 
 <a href="docs/assets/readme/gateway/live.mp4"><img src="docs/assets/readme/gateway/live.webp" width="100%" alt="会话运行中的 Gateway Live 界面：展示本次会话节省金额、每次请求隔离的字节数、保留与发送的历史记录，以及每条请求的成本与节省明细流"></a>
 
@@ -679,13 +663,11 @@ Search 可从历史会话中检索出准确答案。
 - Claude Code 长会话，200K 窗口（2026-10-03/04）：单会话平均成本从 $4.8627 降至 $3.0353（费用降低 37.6%，3 组对照平均）。[ab.json](https://contextmode.ai/benchmarks/recall/200k-r2/ab.json?utm_source=github&utm_medium=readme&utm_content=bench)
 - 每次测试前均已固定评测规则：[contextmode.ai/docs/benchmarks](https://contextmode.ai/docs/benchmarks?utm_source=github&utm_medium=readme&utm_content=bench)。
 
-Gateway 路由至 Anthropic 与 OpenAI，请求在发往模型前会经过其服务器。它为 Recall 与 Search 保留可检索的会话记录，并在读回归档输出时对凭据与电子邮箱地址进行脱敏。隐私政策见 [contextmode.ai/privacy](https://contextmode.ai/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。
-启用 Protect 时，请同时保持开启 Agent 自身的沙箱。
+Gateway 路由至 Anthropic 与 OpenAI，请求在发往模型前会经过其服务器。它为 Recall 与 Search 保留可检索的会话记录，并在读回归档输出时对凭据与电子邮箱地址进行脱敏。隐私政策见 [contextmode.ai/privacy](https://contextmode.ai/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。启用 Protect 时，请同时保持开启 Agent 自身的沙箱。
 
 ## 许可证
 
-采用 Elastic License 2.0（ELv2，见 `LICENSE` 文件），属于源码可用许可证。你可以免费使用、复制、修改和分享代码，并可在工作中使用。
-该许可证仅向许可方保留三项权利：
+采用 Elastic License 2.0（ELv2，见 `LICENSE` 文件），属于源码可用许可证。你可以免费使用、复制、修改和分享代码，并可在工作中使用。该许可证仅向许可方保留三项权利：
 
 1. 将本软件作为托管或代管服务向他人提供，使其获得本软件的大部分功能。
 2. 移动、修改、关闭或绕过许可证密钥功能，或移除、隐藏许可证密钥所保护的内容。

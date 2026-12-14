@@ -113,8 +113,7 @@ pip install -r requirements.txt
 ```
 
 ### 所需 API
-您还需要 FMP API 来获取金融数据。我们的全部代码均基于其免费层级实现。
-如需访问 LLM，请通过**登录流程连接您的 OpenAI 账户**（见下文），而非提供 `OPENAI_API_KEY` 密钥。
+您还需要 FMP API 来获取金融数据。我们的全部代码均基于其免费层级实现。如需访问 LLM，请通过**登录流程连接您的 OpenAI 账户**（见下文），而非提供 `OPENAI_API_KEY` 密钥。
 ```powershell
 set FMP_API_KEY=YOUR_FMP_API_KEY
 ```

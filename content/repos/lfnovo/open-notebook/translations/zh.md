@@ -134,8 +134,7 @@ docker compose up -d
 
 大功告成！现在可以创建笔记本、添加资料并开始对话。完整步骤请参阅：[连接提供商](docs/4-AI-PROVIDERS/index.md#connect-a-provider)。
 
-> **需要获取 API Key？** 可前往以下平台申请：
-> [OpenAI](https://platform.openai.com/api-keys) · [Anthropic](https://console.anthropic.com/settings/keys) · [Google](https://aistudio.google.com/app/apikey) · [Groq](https://console.groq.com/keys)
+> **需要获取 API Key？** 可前往以下平台申请：[OpenAI](https://platform.openai.com/api-keys) · [Anthropic](https://console.anthropic.com/settings/keys) · [Google](https://aistudio.google.com/app/apikey) · [Groq](https://console.groq.com/keys)
 >
 > Anthropic 与 Groq 不提供 Embedding 模型，请搭配支持 Embedding 的提供商使用（参见[支持矩阵](#provider-support-matrix)）。
 

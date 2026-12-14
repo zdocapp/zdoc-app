@@ -149,8 +149,7 @@ enabled = true
 - `password`：Excel 文件的密码（如有）。
 
 ### `excel_clear`
-清除指定工作表中单元格或单元格区域的值。
-如果 `startColumn` 或 `startRow` 为 `null`，则清除整个工作表。
+清除指定工作表中单元格或单元格区域的值。如果 `startColumn` 或 `startRow` 为 `null`，则清除整个工作表。
 #### 参数
 - `fullName*`：Excel 文件的完整路径。
 - `sheetName*`：Excel 文件的工作表名称。

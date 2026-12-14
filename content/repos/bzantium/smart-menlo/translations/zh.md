@@ -68,8 +68,7 @@
 
 ### 安装方法
 
-1. 克隆本仓库：
-    ```sh
+1. 克隆本仓库：```sh
     git clone https://github.com/bzantium/smart-menlo.git
     ```
 2. 打开 Chrome 并访问 `chrome://extensions/`。

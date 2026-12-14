@@ -34,12 +34,10 @@ curl -o- https://raw.githubusercontent.com/MrLYC/cmdr/master/install.sh | bash -
 ### 手动安装
 1. 从 [GitHub](https://github.com/mrlyc/cmdr/releases/latest) 下载最新发布版本；
 2. 确保下载的可执行文件具有执行权限；
-3. 运行以下命令安装二进制文件：
-    ```shell
+3. 运行以下命令安装二进制文件：```shell
     /path/to/cmdr init
     ```
-4. 重启终端 Shell 并运行以下命令验证安装：
-    ```shell
+4. 重启终端 Shell 并运行以下命令验证安装：```shell
     cmdr version
     ```
 

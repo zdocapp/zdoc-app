@@ -73,13 +73,7 @@ npm run dev:stop
 
 1. [Cloudflare ダッシュボード](https://dash.cloudflare.com/)（または `npx wrangler d1 create masthead-news`）で D1 データベースを作成します。
 2. スキーマを適用します：[`scripts/schema.d1.sql`](scripts/schema.d1.sql)（検索用 FTS5 とアーカイブ一覧用 `articles.year` を含む）。
-   FTS 未導入の既存 DB では [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) も実行してください
-   （DDL/トリガーのみ — その後 `npm run migrate` が小さなバッチで `articles_fts` をバックフィルします。大規模コーパスに対する単一の `INSERT…SELECT` は D1 の CPU 時間制限に達します）。
-   `articles.year` がない既存 DB では [`scripts/migrate-articles-year.sql`](scripts/migrate-articles-year.sql) を実行してください
-   （DDL/インデックスのみ — アーカイブは `published_at` フォールバックで動作し、upsert 時に `year` が設定されます。
-   段階的バックフィル：`npm run backfill:year` — 大規模コーパスへの単一 `UPDATE` は D1 の CPU/過負荷制限に達します）。
-   `month` / `ym` / `reading_minutes` / `search_meta` が必要な既存 DB：[`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql) を実行してください
-   （DDL のみ — その後 `npm run migrate` が upsert 時に値を埋めます。FTS トリガーが `search_meta` を追記するよう [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) も再適用してください）。
+   FTS 未導入の既存 DB では [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) も実行してください（DDL/トリガーのみ — その後 `npm run migrate` が小さなバッチで `articles_fts` をバックフィルします。大規模コーパスに対する単一の `INSERT…SELECT` は D1 の CPU 時間制限に達します）。`articles.year` がない既存 DB では [`scripts/migrate-articles-year.sql`](scripts/migrate-articles-year.sql) を実行してください（DDL/インデックスのみ — アーカイブは `published_at` フォールバックで動作し、upsert 時に `year` が設定されます。段階的バックフィル：`npm run backfill:year` — 大規模コーパスへの単一 `UPDATE` は D1 の CPU/過負荷制限に達します）。`month` / `ym` / `reading_minutes` / `search_meta` が必要な既存 DB：[`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql) を実行してください（DDL のみ — その後 `npm run migrate` が upsert 時に値を埋めます。FTS トリガーが `search_meta` を追記するよう [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) も再適用してください）。
 
 ```sh
 npx wrangler d1 execute <DATABASE_NAME> --remote --file=./scripts/schema.d1.sql

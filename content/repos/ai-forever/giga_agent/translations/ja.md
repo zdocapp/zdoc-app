@@ -15,8 +15,7 @@
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/ai-forever/giga_agent/tree/main)
 
-例えば、コードを介した大容量ファイルの処理（数万行を含む Excel ファイル）、[ミームの作成](docs/examples/memes/chat.pdf)、[スタートアップのビジネスモデルの記述](docs/examples/lean_canvas/lean_canvas.pdf)、または [ランディングページの作成](docs/examples/changelog_landing/changelog_landing.pdf) などが可能です。
-そのために GigaAgent はサブエージェント、コード実行用の REPL 環境、および外部サービスを利用します。
+例えば、コードを介した大容量ファイルの処理（数万行を含む Excel ファイル）、[ミームの作成](docs/examples/memes/chat.pdf)、[スタートアップのビジネスモデルの記述](docs/examples/lean_canvas/lean_canvas.pdf)、または [ランディングページの作成](docs/examples/changelog_landing/changelog_landing.pdf) などが可能です。そのために GigaAgent はサブエージェント、コード実行用の REPL 環境、および外部サービスを利用します。
 
 GigaAgent は LLM アプリケーションやマルチエージェントシステム開発向けのオープンソースツールキットである [GigaChain](https://github.com/ai-forever/gigachain) プロジェクトの一環として開発されています。
 
@@ -42,8 +41,7 @@ PDF 形式での GigaAgent 活用例：
 - [VK コメントの感情分析と主な不満点の抽出](docs/examples/sentiment_analysis/sentiment_analysis.pdf)
 - [直近のクローズ済み PR に基づく変更履歴サイトの作成](docs/examples/changelog_landing/changelog_landing.pdf)
 
-サブエージェントの動作例および詳細情報は [サブエージェント](SUBAGENTS.md) セクションをご覧ください。
-利用可能なツールの一覧と新しいツールの作成手順は [GigaAgent のツール](TOOLS.md) セクションに記載されています
+サブエージェントの動作例および詳細情報は [サブエージェント](SUBAGENTS.md) セクションをご覧ください。利用可能なツールの一覧と新しいツールの作成手順は [GigaAgent のツール](TOOLS.md) セクションに記載されています
 
 ## クイックスタート
 

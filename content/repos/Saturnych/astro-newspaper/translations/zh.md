@@ -72,17 +72,10 @@ npm run dev:stop
 可通过 D1 **HTTP 查询 API** 从当前的 Astro/Vercel SSR 运行时访问（与 Turso 使用相同的 SQLite 表结构）。
 
 1. 在 [Cloudflare 控制台](https://dash.cloudflare.com/)创建 D1 数据库（或运行 `npx wrangler d1 create masthead-news`）。
-2. 应用表结构：[`scripts/schema.d1.sql`](scripts/schema.d1.sql)（包含用于搜索的 FTS5 和用于归档列表的 `articles.year`）。
-   未启用 FTS 的现有数据库：还需执行 [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql)
-   （仅包含 DDL/触发器 —— 随后 `npm run migrate` 会分小批回填 `articles_fts`；对大型语料库执行单条
-   `INSERT…SELECT` 会触发 D1 CPU 超时限制）。
-   缺少 `articles.year` 的现有数据库：执行 [`scripts/migrate-articles-year.sql`](scripts/migrate-articles-year.sql)
-   （仅包含 DDL/索引 —— 归档会通过 `published_at` 兜底正常工作；upsert 操作会自动写入 `year`。
-   限速回填：`npm run backfill:year` —— 对大型语料库执行单条 `UPDATE` 会触发 D1 CPU / 过载限制）。
-   需要 `month` / `ym` / `reading_minutes` / `search_meta` 的现有数据库：请运行
-   [`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql)
-   （仅 DDL —— 随后 `npm run migrate` 会在 upsert 时填充数值；重新应用
-   [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) 以便 FTS 触发器追加 `search_meta`）。
+2. 应用表结构：[`scripts/schema.d1.sql`](scripts/schema.d1.sql)（包含用于搜索的 FTS5 和用于归档列表的 `articles.year`）。未启用 FTS 的现有数据库：还需执行 [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql)
+   （仅包含 DDL/触发器 —— 随后 `npm run migrate` 会分小批回填 `articles_fts`；对大型语料库执行单条 `INSERT…SELECT` 会触发 D1 CPU 超时限制）。缺少 `articles.year` 的现有数据库：执行 [`scripts/migrate-articles-year.sql`](scripts/migrate-articles-year.sql)
+   （仅包含 DDL/索引 —— 归档会通过 `published_at` 兜底正常工作；upsert 操作会自动写入 `year`。限速回填：`npm run backfill:year` —— 对大型语料库执行单条 `UPDATE` 会触发 D1 CPU / 过载限制）。需要 `month` / `ym` / `reading_minutes` / `search_meta` 的现有数据库：请运行 [`scripts/migrate-articles-service-fields.sql`](scripts/migrate-articles-service-fields.sql)
+   （仅 DDL —— 随后 `npm run migrate` 会在 upsert 时填充数值；重新应用 [`scripts/migrate-d1-fts.sql`](scripts/migrate-d1-fts.sql) 以便 FTS 触发器追加 `search_meta`）。
 
 ```sh
 npx wrangler d1 execute <DATABASE_NAME> --remote --file=./scripts/schema.d1.sql

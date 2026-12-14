@@ -15,8 +15,7 @@
 
 [![Deploy to DO](https://www.deploytodo.com/do-btn-blue.svg)](https://cloud.digitalocean.com/apps/new?repo=https://github.com/ai-forever/giga_agent/tree/main)
 
-例如，它可以帮助你通过代码处理大型文件（包含数万行的 Excel 文件）、[制作梗图](docs/examples/memes/chat.pdf)、[撰写创业公司商业模式](docs/examples/lean_canvas/lean_canvas.pdf) 或 [搭建落地页](docs/examples/changelog_landing/changelog_landing.pdf)。
-为此，GigaAgent 会使用子智能体、用于代码执行的 REPL 环境以及第三方服务。
+例如，它可以帮助你通过代码处理大型文件（包含数万行的 Excel 文件）、[制作梗图](docs/examples/memes/chat.pdf)、[撰写创业公司商业模式](docs/examples/lean_canvas/lean_canvas.pdf) 或 [搭建落地页](docs/examples/changelog_landing/changelog_landing.pdf)。为此，GigaAgent 会使用子智能体、用于代码执行的 REPL 环境以及第三方服务。
 
 GigaAgent 是 [GigaChain](https://github.com/ai-forever/gigachain) 项目的一部分——这是一个用于开发 LLM 应用与多智能体系统的开源工具集。
 
@@ -42,8 +41,7 @@ GigaAgent 的 PDF 格式使用示例：
 - [VK 评论情感分析与主要诉求汇总](docs/examples/sentiment_analysis/sentiment_analysis.pdf)
 - [基于近期已关闭 PR 自动生成更新日志网站](docs/examples/changelog_landing/changelog_landing.pdf)
 
-子智能体运行示例及详细信息请参阅 [子智能体](SUBAGENTS.md) 章节。
-可用工具说明及新工具创建流程请参阅 [GigaAgent 中的工具](TOOLS.md)
+子智能体运行示例及详细信息请参阅 [子智能体](SUBAGENTS.md) 章节。可用工具说明及新工具创建流程请参阅 [GigaAgent 中的工具](TOOLS.md)
 
 ## 快速开始
 

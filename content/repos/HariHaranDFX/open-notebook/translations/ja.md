@@ -107,8 +107,7 @@
 curl -o docker-compose.yml https://raw.githubusercontent.com/HariHaranDFX/open-notebook/main/docker-compose.yml
 ```
 
-**オプション B:** 手動でファイルを作成する
-`docker-compose.yml` という名前の新しいファイルに以下をコピーします：
+**オプション B:** 手動でファイルを作成する `docker-compose.yml` という名前の新しいファイルに以下をコピーします：
 
 ```yaml
 services:

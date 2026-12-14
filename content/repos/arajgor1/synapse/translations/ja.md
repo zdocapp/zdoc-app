@@ -57,11 +57,8 @@ Synapse は、既存のフレームワーク SDK の**上位**に追加する軽
 **10種類の異なるフレームワーク SDK から成る10個のエージェントが1つの Synapse セッションで協調し、
 Flask の Todo アプリを構築しました — そしてそのアプリは実際に動作します。**
 
-生成された [`bench/results/v32_app_bundle/main.py`](bench/results/v32_app_bundle/main.py) は
-`GET /todos → 200` を返します。[`envelopes.jsonl`](bench/results/v32_app_bundle/envelopes.jsonl) には
-`autogen_default`、`backend_engineer`（crewai）、`tools`（langgraph）、`agent`（pydantic_ai）などの
-INTENTION エンベロープが含まれており、ベンダー横断の統一監査ログを構成しています。エンドツーエンドのタイムラインは
-[`bench/PUBLIC_BENCHMARK.md`](bench/PUBLIC_BENCHMARK.md#phase-10--v028-zero-backlog-convergence-v21v28-2026-05-12) にあります。
+生成された [`bench/results/v32_app_bundle/main.py`](bench/results/v32_app_bundle/main.py) は `GET /todos → 200` を返します。[`envelopes.jsonl`](bench/results/v32_app_bundle/envelopes.jsonl) には `autogen_default`、`backend_engineer`（crewai）、`tools`（langgraph）、`agent`（pydantic_ai）などの
+INTENTION エンベロープが含まれており、ベンダー横断の統一監査ログを構成しています。エンドツーエンドのタイムラインは [`bench/PUBLIC_BENCHMARK.md`](bench/PUBLIC_BENCHMARK.md#phase-10--v028-zero-backlog-convergence-v21v28-2026-05-12) にあります。
 
 | | 結果 |
 |---|---|
@@ -156,8 +153,7 @@ python crew.py               # with synapse: BOTH writers' work survives
 | **Hermes Agent** | ✅ 提供済み | `wrap_tool_call_for_synapse` |
 | **OpenClaw** (TypeScript) | ✅ 提供済み | Node SDK フック |
 
-10個すべての Python アダプターが **10/10 V1_PASS 決定論的**を達成し、実行間のバイト単位の再現性
-（v26 ↔ v27 確認済み）を備えています。アダプターごとの意図数も完全に一致しています：
+10個すべての Python アダプターが **10/10 V1_PASS 決定論的**を達成し、実行間のバイト単位の再現性（v26 ↔ v27 確認済み）を備えています。アダプターごとの意図数も完全に一致しています：
 `autogen=2 crewai=2 langgraph=2 hermes=0 smolagents=3 agno=2
 llama_index=5 pydantic_ai=5 openai_agents=1 google_adk=1` — 合計23件、Anthropic ルートで9件の THOUGHT
 エンベロープを捕捉。完全なベンチマーク履歴：
@@ -345,9 +341,7 @@ npm install synapse-protocol
 **v0.2.9 — PyPI + npm で現在公開中のバージョン。**
 
 v0.2.8 リリースではベンダー横断の協調ビルド証明（[v32 バンドル](bench/results/v32_app_bundle/) 参照）を出荷しました。
-v0.2.9 は最初のパッチリリースであり、`python-ulid` を `[live]` extra から基本依存関係へ移動することで、
-`[live]` extra なしの素の `pip install synapse-protocol-py` のみでもゼロインフラモード
-（インメモリバス + 自動 SQLite）が確実に動作するようにしています。
+v0.2.9 は最初のパッチリリースであり、`python-ulid` を `[live]` extra から基本依存関係へ移動することで、`[live]` extra なしの素の `pip install synapse-protocol-py` のみでもゼロインフラモード（インメモリバス + 自動 SQLite）が確実に動作するようにしています。
 
 - プロトコル仕様：[`spec/protocol-v1.0/`](spec/protocol-v1.0/)（v1.0 で凍結）
 - Python SDK：374 テスト合格

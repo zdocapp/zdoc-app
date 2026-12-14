@@ -43,8 +43,7 @@
 
 </p>
 
-> Kronos 是**首个开源的金融 K 线基础模型**，
-> 基于全球超过 **45 家交易所**的数据训练而成。
+> Kronos 是**首个开源的金融 K 线基础模型**，基于全球超过 **45 家交易所**的数据训练而成。
 
 
 </div>
@@ -230,8 +229,7 @@ for i, pred_df in enumerate(pred_df_list):
 ### 前置条件
 
 1.  首先确保已安装 `requirements.txt` 中的全部依赖。
-2.  该流水线依赖 `qlib`，请先安装：
-    ```shell
+2.  该流水线依赖 `qlib`，请先安装：```shell
       pip install pyqlib
     ```
 3.  需要准备 Qlib 数据。请按照 [Qlib 官方指南](https://github.com/microsoft/qlib) 在本地下载并配置数据。示例脚本默认使用日频数据。

@@ -31,8 +31,7 @@
 </div>
 
 ## 概要
-本プロジェクトのハードウェア構成は、OSPTEK の [`ESP32-S3 Demo ボード`](https://github.com/osptek/devboard-esp32s3_demo) に AMOLED 変換ボードと [`2.14 インチ 480×480 AMOLED`](https://github.com/osptek/display-tft-3.95inch-480x480) ディスプレイを組み合わせたもので、追加のはんだ付けは不要です。ソフトウェアは OSPTEK のオンラインプラットフォームから書き込めます。
-操作には `ESP32-S3 Demo ボード` 上の [`EC11 ロータリーエンコーダー`](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/input_device/knob.html)（押下・回転）を使用します。
+本プロジェクトのハードウェア構成は、OSPTEK の [`ESP32-S3 Demo ボード`](https://github.com/osptek/devboard-esp32s3_demo) に AMOLED 変換ボードと [`2.14 インチ 480×480 AMOLED`](https://github.com/osptek/display-tft-3.95inch-480x480) ディスプレイを組み合わせたもので、追加のはんだ付けは不要です。ソフトウェアは OSPTEK のオンラインプラットフォームから書き込めます。操作には `ESP32-S3 Demo ボード` 上の [`EC11 ロータリーエンコーダー`](https://docs.espressif.com/projects/esp-iot-solution/zh_CN/latest/input_device/knob.html)（押下・回転）を使用します。
 
 <details>
 <summary><b>EC11 のインタラクション能力と公式コンポーネント</b></summary>
@@ -308,8 +307,7 @@ knob-and-tea/
 本プロジェクトは、個人学習、実験、および非商用 DIY を目的としたソース公開（source-available）プロジェクトです。
 
 ### オリジナルソフトウェア<br>
-本プロジェクト作者がライセンス許諾権を有するオリジナルソフトウェアコードは、[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) の下で提供されます。
-ライセンス条項を遵守する範囲において、個人学習、非商用利用、改変、および共有を歓迎します。
+本プロジェクト作者がライセンス許諾権を有するオリジナルソフトウェアコードは、[PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) の下で提供されます。ライセンス条項を遵守する範囲において、個人学習、非商用利用、改変、および共有を歓迎します。
 
 ### オリジナルアセット<br>
 本プロジェクト作者がライセンス許諾権を有するオリジナル画像、展示素材、およびドキュメントは、別途記載がない限り [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) の下で提供されます。

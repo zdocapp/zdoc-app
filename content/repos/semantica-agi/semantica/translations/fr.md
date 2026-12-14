@@ -51,7 +51,7 @@ pip install semantica
 <a href="https://www.youtube.com/watch?v=QfnNZg4-dZA" target="_blank">
 <img
   src="docs/assets/img/semantica-knowledge-explorer-demo.gif"
-  alt="Semantica Knowledge Explorer: live graph, decisions, entity resolution, ontology hub"
+  alt="Semantica Knowledge Explorer : graphe en direct, décisions, résolution d'entités et hub d'ontologies"
   width="900"
 />
 </a>

@@ -11,9 +11,7 @@
 [Português](https://zdoc.app/pt/xanygo/aimux) |
 [Русский](https://zdoc.app/ru/xanygo/aimux) 
 
-外部依存の API とその APIKey を管理します。
-データは暗号化して保存され、設定ファイルや環境変数に平文の APIKey を保存しません。
-`aimux` 使用後、`openclaw.json` や環境変数に保存されるのは `aimux` が割り当てた APIKey で、漏洩しても影響はありません。
+外部依存の API とその APIKey を管理します。データは暗号化して保存され、設定ファイルや環境変数に平文の APIKey を保存しません。`aimux` 使用後、`openclaw.json` や環境変数に保存されるのは `aimux` が割り当てた APIKey で、漏洩しても影響はありません。
 
 ![功能介绍](https://github.com/user-attachments/assets/8b015708-2d24-4f02-aed0-dec31e6c3f17)
 

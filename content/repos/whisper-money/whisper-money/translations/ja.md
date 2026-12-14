@@ -178,15 +178,13 @@ Whisper Money は、Docker Compose テンプレートを使用して [Coolify](h
 
 ## 銀行接続（オープンバンキング）
 
-銀行を接続すること——1 年分の取引明細を取り込み、自動的に最新状態を保つフロー——は、ライセンスを持つオープンバンキングアグリゲーター
-[EnableBanking](https://enablebanking.com) を経由します。これは**任意**の有償サードパーティサービスであり、セルフホストインストールではオフの状態で出荷されます。
+銀行を接続すること——1 年分の取引明細を取り込み、自動的に最新状態を保つフロー——は、ライセンスを持つオープンバンキングアグリゲーター [EnableBanking](https://enablebanking.com) を経由します。これは**任意**の有償サードパーティサービスであり、セルフホストインストールではオフの状態で出荷されます。
 
 これがなくてもアプリは完全に動作します。口座は手動で作成するか CSV インポートから埋められ、ブローカーや取引所（Indexa Capital、Coinbase、
 Binance、Bitpanda、Wise、Interactive Brokers）は独自の API キーで接続し、EnableBanking には一切触れません。銀行接続は UI のどこにも表示されません。
 
 有効にするには、EnableBanking から 2 つのものが必要です。**アプリケーション ID** と、そのアプリケーションに公開鍵部分が登録された **RSA 鍵ペア**
-——すべての API 呼び出しは秘密鍵部分で署名された JWT です（`RS256`、アプリケーション ID を `kid` として使用）。アプリケーションのリダイレクト URL は
-`<APP_URL>/open-banking/callback` でなければならず、銀行がユーザーを送り返す場所です。
+——すべての API 呼び出しは秘密鍵部分で署名された JWT です（`RS256`、アプリケーション ID を `kid` として使用）。アプリケーションのリダイレクト URL は `<APP_URL>/open-banking/callback` でなければならず、銀行がユーザーを送り返す場所です。
 
 | 変数                             | デフォルト | 説明                                                                                        |
 | -------------------------------- | ---------- | ------------------------------------------------------------------------------------------- |
@@ -232,8 +230,7 @@ AI_SUGGESTIONS_MODEL=gemma3:12b
 AI_CATEGORIZATION_MODEL=gemma3:12b
 ```
 
-先に Ollama サーバーでモデルをプルしておいてください（`ollama pull gemma3:12b`）。
-他のプロバイダも同じパターンです。`AI_PROVIDER`、そのプロバイダの認証情報、`*_MODEL` 変数をそのモデルのいずれかに設定します。Gemini がデフォルトのままなので、既存のデプロイには影響しません。
+先に Ollama サーバーでモデルをプルしておいてください（`ollama pull gemma3:12b`）。他のプロバイダも同じパターンです。`AI_PROVIDER`、そのプロバイダの認証情報、`*_MODEL` 変数をそのモデルのいずれかに設定します。Gemini がデフォルトのままなので、既存のデプロイには影響しません。
 
 ### 任意の OpenAI 互換エンドポイント
 
@@ -261,8 +258,7 @@ AI_REPORTS_MODEL=orcarouter/auto
 
 ## ライセンス
 
-本作品は
-[Creative Commons Attribution-NonCommercial 4.0 International License][cc-by-nc] の下でライセンスされています。
+本作品は [Creative Commons Attribution-NonCommercial 4.0 International License][cc-by-nc] の下でライセンスされています。
 
 [cc-by-nc]: https://creativecommons.org/licenses/by-nc/4.0/
 [cc-by-nc-shield]: https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg

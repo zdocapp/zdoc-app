@@ -75,8 +75,7 @@ conversation.run()
 print("All done!")
 ```
 
-有关安装说明和详细配置，请参阅 [入门指南](https://docs.openhands.dev/sdk/getting-started)。
-如需从本仓库进行本地开发，请运行 `make build` 安装工作区依赖和 pre-commit 钩子。
+有关安装说明和详细配置，请参阅 [入门指南](https://docs.openhands.dev/sdk/getting-started)。如需从本仓库进行本地开发，请运行 `make build` 安装工作区依赖和 pre-commit 钩子。
 
 ## 仓库职责边界
 
@@ -107,8 +106,7 @@ print("All done!")
 
 ## 面向现代包管理工具的技能
 
-如果通过 `AgentContext(load_public_skills=True)` 启用公开技能，默认的 `OpenHands/extensions` 市场中包含例如 `uv` 和 `deno` 技能。
-智能体可以自动为使用 `uv.lock`、`deno.json`、`deno.jsonc` 或 `deno.lock` 等标记的仓库获取最新的包管理指南。
+如果通过 `AgentContext(load_public_skills=True)` 启用公开技能，默认的 `OpenHands/extensions` 市场中包含例如 `uv` 和 `deno` 技能。智能体可以自动为使用 `uv.lock`、`deno.json`、`deno.jsonc` 或 `deno.lock` 等标记的仓库获取最新的包管理指南。
 
 启用公开技能加载的最简示例请参阅 `examples/01_standalone_sdk/03_activate_skill.py`。
 

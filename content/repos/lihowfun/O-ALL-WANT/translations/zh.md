@@ -20,8 +20,7 @@
   <a href="https://www.readme-i18n.com/lihowfun/O-ALL-WANT?lang=es">Español</a>
 </div>
 
-> 既然可以全都要，为何还要选择？
-> 孩子才做选择。构建者想要整个技术栈。
+> 既然可以全都要，为何还要选择？孩子才做选择。构建者想要整个技术栈。
 
 <p align="center">
   <img src="docs/assets/oboi_meme.png" width="400" alt="Harness engineering：我全都要">
@@ -29,15 +28,12 @@
 
 > **v2.0.1 是 V2 系列的首个发布；2.0.0 从未发布。** [升级指南](docs/UPGRADING.md) · [CLI 参考](docs/CLI_Reference.md) · [执行计划](docs/plans/v2.0.1-release-path.md)
 
-**OAW v2 包含 EGM**、项目证据、可选维基与改进门禁。默认配方暴露七个固定版本 EGM 技能以及 `oaw-add`、`oaw-codemap`、`oaw-evidence` 和 `oaw-review`；
-用户可以选择自己的配方。EGM 仍按上游规范显式调用。捆绑工作流并不证明质量或 token 优势。
-[Codex 结果与限制](docs/validation/egm-oaw-codex-2026-10-30.md) ·
+**OAW v2 包含 EGM**、项目证据、可选维基与改进门禁。默认配方暴露七个固定版本 EGM 技能以及 `oaw-add`、`oaw-codemap`、`oaw-evidence` 和 `oaw-review`；用户可以选择自己的配方。EGM 仍按上游规范显式调用。捆绑工作流并不证明质量或 token 优势。[Codex 结果与限制](docs/validation/egm-oaw-codex-2026-10-30.md) ·
 [共享 Codex/Claude 验收协议](docs/SHARED_ACCEPTANCE_PROTOCOL.md)。
 
 M1（会话结束时保存）、M2（空召回宿主引导）与 R2（一轮深度代码评审）已实现，但在唯一一次 FIXCHECK 检查中未达到预注册的回归阈值，因此被回退。M3（仅权限的待处理记忆）、R1（带显式跨家族命令的原生同家族 Codex 评审）以及 #18 字面路径审计修复随本版发布。
 
-FIXCHECK 使用冻结的 H1 诊断任务、O 分支以及每个任务一个计入答案。全部 24 行均被计入，冻结的计算器报告 `fail`：两个小改动 token 限制（`codex/t01`、`claude/t12`）以及两个单元格的记忆阈值。由于每个任务只有一个答案，这些失败以及另一方向测得的差异都无法与逐次运行的波动区分开；这是一道回归门禁，而非有效性结论。
-[结果记录](https://github.com/lihowfun/O-ALL-WANT/blob/e05c4d5a9238fe3ef4529552a27ce9095ead6a3b/records/v2.0.1-experiments/FIXCHECK/RESULT.md) ·
+FIXCHECK 使用冻结的 H1 诊断任务、O 分支以及每个任务一个计入答案。全部 24 行均被计入，冻结的计算器报告 `fail`：两个小改动 token 限制（`codex/t01`、`claude/t12`）以及两个单元格的记忆阈值。由于每个任务只有一个答案，这些失败以及另一方向测得的差异都无法与逐次运行的波动区分开；这是一道回归门禁，而非有效性结论。[结果记录](https://github.com/lihowfun/O-ALL-WANT/blob/e05c4d5a9238fe3ef4529552a27ce9095ead6a3b/records/v2.0.1-experiments/FIXCHECK/RESULT.md) ·
 [处置与验证](docs/validation/v2.0.1-final.md)。
 
 ## 20 秒介绍
@@ -261,10 +257,7 @@ python3 scripts/harness_check.py
 python3 scripts/sync_examples.py --write
 ```
 
-OAW 衡量 harness 或技能的四种方式，以及它们共享的规则，见
-[测量规则](docs/EVAL_PROTOCOL.md)（繁体中文）。
-从源码检出中，[评估台账](docs/EVAL_LEDGER.md)报告
-计划覆盖率、失败尝试成本与缺失的研究开销，并可选桥接到现有配对比较器。它不运行模型，也不添加已安装的启动规则：
+OAW 衡量 harness 或技能的四种方式，以及它们共享的规则，见[测量规则](docs/EVAL_PROTOCOL.md)（繁体中文）。从源码检出中，[评估台账](docs/EVAL_LEDGER.md)报告计划覆盖率、失败尝试成本与缺失的研究开销，并可选桥接到现有配对比较器。它不运行模型，也不添加已安装的启动规则：
 
 ```bash
 python3 scripts/eval_ledger.py report bundle.json --format markdown
@@ -277,11 +270,7 @@ python3 scripts/eval_ledger.py report bundle.json --format markdown
 ## 来源谱系（站在巨人的肩膀上）
 
 确切版本与使用状态：[v2.0.1 来源台账](docs/releases/2.0.1-sources.md)。
-EGM **0.1.0** 位于 [`f0ba151b252c9abf1318d9fe857a43265d06de89`](https://github.com/google/elephant-goldfish-model/tree/f0ba151b252c9abf1318d9fe857a43265d06de89)，
-捆绑在 V2 中，并在配方选择 EGM 技能时安装到 `.oaw/integrations/egm/`。上游运行时文件
-保留确切字节、Apache-2.0 许可与独立哈希。原生入口
-适配器在来源台账中单独记录。
-见[评审与替换决策](docs/reviews/2026-10-29-pr4-egm.md)。
+EGM **0.1.0** 位于 [`f0ba151b252c9abf1318d9fe857a43265d06de89`](https://github.com/google/elephant-goldfish-model/tree/f0ba151b252c9abf1318d9fe857a43265d06de89)，捆绑在 V2 中，并在配方选择 EGM 技能时安装到 `.oaw/integrations/egm/`。上游运行时文件保留确切字节、Apache-2.0 许可与独立哈希。原生入口适配器在来源台账中单独记录。见[评审与替换决策](docs/reviews/2026-10-29-pr4-egm.md)。
 
 随固定来源捆绑的 EGM 指南：[入门](vendor/egm/docs/getting_started.md)、[Codex](vendor/egm/docs/codex.md)、[Claude](vendor/egm/docs/claude.md) 与[支持环境](vendor/egm/docs/harnesses.md)。已安装项目将这些保留在 `.oaw/integrations/egm/docs/` 下；从该目录解析上游指南链接。
 

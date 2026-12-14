@@ -397,8 +397,7 @@ PUID=$(id -u) PGID=$(id -g) docker compose -f <(curl -L https://raw.githubuserco
 
 默认情况下，你的主目录会挂载到容器中（设置 `COCOINDEX_HOST_WORKSPACE` 可将其缩小为特定的代码目录）。索引数据和嵌入模型缓存会在重启之间持久化保存在 Docker 卷中。位于 `$HOME/.cocoindex_code/global_settings.yml` 的全局配置文件可在宿主机直接查看和编辑；修改会在下一次执行 `ccc` 命令时生效。
 
-> **选择其他镜像：** 设置 `COCOINDEX_CODE_IMAGE` 覆盖默认值。例如使用 `:full` 变体或 GHCR：
-> ```bash
+> **选择其他镜像：** 设置 `COCOINDEX_CODE_IMAGE` 覆盖默认值。例如使用 `:full` 变体或 GHCR：```bash
 > COCOINDEX_CODE_IMAGE=cocoindex/cocoindex-code:full docker compose up -d
 > COCOINDEX_CODE_IMAGE=ghcr.io/cocoindex-io/cocoindex-code:latest docker compose up -d
 > ```

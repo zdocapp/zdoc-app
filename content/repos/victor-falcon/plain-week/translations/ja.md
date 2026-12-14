@@ -10,8 +10,7 @@
   <strong>あなたの1週間を、シンプルに。</strong><br>
   <strong>1週間を1画面に。ローカルファーストでプライバシー重視：アカウント不要、タスクはブラウザー内に保存され、
   オフラインでも動作します。無料・MIT ライセンス。</strong><br>
-  ブラウザー上およびご自身のサーバーでは無料で利用できます。plainweek.eu でのデバイス間同期は週5件の新規タスクまで無料で、
-  プランに加入すると上限が解除されます。
+  ブラウザー上およびご自身のサーバーでは無料で利用できます。plainweek.eu でのデバイス間同期は週5件の新規タスクまで無料で、プランに加入すると上限が解除されます。
 </p>
 
 <p align="center">
@@ -47,11 +46,9 @@
       ghcr.io/victor-falcon/plain-week:latest
     ```
 
-- 🚀 **[Coolify](https://coolify.io) にデプロイする。** **Docker Compose Empty** リソースを作成し、
-  [テンプレート](https://raw.githubusercontent.com/victor-falcon/plain-week/main/deploy/coolify/plain-week.yaml) を貼り付け、`plainweek` サービスのドメインを設定してデプロイします（[詳細](./docs/self-hosting.md#coolify)）。
+- 🚀 **[Coolify](https://coolify.io) にデプロイする。** **Docker Compose Empty** リソースを作成し、[テンプレート](https://raw.githubusercontent.com/victor-falcon/plain-week/main/deploy/coolify/plain-week.yaml) を貼り付け、`plainweek` サービスのドメインを設定してデプロイします（[詳細](./docs/self-hosting.md#coolify)）。
 
-> ⭐ **Plain Week が役立ったら、スターを付けて他の人にも見つけやすくしてください。** アイデア、質問、フィードバックは
-> [GitHub Discussions](https://github.com/victor-falcon/plain-week/discussions) までお寄せください。
+> ⭐ **Plain Week が役立ったら、スターを付けて他の人にも見つけやすくしてください。** アイデア、質問、フィードバックは [GitHub Discussions](https://github.com/victor-falcon/plain-week/discussions) までお寄せください。
 
 ## 主な機能
 
@@ -63,9 +60,7 @@
 - 🖱️ **右クリックでさらに操作。** コンテキストメニューから色変更、複製、削除、明日・来週・「いつか」への移動が行え、元に戻すこともできます。
 - ⌨️ **キーボードショートカット。** ← / → で週を切り替え、T で今日に戻ります。
 - 📴 **オフラインファースト＆インストール可能。** データは IndexedDB に保存され、インターネット接続なしでも読み込んで動作し、アプリ（PWA）としてインストールできます。
-- 🔄 **任意のアカウントと同期。** ゲストとして完全ローカルで始められます。ご自身のサーバーまたは
-  [plainweek.eu](https://plainweek.eu)（週5件の新規タスクまで無料、プラン加入で無制限）にアカウントを作成するとデバイス間で同期でき、
-  ローカルのデータもそのまま引き継がれます。
+- 🔄 **任意のアカウントと同期。** ゲストとして完全ローカルで始められます。ご自身のサーバーまたは [plainweek.eu](https://plainweek.eu)（週5件の新規タスクまで無料、プラン加入で無制限）にアカウントを作成するとデバイス間で同期でき、ローカルのデータもそのまま引き継がれます。
 - 📦 **エクスポートとインポート。** アカウントがあれば、設定 › データからすべてのタスクを JSON としてダウンロードし、どのインスタンスでも復元できます。
 - 🌗 **ライト／ダークモード、右から左（RTL）レイアウト対応。**
 - 🏠 **1コンテナでのセルフホスト。** GHCR の Docker イメージ、Coolify テンプレート、SQLite のみで他のサービスは不要です。
@@ -110,9 +105,7 @@ bun run build       # production assets
 
 ## セルフホスト
 
-1つのコンテナとボリューム上の SQLite のみで、他のサービスは不要です。[はじめに](#get-started) の `docker run` 1行だけで起動できます。
-また、[Coolify](https://coolify.io) テンプレート、任意のサーバー向け `docker-compose.yml`、Docker なしで実行するガイド、およびすべての環境変数（メール、Google カレンダー、通知）については
-[docs/self-hosting.md](./docs/self-hosting.md) をご覧ください。
+1つのコンテナとボリューム上の SQLite のみで、他のサービスは不要です。[はじめに](#get-started) の `docker run` 1行だけで起動できます。また、[Coolify](https://coolify.io) テンプレート、任意のサーバー向け `docker-compose.yml`、Docker なしで実行するガイド、およびすべての環境変数（メール、Google カレンダー、通知）については [docs/self-hosting.md](./docs/self-hosting.md) をご覧ください。
 
 ## ドキュメント
 

@@ -78,9 +78,7 @@ eZintegrations：企业应用集成模板
 <sub><em>提示：按住 <kbd>Ctrl</kbd>（Windows/Linux）或 <kbd>Cmd</kbd>（Mac）并点击可在新标签页中打开。</em></sub>
 
 ### 许可证
-Integration Bridge（`.ez` 文件）为专有软件。
-您仅可下载并将其用于连接 Bizdata eZintegrations 平台。
-详情请参阅 [LICENSE.txt](./LICENSE.txt)。
+Integration Bridge（`.ez` 文件）为专有软件。您仅可下载并将其用于连接 Bizdata eZintegrations 平台。详情请参阅 [LICENSE.txt](./LICENSE.txt)。
 
 ### 标签索引
 集成分类与标签维护于 [catalog.json](./catalog.json)。

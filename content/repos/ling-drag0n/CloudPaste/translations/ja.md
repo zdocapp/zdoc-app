@@ -556,8 +556,7 @@ cd CloudPaste/backend
    npm install
    ```
 
-2. 環境変数を設定
-   `.env.production` ファイルを作成または編集します：
+2. 環境変数を設定 `.env.production` ファイルを作成または編集します：
 
    ```
    VITE_BACKEND_URL=https://cloudpaste-backend.your-username.workers.dev
@@ -623,8 +622,7 @@ cd CloudPaste/backend
 
 ###### ステップ 1：
 
-登録リンク：[Claw Cloud](https://ap-northeast-1.run.claw.cloud/signin)（#AFF なし）
-クレジットカード不要。GitHub の登録日から 180 日以上経過していれば、毎月 $5 のクレジットが付与されます。
+登録リンク：[Claw Cloud](https://ap-northeast-1.run.claw.cloud/signin)（#AFF なし）クレジットカード不要。GitHub の登録日から 180 日以上経過していれば、毎月 $5 のクレジットが付与されます。
 
 ###### ステップ 2：
 

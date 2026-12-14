@@ -113,8 +113,7 @@ docker run -d \
   significantgravitas/autogpt:latest
 ```
 
-首次启动请等待几分钟，然后打开
-[http://localhost:3000](http://localhost:3000)，创建账户并将其设为管理员：
+首次启动请等待几分钟，然后打开 [http://localhost:3000](http://localhost:3000)，创建账户并将其设为管理员：
 
 ```bash
 docker exec autogpt autogpt-admin promote you@example.com

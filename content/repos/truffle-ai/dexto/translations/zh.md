@@ -9,8 +9,7 @@ npm install -g dexto
 如果 npm 因 EACCES 失败，请勿使用 sudo；请使用 [安装脚本](https://www.dexto.ai/docs/cli/#install-script)
 （安装到 `~/.dexto`，无需管理员权限）。
 
-`dexto login --device` 会在 stderr 输出一个链接与授权码，随后等待确认。请以能在等待期间读取其输出的方式运行，并将两者转发给用户本人。
-切勿代其批准登录。检查首个账号结果：
+`dexto login --device` 会在 stderr 输出一个链接与授权码，随后等待确认。请以能在等待期间读取其输出的方式运行，并将两者转发给用户本人。切勿代其批准登录。检查首个账号结果：
 
 ```sh
 dexto whoami --json

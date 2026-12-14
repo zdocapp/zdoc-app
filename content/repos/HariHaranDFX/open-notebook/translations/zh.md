@@ -107,8 +107,7 @@
 curl -o docker-compose.yml https://raw.githubusercontent.com/HariHaranDFX/open-notebook/main/docker-compose.yml
 ```
 
-**选项 B：** 手动创建文件
-将以下内容复制到一个名为 `docker-compose.yml` 的新文件中：
+**选项 B：** 手动创建文件将以下内容复制到一个名为 `docker-compose.yml` 的新文件中：
 
 ```yaml
 services:
@@ -186,8 +185,7 @@ docker compose up -d
 
 完成！现在你可以创建你的第一个笔记本了。
 
-> **需要 API 密钥？** 可从以下平台获取：
-> [OpenAI](https://platform.openai.com/api-keys) · [Anthropic](https://console.anthropic.com/) · [Google](https://aistudio.google.com/) · [Groq](https://console.groq.com/)（免费层）
+> **需要 API 密钥？** 可从以下平台获取：[OpenAI](https://platform.openai.com/api-keys) · [Anthropic](https://console.anthropic.com/) · [Google](https://aistudio.google.com/) · [Groq](https://console.groq.com/)（免费层）
 
 > **想要免费的本地 AI？** 请参阅 [examples/docker-compose-ollama.yml](examples/) 了解 Ollama 设置
 

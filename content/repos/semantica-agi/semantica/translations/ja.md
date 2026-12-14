@@ -51,7 +51,7 @@ pip install semantica
 <a href="https://www.youtube.com/watch?v=QfnNZg4-dZA" target="_blank">
 <img
   src="docs/assets/img/semantica-knowledge-explorer-demo.gif"
-  alt="Semantica Knowledge Explorer: live graph, decisions, entity resolution, ontology hub"
+  alt="Semantica Knowledge Explorer：ライブグラフ、意思決定、エンティティ解決、オントロジーハブ"
   width="900"
 />
 </a>
@@ -1515,8 +1515,7 @@ semantica-explorer --graph my_graph.json
 
 コントリビューター／開発サーバー向けの設定: **[explorer/README.md: ローカルセットアップガイド](explorer/README.md)**
 
-CLI は読み込まれた `ContextGraph` を公開します。既存の
-`AgentMemory` も閲覧・編集したい場合は、両方のライブオブジェクトを渡して ASGI アプリをプログラムから生成します。
+CLI は読み込まれた `ContextGraph` を公開します。既存の `AgentMemory` も閲覧・編集したい場合は、両方のライブオブジェクトを渡して ASGI アプリをプログラムから生成します。
 
 ```python
 from semantica.context import AgentMemory, ContextGraph
@@ -1528,8 +1527,7 @@ memory = AgentMemory()
 app = create_app(session=GraphSession(graph), agent_memory=memory)
 ```
 
-Memories ワークスペースは `agent_memory` が渡されたときだけ表示されます。Apply は
-渡されたランタイムオブジェクトを更新するだけで、ディスクへの永続化は行いません。
+Memories ワークスペースは `agent_memory` が渡されたときだけ表示されます。Apply は渡されたランタイムオブジェクトを更新するだけで、ディスクへの永続化は行いません。
 
 
 ## v0.8.0 の新機能

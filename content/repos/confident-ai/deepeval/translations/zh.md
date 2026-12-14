@@ -629,8 +629,7 @@ print(answer_relevancy_metric.reason)
 ## 关于环境变量的说明（.env / .env.local）
 
 DeepEval 会在**导入时**自动从当前工作目录加载 `.env.local`，然后再加载 `.env`。
-**优先级：** 进程环境变量 -> `.env.local` -> `.env`。
-可通过设置 `DEEPEVAL_DISABLE_DOTENV=1` 禁用此行为。
+**优先级：** 进程环境变量 -> `.env.local` -> `.env`。可通过设置 `DEEPEVAL_DISABLE_DOTENV=1` 禁用此行为。
 
 ```bash
 cp .env.example .env.local

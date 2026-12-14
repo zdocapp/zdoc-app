@@ -45,25 +45,20 @@
       ghcr.io/victor-falcon/plain-week:latest
     ```
 
-- 🚀 **部署到 [Coolify](https://coolify.io)。** 创建一个 **Docker Compose Empty** 资源，粘贴
-  [该模板](https://raw.githubusercontent.com/victor-falcon/plain-week/main/deploy/coolify/plain-week.yaml)，设置 `plainweek` 服务的域名并部署（[详情](./docs/self-hosting.md#coolify)）。
+- 🚀 **部署到 [Coolify](https://coolify.io)。** 创建一个 **Docker Compose Empty** 资源，粘贴[该模板](https://raw.githubusercontent.com/victor-falcon/plain-week/main/deploy/coolify/plain-week.yaml)，设置 `plainweek` 服务的域名并部署（[详情](./docs/self-hosting.md#coolify)）。
 
-> ⭐ **如果 Plain Week 对你有帮助，点亮 Star 可以让更多人发现它。** 有想法、疑问或反馈？欢迎前往
-> [GitHub Discussions](https://github.com/victor-falcon/plain-week/discussions) 交流。
+> ⭐ **如果 Plain Week 对你有帮助，点亮 Star 可以让更多人发现它。** 有想法、疑问或反馈？欢迎前往 [GitHub Discussions](https://github.com/victor-falcon/plain-week/discussions) 交流。
 
 ## 功能特性
 
 - ⚡ **快速录入。** 点击空白行、输入内容、按回车即可继续录入。输入“17:30 Gym”会自动为你设置时间。
-- 🔁 **重复任务。** 支持每 N 天重复、每周指定星期几重复或每月指定日期重复，并可设置可选的结束日期。
-  可仅修改或移动单次日程，或同时修改该次及之后的所有重复日程。
+- 🔁 **重复任务。** 支持每 N 天重复、每周指定星期几重复或每月指定日期重复，并可设置可选的结束日期。可仅修改或移动单次日程，或同时修改该次及之后的所有重复日程。
 - 🎨 **颜色、备注与子任务。** 八种颜色、纯文本备注与子任务清单，全部集成在一个任务弹窗中。
 - ↔️ **拖拽操作。** 支持在当天内调整顺序、跨天移动以及拖入“某天（Someday）”，或拖到屏幕边缘将任务发送到其他周。支持鼠标、触控和键盘操作。
 - 🖱️ **右键菜单完成更多操作。** 通过上下文菜单设置颜色、复制、删除，或将任务移至明天、下周或“某天”，并支持撤销。
 - ⌨️ **键盘快捷键。** ← / → 切换周次，T 键快速回到今天。
 - 📴 **离线优先且可安装。** 数据存储在 IndexedDB 中；无需联网即可加载和使用，并支持作为应用（PWA）安装。
-- 🔄 **可选账号与同步。** 无需登录即可以访客身份纯本地使用。在自建服务器或
-  [plainweek.eu](https://plainweek.eu)（每周 5 条新任务免费，订阅套餐无限制）创建账号即可跨设备同步；
-  本地数据也会一并带入。
+- 🔄 **可选账号与同步。** 无需登录即可以访客身份纯本地使用。在自建服务器或 [plainweek.eu](https://plainweek.eu)（每周 5 条新任务免费，订阅套餐无限制）创建账号即可跨设备同步；本地数据也会一并带入。
 - 📦 **导出与导入。** 登录账号后，可在 设置 › 数据 中将所有任务导出为 JSON，并在任意实例中恢复。
 - 🌗 **浅色与深色模式，支持从右到左（RTL）布局。**
 - 🏠 **单容器自托管。** 提供 GHCR Docker 镜像、Coolify 模板与 SQLite 存储，无需依赖其他服务。
@@ -108,8 +103,7 @@ bun run build       # production assets
 
 ## 自托管
 
-单容器部署，SQLite 数据保存在挂载卷中，无需其他服务：[快速开始](#get-started) 中的一行 `docker run` 命令即可启动。此外还提供 [Coolify](https://coolify.io) 模板、适用于任意服务器的 `docker-compose.yml`、无 Docker 运行指南以及所有环境变量说明（邮件、Google Calendar、通知）：详见
-[docs/self-hosting.md](./docs/self-hosting.md)。
+单容器部署，SQLite 数据保存在挂载卷中，无需其他服务：[快速开始](#get-started) 中的一行 `docker run` 命令即可启动。此外还提供 [Coolify](https://coolify.io) 模板、适用于任意服务器的 `docker-compose.yml`、无 Docker 运行指南以及所有环境变量说明（邮件、Google Calendar、通知）：详见 [docs/self-hosting.md](./docs/self-hosting.md)。
 
 ## 文档
 

@@ -59,5 +59,4 @@
 ## 开源协议
 [MIT](https://opensource.org/licenses/MIT)
 
-第三方组件许可信息请参阅 [LICENSE](LICENSE.md)。
-许可声明亦构成项目文档的组成部分。
+第三方组件许可信息请参阅 [LICENSE](LICENSE.md)。许可声明亦构成项目文档的组成部分。

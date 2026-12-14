@@ -629,8 +629,7 @@ print(answer_relevancy_metric.reason)
 ## 環境変数（.env / .env.local）に関する注意
 
 DeepEval は**インポート時**に現在の作業ディレクトリから `.env.local`、次に `.env` を自動的に読み込みます。
-**優先順位：** プロセス環境変数 -> `.env.local` -> `.env`。
-無効にするには `DEEPEVAL_DISABLE_DOTENV=1` を設定してください。
+**優先順位：** プロセス環境変数 -> `.env.local` -> `.env`。無効にするには `DEEPEVAL_DISABLE_DOTENV=1` を設定してください。
 
 ```bash
 cp .env.example .env.local

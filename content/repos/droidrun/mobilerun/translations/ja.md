@@ -181,8 +181,7 @@ CLI でも同じ ID を指定できます：`mobilerun device input tap 100 200 
 | Cloud Android を停止してデータを保持する | `mobilerun device cloud stop DEVICE_ID` |
 | 端末とデータを完全に削除する | `mobilerun device cloud terminate DEVICE_ID` |
 
-詳細は[クラウドデバイスガイド](https://docs.mobilerun.ai/cloud-devices)を参照してください。
-端末を削除した後、このサンプル用に新規作成したプロキシが不要になった場合のみ `mobilerun proxy release PROXY_ID` で解放してください。再利用したプロキシは決して解放しないでください。
+詳細は[クラウドデバイスガイド](https://docs.mobilerun.ai/cloud-devices)を参照してください。端末を削除した後、このサンプル用に新規作成したプロキシが不要になった場合のみ `mobilerun proxy release PROXY_ID` で解放してください。再利用したプロキシは決して解放しないでください。
 
 ## 機能
 

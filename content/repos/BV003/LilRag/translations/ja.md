@@ -89,8 +89,7 @@ git clone https://github.com/BV003/LilRag.git
 cd LilRag
 ```
 
-仮想環境を作成して有効化します。
-依存関係の管理には `conda` の使用を推奨します。
+仮想環境を作成して有効化します。依存関係の管理には `conda` の使用を推奨します。
 
 ```
 conda create -n lilrag python=3.10 -y
@@ -147,9 +146,7 @@ python scripts/run_qa.py --query "什么是 RAG？"
 ```
 
 ### 🧪 デモ
-簡単な実験を行いました。
-`data/raw/rag-mini-bioasq` 配下に、30 件の専門的な医学知識アイテムを含む `test.json` ファイルを配置しました。
-データアイテムの例は次のとおりです:
+簡単な実験を行いました。`data/raw/rag-mini-bioasq` 配下に、30 件の専門的な医学知識アイテムを含む `test.json` ファイルを配置しました。データアイテムの例は次のとおりです:
 ```
 {
          "body": "Is Hirschsprung disease a mendelian or a multifactorial disorder?", 

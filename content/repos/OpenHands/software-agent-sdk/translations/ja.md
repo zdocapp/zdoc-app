@@ -75,8 +75,7 @@ conversation.run()
 print("All done!")
 ```
 
-インストール手順と詳細なセットアップについては、[スタートガイド](https://docs.openhands.dev/sdk/getting-started) を参照してください。
-このリポジトリからローカル開発を行う場合は、`make build` を実行してワークスペースの依存関係と pre-commit フックをインストールしてください。
+インストール手順と詳細なセットアップについては、[スタートガイド](https://docs.openhands.dev/sdk/getting-started) を参照してください。このリポジトリからローカル開発を行う場合は、`make build` を実行してワークスペースの依存関係と pre-commit フックをインストールしてください。
 
 ## リポジトリの境界
 
@@ -107,8 +106,7 @@ print("All done!")
 
 ## モダンなパッケージツール向けスキル
 
-`AgentContext(load_public_skills=True)` でパブリックスキルを有効にすると、デフォルトの `OpenHands/extensions` マーケットプレイスには、例えば `uv` や `deno` のスキルが含まれます。
-エージェントは、`uv.lock`、`deno.json`、`deno.jsonc`、`deno.lock` などのマーカーを使用するリポジトリに対して、最新のパッケージ管理ガイダンスを自動的に取得できます。
+`AgentContext(load_public_skills=True)` でパブリックスキルを有効にすると、デフォルトの `OpenHands/extensions` マーケットプレイスには、例えば `uv` や `deno` のスキルが含まれます。エージェントは、`uv.lock`、`deno.json`、`deno.jsonc`、`deno.lock` などのマーカーを使用するリポジトリに対して、最新のパッケージ管理ガイダンスを自動的に取得できます。
 
 パブリックスキルの読み込みを有効にする最小限の例については、`examples/01_standalone_sdk/03_activate_skill.py` を参照してください。
 

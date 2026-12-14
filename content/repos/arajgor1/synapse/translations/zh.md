@@ -54,13 +54,11 @@ Synapse 是一个轻量级的协调 + 审计协议，您可以直接将其添加
 
 ## 最新进展（v0.2.8）
 
-**来自十种不同框架 SDK 的十个智能体在同一个 Synapse 会话中协作，
-共同构建了一个 Flask Todo 应用 —— 并且该应用能够实际运行。**
+**来自十种不同框架 SDK 的十个智能体在同一个 Synapse 会话中协作，共同构建了一个 Flask Todo 应用 —— 并且该应用能够实际运行。**
 
 生成的 [`bench/results/v32_app_bundle/main.py`](bench/results/v32_app_bundle/main.py)
 可正常响应 `GET /todos → 200`。[`envelopes.jsonl`](bench/results/v32_app_bundle/envelopes.jsonl)
-记录了来自 `autogen_default`、`backend_engineer`（crewai）、`tools`（langgraph）、`agent`（pydantic_ai）等的 INTENTION 信封 —— 一份跨厂商的统一审计日志。端到端时间线请参阅
-[`bench/PUBLIC_BENCHMARK.md`](bench/PUBLIC_BENCHMARK.md#phase-10--v028-zero-backlog-convergence-v21v28-2026-05-12)。
+记录了来自 `autogen_default`、`backend_engineer`（crewai）、`tools`（langgraph）、`agent`（pydantic_ai）等的 INTENTION 信封 —— 一份跨厂商的统一审计日志。端到端时间线请参阅 [`bench/PUBLIC_BENCHMARK.md`](bench/PUBLIC_BENCHMARK.md#phase-10--v028-zero-backlog-convergence-v21v28-2026-05-12)。
 
 | | 结果 |
 |---|---|
@@ -155,8 +153,7 @@ python crew.py               # with synapse: BOTH writers' work survives
 | **Hermes Agent** | ✅ 已发布 | `wrap_tool_call_for_synapse` |
 | **OpenClaw** (TypeScript) | ✅ 已发布 | Node SDK 钩子 |
 
-全部 10 个 Python 适配器均达到 **10/10 V1_PASS 确定性通过**，且跨运行逐字节可复现（已验证 v26 ↔ v27）。各适配器的意图计数完全匹配：`autogen=2 crewai=2 langgraph=2 hermes=0 smolagents=3 agno=2 llama_index=5 pydantic_ai=5 openai_agents=1 google_adk=1` —— 共计 23 条，在 Anthropic 路线上捕获了 9 个 THOUGHT 信封。完整基准测试历史：
-[`bench/PUBLIC_BENCHMARK.md`](bench/PUBLIC_BENCHMARK.md)。
+全部 10 个 Python 适配器均达到 **10/10 V1_PASS 确定性通过**，且跨运行逐字节可复现（已验证 v26 ↔ v27）。各适配器的意图计数完全匹配：`autogen=2 crewai=2 langgraph=2 hermes=0 smolagents=3 agno=2 llama_index=5 pydantic_ai=5 openai_agents=1 google_adk=1` —— 共计 23 条，在 Anthropic 路线上捕获了 9 个 THOUGHT 信封。完整基准测试历史：[`bench/PUBLIC_BENCHMARK.md`](bench/PUBLIC_BENCHMARK.md)。
 
 我们还在 **AgenticFlict** 数据集（Allamanis et al., arXiv 2604.03551 —— 142,652 个真实 AI 编程智能体 PR，其中 29,609 个存在冲突）上进行了基准测试。在 5,408 对配对 PR 上，Synapse 在结构化作用域重叠子任务上取得了 **F1 = 0.865、recall = 1.000、precision = 0.763**。按智能体分列：Claude Code F1 = 1.000、Cursor 0.970、Copilot 0.940、Devin 0.944、OpenAI Codex 0.786。完整结果：[`bench/results/agenticflict_benchmark.json`](bench/results/agenticflict_benchmark.json)。
 
@@ -339,11 +336,7 @@ npm install synapse-protocol
 
 **v0.2.9 —— 当前已发布在 PyPI + npm 的版本。**
 
-v0.2.8 版本交付了跨厂商协同构建证明（参见
-[v32 产物包](bench/results/v32_app_bundle/)）。v0.2.9 是首个补丁版本：
-将 `python-ulid` 从 `[live]` 可选依赖移入基础依赖，
-使零基础设施模式（内存总线 + 自动 SQLite）在仅执行
-`pip install synapse-protocol-py` 而不安装 `[live]` 扩展时即可开箱正常工作。
+v0.2.8 版本交付了跨厂商协同构建证明（参见 [v32 产物包](bench/results/v32_app_bundle/)）。v0.2.9 是首个补丁版本：将 `python-ulid` 从 `[live]` 可选依赖移入基础依赖，使零基础设施模式（内存总线 + 自动 SQLite）在仅执行 `pip install synapse-protocol-py` 而不安装 `[live]` 扩展时即可开箱正常工作。
 
 - 协议规范：[`spec/protocol-v1.0/`](spec/protocol-v1.0/)（已冻结为 v1.0）
 - Python SDK：374 项测试全部通过

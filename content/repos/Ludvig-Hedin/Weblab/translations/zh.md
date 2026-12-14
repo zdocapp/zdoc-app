@@ -196,10 +196,8 @@ Weblab 目前聚焦于 React 及 Next.js、Vite、Remix、Astro、TanStack Start
 
 ## 联系方式
 
-- 团队：
-  [电子邮件](mailto:contact@weblab.build)
-- 项目：
-  [https://github.com/Ludvig-Hedin/Weblab](https://github.com/Ludvig-Hedin/Weblab)
+- 团队：[电子邮件](mailto:contact@weblab.build)
+- 项目：[https://github.com/Ludvig-Hedin/Weblab](https://github.com/Ludvig-Hedin/Weblab)
 - 官网：[https://weblab.build](https://weblab.build)
 
 ## 许可证

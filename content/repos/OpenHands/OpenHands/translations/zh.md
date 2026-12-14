@@ -121,8 +121,7 @@ docker run -it --rm \
 </details>
 
 > [!NOTE]
-> 当 Agent Server 约 30 秒未响应 `/alive` 健康检查时，入口脚本会以退出码 1 终止容器，使崩溃或卡死显式暴露，避免容器持续对所有请求返回 502。
-> 如需自动恢复，请配置重启策略：使用 `--restart unless-stopped` 替代 `--rm`，或在 Docker Compose 中设置 `restart: unless-stopped`。
+> 当 Agent Server 约 30 秒未响应 `/alive` 健康检查时，入口脚本会以退出码 1 终止容器，使崩溃或卡死显式暴露，避免容器持续对所有请求返回 502。如需自动恢复，请配置重启策略：使用 `--restart unless-stopped` 替代 `--rm`，或在 Docker Compose 中设置 `restart: unless-stopped`。
 
 智能体将可以访问 `PROJECTS_PATH` 下的任意项目。
 

@@ -326,8 +326,7 @@ docker run -p 3000:3000 --env-file .env.production yourusername/workout-cool
 
 #### DATABASE_URL
 
-`host` を `localhost` ではなく `postgres` サービスを指すように更新します
-`DATABASE_URL=postgresql://username:password@postgres:5432/workout_cool`
+`host` を `localhost` ではなく `postgres` サービスを指すように更新します `DATABASE_URL=postgresql://username:password@postgres:5432/workout_cool`
 
 ```bash
 docker compose up -d

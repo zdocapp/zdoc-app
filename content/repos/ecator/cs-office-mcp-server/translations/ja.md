@@ -149,8 +149,7 @@ Excel ファイルから値を検索します。
 - `password`: Excel ファイルのパスワード（設定されている場合）。
 
 ### `excel_clear`
-指定したワークシートのセルまたはセル範囲の値を消去します。
-`startColumn` または `startRow` が `null` の場合はシート全体を消去します。
+指定したワークシートのセルまたはセル範囲の値を消去します。`startColumn` または `startRow` が `null` の場合はシート全体を消去します。
 #### パラメーター
 - `fullName*`: Excel ファイルのフルパス。
 - `sheetName*`: Excel ファイルのシート名。

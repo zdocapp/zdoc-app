@@ -51,7 +51,7 @@ pip install semantica
 <a href="https://www.youtube.com/watch?v=QfnNZg4-dZA" target="_blank">
 <img
   src="docs/assets/img/semantica-knowledge-explorer-demo.gif"
-  alt="Semantica Knowledge Explorer: live graph, decisions, entity resolution, ontology hub"
+  alt="Semantica Knowledge Explorer：实时图谱、决策追踪、实体解析与本体中心"
   width="900"
 />
 </a>
@@ -1515,8 +1515,7 @@ semantica-explorer --graph my_graph.json
 
 贡献者／开发服务器配置见：**[explorer/README.md：本地配置指南](explorer/README.md)**
 
-CLI 只暴露已加载的 `ContextGraph`。如果还想浏览并编辑已有的
-`AgentMemory`，请用两个实时对象以编程方式创建 ASGI 应用：
+CLI 只暴露已加载的 `ContextGraph`。如果还想浏览并编辑已有的 `AgentMemory`，请用两个实时对象以编程方式创建 ASGI 应用：
 
 ```python
 from semantica.context import AgentMemory, ContextGraph
@@ -1528,8 +1527,7 @@ memory = AgentMemory()
 app = create_app(session=GraphSession(graph), agent_memory=memory)
 ```
 
-Memories 工作区仅在提供 `agent_memory` 时显示。Apply 会更新
-传入的运行时对象，但不会添加磁盘持久化。
+Memories 工作区仅在提供 `agent_memory` 时显示。Apply 会更新传入的运行时对象，但不会添加磁盘持久化。
 
 
 ## v0.8.0 新特性

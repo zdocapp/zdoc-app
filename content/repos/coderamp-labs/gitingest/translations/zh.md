@@ -59,8 +59,7 @@
 
 ### 📦 安装
 
-Gitingest 已发布在 [PyPI](https://pypi.org/project/gitingest/)。
-你可以使用 `pip` 进行安装：
+Gitingest 已发布在 [PyPI](https://pypi.org/project/gitingest/)。你可以使用 `pip` 进行安装：
 
 ```bash
 pip install gitingest
@@ -72,8 +71,7 @@ pip install gitingest
 pip install gitingest[server]
 ```
 
-不过，使用 `pipx` 来安装可能是更好的选择。
-你可以使用你喜欢的包管理器安装 `pipx`。
+不过，使用 `pipx` 来安装可能是更好的选择。你可以使用你喜欢的包管理器安装 `pipx`。
 
 ```bash
 brew install pipx

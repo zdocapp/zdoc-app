@@ -79,8 +79,7 @@ eZintegrations：エンタープライズアプリケーション向け統合テ
 
 ### ライセンス
 Integration Bridge（`.ez` ファイル）はプロプライエタリソフトウェアです。
-Bizdata eZintegrations プラットフォームへの接続目的に限りダウンロードおよび使用できます。
-詳細は [LICENSE.txt](./LICENSE.txt) をご覧ください。
+Bizdata eZintegrations プラットフォームへの接続目的に限りダウンロードおよび使用できます。詳細は [LICENSE.txt](./LICENSE.txt) をご覧ください。
 
 ### タグインデックス
 統合カテゴリとタグは [catalog.json](./catalog.json) で管理されています。

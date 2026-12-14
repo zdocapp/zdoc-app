@@ -196,12 +196,10 @@ poetry run python test_endpoints.py
    ```
 
 3. **认证**：选择一种方式：
-   - **选项 A**：设置环境变量（推荐）
-     ```bash
+   - **选项 A**：设置环境变量（推荐）```bash
      export ANTHROPIC_API_KEY=your-api-key
      ```
-   - **选项 B**：通过 CLI 认证
-     ```bash
+   - **选项 B**：通过 CLI 认证 ```bash
      claude auth login
      ```
    - **选项 C**：使用 AWS Bedrock 或 Google Vertex AI（参见配置部分）

@@ -64,8 +64,7 @@ The p-value indicates significant differences between species (p < 0.001), confi
 {"mcpServers": {"ada": {"command": "uvx", "args": ["automated-data-analyst", "mcp"]}}}
 ```
 
-对于 Open WebUI，运行 `ada mcp --http`，并在 External Tools 中将
-`http://127.0.0.1:8000/mcp` 添加为 MCP（Streamable HTTP）服务器。
+对于 Open WebUI，运行 `ada mcp --http`，并在 External Tools 中将 `http://127.0.0.1:8000/mcp` 添加为 MCP（Streamable HTTP）服务器。
 
 **在你自己的代码中**，`ada.chat.chat(question, "penguins.csv", model=...)`
 会运行完整循环，或者你可以将 `tools.definitions()` 提供给模型并通过 `tools.run` 执行其调用：
@@ -101,8 +100,7 @@ unverified: The average delay was 13 minutes.
 
 `verified` 表示该数值确实基于这些行、通过该计算、在所列假设下成立。`unverified`
 并不代表结论为假：只有当原因为 `failed_check` 时，才表示数据给出了不同的数值。`--json`
-会输出完整记录，Python 中的 `ada.check_claim(...)` 也是如此。有关原因、区间和单位的说明，请参阅
-[核验陈述](docs/reference/claims.md)。
+会输出完整记录，Python 中的 `ada.check_claim(...)` 也是如此。有关原因、区间和单位的说明，请参阅[核验陈述](docs/reference/claims.md)。
 
 ## 精确算术计算
 
@@ -114,14 +112,11 @@ ada compute "x + y = 10; x - y = 2"    # x = 6, y = 4, each step, and a check
 ```
 
 `ada compute`、`ada.compute()` 以及 `ada_compute`
-工具使用精确分数与整数计算表达式，写出每一步以及所合并的数值，并声明所依赖的运算约定（例如 -2^2 为 -4）。
-存在两种歧义读法的表达式会被拒绝并给出两个值，非实数结果也会被拒绝。模型只需写出表达式并读取答案，而不必自己进位算数字。详见
-[精确算术](docs/reference/compute.md)。
+工具使用精确分数与整数计算表达式，写出每一步以及所合并的数值，并声明所依赖的运算约定（例如 -2^2 为 -4）。存在两种歧义读法的表达式会被拒绝并给出两个值，非实数结果也会被拒绝。模型只需写出表达式并读取答案，而不必自己进位算数字。详见[精确算术](docs/reference/compute.md)。
 
 给定方程时，同一命令和工具还能求解：单字母未知数的线性方程与方程组、单未知数多项式方程，以及具有有限个解的多项式方程组；全程保留精确分数，排除会导致除以零的值，并在最后一步对每个解进行验算。`x^2 - 3x + 1 = 0`
 会给出 (3 - sqrt(5))/2 和 (3 + sqrt(5))/2，`x*y = 6; x + y = 5` 会给出 x = 2, y = 3 或 x = 3, y = 2；没有精确形式的值会附带其所在区间。还可以针对公式中的某个字母求解：`solve h = v*t - g*t^2/2 for t`
-会给出 t = (v ± sqrt(-2g*h + v^2))/g 以及所需条件（g ≠ 0 且根号下非负）。详见
-[代数求解](docs/reference/algebra.md)。
+会给出 t = (v ± sqrt(-2g*h + v^2))/g 以及所需条件（g ≠ 0 且根号下非负）。详见[代数求解](docs/reference/algebra.md)。
 
 `ada.check_arithmetic(text)` 会检查解题过程里的每一个等式，让模型可以用自己的话推理，同时在出错时获得具体哪一步有误及正确数值的提示。它既能读取纯文本，也能读取竞赛题解答中常见的 LaTeX（`\frac{14}{3}`、`\sqrt{27} = 3\sqrt{3}`、`\binom{6}{2}`）。在 GSM8K 和 GSM-Hard 上使用 13 个小型本地模型测试时，校验将 167 个错误答案修正为正确，仅将 5 个正确答案误改为错误。当数值较大时，由模型把问题写成方程交给 ADA 求解效果更好：llama3.2:3b 用这种方式在 300 道 GSM-Hard 题目中做对了 195 道，而单独作答仅做对 86 道（[基准测试](benchmarks/README.md)）。
 
@@ -135,8 +130,7 @@ ada claim lahman/ "Barry Bonds hit 73 home runs in 2001." --answers answers.yml
 
 `ada scan` 会询问分析要解决什么问题、每一行代表什么，以及 ADA 默认会做出的各项选择及其建议答案；`ada ask` 和 `ada claim`
 会读取编辑后的文件。当答案依赖于某项选择（例如在计算平均值时排除 World 和地区汇总行）时，它会说明所作选择，并通过 `--decide`
-切换另一项（[决策选项](docs/reference/decisions.md)）。针对文件夹的问题或陈述，会从匹配的文件中回答，或从 ADA 确信可关联的两个文件连接后回答。ADA 无法回答的问题会连同原因一并拒绝。详见
-[向 ADA 提问](docs/reference/ask-ada.md) 与 [读取表格文件夹](docs/reference/folder.md)。
+切换另一项（[决策选项](docs/reference/decisions.md)）。针对文件夹的问题或陈述，会从匹配的文件中回答，或从 ADA 确信可关联的两个文件连接后回答。ADA 无法回答的问题会连同原因一并拒绝。详见[向 ADA 提问](docs/reference/ask-ada.md) 与 [读取表格文件夹](docs/reference/folder.md)。
 
 在给出答案前，ADA 会报告被排除的行及其原因；当多个行对应同一主体时只对每个主体计数一次；当分组结果反转汇总数值时给出提示；对计数表的计数字段求和；并在数据过少时给出原因而非硬算一个数字。
 
@@ -149,13 +143,11 @@ ada skill               # .claude/skills/ada (Claude Code) and .agents/skills/ad
 ada skill --user        # the same in your home folder, for every project
 ```
 
-它也可以作为插件安装（[安装方法](plugins/automated-data-analyst/README.md)）。该
-[Skill](ada/skills/ada/SKILL.md) 会引导助手将算术交给 ADA 完成，用 `ada claim` 核验它给出的每一个数字，并在存在歧义时向你提出 ADA 的问题，而不是擅自选定一种解释。
+它也可以作为插件安装（[安装方法](plugins/automated-data-analyst/README.md)）。该 [Skill](ada/skills/ada/SKILL.md) 会引导助手将算术交给 ADA 完成，用 `ada claim` 核验它给出的每一个数字，并在存在歧义时向你提出 ADA 的问题，而不是擅自选定一种解释。
 
 ## 尚未支持的能力
 
-需要连接三个文件的数值计算、部分自然语言表述（如用“horsepower”指代 `hp`、斜率、单条陈述中包含多个数字）以及某些被当作数字而非日期读取的年份列。这些情况会返回未验证或附带原因的拒绝。详见
-[尚未覆盖的范围](docs/reference/claims.md#not-covered-yet)。
+需要连接三个文件的数值计算、部分自然语言表述（如用“horsepower”指代 `hp`、斜率、单条陈述中包含多个数字）以及某些被当作数字而非日期读取的年份列。这些情况会返回未验证或附带原因的拒绝。详见[尚未覆盖的范围](docs/reference/claims.md#not-covered-yet)。
 
 ## 进展
 
@@ -174,8 +166,7 @@ ada skill --user        # the same in your home folder, for every project
 这是一个个人项目。所有观点均仅代表我个人，不代表我的雇主。
 ## ADA Lab
 
-研究工作流（基于 `study.yml` 生成论文表格、图表与方法草稿）、建模模式（`ada model`）以及浏览器应用位于
-[ADA Lab](https://github.com/saineshnakra/ada-lab)：`pip install ada-lab`。安装后，也可以直接通过 `ada` 命令运行 `ada init`、`ada build`、`ada model` 和 `ada app`。
+研究工作流（基于 `study.yml` 生成论文表格、图表与方法草稿）、建模模式（`ada model`）以及浏览器应用位于 [ADA Lab](https://github.com/saineshnakra/ada-lab)：`pip install ada-lab`。安装后，也可以直接通过 `ada` 命令运行 `ada init`、`ada build`、`ada model` 和 `ada app`。
 
 ## 更多
 

@@ -178,15 +178,13 @@ Whisper Money 可以使用我们的 Docker Compose 模板轻松部署到 [Coolif
 
 ## 银行连接（开放银行）
 
-连接银行——即拉取一整年的交易流水并自动保持最新的流程——通过持牌开放银行聚合商
-[EnableBanking](https://enablebanking.com) 完成。它是**可选的**付费第三方服务，因此自托管安装默认将其关闭。
+连接银行——即拉取一整年的交易流水并自动保持最新的流程——通过持牌开放银行聚合商 [EnableBanking](https://enablebanking.com) 完成。它是**可选的**付费第三方服务，因此自托管安装默认将其关闭。
 
 没有它，应用仍能完美运行：账户可手动创建或从 CSV 导入填充，而券商与交易所（Indexa Capital、Coinbase、
 Binance、Bitpanda、Wise、Interactive Brokers）使用各自的 API 密钥连接，完全不接触 EnableBanking。银行连接在 UI 中任何位置都不会提供。
 
 要启用它，你需要从 EnableBanking 获取两样东西：一个**应用 ID**，以及一对 **RSA 密钥对**，其公钥部分需注册到该应用
-——每次 API 调用都是使用私钥部分签名的 JWT（`RS256`，以应用 ID 作为 `kid`）。应用的重定向 URL 必须为
-`<APP_URL>/open-banking/callback`，银行会将用户重定向回该地址。
+——每次 API 调用都是使用私钥部分签名的 JWT（`RS256`，以应用 ID 作为 `kid`）。应用的重定向 URL 必须为 `<APP_URL>/open-banking/callback`，银行会将用户重定向回该地址。
 
 | 变量                             | 默认值 | 说明                                                                                          |
 | -------------------------------- | ------ | --------------------------------------------------------------------------------------------- |
@@ -201,11 +199,9 @@ Binance、Bitpanda、Wise、Interactive Brokers）使用各自的 API 密钥连�
 Whisper Money 的 AI 功能（交易分类与自动化规则建议）运行在 [`laravel/ai`](https://github.com/laravel/ai) 之上，默认使用
 Google **Gemini**。提供商可独立于模型进行配置，因此你可以将应用指向 **`laravel/ai` 支持的任意文本提供商**
 ——`gemini`、`openai`、`anthropic`、`azure`、`groq`、`xai`、`deepseek`、`mistral`、自托管的
-**[Ollama](https://ollama.com)** 服务器，或面向任意兼容 OpenAI API 端点的 `openai-compatible`。Ollama 是最典型的用例，因为它让 AI 处理完全保留在本地且私密——数据永不离开你的
-基础设施——但该切换是通用的。
+**[Ollama](https://ollama.com)** 服务器，或面向任意兼容 OpenAI API 端点的 `openai-compatible`。Ollama 是最典型的用例，因为它让 AI 处理完全保留在本地且私密——数据永不离开你的基础设施——但该切换是通用的。
 
-每个提供商都需要为 `laravel/ai` 配置各自的凭据（例如
-`GEMINI_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY` 或 `OLLAMA_URL`）。未知或非文本提供商在 AI 功能运行时会快速失败。
+每个提供商都需要为 `laravel/ai` 配置各自的凭据（例如 `GEMINI_API_KEY`、`OPENAI_API_KEY`、`ANTHROPIC_API_KEY` 或 `OLLAMA_URL`）。未知或非文本提供商在 AI 功能运行时会快速失败。
 
 | 变量                        | 默认值               | 说明                                                                 |
 | --------------------------- | -------------------- | -------------------------------------------------------------------- |
@@ -232,8 +228,7 @@ AI_SUGGESTIONS_MODEL=gemma3:12b
 AI_CATEGORIZATION_MODEL=gemma3:12b
 ```
 
-请确保先在 Ollama 服务器上拉取模型（`ollama pull gemma3:12b`）。
-任何其他提供商都遵循相同模式：设置 `AI_PROVIDER`、该提供商的凭据，以及将 `*_MODEL` 变量设为其某个模型。Gemini 仍是默认值，因此现有部署不受影响。
+请确保先在 Ollama 服务器上拉取模型（`ollama pull gemma3:12b`）。任何其他提供商都遵循相同模式：设置 `AI_PROVIDER`、该提供商的凭据，以及将 `*_MODEL` 变量设为其某个模型。Gemini 仍是默认值，因此现有部署不受影响。
 
 ### 任意兼容 OpenAI 的端点
 
@@ -261,8 +256,7 @@ AI_REPORTS_MODEL=orcarouter/auto
 
 ## 许可证
 
-本作品采用
-[Creative Commons Attribution-NonCommercial 4.0 International License][cc-by-nc] 许可。
+本作品采用 [Creative Commons Attribution-NonCommercial 4.0 International License][cc-by-nc] 许可。
 
 [cc-by-nc]: https://creativecommons.org/licenses/by-nc/4.0/
 [cc-by-nc-shield]: https://img.shields.io/badge/License-CC%20BY--NC%204.0-lightgrey.svg
