@@ -396,7 +396,7 @@ python -m tui.main
 
 ## 🧩 Claude Code / Claude Skill
 
-12 名のアナリストによる一連の分析フロー（データ収集 → 4 名のアナリスト → 強気／弱気ディベート → リスクディベート → 最終判断 → PDF 生成）を skill としてパッケージ化しました。実行中のモデル自身（Claude、Gemini など）がエージェント役を担うため、LLM の API キーは一切不要です。銘柄コードと日付を入力するだけで利用できます（例：「分析 NVDA 2026-11-26」や「分析 2330 2026-11-26」）。
+12 名のアナリストによる一連の分析フロー（データ収集 → 4 名のアナリスト → 強気／弱気ディベート → リスクディベート → 最終判断 → PDF 生成）を skill としてパッケージ化しました。実行中のモデル自身（Claude、Gemini など）がエージェント役を担うため、LLM の API キーは一切不要です。銘柄コードと日付を入力するだけで利用できます（例：「NVDA 2026-11-26 を分析」や「2330 2026-11-26 を分析」）。
 
 ### Claude Code（プラグイン）
 
@@ -460,7 +460,7 @@ claude plugin uninstall tradingagentsx@tradingagentsx
 claude plugin install tradingagentsx@tradingagentsx
 ```
 
-### npx でインストール（skills CLI；Claude Code、Codex、Cursor、OpenCode など）
+### npx でインストール（skills CLI：Claude Code、Codex、Cursor、OpenCode など）
 
 Node.js 22.20 以上が必要です。コマンドを実行すると、本リポジトリの `plugins/` からビルド済みのパッケージ（プロンプト、vendor、繁体字中国語フォント込み）が取得されます。
 
@@ -488,7 +488,7 @@ npx skills list
 npx skills check
 ```
 
-**アップデート**（名前を指定；`-p` はプロジェクトのみ、`-g` はグローバルのみ、`-y` は確認スキップ）：
+**アップデート**（名前を指定。`-p` はプロジェクトのみ、`-g` はグローバルのみ、`-y` は確認スキップ）：
 
 ```bash
 npx skills update tradingagentsx-analyze
@@ -546,8 +546,8 @@ analyze NVDA on 2026-11-26, depth 2, in English
 | 米国株株価 | Yahoo Finance | Claude が内蔵ブラウザで Yahoo Finance を参照 |
 | 台湾株株価 | FinMind（`FINMIND_API_TOKEN` が必要） | FinMind 公開 JSON |
 | テクニカル指標 | ローカル計算：50/200 日移動平均、10 日 EMA、MACD、RSI、ボリンジャーバンド、ATR、VWMA、MFI | 同左 |
-| ファンダメンタルズ | 米国株：Alpha Vantage または yfinance；台湾株：FinMind | 決算発表資料、SEC 提出書類、FinMind |
-| ニュース | 米国株：Finnhub／Marketaux／NewsAPI（各自キー設定）；台湾株：FinMind | Claude Web 検索 |
+| ファンダメンタルズ | 米国株：Alpha Vantage または yfinance、台湾株：FinMind | 決算発表資料、SEC 提出書類、FinMind |
+| ニュース | 米国株：Finnhub／Marketaux／NewsAPI（各自キー設定）、台湾株：FinMind | Claude Web 検索 |
 | SNS | 無料ソース：ApeWisdom、Hacker News、PTT | Claude Web 検索 |
 
 いずれかのデータ種別が取得できなかった場合、レポートには「データ欠損」と明記されます。まず Claude が独自に検索して出典付きで補完を試み、補完できない場合はその旨を明示して結論の確信度を引き下げ、根拠のない捏造は行いません。株価データは完全な日足データが必須であり、転記後に件数と数値の検証を通過してから次工程へ進みます。

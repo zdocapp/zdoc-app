@@ -16,7 +16,14 @@
     "committed_at": "2026-08-25T01:49:41Z"
   },
   "descriptions": {
+    "de": "Dieses Projekt bietet eine Reihe von Tools zur Analyse von Python-Projekten. Es führt keinen Code aus, sondern nutzt ausschließlich statische Analysemethoden",
     "en": "This project provides a series of tools to analyze Python projects. It does not actually execute code but only uses static analysis methods",
+    "es": "Este proyecto ofrece una serie de herramientas para analizar proyectos de Python. No ejecuta el código realmente, sino que utiliza únicamente métodos de análisis estático",
+    "fr": "Ce projet fournit une série d'outils pour analyser des projets Python. Il n'exécute pas réellement le code, mais repose uniquement sur des méthodes d'analyse statique",
+    "ja": "Python プロジェクトを解析するためのツール群を提供するプロジェクト。コードを実際に実行せず、静的解析手法のみを使用します",
+    "ko": "Python 프로젝트를 분석하기 위한 다양한 도구를 제공하는 프로젝트입니다. 코드를 실제로 실행하지 않고 정적 분석 방법만 사용합니다",
+    "pt": "Este projeto fornece uma série de ferramentas para analisar projetos Python. Ele não executa o código de fato, utilizando apenas métodos de análise estática",
+    "ru": "Этот проект предоставляет набор инструментов для анализа Python-проектов. Он не выполняет код, а использует исключительно методы статического анализа",
     "zh": "本项目提供一系列用于分析 Python 项目的工具，不实际执行代码，仅采用静态分析方法"
   },
   "translations": {

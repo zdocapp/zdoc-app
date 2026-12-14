@@ -39,7 +39,7 @@
 
 HyperFrames 是 HeyGen 面向人类创作者和 AI Agent 打造的 AI 视频编辑器。描述你想要的视频、导入自己的素材，或复刻一支喜欢的视频，即可获得一个精细到单帧的可编辑工程：只需提出放大标题、加快剪辑节奏或更换字幕，它就会精准修改你指定的部分。
 
-在底层，HyperFrames 是一个免费开源的框架（Apache 2.0 协议），可将 HTML、CSS、JavaScript、媒体素材及可寻址动画（seekable animations）转化为确定性的 MP4 视频。你可以在本地通过 CLI 使用它，通过 Skills 在 Claude Code、Codex 和 Cursor 等 AI 编程 Agent 中调用它，或将其作为托管式创作工作流背后的渲染核心。无需使用 React。
+在底层，HyperFrames 是一个免费开源的框架（Apache 2.0 协议），可将 HTML、CSS、JavaScript、媒体素材及可寻帧动画（seekable animations）转化为确定性的 MP4 视频。你可以在本地通过 CLI 使用它，通过 Skills 在 Claude Code、Codex 和 Cursor 等 AI 编程 Agent 中调用它，或将其作为托管式创作工作流背后的渲染核心。无需使用 React。
 
 ## 四种使用方式
 
@@ -145,7 +145,7 @@ npx hyperframes render       # render to MP4
 
 </details>
 
-这些 Skills 教会 Agent 完整的 HyperFrames 生产闭环：规划视频、编写合规 HTML、接入可寻址动画、添加媒体素材、代码检查（lint）、预览以及渲染。它们兼容 Claude Code、Codex、Cursor、Gemini CLI、IBM Bob 及其他支持 Skills 的编程 Agent。
+这些 Skills 教会 Agent 完整的 HyperFrames 生产闭环：规划视频、编写合规 HTML、接入可寻帧动画、添加媒体素材、代码检查（lint）、预览以及渲染。它们兼容 Claude Code、Codex、Cursor、Gemini CLI、IBM Bob 及其他支持 Skills 的编程 Agent。
 
 ### 分享视频以供审阅
 
@@ -218,7 +218,7 @@ HyperFrames 内置 10 个 Skills。只需提出你的需求即可制作任意视
 
 ## 工作原理
 
-用 HTML 定义视频，通过 `data-*` 属性指定时间轴与轨道，并结合 GSAP、CSS、Lottie、Three.js、Anime.js、WAAPI 或自定义帧适配器实现可寻址动画。
+用 HTML 定义视频，通过 `data-*` 属性指定时间轴与轨道，并结合 GSAP、CSS、Lottie、Three.js、Anime.js、WAAPI 或自定义帧适配器实现可寻帧动画。
 
 ```html
 <div id="stage" data-composition-id="launch" data-start="0" data-width="1920" data-height="1080">
@@ -269,10 +269,10 @@ HyperFrames 受到 [Remotion](https://www.remotion.dev) 的启发。两者都使
 
 | | **HyperFrames** | **Remotion** |
 | --- | --- | --- |
-| 创作方式 | HTML + CSS + 可寻址动画 | React 组件 |
+| 创作方式 | HTML + CSS + 可寻帧动画 | React 组件 |
 | 构建步骤 | 无需构建；`index.html` 直接可播放 | 需要打包构建工具（Bundler） |
 | Agent 协作交付 | 纯 HTML 文件 | JSX / React 项目 |
-| 第三方动画库时钟 | 通过适配器实现可寻址、帧级精准控制 | 基于真实时钟（wall-clock）的动画模式需额外处理 |
+| 第三方动画库时钟 | 通过适配器实现可寻帧、帧级精准控制 | 基于真实时钟（wall-clock）的动画模式需额外处理 |
 | 分布式渲染 | 支持本地与 AWS Lambda 渲染路径 | Remotion Lambda，成熟的云端渲染器 |
 | 许可证 | Apache 2.0 | 源码可用的 Remotion License |
 
@@ -311,7 +311,7 @@ HyperFrames 既是开源渲染引擎，也是围绕 HTML 原生视频创作持�
 | --- | --- |
 | [`hyperframes`](packages/cli) | 用于创建、预览、检查和渲染合成工程的 CLI 工具 |
 | [`@hyperframes/core`](packages/core) | 类型定义、解析器、生成器、代码检查器、运行时与帧适配器 |
-| [`@hyperframes/engine`](packages/engine) | 基于 Puppeteer 与 FFmpeg 的可寻址页面转视频捕获引擎 |
+| [`@hyperframes/engine`](packages/engine) | 基于 Puppeteer 与 FFmpeg 的可寻帧页面转视频捕获引擎 |
 | [`@hyperframes/producer`](packages/producer) | 涵盖画面捕获、编码与音频混音的完整渲染流水线 |
 | [`@hyperframes/studio`](packages/studio) | 基于浏览器的合成编辑器界面 |
 | [`@hyperframes/player`](packages/player) | 可嵌入式的 `<hyperframes-player>` Web Component 播放器 |

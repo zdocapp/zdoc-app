@@ -17,7 +17,14 @@
     "committed_at": "2026-02-12T07:32:17Z"
   },
   "descriptions": {
+    "de": "CMDR ist ein einfacher Versionsmanager für Befehlszeilen-Tools",
     "en": "CMDR is a simple command version manager",
+    "es": "CMDR es un sencillo gestor de versiones de comandos",
+    "fr": "CMDR est un gestionnaire de versions de commandes simple",
+    "ja": "CMDR はシンプルなコマンドバージョンマネージャーです",
+    "ko": "CMDR은 간편한 명령어 버전 관리자입니다",
+    "pt": "CMDR é um gerenciador simples de versões de comandos",
+    "ru": "CMDR — простой менеджер версий команд",
     "zh": "CMDR 是一个简单的命令版本管理器"
   },
   "translations": {

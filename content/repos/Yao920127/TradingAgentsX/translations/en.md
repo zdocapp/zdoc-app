@@ -620,7 +620,7 @@ Service ports:
 | Feature              | Local Development (localhost) | Production (Railway, etc.)         |
 | -------------------- | ----------------------------- | ---------------------------------- |
 | Google Login         | Optional                      | Recommended                        |
-| Auto Data Clear      | ❌ Does not clear             | ✅ Clears on leave when logged out |
+| Auto Data Clear      | ❌ Does not clear             | ✅ Cleared on page exit when logged out |
 | PostgreSQL           | Optional                      | Required                           |
 | API Settings Storage | Persisted permanently         | Cloud-synced after login           |
 | Report History       | Persisted permanently         | Cloud-synced after login           |

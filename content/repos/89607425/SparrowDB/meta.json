@@ -14,7 +14,14 @@
     "committed_at": "2026-08-13T07:19:53Z"
   },
   "descriptions": {
+    "de": "Eine leichtgewichtige Full-Stack-SQL-Datenbank-Engine, geschrieben in Java.",
     "en": "A lightweight, full-stack SQL database engine written in Java.",
+    "es": "Un motor de base de datos SQL ligero y full-stack escrito en Java.",
+    "fr": "Un moteur de base de données SQL léger et full-stack écrit en Java.",
+    "ja": "Java で書かれた軽量なフルスタック SQL データベースエンジン。",
+    "ko": "Java로 작성된 경량 풀스택 SQL 데이터베이스 엔진.",
+    "pt": "Um mecanismo de banco de dados SQL leve e full-stack escrito em Java.",
+    "ru": "Лёгкий полнофункциональный движок SQL-базы данных, написанный на Java.",
     "zh": "一个使用 Java 编写的轻量级全栈 SQL 数据库引擎。"
   },
   "translations": {

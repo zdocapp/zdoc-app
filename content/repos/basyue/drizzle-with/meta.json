@@ -14,7 +14,14 @@
     "committed_at": "2025-12-19T03:27:37Z"
   },
   "descriptions": {
+    "de": "Tool zum Erstellen von Abfragen für Drizzle ORM",
     "en": "Query building tool for the Drizzle ORM",
+    "es": "Herramienta de construcción de consultas para Drizzle ORM",
+    "fr": "Outil de construction de requêtes pour Drizzle ORM",
+    "ja": "Drizzle ORM 向けのクエリ構築ツール",
+    "ko": "Drizzle ORM용 쿼리 빌딩 도구",
+    "pt": "Ferramenta de construção de consultas para o Drizzle ORM",
+    "ru": "Инструмент построения запросов для Drizzle ORM",
     "zh": "适用于 Drizzle ORM 的查询构建工具"
   },
   "translations": {

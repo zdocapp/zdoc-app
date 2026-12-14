@@ -276,7 +276,7 @@ fcc-agy
 - OpenAI / ChatGPT 使用你的 ChatGPT 订阅而非 API 密钥。请在管理界面中进入 **Providers → OAuth providers → OpenAI / ChatGPT → Connect**，并在浏览器中完成登录。连接完成后请重启已经在运行的智能体。
 - Anthropic 使用单独计费的 API 密钥。在 **Providers → Cloud providers → Anthropic → Configure** 中添加密钥，然后选择已发现的模型。多工作区密钥还需要配置 `ANTHROPIC_WORKSPACE_ID`。
 - OpenAI API 使用单独的 Platform API 密钥。在 **Providers → Cloud providers → OpenAI API → Configure** 中填入密钥。模型列表中可能包含无法处理编码请求的 ID，请选择文本生成模型。
-- GitHub Copilot 使用你已登录的 GitHub 账号与订阅。请先在 PATH 中安装 [Copilot CLI 1.0.83](https://github.com/github/copilot-cli/releases/tag/v1.0.83)，然后选择 **Providers → OAuth providers → GitHub Copilot → Connect**。完成登录后，在模型选择器中选取 `github_copilot/<model-id>`。可用模型与配额取决于你的订阅方案与组织策略。连接完成后请重启已经在运行的智能体。
+- GitHub Copilot 使用你已登录的 GitHub 账号与订阅。请先安装 [Copilot CLI 1.0.83](https://github.com/github/copilot-cli/releases/tag/v1.0.83) 并确保其已加入 PATH，然后选择 **Providers → OAuth providers → GitHub Copilot → Connect**。完成登录后，在模型选择器中选取 `github_copilot/<model-id>`。可用模型与配额取决于你的订阅方案与组织策略。连接完成后请重启已经在运行的智能体。
 - Azure OpenAI 使用你资源中的部署名称（deployment name）。将 `AZURE_OPENAI_BASE_URL` 设置为其完整的 v1 端点（例如 `https://YOUR-RESOURCE-NAME.openai.azure.com/openai/v1/`），并选择支持 Chat Completions 的部署。如果模型下拉框中未显示该部署名称，请将其作为自定义模型标识手动输入。
 - Mistral Codestral 与 Mistral La Plateforme 使用不同的密钥。
 - Kimi Code 订阅密钥使用 `kimi_code/` 前缀，Kimi API 额度密钥使用 `kimi/` 前缀。根据 [Kimi 社区指南](https://www.kimi.com/code/docs/en/kimi-code/community-guidelines.html)，Kimi Code 套餐仅限个人交互式编程智能体使用。
