@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "KeygraphHQ",
+  "repo": "shannon",
+  "default_branch": "main",
+  "stargazers_count": 53688,
+  "topics": [
+    "ai-penetration-testing",
+    "ai-security",
+    "api-security",
+    "appsec",
+    "ci-cd",
+    "cybersecurity",
+    "devsecops",
+    "ethical-hacking",
+    "offensive-security",
+    "owasp",
+    "penetration-testing",
+    "pentesting",
+    "pentesting-tools",
+    "red-teaming",
+    "sarif",
+    "security",
+    "security-audit",
+    "security-automation",
+    "security-testing",
+    "security-tools"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "3dae7f76b2dcf4d06b20f471b6463536d71873e0",
+    "committed_at": "2026-12-02T08:47:22Z"
+  },
+  "descriptions": {
+    "de": "Shannon ist ein KI-Pentester für Webanwendungen und APIs. Es analysiert Ihren Quellcode, identifiziert Angriffsvektoren und führt echte Exploits aus, um Schwachstellen nachzuweisen, bevor sie in die Produktion gelangen.",
+    "en": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+    "es": "Shannon es un pentester de IA para aplicaciones web y API. Analiza tu código fuente, identifica vectores de ataque y ejecuta exploits reales para demostrar vulnerabilidades antes de que lleguen a producción.",
+    "fr": "Shannon est un pentester IA pour les applications web et les API. Il analyse votre code source, identifie les vecteurs d'attaque et exécute de véritables exploits pour prouver les vulnérabilités avant qu'elles n'atteignent la production.",
+    "ja": "Shannon は Web アプリケーションおよび API 向けの AI ペネトレーションテスターです。ソースコードを解析し、攻撃ベクトルを特定して実際のエクスプロイトを実行することで、本番環境への到達前に脆弱性を実証します。",
+    "ko": "Shannon은 웹 애플리케이션 및 API를 위한 AI 모의 해킹 도구입니다. 소스 코드를 분석하고 공격 벡터를 식별한 뒤 실제 익스플로잇을 실행해 프로덕션 배포 전에 취약점을 입증합니다.",
+    "pt": "Shannon é um pentester de IA para aplicações web e APIs. Ele analisa seu código-fonte, identifica vetores de ataque e executa exploits reais para comprovar vulnerabilidades antes que cheguem à produção.",
+    "ru": "Shannon — ИИ-пентестер для веб-приложений и API. Он анализирует исходный код, выявляет векторы атак и выполняет реальные эксплойты для подтверждения уязвимостей до попадания в продакшен.",
+    "zh": "Shannon 是一款面向 Web 应用与 API 的 AI 渗透测试工具。它能分析源代码、识别攻击向量并执行真实漏洞利用，在漏洞进入生产环境前加以验证。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "3dae7f76b2dcf4d06b20f471b6463536d71873e0",
+      "translated_at": "2026-12-14T08:46:21Z"
+    }
+  }
+}
