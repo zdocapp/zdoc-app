@@ -21,7 +21,7 @@ GPUI 目前仍处于 1.0 之前的阶段，正随着 Zed 与 Delta 持续快速�
 * **极致性能：** 直接调用各平台图形 API（`Metal`、`DirectX 11`、`wgpu`、WebAssembly）以 120fps 渲染界面。
 * **熟悉的布局与样式：** 采用 Flexbox 布局，间距、颜色、边框与悬停状态通过类似 Tailwind 类名风格的 Rust 链式方法调用来编写。
 * **声明式视图与显式状态：** 视图如同 React 一样根据状态构建元素树，但无需虚拟 DOM 或 Hooks：直接更新普通 Rust 结构体并调用 `cx.notify()`，GPUI 便会绘制下一帧。
-* **历经生产环境验证：** 在桌面端与 Web 端毫秒不差地驱动着 [Zed](https://zed.dev) 与 [Delta](https://delta.dev)。
+* **历经生产环境验证：** 在桌面端与 Web 端实时稳定地驱动着 [Zed](https://zed.dev) 与 [Delta](https://delta.dev)。
 
 ## 文档资源
 

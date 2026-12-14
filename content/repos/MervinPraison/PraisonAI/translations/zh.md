@@ -1302,7 +1302,7 @@ pip install praisonai
 </details>
 
 <details>
-<summary><strong>API key not found / Authentication error</strong></summary>
+<summary><strong>未找到 API 密钥 / 认证错误</strong></summary>
 
 请确认已正确设置 API 密钥：
 ```bash

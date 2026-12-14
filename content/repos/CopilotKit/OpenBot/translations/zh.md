@@ -65,7 +65,7 @@ https://github.com/user-attachments/assets/c60f07da-8b6d-46eb-a573-17fc1e65a644
 <div align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/openbot-stack-dark.svg">
-  <img src="docs/assets/openbot-stack-light.svg" alt="OpenBot's modular stack: an enterprise workspace over built-in or AG-UI agents, your models, MCP tools, configurable infrastructure, and deployment on your laptop or Kubernetes." width="90%">
+  <img src="docs/assets/openbot-stack-light.svg" alt="OpenBot 的模块化技术栈：在内置 Bot 或 AG-UI 智能体、自有模型、MCP 工具与可配置基础设施之上构建的企业级工作空间，支持部署在个人电脑或 Kubernetes 上。" width="90%">
 </picture>
 </div>
 
@@ -91,7 +91,7 @@ OpenBot 由三部分组成。在个人电脑上，安装程序会自动为你启
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/architecture-overview-dark.svg">
-  <img src="docs/assets/architecture-overview-light.svg" alt="Open-source frontends (web, Mac, Windows, iOS, Android, Slack, Teams, or your own) reach the OpenBot backend through the OpenBot API. Its core includes CopilotKit Intelligence for memory, learning, and governance. Lanes run from the core, each with a built-in option inside the backend and your own outside it: agents (Built-in Bots or your own custom agents, or any agent such as ADK, LangChain, or Claude Agent SDK, hosted on AgentCore, LangSmith, Gemini Agent Runtime, or elsewhere), computers (a virtual machine for every user and bot, or your own sandbox such as Daytona, E2B, or Modal), tools (thousands of built-in connectors, or any MCP server or hub), and vaults (the built-in vault, or 1Password, HashiCorp Vault, or AWS Secrets Manager). More lanes follow the same pattern." width="100%">
+  <img src="docs/assets/architecture-overview-light.svg" alt="开源前端（Web、Mac、Windows、iOS、Android、Slack、Teams 或自建前端）通过 OpenBot API 连接至 OpenBot 后端。其核心包含负责记忆、学习与治理的 CopilotKit Intelligence。从核心延伸出多条通道，每条通道均支持后端内置方案与外部自有方案：智能体（内置 Bot、自定义智能体，或部署在 AgentCore、LangSmith、Gemini Agent Runtime 等平台的 ADK、LangChain、Claude Agent SDK 等任意智能体）、计算机（为每位用户和 Bot 提供的虚拟机，或 Daytona、E2B、Modal 等自有沙箱）、工具（数千个内置连接器，或任意 MCP 服务器/中心），以及凭据库（内置凭据库，或 1Password、HashiCorp Vault、AWS Secrets Manager）。更多通道同样遵循这一模式。" width="100%">
 </picture>
 
 | 组件 | 职责说明 |
@@ -207,8 +207,7 @@ cd OpenBot
 
 示例配置设置了 `OPENBOT_SINGLE_USER=true`，方便你以本地管理员身份体验应用。在向他人开放访问前，请先配置[登录认证](#sign-in)。
 
-> **使用 AI 助手协助配置？** 请先将 [`prompt.txt`](prompt.txt) 粘贴给它。其中包含与下文相同的步骤以及容易踩坑的细节：`
-> `.env.example` 中的哪些空白键需要你自行填写（CopilotKit 密钥与模型密钥）、哪些由启动脚本自动填充，以及各类启动拒绝提示的含义。其中每项说明均已与本仓库核对一致。
+> **使用 AI 助手协助配置？** 请先将 [`prompt.txt`](prompt.txt) 粘贴给它。其中包含与下文相同的步骤以及容易踩坑的细节：`.env.example` 中的哪些空白键需要你自行填写（CopilotKit 密钥与模型密钥）、哪些由启动脚本自动填充，以及各类启动拒绝提示的含义。其中每项说明均已与本仓库核对一致。
 
 1. 创建 `.env`:
 
@@ -246,16 +245,9 @@ cd OpenBot
 
    `login` 会在本机打开浏览器。在无浏览器的环境中（例如通过 SSH），可使用 `npx --yes copilotkit@latest login --device` 在任意浏览器中通过验证码登录。`project select` 会在终端中询问目标项目；在无交互终端的环境下可直接指定：`npx --yes copilotkit@latest project select --project <slug or id> --json`。
 
-   该助手会为所选项目签发运行时密钥、创建或复用其 `openbot` Learning 容器，并将两项配置写入 `.env`。它会保留
-   自定义容器分配且绝不覆盖已有的 OpenBot 密钥；若已设置密钥，仅在对应项目中缺少 `openbot` 容器时才创建。
-   对于全新的自托管部署，请将 `INTELLIGENCE_API_URL` 设为该部署的 HTTPS API 源地址（本地部署为 `http://localhost`），然后直接运行助手而无需执行前述两条 `npx` 命令。它会打开一个独立的 Chrome 或 Edge 窗口供你正常登录并选择项目（请先安装其中任一浏览器）。对于由 CLI 管理的本地评估安装，它会使用最新安装或缓存的 CopilotKit CLI 发现对应的控制台，并通过该控制台完成登录与会话请求；发现过程通过 Bun 离线执行，无需下载 CLI，也不要求 PATH 中存在 `npx`。若无可用 CLI，手动托管的部署会直接使用其 API 源地址登录。按浏览器提示完成本地授权批准后，运行时 API URL 保持不变；助手会写入 API URL、密钥与容器名，但不会写入 `INTELLIGENCE_GATEWAY_WS_URL`，需自行将其设为同一部署地址。一旦 `openbot` 容器存在，除非 [Admin → Automatic Learning](docs/automatic-learning.md) 中已有保存的设置，服务端会自动将其设为默认。
-   托管版 Intelligence 无需单独的许可令牌。
+   该助手会为所选项目签发运行时密钥、创建或复用其 `openbot` Learning 容器，并将两项配置写入 `.env`。它会保留自定义容器分配且绝不覆盖已有的 OpenBot 密钥；若已设置密钥，仅在对应项目中缺少 `openbot` 容器时才创建。对于全新的自托管部署，请将 `INTELLIGENCE_API_URL` 设为该部署的 HTTPS API 源地址（本地部署为 `http://localhost`），然后直接运行助手而无需执行前述两条 `npx` 命令。它会打开一个独立的 Chrome 或 Edge 窗口供你正常登录并选择项目（请先安装其中任一浏览器）。对于由 CLI 管理的本地评估安装，它会使用最新安装或缓存的 CopilotKit CLI 发现对应的控制台，并通过该控制台完成登录与会话请求；发现过程通过 Bun 离线执行，无需下载 CLI，也不要求 PATH 中存在 `npx`。若无可用 CLI，手动托管的部署会直接使用其 API 源地址登录。按浏览器提示完成本地授权批准后，运行时 API URL 保持不变；助手会写入 API URL、密钥与容器名，但不会写入 `INTELLIGENCE_GATEWAY_WS_URL`，需自行将其设为同一部署地址。一旦 `openbot` 容器存在，除非 [Admin → Automatic Learning](docs/automatic-learning.md) 中已有保存的设置，服务端会自动将其设为默认。托管版 Intelligence 无需单独的许可令牌。
 
-   运行 `bash scripts/start.sh` 时，同一 CopilotKit CLI 登录态也会自动配置 Composio。若无法完成，OpenBot 仍可正常启动，仅应用集成暂不可用。你也可以先运行 `bun run setup:composio` 单独准备，或稍后重试；它不依赖 Learning 容器。该助手会为当前安装创建或复用一个隔离的 Composio 项目，并将其项目密钥保存至 `.env`。
-   现有的 Composio 密钥与 Arcade 配置均会保留。请妥善保留私有文件
-   `.env.openbot-installation-id`（在重启和配置中断期间均需保留）；
-   切勿将其复制到新的安装目录。此流程要求已发布的 CopilotKit CLI 包含 `integrations composio provision` 命令，且已启用托管配置服务。
-   部署准备详见 [Composio 配置](docs/plugins/composio.md#automatic-project-setup)。
+   运行 `bash scripts/start.sh` 时，同一 CopilotKit CLI 登录态也会自动配置 Composio。若无法完成，OpenBot 仍可正常启动，仅应用集成暂不可用。你也可以先运行 `bun run setup:composio` 单独准备，或稍后重试；它不依赖 Learning 容器。该助手会为当前安装创建或复用一个隔离的 Composio 项目，并将其项目密钥保存至 `.env`。现有的 Composio 密钥与 Arcade 配置均会保留。请妥善保留私有文件 `.env.openbot-installation-id`（在重启和配置中断期间均需保留）；切勿将其复制到新的安装目录。此流程要求已发布的 CopilotKit CLI 包含 `integrations composio provision` 命令，且已启用托管配置服务。部署准备详见 [Composio 配置](docs/plugins/composio.md#automatic-project-setup)。
 
 3. 填写其余必填项：
 
@@ -296,8 +288,7 @@ OpenBot 会直接读取这些配置，无需复制或重命名密钥。旧配置
 
 ## 容器部署
 
-单个镜像即可打包前端应用、API、Bot 驱动的浏览器以及可选的 PostgreSQL。沿用同一份
-`.env` 文件，无需 Kubernetes。
+单个镜像即可打包前端应用、API、Bot 驱动的浏览器以及可选的 PostgreSQL。沿用同一份 `.env` 文件，无需 Kubernetes。
 
 ```sh
 # The published image. Nothing to clone and nothing to build.
@@ -335,7 +326,7 @@ docker run -p 3001:3001 --env-file .env \
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-dark.svg">
-  <img src="assets/architecture-light.svg" alt="You talk to the server, which sends the turn to a Bot over AG-UI. Every tool call the Bot makes comes back through the gateway, which resolves the target, decides it against your policy, records an audit row, and only then acts, or refuses and names the rule. Allowed browser and file actions reach that Bot's own computer, one container each with its own Chromium, logins and workspace, built by the supervisor. Decisions land in PostgreSQL and threads in CopilotKit Intelligence.">
+  <img src="assets/architecture-light.svg" alt="你与服务端对话，服务端通过 AG-UI 将对话轮次发送给 Bot。Bot 发起的每次工具调用都会经由网关返回，网关解析调用目标、依据策略做出判定、记录审计日志，然后才执行操作或拒绝执行并注明所触发的规则。获准的浏览器和文件操作会送达该 Bot 专属的计算机——由 supervisor 构建的独立容器，配备专属的 Chromium、登录状态与工作空间。判定记录存入 PostgreSQL，对话线程存入 CopilotKit Intelligence。">
 </picture>
 
 ## 主要功能界面
