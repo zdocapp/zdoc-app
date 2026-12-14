@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "owner": "Yao920127",
+  "repo": "TradingAgentsX",
+  "default_branch": "main",
+  "stargazers_count": 11,
+  "topics": [
+    "ai",
+    "ai-agent",
+    "ai-agents",
+    "alibaba",
+    "anthropic",
+    "chatgpt",
+    "claude",
+    "docker",
+    "docker-compose",
+    "fastapi",
+    "finance",
+    "finance-app",
+    "gemini",
+    "google",
+    "grok",
+    "multi-agent",
+    "nextjs",
+    "openai",
+    "qwen",
+    "xai"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "e861f9dcb48ed82184ed1ac73aa560297d621fcf",
+    "committed_at": "2026-12-13T21:30:53Z"
+  },
+  "descriptions": {
+    "zh": "",
+    "en": "",
+    "ja": "",
+    "ko": ""
+  },
+  "translations": {
+    "en": {
+      "source_sha": "e861f9dcb48ed82184ed1ac73aa560297d621fcf",
+      "translated_at": "2026-12-14T12:41:32Z"
+    },
+    "ja": {
+      "source_sha": "e861f9dcb48ed82184ed1ac73aa560297d621fcf",
+      "translated_at": "2026-12-14T12:41:32Z"
+    },
+    "ko": {
+      "source_sha": "e861f9dcb48ed82184ed1ac73aa560297d621fcf",
+      "translated_at": "2026-12-14T12:41:32Z"
+    }
+  }
+}
