@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "Alishahryar1",
+  "repo": "free-claude-code",
+  "default_branch": "main",
+  "stargazers_count": 79625,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "a5c69dc46a4a9bb5891c741ad4e7db64405859a1",
+    "committed_at": "2026-12-14T05:39:16Z"
+  },
+  "descriptions": {
+    "de": "Nutzen Sie Claude Code, Codex, Antigravity, VSCode, Pi und OpenCode (sowie 6 weitere Harnesses) kostenlos (über 1,3 Mrd. kostenlose Tokens) im Terminal, in der App, in der IDE, auf dem Smartphone und jetzt auch im Browser mit nativen Browser-Sitzungen (Multi-Harness + Multi-Modell) wie OpenClaw (mit Sprachunterstützung und ToS-konform)",
+    "en": "Use Claude Code, Codex, Antigravity, VSCode, Pi, and OpenCode (and 6 other harnesses) for free (1.3B+ free tokens) from your terminal, app, IDE, or phone, and now from the browser with native browser sessions (multi-harness + multi-model) like OpenClaw (voice supported + ToS friendly)",
+    "es": "Usa Claude Code, Codex, Antigravity, VSCode, Pi y OpenCode (y otros 6 harnesses) gratis (más de 1300 millones de tokens gratuitos) desde tu terminal, app, IDE o teléfono, y ahora desde el navegador con sesiones nativas (multi-harness y multimodelo) como OpenClaw (compatible con voz y conforme a los ToS)",
+    "fr": "Utilisez Claude Code, Codex, Antigravity, VSCode, Pi et OpenCode (ainsi que 6 autres harnesses) gratuitement (plus de 1,3 milliard de tokens gratuits) depuis votre terminal, application, IDE ou téléphone, et désormais depuis le navigateur avec des sessions natives (multi-harness + multimodèle) comme OpenClaw (voix prise en charge et conforme aux ToS)",
+    "ja": "Claude Code、Codex、Antigravity、VSCode、Pi、OpenCode（およびその他 6 つのハーネス）を、ターミナル、アプリ、IDE、スマートフォン、さらに OpenClaw のようなネイティブブラウザセッション（マルチハーネス＋マルチモデル、音声対応・利用規約準拠）経由のブラウザから無料（13 億以上の無料トークン）で利用可能",
+    "ko": "터미널, 앱, IDE, 스마트폰은 물론 이제 OpenClaw 같은 네이티브 브라우저 세션(멀티 하네스 + 멀티 모델, 음성 지원 및 ToS 준수)을 통해 브라우저에서도 Claude Code, Codex, Antigravity, VSCode, Pi, OpenCode(및 기타 6개 하네스)를 무료(13억+ 무료 토큰)로 사용하세요",
+    "pt": "Use Claude Code, Codex, Antigravity, VSCode, Pi e OpenCode (e outros 6 harnesses) gratuitamente (mais de 1,3 bilhão de tokens grátis) no terminal, app, IDE ou celular, e agora no navegador com sessões nativas (multi-harness + multimodelo) como o OpenClaw (com suporte a voz e em conformidade com os ToS)",
+    "ru": "Используйте Claude Code, Codex, Antigravity, VSCode, Pi и OpenCode (и ещё 6 окружений) бесплатно (1,3 млрд+ бесплатных токенов) из терминала, приложения, IDE или с телефона, а теперь и из браузера с нативными браузерными сессиями (мультиокружение + мультимодельность), как в OpenClaw (поддержка голоса и соблюдение ToS)",
+    "zh": "免费使用 Claude Code、Codex、Antigravity、VSCode、Pi 和 OpenCode（及其他 6 种框架，提供超 13 亿免费 Token），支持终端、应用、IDE 和手机，现已新增类 OpenClaw 的原生浏览器会话（多框架 + 多模型，支持语音且符合服务条款）"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "a5c69dc46a4a9bb5891c741ad4e7db64405859a1",
+      "translated_at": "2026-12-14T12:41:32Z"
+    }
+  }
+}
