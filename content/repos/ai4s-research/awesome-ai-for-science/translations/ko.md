@@ -658,6 +658,7 @@
 - [mLLMCelltype](https://github.com/cafferychen777/mLLMCelltype) - 단일세포 전사체의 자동 세포 유형 주석을 위한 다중 LLM 합의 프레임워크로, 10개 이상 대규모 언어 모델의 예측을 반복 토론과 불확실성 정량화로 통합하여 단일 모델 편향을 줄입니다. 참조 데이터셋 없이 최대 95% 정확도를 달성하며, CRAN R 패키지와 PyPI Python 패키지로 Scanpy/Seurat 연동과 함께 제공됩니다 (2025)
 - [Cell2Sentence](https://github.com/vandijklab/cell2sentence) - 단일세포 전사체를 통해 대규모 언어 모델에 생물학의 언어를 가르칩니다 (ICML 2024)
 - [OmicVerse](https://github.com/Starlitnightly/omicverse) - 벌크·단일세포·공간 RNA-seq 다중 오믹스 분석을 위한 통합 Python 프레임워크로, 딥러닝 디컨볼루션(VAE)과 그래프 신경망을 갖추고 Bindea, scanpy, squidpy 생태계를 연결합니다 (Nature Communications 2024)
+- [SAVE (ICLR 2026)](https://github.com/fdu-wangfeilab/sc-save) - LLM 기반 Optimal Transport Gene Block Attention, Gene-Block Attention VAE 및 DiT 조건부 OT 플로우 매칭을 결합한 다중 조건 단일세포 RNA-seq 생성, 제로샷 배치 효과 보정 및 섭동 예측 도구; GenePT 임베딩을 통해 약 2만 개의 비정렬 유전자를 경로 일관성 블록으로 그룹화하여 RTX 3090 학습 시간을 191배 단축(2,391분에서 12.5분)하면서도 이중 조건 및 미지의 5개 조건 생성 벤치마크에서 scDiffusion과 CFGen보다 낮은 Wasserstein 거리를 달성; 사전 학습된 Hugging Face 모델과 재현 가능한 Colab 노트북이 포함된 `sc-save` PyPI 패키지 및 CLI로 제공 (복단대학교, arXiv 2604.16776, 스타 4+, MIT 라이선스, 2026)
 - [ChatSpatial](https://github.com/cafferychen777/ChatSpatial) - 자연어로 공간 전사체 분석을 가능하게 하는 MCP 서버로, SpaGCN, Cell2location, LIANA+, CellRank 등 60개 이상의 방법을 통합하며 Visium, Xenium, MERFISH 플랫폼을 지원합니다
 - [Enformer](https://github.com/google-deepmind/deepmind-research/tree/master/enformer) - 유전자 발현 예측
 - [Borzoi (Nature Genetics 2025)](https://github.com/calico/borzoi) - 52만 4천 염기 DNA 서열에서 32 bp 해상도로 세포·조직 특이적 RNA-seq 커버리지를 직접 예측하는 심층 컨볼루션-Transformer 유전체 모델로, 전사·스플라이싱·폴리아데닐화 조절을 통합합니다. 여러 조절 계층에 걸쳐 비암호화 변이 효과를 점수화하며 QTL 벤치마크에서 특화 모델(APARENT2, Pangolin)과 대등하거나 능가하고, 7,611개 인간 + 2,608개 마우스 ENCODE/GTEx 트랙으로 사전학습되었으며 가중치는 HuggingFace에 공개되어 있습니다 (Calico Life Sciences, 268+ stars, Apache 2.0, 2023-2026)
@@ -753,6 +754,7 @@
 - [QuPath](https://github.com/qupath/qupath) - 디지털 병리와 연구를 위한 오픈소스 생물 이미지 분석 플랫폼으로, AI 기반 세포 검출, 조직 분류, 전슬라이드 이미지 분석을 갖추고 확장 가능한 스크립트와 플러그인 아키텍처를 제공합니다 (1.3K+ stars, 활발히 유지보수)
 - [BioImage.IO](https://github.com/bioimage-io/core-bioimage-io-python) - AI 생물 이미지 분석을 위한 커뮤니티 주도 모델 저장소이자 배포 인프라로, 딥러닝 모델을 Fiji, Ilastik, napari 등 과학 이미징 도구 전반에서 표준적으로 공유·검증·크로스플랫폼 실행할 수 있게 합니다 (EPFL, EMBL 및 글로벌 협력자, 활발히 유지보수)
 - [CAREamics (Jug Lab, EMBL / Human Technopole)](https://github.com/CAREamics/careamics) - AI 현미경 이미지 복원을 위한 딥러닝 라이브러리로, CARE(내용 인식 복원, Nature Methods 2018), Noise2Void/Noise2Fast 자기지도 노이즈 제거 및 관련 픽셀 복원 알고리즘을 PyTorch Lightning 백엔드 위의 통합된 pip 설치 가능 학습/추론 API로 구현합니다. Fiji 플러그인과 napari 통합을 갖추고 광학·전자 현미경의 노이즈 제거, 디컨볼루션, 초해상도, 가상 염색 워크플로를 지원합니다 (CSBDeep의 후속, 157+ stars, BSD-3-Clause, 활발히 유지보수, 2023-2026)
+- [VisCy (Chan Zuckerberg Biohub, Nature Machine Intelligence 2025)](https://github.com/Biohub/VisCy) - 이미지 기반 단일세포 표현형 분석을 위한 컴퓨터 비전 모델 학습 및 배포용 딥러닝 파이프라인: 무표지 위상차 및 DIC 현미경 영상에서 세포핵, 세포막 및 다중 형광 소기관 마커를 견고하게 가상 염색하는 Cytoland(Liu, Hirata-Miyasaki et al., Nature Machine Intelligence 2025)와 타임랩스 현미경 영상에서 세포 및 소기관 역학을 자기지도 대조 학습하는 DynaCLR을 포함; 모듈형 PyPI 패키지, 통합 `viscy` CLI, SLURM/Nextflow 워크플로우를 갖춘 uv 모노레포로 구성 (스타 108+, BSD-3-Clause, 활발히 유지보수 중)
 ### ⚛ 화학 및 재료
 
 #### 화학을 위한 LLM

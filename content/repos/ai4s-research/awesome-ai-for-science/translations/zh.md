@@ -659,6 +659,7 @@
 - [mLLMCelltype](https://github.com/cafferychen777/mLLMCelltype) - 用于单细胞转录组自动细胞类型注释的多 LLM 共识框架，整合 10 多个大语言模型的预测并进行迭代讨论与不确定性量化，以降低单一模型的偏差，在无参考数据集的情况下可达 95% 准确率；以 CRAN R 包与 PyPI Python 包形式提供，并与 Scanpy/Seurat 集成（2025）
 - [Cell2Sentence](https://github.com/vandijklab/cell2sentence) - 通过单细胞转录组学教大语言模型"生物学语言"（ICML 2024）
 - [OmicVerse](https://github.com/Starlitnightly/omicverse) - 面向 bulk、单细胞与空间 RNA-seq 多组学分析的统一 Python 框架，包含深度学习反卷积（VAE）与图神经网络，贯通 Bindea、Bindea、scanpy 与 squidpy 生态（Nature Communications 2024）
+- [SAVE (ICLR 2026)](https://github.com/fdu-wangfeilab/sc-save) - 结合 LLM 引导的最优传输基因块注意力（Optimal Transport Gene Block Attention）、Gene-Block Attention VAE 与 DiT 条件 OT 流匹配的多条件单细胞 RNA-seq 生成、零样本批次效应校正与扰动预测框架；通过 GenePT 嵌入将约 2 万个无序基因分组为通路一致的基因块，将 RTX 3090 训练时间缩短 191 倍（从 2,391 分钟降至 12.5 分钟），同时在双条件及未见 5 条件生成基准上取得比 scDiffusion 和 CFGen 更低的 Wasserstein 距离；以 `sc-save` PyPI 包及 CLI 形式发布，附带预训练 Hugging Face 模型与可复现 Colab 笔记本（复旦大学，arXiv 2604.16776，4+ Stars，MIT 许可证，2026）
 - [ChatSpatial](https://github.com/cafferychen777/ChatSpatial) - 可通过自然语言进行空间转录组分析的 MCP 服务器，整合 SpaGCN、Cell2location、LIANA+、CellRank 等 60 多种方法，支持 Visium、Xenium、MERFISH 平台
 - [Enformer](https://github.com/google-deepmind/deepmind-research/tree/master/enformer) - 基因表达预测
 - [Borzoi (Nature Genetics 2025)](https://github.com/calico/borzoi) - 深度卷积-Transformer 基因组模型，可直接从 52.4 万碱基的 DNA 序列以 32 bp 分辨率预测细胞与组织特异的 RNA-seq 覆盖度，统一了转录、剪接与多聚腺苷酸化调控；可跨多个调控层面对非编码变异效应打分，在 QTL 基准上与专用模型（APARENT2、Pangolin）相当或更优，并在 7611 条人类与 2608 条小鼠 ENCODE/GTEx 轨道上预训练，权重发布于 HuggingFace（Calico Life Sciences，268+ stars，Apache 2.0，2023-2026）
@@ -754,6 +755,7 @@
 - [QuPath](https://github.com/qupath/qupath) - 面向数字病理与研究的开源生物图像分析平台，具备 AI 驱动的细胞检测、组织分类与全切片图像分析能力，并提供可扩展的脚本与插件架构（1.3K+ stars，持续维护）
 - [BioImage.IO](https://github.com/bioimage-io/core-bioimage-io-python) - 社区驱动的模型库与部署基础设施，用于 AI 生物图像分析，使深度学习模型可在 Fiji、Ilastik、napari 等科学成像工具间标准化共享、验证与跨平台执行（EPFL、EMBL 及全球合作者，持续维护）
 - [CAREamics (Jug Lab, EMBL / Human Technopole)](https://github.com/CAREamics/careamics) - 用于 AI 显微图像复原的深度学习库，把 CARE（内容感知复原，Nature Methods 2018）、Noise2Void/Noise2Fast 自监督去噪及相关像素复原算法实现为基于 PyTorch Lightning 的统一、可通过 pip 安装的训练/推断 API，并提供 Fiji 插件与 napari 集成，支持光学与电子显微中的去噪、反卷积、超分辨与虚拟染色工作流（CSBDeep 的继任者，157+ stars，BSD-3-Clause，持续维护，2023-2026）
+- [VisCy (Chan Zuckerberg Biohub, Nature Machine Intelligence 2025)](https://github.com/Biohub/VisCy) - 用于训练和部署基于图像的单细胞表型分析计算机视觉模型的深度学习流水线：包含 Cytoland，可从无标记相差和 DIC 显微成像中稳健地对细胞核、细胞膜及多种荧光细胞器标记物进行虚拟染色（Liu, Hirata-Miyasaki et al., Nature Machine Intelligence 2025）；以及 DynaCLR，用于从延时显微成像中自监督对比学习细胞与细胞器动态；采用 uv Monorepo 组织，提供模块化 PyPI 包、统一的 `viscy` CLI 及 SLURM/Nextflow 工作流（108+ Stars，BSD-3-Clause，积极维护）
 ### ⚛ 化学与材料
 
 #### 化学领域的 LLM
