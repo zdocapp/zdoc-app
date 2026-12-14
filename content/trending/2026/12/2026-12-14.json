@@ -1,0 +1,557 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-14",
+  "updated_at": "2026-12-14T01:42:41.035Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "mksglu",
+      "repo": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+      "descriptions": {
+        "de": "Kostenloses lokales Plugin, das Tool-Ausgaben aus dem Kontextfenster Ihres Coding-Agents heraushält. Sandbox und SQLite-FTS5-Suche, 99 % weniger Bytes im Kontext. Funktioniert mit Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI und 4 weiteren Agents. Keine Telemetrie.",
+        "en": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
+        "es": "Complemento local gratuito que mantiene la salida de herramientas fuera de la ventana de contexto de tu agente de programación. Sandbox y búsqueda SQLite FTS5, 99 % menos bytes en contexto. Compatible con Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI y 4 agentes más. Cero telemetría.",
+        "fr": "Plugin local gratuit qui maintient les sorties d'outils hors de la fenêtre de contexte de votre agent de codage. Sandbox et recherche SQLite FTS5, 99 % d'octets en moins dans le contexte. Compatible avec Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI et 4 autres agents. Zéro télémétrie.",
+        "ja": "ツール出力をコーディングエージェントのコンテキストウィンドウから除外する無料のローカルプラグイン。サンドボックスと SQLite FTS5 検索によりコンテキスト消費を 99% 削減。Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI など計 11 種のエージェントに対応。テレメトリなし。",
+        "ko": "도구 출력을 코딩 에이전트의 컨텍스트 창 밖으로 분리해 주는 무료 로컬 플러그인. 샌드박스와 SQLite FTS5 검색으로 컨텍스트 바이트를 99% 절감합니다. Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI 외 4개 에이전트를 지원하며 텔레메트리가 전혀 없습니다.",
+        "pt": "Plugin local gratuito que mantém a saída de ferramentas fora da janela de contexto do seu agente de programação. Sandbox e busca SQLite FTS5, 99% menos bytes no contexto. Funciona com Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI e mais 4 agentes. Zero telemetria.",
+        "ru": "Бесплатный локальный плагин, который выносит вывод инструментов за пределы контекстного окна вашего coding-агента. Песочница и поиск SQLite FTS5 — на 99% меньше байт в контексте. Работает с Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI и ещё 4 агентами. Без телеметрии.",
+        "zh": "免费本地插件，将工具输出隔离在编程 Agent 的上下文窗口之外。内置沙箱与 SQLite FTS5 搜索，上下文体积减少 99%。支持 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 等 11 款 Agent，零遥测。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 39123,
+      "forks": 2785,
+      "today_stars": 1059,
+      "built_by": [
+        {
+          "username": "mksglu",
+          "profile_url": "https://github.com/mksglu",
+          "avatar": "https://avatars.githubusercontent.com/u/6067714?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ipedro",
+          "profile_url": "https://github.com/ipedro",
+          "avatar": "https://avatars.githubusercontent.com/u/380338?s=40&v=4"
+        },
+        {
+          "username": "ousamabenyounes",
+          "profile_url": "https://github.com/ousamabenyounes",
+          "avatar": "https://avatars.githubusercontent.com/u/2910651?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "DietrichGebert",
+      "repo": "ponytail",
+      "url": "https://github.com/DietrichGebert/ponytail",
+      "description": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "descriptions": {
+        "de": "Lässt Ihren KI-Agenten wie den faulsten Senior-Entwickler im Raum denken. Der beste Code ist der Code, den Sie nie geschrieben haben.",
+        "en": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+        "es": "Hace que tu agente de IA piense como el desarrollador senior más vago de la sala. El mejor código es el que nunca escribiste.",
+        "fr": "Fait réfléchir votre agent IA comme le développeur senior le plus paresseux de la salle. Le meilleur code est celui que vous n'avez jamais écrit.",
+        "ja": "AI エージェントを、その場で一番面倒くさがりなシニア開発者のように考えさせます。最高のコードは、書かずに済ませたコードです。",
+        "ko": "AI 에이전트가 방 안에서 가장 게으른 시니어 개발자처럼 생각하게 합니다. 최고의 코드는 쓰지 않아도 되는 코드입니다.",
+        "pt": "Faz seu agente de IA pensar como o desenvolvedor sênior mais preguiçoso da sala. O melhor código é aquele que você nunca escreveu.",
+        "ru": "Заставляет ваш ИИ-агент мыслить как самый ленивый старший разработчик в комнате. Лучший код — это код, который вы никогда не писали.",
+        "zh": "让你的 AI Agent 像屋里最懒的资深开发一样思考：最好的代码，就是你从没写过的代码。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 212032,
+      "forks": 12789,
+      "today_stars": 1316,
+      "built_by": [
+        {
+          "username": "DietrichGebert",
+          "profile_url": "https://github.com/DietrichGebert",
+          "avatar": "https://avatars.githubusercontent.com/u/137048761?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ousamabenyounes",
+          "profile_url": "https://github.com/ousamabenyounes",
+          "avatar": "https://avatars.githubusercontent.com/u/2910651?s=40&v=4"
+        },
+        {
+          "username": "Lakshya77089",
+          "profile_url": "https://github.com/Lakshya77089",
+          "avatar": "https://avatars.githubusercontent.com/u/169168095?s=40&v=4"
+        },
+        {
+          "username": "dhedhialy",
+          "profile_url": "https://github.com/dhedhialy",
+          "avatar": "https://avatars.githubusercontent.com/u/91044156?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "cloudflare",
+      "repo": "security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "descriptions": {
+        "de": "Ein Coding-Agent-Skill für mehrphasige Sicherheitsaudits mit unabhängig verifizierten, maschinenlesbaren Ergebnissen",
+        "en": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+        "es": "Una skill de agente de programación para auditorías de seguridad multifase con hallazgos verificados de forma independiente y legibles por máquina",
+        "fr": "Une skill d'agent de codage pour des audits de sécurité multi-phases avec des résultats vérifiés indépendamment et lisibles par machine",
+        "ja": "独立検証済みの機械可読な結果を出力する、多段階セキュリティ監査向けのコーディングエージェント skill",
+        "ko": "독립적으로 검증된 기계 판독 가능한 결과를 제공하는 다단계 보안 감사용 코딩 에이전트 skill",
+        "pt": "Uma skill de agente de programação para auditorias de segurança multifásicas com resultados verificados de forma independente e legíveis por máquina",
+        "ru": "Навык кодинг-агента для многоэтапных аудитов безопасности с независимо проверяемыми машиночитаемыми результатами",
+        "zh": "用于多阶段安全审计的编码 Agent Skill，产出经独立验证、机器可读的审计结果"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 87063,
+      "forks": 6392,
+      "today_stars": 820,
+      "built_by": [
+        {
+          "username": "literally-dan",
+          "profile_url": "https://github.com/literally-dan",
+          "avatar": "https://avatars.githubusercontent.com/u/9935415?s=40&v=4"
+        },
+        {
+          "username": "CooperSheroy",
+          "profile_url": "https://github.com/CooperSheroy",
+          "avatar": "https://avatars.githubusercontent.com/u/59650384?s=40&v=4"
+        },
+        {
+          "username": "kennysarnoski-jarvis",
+          "profile_url": "https://github.com/kennysarnoski-jarvis",
+          "avatar": "https://avatars.githubusercontent.com/u/228360615?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "twobirdsfly",
+      "repo": "Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "descriptions": {
+        "de": "Plattformübergreifender Client für Erwachseneninhalte mit Bildergalerien, Videos, Audio, Romanen und Spielen; einheitliche Suche, Ranglisten, Lesen und Wiedergabe, Abonnement-Tracking, Offline-Downloads und Datenschutz.",
+        "en": "Cross-platform adult content client for image galleries, videos, audio, novels and game resources; unified search, rankings, reading and playback, subscription tracking, offline downloads and privacy controls.",
+        "es": "Cliente multiplataforma de contenido para adultos para galerías de imágenes, vídeos, audio, novelas y juegos; búsqueda unificada, rankings, lectura y reproducción, suscripciones, descargas sin conexión y controles de privacidad.",
+        "fr": "Client multiplateforme de contenu adulte pour galeries d'images, vidéos, audio, romans et jeux : recherche unifiée, classements, lecture et écoute, abonnements, téléchargements hors ligne et contrôles de confidentialité.",
+        "ja": "画像ギャラリー、動画、音声、小説、ゲーム向けのクロスプラットフォーム成人向けコンテンツクライアント。統合検索、ランキング、閲覧・再生、フォロー購読、オフラインダウンロード、プライバシー保護に対応。",
+        "ko": "이미지 갤러리, 동영상, 오디오, 소설, 게임을 위한 크로스 플랫폼 성인 콘텐츠 클라이언트. 통합 검색, 순위, 읽기 및 재생, 구독 업데이트, 오프라인 다운로드, 개인정보 보호 기능을 제공합니다.",
+        "pt": "Cliente multiplataforma de conteúdo adulto para galerias de imagens, vídeos, áudio, romances e jogos; pesquisa unificada, rankings, leitura e reprodução, assinaturas, downloads offline e controles de privacidade.",
+        "ru": "Кроссплатформенный клиент контента для взрослых: галереи изображений, видео, аудио, романы и игры; единый поиск, рейтинги, чтение и воспроизведение, подписки, загрузка офлайн и настройки конфиденциальности.",
+        "zh": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 11809,
+      "forks": 1522,
+      "today_stars": 1646,
+      "built_by": [
+        {
+          "username": "twobirdsfly",
+          "profile_url": "https://github.com/twobirdsfly",
+          "avatar": "https://avatars.githubusercontent.com/u/96719161?s=40&v=4"
+        },
+        {
+          "username": "1395490241lhj-code",
+          "profile_url": "https://github.com/1395490241lhj-code",
+          "avatar": "https://avatars.githubusercontent.com/u/241889220?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "wym572",
+          "profile_url": "https://github.com/wym572",
+          "avatar": "https://avatars.githubusercontent.com/u/3462704?s=40&v=4"
+        },
+        {
+          "username": "rangerTao",
+          "profile_url": "https://github.com/rangerTao",
+          "avatar": "https://avatars.githubusercontent.com/u/980101?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "koala73",
+      "repo": "worldmonitor",
+      "url": "https://github.com/koala73/worldmonitor",
+      "description": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+      "descriptions": {
+        "de": "Open-Source-Dashboard für globale Echtzeit-Aufklärung, REST-API und MCP-Server – live Geopolitik, Konflikte, Schifffahrtsengpässe, Märkte und Länderrisiken.",
+        "en": "Open-source real-time global intelligence dashboard, REST API, and MCP server — live geopolitics, conflicts, shipping chokepoints, markets, and country risk.",
+        "es": "Panel de inteligencia global en tiempo real de código abierto, API REST y servidor MCP: geopolítica, conflictos, cuellos de botella marítimos, mercados y riesgo país en vivo.",
+        "fr": "Tableau de bord de renseignement mondial en temps réel open source, API REST et serveur MCP : géopolitique, conflits, goulets d'étranglement maritimes, marchés et risque pays en direct.",
+        "ja": "オープンソースのリアルタイム世界情勢ダッシュボード、REST API、MCP サーバー。地政学、紛争、海上チョークポイント、市場、カントリーリスクをリアルタイムに可視化します。",
+        "ko": "오픈소스 실시간 글로벌 정보 대시보드, REST API, MCP 서버로 지정학, 분쟁, 해상 요충지, 시장, 국가 리스크를 실시간으로 보여줍니다.",
+        "pt": "Painel de inteligência global em tempo real de código aberto, API REST e servidor MCP: geopolítica, conflitos, gargalos marítimos, mercados e risco-país ao vivo.",
+        "ru": "Открытая панель глобальной аналитики в реальном времени, REST API и MCP-сервер: геополитика, конфликты, морские узкие места, рынки и страновые риски.",
+        "zh": "开源的实时全球情报看板、REST API 与 MCP 服务器——实时呈现地缘政治、冲突、航运要道、市场与国家风险。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 94198,
+      "forks": 14959,
+      "today_stars": 604,
+      "built_by": [
+        {
+          "username": "koala73",
+          "profile_url": "https://github.com/koala73",
+          "avatar": "https://avatars.githubusercontent.com/u/996596?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "SebastienMelki",
+          "profile_url": "https://github.com/SebastienMelki",
+          "avatar": "https://avatars.githubusercontent.com/u/5787993?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "KeygraphHQ",
+      "repo": "shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "descriptions": {
+        "de": "Shannon ist ein KI-Pentester für Webanwendungen und APIs. Es analysiert Ihren Quellcode, identifiziert Angriffsvektoren und führt echte Exploits aus, um Schwachstellen nachzuweisen, bevor sie in die Produktion gelangen.",
+        "en": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+        "es": "Shannon es un pentester de IA para aplicaciones web y API. Analiza tu código fuente, identifica vectores de ataque y ejecuta exploits reales para demostrar vulnerabilidades antes de que lleguen a producción.",
+        "fr": "Shannon est un pentester IA pour les applications web et les API. Il analyse votre code source, identifie les vecteurs d'attaque et exécute de véritables exploits pour prouver les vulnérabilités avant qu'elles n'atteignent la production.",
+        "ja": "Shannon は Web アプリケーションおよび API 向けの AI ペネトレーションテスターです。ソースコードを解析し、攻撃ベクトルを特定して実際のエクスプロイトを実行することで、本番環境への到達前に脆弱性を実証します。",
+        "ko": "Shannon은 웹 애플리케이션 및 API를 위한 AI 모의 해킹 도구입니다. 소스 코드를 분석하고 공격 벡터를 식별한 뒤 실제 익스플로잇을 실행해 프로덕션 배포 전에 취약점을 입증합니다.",
+        "pt": "Shannon é um pentester de IA para aplicações web e APIs. Ele analisa seu código-fonte, identifica vetores de ataque e executa exploits reais para comprovar vulnerabilidades antes que cheguem à produção.",
+        "ru": "Shannon — ИИ-пентестер для веб-приложений и API. Он анализирует исходный код, выявляет векторы атак и выполняет реальные эксплойты для подтверждения уязвимостей до попадания в продакшен.",
+        "zh": "Shannon 是一款面向 Web 应用与 API 的 AI 渗透测试工具。它能分析源代码、识别攻击向量并执行真实漏洞利用，在漏洞进入生产环境前加以验证。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 53434,
+      "forks": 6448,
+      "today_stars": 83,
+      "built_by": [
+        {
+          "username": "ajmallesh",
+          "profile_url": "https://github.com/ajmallesh",
+          "avatar": "https://avatars.githubusercontent.com/u/178829317?s=40&v=4"
+        },
+        {
+          "username": "ezl-keygraph",
+          "profile_url": "https://github.com/ezl-keygraph",
+          "avatar": "https://avatars.githubusercontent.com/u/252853768?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "keygraphVarun",
+          "profile_url": "https://github.com/keygraphVarun",
+          "avatar": "https://avatars.githubusercontent.com/u/182007681?s=40&v=4"
+        },
+        {
+          "username": "george-keygraph",
+          "profile_url": "https://github.com/george-keygraph",
+          "avatar": "https://avatars.githubusercontent.com/u/244620289?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "AlexsJones",
+      "repo": "llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "descriptions": {
+        "de": "Hunderte Modelle und Anbieter. Ein Befehl, um herauszufinden, was auf Ihrer Hardware läuft.",
+        "en": "Hundreds of models & providers. One command to find what runs on your hardware.",
+        "es": "Cientos de modelos y proveedores. Un solo comando para descubrir qué funciona en tu hardware.",
+        "fr": "Des centaines de modèles et de fournisseurs. Une seule commande pour savoir ce qui tourne sur votre matériel.",
+        "ja": "数百種類のモデルとプロバイダーに対応。コマンド 1 つで自分のハードウェアで動作するモデルを見つけられます。",
+        "ko": "수백 개의 모델과 제공업체 지원. 단 하나의 명령으로 내 하드웨어에서 실행 가능한 모델을 찾으세요.",
+        "pt": "Centenas de modelos e provedores. Um comando para descobrir o que roda no seu hardware.",
+        "ru": "Сотни моделей и провайдеров. Одна команда, чтобы узнать, что запустится на вашем оборудовании.",
+        "zh": "数百款模型与提供商，一条命令即可查明你的硬件能运行哪些模型。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 40217,
+      "forks": 2774,
+      "today_stars": 202,
+      "built_by": [
+        {
+          "username": "AlexsJones",
+          "profile_url": "https://github.com/AlexsJones",
+          "avatar": "https://avatars.githubusercontent.com/u/1235925?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "three-foxes-in-a-trenchcoat",
+          "profile_url": "https://github.com/three-foxes-in-a-trenchcoat",
+          "avatar": "https://avatars.githubusercontent.com/u/261414774?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "NousResearch",
+      "repo": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "descriptions": {
+        "de": "Der Agent, der mit Ihnen wächst",
+        "en": "The agent that grows with you",
+        "es": "El agente que crece contigo",
+        "fr": "L'agent qui grandit avec vous",
+        "ja": "あなたとともに成長するエージェント",
+        "ko": "당신과 함께 성장하는 에이전트",
+        "pt": "O agente que cresce com você",
+        "ru": "Агент, который растёт вместе с вами",
+        "zh": "与你共同成长的 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 271682,
+      "forks": 62448,
+      "today_stars": 576,
+      "built_by": [
+        {
+          "username": "teknium1",
+          "profile_url": "https://github.com/teknium1",
+          "avatar": "https://avatars.githubusercontent.com/u/127238744?s=40&v=4"
+        },
+        {
+          "username": "kshitijk4poor",
+          "profile_url": "https://github.com/kshitijk4poor",
+          "avatar": "https://avatars.githubusercontent.com/u/82637225?s=40&v=4"
+        },
+        {
+          "username": "OutThisLife",
+          "profile_url": "https://github.com/OutThisLife",
+          "avatar": "https://avatars.githubusercontent.com/u/770929?s=40&v=4"
+        },
+        {
+          "username": "c2h5oh",
+          "profile_url": "https://github.com/c2h5oh",
+          "avatar": "https://avatars.githubusercontent.com/u/446070?s=40&v=4"
+        },
+        {
+          "username": "BearHuddleston",
+          "profile_url": "https://github.com/BearHuddleston",
+          "avatar": "https://avatars.githubusercontent.com/u/196404565?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "shiyu-coder",
+      "repo": "Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "descriptions": {
+        "de": "Kronos: Ein Foundation Model für die Sprache der Finanzmärkte",
+        "en": "Kronos: A Foundation Model for the Language of Financial Markets",
+        "es": "Kronos: Un modelo fundacional para el lenguaje de los mercados financieros",
+        "fr": "Kronos : un modèle de fondation pour le langage des marchés financiers",
+        "ja": "Kronos: 金融市場の言語のための基盤モデル",
+        "ko": "Kronos: 금융 시장의 언어를 위한 파운데이션 모델",
+        "pt": "Kronos: um modelo fundamental para a linguagem dos mercados financeiros",
+        "ru": "Kronos: базовая модель для языка финансовых рынков",
+        "zh": "Kronos：面向金融市场语言的基础模型"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 49082,
+      "forks": 8204,
+      "today_stars": 67,
+      "built_by": [
+        {
+          "username": "shiyu-coder",
+          "profile_url": "https://github.com/shiyu-coder",
+          "avatar": "https://avatars.githubusercontent.com/u/65760973?s=40&v=4"
+        },
+        {
+          "username": "Luciferbobo",
+          "profile_url": "https://github.com/Luciferbobo",
+          "avatar": "https://avatars.githubusercontent.com/u/54936491?s=40&v=4"
+        },
+        {
+          "username": "CharlesJ-ABu",
+          "profile_url": "https://github.com/CharlesJ-ABu",
+          "avatar": "https://avatars.githubusercontent.com/u/18326516?s=40&v=4"
+        },
+        {
+          "username": "AnMakc",
+          "profile_url": "https://github.com/AnMakc",
+          "avatar": "https://avatars.githubusercontent.com/u/1777564?s=40&v=4"
+        },
+        {
+          "username": "randyy179",
+          "profile_url": "https://github.com/randyy179",
+          "avatar": "https://avatars.githubusercontent.com/u/129808685?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "MervinPraison",
+      "repo": "PraisonAI",
+      "url": "https://github.com/MervinPraison/PraisonAI",
+      "description": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+      "descriptions": {
+        "de": "Private KI-Agenten für streng regulierte Teams und alle, die KI auf dem eigenen Computer nutzen möchten. Open-Source-Python-Agentenframework, das vollständig offline läuft.",
+        "en": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
+        "es": "Agentes de IA privados para equipos altamente regulados y para cualquiera que quiera IA en su propia computadora. Marco de agente de Python de código abierto que funciona completamente sin conexión.",
+        "fr": "Des agents IA privés pour les équipes fortement réglementées et pour tous ceux qui veulent l'IA sur leur propre ordinateur. Framework d'agent Python open-source fonctionnant entièrement hors ligne.",
+        "ja": "規制の厳しいチームや、自分のコンピューター上で AI を使いたい人向けのプライベート AI エージェント。完全オフラインで動作するオープンソースの Python エージェントフレームワーク。",
+        "ko": "규제가 엄격한 팀과 개인 컴퓨터에서 AI를 사용하려는 모두를 위한 프라이빗 AI 에이전트. 완전 오프라인으로 실행되는 오픈소스 Python 에이전트 프레임워크.",
+        "pt": "Agentes de IA privados para equipes altamente regulamentadas e para quem quer IA no próprio computador. Framework de agente Python open-source que funciona totalmente offline.",
+        "ru": "Приватные ИИ-агенты для команд с жёстким регулированием и для всех, кто хочет ИИ на собственном компьютере. Открытый Python-фреймворк агентов, работающий полностью офлайн.",
+        "zh": "面向强监管团队以及希望在本地使用 AI 的用户的私有 AI Agent。完全离线运行的开源 Python Agent 框架。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 10298,
+      "forks": 1909,
+      "today_stars": 31,
+      "built_by": [
+        {
+          "username": "MervinPraison",
+          "profile_url": "https://github.com/MervinPraison",
+          "avatar": "https://avatars.githubusercontent.com/u/454862?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "antoniaci",
+      "repo": "blackbird",
+      "url": "https://github.com/antoniaci/blackbird",
+      "description": "An OSINT tool to search for accounts by username and email in social networks.",
+      "descriptions": {
+        "de": "Ein OSINT-Tool zur Suche nach Konten über Benutzernamen und E-Mail-Adressen in sozialen Netzwerken.",
+        "en": "An OSINT tool to search for accounts by username and email in social networks.",
+        "es": "Una herramienta OSINT para buscar cuentas por nombre de usuario y correo electrónico en redes sociales.",
+        "fr": "Un outil OSINT pour rechercher des comptes par nom d'utilisateur et adresse e-mail sur les réseaux sociaux.",
+        "ja": "SNS 上のアカウントをユーザー名やメールアドレスで検索するための OSINT ツール。",
+        "ko": "소셜 네트워크에서 사용자 이름과 이메일로 계정을 검색하는 OSINT 도구.",
+        "pt": "Uma ferramenta OSINT para buscar contas por nome de usuário e e-mail em redes sociais.",
+        "ru": "OSINT-инструмент для поиска аккаунтов в социальных сетях по имени пользователя и адресу электронной почты.",
+        "zh": "一款通过用户名和电子邮箱在社交网络中检索账号的 OSINT 工具。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 10893,
+      "forks": 1671,
+      "today_stars": 67,
+      "built_by": [
+        {
+          "username": "antoniaci",
+          "profile_url": "https://github.com/antoniaci",
+          "avatar": "https://avatars.githubusercontent.com/u/57546870?s=40&v=4"
+        },
+        {
+          "username": "Pandede",
+          "profile_url": "https://github.com/Pandede",
+          "avatar": "https://avatars.githubusercontent.com/u/38829000?s=40&v=4"
+        },
+        {
+          "username": "yutodadil",
+          "profile_url": "https://github.com/yutodadil",
+          "avatar": "https://avatars.githubusercontent.com/u/70030251?s=40&v=4"
+        },
+        {
+          "username": "Sushant-69x",
+          "profile_url": "https://github.com/Sushant-69x",
+          "avatar": "https://avatars.githubusercontent.com/u/187134241?s=40&v=4"
+        },
+        {
+          "username": "tr33n",
+          "profile_url": "https://github.com/tr33n",
+          "avatar": "https://avatars.githubusercontent.com/u/24978532?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "abhinavxd",
+      "repo": "libredesk",
+      "url": "https://github.com/abhinavxd/libredesk",
+      "description": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+      "descriptions": {
+        "de": "Open-Source-, selbst gehosteter Kundensupport-Desk in einer einzigen Binärdatei. Eine leichtgewichtige Alternative zu Intercom, Zendesk und Chatwoot.",
+        "en": "Open-source, self-hosted customer support desk in a single binary. A lightweight alternative to Intercom, Zendesk, Chatwoot.",
+        "es": "Mesa de soporte al cliente de código abierto y autoalojada en un único binario. Una alternativa ligera a Intercom, Zendesk y Chatwoot.",
+        "fr": "Service d'assistance client open source et auto-hébergé dans un seul binaire. Une alternative légère à Intercom, Zendesk et Chatwoot.",
+        "ja": "単一バイナリで動作するオープンソースのセルフホスト型カスタマーサポートデスク。Intercom、Zendesk、Chatwoot の軽量な代替手段。",
+        "ko": "단일 바이너리로 제공되는 오픈소스 셀프 호스팅 고객 지원 데스크. Intercom, Zendesk, Chatwoot의 가벼운 대안.",
+        "pt": "Central de suporte ao cliente open-source e auto-hospedada em um único binário. Uma alternativa leve ao Intercom, Zendesk e Chatwoot.",
+        "ru": "Открытая система клиентской поддержки с самостоятельным хостингом в одном бинарном файле. Лёгкая альтернатива Intercom, Zendesk и Chatwoot.",
+        "zh": "单二进制文件的开源自托管客服支持台，Intercom、Zendesk 与 Chatwoot 的轻量级替代方案。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 4228,
+      "forks": 541,
+      "today_stars": 134,
+      "built_by": [
+        {
+          "username": "abhinavxd",
+          "profile_url": "https://github.com/abhinavxd",
+          "avatar": "https://avatars.githubusercontent.com/u/48166553?s=40&v=4"
+        },
+        {
+          "username": "csr4422",
+          "profile_url": "https://github.com/csr4422",
+          "avatar": "https://avatars.githubusercontent.com/u/95222913?s=40&v=4"
+        },
+        {
+          "username": "jleroy",
+          "profile_url": "https://github.com/jleroy",
+          "avatar": "https://avatars.githubusercontent.com/u/671734?s=40&v=4"
+        },
+        {
+          "username": "Gumbraise",
+          "profile_url": "https://github.com/Gumbraise",
+          "avatar": "https://avatars.githubusercontent.com/u/34947108?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
