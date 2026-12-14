@@ -1,154 +1,1366 @@
 {
   "schema_version": 1,
-  "supported_langs": ["de","en","es","fr","ja","ko","pt","ru","zh"],
+  "supported_langs": [
+    "de",
+    "en",
+    "es",
+    "fr",
+    "ja",
+    "ko",
+    "pt",
+    "ru",
+    "zh"
+  ],
   "repos": [
-    { "owner": "onlook-dev", "repo": "onlook", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "topoteretes", "repo": "cognee", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "HuLaSpark", "repo": "HuLa", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "simular-ai", "repo": "Agent-S", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Shubhamsaboo", "repo": "awesome-llm-apps", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "confident-ai", "repo": "deepeval", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ai-boost", "repo": "awesome-prompts", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "coderamp-labs", "repo": "gitingest", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["cyclotruc/gitingest"] },
-    { "owner": "jae-jae", "repo": "fetcher-mcp", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Snouzy", "repo": "workout-cool", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "BuilderIO", "repo": "gpt-crawler", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "rustfs", "repo": "rustfs", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "PlakarKorp", "repo": "plakar", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "CurvineIO", "repo": "curvine", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "cocoindex-io", "repo": "cocoindex", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "we-promise", "repo": "sure", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Significant-Gravitas", "repo": "AutoGPT", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "emcie-co", "repo": "parlant", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "lfnovo", "repo": "open-notebook", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ling-drag0n", "repo": "CloudPaste", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "shiyu-coder", "repo": "Kronos", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "bytebot-ai", "repo": "bytebot", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "OpenHands", "repo": "software-agent-sdk", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "gaoyifan", "repo": "china-operator-ip", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "confident-ai", "repo": "deepteam", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "whisper-money", "repo": "whisper-money", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "cocoindex-io", "repo": "cocoindex-code", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "phronesis-io", "repo": "eigenflux", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ai-boost", "repo": "awesome-harness-engineering", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "droidrun", "repo": "mobilerun", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["droidrun/droidrun"] },
-    { "owner": "truffle-ai", "repo": "dexto", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "mycrl", "repo": "turn-rs", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "heejin-hwang", "repo": "mobile-wedding-invitation", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "agenticloops-ai", "repo": "agentic-ai-engineering", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "XSpoonAi", "repo": "spoon-core", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "OpenHands", "repo": "OpenHands-CLI", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Yijia-Xiao", "repo": "FinanceHarness", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ai-forever", "repo": "giga_agent", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "geosmart", "repo": "lumma", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "littleCareless", "repo": "dish-ai-commit", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "hidu", "repo": "proxy-manager", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "fsgo", "repo": "go_fmt", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jae-jae", "repo": "searxng-mul-mcp", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "AloysHF", "repo": "CacheSim", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["jiangxincode/CacheSim"] },
-    { "owner": "agentlang-ai", "repo": "agentlang", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Usagi-org", "repo": "ai-code-review-helper", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["dingyufei615/ai-code-review-helper"] },
-    { "owner": "pyheight", "repo": "ttk-file-explorer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jae-jae", "repo": "traefik-route-manager", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "lihowfun", "repo": "O-ALL-WANT", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ishandutta2007", "repo": "Awesome-AI-Agents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "studeyang", "repo": "easykafka", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ai-boost", "repo": "awesome-a2a", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ai4s-research", "repo": "awesome-ai-for-science", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["ai-boost/awesome-ai-for-science"] },
-    { "owner": "semantica-agi", "repo": "semantica", "enabled": true, "featured": true, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["Hawksight-AI/semantica"] },
-    { "owner": "MrLYC", "repo": "cmdr", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["zh"] },
-    { "owner": "MrLYC", "repo": "upcast", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["zh"] },
-    { "owner": "89607425", "repo": "SparrowDB", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["zh"] },
-    { "owner": "basyue", "repo": "drizzle-with", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["the-content/drizzle-with"], "target_langs": ["zh"] },
-    { "owner": "bzantium", "repo": "smart-menlo", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["ja","ko","zh"] },
-    { "owner": "Network-Perspective", "repo": "OpenShrike", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es","fr","ja","ko","pt","zh"] },
-    { "owner": "AloysHF", "repo": "ApkToolBoxGUI", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "bizdata2020", "repo": "eZintegrations", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "LinFei83", "repo": "apriltag-standalone", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["HexLoom/apriltag-standalone"] },
-    { "owner": "rootsli", "repo": "claude-quickstart-cn", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "gaoyifan", "repo": "smartentry", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ecator", "repo": "cs-office-mcp-server", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jae-jae", "repo": "cronx", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "DBinK", "repo": "pydamiao", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "BV003", "repo": "LilRag", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jack1ey", "repo": "NotOnlyQuanX", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "aliases": ["jackeyzzz12138/NotOnlyQuanX"] },
-    { "owner": "Mofesto", "repo": "fubon-cli", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "caolib", "repo": "live-subtitles", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "junghan0611", "repo": "claude-code-openai-wrapper", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "itrys", "repo": "autoscan-spring-boot-starter", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "noahbenjamin1994", "repo": "winwin-trainer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "tsunhua", "repo": "langmap", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "DBinK", "repo": "rose", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ecator", "repo": "agent-excel", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "gaoyifan", "repo": "zsh-codex-mode", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "baimengshi", "repo": "TapMePlus1", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "cracker999999", "repo": "SimplifiedChineseConverter", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "cracker999999", "repo": "sol_meme_risk_score", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "gaoyifan", "repo": "wlt", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "luispla3", "repo": "tennisAgents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jedi9t", "repo": "NFT-Gallery", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Linfee", "repo": "ldtop", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "tekgnosis-net", "repo": "fetcher-mcp", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jiqinga", "repo": "nacos-tpl", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "UEProjectShare", "repo": "TestCFB", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Smartuil", "repo": "awesome-websites", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Smartuil", "repo": "wai-news", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "xanygo", "repo": "aimux", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "headlaugh-hash", "repo": "SeatingArrangementSystem", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ecator", "repo": "filereader-mcp-server", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "ponyx05", "repo": "ai-chat", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "lzQ78", "repo": "ai-search-skill", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "mota-techlink", "repo": "dh_pipeline", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "densw", "repo": "github_repovault", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "lucianwhy", "repo": "final-review", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "laine001", "repo": "ikun-ui", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "victor-falcon", "repo": "plain-week", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "saineshnakra", "repo": "automated-data-analyst", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "wannabeyourfriend", "repo": "awesome-harness-evolution", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "CingZeoi", "repo": "AudioLoopbackRecorder", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jae-jae", "repo": "codex-opener", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "sainabob", "repo": "relu", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jeff1121", "repo": "TradingAgents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Smartuil", "repo": "Github-Recap", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "breakingcircuits1337", "repo": "BCs-Book_NG", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "MrLYC", "repo": "steer", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "davidkc0", "repo": "roomie-kit", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["roomie-kit"] },
-    { "owner": "BV003", "repo": "ArgoMCP", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["ArgoMCP"] },
-    { "owner": "xtr-hub", "repo": "typora-onelight-theme", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["typora-onelight-theme"] },
-    { "owner": "HariHaranDFX", "repo": "open-notebook", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["open-notebook"] },
-    { "owner": "sammyne", "repo": "oh-my-nanobot", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["oh-my-nanobot"] },
-    { "owner": "arajgor1", "repo": "synapse", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["synapse"] },
-    { "owner": "wynnforthework", "repo": "banbot", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["banbot"] },
-    { "owner": "miaokingsoft", "repo": "NAS-Reader", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["en"] },
-    { "owner": "devtrack", "repo": "TradingAgents", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "myhearwillgoon", "repo": "Open-notebook-Knowledge-Base", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Saturnych", "repo": "astro-newspaper", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "preview_since": "2026-12-04" },
-    { "owner": "x-cookie", "repo": "bullseye-lab", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "preview_since": "2026-12-04" },
-    { "owner": "DBinK", "repo": "NoNone", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "TauricResearch", "repo": "TradingAgents", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": ["TradingAgents","TauricResearch"], "auto_sync": false },
-    { "owner": "browser-use", "repo": "browser-use", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": ["browser-use","Browser Use"], "auto_sync": false },
-    { "owner": "OpenHands", "repo": "OpenHands", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": ["OpenHands"], "aliases": ["All-Hands-AI/OpenHands"], "auto_sync": false },
-    { "owner": "mudler", "repo": "LocalAI", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": ["LocalAI"], "auto_sync": false },
-    { "owner": "GravityPoet", "repo": "popclip-gemini-extension", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "woodti", "repo": "noda", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "BV003", "repo": "ArgoAgent", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "tanimurajun", "repo": "qc_pipeline", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "HarkSpace", "repo": "Hark", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "parag2884", "repo": "rivulet-llm-studio", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "jcc822", "repo": "zdoc", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "Ludvig-Hedin", "repo": "Weblab", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "roedelthixton-beep", "repo": "PingPong", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es","fr","ja","ko","pt","zh"] },
-    { "owner": "3Rwcolxxxsar", "repo": "knob-and-tea", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "mksglu", "repo": "context-mode", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "cloudflare", "repo": "security-audit-skill", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "MervinPraison", "repo": "PraisonAI", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "antoniaci", "repo": "blackbird", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "abhinavxd", "repo": "libredesk", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "zed-industries", "repo": "gpui", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "BaaRai", "repo": "ARTEX", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "PathOfBuildingCommunity", "repo": "PathOfBuilding-PoE2", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "CopilotKit", "repo": "OpenBot", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "weave-os", "repo": "router", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-13" },
-    { "owner": "KeygraphHQ", "repo": "shannon", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-14" }
+    {
+      "owner": "onlook-dev",
+      "repo": "onlook",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "topoteretes",
+      "repo": "cognee",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "HuLaSpark",
+      "repo": "HuLa",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "simular-ai",
+      "repo": "Agent-S",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Shubhamsaboo",
+      "repo": "awesome-llm-apps",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "confident-ai",
+      "repo": "deepeval",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ai-boost",
+      "repo": "awesome-prompts",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "coderamp-labs",
+      "repo": "gitingest",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "cyclotruc/gitingest"
+      ]
+    },
+    {
+      "owner": "jae-jae",
+      "repo": "fetcher-mcp",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Snouzy",
+      "repo": "workout-cool",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "BuilderIO",
+      "repo": "gpt-crawler",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "rustfs",
+      "repo": "rustfs",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "PlakarKorp",
+      "repo": "plakar",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "CurvineIO",
+      "repo": "curvine",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "cocoindex-io",
+      "repo": "cocoindex",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "we-promise",
+      "repo": "sure",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Significant-Gravitas",
+      "repo": "AutoGPT",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "emcie-co",
+      "repo": "parlant",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "lfnovo",
+      "repo": "open-notebook",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ling-drag0n",
+      "repo": "CloudPaste",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "shiyu-coder",
+      "repo": "Kronos",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "bytebot-ai",
+      "repo": "bytebot",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "OpenHands",
+      "repo": "software-agent-sdk",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "gaoyifan",
+      "repo": "china-operator-ip",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "confident-ai",
+      "repo": "deepteam",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "whisper-money",
+      "repo": "whisper-money",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "cocoindex-io",
+      "repo": "cocoindex-code",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "phronesis-io",
+      "repo": "eigenflux",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ai-boost",
+      "repo": "awesome-harness-engineering",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "droidrun",
+      "repo": "mobilerun",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "droidrun/droidrun"
+      ]
+    },
+    {
+      "owner": "truffle-ai",
+      "repo": "dexto",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "mycrl",
+      "repo": "turn-rs",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "heejin-hwang",
+      "repo": "mobile-wedding-invitation",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "agenticloops-ai",
+      "repo": "agentic-ai-engineering",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "XSpoonAi",
+      "repo": "spoon-core",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "OpenHands",
+      "repo": "OpenHands-CLI",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Yijia-Xiao",
+      "repo": "FinanceHarness",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ai-forever",
+      "repo": "giga_agent",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "geosmart",
+      "repo": "lumma",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "littleCareless",
+      "repo": "dish-ai-commit",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "hidu",
+      "repo": "proxy-manager",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "fsgo",
+      "repo": "go_fmt",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jae-jae",
+      "repo": "searxng-mul-mcp",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "AloysHF",
+      "repo": "CacheSim",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "jiangxincode/CacheSim"
+      ]
+    },
+    {
+      "owner": "agentlang-ai",
+      "repo": "agentlang",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Usagi-org",
+      "repo": "ai-code-review-helper",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "dingyufei615/ai-code-review-helper"
+      ]
+    },
+    {
+      "owner": "pyheight",
+      "repo": "ttk-file-explorer",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jae-jae",
+      "repo": "traefik-route-manager",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "lihowfun",
+      "repo": "O-ALL-WANT",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ishandutta2007",
+      "repo": "Awesome-AI-Agents",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "studeyang",
+      "repo": "easykafka",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ai-boost",
+      "repo": "awesome-a2a",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ai4s-research",
+      "repo": "awesome-ai-for-science",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "ai-boost/awesome-ai-for-science"
+      ]
+    },
+    {
+      "owner": "semantica-agi",
+      "repo": "semantica",
+      "enabled": true,
+      "featured": true,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "Hawksight-AI/semantica"
+      ]
+    },
+    {
+      "owner": "MrLYC",
+      "repo": "cmdr",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ]
+    },
+    {
+      "owner": "MrLYC",
+      "repo": "upcast",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ]
+    },
+    {
+      "owner": "89607425",
+      "repo": "SparrowDB",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ]
+    },
+    {
+      "owner": "basyue",
+      "repo": "drizzle-with",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "the-content/drizzle-with"
+      ],
+      "target_langs": [
+        "zh"
+      ]
+    },
+    {
+      "owner": "bzantium",
+      "repo": "smart-menlo",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "target_langs": [
+        "ja",
+        "ko",
+        "zh"
+      ]
+    },
+    {
+      "owner": "Network-Perspective",
+      "repo": "OpenShrike",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "target_langs": [
+        "de",
+        "es",
+        "fr",
+        "ja",
+        "ko",
+        "pt",
+        "zh"
+      ]
+    },
+    {
+      "owner": "AloysHF",
+      "repo": "ApkToolBoxGUI",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "bizdata2020",
+      "repo": "eZintegrations",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "LinFei83",
+      "repo": "apriltag-standalone",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "HexLoom/apriltag-standalone"
+      ]
+    },
+    {
+      "owner": "rootsli",
+      "repo": "claude-quickstart-cn",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "gaoyifan",
+      "repo": "smartentry",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ecator",
+      "repo": "cs-office-mcp-server",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jae-jae",
+      "repo": "cronx",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "DBinK",
+      "repo": "pydamiao",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "BV003",
+      "repo": "LilRag",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jack1ey",
+      "repo": "NotOnlyQuanX",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "aliases": [
+        "jackeyzzz12138/NotOnlyQuanX"
+      ]
+    },
+    {
+      "owner": "Mofesto",
+      "repo": "fubon-cli",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "caolib",
+      "repo": "live-subtitles",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "junghan0611",
+      "repo": "claude-code-openai-wrapper",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "itrys",
+      "repo": "autoscan-spring-boot-starter",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "noahbenjamin1994",
+      "repo": "winwin-trainer",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "tsunhua",
+      "repo": "langmap",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "DBinK",
+      "repo": "rose",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ecator",
+      "repo": "agent-excel",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "gaoyifan",
+      "repo": "zsh-codex-mode",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "baimengshi",
+      "repo": "TapMePlus1",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "cracker999999",
+      "repo": "SimplifiedChineseConverter",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "cracker999999",
+      "repo": "sol_meme_risk_score",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "gaoyifan",
+      "repo": "wlt",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "luispla3",
+      "repo": "tennisAgents",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jedi9t",
+      "repo": "NFT-Gallery",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Linfee",
+      "repo": "ldtop",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "tekgnosis-net",
+      "repo": "fetcher-mcp",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jiqinga",
+      "repo": "nacos-tpl",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "UEProjectShare",
+      "repo": "TestCFB",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Smartuil",
+      "repo": "awesome-websites",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Smartuil",
+      "repo": "wai-news",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "xanygo",
+      "repo": "aimux",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "headlaugh-hash",
+      "repo": "SeatingArrangementSystem",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ecator",
+      "repo": "filereader-mcp-server",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "ponyx05",
+      "repo": "ai-chat",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "lzQ78",
+      "repo": "ai-search-skill",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "mota-techlink",
+      "repo": "dh_pipeline",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "densw",
+      "repo": "github_repovault",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "lucianwhy",
+      "repo": "final-review",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "laine001",
+      "repo": "ikun-ui",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "victor-falcon",
+      "repo": "plain-week",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "saineshnakra",
+      "repo": "automated-data-analyst",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "wannabeyourfriend",
+      "repo": "awesome-harness-evolution",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "CingZeoi",
+      "repo": "AudioLoopbackRecorder",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jae-jae",
+      "repo": "codex-opener",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "sainabob",
+      "repo": "relu",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jeff1121",
+      "repo": "TradingAgents",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Smartuil",
+      "repo": "Github-Recap",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "breakingcircuits1337",
+      "repo": "BCs-Book_NG",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "MrLYC",
+      "repo": "steer",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "davidkc0",
+      "repo": "roomie-kit",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [
+        "roomie-kit"
+      ]
+    },
+    {
+      "owner": "BV003",
+      "repo": "ArgoMCP",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [
+        "ArgoMCP"
+      ]
+    },
+    {
+      "owner": "xtr-hub",
+      "repo": "typora-onelight-theme",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [
+        "typora-onelight-theme"
+      ]
+    },
+    {
+      "owner": "HariHaranDFX",
+      "repo": "open-notebook",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [
+        "open-notebook"
+      ]
+    },
+    {
+      "owner": "sammyne",
+      "repo": "oh-my-nanobot",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [
+        "oh-my-nanobot"
+      ]
+    },
+    {
+      "owner": "arajgor1",
+      "repo": "synapse",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [
+        "synapse"
+      ]
+    },
+    {
+      "owner": "wynnforthework",
+      "repo": "banbot",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [
+        "banbot"
+      ]
+    },
+    {
+      "owner": "miaokingsoft",
+      "repo": "NAS-Reader",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "target_langs": [
+        "en"
+      ]
+    },
+    {
+      "owner": "devtrack",
+      "repo": "TradingAgents",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "myhearwillgoon",
+      "repo": "Open-notebook-Knowledge-Base",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Saturnych",
+      "repo": "astro-newspaper",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "preview_since": "2026-12-04"
+    },
+    {
+      "owner": "x-cookie",
+      "repo": "bullseye-lab",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "preview_since": "2026-12-04"
+    },
+    {
+      "owner": "DBinK",
+      "repo": "NoNone",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "TauricResearch",
+      "repo": "TradingAgents",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [
+        "TradingAgents",
+        "TauricResearch"
+      ],
+      "auto_sync": false
+    },
+    {
+      "owner": "browser-use",
+      "repo": "browser-use",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [
+        "browser-use",
+        "Browser Use"
+      ],
+      "auto_sync": false
+    },
+    {
+      "owner": "OpenHands",
+      "repo": "OpenHands",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [
+        "OpenHands"
+      ],
+      "aliases": [
+        "All-Hands-AI/OpenHands"
+      ],
+      "auto_sync": false
+    },
+    {
+      "owner": "mudler",
+      "repo": "LocalAI",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [
+        "LocalAI"
+      ],
+      "auto_sync": false
+    },
+    {
+      "owner": "GravityPoet",
+      "repo": "popclip-gemini-extension",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "woodti",
+      "repo": "noda",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "BV003",
+      "repo": "ArgoAgent",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "tanimurajun",
+      "repo": "qc_pipeline",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "HarkSpace",
+      "repo": "Hark",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "parag2884",
+      "repo": "rivulet-llm-studio",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "jcc822",
+      "repo": "zdoc",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "Ludvig-Hedin",
+      "repo": "Weblab",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "roedelthixton-beep",
+      "repo": "PingPong",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": [],
+      "target_langs": [
+        "de",
+        "es",
+        "fr",
+        "ja",
+        "ko",
+        "pt",
+        "zh"
+      ]
+    },
+    {
+      "owner": "3Rwcolxxxsar",
+      "repo": "knob-and-tea",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": true,
+      "preserve_terms": []
+    },
+    {
+      "owner": "mksglu",
+      "repo": "context-mode",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "cloudflare",
+      "repo": "security-audit-skill",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "MervinPraison",
+      "repo": "PraisonAI",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "antoniaci",
+      "repo": "blackbird",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "abhinavxd",
+      "repo": "libredesk",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "zed-industries",
+      "repo": "gpui",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "BaaRai",
+      "repo": "ARTEX",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "PathOfBuildingCommunity",
+      "repo": "PathOfBuilding-PoE2",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "CopilotKit",
+      "repo": "OpenBot",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "weave-os",
+      "repo": "router",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-13"
+    },
+    {
+      "owner": "KeygraphHQ",
+      "repo": "shannon",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-14"
+    },
+    {
+      "owner": "heygen-com",
+      "repo": "hyperframes",
+      "enabled": true,
+      "featured": false,
+      "has_zdoc_link": false,
+      "preserve_terms": [],
+      "target_langs": [
+        "zh"
+      ],
+      "origin": "trending",
+      "preview_since": "2026-12-14"
+    }
   ]
 }

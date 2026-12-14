@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "heygen-com",
+  "repo": "hyperframes",
+  "default_branch": "main",
+  "stargazers_count": 102671,
+  "topics": [
+    "agent-skills",
+    "ai",
+    "ai-agents",
+    "ai-video",
+    "ai-video-editor",
+    "animation",
+    "claude-code",
+    "ffmpeg",
+    "gsap",
+    "html",
+    "html-to-video",
+    "mcp",
+    "motion-graphics",
+    "puppeteer",
+    "remotion-alternative",
+    "rendering",
+    "typescript",
+    "video-editing",
+    "video-editor",
+    "video-generation"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "bbc3fff86abd69c2cde7e4256b9e8a8eb141a609",
+    "committed_at": "2026-12-14T10:13:33Z"
+  },
+  "descriptions": {
+    "de": "Open-Source-KI-Videoeditor: Bearbeiten Sie eigenes Filmmaterial oder erstellen und gestalten Sie beliebige Videos mit Claude Code, Codex oder der kostenlosen Studio-App neu. HTML schreiben, MP4 rendern. Von HeyGen.",
+    "en": "Open-source AI video editor: edit your own footage, or create and remake any video with Claude Code, Codex or the free Studio app. Write HTML, render MP4. By HeyGen.",
+    "es": "Editor de vídeo con IA de código abierto: edita tu propio material o crea y rehaz cualquier vídeo con Claude Code, Codex o la aplicación gratuita Studio. Escribe HTML, renderiza MP4. Por HeyGen.",
+    "fr": "Éditeur vidéo IA open source : montez vos propres séquences ou créez et recréez n'importe quelle vidéo avec Claude Code, Codex ou l'application gratuite Studio. Écrivez du HTML, exportez en MP4. Par HeyGen.",
+    "ja": "オープンソースの AI 動画エディター。自分の映像を編集できるほか、Claude Code、Codex、無料の Studio アプリで任意の動画を作成・リメイク可能。HTML を書いて MP4 にレンダリング。HeyGen 製。",
+    "ko": "오픈소스 AI 동영상 편집기: 직접 촬영한 영상을 편집하거나 Claude Code, Codex 또는 무료 Studio 앱으로 모든 동영상을 생성하고 리메이크할 수 있습니다. HTML을 작성해 MP4로 렌더링합니다. HeyGen 제작.",
+    "pt": "Editor de vídeo com IA de código aberto: edite suas próprias filmagens ou crie e recrie qualquer vídeo com Claude Code, Codex ou o aplicativo gratuito Studio. Escreva HTML, renderize MP4. Por HeyGen.",
+    "ru": "Открытый ИИ-видеоредактор: монтируйте собственные материалы или создавайте и переделывайте любые видео с помощью Claude Code, Codex или бесплатного приложения Studio. Пишите HTML, рендерите MP4. От HeyGen.",
+    "zh": "开源 AI 视频编辑器：支持剪辑自有素材，也可通过 Claude Code、Codex 或免费的 Studio 应用创作与重制任意视频。编写 HTML，渲染 MP4。由 HeyGen 出品。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "bbc3fff86abd69c2cde7e4256b9e8a8eb141a609",
+      "translated_at": "2026-12-14T12:41:32Z"
+    }
+  }
+}
