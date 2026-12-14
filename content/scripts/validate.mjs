@@ -11,6 +11,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { formatRegistry } from "./lib/registry.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REGISTRY_PATH = path.join(ROOT, "registry.json");
@@ -619,9 +620,18 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
       errors.push(`${tag}: descriptions missing source lang "${src.lang}"`);
     }
     const hasSrcDesc = src.lang && typeof meta.descriptions[src.lang] === "string" && meta.descriptions[src.lang].trim().length > 0;
+    const expectedTargetSet = new Set(expectedTargets);
     for (const lang of expectedTargets) {
       if (typeof meta.descriptions[lang] !== "string") {
         errors.push(`${tag}: descriptions missing target lang "${lang}"`);
+      } else if (hasSrcDesc && !meta.descriptions[lang].trim()) {
+        warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
+      }
+    }
+    for (const lang of supportedLangs) {
+      if (lang === src.lang || expectedTargetSet.has(lang)) continue;
+      if (typeof meta.descriptions[lang] !== "string") {
+        warnings.push(`${tag}: descriptions missing supported lang "${lang}" (all ${supportedLangs.length} languages should be populated)`);
       } else if (hasSrcDesc && !meta.descriptions[lang].trim()) {
         warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
       }
@@ -898,9 +908,11 @@ function main() {
     process.exit(1);
   }
 
+  let rawRegistryText;
   let registry;
   try {
-    registry = JSON.parse(fs.readFileSync(REGISTRY_PATH, "utf8"));
+    rawRegistryText = fs.readFileSync(REGISTRY_PATH, "utf8");
+    registry = JSON.parse(rawRegistryText);
   } catch (e) {
     console.error(`ERROR: invalid registry.json (${e.message})`);
     process.exit(1);
@@ -910,6 +922,11 @@ function main() {
   const supportedLangs = registry.supported_langs;
   if (!Array.isArray(supportedLangs) || supportedLangs.length === 0) {
     errors.push("registry.json: supported_langs must be a non-empty array");
+  }
+  if (rawRegistryText.replace(/\r\n/g, "\n") !== formatRegistry(registry)) {
+    warnings.push(
+      "registry.json: formatting drifted from compact single-line formatRegistry() layout (use official scripts or formatRegistry() to restore)"
+    );
   }
 
   const registryMap = new Map();

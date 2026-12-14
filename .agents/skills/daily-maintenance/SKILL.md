@@ -23,10 +23,10 @@ description: >-
 
 ## 单仓隔离执行规范（Step 3b / 4 / 5 / 6 共用）
 
-* **职责边界**：主会话仅做轻量调度（脚本、注册、拉源、单仓原子 `git commit`、全量构建与汇报），不在主会话直接读长 README 或多仓翻译；子会话只可读写负责的单个 `content/repos/{owner}/{repo}/`（及只读 `git diff` / `validate.mjs --strict`），**严禁写 Git 或修改 `content/registry.json`**。
+* **职责边界**：主会话仅做轻量调度（脚本、注册、拉源、单仓原子 `git commit`、全量构建与汇报），不在主会话直接读长 README 或多仓翻译；`content/registry.json` 仅允许由官方脚本写入，严禁手工或自写临时脚本覆写/切片提交。子会话只可读写负责的单个 `content/repos/{owner}/{repo}/`（及只读 `git diff` / `validate.mjs --strict`），**严禁写 Git 或修改 `content/registry.json`**。
 * **Phase A — 独立翻译子会话**：每仓派发独立干净子会话，传入 `{owner}/{repo}`、任务类型、目标语种与 `preserve_terms`；按 [AGENTS.md](../../../AGENTS.md) 翻译并更新 `meta.json`（`OUTDATED` 须基于未提交 `git diff` 局部编辑，严禁全文重写），通过 `node content/scripts/validate.mjs --strict --repo {owner}/{repo}` 后返回回执。
 * **Phase B — 独立审校子会话**：另起与 Phase A 隔离的全新子会话，按 [review-translation](../review-translation/SKILL.md) **流水线模式**单轮审校修复并返回摘要。
-  * **触发规则**：Step 3b / 4 / 6 与 Step 5 `INCOMPLETE` **必审**；Step 5 `OUTDATED` 由主会话先查 `git diff content/repos/{owner}/{repo}/source/README.md`，若仅改链接/Badge/版本号/代码块/纯数字，或自然语言正文改动极少（< 5 行且不含标题或核心说明改写），则跳过并记为「跳过审校（轻量增量）」。
+  * **触发规则**：Step 3b / 4 / 6 与 Step 5 `INCOMPLETE` **必审**；Step 5 `OUTDATED` 由主会话先查 `git diff content/repos/{owner}/{repo}/source/README.md`，仅当只改链接/Badge/版本号/代码块/纯数字，或自然语言正文改动极少（`< 5 行` **且**变更自然语言合计 `< 80 词 / 约 300 字符`，且不含标题或核心说明改写）时，才可跳过并记为「跳过审校（轻量增量）」。
 * **Phase C — 主会话原子提交与兜底**：核对工作区未越界且 `--strict` 通过后单仓原子提交；某仓失败无法恢复时清理未提交半成品（含新仓在 `content/registry.json` 的未提交条目）并记录跳过，不阻塞其余仓库。
 
 ## 执行顺序
