@@ -150,7 +150,7 @@ O [guia de início rápido](https://curvineio.github.io/docs/Deploy/quick-start/
 
 ## 🏗️ Arquitetura
 
-![curvine-architecture](images/curvine-architecture.png)
+![Arquitetura do Curvine: camada de acesso, camada de protocolo, núcleo do cluster e camada de armazenamento](images/curvine-architecture.png)
 
 O Curvine possui quatro camadas, diferenciadas por cores no diagrama acima:
 

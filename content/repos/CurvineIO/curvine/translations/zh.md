@@ -150,7 +150,7 @@ Web UI：master 位于 `http://<host>:9001` ，worker 位于 `http://<host>:9002
 
 ## 🏗️ 架构
 
-![curvine-architecture](images/curvine-architecture.png)
+![Curvine 架构：访问层、协议层、集群核心与存储层](images/curvine-architecture.png)
 
 Curvine 包含四个层次，如上图所示以不同颜色区分：
 

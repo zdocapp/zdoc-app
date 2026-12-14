@@ -150,7 +150,7 @@ La [guía de inicio rápido](https://curvineio.github.io/docs/Deploy/quick-start
 
 ## 🏗️ Arquitectura
 
-![curvine-architecture](images/curvine-architecture.png)
+![Arquitectura de Curvine: capa de acceso, capa de protocolo, núcleo del clúster y capa de almacenamiento](images/curvine-architecture.png)
 
 Curvine tiene cuatro capas, diferenciadas por color en el diagrama anterior:
 

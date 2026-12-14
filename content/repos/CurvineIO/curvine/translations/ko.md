@@ -150,7 +150,7 @@ ls /curvine-fuse
 
 ## 🏗️ 아키텍처
 
-![curvine-architecture](images/curvine-architecture.png)
+![Curvine 아키텍처: 액세스 계층, 프로토콜 계층, 클러스터 코어 및 스토리지 계층](images/curvine-architecture.png)
 
 Curvine은 위 다이어그램에서 색상으로 구분된 4개 계층으로 구성됩니다:
 

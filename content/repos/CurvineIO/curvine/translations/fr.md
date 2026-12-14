@@ -150,7 +150,7 @@ Le [guide de démarrage rapide](https://curvineio.github.io/docs/Deploy/quick-st
 
 ## 🏗️ Architecture
 
-![curvine-architecture](images/curvine-architecture.png)
+![Architecture de Curvine : couche d'accès, couche de protocole, cœur de cluster et couche de stockage](images/curvine-architecture.png)
 
 Curvine comporte quatre couches, représentées par des couleurs dans le schéma ci-dessus :
 

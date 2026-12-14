@@ -150,7 +150,7 @@ Web UI：master は `http://<host>:9001` 、worker は `http://<host>:9002` 。
 
 ## 🏗️ アーキテクチャ
 
-![curvine-architecture](images/curvine-architecture.png)
+![Curvine アーキテクチャ：アクセス層、プロトコル層、クラスターコア、ストレージ層](images/curvine-architecture.png)
 
 Curvine は上図で色分けされた 4 つの層で構成されています：
 

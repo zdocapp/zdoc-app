@@ -150,7 +150,7 @@ Der [Schnellstart-Leitfaden](https://curvineio.github.io/docs/Deploy/quick-start
 
 ## 🏗️ Architektur
 
-![curvine-architecture](images/curvine-architecture.png)
+![Curvine-Architektur: Zugriffsschicht, Protokollschicht, Cluster-Kern und Speicherschicht](images/curvine-architecture.png)
 
 Curvine besteht aus vier Schichten, die im obigen Diagramm farblich gekennzeichnet sind:
 

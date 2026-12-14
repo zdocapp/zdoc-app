@@ -150,7 +150,7 @@ ls /curvine-fuse
 
 ## 🏗️ Архитектура
 
-![curvine-architecture](images/curvine-architecture.png)
+![Архитектура Curvine: уровень доступа, уровень протокола, ядро кластера и уровень хранения](images/curvine-architecture.png)
 
 Curvine состоит из четырёх уровней, выделенных цветом на схеме выше:
 
