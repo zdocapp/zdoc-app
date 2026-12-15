@@ -3,7 +3,7 @@
   "owner": "MervinPraison",
   "repo": "PraisonAI",
   "default_branch": "main",
-  "stargazers_count": 10182,
+  "stargazers_count": 10474,
   "topics": [
     "agents",
     "ai",
@@ -30,24 +30,24 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "e2f36fdc15944d683c52f3e1951a618c207abf3d",
-    "committed_at": "2026-12-07T11:02:49Z"
+    "sha": "126f79e3d29d86ffd81c287aba709d61251a4dab",
+    "committed_at": "2026-12-15T00:11:01Z"
   },
   "descriptions": {
-    "de": "Private KI-Agenten für streng regulierte Teams und alle, die KI auf dem eigenen Computer nutzen möchten. Open-Source-Python-Agentenframework, das vollständig offline läuft.",
-    "en": "Private AI agents for highly regulated teams, and for anyone who wants AI on their own computer. Open-source Python agent framework that runs fully offline.",
-    "es": "Agentes de IA privados para equipos altamente regulados y para cualquiera que quiera IA en su propia computadora. Framework de agentes de Python de código abierto que funciona completamente sin conexión.",
-    "fr": "Des agents IA privés pour les équipes fortement réglementées et pour tous ceux qui veulent l'IA sur leur propre ordinateur. Framework d'agent Python open-source fonctionnant entièrement hors ligne.",
-    "ja": "規制の厳しいチームや、自分のコンピューター上で AI を使いたい人向けのプライベート AI エージェント。完全オフラインで動作するオープンソースの Python エージェントフレームワーク。",
-    "ko": "규제가 엄격한 팀과 개인 컴퓨터에서 AI를 사용하려는 모두를 위한 프라이빗 AI 에이전트. 완전 오프라인으로 실행되는 오픈소스 Python 에이전트 프레임워크.",
-    "pt": "Agentes de IA privados para equipes altamente regulamentadas e para quem quer IA no próprio computador. Framework de agente Python open-source que funciona totalmente offline.",
-    "ru": "Приватные ИИ-агенты для команд с жёстким регулированием и для всех, кто хочет ИИ на собственном компьютере. Открытый Python-фреймворк агентов, работающий полностью офлайн.",
-    "zh": "面向强监管团队以及希望在本地使用 AI 的用户的私有 AI Agent。完全离线运行的开源 Python Agent 框架。"
+    "de": "Open-Source-Python-Framework für KI-Agenten-Teams. Betrieb in Telegram, Discord, Slack oder WhatsApp, zeitgesteuert mit Ausgabenlimits oder vollständig offline auf dem eigenen Computer.",
+    "en": "Open-source Python framework for AI agent teams. Run them in Telegram, Discord, Slack or WhatsApp, on a schedule with spend caps, or fully offline on your own computer.",
+    "es": "Framework Python de código abierto para equipos de agentes de IA. Ejecútalos en Telegram, Discord, Slack o WhatsApp, de forma programada con límites de gasto o completamente sin conexión en tu propio equipo.",
+    "fr": "Framework Python open-source pour équipes d'agents IA. Exécutez-les sur Telegram, Discord, Slack ou WhatsApp, de manière planifiée avec plafonds de dépenses ou entièrement hors ligne sur votre propre ordinateur.",
+    "ja": "AI エージェントチーム向けのオープンソース Python フレームワーク。Telegram、Discord、Slack、WhatsApp 上で実行でき、利用上限付きのスケジュール実行や自分のコンピューターでの完全オフライン動作にも対応します。",
+    "ko": "AI 에이전트 팀을 위한 오픈소스 Python 프레임워크. Telegram, Discord, Slack, WhatsApp에서 실행하거나, 비용 한도가 있는 예약 실행 또는 개인 컴퓨터에서 완전 오프라인으로 실행할 수 있습니다.",
+    "pt": "Framework Python open-source para equipes de agentes de IA. Execute-os no Telegram, Discord, Slack ou WhatsApp, em agendamentos com limites de gastos ou totalmente offline no seu próprio computador.",
+    "ru": "Открытый Python-фреймворк для команд ИИ-агентов. Запускайте их в Telegram, Discord, Slack или WhatsApp, по расписанию с лимитами расходов или полностью офлайн на собственном компьютере.",
+    "zh": "面向 AI Agent 团队的开源 Python 框架。支持在 Telegram、Discord、Slack 或 WhatsApp 中运行，可按定时计划执行并设置消费上限，或在个人电脑上完全离线运行。"
   },
   "translations": {
     "zh": {
-      "source_sha": "e2f36fdc15944d683c52f3e1951a618c207abf3d",
-      "translated_at": "2026-12-13T15:16:03Z"
+      "source_sha": "126f79e3d29d86ffd81c287aba709d61251a4dab",
+      "translated_at": "2026-12-15T02:14:24Z"
     }
   }
 }

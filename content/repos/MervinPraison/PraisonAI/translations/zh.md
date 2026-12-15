@@ -20,15 +20,18 @@
 
 [200 万+ 下载](https://pepy.tech/projects/praisonai) · [9.3K Stars](https://github.com/MervinPraison/PraisonAI) · [过去一年 600+ 次发布](https://github.com/MervinPraison/PraisonAI/releases) · [80+ 位贡献者](https://github.com/MervinPraison/PraisonAI/graphs/contributors) · MIT
 
+## AI 团队群聊
+
+四个 Agent 同处一个 Telegram 群组，各自以独立机器人身份发言，支持消费上限与本地时间 07:00 定时运行。
+
+```bash
+pip install "praisonai-bot[gateway,bot]"
+praisonai-bot gateway start --config examples/yaml/team-chat.yaml
+```
+
+配置步骤位于 [`team-chat.yaml`](examples/yaml/team-chat.yaml) 顶部。
+
 <table>
-<tr>
-<td colspan="3">
-<b>Private AI</b> <i>（抢先体验）</i><br />
-逐项任务赢得信任的私有 AI。每项任务只有在通过测试后才会移交给你自己的 AI；一旦质量下滑，系统会自动回退，且每一步均留存可供监管机构审计的记录。面向银行、保险与医疗机构。<br />
-<a href="https://praison.ai/enterprise/"><img src=".github/images/readme/talk-to-us.svg" alt="联系我们" width="168" height="40" align="right" /></a>
-<a href="#how-the-handover-works-early-access">移交机制说明</a> · <a href="#whats-new">最新动态</a>
-</td>
-</tr>
 <tr>
 <td width="33%" valign="top">
 <a href="src/praisonai-agents"><b>Agents</b></a><br />
