@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "tunacosgun",
+  "repo": "awesome-llm-apps",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+    "committed_at": "2026-04-17T21:03:58Z"
+  },
+  "descriptions": {
+    "de": "Über 100 AI-Agent- & RAG-Apps — Sammlung von LLM-Anwendungen",
+    "en": "100+ AI Agent & RAG apps - LLM applications collection",
+    "es": "Más de 100 apps de AI Agents y RAG: colección de aplicaciones LLM",
+    "fr": "Plus de 100 apps d'AI Agents et de RAG : collection d'applications LLM",
+    "ja": "100 以上の AI Agent & RAG アプリ — LLM アプリケーション集",
+    "ko": "100+ AI Agent & RAG 앱 — LLM 애플리케이션 모음",
+    "pt": "Mais de 100 apps de AI Agents e RAG — coleção de aplicações LLM",
+    "ru": "Более 100 приложений с AI-агентами и RAG — коллекция LLM-приложений",
+    "zh": "100+ AI Agent 与 RAG 应用合集 — LLM 应用实战精选"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    },
+    "es": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    },
+    "fr": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    },
+    "ja": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    },
+    "ko": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    },
+    "pt": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    },
+    "ru": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    },
+    "zh": {
+      "source_sha": "67a326035505f968c89a8802c8439c1c60f206cd",
+      "translated_at": "2026-12-15T13:08:00Z"
+    }
+  }
+}
