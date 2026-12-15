@@ -4,7 +4,7 @@
 
 [![npm downloads](https://img.shields.io/npm/dt/context-mode?label=npm%20downloads)](https://www.npmjs.com/package/context-mode) [![GitHub stars](https://img.shields.io/github/stars/mksglu/context-mode?style=flat&color=yellow)](https://github.com/mksglu/context-mode) [![Discord](https://img.shields.io/discord/1478479412700909750?label=Discord&logo=discord&color=5865f2)](https://discord.gg/DCN9jUgN5v) [![License: ELv2](https://img.shields.io/badge/License-ELv2-blue.svg)](LICENSE)
 
-**39K GitHub Stars · 110 万次 npm 下载**（统计于 2026-12-14，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
+**40K GitHub Stars · 120 万次 npm 下载**（统计于 2026-12-15，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
 
 > Context Mode 插件免费且本地运行，源码公开于 GitHub。**Context Mode Gateway** 则是独立的托管服务，需要单独的账号与订阅。它将同样的理念从工具输出延伸至整个对话：Gateway Recall 让长会话保持可检索，Gateway Memory 则可在不同会话与工具之间共享 Agent 学到的知识。[了解 Gateway 的工作原理](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=quote)
 
@@ -574,7 +574,7 @@ Agent 内置命令：`/ctx-stats` 显示 `ctx_stats` 结果，`/ctx-doctor` 运�
 
 ## 安全与隐私
 
-- 插件将所有数据保留在你的本机，每个项目在 `~/.context-mode` 下独立存放一个数据库，且可通过 `ctx_purge` 按会话、来源或项目删除。详情参阅[安全指南](https://contextmode.ai/docs/engine/security?utm_source=github&utm_medium=readme&utm_content=security)。
+- 插件将所有数据保留在你的本机，每个项目在 `~/.context-mode` 下独立存放一个数据库，且可通过 `ctx_purge` 按会话（包含其事件记录与已索引内容）、来源或项目删除。详情参阅[安全指南](https://contextmode.ai/docs/engine/security?utm_source=github&utm_medium=readme&utm_content=security)。
 - 插件零遥测：使用数据、事件与崩溃报告均留在你的本机。它仅在以下四种场景发起网络请求，且每次均由你或你的 Agent 主动触发：
 
 | 调用 | 触发时机 | 源码文件 |
@@ -585,10 +585,10 @@ Agent 内置命令：`/ctx-stats` 显示 `ctx_stats` 结果，`/ctx-doctor` 运�
 | Agent 自身的安装命令（npm 或 git） | 你执行安装或更新时 | 你的 Agent |
 
 - [tests/0008-enforcement.test.mjs](tests/0008-enforcement.test.mjs) 中的守卫测试 `D-PRIVACY-NET-1` 会扫描源码中的 HTTP 客户端、Socket、DNS 查询、git 网络调用以及 `gh` / `npm` 子进程调用。任何新增调用点都会被标记，确保上表始终与代码一致。
-- Doctor 与调试报告在打印前会按结构自动脱敏敏感凭据。
+- `ctx_doctor` 在打印前会对敏感键（如 token、password、api_key 等）的值以及 GitHub、Slack、AWS 密钥等已知令牌格式进行脱敏。CLI 调试报告会将你的主目录路径缩写为 ~，对解析失败的配置文件仅引用解析器的报错原因，且仅在你按键确认后才会发送。
 
 `ctx_execute` 中的代码以你的本机用户身份在宿主机上运行，可访问你的文件、网络与环境变量（除预加载变量外），因此请保持开启 Agent 自身的权限确认提示。这里的“沙箱”指输出被隔离在沙箱内、不进入上下文。
-Agent 的 Bash 拒绝与询问规则同样适用于 `ctx_execute` 和 `ctx_batch`：不仅覆盖每条 Shell 命令，也覆盖写在其他语言代码或行内解释器代码（如 `python -c`，例如 `os.system('git push')`）中的命令。这些规则针对 Agent 发送的代码文本进行匹配。代码在运行时通过字符串拼接或解码动态构造的命令不在文本匹配范围内，且最终由操作系统决定代码可以打开哪些文件。当某个 Claude Code 配置文件解析失败时，其余文件的规则仍会生效，且 `ctx_doctor` 会指出该故障文件。关于插件存储的内容、位置与删除方式，见[隐私说明](https://contextmode.ai/docs/engine/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。
+在 OpenCode 中，其自身的权限规则会检查每次 contextmode 工具调用。在 Claude Code 中，配置文件里的 Bash 拒绝与询问规则同样适用于 `ctx_execute` 和 `ctx_batch`：不仅覆盖每条 Shell 命令，也覆盖写在其他语言代码或行内解释器代码（如 `python -c`，例如 `os.system('git push')`）中的命令。这些规则针对 Agent 发送的代码文本进行匹配。代码在运行时通过字符串拼接或解码动态构造的命令不在文本匹配范围内，且最终由操作系统决定代码可以打开哪些文件。当某个 Claude Code 配置文件解析失败时，其余文件的规则仍会生效，且 `ctx_doctor` 会指出该故障文件。关于插件存储的内容、位置与删除方式，见[隐私说明](https://contextmode.ai/docs/engine/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。
 
 ## Context Mode Gateway
 
