@@ -436,6 +436,8 @@ UPX 默认关闭：自解压二进制文件可能与部分内核、虚拟化环�
 
 **Base URL 注意事项**：使用 Anthropic 格式时，请填写**不带** `/v1` 的主机地址（例如 `https://api.anthropic.com`），ARTEX 会自动追加 `/v1/messages`。OpenAI 格式供应商会自动追加 `/chat/completions`（`openai-responses` 则追加 `/responses`），因此其 Base URL **需要**以 `/v1` 结尾（例如 `https://api.openai.com/v1`）。
 
+**Responses 额外参数**：对于 **OpenAI (Responses API)** 配置档，可在 **Extra arguments (JSON)** 中输入一个 JSON 对象，为每次请求附加顶层字段。ARTEX 会拒绝其自身已控制的字段，包括 `store` 与 `prompt_cache_key`。例如，使用 `gpt-5.6-sol` 的已获批 [Daybreak Blue](https://developers.openai.com/api/docs/guides/daybreak) 项目可以填写 `{"access_programs":{"cyber":"daybreak_blue"}}`。请根据所附指南选择模型与访问计划取值；界面不会根据模型名称自动推断计划。使用该配置档前请先测试连通性。
+
 **OpenAI 兼容网关**：凡是提供 OpenAI 风格 `/v1/chat/completions` 接口的供应商，均可直接通过 **OpenAI** 格式接入，无需专用格式。创建一个 **OpenAI** 格式的配置档，将 **Base URL** 设为网关的 `/v1` 根路径，粘贴密钥，然后点击 *Model* 旁的 **↻** 按钮即可拉取供应商模型目录（`GET /v1/models`）并选择模型；供应商后续新增的模型也会在下次刷新时出现。例如，位于 `https://api.example.com/v1` 的网关只需使用其控制台签发的 API 密钥即可。
 
 **Bedrock 网关**：若网关暴露了 Bedrock 的 `InvokeModel` 和 `InvokeModelWithResponseStream` 路径并支持 Bearer Token 认证，请在 System → LLM 中选择 **Bedrock gateway**。填写网关的 Base URL（例如 `https://gateway.example.com/bedrock`）、完整的 Bedrock 模型 ID，并在 **Bearer token** 中填入令牌。如有需要，可在 **Custom gateway headers** 中按每行一个 `Name: Value` 填写静态请求头。ARTEX 会自动拼接 `/model/{model}/invoke`（或 `/invoke-with-response-stream`），发送 `anthropic_version: bedrock-2023-05-31`，并解码 Bedrock 的二进制事件流。InvokeModel 可返回 Anthropic 消息或 OpenAI 对话补全（`choices[].message.content`，推理内容位于 `message.reasoning`）；ARTEX 会将对话补全适配为统一消息结构，包括流式 `chat.completion.chunk` 帧。如果网关对 Anthropic 请求体返回 HTTP 400，ARTEX 会使用 OpenAI 对话补全请求体重试一次，并在后续请求中保持该格式。请手动输入模型 ID；该网关格式不提供模型列表接口。令牌与自定义请求头的值在数据库中加密存储，且在界面上为只写字段。修改网关 URL 时必须重新输入令牌，以防止已保存凭据因更改 URL 而被发往其他主机。此格式适用于 Bearer 认证的网关，不支持使用 SigV4 凭据直连 AWS Bedrock。
@@ -447,6 +449,18 @@ UPX 默认关闭：自解压二进制文件可能与部分内核、虚拟化环�
 **并发度**：每个任务的工作智能体数量，可在「System Settings」中配置（默认为 3）。
 
 **不可信输出边界（默认开启）**：执行器、规划器、对话与主智能体的工具返回结果会被包裹在带随机 nonce 标记的边界内，使模型将其视为数据而非指令。未设置或留空时默认开启；设为 `ARTEX_UNTRUSTED_BOUNDARY=0`（或 `false` / `off` / `no`）可关闭。开销约为每条工具结果增加 154 字节外加一条系统提示。
+
+**轮询与失败循环防护**：若执行器重复发起相同的只读 Bash 或 WebFetch 调用（调用之间带有休眠）并持续收到相同响应，系统会暂停并等待操作员介入。同一保护机制同样覆盖 `ExecuteExtraTool`（所有延迟加载的自定义工具及所有 MCP 工具）和直接的 `mcp__…` 调用。去重签名由工具名加上参数的规范化 JSON 指纹构成，因此键序与空白字符差异不会掩盖重复调用；经封装的 Bash 或 WebFetch 调用则沿用各自原有的判定规则。默认情况下，只要响应发生变化就会开启新一轮连续计数，浏览器读取操作也不例外。自动分类仅依据 `mcp__<server>__<tool>` 中的工具名部分识别等待与写入操作；额外的 `__` 会导致边界歧义并重置连续计数。写入操作（如 `click`、`type`、`fill`、`submit`，或 HTTP `POST` / `PUT` / `PATCH` / `DELETE`）会打断连续计数。`SearchExtraTools`、`ask_operator`、`record_fact` 及其他平台工具也会持续重置计数。默认触发阈值为重复 3 次（`ARTEX_ANTIPOLL_REPEAT`，整数 2–100；未设置或无效时保持为 3）。设置 `ARTEX_ANTIPOLL_EXTRA_RESPONSE_HASH=0`（或 `false` / `off` / `no`）可仅按调用签名统计扩展工具的读取重复，否则要求响应内容也完全一致。`ARTEX_ANTIPOLL_EXTRA_TOOLS` 为逗号分隔列表，用于为 `ExecuteExtraTool` 和 `mcp__…` 之外的工具追加精确工具名或以 `*` 结尾的前缀（如 `browser_*`）。如需覆盖自动分类，请以逗号分隔列出完整工具名。这些列表默认为空，忽略大小写且不支持通配符；直接调用与在 `ExecuteExtraTool` 内调用请使用相同名称，无需单独添加到 `ARTEX_ANTIPOLL_EXTRA_TOOLS`。
+
+```dotenv
+ARTEX_ANTIPOLL_READ_TOOLS=mcp__foo__get_status
+ARTEX_ANTIPOLL_WAIT_TOOLS=mcp__foo__wait
+ARTEX_ANTIPOLL_MUTATE_TOOLS=mcp__foo__custom_action
+```
+
+读取操作采用常规响应比对。等待操作行为类似 `Sleep`：其返回值（即使是 `OK` 或空字符串）不会覆盖上一次读取的响应。写入操作会重置连续计数。若同一名称出现在多个列表中，优先级为写入 > 等待 > 读取。`Bash`、`WebFetch`、`Sleep` 以及 `record_fact`、`knowledge_lookup` 等保留名称的固定规则仍然生效。
+
+另一项独立的失败循环防护会在同一调用以相同错误连续失败三次后暂停执行器（`ARTEX_FAILLOOP_REPEAT`，默认值与取值范围相同）；`ExecuteExtraTool` 或 MCP 失败均按内部工具名归类统计。这两个配置项均不影响 Bash 或 WebFetch 的匹配逻辑。
 
 **噪声配置档（默认关闭）**：`ARTEX_NOISE_PROFILE` 用于控制 ARTEX 发往目标的请求速率（WebFetch、HTTP 自定义工具、信息增强探测）。未设置或设为 `off` 时保持默认行为：不限速、不缓存。`quiet` = 每主机 2 次/秒（突发 4，并发在途 1），`balanced` = 5 次/秒（突发 10，并发在途 2），`aggressive` = 20 次/秒（突发 40，并发在途 4）。启用配置档后会加入随机抖动、遇到 429/503 自动退避（遵守 `Retry-After`、有界重试、仅限 GET/HEAD/OPTIONS）、对相同的在途 GET 请求去重并做短时缓存（60/30/10 秒；绝不缓存 POST/PUT/PATCH/DELETE），且每分钟记录一条按主机统计的噪声日志。`ARTEX_TARGET_USER_AGENT` 可为未携带 User-Agent 的目标请求设置默认值。开启流量捕获时，经代理运行的 Bash 命令（如 curl、wget、python-requests）也会按同一主机速率与抖动进行节流，并计入相同的按主机统计行。并发在途上限、重试与缓存仅适用于 ARTEX 自身发出的请求。该机制属于尽力而为的限速，而非安全边界。nmap 等原始扫描器不会被节流，绕过代理的命令（如 `--noproxy` 或清除代理环境变量）亦然。关闭流量捕获时，从 Bash 启动的任何命令均不节流。不过低速慢扫提示词块在所有情况下都会提供限速参数。
 System settings 中的 **Target noise** 卡片可在运行时切换配置档（无需重启）并展示按主机统计的计数器；一旦保存，该设置优先级高于 `ARTEX_NOISE_PROFILE`。
