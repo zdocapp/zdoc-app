@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "owner": "danieldaeschle",
+  "repo": "rusty-teams",
+  "default_branch": "main",
+  "stargazers_count": 1470,
+  "topics": [
+    "artcraft",
+    "gpui",
+    "ms-teams",
+    "rust"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "2b138b1a0e96fc9f26d26208d00d1947ef5cd51f",
+    "committed_at": "2026-12-15T11:56:49Z"
+  },
+  "descriptions": {
+    "de": "Ein schneller, nativer Chat-Client für Microsoft Teams.",
+    "en": "A fast, native Microsoft Teams chat client.",
+    "es": "Un cliente de chat rápido y nativo para Microsoft Teams.",
+    "fr": "Un client de messagerie rapide et natif pour Microsoft Teams.",
+    "ja": "高速なネイティブ Microsoft Teams チャットクライアント。",
+    "ko": "빠른 네이티브 Microsoft Teams 채팅 클라이언트.",
+    "pt": "Um cliente de chat rápido e nativo para o Microsoft Teams.",
+    "ru": "Быстрый нативный чат-клиент для Microsoft Teams.",
+    "zh": "快速、原生的 Microsoft Teams 聊天客户端。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "2b138b1a0e96fc9f26d26208d00d1947ef5cd51f",
+      "translated_at": "2026-12-15T13:00:00Z"
+    }
+  }
+}
