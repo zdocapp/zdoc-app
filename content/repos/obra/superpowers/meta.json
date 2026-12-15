@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "owner": "obra",
+  "repo": "superpowers",
+  "default_branch": "main",
+  "stargazers_count": 338168,
+  "topics": [
+    "ai",
+    "brainstorming",
+    "coding",
+    "obra",
+    "sdlc",
+    "skills",
+    "subagent-driven-development",
+    "superpowers"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "881663f720be7160e1502c790eab011796d3f278",
+    "committed_at": "2026-12-12T00:00:15Z"
+  },
+  "descriptions": {
+    "de": "Ein agentisches Skills-Framework und eine bewährte Softwareentwicklungsmethodik.",
+    "en": "An agentic skills framework & software development methodology that works.",
+    "es": "Un framework de skills agénticas y una metodología de desarrollo de software que funciona.",
+    "fr": "Un framework de skills agentiques et une méthodologie de développement logiciel qui fonctionne.",
+    "ja": "実践的に機能するエージェント向けスキルフレームワークおよびソフトウェア開発手法。",
+    "ko": "실제로 작동하는 에이전틱 스킬 프레임워크 및 소프트웨어 개발 방법론.",
+    "pt": "Um framework de skills agênticas e uma metodologia de desenvolvimento de software que funciona.",
+    "ru": "Агентный фреймворк навыков и практичная методология разработки программного обеспечения.",
+    "zh": "一套行之有效的 Agent 技能框架与软件开发方法论。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "881663f720be7160e1502c790eab011796d3f278",
+      "translated_at": "2026-12-15T12:50:00Z"
+    }
+  }
+}
