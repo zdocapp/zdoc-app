@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "openai",
+  "repo": "plugins",
+  "default_branch": "main",
+  "stargazers_count": 8899,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "e901b40b9d643a5f878157158759fa0a6d3e2909",
+    "committed_at": "2026-06-16T20:55:54Z"
+  },
+  "descriptions": {
+    "de": "OpenAI-Plugins",
+    "en": "OpenAI Plugins",
+    "es": "Plugins de OpenAI",
+    "fr": "Plugins OpenAI",
+    "ja": "OpenAI プラグイン",
+    "ko": "OpenAI 플러그인",
+    "pt": "Plugins da OpenAI",
+    "ru": "Плагины OpenAI",
+    "zh": "OpenAI 插件"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "e901b40b9d643a5f878157158759fa0a6d3e2909",
+      "translated_at": "2026-12-15T13:02:00Z"
+    }
+  }
+}
