@@ -655,6 +655,7 @@
 | [**promptfoo**](https://github.com/promptfoo/promptfoo) | ![](https://img.shields.io/github/stars/promptfoo/promptfoo?style=flat-square) | 测试驱动的提示词工程：回归测试、红队、模型对比、CI/CD 集成。[被 OpenAI 收购（2026 年 3 月）](https://openai.com/index/openai-to-acquire-promptfoo/)——仍保持开源。 |
 | [**OpenAI Evals**](https://github.com/openai/evals) | ![](https://img.shields.io/github/stars/openai/evals?style=flat-square) | 开放评估框架与基准注册表——标准化 LLM 性能度量。 |
 | [**Terminal-Bench**](https://github.com/laude-institute/terminal-bench) | — | 真实终端智能体基准（Stanford/Laude）——在 Docker 沙箱环境中编译代码、训练模型、搭建服务器；智能体编码的事实标准基准（2026）。 |
+| [**mobile-agent-testers**](https://github.com/pierridotite/mobile-agent-testers) | ![](https://img.shields.io/github/stars/pierridotite/mobile-agent-testers?style=flat-square) | 运行在 GitHub 免费 Runner 上的并行移动应用 QA 智能体——最多可由 20 个 Claude Code 智能体在 GitHub Actions 中各自驱动独立的 iOS Simulator 或 Android 模拟器，通过基于角色的探索性测试（不同设备尺寸、语言区域、阿拉伯语 RTL、200% 字体缩放、无障碍支持）覆盖 Flutter、React Native、Expo、原生 Kotlin/Swift、KMP、Capacitor 与 .NET MAUI；附带编号截图与本地屏幕地图仪表盘，报告流程中断、静默失败与缺失翻译。实现了 **Explore-Compile-Replay (ECR)**（[预印本](https://doi.org/10.5281/zenodo.24565285)，2026 年 11 月 26 日），将智能体的探索路径编译为确定性的 **Maestro** 流程（Android），在 CI 中无需模型即可回放——在 LocalSend 上，20 台手机、14 种语言在 69 分钟内以 $4.62（约 $0.15–$0.55/台）发现 46 个独立 Bug；在 ECR 预印本针对 LocalSend 的 25 个变异体测试中，0 个回归错误通过测试，且 25/26 条文本损坏轨迹接受了单步修复。提供 Claude Code 插件或仓库模板（Python/Shell，MIT，API 验证 4.6k stars，创建于 2026 年 11 月 16 日，v0.2.0 于 2026 年 11 月 25 日发布，2026 年 12 月 14 日推送） |
 
 ### 红队与安全
 
