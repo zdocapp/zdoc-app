@@ -111,6 +111,7 @@
 - [pdf2slides](https://github.com/ha0ranyu/pdf2slides) - 三行代码将 PDF 文件转换为可编辑幻灯片
 - [SlideDeck AI](https://github.com/barun-saha/slide-deck-ai) - 基于文档或主题，与生成式 AI 协作创作 PowerPoint 演示文稿
 - [AI Multi-Agent Presentation Builder](https://github.com/Azure-Samples/ai-multi-agent-presentation-builder) - 基于 Azure Semantic Kernel 的多智能体 PPT 生成参考实现
+- [SlideMuse](https://github.com/helloo1568/slidemuse) - 适用于 Codex、Claude Code 和 WorkBuddy 的 Agent 技能，可将论文、PDF 与报告转化为视觉风格统一的图片式幻灯片，并按需重建为包含原生文本、表格与图表以及可独立替换图片图层的对象级可编辑 PPTX（325+ 星标，MIT 许可证，2026 年）
 
 ### 视频与媒体生成
 - [Paper2Video](https://github.com/showlab/Paper2Video) - 首个面向科学论文自动生成视频的基准（NeurIPS 2025）
@@ -173,6 +174,7 @@
 - [Unstructured](https://github.com/Unstructured-IO/unstructured) - 生产级 ETL，可将复杂文档转换为结构化格式，提供开源 API
 - [Marker](https://github.com/datalab-to/marker) - 高精度 PDF→Markdown/JSON/HTML 转换，专长于表格、公式与代码块，并附基准测试脚本
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 现代 OCR 模型，可将图片与 PDF 转为版面高度保真的结构化 HTML/Markdown/JSON，在复杂表格、手写笔记、数学公式、表单以及 90 多种语言上表现突出；在外部 olmOCR 基准中领先，并提供可通过 pip 安装的 `chandra-ocr` 包，支持本地 HuggingFace 推理与 vLLM 服务端推理（datalab.to，Marker 背后的团队，12.5K+ stars，Apache 2.0 代码／OpenRAIL-M 模型许可）
+- [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) - 开源文档解析器，可将 PDF、扫描件与 Office 文件转换为带分块边界框来源引用的 Markdown、JSON 和表格，通过 Python 库、CLI、MCP 服务器或 Reducto 兼容 API 将本地版面/OCR 引擎与可插拔云端或本地视觉模型结合；在 olmOCR-bench 上取得 85.4 分，在 ExtractBench 研究论文上达到 68.4% 值召回率（12+ 星标，Apache 2.0，2026 年）
 - [S2ORC doc2json (AllenAI)](https://github.com/allenai/s2orc-doc2json) - 面向数百万篇论文的 PDF/LaTeX/JATS 大规模解析为标准 JSON
 - [GROBID](https://github.com/kermitt2/grobid) - 从科学文档中抽取结构化元数据的机器学习软件
 - [Science-Parse / SPv2 (AllenAI)](https://github.com/allenai/science-parse) - 把科学论文解析为结构化字段（标题/作者/章节/参考文献）
@@ -560,6 +562,7 @@
 - [Proteina (NVIDIA, ICLR 2025 Oral)](https://github.com/NVIDIA-Digital-Bio/proteina) - 大规模基于流的蛋白主链生成器，利用分层折叠类别标签作为条件，并配以定制的可扩展 Transformer 架构，实现可控的从头蛋白设计（264+ stars）
 - [xfold](https://github.com/Shenggan/xfold) - 让 AlphaFold3 更普及：用 PyTorch 重实现以加速蛋白结构预测研究
 - [MegaFold](https://github.com/Supercomputing-System-AI-Lab/MegaFold/) - 加速 AlphaFold3 训练的跨平台系统优化，提速 1.73 倍、内存降低 1.23 倍
+- [BioNeMo Inference Runtime (NVIDIA BioNeMo, 2026)](https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime) - 面向生物分子结构预测与设计的 GPU 加速推理运行时，通过融合 CUDA/CuTeDSL 内核、CUDA 图以及无需构建 TensorRT 引擎的 GPU 常驻特征化与循环（recycling），在五阶段 FASTA/MSA 到 PDB/mmCIF 流水线背后统一支持 Boltz-1/2（含亲和力）、OpenFold2/3、Protenix 与 RFProteína；在 H100 上相比参考 PyTorch `torch.compile`/eager 分别实现 OpenFold3 6.27x/8.20x 与 Boltz-2 3.81x/6.35x 的几何平均加速，以 `bionemo-ir` PyPI 包形式分发（90+ 星标，Apache 2.0）
 - [Graphormer](https://github.com/microsoft/Graphormer) - 用于分子建模的通用深度学习主干
 - [DiffDock](https://github.com/gcorso/DiffDock) - 基于扩散的分子对接，在盲对接上达到 SOTA，把配体构象预测视为 SE(3) 上的生成式扩散，DiffDock-L 更新进一步改善泛化（MIT CSAIL，ICLR 2023）
 - [GNINA](https://github.com/gnina/gnina) - 扩展 AutoDock Vina 的分子对接深度学习框架，加入卷积神经网络打分函数，在多种靶标类别上取得更优的虚拟筛选富集与构象预测；被广泛用于基于结构的药物设计（J. Cheminformatics，915+ stars，持续维护）

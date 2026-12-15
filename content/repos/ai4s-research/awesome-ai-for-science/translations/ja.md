@@ -111,6 +111,7 @@
 - [pdf2slides](https://github.com/ha0ranyu/pdf2slides) - 3 行のコードで PDF ファイルを編集可能なスライドに変換します
 - [SlideDeck AI](https://github.com/barun-saha/slide-deck-ai) - ドキュメントやトピックから、生成 AI と協働して PowerPoint プレゼンテーションを作成します
 - [AI Multi-Agent Presentation Builder](https://github.com/Azure-Samples/ai-multi-agent-presentation-builder) - Azure Semantic Kernel を用いたマルチエージェント PPT 生成のリファレンス実装です
+- [SlideMuse](https://github.com/helloo1568/slidemuse) - 論文・PDF・レポートを視覚的に統一された画像ベースのスライドデッキに変換し、必要に応じてネイティブテキスト・表・グラフと独立して差し替え可能な画像レイヤーを備えたオブジェクト単位で編集可能な PPTX へとオンデマンドで再構築する Codex、Claude Code、WorkBuddy 向けエージェントスキル（325+ スター、MIT ライセンス、2026 年）
 
 ### 動画・メディア生成
 - [Paper2Video](https://github.com/showlab/Paper2Video) - 科学論文から動画を自動生成するための最初のベンチマークです（NeurIPS 2025）
@@ -173,6 +174,7 @@
 - [Unstructured](https://github.com/Unstructured-IO/unstructured) - 複雑な文書を構造化フォーマットへ変換する本番品質の ETL で、オープンソース API を提供します
 - [Marker](https://github.com/datalab-to/marker) - 表、数式、コードブロックに特化した高精度な PDF→Markdown/JSON/HTML 変換で、ベンチマーク用スクリプトも同梱しています
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 画像や PDF をレイアウト忠実な構造化 HTML/Markdown/JSON に変換する現代的な OCR モデルで、複雑な表、手書きメモ、数式、フォーム、90 以上の言語に強みを持ちます。外部の olmOCR ベンチマークで首位となり、pip でインストールできる `chandra-ocr` パッケージとして、ローカルの HuggingFace 推論と vLLM サーバー推論を提供します（datalab.to、Marker の開発チーム、12.5K+ スター、Apache 2.0 コード／OpenRAIL-M モデルライセンス）
+- [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) - PDF・スキャン文書・Office ファイルをブロック単位のバウンディングボックス出典付きで Markdown・JSON・表へ変換するオープンソース文書パーサー。ローカルのレイアウト/OCR エンジンと差し替え可能なクラウドまたはローカルのビジョンモデルを Python ライブラリ、CLI、MCP サーバー、Reducto 互換 API 経由で組み合わせ、olmOCR-bench で 85.4、ExtractBench 研究論文で 68.4% の値再現率を達成（12+ スター、Apache 2.0、2026 年）
 - [S2ORC doc2json (AllenAI)](https://github.com/allenai/s2orc-doc2json) - 数百万件の論文を対象に、PDF/LaTeX/JATS を標準化 JSON へ大規模にパースします
 - [GROBID](https://github.com/kermitt2/grobid) - 科学文書から構造化メタデータを抽出する機械学習ソフトウェア
 - [Science-Parse / SPv2 (AllenAI)](https://github.com/allenai/science-parse) - 科学論文を構造化フィールド（タイトル／著者／セクション／参考文献）にパースします
@@ -559,6 +561,7 @@
 - [Proteina (NVIDIA, ICLR 2025 Oral)](https://github.com/NVIDIA-Digital-Bio/proteina) - 階層的なフォールドクラスラベルを条件として用いる大規模フローベースのタンパク質主鎖生成器で、調整されたスケーラブルな Transformer アーキテクチャにより制御可能な de novo タンパク質設計を可能にします（264+ stars）
 - [xfold](https://github.com/Shenggan/xfold) - AlphaFold3 を民主化：タンパク質構造予測研究を加速する PyTorch 再実装
 - [MegaFold](https://github.com/Supercomputing-System-AI-Lab/MegaFold/) - AlphaFold3 の学習を加速するクロスプラットフォームのシステム最適化で、1.73 倍の高速化と 1.23 倍のメモリ削減を実現
+- [BioNeMo Inference Runtime (NVIDIA BioNeMo, 2026)](https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime) - 生体分子構造予測・設計向けの GPU 高速化推論ランタイム。Boltz-1/2（親和性予測を含む）、OpenFold2/3、Protenix、RFProteína を融合 CUDA/CuTeDSL カーネル、CUDA グラフ、TensorRT エンジンビルド不要の GPU 常駐特徴量化・リサイクリングを備えた 5 段階の FASTA/MSA-to-PDB/mmCIF パイプラインに統合し、H100 上でリファレンス PyTorch `torch.compile`/eager 比で OpenFold3 6.27x/8.20x、Boltz-2 3.81x/6.35x の幾何平均高速化を達成。PyPI パッケージ `bionemo-ir` として配布（90+ スター、Apache 2.0）
 - [Graphormer](https://github.com/microsoft/Graphormer) - 分子モデリングのための汎用深層学習バックボーン
 - [DiffDock](https://github.com/gcorso/DiffDock) - 拡散ベースの分子ドッキングで、ブラインドドッキングにおいて SOTA を達成します。リガンドポーズ予測を SE(3) 上の生成的拡散として扱い、DiffDock-L アップデートで汎化性能を改善しています（MIT CSAIL、ICLR 2023）
 - [GNINA](https://github.com/gnina/gnina) - AutoDock Vina を畳み込みニューラルネットワークのスコア関数で拡張した分子ドッキングの深層学習フレームワークで、多様な標的クラスで優れた仮想スクリーニングのエンリッチメントとポーズ予測を達成します。創薬の構造ベース設計で広く採用されています（J. Cheminformatics、915+ stars、継続的にメンテナンス）
