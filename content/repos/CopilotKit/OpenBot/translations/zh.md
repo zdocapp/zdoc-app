@@ -9,7 +9,7 @@
 模块化、可自托管的 AI 同事协作空间。<br>
 自选模型，接入自有智能体，完全掌控你的基础设施。
 
-[open.bot](https://open.bot) · [文档](docs/README.md) · [Kubernetes 部署](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
+官网：[open.bot](https://open.bot) · [文档](docs/README.md) · [Kubernetes 部署](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
 
 [![GitHub Trending: #3 Repository Of The Day](https://trendshift.io/api/badge/repositories/175080)](https://trendshift.io/repositories/175080)
 [![Trendshift: #3 Repository Of The Day](https://trendshift.io/api/badge/trendshift/repositories/175080/daily)](https://trendshift.io/repositories/175080)
