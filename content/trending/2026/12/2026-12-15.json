@@ -1,10 +1,55 @@
 {
   "schema_version": 1,
   "date": "2026-12-15",
-  "updated_at": "2026-12-15T02:02:57.700Z",
+  "updated_at": "2026-12-15T12:34:20.203Z",
   "repos": [
     {
       "rank": 1,
+      "owner": "BitterSecurity",
+      "repo": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "descriptions": {
+        "de": "Autonomer Hacking-Agent für das Red Team",
+        "en": "Autonomous Hacking Agent for Red Team",
+        "es": "Agente de hacking autónomo para Red Team",
+        "fr": "Agent de hacking autonome pour Red Team",
+        "ja": "レッドチーム向け自律型ハッキングエージェント",
+        "ko": "레드팀을 위한 자율 해킹 에이전트",
+        "pt": "Agente autônomo de hacking para Red Team",
+        "ru": "Автономный агент для хакерских атак и Red Team",
+        "zh": "面向红队的自主渗透测试 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 14713,
+      "forks": 2667,
+      "today_stars": 1689,
+      "built_by": [
+        {
+          "username": "PurpleCHOIms",
+          "profile_url": "https://github.com/PurpleCHOIms",
+          "avatar": "https://avatars.githubusercontent.com/u/31537001?s=40&v=4"
+        },
+        {
+          "username": "NetVar1337",
+          "profile_url": "https://github.com/NetVar1337",
+          "avatar": "https://avatars.githubusercontent.com/u/89574102?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ChazyTheBest",
+          "profile_url": "https://github.com/ChazyTheBest",
+          "avatar": "https://avatars.githubusercontent.com/u/654229?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
       "owner": "heygen-com",
       "repo": "hyperframes",
       "url": "https://github.com/heygen-com/hyperframes",
@@ -22,9 +67,9 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 104396,
-      "forks": 9938,
-      "today_stars": 1514,
+      "stars": 105825,
+      "forks": 10024,
+      "today_stars": 3188,
       "built_by": [
         {
           "username": "miguel-heygen",
@@ -54,7 +99,207 @@
       ]
     },
     {
-      "rank": 2,
+      "rank": 3,
+      "owner": "NousResearch",
+      "repo": "hermes-agent",
+      "url": "https://github.com/NousResearch/hermes-agent",
+      "description": "The agent that grows with you",
+      "descriptions": {
+        "de": "Der Agent, der mit Ihnen wächst",
+        "en": "The agent that grows with you",
+        "es": "El agente que crece contigo",
+        "fr": "L'agent qui grandit avec vous",
+        "ja": "あなたとともに成長するエージェント",
+        "ko": "당신과 함께 성장하는 에이전트",
+        "pt": "O agente que cresce com você",
+        "ru": "Агент, который растёт вместе с вами",
+        "zh": "与你共同成长的 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 272618,
+      "forks": 62501,
+      "today_stars": 671,
+      "built_by": [
+        {
+          "username": "teknium1",
+          "profile_url": "https://github.com/teknium1",
+          "avatar": "https://avatars.githubusercontent.com/u/127238744?s=40&v=4"
+        },
+        {
+          "username": "kshitijk4poor",
+          "profile_url": "https://github.com/kshitijk4poor",
+          "avatar": "https://avatars.githubusercontent.com/u/82637225?s=40&v=4"
+        },
+        {
+          "username": "OutThisLife",
+          "profile_url": "https://github.com/OutThisLife",
+          "avatar": "https://avatars.githubusercontent.com/u/770929?s=40&v=4"
+        },
+        {
+          "username": "c2h5oh",
+          "profile_url": "https://github.com/c2h5oh",
+          "avatar": "https://avatars.githubusercontent.com/u/446070?s=40&v=4"
+        },
+        {
+          "username": "BearHuddleston",
+          "profile_url": "https://github.com/BearHuddleston",
+          "avatar": "https://avatars.githubusercontent.com/u/196404565?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "horizon-rust",
+      "repo": "horizon",
+      "url": "https://github.com/horizon-rust/horizon",
+      "description": "Minecraft 26.3 rewritten in Rust.",
+      "descriptions": {
+        "de": "Minecraft 26.3, neu geschrieben in Rust.",
+        "en": "Minecraft 26.3 rewritten in Rust.",
+        "es": "Minecraft 26.3 reescrito en Rust.",
+        "fr": "Minecraft 26.3 réécrit en Rust.",
+        "ja": "Rust で書き直された Minecraft 26.3。",
+        "ko": "Rust로 재작성된 Minecraft 26.3.",
+        "pt": "Minecraft 26.3 reescrito em Rust.",
+        "ru": "Minecraft 26.3, переписанный на Rust.",
+        "zh": "使用 Rust 重写的 Minecraft 26.3。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 13490,
+      "forks": 2530,
+      "today_stars": 1215,
+      "built_by": [
+        {
+          "username": "ludovic111",
+          "profile_url": "https://github.com/ludovic111",
+          "avatar": "https://avatars.githubusercontent.com/u/136255825?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "rdbtCVS",
+          "profile_url": "https://github.com/rdbtCVS",
+          "avatar": "https://avatars.githubusercontent.com/u/87152661?s=40&v=4"
+        },
+        {
+          "username": "kacpherek",
+          "profile_url": "https://github.com/kacpherek",
+          "avatar": "https://avatars.githubusercontent.com/u/54669067?s=40&v=4"
+        },
+        {
+          "username": "codex",
+          "profile_url": "https://github.com/codex",
+          "avatar": "https://avatars.githubusercontent.com/u/267193182?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "twobirdsfly",
+      "repo": "Hentai-Park",
+      "url": "https://github.com/twobirdsfly/Hentai-Park",
+      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
+      "descriptions": {
+        "de": "Plattformübergreifender Client für Erwachseneninhalte mit Bildergalerien, Videos, Audio, Romanen und Spielen; einheitliche Suche, Ranglisten, Lesen und Wiedergabe, Abonnement-Tracking, Offline-Downloads und Datenschutz.",
+        "en": "Cross-platform adult content client for image galleries, videos, audio, novels and game resources; unified search, rankings, reading and playback, subscription tracking, offline downloads and privacy controls.",
+        "es": "Cliente multiplataforma de contenido para adultos para galerías de imágenes, vídeos, audio, novelas y juegos; búsqueda unificada, rankings, lectura y reproducción, suscripciones, descargas sin conexión y controles de privacidad.",
+        "fr": "Client multiplateforme de contenu adulte pour galeries d'images, vidéos, audio, romans et jeux : recherche unifiée, classements, lecture et écoute, abonnements, téléchargements hors ligne et contrôles de confidentialité.",
+        "ja": "画像ギャラリー、動画、音声、小説、ゲーム向けのクロスプラットフォーム成人向けコンテンツクライアント。統合検索、ランキング、閲覧・再生、フォロー購読、オフラインダウンロード、プライバシー保護に対応。",
+        "ko": "이미지 갤러리, 동영상, 오디오, 소설, 게임을 위한 크로스 플랫폼 성인 콘텐츠 클라이언트. 통합 검색, 순위, 읽기 및 재생, 구독 업데이트, 오프라인 다운로드, 개인정보 보호 기능을 제공합니다.",
+        "pt": "Cliente multiplataforma de conteúdo adulto para galerias de imagens, vídeos, áudio, romances e jogos; pesquisa unificada, rankings, leitura e reprodução, assinaturas, downloads offline e controles de privacidade.",
+        "ru": "Кроссплатформенный клиент контента для взрослых: галереи изображений, видео, аудио, романы и игры; единый поиск, рейтинги, чтение и воспроизведение, подписки, загрузка офлайн и настройки конфиденциальности.",
+        "zh": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 16620,
+      "forks": 1941,
+      "today_stars": 2655,
+      "built_by": [
+        {
+          "username": "twobirdsfly",
+          "profile_url": "https://github.com/twobirdsfly",
+          "avatar": "https://avatars.githubusercontent.com/u/96719161?s=40&v=4"
+        },
+        {
+          "username": "GdUniverse",
+          "profile_url": "https://github.com/GdUniverse",
+          "avatar": "https://avatars.githubusercontent.com/u/160712409?s=40&v=4"
+        },
+        {
+          "username": "1395490241lhj-code",
+          "profile_url": "https://github.com/1395490241lhj-code",
+          "avatar": "https://avatars.githubusercontent.com/u/241889220?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "wym572",
+          "profile_url": "https://github.com/wym572",
+          "avatar": "https://avatars.githubusercontent.com/u/3462704?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "obra",
+      "repo": "superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "descriptions": {
+        "de": "Ein agentisches Skills-Framework und eine bewährte Softwareentwicklungsmethodik.",
+        "en": "An agentic skills framework & software development methodology that works.",
+        "es": "Un framework de skills agénticas y una metodología de desarrollo de software que funciona.",
+        "fr": "Un framework de skills agentiques et une méthodologie de développement logiciel qui fonctionne.",
+        "ja": "実践的に機能するエージェント向けスキルフレームワークおよびソフトウェア開発手法。",
+        "ko": "실제로 작동하는 에이전틱 스킬 프레임워크 및 소프트웨어 개발 방법론.",
+        "pt": "Um framework de skills agênticas e uma metodologia de desenvolvimento de software que funciona.",
+        "ru": "Агентный фреймворк навыков и практичная методология разработки программного обеспечения.",
+        "zh": "一套行之有效的 Agent 技能框架与软件开发方法论。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 338157,
+      "forks": 30190,
+      "today_stars": 589,
+      "built_by": [
+        {
+          "username": "obra",
+          "profile_url": "https://github.com/obra",
+          "avatar": "https://avatars.githubusercontent.com/u/45416?s=40&v=4"
+        },
+        {
+          "username": "arittr",
+          "profile_url": "https://github.com/arittr",
+          "avatar": "https://avatars.githubusercontent.com/u/5742859?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "clkao",
+          "profile_url": "https://github.com/clkao",
+          "avatar": "https://avatars.githubusercontent.com/u/69736?s=40&v=4"
+        },
+        {
+          "username": "arimu1",
+          "profile_url": "https://github.com/arimu1",
+          "avatar": "https://avatars.githubusercontent.com/u/19286898?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
       "owner": "mksglu",
       "repo": "context-mode",
       "url": "https://github.com/mksglu/context-mode",
@@ -72,9 +317,9 @@
       },
       "language": "JavaScript",
       "language_color": "#f1e05a",
-      "stars": 40366,
-      "forks": 2674,
-      "today_stars": 1527,
+      "stars": 40819,
+      "forks": 2697,
+      "today_stars": 970,
       "built_by": [
         {
           "username": "mksglu",
@@ -99,7 +344,197 @@
       ]
     },
     {
-      "rank": 3,
+      "rank": 8,
+      "owner": "shiyu-coder",
+      "repo": "Kronos",
+      "url": "https://github.com/shiyu-coder/Kronos",
+      "description": "Kronos: A Foundation Model for the Language of Financial Markets",
+      "descriptions": {
+        "de": "Kronos: Ein Foundation Model für die Sprache der Finanzmärkte",
+        "en": "Kronos: A Foundation Model for the Language of Financial Markets",
+        "es": "Kronos: Un modelo fundacional para el lenguaje de los mercados financieros",
+        "fr": "Kronos : un modèle de fondation pour le langage des marchés financiers",
+        "ja": "Kronos: 金融市場の言語のための基盤モデル",
+        "ko": "Kronos: 금융 시장의 언어를 위한 파운데이션 모델",
+        "pt": "Kronos: um modelo fundamental para a linguagem dos mercados financeiros",
+        "ru": "Kronos: базовая модель для языка финансовых рынков",
+        "zh": "Kronos：面向金融市场语言的基础模型"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 49309,
+      "forks": 8266,
+      "today_stars": 321,
+      "built_by": [
+        {
+          "username": "shiyu-coder",
+          "profile_url": "https://github.com/shiyu-coder",
+          "avatar": "https://avatars.githubusercontent.com/u/65760973?s=40&v=4"
+        },
+        {
+          "username": "Luciferbobo",
+          "profile_url": "https://github.com/Luciferbobo",
+          "avatar": "https://avatars.githubusercontent.com/u/54936491?s=40&v=4"
+        },
+        {
+          "username": "CharlesJ-ABu",
+          "profile_url": "https://github.com/CharlesJ-ABu",
+          "avatar": "https://avatars.githubusercontent.com/u/18326516?s=40&v=4"
+        },
+        {
+          "username": "AnMakc",
+          "profile_url": "https://github.com/AnMakc",
+          "avatar": "https://avatars.githubusercontent.com/u/1777564?s=40&v=4"
+        },
+        {
+          "username": "randyy179",
+          "profile_url": "https://github.com/randyy179",
+          "avatar": "https://avatars.githubusercontent.com/u/129808685?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "mattpocock",
+      "repo": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptions": {
+        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+        "en": "Skills for Real Engineers. Straight from my .agents directory.",
+        "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
+        "fr": "Des skills pour de vrais ingénieurs. Directement tirées de mon répertoire .agents.",
+        "ja": "実務エンジニア向けの Skills。自身の .agents ディレクトリからそのまま公開。",
+        "ko": "현업 엔지니어를 위한 Skills. 제 .agents 디렉터리에서 그대로 가져왔습니다.",
+        "pt": "Skills para engenheiros de verdade. Diretamente do meu diretório .agents.",
+        "ru": "Навыки (Skills) для практикующих инженеров. Прямо из моей директории .agents.",
+        "zh": "面向实战工程师的 Skills，直接出自我的 .agents 目录。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 347721,
+      "forks": 29539,
+      "today_stars": 904,
+      "built_by": [
+        {
+          "username": "mattpocock",
+          "profile_url": "https://github.com/mattpocock",
+          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "gabimoncha",
+          "profile_url": "https://github.com/gabimoncha",
+          "avatar": "https://avatars.githubusercontent.com/u/39256258?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "danieldaeschle",
+      "repo": "rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "description": "A fast, native Microsoft Teams chat client.",
+      "descriptions": {
+        "de": "Ein schneller, nativer Chat-Client für Microsoft Teams.",
+        "en": "A fast, native Microsoft Teams chat client.",
+        "es": "Un cliente de chat rápido y nativo para Microsoft Teams.",
+        "fr": "Un client de messagerie rapide et natif pour Microsoft Teams.",
+        "ja": "高速なネイティブ Microsoft Teams チャットクライアント。",
+        "ko": "빠른 네이티브 Microsoft Teams 채팅 클라이언트.",
+        "pt": "Um cliente de chat rápido e nativo para o Microsoft Teams.",
+        "ru": "Быстрый нативный чат-клиент для Microsoft Teams.",
+        "zh": "快速、原生的 Microsoft Teams 聊天客户端。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 1459,
+      "forks": 176,
+      "today_stars": 616,
+      "built_by": [
+        {
+          "username": "danieldaeschle",
+          "profile_url": "https://github.com/danieldaeschle",
+          "avatar": "https://avatars.githubusercontent.com/u/30751516?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "d0dg3r",
+          "profile_url": "https://github.com/d0dg3r",
+          "avatar": "https://avatars.githubusercontent.com/u/5613114?s=40&v=4"
+        },
+        {
+          "username": "cseda-gullivernet",
+          "profile_url": "https://github.com/cseda-gullivernet",
+          "avatar": "https://avatars.githubusercontent.com/u/264106285?s=40&v=4"
+        },
+        {
+          "username": "sedax90",
+          "profile_url": "https://github.com/sedax90",
+          "avatar": "https://avatars.githubusercontent.com/u/5001801?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "openai",
+      "repo": "plugins",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI Plugins",
+      "descriptions": {
+        "de": "OpenAI-Plugins",
+        "en": "OpenAI Plugins",
+        "es": "Plugins de OpenAI",
+        "fr": "Plugins OpenAI",
+        "ja": "OpenAI プラグイン",
+        "ko": "OpenAI 플러그인",
+        "pt": "Plugins da OpenAI",
+        "ru": "Плагины OpenAI",
+        "zh": "OpenAI 插件"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 8891,
+      "forks": 1171,
+      "today_stars": 62,
+      "built_by": [
+        {
+          "username": "cching-openai",
+          "profile_url": "https://github.com/cching-openai",
+          "avatar": "https://avatars.githubusercontent.com/u/239646192?s=40&v=4"
+        },
+        {
+          "username": "ashwinm-oai",
+          "profile_url": "https://github.com/ashwinm-oai",
+          "avatar": "https://avatars.githubusercontent.com/u/264544061?s=40&v=4"
+        },
+        {
+          "username": "Aismit",
+          "profile_url": "https://github.com/Aismit",
+          "avatar": "https://avatars.githubusercontent.com/u/24821844?s=40&v=4"
+        },
+        {
+          "username": "vb-openai",
+          "profile_url": "https://github.com/vb-openai",
+          "avatar": "https://avatars.githubusercontent.com/u/250380837?s=40&v=4"
+        },
+        {
+          "username": "gverma-openai",
+          "profile_url": "https://github.com/gverma-openai",
+          "avatar": "https://avatars.githubusercontent.com/u/235382312?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
       "owner": "abhinavxd",
       "repo": "libredesk",
       "url": "https://github.com/abhinavxd/libredesk",
@@ -144,57 +579,7 @@
       ]
     },
     {
-      "rank": 4,
-      "owner": "horizon-rust",
-      "repo": "horizon",
-      "url": "https://github.com/horizon-rust/horizon",
-      "description": "Minecraft 26.3 rewritten in Rust.",
-      "descriptions": {
-        "de": "Minecraft 26.3, neu geschrieben in Rust.",
-        "en": "Minecraft 26.3 rewritten in Rust.",
-        "es": "Minecraft 26.3 reescrito en Rust.",
-        "fr": "Minecraft 26.3 réécrit en Rust.",
-        "ja": "Rust で書き直された Minecraft 26.3。",
-        "ko": "Rust로 재작성된 Minecraft 26.3.",
-        "pt": "Minecraft 26.3 reescrito em Rust.",
-        "ru": "Minecraft 26.3, переписанный на Rust.",
-        "zh": "使用 Rust 重写的 Minecraft 26.3。"
-      },
-      "language": "Rust",
-      "language_color": "#dea584",
-      "stars": 12965,
-      "forks": 2513,
-      "today_stars": 85,
-      "built_by": [
-        {
-          "username": "ludovic111",
-          "profile_url": "https://github.com/ludovic111",
-          "avatar": "https://avatars.githubusercontent.com/u/136255825?s=40&v=4"
-        },
-        {
-          "username": "claude",
-          "profile_url": "https://github.com/claude",
-          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
-        },
-        {
-          "username": "rdbtCVS",
-          "profile_url": "https://github.com/rdbtCVS",
-          "avatar": "https://avatars.githubusercontent.com/u/87152661?s=40&v=4"
-        },
-        {
-          "username": "kacpherek",
-          "profile_url": "https://github.com/kacpherek",
-          "avatar": "https://avatars.githubusercontent.com/u/54669067?s=40&v=4"
-        },
-        {
-          "username": "codex",
-          "profile_url": "https://github.com/codex",
-          "avatar": "https://avatars.githubusercontent.com/u/267193182?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 5,
+      "rank": 13,
       "owner": "openai",
       "repo": "skills",
       "url": "https://github.com/openai/skills",
@@ -244,7 +629,7 @@
       ]
     },
     {
-      "rank": 6,
+      "rank": 14,
       "owner": "Alishahryar1",
       "repo": "free-claude-code",
       "url": "https://github.com/Alishahryar1/free-claude-code",
@@ -289,57 +674,7 @@
       ]
     },
     {
-      "rank": 7,
-      "owner": "twobirdsfly",
-      "repo": "Hentai-Park",
-      "url": "https://github.com/twobirdsfly/Hentai-Park",
-      "description": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护 | Cross-platform adult content client for images, videos, asmr, novels and game resources; unified search, rankings, reading, playback, subscriptions, offline downloads and privacy controls",
-      "descriptions": {
-        "de": "Plattformübergreifender Client für Erwachseneninhalte mit Bildergalerien, Videos, Audio, Romanen und Spielen; einheitliche Suche, Ranglisten, Lesen und Wiedergabe, Abonnement-Tracking, Offline-Downloads und Datenschutz.",
-        "en": "Cross-platform adult content client for image galleries, videos, audio, novels and game resources; unified search, rankings, reading and playback, subscription tracking, offline downloads and privacy controls.",
-        "es": "Cliente multiplataforma de contenido para adultos para galerías de imágenes, vídeos, audio, novelas y juegos; búsqueda unificada, rankings, lectura y reproducción, suscripciones, descargas sin conexión y controles de privacidad.",
-        "fr": "Client multiplateforme de contenu adulte pour galeries d'images, vidéos, audio, romans et jeux : recherche unifiée, classements, lecture et écoute, abonnements, téléchargements hors ligne et contrôles de confidentialité.",
-        "ja": "画像ギャラリー、動画、音声、小説、ゲーム向けのクロスプラットフォーム成人向けコンテンツクライアント。統合検索、ランキング、閲覧・再生、フォロー購読、オフラインダウンロード、プライバシー保護に対応。",
-        "ko": "이미지 갤러리, 동영상, 오디오, 소설, 게임을 위한 크로스 플랫폼 성인 콘텐츠 클라이언트. 통합 검색, 순위, 읽기 및 재생, 구독 업데이트, 오프라인 다운로드, 개인정보 보호 기능을 제공합니다.",
-        "pt": "Cliente multiplataforma de conteúdo adulto para galerias de imagens, vídeos, áudio, romances e jogos; pesquisa unificada, rankings, leitura e reprodução, assinaturas, downloads offline e controles de privacidade.",
-        "ru": "Кроссплатформенный клиент контента для взрослых: галереи изображений, видео, аудио, романы и игры; единый поиск, рейтинги, чтение и воспроизведение, подписки, загрузка офлайн и настройки конфиденциальности.",
-        "zh": "跨平台成人内容聚合客户端：图集、视频、音声、小说与游戏资源，支持聚合搜索、排行榜、阅读播放、订阅追更、离线下载与隐私保护。"
-      },
-      "language": "TypeScript",
-      "language_color": "#3178c6",
-      "stars": 15136,
-      "forks": 1765,
-      "today_stars": 3377,
-      "built_by": [
-        {
-          "username": "twobirdsfly",
-          "profile_url": "https://github.com/twobirdsfly",
-          "avatar": "https://avatars.githubusercontent.com/u/96719161?s=40&v=4"
-        },
-        {
-          "username": "GdUniverse",
-          "profile_url": "https://github.com/GdUniverse",
-          "avatar": "https://avatars.githubusercontent.com/u/160712409?s=40&v=4"
-        },
-        {
-          "username": "1395490241lhj-code",
-          "profile_url": "https://github.com/1395490241lhj-code",
-          "avatar": "https://avatars.githubusercontent.com/u/241889220?s=40&v=4"
-        },
-        {
-          "username": "claude",
-          "profile_url": "https://github.com/claude",
-          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
-        },
-        {
-          "username": "wym572",
-          "profile_url": "https://github.com/wym572",
-          "avatar": "https://avatars.githubusercontent.com/u/3462704?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 8,
+      "rank": 15,
       "owner": "AlexsJones",
       "repo": "llmfit",
       "url": "https://github.com/AlexsJones/llmfit",
@@ -379,7 +714,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 16,
       "owner": "KeygraphHQ",
       "repo": "shannon",
       "url": "https://github.com/KeygraphHQ/shannon",
@@ -429,57 +764,7 @@
       ]
     },
     {
-      "rank": 10,
-      "owner": "NousResearch",
-      "repo": "hermes-agent",
-      "url": "https://github.com/NousResearch/hermes-agent",
-      "description": "The agent that grows with you",
-      "descriptions": {
-        "de": "Der Agent, der mit Ihnen wächst",
-        "en": "The agent that grows with you",
-        "es": "El agente que crece contigo",
-        "fr": "L'agent qui grandit avec vous",
-        "ja": "あなたとともに成長するエージェント",
-        "ko": "당신과 함께 성장하는 에이전트",
-        "pt": "O agente que cresce com você",
-        "ru": "Агент, который растёт вместе с вами",
-        "zh": "与你共同成长的 Agent"
-      },
-      "language": "Python",
-      "language_color": "#3572A5",
-      "stars": 272332,
-      "forks": 62454,
-      "today_stars": 671,
-      "built_by": [
-        {
-          "username": "teknium1",
-          "profile_url": "https://github.com/teknium1",
-          "avatar": "https://avatars.githubusercontent.com/u/127238744?s=40&v=4"
-        },
-        {
-          "username": "kshitijk4poor",
-          "profile_url": "https://github.com/kshitijk4poor",
-          "avatar": "https://avatars.githubusercontent.com/u/82637225?s=40&v=4"
-        },
-        {
-          "username": "OutThisLife",
-          "profile_url": "https://github.com/OutThisLife",
-          "avatar": "https://avatars.githubusercontent.com/u/770929?s=40&v=4"
-        },
-        {
-          "username": "c2h5oh",
-          "profile_url": "https://github.com/c2h5oh",
-          "avatar": "https://avatars.githubusercontent.com/u/446070?s=40&v=4"
-        },
-        {
-          "username": "BearHuddleston",
-          "profile_url": "https://github.com/BearHuddleston",
-          "avatar": "https://avatars.githubusercontent.com/u/196404565?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 11,
+      "rank": 17,
       "owner": "qbittorrent",
       "repo": "qBittorrent",
       "url": "https://github.com/qbittorrent/qBittorrent",
@@ -529,7 +814,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 18,
       "owner": "openai",
       "repo": "openai-cookbook",
       "url": "https://github.com/openai/openai-cookbook",
@@ -579,7 +864,7 @@
       ]
     },
     {
-      "rank": 13,
+      "rank": 19,
       "owner": "Genymobile",
       "repo": "scrcpy",
       "url": "https://github.com/Genymobile/scrcpy",
