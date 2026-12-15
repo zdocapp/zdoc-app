@@ -8,13 +8,15 @@
 
 ## 面向开发者
 
-在需要检查的仓库中向你的编程 Agent 提问：
+向你的编程 Agent 提问，并告知它需要检查的仓库路径。请在目标仓库外部启动 Agent：在仓库内部启动的 Agent 会加载该仓库自身的 Agent 指令与配置。
 
 ```
 security audit this codebase
 security review of this branch against main
 write a threat model file for this repository
 ```
+
+**请在容器中运行。** 该技能会使用能以你的身份执行命令的 Agent 读取你可能并不信任的代码。它可以在本机的常规框架会话中运行，但我们建议你在一次性容器或虚拟机中运行 Agent，例如 Docker 或 Podman（Windows 上为 WSL2 中的 Docker）。将其迁移到 [Cloudflare Containers](https://developers.cloudflare.com/containers/) 也非常简单。请以只读方式挂载目标仓库，仅为 Agent 提供一个可写输出目录，仅允许访问你的模型提供商的网络（该套件默认不会自动配置网络限制，请参阅 [Running in a container](containers/README.md#network) 中的 `Network` 部分），并且不要挂载你的主目录。详见 [Running in a container](containers/README.md)。
 
 Agent 会选择合适的工作流、读取仓库，并向你说明计划执行的步骤、所需 Agent 数量、预计耗时和成本。在启动子 Agent、向漏洞通告数据库发送公共包名以及拉取依赖源码之前，它都会先征求你的同意。你的代码只会发送给你所用框架（harness）配置的模型提供商。
 
@@ -31,6 +33,8 @@ Agent 会选择合适的工作流、读取仓库，并向你说明计划执行�
 如需安装，直接将本 README 交给你的 Agent，并让它安装该技能（参照 `面向 Agent` 中的 `安装` 部分）。
 
 问题与反馈：security-ai-research@cloudflare.com
+
+如需参与贡献，请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。如需报告本技能自身的安全漏洞，请阅读 [SECURITY.md](SECURITY.md)。
 
 ## 面向 Agent
 
@@ -49,6 +53,7 @@ git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-
 | OpenCode | `~/.config/opencode/skills/` |
 | Claude Code | `~/.claude/skills/` |
 | Codex | `~/.codex/skills/` |
+| Antigravity (`agy`) | `~/.gemini/config/skills/` |
 | Pi / oh-my-pi (`omp`) | `~/.omp/agent/skills/` |
 
 ```bash
@@ -58,6 +63,8 @@ rm -rf "${SKILLS:?}/security-audit" && cp -rL ~/src/security-audit-skill/skills/
 ls "$SKILLS/security-audit/SKILL.md"   # check: the harness reads this file
 ```
 
+在容器中同样按上述方式将技能文件复制到镜像中：`containers/Dockerfile` 已完成该复制步骤。
+
 如果你使用的框架版本采用其他目录，请查阅对应文档；随后开启新会话并询问 Agent 当前有哪些技能，列表中必须出现 `security-audit`。更新时只需拉取最新代码并重新复制。所有脚本仅依赖 Node 18 或更高版本与 git，无其他外部依赖。
 
 我们在一个小型仓库（5 个单元）上，使用 `gpt-6.1-sol` 与 `claude-opus-5-5`（推理强度 `medium`）完整测试了从单元审查到最终报告的每一步（审查 Agent 由 `delegate/run-agents.cjs` 启动）：
@@ -66,7 +73,8 @@ ls "$SKILLS/security-audit/SKILL.md"   # check: the harness reads this file
 |------|------|-------------|-----------------|---------|
 | OpenCode | 1.18.34 | 已完成，40 分钟 | 已完成，36 分钟 | 无 |
 | Claude Code | 2.1.318 | 已完成，19 分钟 | 已完成，18 分钟 | 无 |
-| Codex | 0.166.0 | 已完成，26 分钟 | 尚未测试 | 驱动端需加 `--sandbox danger-full-access`；详见 `DELEGATION.md` |
+| Codex | 0.166.0 | 已完成，26 分钟 | 尚未测试 | 驱动端需加 `--sandbox danger-full-access`，且仅限在容器或虚拟机内使用；详见 `DELEGATION.md`。在本容器套件中，Codex 审查员无法启动自身的沙箱（Docker 阻止了 user namespace），因此 Codex 框架目前无法在此容器环境中运行，请在容器内改用 OpenCode 或 Claude Code。 |
+| Antigravity (`agy`) | - | 维护者尚未测试 | 维护者尚未测试 | 使用 `run-agents.cjs --harness agy`；请先运行其自检并查看返回结果（详见 `DELEGATION.md`） |
 | Pi / oh-my-pi (`omp`) | 18.16.0 | 已完成，37 分钟 | 尚未测试 | 该次测试通过 `run-agents.cjs --harness opencode` 启动审查 Agent；实际请改用 `DELEGATION.md` 中的原生 OMP 审查方式 |
 
 所有已完成的测试均发现了相同的核心缺陷。运行时间与具体发现会在不同次运行间有所波动。
@@ -123,7 +131,7 @@ Agent 会根据请求自动选择运行模式（见 `SKILL.md` 中的 `Choose a 
 
 ### 使用方法
 
-在目标代码库目录中（或指向该目录）启动你的编程 Agent，然后让它执行安全审计：
+在待审计代码库外部启动你的编程 Agent，告知其仓库路径，然后让它执行安全审计：
 
 ```
 security audit this codebase
@@ -178,6 +186,7 @@ security audit of the changes since the last audit, baseline ~/audits/my-project
 
 ### 运行要求与依赖
 
+- 建议所有模式均使用一次性容器或虚拟机运行 Agent 会话（参见 `containers/`）。六阶段审计还额外需要用于运行目标代码的沙箱（见下文）。容器可降低风险，但并非硬隔离边界；虚拟机的隔离强度更高。
 - 支持工具调用与并行子 Agent 的编程 Agent 及模型（Diff 审查模式仅需工具调用与单个 Agent；单元审查需要为每个单元分配一个只读 Agent）
 - Node.js，用于运行零依赖校验器、任务包构建器与门禁脚本
 - 在 CI 中使用 Diff 审查模式：需要可回溯至合并基线（merge base）的 git 历史，以及支持只读工具的无头（headless）Agent 命令
@@ -255,6 +264,8 @@ security audit of the changes since the last audit, baseline ~/audits/my-project
 | `validate-findings.test.cjs` | 发现校验器的单元测试及生产端兼容测试夹具 |
 | `validate-coverage-ledger.cjs` | 第 1–5 阶段用于校验 `coverage-ledger.json` 的零依赖校验器 |
 | `validate-coverage-ledger.test.cjs` | 覆盖率台账校验器的单元测试 |
+| `safe-open.cjs` | 两个校验器共用的零依赖辅助模块，用于在不跟随符号链接的情况下打开输入文件 |
+| `safe-open.test.cjs` | `safe-open.cjs` 的单元测试，包含对 Windows 及其他平台的模拟测试 |
 | `UNIT-REVIEW.md` | 单元审查模式：步骤、审查员配置、增量审计、基线在 Diff 审查中的用法、可选二次复核与限制 |
 | `unit-review/instructions.md` | 单元审查员的规则、两遍扫描法、严重度分级与输出契约 |
 | `unit-review/plan-units.cjs` | 零依赖规划器：将文件划分为单元并为每个单元生成任务包 |
