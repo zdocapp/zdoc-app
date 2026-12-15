@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "mattpocock",
+  "repo": "skills",
+  "default_branch": "main",
+  "stargazers_count": 347735,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "ec29f5a0ef61c31fd2314f48378877b97708087a",
+    "committed_at": "2026-12-13T08:56:45Z"
+  },
+  "descriptions": {
+    "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+    "en": "Skills for Real Engineers. Straight from my .agents directory.",
+    "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
+    "fr": "Des skills pour de vrais ingénieurs. Directement tirées de mon répertoire .agents.",
+    "ja": "実務エンジニア向けの Skills。自身の .agents ディレクトリからそのまま公開。",
+    "ko": "현업 엔지니어를 위한 Skills. 제 .agents 디렉터리에서 그대로 가져왔습니다.",
+    "pt": "Skills para engenheiros de verdade. Diretamente do meu diretório .agents.",
+    "ru": "Навыки (Skills) для практикующих инженеров. Прямо из моей директории .agents.",
+    "zh": "面向实战工程师的 Skills，直接出自我的 .agents 目录。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "ec29f5a0ef61c31fd2314f48378877b97708087a",
+      "translated_at": "2026-12-15T12:55:00Z"
+    }
+  }
+}
