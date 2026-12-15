@@ -1,14 +1,20 @@
 # TradingAgentsX - Multi-Agent Intelligent Trading Analysis System
 
 <div align="center">
-<!-- Keep these links. Translations will automatically update with the README. -->
-[English](https://zdoc.app/en/Yao920127/TradingAgentsX) | 
-[日本語](https://zdoc.app/ja/Yao920127/TradingAgentsX) | 
-[한국어](https://zdoc.app/ko/Yao920127/TradingAgentsX) | 
-[中文](https://zdoc.app/zh/Yao920127/TradingAgentsX)
-<img src="frontend/public/icon.png" alt="TradingAgentsX Logo" width="300" />
 
-**A LangGraph-based AI stock trading analysis platform combining multiple specialized AI agents for collaborative decision-making**
+<!-- Keep these links. Translations will automatically update with the README. -->
+
+[English](https://zdoc.app/en/Yao920127/TradingAgentsX) | [日本語](https://zdoc.app/ja/Yao920127/TradingAgentsX) | [한국어](https://zdoc.app/ko/Yao920127/TradingAgentsX) | [中文](https://zdoc.app/zh/Yao920127/TradingAgentsX)
+
+</div>
+
+<div align="center">
+<img src="frontend/public/icon.png" alt="TradingAgentsX Logo" width="220" />
+</div>
+
+<div align="center">
+
+### A LangGraph-based AI stock trading analysis platform combining multiple specialized AI agents for collaborative decision-making
 
 [![GitHub](https://img.shields.io/badge/GitHub-Yao920127/TradingAgentsX-blue?logo=github)](https://github.com/Yao920127/TradingAgentsX)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://www.python.org/)

@@ -1,14 +1,20 @@
 # TradingAgentsX - マルチエージェント AI 取引分析システム
 
 <div align="center">
-<!-- Keep these links. Translations will automatically update with the README. -->
-[English](https://zdoc.app/en/Yao920127/TradingAgentsX) | 
-[日本語](https://zdoc.app/ja/Yao920127/TradingAgentsX) | 
-[한국어](https://zdoc.app/ko/Yao920127/TradingAgentsX) | 
-[中文](https://zdoc.app/zh/Yao920127/TradingAgentsX)
-<img src="frontend/public/icon.png" alt="TradingAgentsX Logo" width="300" />
 
-**LangGraph をベースに、複数の専門 AI エージェントが協調して意思決定を行う AI 株式取引分析プラットフォーム**
+<!-- Keep these links. Translations will automatically update with the README. -->
+
+[English](https://zdoc.app/en/Yao920127/TradingAgentsX) | [日本語](https://zdoc.app/ja/Yao920127/TradingAgentsX) | [한국어](https://zdoc.app/ko/Yao920127/TradingAgentsX) | [中文](https://zdoc.app/zh/Yao920127/TradingAgentsX)
+
+</div>
+
+<div align="center">
+<img src="frontend/public/icon.png" alt="TradingAgentsX Logo" width="220" />
+</div>
+
+<div align="center">
+
+### LangGraph をベースに、複数の専門 AI エージェントが協調して意思決定を行う AI 株式取引分析プラットフォーム
 
 [![GitHub](https://img.shields.io/badge/GitHub-Yao920127/TradingAgentsX-blue?logo=github)](https://github.com/Yao920127/TradingAgentsX)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?logo=python)](https://www.python.org/)
