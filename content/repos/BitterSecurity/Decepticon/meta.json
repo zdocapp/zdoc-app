@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "owner": "BitterSecurity",
+  "repo": "Decepticon",
+  "default_branch": "main",
+  "stargazers_count": 14735,
+  "topics": [
+    "agent",
+    "ai",
+    "ai-penetration-testing",
+    "autonomous-exploit-testing",
+    "cybersecurity",
+    "generative-ai",
+    "hacking",
+    "langchain",
+    "langgraph",
+    "llm",
+    "pentest",
+    "pentesting"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fa62db1fd2b3a7f7f29e9110c7ac50f7d4e18b76",
+    "committed_at": "2026-12-08T18:36:14Z"
+  },
+  "descriptions": {
+    "de": "Autonomer Hacking-Agent für das Red Team",
+    "en": "Autonomous Hacking Agent for Red Team",
+    "es": "Agente de hacking autónomo para Red Team",
+    "fr": "Agent de hacking autonome pour Red Team",
+    "ja": "レッドチーム向け自律型ハッキングエージェント",
+    "ko": "레드팀을 위한 자율 해킹 에이전트",
+    "pt": "Agente autônomo de hacking para Red Team",
+    "ru": "Автономный хакерский агент для Red Team",
+    "zh": "面向红队的自主渗透测试 Agent"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "fa62db1fd2b3a7f7f29e9110c7ac50f7d4e18b76",
+      "translated_at": "2026-12-15T12:44:00Z"
+    }
+  }
+}
