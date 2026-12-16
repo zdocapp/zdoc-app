@@ -12,6 +12,7 @@ import {
   MIN_README_BYTES,
   README_EXCERPT_CHARS,
   extractEmbeddedLangsFromReadme,
+  extractZdocUrlsFromReadme,
   guessSourceLang,
   readmeContainsRepoZdocLink,
   resolveTargetLangs,
@@ -226,14 +227,21 @@ export async function inspectUpstreamRepo(slug, { includeDetails = false } = {})
   const parentSlug = typeof info.parent?.full_name === "string" ? info.parent.full_name : "";
 
   if (info.private || info.archived || info.disabled) {
+    const repoStatus = info.private ? "private" : info.archived ? "archived" : "disabled";
+    const statusReasons = {
+      private: "Repository is private",
+      archived: "Repository is archived",
+      disabled: "Repository is disabled",
+    };
     return {
       ok: false,
       reasonCode: "repo_unavailable",
+      repoStatus,
       canonicalSlug,
       stars,
       isFork,
       parentSlug,
-      reason: "Repository is private, archived, or disabled",
+      reason: statusReasons[repoStatus],
     };
   }
 
@@ -271,6 +279,7 @@ export async function inspectUpstreamRepo(slug, { includeDetails = false } = {})
   const hasZdocLink =
     readmeContainsRepoZdocLink(readmeText, canonicalOwner, canonicalRepo) ||
     readmeContainsRepoZdocLink(readmeText, reqOwner, reqRepo);
+  const foundZdocUrls = hasZdocLink ? [] : extractZdocUrlsFromReadme(readmeText, 3);
 
   const detectedSourceLang = guessSourceLang(readmeText);
   const embeddedLangs = extractEmbeddedLangsFromReadme(readmeText, [canonicalSlug, slug]);
@@ -286,6 +295,7 @@ export async function inspectUpstreamRepo(slug, { includeDetails = false } = {})
     parentSlug,
     readmeBytes,
     hasZdocLink,
+    foundZdocUrls,
     detectedSourceLang,
     embeddedLangs,
     targetLangs,

@@ -115,6 +115,7 @@ export async function cmdTriage(args) {
         is_fork: Boolean(upstream.isFork),
         parent_slug: upstream.parentSlug || "",
         readme_bytes: upstream.readmeBytes ?? null,
+        repo_status: upstream.repoStatus || "",
         reason_code: upstream.reasonCode || "repo_unavailable",
         reason: upstream.reason,
       };
@@ -140,6 +141,8 @@ export async function cmdTriage(args) {
     }
 
     if (!upstream.hasZdocLink) {
+      const foundZdocUrls = Array.isArray(upstream.foundZdocUrls) ? upstream.foundZdocUrls : [];
+      const hasOtherZdocUrl = foundZdocUrls.length > 0;
       const item = {
         issue_number: iss.number,
         issue_url: iss.html_url,
@@ -149,8 +152,11 @@ export async function cmdTriage(args) {
         is_fork: upstream.isFork,
         parent_slug: upstream.parentSlug,
         readme_bytes: upstream.readmeBytes,
-        reason_code: "missing_zdoc_link",
-        reason: "README does not embed a zdoc.app or readme-i18n.com link pointing to this repository",
+        found_zdoc_urls: foundZdocUrls,
+        reason_code: hasOtherZdocUrl ? "invalid_zdoc_link" : "missing_zdoc_link",
+        reason: hasOtherZdocUrl
+          ? `README links to zdoc.app (${foundZdocUrls.join(", ")}) but does not include this repository's path (/${upstream.canonicalSlug})`
+          : "README does not embed a zdoc.app or readme-i18n.com link pointing to this repository",
       };
       if (hadNeedsInfo) waitingInfo.push(item);
       else needsInfo.push(item);
@@ -329,6 +335,7 @@ export async function cmdTriageNeedsInfo(args) {
         isFork: Boolean(upstream.isFork),
         parentSlug: upstream.parentSlug || "",
         readmeBytes: upstream.readmeBytes,
+        repoStatus: upstream.repoStatus || "",
       };
     } else if (!upstream.hasZdocLink) {
       const existingCanonical = findRegistryEntry(registry, upstream.canonicalSlug);
@@ -338,13 +345,15 @@ export async function cmdTriageNeedsInfo(args) {
         );
         process.exit(1);
       }
-      reasonCode = "missing_zdoc_link";
+      const foundZdocUrls = Array.isArray(upstream.foundZdocUrls) ? upstream.foundZdocUrls : [];
+      reasonCode = foundZdocUrls.length > 0 ? "invalid_zdoc_link" : "missing_zdoc_link";
       commentCtx = {
         requestedSlug: slug,
         canonicalSlug: upstream.canonicalSlug,
         isFork: Boolean(upstream.isFork),
         parentSlug: upstream.parentSlug || "",
         readmeBytes: upstream.readmeBytes,
+        foundZdocUrls,
       };
     } else {
       console.error(

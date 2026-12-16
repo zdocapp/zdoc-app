@@ -39,6 +39,7 @@ import {
   removeIssueLabelSafe,
 } from "./lib/github-client.mjs";
 import {
+  AGENT_COMMENT_FOOTER,
   LABEL_ONBOARD_FAILED,
   buildNeedsInfoComment,
   buildPublishedComment,
@@ -50,6 +51,7 @@ import {
 import {
   SUPPORTED_LANG_SET,
   extractEmbeddedLangsFromReadme,
+  extractZdocUrlsFromReadme,
   guessSourceLang,
   resolveTargetLangs,
 } from "./lib/readme-utils.mjs";
@@ -73,12 +75,14 @@ import {
 
 // Re-export pure utilities for backward compatibility with existing scripts and unit tests
 export {
+  AGENT_COMMENT_FOOTER,
   buildNeedsInfoComment,
   buildPublishedComment,
   buildRejectedComment,
   extractEmbeddedLangsFromReadme,
   extractIssueNotes,
   extractSlugFromIssue,
+  extractZdocUrlsFromReadme,
   guessSourceLang,
   resolveTargetLangs,
 };

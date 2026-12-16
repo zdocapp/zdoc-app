@@ -287,7 +287,13 @@ jobs:
                 lines.push(`- Badge snippet & all 9 languages: ${SITE_BASE}/en/add?repo=${encodeURIComponent(canonicalSlug)}`);
               }
 
-              lines.push("", "Translations stay in sync with your upstream README on our daily update cycle.");
+              lines.push(
+                "",
+                "Translations stay in sync with your upstream README on our daily update cycle.",
+                "",
+                "---",
+                "<sub>🤖 *This comment was posted automatically by the zdoc.app release automation. If anything looks off, just reply here and a human maintainer will take a look.*</sub>"
+              );
               return lines.join("\n");
             }
 

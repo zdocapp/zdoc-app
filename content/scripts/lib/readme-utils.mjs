@@ -52,10 +52,34 @@ export function escapeRegex(str) {
 
 export function readmeContainsRepoZdocLink(readmeText, owner, repo) {
   const re = new RegExp(
-    `https?:\\/\\/(?:www\\.)?(?:zdoc\\.app|readme-i18n\\.com)\\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\\/)?${escapeRegex(owner)}\\/${escapeRegex(repo)}(?:[/?#)\\]"'\\s>]|$)`,
+    `https?:\\/\\/(?:www\\.)?(?:zdoc\\.app|readme-i18n\\.com)\\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\\/)?${escapeRegex(owner)}\\/${escapeRegex(repo)}(?:[/?#)\\]"'\\s>|]|$)`,
     "i"
   );
   return re.test(String(readmeText || ""));
+}
+
+/**
+ * Extracts distinct zdoc.app / readme-i18n.com URLs present in a README for diagnostic reporting
+ * (for example, when an author links to the zdoc.app homepage or another repo path instead of
+ * `https://zdoc.app/{lang}/{owner}/{repo}`).
+ */
+export function extractZdocUrlsFromReadme(readmeText, maxCount = 3) {
+  const text = String(readmeText || "");
+  const re = /https?:\/\/(?:www\.)?(?:zdoc\.app|readme-i18n\.com)(?:\/[^\s)\]"'<>|`\\]*)?/gi;
+  const seen = new Set();
+  const urls = [];
+
+  for (const m of text.matchAll(re)) {
+    const cleaned = m[0].replace(/[.,;:!?]+$/, "").slice(0, 160);
+    if (!cleaned) continue;
+    const key = cleaned.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    urls.push(cleaned);
+    if (urls.length >= maxCount) break;
+  }
+
+  return urls;
 }
 
 /**

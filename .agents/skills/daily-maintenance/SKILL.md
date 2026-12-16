@@ -36,12 +36,13 @@ description: >-
 
 ### 2. 审查 `repo-request` Issues（幂等，无数量上限）
 1. 扫描待审清单：`node content/scripts/local-onboard-issues.mjs --triage --json`
-2. 按分流逐条处理：
-   * **`needs_info`**：`node content/scripts/local-onboard-issues.mjs --triage-needs-info <issue_number>`
+2. 按分流逐条处理（所有评论均由脚本模板自动附加 Agent 声明脚注，严禁手写自由评论绕过脚本）：
+   * **`needs_info`**：`node content/scripts/local-onboard-issues.mjs --triage-needs-info <issue_number>`（脚本会自动区分 `missing_zdoc_link`、`invalid_zdoc_link`、`not_found`、`repo_unavailable` 等细分原因并引用检测到的 `found_zdoc_urls`；若遇到罕见边缘/疑似脚本误判写法，可改走 `--triage-human-review` 交人工复核）
    * **`already_indexed`**（且 `published_on_origin_main: true`）：`node content/scripts/local-onboard-issues.mjs --triage-close-indexed <issue_number>`
    * **`ready_for_review`**（不设最低 Star 门槛，合规 Fork 允许通过；结合 `description`/`topics`/`readme_excerpt`/`issue_notes` 审核）：
      * 正常开源项目/文档/工具/教程：`--triage-approve <issue_number>`（记下 `issue_notes` 指定的 `preserve_terms` 供第 4 步传入）
      * 垃圾广告/SEO 水仓/空壳测试仓/违规内容：`--triage-reject <issue_number> --reason "<简短客观英文原因>"`
+       * **`--reason` 评论风格规范**：只陈述可核实的客观事实、简洁具体、礼貌中立、不含外部 URL（例如 `"Repository only contains a placeholder README with no project documentation"`，避免 `"Low quality"` 等笼统评语）；拿不准时一律转 `--triage-human-review`。
      * 灰区或含需人工决策的特殊诉求：`--triage-human-review <issue_number>`（不发评论，汇报交人工拍板）
 
 ### 3. 同步今日 Trending（幂等）
@@ -87,7 +88,7 @@ description: >-
    pnpm --dir web build
    ```
 2. 输出简洁汇总，等待用户审核并执行 `git push origin main`：
-   * **Issue 审查明细**：`approved` / `needs-info` / `rejected` / `needs-human-review` / 已收录关闭 / 重复单；
+   * **Issue 审查明细**：`approved` / `needs-info`（如实区分 `missing_zdoc_link` 与 `invalid_zdoc_link`，并附检测到的 `found_zdoc_urls`）/ `rejected` / `needs-human-review` / 已收录关闭 / 重复单；
    * **本地新增 commit 列表**与 **Trending / 新仓 / 增量 / `invalid` Issues 明细**；
    * **独立审校实效摘要**：逐仓列出审校状态（`已审：修复 X P0 / Y P1`、`已审：无问题`、`跳过：轻量增量`）及可选待抽检页面提示；
    * **全量校验与构建结果**。

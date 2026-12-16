@@ -20,6 +20,25 @@ export const LABEL_HUMAN_REVIEW = "needs-human-review";
 export const LABEL_REJECTED = "rejected";
 export const LABEL_ONBOARD_FAILED = "onboard-failed";
 
+export const AGENT_COMMENT_FOOTER = [
+  "---",
+  "<sub>🤖 *This comment was posted automatically by the zdoc.app review agent. Automated checks can occasionally misjudge edge cases — if anything looks off, just reply here and a human maintainer will take a look.*</sub>",
+].join("\n");
+
+const SAFE_ZDOC_URL_RE = /^https?:\/\/(?:www\.)?(?:zdoc\.app|readme-i18n\.com)(?:\/[^\s)\]"'<>|`\\]*)?$/i;
+
+function withAgentFooter(body) {
+  return `${body}\n\n${AGENT_COMMENT_FOOTER}`;
+}
+
+function sanitizeFoundZdocUrls(urls) {
+  if (!Array.isArray(urls)) return [];
+  return urls
+    .map((u) => String(u || "").trim())
+    .filter((u) => u && SAFE_ZDOC_URL_RE.test(u))
+    .slice(0, 3);
+}
+
 export function isValidSlug(s) {
   const lower = String(s || "").toLowerCase();
   return SLUG_RE.test(s) && lower !== "owner/repo" && lower !== `${GITHUB_OWNER}/${GITHUB_REPO}`.toLowerCase();
@@ -69,6 +88,31 @@ export function buildNeedsInfoComment(reasonCode, context = {}) {
     : "https://zdoc.app/en/add";
 
   switch (reasonCode) {
+    case "invalid_zdoc_link": {
+      const safeUrls = sanitizeFoundZdocUrls(context.foundZdocUrls);
+      const detectedNote =
+        safeUrls.length > 0 ? ` (${safeUrls.map((u) => `\`${u}\``).join(", ")})` : "";
+      const exampleUrl = slug ? `https://zdoc.app/zh/${slug}` : "https://zdoc.app/zh/owner/repo";
+      const lines = [
+        `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
+        "",
+        `We noticed that your README already includes \`zdoc.app\` link(s)${detectedNote}, but none of them point directly to this repository's path (\`/{lang}/${slug || "owner/repo"}\`). Without the repository path, readers clicking the link will not land on your translated README page.`,
+        "",
+        `- Please update the link(s) to include the language and repository path (for example, \`${exampleUrl}\`).`,
+        `- You can generate ready-to-paste badge or language links here: ${addUrl}`,
+      ];
+      if (context.isFork) {
+        const parentNote = context.parentSlug ? ` (upstream: \`${context.parentSlug}\`)` : "";
+        lines.push(
+          `- Since this is a fork${parentNote}, please make sure the embedded link points directly to \`${slug}\` rather than the upstream repository.`
+        );
+      }
+      lines.push(
+        "",
+        "Once you update the link in your README, there is no need to open a new issue — our daily review will automatically re-check this issue and approve it."
+      );
+      return withAgentFooter(lines.join("\n"));
+    }
     case "missing_zdoc_link": {
       const lines = [
         `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
@@ -87,7 +131,7 @@ export function buildNeedsInfoComment(reasonCode, context = {}) {
         "",
         "Once you add the link to your README, there is no need to open a new issue — our daily review will automatically re-check this issue and approve it."
       );
-      return lines.join("\n");
+      return withAgentFooter(lines.join("\n"));
     }
     case "no_readme":
     case "readme_too_short": {
@@ -95,37 +139,61 @@ export function buildNeedsInfoComment(reasonCode, context = {}) {
         typeof context.readmeBytes === "number"
           ? ` (currently ${context.readmeBytes} bytes)`
           : "";
-      return [
-        `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
-        "",
-        `We require a readable README file with at least ${MIN_README_BYTES} bytes of content${sizeNote} (plus an embedded \`zdoc.app\` link) so we can generate high-quality multilingual translations.`,
-        "",
-        `- Badge & link generator: ${addUrl}`,
-        "",
-        "Once your README is updated, there is no need to open a new issue — our daily review will automatically re-check this issue.",
-      ].join("\n");
+      return withAgentFooter(
+        [
+          `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
+          "",
+          `We require a readable README file with at least ${MIN_README_BYTES} bytes of content${sizeNote} (plus an embedded \`zdoc.app\` link) so we can generate high-quality multilingual translations.`,
+          "",
+          `- Badge & link generator: ${addUrl}`,
+          "",
+          "Once your README is updated, there is no need to open a new issue — our daily review will automatically re-check this issue.",
+        ].join("\n")
+      );
     }
-    case "not_found":
+    case "not_found": {
+      return withAgentFooter(
+        [
+          `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
+          "",
+          "We could not find this repository via the GitHub API (HTTP 404) — it may not exist yet, have been renamed, or be set to private.",
+          "",
+          "Please make sure the repository is public, verify the `owner/repo` slug in this issue, and embed a `zdoc.app` link in its README. Our daily review will automatically re-check this issue once updated.",
+        ].join("\n")
+      );
+    }
     case "repo_unavailable": {
-      return [
-        `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
-        "",
-        "We could not access this repository via the GitHub API — it may not exist yet, or it may be private, archived, or disabled.",
-        "",
-        "Please make sure the repository is public and active, verify the `owner/repo` slug in this issue, and embed a `zdoc.app` link in its README. Our daily review will automatically re-check this issue once updated.",
-      ].join("\n");
+      const statusDetail =
+        context.repoStatus === "archived"
+          ? "This repository is currently **archived** on GitHub, so our automated indexing cannot onboard it."
+          : context.repoStatus === "disabled"
+            ? "This repository is currently **disabled** on GitHub, so our automated indexing cannot onboard it."
+            : context.repoStatus === "private"
+              ? "This repository is currently **private**, so our automated indexing cannot access it."
+              : "We could not access this repository via the GitHub API — it may be private, archived, or disabled.";
+      return withAgentFooter(
+        [
+          `Thanks for submitting${slug ? ` **${slug}**` : " your repository"} to **zdoc.app**!`,
+          "",
+          statusDetail,
+          "",
+          "Please make sure the repository is public and active, verify the `owner/repo` slug in this issue, and embed a `zdoc.app` link in its README. Our daily review will automatically re-check this issue once updated.",
+        ].join("\n")
+      );
     }
     case "invalid_slug":
     default: {
-      return [
-        "Thanks for submitting a repository to **zdoc.app**!",
-        "",
-        "We could not find a valid GitHub `owner/repo` slug in this issue. Please update the issue title or description with the full repository URL (for example, `https://github.com/owner/repo`) and make sure its README embeds a `zdoc.app` link.",
-        "",
-        `- Badge & link generator: ${addUrl}`,
-        "",
-        "Our daily review will automatically re-check this issue once updated.",
-      ].join("\n");
+      return withAgentFooter(
+        [
+          "Thanks for submitting a repository to **zdoc.app**!",
+          "",
+          "We could not find a valid GitHub `owner/repo` slug in this issue. Please update the issue title or description with the full repository URL (for example, `https://github.com/owner/repo`) and make sure its README embeds a `zdoc.app` link.",
+          "",
+          `- Badge & link generator: ${addUrl}`,
+          "",
+          "Our daily review will automatically re-check this issue once updated.",
+        ].join("\n")
+      );
     }
   }
 }
@@ -149,7 +217,7 @@ export function buildRejectedComment(slug, reason = "") {
     "",
     "If you believe this was a mistake or after the repository documentation is updated, feel free to reply here and a maintainer will take another look."
   );
-  return lines.join("\n");
+  return withAgentFooter(lines.join("\n"));
 }
 
 export function buildPublishedComment(canonicalSlug, publishedEntry, meta = null) {
@@ -186,5 +254,5 @@ export function buildPublishedComment(canonicalSlug, publishedEntry, meta = null
       : "Translations stay in sync with your upstream README on our daily update cycle.",
   ];
 
-  return lines.join("\n");
+  return withAgentFooter(lines.join("\n"));
 }
