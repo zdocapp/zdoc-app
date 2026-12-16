@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "owner": "aquasecurity",
+  "repo": "trivy",
+  "default_branch": "main",
+  "stargazers_count": 40309,
+  "topics": [
+    "containers",
+    "devsecops",
+    "docker",
+    "go",
+    "golang",
+    "hacktoberfest",
+    "iac",
+    "infrastructure-as-code",
+    "kubernetes",
+    "misconfiguration",
+    "security",
+    "security-tools",
+    "vulnerability",
+    "vulnerability-detection",
+    "vulnerability-scanners"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "9ba2df0ea662b376ec36db33ed6a0120ae197b13",
+    "committed_at": "2026-04-24T08:00:46Z"
+  },
+  "descriptions": {
+    "de": "Findet Schwachstellen, Fehlkonfigurationen, Secrets und SBOM in Containern, Kubernetes, Code-Repositories, Clouds und mehr",
+    "en": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+    "es": "Encuentra vulnerabilidades, configuraciones erróneas, secretos y SBOM en contenedores, Kubernetes, repositorios de código, nubes y más",
+    "fr": "Détecte les vulnérabilités, les mauvaises configurations, les secrets et les SBOM dans les conteneurs, Kubernetes, les dépôts de code, les clouds et plus encore",
+    "ja": "コンテナ、Kubernetes、コードリポジトリ、クラウドなどで脆弱性、設定ミス、シークレット、SBOM を検出",
+    "ko": "컨테이너, Kubernetes, 코드 저장소, 클라우드 등에서 취약점, 잘못된 설정, 시크릿, SBOM을 탐지",
+    "pt": "Encontre vulnerabilidades, configurações incorretas, segredos e SBOM em contêineres, Kubernetes, repositórios de código, nuvens e muito mais",
+    "ru": "Поиск уязвимостей, ошибок конфигурации, секретов и SBOM в контейнерах, Kubernetes, репозиториях кода, облаках и не только",
+    "zh": "在容器、Kubernetes、代码仓库、云环境等中发现漏洞、错误配置、敏感凭据与 SBOM"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "9ba2df0ea662b376ec36db33ed6a0120ae197b13",
+      "translated_at": "2026-12-16T12:32:57Z"
+    }
+  }
+}
