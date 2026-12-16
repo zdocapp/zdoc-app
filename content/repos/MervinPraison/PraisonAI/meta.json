@@ -3,7 +3,7 @@
   "owner": "MervinPraison",
   "repo": "PraisonAI",
   "default_branch": "main",
-  "stargazers_count": 10497,
+  "stargazers_count": 10517,
   "topics": [
     "agents",
     "ai",
@@ -30,8 +30,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "e3c92626db5a65f19a6c4b7066886db2874c7704",
-    "committed_at": "2026-12-15T20:13:37Z"
+    "sha": "7f11423c603f9b1e52953d2ac7a725df9b6467fb",
+    "committed_at": "2026-12-16T11:12:41Z"
   },
   "descriptions": {
     "de": "Open-Source-Python-Framework für KI-Agenten-Teams. Betrieb in Telegram, Discord, Slack oder WhatsApp, zeitgesteuert mit Ausgabenlimits oder vollständig offline auf dem eigenen Computer.",
@@ -46,8 +46,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "e3c92626db5a65f19a6c4b7066886db2874c7704",
-      "translated_at": "2026-12-16T03:05:56Z"
+      "source_sha": "7f11423c603f9b1e52953d2ac7a725df9b6467fb",
+      "translated_at": "2026-12-16T13:32:08Z"
     }
   }
 }

@@ -91,7 +91,12 @@ praisonai-bot claw --config examples/yaml/team-chat.yaml
 
 ## 快速开始
 
-为你使用的任意模型提供商配置密钥（以下以 OpenAI 为例），或者跳过密钥配置、按下一节方式直接运行本地模型。
+有两种运行方式：
+
+- **免费，在你自己的电脑上运行：** 无需 API 密钥。通过 Ollama 使用本地模型，参见 [完全离线运行](#run-fully-offline)。
+- **低成本云模型：** 默认模型 `gpt-6-luna` 的价格为每百万输入 Token $0.10、每百万输出 Token $0.50。一次典型的短调用（约 500 Token 输入、300 Token 输出）成本约 $0.0002，因此 1,000 次调用约 20 美分。当前费率请查看 [OpenAI 定价](https://developers.openai.com/api/docs/pricing)。
+
+使用云模型时，请为任意受支持的提供商配置密钥（以下以 OpenAI 为例）：
 
 ```bash
 pip install praisonai
@@ -801,7 +806,7 @@ praisonai dashboard                 # or: praisonai claw (the same app)
 
 | 变量名 | 是否必需 | 说明 |
 |--------|----------|------|
-| `OPENAI_API_KEY` | 是 | 所有 LLM 调用所需的 OpenAI API 密钥 |
+| `OPENAI_API_KEY` | 使用 OpenAI 模型时 | Ollama 等本地模型无需配置此密钥 |
 | `TAVILY_API_KEY` | 是（Dashboard） | 内置网页搜索工具所需的 Tavily 密钥，可在 https://app.tavily.com 免费获取 |
 
 打开 **http://localhost:8082** —— 控制台默认以 **Chat + Canvas** 布局打开：左侧为对话窗口，右侧画布实时展示 Agent 编写的表格、代码与文件（支持排序、复制、下载与版本对比）。其他页面（Agents、Memory、Knowledge、Channels、Guardrails、Cron 等）均可通过侧边栏或命令面板（⌘K）访问，消息渠道也可直接在界面中添加。
@@ -1338,7 +1343,7 @@ agent.start("Why is the sky blue?")
 export OPENAI_MODEL_NAME=ollama/llama3.2
 ```
 
-仅设置 `OPENAI_BASE_URL` 是不够的：如果未指定模型名，默认会将 OpenAI 的 `gpt-4o-mini` 发给 Ollama，从而返回 `404 model 'gpt-4o-mini' not found`。请务必明确指定模型名。
+仅设置 `OPENAI_BASE_URL` 是不够的：如果未指定模型名，默认会将 OpenAI 的 `gpt-6-luna` 发给 Ollama，从而返回 `404 model 'gpt-6-luna' not found`。请务必明确指定模型名。
 
 如需指向非默认主机，可传入 `base_url=` 或设置 `OLLAMA_HOST`：
 
