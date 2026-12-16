@@ -64,7 +64,7 @@
   outra semana. Mouse, toque e teclado.
 - 🖱️ **Botão direito para o restante.** Um menu de contexto para colorir, duplicar, excluir ou mover uma tarefa para amanhã, próxima semana ou
   "Algum dia", com opção de desfazer.
-- ⌨️ **Atalhos de teclado.** ← / → para mudar de semana, T para voltar para hoje.
+- ⌨️ **Atalhos de teclado.** h / j / k / l ou as setas para mover, H / L ou Shift ← / → para mudar de semana, T para voltar para hoje.
 - 📴 **Offline-first e instalável.** Os dados ficam no IndexedDB; o aplicativo carrega e funciona sem conexão e pode ser instalado
   como aplicativo (PWA).
 - 🔄 **Conta e sincronização opcionais.** Comece como visitante, totalmente local. Crie uma conta no seu próprio servidor ou em

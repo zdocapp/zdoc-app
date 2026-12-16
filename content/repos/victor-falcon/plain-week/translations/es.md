@@ -64,7 +64,7 @@
   otra semana. Ratón, táctil y teclado.
 - 🖱️ **Clic derecho para el resto.** Un menú contextual para colorear, duplicar, eliminar o mover una tarea a mañana, la próxima semana o
   «Algún día», con opción de deshacer.
-- ⌨️ **Atajos de teclado.** ← / → para cambiar de semana, T para volver a hoy.
+- ⌨️ **Atajos de teclado.** h / j / k / l o las flechas para moverte, H / L o Shift ← / → para cambiar de semana, T para volver a hoy.
 - 📴 **Offline-first e instalable.** Los datos viven en IndexedDB; la aplicación carga y funciona sin conexión y se instala
   como aplicación (PWA).
 - 🔄 **Cuenta y sincronización opcionales.** Empieza como invitado, totalmente en local. Crea una cuenta en tu propio servidor o en

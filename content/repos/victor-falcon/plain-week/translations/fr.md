@@ -64,7 +64,7 @@
   une autre semaine. Souris, tactile et clavier.
 - 🖱️ **Clic droit pour le reste.** Un menu contextuel pour colorer, dupliquer, supprimer ou déplacer une tâche vers demain, la semaine prochaine ou
   « Un jour », avec annulation possible.
-- ⌨️ **Raccourcis clavier.** ← / → pour changer de semaine, T pour revenir à aujourd'hui.
+- ⌨️ **Raccourcis clavier.** h / j / k / l ou les touches fléchées pour vous déplacer, H / L ou Shift ← / → pour changer de semaine, T pour revenir à aujourd'hui.
 - 📴 **Hors ligne par défaut et installable.** Les données résident dans IndexedDB ; l'application se charge et fonctionne sans connexion et s'installe
   comme une application (PWA).
 - 🔄 **Compte et synchronisation facultatifs.** Commencez en invité, entièrement en local. Créez un compte sur votre propre serveur ou sur

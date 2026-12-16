@@ -3,7 +3,7 @@
   "owner": "victor-falcon",
   "repo": "plain-week",
   "default_branch": "main",
-  "stargazers_count": 84,
+  "stargazers_count": 87,
   "topics": [
     "docker",
     "inertiajs",
@@ -28,8 +28,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-    "committed_at": "2026-12-01T15:46:47Z"
+    "sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+    "committed_at": "2026-12-16T11:36:48Z"
   },
   "descriptions": {
     "de": "Minimalistischer Open-Source-Wochenplaner mit Aufgabenliste. Kostenlos, MIT-Lizenz, selbst hostbar.",
@@ -44,36 +44,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     },
     "es": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     },
     "fr": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     },
     "ja": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     },
     "ko": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     },
     "pt": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     },
     "ru": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     },
     "zh": {
-      "source_sha": "a223ff860cff9828336b26e2afe37775e3fa57de",
-      "translated_at": "2026-12-02T12:56:30Z"
+      "source_sha": "9514b51eb3da740a37e013ece9baa7d3ec22ee04",
+      "translated_at": "2026-12-16T13:39:07Z"
     }
   }
 }

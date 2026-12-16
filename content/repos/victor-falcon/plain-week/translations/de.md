@@ -62,7 +62,7 @@
   eine andere Woche zu senden. Per Maus, Touch und Tastatur.
 - 🖱️ **Rechtsklick für alles Weitere.** Ein Kontextmenü zum Einfärben, Duplizieren, Löschen oder Verschieben einer Aufgabe auf morgen, nächste Woche oder
   „Irgendwann“ – inklusive Rückgängig-Funktion.
-- ⌨️ **Tastenkürzel.** ← / → zum Wechseln der Wochen, T für den Sprung zurück zu heute.
+- ⌨️ **Tastenkürzel.** h / j / k / l oder die Pfeiltasten zum Bewegen, H / L oder Shift ← / → zum Wechseln der Wochen, T für den Sprung zurück zu heute.
 - 📴 **Offline-first und installierbar.** Daten liegen in IndexedDB; die App lädt und funktioniert ohne Internetverbindung und lässt sich
   als App (PWA) installieren.
 - 🔄 **Optionales Konto und Synchronisierung.** Starten Sie als Gast, vollständig lokal. Erstellen Sie ein Konto auf Ihrem eigenen Server oder auf
