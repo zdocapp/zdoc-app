@@ -846,11 +846,15 @@ runner、worker 与 proxy 服务均已纳入 `docker-compose.yml` 和 GHCR Compo
 从源码检出手动构建：
 
 ```bash
-# Put ARTEX_RUNNER_TOKEN=$(openssl rand -hex 32) in .env once.
+# Set ARTEX_RUNNER_TOKEN in .env once: paste after ARTEX_RUNNER_TOKEN= what the
+# next command prints. Compose runs no command it finds in .env.
+openssl rand -hex 32
 docker compose build artex artex-runner
 docker compose --profile build-only build artex-worker artex-egress-proxy
 docker compose up -d
 ```
+
+在 `.env` 中写入类似 `ARTEX_RUNNER_TOKEN=$(openssl rand -hex 32)` 的内容，会把这段字面字符直接当作令牌，导致所有安装环境使用完全相同的令牌。控制面板与 `artex-runner` 会拒绝使用包含 `$(` 或 `${` 的令牌启动。
 
 从已发行镜像启动：
 
