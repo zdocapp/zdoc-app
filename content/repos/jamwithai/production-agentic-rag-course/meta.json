@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "jamwithai",
+  "repo": "production-agentic-rag-course",
+  "default_branch": "main",
+  "stargazers_count": 10699,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "eb92e0fb2153a78f2b235d0597ff9128e9c43229",
+    "committed_at": "2026-03-21T08:37:51Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "eb92e0fb2153a78f2b235d0597ff9128e9c43229",
+      "translated_at": "2026-12-16T12:39:00Z"
+    }
+  }
+}
