@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "owner": "gofiber",
+  "repo": "fiber",
+  "default_branch": "main",
+  "stargazers_count": 40491,
+  "topics": [
+    "express",
+    "expressjs",
+    "fast",
+    "fiber",
+    "flexible",
+    "framework",
+    "friendly",
+    "go",
+    "golang",
+    "hacktoberfest",
+    "hacktoberfest2020",
+    "nodejs",
+    "performance",
+    "rest-api",
+    "web"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "c5836475588ccb4485657c5ffb49b10116fae8f4",
+    "committed_at": "2026-12-15T20:42:50Z"
+  },
+  "descriptions": {
+    "de": "⚡️ Von Express inspiriertes Web-Framework, geschrieben in Go",
+    "en": "⚡️ Express inspired web framework written in Go",
+    "es": "⚡️ Framework web inspirado en Express, escrito en Go",
+    "fr": "⚡️ Framework web inspiré d'Express, écrit en Go",
+    "ja": "⚡️ Express にインスパイアされた Go 製 Web フレームワーク",
+    "ko": "⚡️ Express에서 영감을 받은 Go로 작성된 웹 프레임워크",
+    "pt": "⚡️ Framework web inspirado no Express, escrito em Go",
+    "ru": "⚡️ Веб-фреймворк на Go, вдохновлённый Express",
+    "zh": "⚡️ 受 Express 启发、用 Go 编写的 Web 框架"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "c5836475588ccb4485657c5ffb49b10116fae8f4",
+      "translated_at": "2026-12-16T12:57:47Z"
+    }
+  }
+}
