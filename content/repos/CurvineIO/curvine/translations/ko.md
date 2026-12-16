@@ -29,7 +29,8 @@
 </p>
 
 <p align="center">
-  <a href="https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a>
+  <a href="https://inviter.co/cncf"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a><br>
+  CNCF Slack에 참여한 뒤 <code>#curvine</code> 채널에 참여하세요.
 </p>
 
 <p align="center">
@@ -220,7 +221,7 @@ FIO 및 작은 파일 읽기를 포함한 더 많은 결과는 [벤치마크 문
 
 ## 💬 커뮤니티
 
-- **채팅:** [Slack](https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ) 또는 [Discord](https://discord.gg/xfxMQKv3)
+- **채팅:** [CNCF Slack](https://inviter.co/cncf)에 참여한 뒤 `#curvine` 채널을 검색해 참여하거나, [Discord](https://discord.gg/xfxMQKv3)에서 대화할 수 있습니다.
 - **질문 및 아이디어:** [GitHub Discussions](https://github.com/CurvineIO/curvine/discussions)
 - **버그 및 기능 요청:** [GitHub Issues](https://github.com/CurvineIO/curvine/issues)
 - **Curvine을 사용 중이신가요?** [ADOPTERS.md](ADOPTERS.md) 에 회사를 추가해 주세요.

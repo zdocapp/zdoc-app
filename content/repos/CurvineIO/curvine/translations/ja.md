@@ -29,7 +29,8 @@
 </p>
 
 <p align="center">
-  <a href="https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a>
+  <a href="https://inviter.co/cncf"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a><br>
+  CNCF Slack に参加し、次に <code>#curvine</code> チャンネルに参加してください。
 </p>
 
 <p align="center">
@@ -220,7 +221,7 @@ FIO や小容量ファイルの読み取りを含むさらなる結果は [ベ�
 
 ## 💬 コミュニティ
 
-- **チャット：** [Slack](https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ) または [Discord](https://discord.gg/xfxMQKv3)
+- **チャット：** [CNCF Slack](https://inviter.co/cncf) に参加し、`#curvine` チャンネルを検索して参加してください。または [Discord](https://discord.gg/xfxMQKv3) でチャットできます。
 - **質問とアイデア：** [GitHub Discussions](https://github.com/CurvineIO/curvine/discussions)
 - **バグ報告と機能要望：** [GitHub Issues](https://github.com/CurvineIO/curvine/issues)
 - **Curvine をご利用中ですか？** [ADOPTERS.md](ADOPTERS.md) に企業名を追加してください。

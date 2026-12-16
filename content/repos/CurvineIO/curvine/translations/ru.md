@@ -29,7 +29,8 @@
 </p>
 
 <p align="center">
-  <a href="https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a>
+  <a href="https://inviter.co/cncf"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a><br>
+  Присоединитесь к CNCF Slack, а затем к каналу <code>#curvine</code>.
 </p>
 
 <p align="center">
@@ -220,7 +221,7 @@ Curvine состоит из четырёх уровней, выделенных 
 
 ## 💬 Сообщество
 
-- **Чат:** [Slack](https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ) или [Discord](https://discord.gg/xfxMQKv3)
+- **Чат:** Присоединитесь к [CNCF Slack](https://inviter.co/cncf), затем найдите и присоединитесь к каналу `#curvine`, либо общайтесь в [Discord](https://discord.gg/xfxMQKv3)
 - **Вопросы и идеи:** [GitHub Discussions](https://github.com/CurvineIO/curvine/discussions)
 - **Ошибки и запросы функций:** [GitHub Issues](https://github.com/CurvineIO/curvine/issues)
 - **Используете Curvine?** Добавьте свою компанию в [ADOPTERS.md](ADOPTERS.md).

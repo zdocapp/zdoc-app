@@ -29,7 +29,8 @@
 </p>
 
 <p align="center">
-  <a href="https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a>
+  <a href="https://inviter.co/cncf"><img src="https://img.shields.io/badge/Slack-Join%20our%20community-4A154B?style=for-the-badge&logo=slack&logoColor=white" alt="Join our Slack"></a><br>
+  Tritt CNCF Slack bei und anschließend dem Kanal <code>#curvine</code> bei.
 </p>
 
 <p align="center">
@@ -220,7 +221,7 @@ Weitere Ergebnisse, einschließlich FIO und Small-File-Reads, finden Sie in der 
 
 ## 💬 Community
 
-- **Chat:** [Slack](https://join.slack.com/t/curvineio/shared_invite/zt-4673r43cn-prajma_q5ZI3BUxuaY5kiQ) oder [Discord](https://discord.gg/xfxMQKv3)
+- **Chat:** Treten Sie dem [CNCF Slack](https://inviter.co/cncf) bei, suchen Sie den Kanal `#curvine` und treten Sie ihm bei, oder chatten Sie auf [Discord](https://discord.gg/xfxMQKv3)
 - **Fragen und Ideen:** [GitHub Discussions](https://github.com/CurvineIO/curvine/discussions)
 - **Fehler und Funktionswünsche:** [GitHub Issues](https://github.com/CurvineIO/curvine/issues)
 - **Nutzen Sie Curvine?** Fügen Sie Ihr Unternehmen zu [ADOPTERS.md](ADOPTERS.md) hinzu.
