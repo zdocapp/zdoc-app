@@ -1,5 +1,15 @@
-[![English](https://img.shields.io/badge/Language-English-blue?style=for-the-badge)](README.md)
-[![한국어](https://img.shields.io/badge/Language-한국어-red?style=for-the-badge)](README_KO.md)
+<a href="README.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-English-blue?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-English-blue?style=for-the-badge" alt="English"/>
+  </picture>
+</a>
+<a href="README_KO.md">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-한국어-red?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-한국어-red?style=for-the-badge" alt="한국어"/>
+  </picture>
+</a>
 
 <div align="center">
   <img src="assets/logo_banner.png" alt="Decepticon Logo">
@@ -13,31 +23,65 @@
 
 <div align="center">
 
-<a href="https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity%2FDecepticon | Trendshift" width="250" height="55"/></a>
-<a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="BitterSecurity%2FDecepticon | Trendshift" width="250" height="55"/></a>
+<a href="https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/15987?theme=dark"/>
+    <img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity/Decepticon | Trendshift repository" width="250" height="55"/>
+  </picture>
+</a>
+<a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python&amp;theme=dark"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="BitterSecurity/Decepticon | Trendshift daily" width="250" height="55"/>
+  </picture>
+</a>
+<a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python&amp;theme=dark"/>
+    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FDecepticon | Trendshift" width="250" height="55"/>
+  </picture>
+</a>
 
 <br/>
 
 <a href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">
-  <img src="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&color=blue" alt="许可证：Apache 2.0">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue" alt="许可证：Apache 2.0"/>
+  </picture>
 </a>
 <a href="https://github.com/BitterSecurity/Decepticon/stargazers">
-  <img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&color=yellow" alt="Star 数">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow" alt="Star 数"/>
+  </picture>
 </a>
 <a href="https://github.com/BitterSecurity/Decepticon/graphs/contributors">
-  <img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&color=orange" alt="贡献者">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange" alt="贡献者"/>
+  </picture>
 </a>
 
 <br/>
 
 <a href="https://discord.gg/TZUYsZgrRG">
-  <img src="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&logoColor=white&style=for-the-badge" alt="加入我们的 Discord">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge" alt="加入我们的 Discord"/>
+  </picture>
 </a>
 <a href="https://decepticon.red">
-  <img src="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&logoColor=white&style=for-the-badge" alt="官方网站">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge" alt="官方网站"/>
+  </picture>
 </a>
 <a href="https://docs.decepticon.red">
-  <img src="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&logoColor=white&style=for-the-badge" alt="项目文档">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="项目文档"/>
+  </picture>
 </a>
 </div>
 
@@ -47,6 +91,15 @@
   <p><strong>开源 CLI 演示</strong></p>
   <video src="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96" width="800" controls></video>
 </div>
+
+<p align="center">
+  <a href="https://refuseless.com/?ref=yhh2qmei">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/refuseless-mobile.png">
+      <img src="assets/refuseless.png" alt="Refuseless AI 以 API 额度赞助 Decepticon；经 Abliterated 处理的模型通过 API 提供服务。访问 refuseless.com" width="720">
+    </picture>
+  </a>
+</p>
 
 ---
 
@@ -143,7 +196,12 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 
 ## 💖 支持 Decepticon
 
-[![Sponsor](https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&logo=github)](https://github.com/sponsors/PurpleCHOIms)
+<a href="https://github.com/sponsors/PurpleCHOIms">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&amp;logo=github&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&amp;logo=github" alt="赞助 Decepticon"/>
+  </picture>
+</a>
 
 我们正在将 Decepticon 打造成面向 AI 驱动威胁态势的**攻击性疫苗（Offensive Vaccine）**。如果你认同通过自主红队演练来构筑更强防线，欢迎赞助支持本项目。
 
@@ -152,7 +210,10 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 ## 基准测试
 
 <div align="center">
-  <img src="assets/benchmark/decepticon_donut.png" alt="Decepticon — XBOW 通过率 102/104（98.08%）" width="560">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="benchmark/visualization/score-dark.svg?v=contrast-2"/>
+    <img src="benchmark/visualization/score-light.svg?v=contrast-2" alt="XBOW 验证基准测试：104 题通过 102 题（98.08%）。L1：45/45（100%）；L2：50/51（98.0%）；L3：7/8（87.5%）。" width="750"/>
+  </picture>
 </div>
 
 | 基准测试 | 难度 | 通过率 |
