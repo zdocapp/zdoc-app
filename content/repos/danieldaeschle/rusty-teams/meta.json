@@ -3,7 +3,7 @@
   "owner": "danieldaeschle",
   "repo": "rusty-teams",
   "default_branch": "main",
-  "stargazers_count": 1470,
+  "stargazers_count": 1927,
   "topics": [
     "artcraft",
     "gpui",
@@ -15,8 +15,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "2b138b1a0e96fc9f26d26208d00d1947ef5cd51f",
-    "committed_at": "2026-12-15T11:56:49Z"
+    "sha": "e54034a28c941dbfee362c16382fafa0bf2d892b",
+    "committed_at": "2026-12-15T21:35:26Z"
   },
   "descriptions": {
     "de": "Ein schneller, nativer Chat-Client für Microsoft Teams.",
@@ -31,8 +31,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "2b138b1a0e96fc9f26d26208d00d1947ef5cd51f",
-      "translated_at": "2026-12-15T13:00:00Z"
+      "source_sha": "e54034a28c941dbfee362c16382fafa0bf2d892b",
+      "translated_at": "2026-12-16T02:50:00Z"
     }
   }
 }

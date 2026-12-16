@@ -14,7 +14,7 @@
 
 [安装](#install) · [功能特性](#features) · [工作原理](#how-it-works) · [路线图](ROADMAP.md) · [Discord](https://discord.gg/SPQQp3DCH)
 
-https://github.com/user-attachments/assets/64a73c8e-b39c-4b4b-9c9c-74acef432cda
+<a href="https://youtu.be/TbThfI_MqEI"><img src="site/assets/img/promo-youtube.jpg" alt="YouTube 上的 Rusty Teams 产品导览" width="800"></a>
 
 </div>
 
