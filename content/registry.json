@@ -165,6 +165,7 @@
     { "owner": "openai", "repo": "plugins", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-15" },
     { "owner": "tunacosgun", "repo": "awesome-llm-apps", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "aquasecurity", "repo": "trivy", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-16" },
-    { "owner": "jamwithai", "repo": "production-agentic-rag-course", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-16" }
+    { "owner": "jamwithai", "repo": "production-agentic-rag-course", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-16" },
+    { "owner": "Zaneris", "repo": "passenger", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-16" }
   ]
 }
