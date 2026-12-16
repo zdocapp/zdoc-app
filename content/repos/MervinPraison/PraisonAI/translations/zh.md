@@ -22,14 +22,14 @@
 
 ## AI 团队群聊
 
-四个 Agent 同处一个 Telegram 群组，各自以独立机器人身份发言，支持消费上限与本地时间 07:00 定时运行。
+四个 Agent 组成一个团队协作，各自以自己的名称轮流发言，并支持消费上限（按成员、按会话统计）。现在即可在浏览器中体验（无需机器人令牌，只需提供模型 API 密钥，例如 `OPENAI_API_KEY`）：
 
 ```bash
-pip install "praisonai-bot[gateway,bot]"
-praisonai-bot gateway start --config examples/yaml/team-chat.yaml
+pip install "praisonai[dashboard]"
+praisonai-bot claw --config examples/yaml/team-chat.yaml
 ```
 
-配置步骤位于 [`team-chat.yaml`](examples/yaml/team-chat.yaml) 顶部。
+随后即可在 Telegram 群组中运行同一支团队，每个 Agent 作为独立机器人发言，并支持本地时间 07:00 定时运行：`praisonai-bot gateway start --config examples/yaml/team-chat.yaml`。配置步骤位于 [`team-chat.yaml`](examples/yaml/team-chat.yaml) 顶部。
 
 <table>
 <tr>
@@ -41,8 +41,8 @@ praisonai-bot gateway start --config examples/yaml/team-chat.yaml
 </td>
 <td width="33%" valign="top">
 <a href="src/praisonai-bot"><b>Bot</b></a><br />
-<sub>让你的 Agent 7×24 小时在线服务于 Telegram、Discord、Slack 和 WhatsApp。</sub><br />
-<code>pip install "praisonai-bot[gateway,bot]"</code><br />
+<sub>让你的 Agent 7×24 小时在线服务于 Telegram、Discord、Slack 和 WhatsApp。如需 Discord 和 Slack 支持，请附加 <code>[bot]</code>。</sub><br />
+<code>pip install praisonai-bot</code><br />
 <code>praisonai-bot onboard</code>
 </td>
 <td width="33%" valign="top">
@@ -62,7 +62,7 @@ praisonai-bot gateway start --config examples/yaml/team-chat.yaml
 <td valign="top">
 <a href="src/praisonai-train"><b>Train</b></a><br />
 <sub>在你自己的 GPU 上微调开源模型，并基于历史运行记录训练 Agent。</sub><br />
-<code>pip install "praisonai-train[llm]"</code><br />
+<code>pip install "praisonai-train[cuda]"</code><br />
 <code>praisonai-train --help</code>
 </td>
 <td valign="top">

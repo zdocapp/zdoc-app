@@ -3,7 +3,7 @@
   "owner": "MervinPraison",
   "repo": "PraisonAI",
   "default_branch": "main",
-  "stargazers_count": 10474,
+  "stargazers_count": 10497,
   "topics": [
     "agents",
     "ai",
@@ -30,8 +30,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "126f79e3d29d86ffd81c287aba709d61251a4dab",
-    "committed_at": "2026-12-15T00:11:01Z"
+    "sha": "e3c92626db5a65f19a6c4b7066886db2874c7704",
+    "committed_at": "2026-12-15T20:13:37Z"
   },
   "descriptions": {
     "de": "Open-Source-Python-Framework für KI-Agenten-Teams. Betrieb in Telegram, Discord, Slack oder WhatsApp, zeitgesteuert mit Ausgabenlimits oder vollständig offline auf dem eigenen Computer.",
@@ -39,15 +39,15 @@
     "es": "Framework Python de código abierto para equipos de agentes de IA. Ejecútalos en Telegram, Discord, Slack o WhatsApp, de forma programada con límites de gasto o completamente sin conexión en tu propio equipo.",
     "fr": "Framework Python open-source pour équipes d'agents IA. Exécutez-les sur Telegram, Discord, Slack ou WhatsApp, de manière planifiée avec plafonds de dépenses ou entièrement hors ligne sur votre propre ordinateur.",
     "ja": "AI エージェントチーム向けのオープンソース Python フレームワーク。Telegram、Discord、Slack、WhatsApp 上で実行でき、利用上限付きのスケジュール実行や自分のコンピューターでの完全オフライン動作にも対応します。",
-    "ko": "AI 에이전트 팀을 위한 오픈소스 Python 프레임워크. Telegram, Discord, Slack, WhatsApp에서 실행하거나, 비용 한도가 있는 예약 실행 또는 개인 컴퓨터에서 완전 오프라인으로 실행할 수 있습니다.",
+    "ko": "AI 에이전트 팀을 위한 오픈소스 Python 프레임워크. Telegram, Discord, Slack, WhatsApp에서 실행하거나, 비용 한도를 설정해 예약 실행할 수 있으며, 개인 컴퓨터에서 완전 오프라인으로도 실행할 수 있습니다.",
     "pt": "Framework Python open-source para equipes de agentes de IA. Execute-os no Telegram, Discord, Slack ou WhatsApp, em agendamentos com limites de gastos ou totalmente offline no seu próprio computador.",
     "ru": "Открытый Python-фреймворк для команд ИИ-агентов. Запускайте их в Telegram, Discord, Slack или WhatsApp, по расписанию с лимитами расходов или полностью офлайн на собственном компьютере.",
     "zh": "面向 AI Agent 团队的开源 Python 框架。支持在 Telegram、Discord、Slack 或 WhatsApp 中运行，可按定时计划执行并设置消费上限，或在个人电脑上完全离线运行。"
   },
   "translations": {
     "zh": {
-      "source_sha": "126f79e3d29d86ffd81c287aba709d61251a4dab",
-      "translated_at": "2026-12-15T02:14:24Z"
+      "source_sha": "e3c92626db5a65f19a6c4b7066886db2874c7704",
+      "translated_at": "2026-12-16T03:05:56Z"
     }
   }
 }
