@@ -323,6 +323,7 @@
 - [Imbue Catalyst](https://github.com/imbue-ai/catalyst) - 面向科学理论发现与可验证目标求解的半自主 AI 科学家，采用对抗式评审—精炼回路与受进化启发的候选群体；可对接 Claude Code、Gemini CLI、Antigravity 与 Codex 运行框架（Imbue，31+ stars，AGPL-3.0，2026）
 - [EvoSCM (arXiv 2026)](https://github.com/evoscm/EvoSCM) - 闭环科学发现框架，将智能体的科学信念表示为相互竞争的结构因果模型（SCM）假设群体：智能体以可证伪预测溯因地设计判别性实验，把预测与观测的偏差蒸馏为修正规则，并累积演化因果依赖、潜因子、机制与参数；在物理、化学与材料、生物基准上稳定优于基线智能体与既有进化方法，实验预算利用更高效，且演化出的 SCM 可跨基座 LLM 迁移（197+ stars，MIT License，2026）
 - [FOREST](https://github.com/mikamikasuki/forest) - 面向长周期科学研究的端到端科研 Agent，将整个项目保存在可审查、可编辑的研究图谱而非聊天记录中：想法、假设、可执行实验、结果、决策与论文章节相互关联，研究者可随时对任意节点分支、转向或修订，同时保持论断与图表可溯源至实验证据；可在自有算力上编写并运行真实实验代码，支持有界执行轮次间的持久化检查点、显式预算控制与可自托管的 Web 工作台（359+ stars，Apache 2.0，2026）
+- [AION (arXiv 2026)](https://github.com/ztxtech/aion) - 面向 AI Agent 的时间序列研究 harness，将确定性预测审计（匹配样本重评分、覆盖率检查与数据可用性泄漏检查）与 Magpie 项目 hooks、Orca worker/独立审查者编排相结合，实现可复现的时序数据调研；附带 `@ztxtech/aion` npm CLI 与免配置的 forecast-audit skill（[arXiv 2605.25045](https://arxiv.org/abs/2605.25045)，14+ stars，MIT License）
 
 ### 评测与基准
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 长周期编码智能体基准：智能体有 8 小时预算，在保持输出一致的前提下加速科学计算应用；32 个 CPU 任务改编自 GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM 与 ICON 气候模型，覆盖 8 个领域（分子模拟、大气／海洋建模、生物信息学、量子电路），环境以 Harbor 打包并提供公开测试，另设隐藏验证器对端到端加速比打分，共评测 16 个智能体（Apache-2.0，2026）
@@ -572,6 +573,7 @@
 - [DiffSBDD (Nature Machine Intelligence 2024)](https://github.com/arneschneuing/DiffSBDD) - 用于基于结构的药物设计的 E(3) 等变扩散模型，联合去噪连续原子坐标与离散原子/键类型，以蛋白结合口袋几何为条件生成三维分子，支持骨架跃迁与连接片段设计，在 CrossDocked2020 基准上具有强结合亲和力与合法性（MIT，534+ stars，被广泛引用）
 - [SeFMol (Science Advances 2026)](https://github.com/ispc-lab/SeFMol) - 结合强化学习的半柔性分子扩散模型，用于基于结构的药物设计，采样速度提升 20 倍，并提供无需编程的分子设计网页平台（ISPC Lab，同济大学，2026）
 - [LDDM (bioRxiv 2026)](https://github.com/LPDI-EPFL/lddm) - 统一的口袋条件三维生成模型，可在单一模型内完成可合成的基于结构药物设计，覆盖从头设计、片段生长与连接、对接、共价配体的部分对接以及局部可编程设计，并在前瞻性配体设计案例中验证了虚拟化学空间中的可合成生成；模型与数据发布于 Zenodo（EPFL LPDI，105+ stars，MIT License，2026）
+- [ShEPhERD-2 (MIT Coley Lab, bioRxiv 2026)](https://github.com/coleygroup/shepherd2) - 以显式相互作用 profile（形状、静电与药效团）为条件的 3D 分子生成扩散模型，将其作为分子设计的可组合语言，支持药效团优先级排序、子结构约束与多 profile 组合，用于生物电子等排片段合并、双靶点设计、选择性工程与模态跳跃；提供 HuggingFace 权重、含 xTB 弛豫的 CLI/Python API 以及 MolGenBench/MOSES 评估脚本（[bioRxiv 2026.09.10.750648](https://doi.org/10.64898/2026.09.10.750648)，72+ stars，MIT License）
 - [ReQFlow](https://github.com/AngxiaoYue/ReQFlow) - 用于高效蛋白主链生成的精化四元数流，速度比 RFDiffusion 快 37 倍，可设计性 0.972（ICML 2025）
 - [AlphaFlow](https://github.com/bjing2016/alphaflow) - 用流匹配微调 AlphaFold 以生成蛋白构象系综，覆盖实验 PDB 状态与生理温度下的分子动力学系综；含 ESMFlow 变体（MIT，526+ stars，2024）
 - [BioEmu](https://github.com/microsoft/bioemu) - 微软的生成模型，采样蛋白平衡构象比 MD 模拟快 10 万倍，可在单块 GPU 上预测结构域运动、局部解折叠与隐蔽结合口袋（Science 2025）
