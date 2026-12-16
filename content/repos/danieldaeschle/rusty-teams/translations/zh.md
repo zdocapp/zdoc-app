@@ -33,7 +33,8 @@
 
 ## 功能特性
 
-**聊天与频道**
+<details>
+<summary><b>聊天与频道</b></summary>
 
 - 置顶排序、聊天文件夹、隐藏团队、静音会话及会议聊天分组
 - 还原 Teams 原生频道帖子体验：每帖一张卡片、最新回复、内联回复、带主题的帖子
@@ -42,7 +43,10 @@
 - 汇总消息、@提及与表情回应的活动动态流
 - 离线全文搜索、`Ctrl+K` 快速切换器
 
-**消息与编辑器**
+</details>
+
+<details>
+<summary><b>消息与编辑器</b></summary>
 
 - 发送、编辑、删除、表情回应、引用回复、转发、收藏、置顶、@提及
 - 图片、文件、链接预览、GIF 动图、贴纸、自适应卡片（Adaptive Cards）
@@ -50,30 +54,45 @@
 - 定时发送（`Ctrl+Shift+Enter`），草稿在重启后依然保留
 - 支持 Teams 快捷键，按 `Ctrl+.` 查看全部快捷键列表
 
-**通话与会议**
+</details>
+
+<details>
+<summary><b>通话与会议</b> <i>（仍不稳定）</i></summary>
+
+可能出现音视频中断、加入失败或崩溃。重要通话请同时备好 Teams 网页版或官方客户端。
 
 - 一对一及群组通话、来电弹窗提醒、活动动态中的未接来电记录
 - 直接从会议聊天加入会议：等候室、参会者名单、发言指示器
 - 视频通话、屏幕共享、背景虚化、实时字幕
 - 组织者控制项：准入、静音、置顶、设为焦点、移除参会者
 - 浏览其他聊天时可切换为迷你悬浮窗
+</details>
 
-**日历**
+<details>
+<summary><b>日历</b></summary>
 
 - Outlook 日历，支持按需与 Google Calendar 账号合并展示
 
-**Agent（MCP）**
+</details>
+
+<details>
+<summary><b>Agent（MCP）</b></summary>
 
 - 内置本地 MCP 服务器，默认关闭（可在 Settings > MCP 中开启）
 - Agent 仅读取你授权的聊天内容并生成回复或表情回应建议；发送操作始终由你亲自确认执行，Agent 绝不会代发
 - 一键配置接入 Claude Code、Codex CLI、Copilot CLI、VS Code 和 Cursor
 - 可直接从消息工具栏将消息转交给编程 Agent CLI 处理
 
-**应用体验**
+</details>
+
+<details>
+<summary><b>应用体验</b></summary>
 
 - Windows 支持自动更新，Linux 支持按需开启更新
 - 访客组织支持：在主租户与访客租户之间无缝切换，并显示未读计数
 - 单实例运行、系统托盘图标
+
+</details>
 
 每次通话结束后，系统会将一份去标识化的通话报告保存至应用数据目录 `call-reports`（保留最近 30 条）。可在 Settings > Devices 中关闭此功能。
 
@@ -93,6 +112,7 @@
 - 可在 Settings > General > Teams session browser 中指定其他浏览器。
 - 浏览器以独立配置档在无头模式下运行，仅在 Teams 要求登录时才弹出窗口。
 - `--endpoint` 可连接至你自行启动的 Chrome 实例。
+- 在 macOS 上，如果启动 Rusty Teams 后点击 Dock 中的 Chrome 没有打开窗口，请退出这两个应用，然后运行 `open --env TEAMS_CHROME_FIRST=1 -a "Rusty Teams"`。本次启动时，若 Chrome 处于关闭状态，Rusty Teams 会在自身的无头 Chrome 之前先以隐藏方式启动 Google Chrome，这样可恢复个人标签页；两个配置档保持相互独立。
 
 </details>
 
@@ -122,25 +142,35 @@
 
 Rusty Teams 通过隐藏的 Teams 网页完成登录，并借用该页面的令牌发起 API 请求。
 
-```
-+--------------------------- Rusty Teams (Rust) ---------------------------+
-|  app        window: sidebar, conversation, composer, calls               |
-|  app-state  session that window reads and writes                         |
-|  core       sync engine and the draft model                              |
-|  store      SQLite cache and search                                      |
-|  calling    signaling and libwebrtc                                      |
-|  graph      Microsoft Graph                                              |
-|  chatsvc    realtime, pins, folders, receipts                            |
-|  session    requests inside the Teams page                               |
-|  mcp        local MCP server                                             |
-+------------------------------------|-------------------------------------+
-                                     | DevTools protocol (CDP)
-+------------------------------------v-------------------------------------+
-|  Hidden browser page on teams.cloud.microsoft, own profile               |
-|  webview: WebView2 (Windows)   or   browser: Chrome with a debug port    |
-+------------------------------------|-------------------------------------+
-                                     | HTTPS with the page's own MSAL tokens
-               Graph  |  chat service (ic3)  |  presence  |  Trouter socket
+```text
+┌─ Rusty Teams (Rust) ─────────────────────────────────────────────┐
+│                                                                  │
+│  app        window: sidebar, conversation, composer, calls       │
+│  app-state  session that the window reads and writes             │
+│  core       sync engine and the draft model                      │
+│  store      SQLite cache and search                              │
+│  calling    signaling and libwebrtc                              │
+│  graph      Microsoft Graph                                      │
+│  chatsvc    realtime, pins, folders, receipts                    │
+│  session    requests inside the Teams page                       │
+│  mcp        local MCP server                                     │
+│                                                                  │
+└─────────────────────────────────┬────────────────────────────────┘
+                                  │
+                                  │  DevTools protocol (CDP)
+                                  ▼
+┌─ Hidden browser page on teams.cloud.microsoft, own profile ──────┐
+│                                                                  │
+│  Windows        embedded WebView2 (crate webview)                │
+│  Linux, macOS   your browser, headless (crate browser)           │
+│                                                                  │
+└─────────────────────────────────┬────────────────────────────────┘
+                                  │
+                                  │  HTTPS, sent from Rust with the page's MSAL tokens
+                                  ▼
+┌───────┐  ┌────────────────────┐  ┌──────────┐  ┌────────────────┐
+│ Graph │  │ Chat service (ic3) │  │ Presence │  │ Trouter socket │
+└───────┘  └────────────────────┘  └──────────┘  └────────────────┘
 ```
 
 <details>
@@ -224,7 +254,22 @@ sudo apt install clang mold sccache pkg-config libclang-dev libglib2.0-dev libfo
 
 </details>
 
-欢迎参与贡献：请参阅 [CONTRIBUTING.md](CONTRIBUTING.md)。[AGENTS.md](AGENTS.md) 列出了各功能模块与源码文件的对应关系。
+## 贡献者
+
+想参与贡献？请从 [CONTRIBUTING.md](CONTRIBUTING.md) 开始。[AGENTS.md](AGENTS.md) 列出了各功能模块对应的源码文件。
+
+### 维护者
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/maintainers-dark.svg">
+  <img src="site/assets/img/maintainers-light.svg" width="400" alt="维护者：Daniel Däschle（创建者、维护者）与 Joe Mild（维护者）">
+</picture>
+
+### 所有贡献者
+
+<a href="https://github.com/danieldaeschle/rusty-teams/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=danieldaeschle/rusty-teams" alt="Rusty Teams 贡献者">
+</a>
 
 ## 许可证
 
