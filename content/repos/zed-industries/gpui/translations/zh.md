@@ -8,13 +8,13 @@
 
 ## 什么是 GPUI？
 
-GPUI 是由 [Zed](https://zed.dev) 与 [Delta](https://delta.dev) 团队打造的 Rust GPU 加速 UI 框架。它原生支持 macOS、Windows、Linux，并可通过 WebAssembly 运行于浏览器中（另提供实验性 iOS 支持），基于 Apache-2.0 许可证免费开源。
+GPUI 是由 [Zed](https://zed.dev) 与 [Delta](https://delta.dev) 团队打造的 Rust GPU 加速 UI 框架。它原生支持 macOS、Windows、Linux 和 FreeBSD，并可通过 WebAssembly 在浏览器中运行。iOS 支持目前处于实验阶段。GPUI 基于 Apache-2.0 许可证免费开源。
 
 ## Pre-1.0 状态
 
 GPUI 目前仍处于 1.0 之前的阶段，正随着 Zed 与 Delta 持续快速演进，因此版本更新可能包含破坏性 API 变更。
 
-**Rust 版本：** GPUI 不承诺最低支持 Rust 版本（MSRV），始终跟踪最新稳定版（`rustup update stable`）。
+**Rust 版本：** GPUI 不承诺最低支持 Rust 版本（MSRV），始终跟踪最新稳定版（`rustup update stable`）。Web 端默认采用的[多线程 Web 构建](https://gpui.rs/docs/platforms/web/)需要 nightly 版本的 Rust。
 
 ## 设计目标
 
@@ -22,6 +22,20 @@ GPUI 目前仍处于 1.0 之前的阶段，正随着 Zed 与 Delta 持续快速�
 * **熟悉的布局与样式：** 采用 Flexbox 布局，间距、颜色、边框与悬停状态通过类似 Tailwind 类名风格的 Rust 链式方法调用来编写。
 * **声明式视图与显式状态：** 视图如同 React 一样根据状态构建元素树，但无需虚拟 DOM 或 Hooks：直接更新普通 Rust 结构体并调用 `cx.notify()`，GPUI 便会绘制下一帧。
 * **历经生产环境验证：** 在桌面端与 Web 端实时稳定地驱动着 [Zed](https://zed.dev) 与 [Delta](https://delta.dev)。
+
+## 启动一个桌面应用
+
+安装适用于你的操作系统的[系统依赖](https://gpui.rs/docs/installation/#system-dependencies)，然后运行：
+
+```sh
+cargo new my-app
+cd my-app
+cargo add gpui gpui_platform --features gpui_platform/font-kit,gpui_platform/wayland,gpui_platform/x11
+```
+
+`gpui` 提供 UI 类型。[`gpui_platform`](https://crates.io/crates/gpui_platform) 将这些类型连接到你的操作系统。这两个 crate 需要同步升级。
+
+要打开窗口，请用[快速入门示例](https://gpui.rs/docs/#write-main)替换 `src/main.rs`，然后运行 `cargo run`。
 
 ## 文档资源
 

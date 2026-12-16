@@ -3,7 +3,7 @@
   "owner": "zed-industries",
   "repo": "gpui",
   "default_branch": "main",
-  "stargazers_count": 6302,
+  "stargazers_count": 7174,
   "topics": [
     "cross-platform",
     "desktop",
@@ -21,8 +21,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "b54ace922d5e809edaf399a3d502019758db4be1",
-    "committed_at": "2026-12-11T22:08:51Z"
+    "sha": "d72fc45d8f4708e25af3b2dbec0a3a621b300cfe",
+    "committed_at": "2026-12-16T10:04:39Z"
   },
   "descriptions": {
     "de": "Ein GPU-beschleunigtes Open-Source-UI-Framework für Rust, das Immediate- und Retained-Modus kombiniert. 🚀",
@@ -37,8 +37,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "b54ace922d5e809edaf399a3d502019758db4be1",
-      "translated_at": "2026-12-13T15:21:51Z"
+      "source_sha": "d72fc45d8f4708e25af3b2dbec0a3a621b300cfe",
+      "translated_at": "2026-12-16T13:30:53Z"
     }
   }
 }
