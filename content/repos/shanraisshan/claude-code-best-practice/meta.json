@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "shanraisshan",
+  "repo": "claude-code-best-practice",
+  "default_branch": "main",
+  "stargazers_count": 70740,
+  "topics": [
+    "agentic-ai",
+    "agentic-coding",
+    "agentic-engineering",
+    "agentic-workflow",
+    "ai",
+    "ai-agents",
+    "anthropic",
+    "best-practices",
+    "boris",
+    "claude",
+    "claude-ai",
+    "claude-code",
+    "claude-code-agents",
+    "claude-code-best-practices",
+    "claude-code-commands",
+    "claude-code-skills",
+    "context-engineering",
+    "pakistan",
+    "pakistani-developer",
+    "vibe-coding"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "ea9e7d84a4461fcb9f1bfad9da6910ee3f1157a1",
+    "committed_at": "2026-12-16T04:42:47Z"
+  },
+  "descriptions": {
+    "de": "Von Vibe Coding zu Agentic Engineering – Übung macht Claude perfekt",
+    "en": "from vibe coding to agentic engineering - practice makes claude perfect",
+    "es": "Del vibe coding a la ingeniería agéntica: la práctica hace a Claude perfecto",
+    "fr": "Du vibe coding à l'ingénierie agentique : c'est en pratiquant que Claude devient parfait",
+    "ja": "vibe coding からエージェントエンジニアリングへ——実践が Claude を完璧にする",
+    "ko": "바이브 코딩에서 에이전틱 엔지니어링까지 - 실천이 Claude를 완벽하게 만든다",
+    "pt": "Do vibe coding à engenharia agêntica: a prática torna Claude perfeito",
+    "ru": "От вайб-кодинга к агентной инженерии — практика делает Claude совершенным",
+    "zh": "从 vibe coding 到智能体工程——实践让 Claude 臻于完美"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "ea9e7d84a4461fcb9f1bfad9da6910ee3f1157a1",
+      "translated_at": "2026-12-16T13:10:55Z"
+    }
+  }
+}
