@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "Malaikalolz",
+  "repo": "HISOL",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+    "committed_at": "2026-12-16T04:20:11Z"
+  },
+  "descriptions": {
+    "en": "A digitized traditional Sol application for managing community finances using Haitian sols.  ",
+    "de": "Eine digitalisierte traditionelle Sol-Anwendung zur Verwaltung von Gemeinschaftsfinanzen mit haitianischen Sols.",
+    "es": "Una aplicación Sol tradicional digitalizada para gestionar las finanzas comunitarias mediante los sols haitianos.",
+    "fr": "Une application Sol traditionnelle numérisée pour gérer les finances communautaires à l'aide des sols haïtiens.",
+    "ja": "ハイチのソルを用いて地域の資金を管理する、デジタル化された従来の Sol アプリケーション。",
+    "ko": "아이티 솔을 사용하여 지역 공동체 자금을 관리하는 디지털 방식의 전통적인 Sol 애플리케이션입니다.",
+    "pt": "Uma aplicação Sol tradicional digitalizada para gerir as finanças da comunidade usando sols haitianos.",
+    "ru": "Оцифрованное традиционное приложение Sol для управления финансами сообщества на основе гаитянских сол.",
+    "zh": "采用海地 Sol 互助储蓄模式管理社区资金的数字化传统 Sol 应用。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    },
+    "es": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    },
+    "fr": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    },
+    "ja": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    },
+    "ko": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    },
+    "pt": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    },
+    "ru": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    },
+    "zh": {
+      "source_sha": "fa8ae58e0a70127bdd9929832806bc4e845ae192",
+      "translated_at": "2026-12-16T13:21:13Z"
+    }
+  }
+}
