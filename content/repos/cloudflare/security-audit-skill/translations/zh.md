@@ -28,7 +28,7 @@ Agent 会选择合适的工作流、读取仓库，并向你说明计划执行�
 - 审计发现是基于代码阅读得出的高可信线索，而非实证：默认审计不执行代码。采取行动前请先人工确认。
 - 两次运行往往能发现不同缺陷。对于关键代码，可让 Agent 运行两次，它会自动将两次结果合并为一份报告。
 
-环境要求：支持子 Agent 的编程 Agent（OpenCode、Claude Code、Codex 或 Pi / oh-my-pi，见下方“安装”表格）、Node.js 18 或更高版本，以及 git。
+环境要求：支持子 Agent 的编程 Agent（OpenCode、Claude Code、Codex、GitHub Copilot 或 Pi / oh-my-pi，见下方“安装”表格）、Node.js 18 或更高版本，以及 git。
 
 如需安装，直接将本 README 交给你的 Agent，并让它安装该技能（参照 `面向 Agent` 中的 `安装` 部分）。
 
@@ -54,6 +54,7 @@ git clone https://github.com/cloudflare/security-audit-skill.git ~/src/security-
 | Claude Code | `~/.claude/skills/` |
 | Codex | `~/.codex/skills/` |
 | Antigravity (`agy`) | `~/.gemini/config/skills/` |
+| GitHub Copilot | `~/.copilot/skills/`（或按仓库使用 `.github/skills/`） |
 | Pi / oh-my-pi (`omp`) | `~/.omp/agent/skills/` |
 
 ```bash
@@ -75,6 +76,7 @@ ls "$SKILLS/security-audit/SKILL.md"   # check: the harness reads this file
 | Claude Code | 2.1.318 | 已完成，19 分钟 | 已完成，18 分钟 | 无 |
 | Codex | 0.166.0 | 已完成，26 分钟 | 尚未测试 | 驱动端需加 `--sandbox danger-full-access`，且仅限在容器或虚拟机内使用；详见 `DELEGATION.md`。在本容器套件中，Codex 审查员无法启动自身的沙箱（Docker 阻止了 user namespace），因此 Codex 框架目前无法在此容器环境中运行，请在容器内改用 OpenCode 或 Claude Code。 |
 | Antigravity (`agy`) | - | 维护者尚未测试 | 维护者尚未测试 | 使用 `run-agents.cjs --harness agy`；请先运行其自检并查看返回结果（详见 `DELEGATION.md`） |
+| GitHub Copilot | - | 维护者尚未测试 | 维护者尚未测试 | 使用 `run-agents.cjs --harness copilot`；请先运行其自检并查看返回结果（详见 `DELEGATION.md`） |
 | Pi / oh-my-pi (`omp`) | 18.16.0 | 已完成，37 分钟 | 尚未测试 | 该次测试通过 `run-agents.cjs --harness opencode` 启动审查 Agent；实际请改用 `DELEGATION.md` 中的原生 OMP 审查方式 |
 
 所有已完成的测试均发现了相同的核心缺陷。运行时间与具体发现会在不同次运行间有所波动。

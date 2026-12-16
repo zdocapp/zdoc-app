@@ -3,15 +3,15 @@
   "owner": "cloudflare",
   "repo": "security-audit-skill",
   "default_branch": "main",
-  "stargazers_count": 87683,
+  "stargazers_count": 88187,
   "topics": [],
   "featured": false,
   "has_zdoc_link": false,
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "978a143b88e4003bd9efdb5e1d196bec8285da8a",
-    "committed_at": "2026-12-14T22:09:22Z"
+    "sha": "cc653425967f0edfb993ce48587fd8b9eea7c0d4",
+    "committed_at": "2026-12-16T10:35:54Z"
   },
   "descriptions": {
     "de": "Ein Coding-Agent-Skill für mehrphasige Sicherheitsaudits mit unabhängig verifizierten, maschinenlesbaren Ergebnissen",
@@ -26,8 +26,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "978a143b88e4003bd9efdb5e1d196bec8285da8a",
-      "translated_at": "2026-12-15T02:14:24Z"
+      "source_sha": "cc653425967f0edfb993ce48587fd8b9eea7c0d4",
+      "translated_at": "2026-12-16T13:27:47Z"
     }
   }
 }
