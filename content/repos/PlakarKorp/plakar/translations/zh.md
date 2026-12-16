@@ -27,6 +27,8 @@
 
 Plakar 是一款基于 [Kloset](https://www.plakar.io/posts/2025-04-29/kloset-the-immutable-data-store) 和 [ptar](https://www.plakar.io/posts/2025-06-27/it-doesnt-make-sense-to-wrap-modern-data-in-a-1979-format-introducing-.ptar/) 构建的开源备份解决方案。它可以为你创建数据快照，将其保存在加密且去重的存储库中，并支持后续随时检查、验证和恢复。
 
+Plakar 自 2021 年 3 月起公开开发。版本列表见[发布页面](https://github.com/PlakarKorp/plakar/releases)，变更说明见 [CHANGELOG.md](./CHANGELOG.md)。
+
 Plakar 将备份存储在 [Kloset](https://www.plakar.io/posts/2025-04-29/kloset-the-immutable-data-store) 中——这是一个开源、不可变的数据存储，能够支持实现高级数据保护方案。
 
 通过[集成（integrations）](https://www.plakar.io/integrations)，Plakar 除了常规文件外，还可以备份和恢复数据库、Kubernetes 工作负载、对象存储及其他数据源。
@@ -64,6 +66,19 @@ plakar at /var/backups ui
 ```
 
 同时还提供预编译二进制文件和 Debian/Ubuntu apt 仓库：详见[安装指南](https://www.plakar.io/docs/community/v1.1.0/quickstart/installation/)。完整操作步骤请参阅[快速开始指南](https://www.plakar.io/docs/community/v1.1.0/quickstart/first-backup)。
+
+## 备份到 S3
+
+存储库可以直接存放在任意 S3 兼容的存储桶中：
+
+```sh
+plakar pkg add s3
+plakar store add mybucket location=s3://<endpoint>/<bucket> access_key=<key-id> secret_access_key=<secret>
+plakar at @mybucket create
+plakar at @mybucket backup /etc
+```
+
+预编译包需要执行 `plakar login`。如果没有账号，可以通过 `plakar pkg build s3` 从源码构建该开源集成。详见 [S3 集成页面](https://www.plakar.io/docs/community/v1.1.0/integrations/s3/)。
 
 ## 安装
 
@@ -107,6 +122,8 @@ plakar pkg add <integration>
 plakar at /var/backups sync to @s3
 ```
 
+**保留策略。** `plakar at @mybucket prune -days 7 -per-day 1 -months 12 -per-month 1` 会为最近一周每天保留一个快照，并为最近一年每月保留一个快照。在加上 `-apply` 之前，该命令只会打印待删除项而不会真正删除。随后，`plakar maintenance` 会在 7 天延迟后释放对应空间。
+
 **定时备份。** Plakar 不以守护进程方式运行。如需按计划定时备份，可通过 systemd timer 或 cron 运行 `plakar backup`。详见[配置定时备份](https://www.plakar.io/docs/community/v1.1.0/guides/setup-scheduler-daily-backups/)。
 
 ```sh
@@ -120,6 +137,8 @@ plakar at /var/backups sync to @s3
 ## 文档
 
 https://www.plakar.io/docs/community
+
+文档按次版本号进行版本管理：`v1.1.0` 下的页面涵盖所有 1.1.x 版本（包括最新版本）。
 
 - [快速开始](https://www.plakar.io/docs/community/v1.1.0/quickstart/first-backup)
 - [命令参考](https://www.plakar.io/docs/community/v1.1.0/references/commands)

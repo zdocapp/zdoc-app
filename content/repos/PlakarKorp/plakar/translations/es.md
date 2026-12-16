@@ -27,6 +27,8 @@ Haz copias de seguridad de cualquier cosa, almacénalas en cualquier lugar y res
 
 Plakar es una solución de copias de seguridad de código abierto impulsada por [Kloset](https://www.plakar.io/posts/2025-04-29/kloset-the-immutable-data-store) y [ptar](https://www.plakar.io/posts/2025-06-27/it-doesnt-make-sense-to-wrap-modern-data-in-a-1979-format-introducing-.ptar/). Crea instantáneas de tus datos, las almacena en un repositorio cifrado y deduplicado, y te permite inspeccionarlas, verificarlas y restaurarlas más adelante.
 
+Plakar se desarrolla en abierto desde marzo de 2021. Las versiones publicadas figuran en la [página de lanzamientos](https://github.com/PlakarKorp/plakar/releases), con notas en [CHANGELOG.md](./CHANGELOG.md).
+
 Plakar guarda las copias de seguridad en un [Kloset](https://www.plakar.io/posts/2025-04-29/kloset-the-immutable-data-store), un almacén de datos inmutable de código abierto que permite implementar escenarios avanzados de protección de datos.
 
 Mediante [integraciones](https://www.plakar.io/integrations), Plakar puede respaldar y restaurar bases de datos, cargas de trabajo de Kubernetes, almacenes de objetos y otras fuentes junto con archivos convencionales.
@@ -64,6 +66,19 @@ plakar at /var/backups ui
 ```
 
 También hay binarios precompilados y un repositorio apt de Debian/Ubuntu disponibles: consulta [Instalación](https://www.plakar.io/docs/community/v1.1.0/quickstart/installation/). Para una guía completa paso a paso, consulta la [guía de inicio rápido](https://www.plakar.io/docs/community/v1.1.0/quickstart/first-backup).
+
+## Copia de seguridad en S3
+
+Un almacén puede residir directamente en cualquier bucket compatible con S3:
+
+```sh
+plakar pkg add s3
+plakar store add mybucket location=s3://<endpoint>/<bucket> access_key=<key-id> secret_access_key=<secret>
+plakar at @mybucket create
+plakar at @mybucket backup /etc
+```
+
+Los paquetes precompilados requieren `plakar login`. Sin cuenta, `plakar pkg build s3` compila la integración de código abierto desde las fuentes. Consulta la [página de integración de S3](https://www.plakar.io/docs/community/v1.1.0/integrations/s3/).
 
 ## Instalación
 
@@ -107,6 +122,8 @@ plakar pkg add <integration>
 plakar at /var/backups sync to @s3
 ```
 
+**Retención.** `plakar at @mybucket prune -days 7 -per-day 1 -months 12 -per-month 1` conserva una instantánea al día durante una semana y una al mes durante un año. Solo muestra lo que eliminaría hasta que añadas `-apply`. Después, `plakar maintenance` libera el espacio tras un periodo de espera de 7 días.
+
 **Copias de seguridad programadas.** Plakar no se ejecuta como un demonio. Para respaldar según un horario, ejecuta `plakar backup` desde un temporizador de systemd o cron. Consulta [Programar copias de seguridad](https://www.plakar.io/docs/community/v1.1.0/guides/setup-scheduler-daily-backups/).
 
 ```sh
@@ -120,6 +137,8 @@ Consulta la [documentación](https://www.plakar.io/docs/community) para ver la l
 ## Documentación
 
 https://www.plakar.io/docs/community
+
+La documentación se versiona por lanzamiento menor: las páginas bajo `v1.1.0` cubren cada versión 1.1.x, incluida la más reciente.
 
 - [Inicio rápido](https://www.plakar.io/docs/community/v1.1.0/quickstart/first-backup)
 - [Referencia de comandos](https://www.plakar.io/docs/community/v1.1.0/references/commands)

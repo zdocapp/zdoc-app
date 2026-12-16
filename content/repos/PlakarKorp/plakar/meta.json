@@ -3,7 +3,7 @@
   "owner": "PlakarKorp",
   "repo": "plakar",
   "default_branch": "main",
-  "stargazers_count": 2193,
+  "stargazers_count": 2504,
   "topics": [
     "backups",
     "deduplication",
@@ -14,8 +14,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-    "committed_at": "2026-10-30T12:59:18Z"
+    "sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+    "committed_at": "2026-12-15T13:44:37Z"
   },
   "descriptions": {
     "de": "plakar ist eine Backup-Lösung auf Basis von Kloset und ptar",
@@ -24,42 +24,42 @@
     "fr": "plakar est une solution de sauvegarde propulsée par Kloset et ptar",
     "ja": "plakar は Kloset と ptar を基盤としたバックアップソリューションです",
     "ko": "plakar는 Kloset과 ptar로 구동되는 백업 솔루션입니다",
-    "pt": "plakar é uma solução de backup alimentada por Kloset e ptar",
+    "pt": "plakar é uma solução de backup baseada em Kloset e ptar",
     "ru": "plakar — это решение для резервного копирования на базе Kloset и ptar",
     "zh": "plakar 是一款基于 Kloset 与 ptar 构建的备份解决方案"
   },
   "translations": {
     "de": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     },
     "es": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     },
     "fr": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     },
     "ja": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     },
     "ko": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     },
     "pt": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     },
     "ru": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     },
     "zh": {
-      "source_sha": "f80e06fa78cd452d773bf3ecf2f08d1e26731e13",
-      "translated_at": "2026-11-30T07:06:00Z"
+      "source_sha": "d9ccdb644c39259a889a09ae25707960bd8fbd47",
+      "translated_at": "2026-12-16T02:52:09Z"
     }
   }
 }

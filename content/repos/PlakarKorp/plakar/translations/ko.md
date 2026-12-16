@@ -27,6 +27,8 @@
 
 Plakar는 [Kloset](https://www.plakar.io/posts/2025-04-29/kloset-the-immutable-data-store)과 [ptar](https://www.plakar.io/posts/2025-06-27/it-doesnt-make-sense-to-wrap-modern-data-in-a-1979-format-introducing-.ptar/)로 구동되는 오픈 소스 백업 솔루션입니다. 데이터의 스냅샷을 생성하여 암호화되고 중복이 제거된 저장소에 보관하며, 나중에 이를 검사, 검증 및 복원할 수 있습니다.
 
+Plakar는 2021년 3월부터 공개적으로 개발되어 왔습니다. 릴리스 목록은 [릴리스 페이지](https://github.com/PlakarKorp/plakar/releases)에서 확인할 수 있으며, 변경 노트는 [CHANGELOG.md](./CHANGELOG.md)에 정리되어 있습니다.
+
 Plakar는 고급 데이터 보호 시나리오를 구현할 수 있게 해주는 오픈 소스 불변 데이터 저장소인 [Kloset](https://www.plakar.io/posts/2025-04-29/kloset-the-immutable-data-store)에 백업을 저장합니다.
 
 [통합(integrations)](https://www.plakar.io/integrations)을 통해 Plakar는 일반 파일과 함께 데이터베이스, Kubernetes 워크로드, 오브젝트 스토리지 및 기타 소스도 백업하고 복원할 수 있습니다.
@@ -64,6 +66,19 @@ plakar at /var/backups ui
 ```
 
 사전 빌드된 바이너리와 Debian/Ubuntu apt 저장소도 제공됩니다: [설치](https://www.plakar.io/docs/community/v1.1.0/quickstart/installation/)를 참조하세요. 전체 단계별 안내는 [빠른 시작 가이드](https://www.plakar.io/docs/community/v1.1.0/quickstart/first-backup)를 참조하세요.
+
+## S3에 백업하기
+
+저장소는 모든 S3 호환 버킷에 직접 둘 수 있습니다:
+
+```sh
+plakar pkg add s3
+plakar store add mybucket location=s3://<endpoint>/<bucket> access_key=<key-id> secret_access_key=<secret>
+plakar at @mybucket create
+plakar at @mybucket backup /etc
+```
+
+사전 빌드된 패키지를 사용하려면 `plakar login`이 필요합니다. 계정이 없는 경우 `plakar pkg build s3`로 오픈 소스 통합을 소스에서 직접 빌드할 수 있습니다. [S3 통합 페이지](https://www.plakar.io/docs/community/v1.1.0/integrations/s3/)를 참조하세요.
 
 ## 설치
 
@@ -107,6 +122,8 @@ plakar pkg add <integration>
 plakar at /var/backups sync to @s3
 ```
 
+**보존 정책.** `plakar at @mybucket prune -days 7 -per-day 1 -months 12 -per-month 1`은 일주일 동안 하루에 스냅샷 1개, 1년 동안 한 달에 스냅샷 1개를 유지합니다. `-apply`를 추가하기 전까지는 삭제 대상만 출력합니다. 이후 `plakar maintenance`가 7일의 유예 기간을 거쳐 공간을 회수합니다.
+
 **예약 백업.** Plakar는 데몬으로 실행되지 않습니다. 일정에 따라 백업하려면 systemd 타이머나 cron에서 `plakar backup`을 실행하세요. [백업 예약](https://www.plakar.io/docs/community/v1.1.0/guides/setup-scheduler-daily-backups/)을 참조하세요.
 
 ```sh
@@ -120,6 +137,8 @@ plakar at /var/backups sync to @s3
 ## 문서
 
 https://www.plakar.io/docs/community
+
+문서는 마이너 릴리스 단위로 버전이 관리됩니다. `v1.1.0` 하위 페이지는 최신 버전을 포함한 모든 1.1.x 릴리스를 다룹니다.
 
 - [빠른 시작](https://www.plakar.io/docs/community/v1.1.0/quickstart/first-backup)
 - [명령 참조](https://www.plakar.io/docs/community/v1.1.0/references/commands)
