@@ -26,7 +26,7 @@
 
 ```bash
 pip install "praisonai[dashboard]"
-praisonai-bot claw --config examples/yaml/team-chat.yaml
+praisonai-bot dashboard --config examples/yaml/team-chat.yaml
 ```
 
 随后即可在 Telegram 群组中运行同一支团队，每个 Agent 作为独立机器人发言，并支持本地时间 07:00 定时运行：`praisonai-bot gateway start --config examples/yaml/team-chat.yaml`。配置步骤位于 [`team-chat.yaml`](examples/yaml/team-chat.yaml) 顶部。
@@ -797,7 +797,7 @@ agent.chat("Hello!")  # Auto-persists messages, runs, traces
 
 ```bash
 pip install "praisonai[dashboard]"   # or: "praisonai[claw]" (the same extra)
-praisonai dashboard                 # or: praisonai claw (the same app)
+praisonai dashboard
 ```
 
 #### 必需环境变量
