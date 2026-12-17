@@ -178,6 +178,17 @@ Explora el código, reporta un problema o ayuda a mejorar AutoGPT.
   <img src="https://contrib.rocks/image?repo=Significant-Gravitas/AutoGPT&amp;max=1000&amp;columns=10" alt="Colaboradores de AutoGPT" />
 </a>
 
+## Agradecimientos
+
+<a href="https://coderabbit.link/autogpt">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/content/imgs/readme/coderabbit-white-typemark.svg" />
+    <img src="docs/content/imgs/readme/coderabbit-orange-typemark.svg" alt="CodeRabbit" width="240" />
+  </picture>
+</a>
+
+Gracias a [CodeRabbit](https://coderabbit.link/autogpt) por revisar nuestros pull requests.
+
 <p align="center">
   <a href="https://platform.agpt.co/signup?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autogpt_readme&amp;utm_content=footer_get_started"><strong>Regístrate para una prueba →</strong></a>
 </p>

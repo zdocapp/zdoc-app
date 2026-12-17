@@ -3,7 +3,7 @@
   "owner": "Significant-Gravitas",
   "repo": "AutoGPT",
   "default_branch": "master",
-  "stargazers_count": 188398,
+  "stargazers_count": 188553,
   "topics": [
     "agentic-ai",
     "agentic-workflow",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-    "committed_at": "2026-12-07T14:45:41Z"
+    "sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+    "committed_at": "2026-12-15T05:23:10Z"
   },
   "descriptions": {
     "de": "AutoGPT bietet dir ein Team aus KI-Experten für Recherche, Content, Vertrieb und Betrieb. Nutze die verwaltete Plattform oder hoste sie selbst mit eigener Infrastruktur und eigenem Modellzugang.",
@@ -47,36 +47,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     },
     "es": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     },
     "fr": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     },
     "ja": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     },
     "ko": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     },
     "pt": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     },
     "ru": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     },
     "zh": {
-      "source_sha": "7641cd0fdf39f29a5c4f68d68858a2242827868f",
-      "translated_at": "2026-12-10T01:06:12Z"
+      "source_sha": "e1d86260740e00c5ef5fac96aa54cf39ddd62ca9",
+      "translated_at": "2026-12-17T06:02:33Z"
     }
   }
 }

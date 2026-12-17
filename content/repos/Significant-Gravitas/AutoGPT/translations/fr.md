@@ -178,6 +178,17 @@ Vous cherchez l'AutoGPT autonome d'origine ? Explorez [Classic](classic/README.m
   <img src="https://contrib.rocks/image?repo=Significant-Gravitas/AutoGPT&amp;max=1000&amp;columns=10" alt="Contributeurs AutoGPT" />
 </a>
 
+## Remerciements
+
+<a href="https://coderabbit.link/autogpt">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/content/imgs/readme/coderabbit-white-typemark.svg" />
+    <img src="docs/content/imgs/readme/coderabbit-orange-typemark.svg" alt="CodeRabbit" width="240" />
+  </picture>
+</a>
+
+Merci à [CodeRabbit](https://coderabbit.link/autogpt) de relire nos pull requests.
+
 <p align="center">
   <a href="https://platform.agpt.co/signup?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=autogpt_readme&amp;utm_content=footer_get_started"><strong>S'inscrire à l'essai →</strong></a>
 </p>
