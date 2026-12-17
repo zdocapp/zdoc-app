@@ -19,7 +19,13 @@
   <a href="https://playhorizon.dev/docs/install"><b>安装指南</b></a> ·
   <a href="https://playhorizon.dev/docs/"><b>文档</b></a> ·
   <a href="https://playhorizon.dev/mods"><b>模组</b></a> ·
+  <a href="#official-smp"><b>SMP</b></a> ·
   <a href="https://discord.gg/playhorizon"><b>Discord</b></a>
+</p>
+
+<p align="center">
+  <b>官方 SMP：</b> <code>play.playhorizon.dev</code><br>
+  <sub>运行在 Horizon 的 Rust 服务端上。使用 Horizon 或任意 Minecraft: Java Edition 26.3 客户端即可加入。</sub>
 </p>
 
 <p align="center">
@@ -32,6 +38,13 @@
 
 <p align="center">
   <sub>*在配备 Ryzen 7 9800X3D 与 RTX 5080 的配置上，与安装了 Sodium、Lithium、FerriteCore 和 ImmediatelyFast 的 Java 版进行对比。更多机型数据请查看<a href="https://playhorizon.dev/benchmarks">基准测试页面</a>。</sub>
+</p>
+
+<h2 align="center">官方 SMP</h2>
+
+<p align="center">
+  我们的社区生存服务器位于 <code>play.playhorizon.dev</code>，运行在 Horizon 自研的 Rust 服务端上。<br>
+  欢迎所有人使用 Horizon 或任意 Minecraft: Java Edition 26.3 客户端加入，无需模组。来 <a href="https://discord.gg/playhorizon">Discord</a> 打个招呼吧。
 </p>
 
 <h2 align="center">你将获得</h2>
