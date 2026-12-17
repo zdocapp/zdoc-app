@@ -25,6 +25,15 @@
 
 从 [Releases](https://github.com/danieldaeschle/rusty-teams/releases) 下载对应平台的构建版本，并使用你的工作账号登录即可。
 
+在 macOS 上也可以通过 Homebrew 安装，之后 `brew upgrade` 即可获取新版本：
+
+```sh
+brew tap danieldaeschle/rusty-teams https://github.com/danieldaeschle/rusty-teams
+brew install --cask danieldaeschle/rusty-teams/rusty-teams
+```
+
+macOS 应用尚未完成公证（[#876](https://github.com/danieldaeschle/rusty-teams/issues/876)），因此首次启动时会被 macOS 拦截。请在系统设置 > 隐私与安全性中点击“仍要打开（Open Anyway）”予以放行。
+
 - 兼容企业租户：只需使用你的工作账号登录，无需额外注册，直接复用你账号已可访问的 Teams 网页版服务。
 - 启动时先从本地缓存加载，随后通过 Teams 实时 WebSocket 保持同步。
 - 绝不接触你的密码。Microsoft 会话保留在登录浏览器配置档中；Google Calendar 刷新令牌则存储在操作系统密钥环（keyring）内。
@@ -113,6 +122,7 @@
 - 浏览器以独立配置档在无头模式下运行，仅在 Teams 要求登录时才弹出窗口。
 - `--endpoint` 可连接至你自行启动的 Chrome 实例。
 - 在 macOS 上，如果启动 Rusty Teams 后点击 Dock 中的 Chrome 没有打开窗口，请退出这两个应用，然后运行 `open --env TEAMS_CHROME_FIRST=1 -a "Rusty Teams"`。本次启动时，若 Chrome 处于关闭状态，Rusty Teams 会在自身的无头 Chrome 之前先以隐藏方式启动 Google Chrome，这样可恢复个人标签页；两个配置档保持相互独立。
+- 在 macOS 上，点击 Dock 中的 Firefox 图标可能只会激活无头 Teams 会话而不打开窗口。运行 `open -n -a Firefox` 可打开你日常使用的 Firefox 窗口，或在 Settings > General 中选择其他 Teams 会话浏览器。
 
 </details>
 
@@ -162,7 +172,7 @@ Rusty Teams 通过隐藏的 Teams 网页完成登录，并借用该页面的令�
 ┌─ Hidden browser page on teams.cloud.microsoft, own profile ──────┐
 │                                                                  │
 │  Windows        embedded WebView2 (crate webview)                │
-│  Linux, macOS   your browser, headless (crate browser)           │
+│  Linux, macOS   your browser, headless, over a pipe (browser)    │
 │                                                                  │
 └─────────────────────────────────┬────────────────────────────────┘
                                   │
@@ -243,14 +253,17 @@ sudo apt install clang mold sccache pkg-config libclang-dev libglib2.0-dev libfo
   libwayland-dev libpipewire-0.3-dev
 ```
 
+构建 macOS `.app` 需要 Xcode Command Line Tools 和 [rustup](https://rustup.rs/)。构建脚本会通过 `rustup` 为所选 Mac 架构添加对应的 Rust 目标。
+
 | 任务 | 命令 |
 |---|---|
 | 运行测试 | `cargo test` |
 | 在 WSL 或 Linux 下构建 Windows `.exe` | `scripts/build-windows.sh crates/app teams` |
-| 构建 Apple Silicon macOS `.app`（仅需 Xcode CLT） | `scripts/build-macos.sh crates/app teams` |
-| 构建 Intel Mac macOS `.app`（仅需 Xcode CLT） | `MACOS_TARGET=x86_64-apple-darwin scripts/build-macos.sh crates/app teams` |
+| 构建 Apple Silicon macOS `.app` | `scripts/build-macos.sh crates/app teams` |
+| 构建 Intel Mac macOS `.app` | `MACOS_TARGET=x86_64-apple-darwin scripts/build-macos.sh crates/app teams` |
 | 在 `dist/release` 生成 Linux 安装包（deb 和 rpm 需安装 [nfpm](https://nfpm.goreleaser.com)） | `packaging/linux/package.sh` |
 | 连接处于调试端口的 Chrome | `cargo run -p app -- --endpoint http://127.0.0.1:9222` |
+| 以调试端口启动登录 Chrome，供 `scripts/*.mjs` 使用（此后本机上的任何程序都可操控该会话） | `TEAMS_DEBUG_PORT=1 cargo run -p app` |
 
 </details>
 
