@@ -195,7 +195,7 @@ sequenceDiagram
   - 完成后点击 **Stop**。所有数据均保留在你的本地流量存储中。
 
   </details>
-- **可选的实时共享浏览器与人工接管**（Function → Browser）：默认关闭（每次智能体运行都会启动各自私有的无头浏览器）。可通过 `-shared-browser` 或 `ARTEX_SHARED_BROWSER=true` 开启，以便实时查看浏览器并在遇到 CAPTCHA、邮箱/短信验证码、2FA 或登录流程时人工介入。系统不会启用任何反检测伪装标志（如 `AutomationControlled` 或重写 `HeadlessChrome` User-Agent）：当出现人工验证挑战时，操作类工具会被拒绝，智能体通过 `ask_operator` 移交控制权；点击 **Take over** 并在画面中完成验证，再点击 **Hand back**，智能体即可在同一标签页中继续执行（空闲的接管锁或 `ask_operator` 挂起会在 `-shared-browser-lock-timeout` / `ARTEX_SHARED_BROWSER_LOCK_TIMEOUT` 到期后自动释放，默认 `15m`）。浏览器配置按任务或对话会话隔离在 `<data>/browser-profiles/<scope>` 下；在 Unix 上，CDP 通过 `--remote-debugging-pipe` 隔离在按次运行签发令牌鉴权的服务端代理之后，防止智能体 `Bash` 直接操控 Chromium；流量捕获仅信任 ARTEX 录制 CA 的 SPKI 指纹固定，而非直接禁用证书校验。残余风险：由于 Playwright MCP 与智能体 `Bash` 运行在同一执行器 UID 下，运行期间同 UID 的智能体进程可以读取 Playwright MCP `--cdp-endpoint` 参数中的单次令牌；但运行一结束令牌即刻吊销，Chromium 在 Unix 上不绑定任何 TCP 端口，且服务端 CDP 代理会在每个 HTTP 请求和 WebSocket 消息上强制校验操作员挂起状态与有效租约，因此无法绕过人工接管。已知限制：在 Linux 上，共享浏览器与 Playwright MCP、`playwright-cli` 一样，需以 `--no-sandbox` 运行 Chromium。镜像中不含 setuid 沙箱辅助程序（setuid 位已被剥离且面板以 `no-new-privileges` 运行），Docker 默认的 seccomp 配置也未向执行器提供 user namespace。因此渲染器漏洞仅由容器与执行器 UID 隔离，而该 UID 可读取所有任务的记录与工作区：请仅打开你愿意暴露在此边界内的页面，并保持镜像随 Chromium 安全更新及时升级。
+- **可选的实时共享浏览器与人工接管**（Function → Browser）：默认关闭（每次智能体运行都会启动各自私有的无头浏览器）。可通过 `-shared-browser` 或 `ARTEX_SHARED_BROWSER=true` 开启，以便实时查看浏览器并在遇到 CAPTCHA、邮箱/短信验证码、2FA 或登录流程时人工介入。系统不会启用任何反检测伪装标志（如 `AutomationControlled` 或重写 `HeadlessChrome` User-Agent）：当出现人工验证挑战时，操作类工具会被拒绝，智能体通过 `ask_operator` 移交控制权；点击 **Take over** 并在画面中完成验证，再点击 **Hand back**，智能体即可在同一标签页中继续执行（空闲的接管锁或 `ask_operator` 挂起会在 `-shared-browser-lock-timeout` / `ARTEX_SHARED_BROWSER_LOCK_TIMEOUT` 到期后自动释放，默认 `15m`）。共享浏览器默认以无头模式运行。若需要操作员完成必须使用真实浏览器窗口的交互式登录（MFA、SSO、WebAuthn、反自动化组件），请以 `-shared-browser-headed` 或 `ARTEX_BROWSER_HEADED=true` 启动 ARTEX，并在服务器宿主机上提供 `DISPLAY`（挂载 X socket，或使用 Xvfb + VNC/noVNC sidecar）。有头模式下若 `DISPLAY` 为空，会在启动时直接失败，而不会回退到无头模式。原生窗口不在 ARTEX 的接管保持范围内：在该窗口中的输入不会续期接管保持，Hand back 也不会关闭该窗口。若要求智能体在原生窗口交互期间保持暂停，请使用网页端的 Take over 控制。浏览器配置按任务或对话会话隔离在 `<data>/browser-profiles/<scope>` 下；在 Unix 上，CDP 通过 `--remote-debugging-pipe` 隔离在按次运行签发令牌鉴权的服务端代理之后，防止智能体 `Bash` 直接操控 Chromium；流量捕获仅信任 ARTEX 录制 CA 的 SPKI 指纹固定，而非直接禁用证书校验。残余风险：由于 Playwright MCP 与智能体 `Bash` 运行在同一执行器 UID 下，运行期间同 UID 的智能体进程可以读取 Playwright MCP `--cdp-endpoint` 参数中的单次令牌；但运行一结束令牌即刻吊销，Chromium 在 Unix 上不绑定任何 TCP 端口，且服务端 CDP 代理会在每个 HTTP 请求和 WebSocket 消息上强制校验操作员挂起状态与有效租约，因此无法绕过人工接管。已知限制：在 Linux 上，共享浏览器与 Playwright MCP、`playwright-cli` 一样，需以 `--no-sandbox` 运行 Chromium。镜像中不含 setuid 沙箱辅助程序（setuid 位已被剥离且面板以 `no-new-privileges` 运行），Docker 默认的 seccomp 配置也未向执行器提供 user namespace。因此渲染器漏洞仅由容器与执行器 UID 隔离，而该 UID 可读取所有任务的记录与工作区：请仅打开你愿意暴露在此边界内的页面，并保持镜像随 Chromium 安全更新及时升级。
 - **可验证发现**：每条发现均带有 POE 等级、验证状态和备注；仅当存在绑定的证明/响应以及逐字证据引用支撑时，发现才会标记为 `verified`。在执行引用比对前会对 gzip/deflate 正文进行解码。发现列表支持批量更新状态，报告与导出结果会在状态旁一并展示每条发现的证明强度。
 - **流量重放**：打开任意捕获的交互记录，即可在流量详情页重放已录制的请求（包括方法、URL、请求头与已存储正文）；当仅加载了正文预览时，重放功能保持禁用。
 - **漏洞复测闭环**：专用的 `retester` 智能体可根据可选的修复版本或条件重新验证发现，记录 `Still reproducible / Fixed / Cannot confirm`，并可自动将发现流转为 `Fixed`。原始证据与报告均完整保留。
@@ -306,7 +306,7 @@ docker run -d --name artex \
 
 #### 使用预构建镜像的 Compose 服务栈
 
-`docker-compose.ghcr.yml` 直接基于已发行镜像运行相同的 ARTEX + PostgreSQL 服务栈，无需本地构建。除非通过 `ARTEX_IMAGE_TAG` 覆盖，否则默认固定使用 `0.7.1`。只需下载一次该文件和 `.env.example`：
+`docker-compose.ghcr.yml` 直接基于已发行镜像运行相同的 ARTEX + PostgreSQL 服务栈，无需本地构建。除非通过 `ARTEX_IMAGE_TAG` 覆盖，否则默认固定使用 `0.7.1`。初次安装时下载该文件和 `.env.example`：
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/BaaRai/ARTEX/main/docker-compose.ghcr.yml
@@ -319,7 +319,7 @@ docker compose -f docker-compose.ghcr.yml up -d
 # → http://localhost:8787  (docker compose -f docker-compose.ghcr.yml logs artex | grep "Setup token")
 ```
 
-无需 git 检出即可更新服务栈：
+在升级镜像之前，请先将目标发行版 `docker-compose.ghcr.yml` 中的变更合并到你的本地副本，并保留你的 `.env` 与本地覆盖配置。对于 Landlock，`artex-runner` 的环境需要包含 `ARTEX_LANDLOCK: ${ARTEX_LANDLOCK:-enforce}`。仅拉取镜像不会改动旧的 Compose 文件。runner 的启动日志会显示当前配置的模式；当 worker 报告 Landlock 强制执行降级时，[交互式结果](docs/LANDLOCK.md#interactive-sessions)中会包含 `landlock_warning`。如果要求 worker 在没有 Landlock 时必须拒绝运行，请设置 `ARTEX_LANDLOCK=required`。
 
 ```bash
 docker compose -f docker-compose.ghcr.yml --profile build-only pull
