@@ -3,7 +3,7 @@
   "owner": "BitterSecurity",
   "repo": "Decepticon",
   "default_branch": "main",
-  "stargazers_count": 18250,
+  "stargazers_count": 18697,
   "topics": [
     "agent",
     "ai",
@@ -23,8 +23,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "c6275d1e43e48b3c070f088d97068359d48c4407",
-    "committed_at": "2026-12-16T18:03:04Z"
+    "sha": "fa761304a487925194569da13a42347f9c4a4e15",
+    "committed_at": "2026-12-17T09:37:39Z"
   },
   "descriptions": {
     "de": "Autonomer Hacking-Agent für das Red Team",
@@ -39,8 +39,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "c6275d1e43e48b3c070f088d97068359d48c4407",
-      "translated_at": "2026-12-17T06:12:02Z"
+      "source_sha": "fa761304a487925194569da13a42347f9c4a4e15",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     }
   }
 }

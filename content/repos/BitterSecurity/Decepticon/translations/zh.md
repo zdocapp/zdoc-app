@@ -17,7 +17,7 @@
 
 <h1 align="center">Decepticon — 自主红队 Agent</h1>
 
-> **项目状态：** 我们正在将整个 Decepticon 移植到 Rust，同时也在构建适用于 Windows、Linux 和 macOS 的桌面端应用。
+> **可安装内容：** [最新最终开源版本](https://github.com/BitterSecurity/Decepticon/releases/latest)提供终端 CLI 及其 Docker Compose 技术栈。Rust 运行时为可选的源码预览版。全新的原生桌面端应用以及即将推出的自托管 Web 工作台暂不包含在当前开源安装包中。
 
 <p align="center"><i>“又一个 AI 黑客工具？让我们猜猜——它就是跑一遍 nmap 然后写份报告吧。”</i></p>
 
@@ -295,6 +295,8 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 ---
 
 ## 参与贡献
+
+首次提交 PR？在投入时间之前，请先用自己的话[申请背书（vouch）](https://github.com/BitterSecurity/Decepticon/discussions/new?category=vouch-request)。在提交 PR（包括草稿 PR）之前，请先[等待批准](CONTRIBUTING.md#first-time-contributors)。
 
 ```bash
 git clone https://github.com/BitterSecurity/Decepticon.git
