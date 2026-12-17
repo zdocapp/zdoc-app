@@ -285,6 +285,7 @@ security audit of the changes since the last audit, baseline ~/audits/my-project
 | `DELEGATION.md`, `delegate/run-agents.cjs` | 框架不支持原生子 Agent 时的启动方案：需告知用户的内容、各 Agent 限制及单框架参考脚本（启动前会先询问用户） |
 | `unit-review/plan-units.test.cjs`, `unit-review/merge-units.test.cjs` | 规划器与合并器的单元测试 |
 | `unit-review/examples/` | 在默认分支运行审计并保留基线的 GitLab CI 任务与 GitHub Actions 工作流 |
+| `examples/sparse-checkout/` | 稀疏检出（sparse-checkout）测试夹具及其预期覆盖率台账；供 `advise.cjs` 与 `plan-units.cjs` 的测试使用 |
 | `DIFF-REVIEW.md` | Diff 审查模式：步骤、门禁策略、已知发现处理、审查员配置、流水线安全与限制 |
 | `THREAT-MODEL.md` | 受审仓库中威胁模型文件的格式规范、规则与初版编写方法 |
 | `diff-review/instructions.md` | Diff 审查员的规则、方法、严重度分级与输出契约 |
