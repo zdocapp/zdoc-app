@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "Malaikalolz",
+  "repo": "Apollo",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+    "committed_at": "2026-12-17T01:46:03Z"
+  },
+  "descriptions": {
+    "de": "Apollo, dein zuverlässiger täglicher Streak-Tracker, hält alle deine täglichen Streaks auf einer einzigen Seite übersichtlich und reibungslos organisiert.",
+    "en": "Apollo, your reliable daily streak tracker, keeps all your daily streaks organized on a single page that works seamlessly.",
+    "es": "Apollo, tu rastreador fiable de rachas diarias, mantiene todas tus rachas diarias organizadas en una sola página que funciona sin problemas.",
+    "fr": "Apollo, votre outil fiable de suivi des séries quotidiennes, garde toutes vos séries quotidiennes organisées sur une seule page qui fonctionne sans accroc.",
+    "ja": "Apollo は信頼できる毎日のストリークトラッカーです。毎日のストリークをすべて 1 つのページに整理し、シームレスに管理できます。",
+    "ko": "Apollo는 믿을 수 있는 일일 스트릭 추적기로, 매일의 스트릭을 하나의 페이지에서 매끄럽게 정리해 줍니다.",
+    "pt": "Apollo, o seu rastreador confiável de sequências diárias, mantém todas as suas sequências diárias organizadas em uma única página que funciona perfeitamente.",
+    "ru": "Apollo — ваш надёжный трекер ежедневных серий: все ваши ежедневные серии аккуратно организованы на одной странице, которая работает без сбоев.",
+    "zh": "Apollo 是你可靠的每日打卡追踪器，将你所有的每日连续记录整理在一个流畅运行的页面上。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    },
+    "es": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    },
+    "fr": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    },
+    "ja": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    },
+    "ko": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    },
+    "pt": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    },
+    "ru": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    },
+    "zh": {
+      "source_sha": "1ba1bbea8d78072fd55daedaa38d417a19336021",
+      "translated_at": "2026-12-17T05:53:10Z"
+    }
+  }
+}
