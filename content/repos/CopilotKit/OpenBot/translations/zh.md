@@ -1,36 +1,32 @@
 <div align="center">
 
-<img src="app/src/assets/openbot-logo.png" alt="" width="72">
-
-# OpenBot
+<h1>
+  <a href="https://open.bot/#gh-light-mode-only"><img src="docs/assets/readme/openbot-header-light.svg" alt="OpenBot" width="400"></a>
+  <a href="https://open.bot/#gh-dark-mode-only"><img src="docs/assets/readme/openbot-header-dark.svg" alt="OpenBot" width="400"></a>
+</h1>
 
 ### 企业级 AI 同事工作空间。
 
 模块化、可自托管的 AI 同事协作空间。<br>
 自选模型，接入自有智能体，完全掌控你的基础设施。
 
-官网：[open.bot](https://open.bot) · [文档](docs/README.md) · [Kubernetes 部署](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
+<a href="https://my.open.bot"><img src="docs/assets/readme/sign-up-openbot-cloud.svg" alt="注册 OpenBot Cloud" width="320"></a>
 
-[![GitHub Trending: #3 Repository Of The Day](https://trendshift.io/api/badge/repositories/175080)](https://trendshift.io/repositories/175080)
-[![Trendshift: #3 Repository Of The Day](https://trendshift.io/api/badge/trendshift/repositories/175080/daily)](https://trendshift.io/repositories/175080)
-<a href="https://www.producthunt.com/products/copilotkit?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-openbot-3" target="_blank" rel="noopener noreferrer"><img alt="OpenBot - Grok Bot alternative: free, open-source, self-hostable | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1232008&amp;theme=light&amp;t=1794785577522"></a>
+官网：[open.bot](https://open.bot) · [文档](docs/README.md) · [**OpenBot for Business →**](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access) · [Kubernetes 部署](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
 
-<br>
+<a href="https://trendshift.io/repositories/175080"><img src="https://trendshift.io/api/badge/repositories/175080" alt="GitHub Trending：当日热门仓库" height="54"></a>
+&nbsp;
+<a href="https://www.producthunt.com/products/copilotkit?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-openbot-3"><img alt="OpenBot 亮相 Product Hunt" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1232008&amp;theme=light"></a>
 
-[![Download for Mac (Apple silicon)](https://img.shields.io/github/v/release/CopilotKit/OpenBot?style=for-the-badge&labelColor=3A3466&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTExIDNoMnYxMC4ybDMuNi0zLjZMMTggMTFsLTYgNi02LTYgMS40LTEuNCAzLjYgMy42ek01IDE5aDE0djJINXoiLz48L3N2Zz4%3D&label=Download%20for%20Mac%20%28Apple%20silicon%29&color=6E6AE0)](https://downloads.copilotkit.ai/latest/OpenBot-mac-arm64.dmg)
-[![Download for Mac (Intel)](https://img.shields.io/github/v/release/CopilotKit/OpenBot?style=for-the-badge&labelColor=3A3466&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTExIDNoMnYxMC4ybDMuNi0zLjZMMTggMTFsLTYgNi02LTYgMS40LTEuNCAzLjYgMy42ek01IDE5aDE0djJINXoiLz48L3N2Zz4%3D&label=Download%20for%20Mac%20%28Intel%29&color=4A7CC8)](https://downloads.copilotkit.ai/latest/OpenBot-mac-x64.dmg)
-[![Download for Windows](https://img.shields.io/github/v/release/CopilotKit/OpenBot?style=for-the-badge&labelColor=3A3466&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCI%2BPHBhdGggZmlsbD0iI2ZmZiIgZD0iTTExIDNoMnYxMC4ybDMuNi0zLjZMMTggMTFsLTYgNi02LTYgMS40LTEuNCAzLjYgMy42ek01IDE5aDE0djJINXoiLz48L3N2Zz4%3D&label=Download%20for%20Windows&color=9A5CC6)](https://downloads.copilotkit.ai/latest/OpenBot-windows-x64-setup.exe)
+<a href="https://downloads.copilotkit.ai/latest/OpenBot-mac-arm64.dmg"><img src="docs/assets/readme/download-mac-apple-silicon.svg" alt="下载 Mac 版（Apple Silicon）" width="120"></a>
+<a href="https://downloads.copilotkit.ai/latest/OpenBot-mac-x64.dmg"><img src="docs/assets/readme/download-mac-intel.svg" alt="下载 Mac 版（Intel）" width="120"></a>
+<a href="https://downloads.copilotkit.ai/latest/OpenBot-windows-x64-setup.exe"><img src="docs/assets/readme/download-windows.svg" alt="下载 Windows 版" width="120"></a>
+<a href="https://go.copilotkit.ai/openbot-iphone"><img src="docs/assets/readme/download-iphone.svg" alt="在 App Store 下载 iPhone 版 OpenBot Mobile" width="120"></a>
+<a href="https://go.copilotkit.ai/openbot-android"><img src="docs/assets/readme/download-android.svg" alt="在 Google Play 获取 Android 版 OpenBot Mobile" width="120"></a>
 
-[![Download for iPhone on the App Store](https://img.shields.io/badge/Download_for_iPhone-App_Store-2F7FD8?style=for-the-badge&labelColor=3A3466&logo=apple&logoColor=white)](https://go.copilotkit.ai/openbot-iphone)
-[![Get it for Android on Google Play](https://img.shields.io/badge/Download_for_Android-Google_Play-2E9E6A?style=for-the-badge&labelColor=3A3466&logo=googleplay&logoColor=white)](https://go.copilotkit.ai/openbot-android)
+<sub><a href="https://github.com/CopilotKit/OpenBot/releases/latest"><img src="https://img.shields.io/github/v/release/CopilotKit/OpenBot?style=flat-square&amp;label=latest&amp;labelColor=3A3466&amp;color=6E6AE0" alt="最新版本" align="absmiddle"></a> &nbsp;Mac 版已公证 · Windows 版已签名 · 无需终端或开发者工具</sub>
 
-<sub>经过公证的 Apple Silicon 与 Intel Mac .dmg 安装包 · 已签名的 Windows x64 安装程序 · 适用于 iPhone 与 Android 的 OpenBot Mobile · 无需终端或开发者工具 · [发行说明](https://github.com/CopilotKit/OpenBot/releases/latest)</sub>
-
-<br>
-
-[![OpenBot for Business: get early access](https://img.shields.io/badge/OpenBot_for_Business-Get_early_access_%E2%86%92-D14B9C?style=for-the-badge&labelColor=3A3466)](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access)
-
-<sub>由 [AG-UI](https://github.com/ag-ui-protocol/ag-ui) 缔造者 [CopilotKit](https://www.copilotkit.ai) 打造。</sub>
+由 [AG-UI](https://github.com/ag-ui-protocol/ag-ui) 缔造者 [CopilotKit](https://www.copilotkit.ai) 打造。
 
 </div>
 
