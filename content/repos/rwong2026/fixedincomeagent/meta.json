@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "rwong2026",
+  "repo": "fixedincomeagent",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+    "committed_at": "2026-09-23T14:17:50Z"
+  },
+  "descriptions": {
+    "de": "Fork von tradingagent für Fixed-Income-Zwecke",
+    "en": "Fork of tradingagent for fixed income purposes",
+    "es": "Fork de tradingagent para fines de renta fija",
+    "fr": "Fork de tradingagent dédié aux marchés obligataires",
+    "ja": "tradingagent を債券（固定収益）用途にフォークしたプロジェクト",
+    "ko": "채권(고정수익) 용도로 tradingagent를 포크한 프로젝트",
+    "pt": "Fork do tradingagent para fins de renda fixa",
+    "ru": "Форк tradingagent для задач рынка облигаций",
+    "zh": "tradingagent 的分支，面向固定收益用途"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    },
+    "es": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    },
+    "fr": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    },
+    "ja": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    },
+    "ko": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    },
+    "pt": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    },
+    "ru": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    },
+    "zh": {
+      "source_sha": "14a393d8d06ccade9e97c16ff8be8e9b87b7356c",
+      "translated_at": "2026-12-17T06:00:17Z"
+    }
+  }
+}
