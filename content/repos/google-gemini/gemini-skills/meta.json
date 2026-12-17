@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "google-gemini",
+  "repo": "gemini-skills",
+  "default_branch": "main",
+  "stargazers_count": 5711,
+  "topics": [
+    "gemini",
+    "gemini-api",
+    "skills"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "b09f21a56f311ae4ee165c7c76b1d6d304917812",
+    "committed_at": "2026-12-17T09:43:28Z"
+  },
+  "descriptions": {
+    "de": "Skills für die Gemini API, das SDK sowie Modell- und Agent-Interaktionen",
+    "en": "Skills for the Gemini API, SDK and model/agent interactions",
+    "es": "Skills para la API de Gemini, el SDK y las interacciones con modelos y agentes",
+    "fr": "Skills pour l'API Gemini, le SDK et les interactions avec les modèles et agents",
+    "ja": "Gemini API、SDK、およびモデル／エージェント連携のための Skills",
+    "ko": "Gemini API, SDK 및 모델/에이전트 상호작용을 위한 Skills",
+    "pt": "Skills para a API Gemini, o SDK e interações com modelos e agentes",
+    "ru": "Skills для Gemini API, SDK и взаимодействия с моделями и агентами",
+    "zh": "面向 Gemini API、SDK 以及模型与 Agent 交互的 Skills"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "b09f21a56f311ae4ee165c7c76b1d6d304917812",
+      "translated_at": "2026-12-17T14:10:30.366Z"
+    }
+  }
+}
