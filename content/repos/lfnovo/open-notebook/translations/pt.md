@@ -67,7 +67,7 @@ Em um mundo dominado pela Inteligência Artificial, ter a capacidade de pensar �
 - 🎙️ **Gere podcasts profissionais** - Geração avançada de podcasts com múltiplos apresentadores
 - 🔍 **Pesquise com inteligência** - Busca em texto completo e vetorial em todo o seu conteúdo
 - 💬 **Converse com contexto** - Conversas com IA alimentadas pelas suas pesquisas
-- 🌐 **Interface multilíngue** - Inglês, bengali, catalão, chinês (simplificado e tradicional), francês, alemão, italiano, japonês, polonês, português, russo, espanhol e turco
+- 🌐 **Interface multilíngue** - Inglês, árabe, bengali, catalão, chinês (simplificado e tradicional), francês, alemão, indonésio, italiano, japonês, persa, polonês, português, russo, espanhol e turco
 
 Saiba mais sobre o nosso projeto em [https://www.open-notebook.ai](https://www.open-notebook.ai)
 

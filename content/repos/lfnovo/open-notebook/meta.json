@@ -3,7 +3,7 @@
   "owner": "lfnovo",
   "repo": "open-notebook",
   "default_branch": "main",
-  "stargazers_count": 42343,
+  "stargazers_count": 42966,
   "topics": [
     "assistant",
     "learning",
@@ -17,8 +17,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-    "committed_at": "2026-11-13T18:04:44Z"
+    "sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+    "committed_at": "2026-12-17T12:30:05Z"
   },
   "descriptions": {
     "de": "Eine Open-Source-Implementierung von Notebook LM mit mehr Flexibilität und Funktionen",
@@ -33,36 +33,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "es": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "fr": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "ja": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "ko": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "pt": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "ru": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "zh": {
-      "source_sha": "fbb3cef0f16e5c360730e7e376c20997610a3cc1",
-      "translated_at": "2026-11-30T03:30:00Z"
+      "source_sha": "a70a2a8c1f10c9c94eda8d9f27fb694a541e2b88",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     }
   }
 }

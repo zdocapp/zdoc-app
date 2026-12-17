@@ -67,7 +67,7 @@ Dans un monde dominé par l'intelligence artificielle, la capacité à réfléch
 - 🎙️ **Générer des podcasts professionnels** - Génération avancée de podcasts multi-intervenants
 - 🔍 **Rechercher intelligemment** - Recherche plein texte et vectorielle sur l'ensemble de vos contenus
 - 💬 **Discuter avec contexte** - Conversations IA alimentées par vos recherches
-- 🌐 **Interface multilingue** - Anglais, bengali, catalan, chinois (simplifié et traditionnel), français, allemand, italien, japonais, polonais, portugais, russe, espagnol et turc
+- 🌐 **Interface multilingue** - Anglais, arabe, bengali, catalan, chinois (simplifié et traditionnel), français, allemand, indonésien, italien, japonais, persan, polonais, portugais, russe, espagnol et turc
 
 En savoir plus sur notre projet : [https://www.open-notebook.ai](https://www.open-notebook.ai)
 

@@ -67,7 +67,7 @@ In einer von Künstlicher Intelligenz geprägten Welt sollte die Fähigkeit zu d
 - 🎙️ **Professionelle Podcasts erstellen** – Fortgeschrittene Podcast-Generierung mit mehreren Sprechern
 - 🔍 **Intelligent suchen** – Volltext- und Vektorsuche über alle deine Inhalte hinweg
 - 💬 **Kontextbezogen chatten** – KI-Gespräche auf Basis deiner Recherchematerialien
-- 🌐 **Mehrsprachige Oberfläche** – Englisch, Bengalisch, Katalanisch, Chinesisch (Vereinfacht & Traditionell), Französisch, Deutsch, Italienisch, Japanisch, Polnisch, Portugiesisch, Russisch, Spanisch und Türkisch
+- 🌐 **Mehrsprachige Oberfläche** – Englisch, Arabisch, Bengalisch, Katalanisch, Chinesisch (Vereinfacht & Traditionell), Französisch, Deutsch, Indonesisch, Italienisch, Japanisch, Persisch, Polnisch, Portugiesisch, Russisch, Spanisch und Türkisch
 
 Erfahre mehr über unser Projekt unter [https://www.open-notebook.ai](https://www.open-notebook.ai)
 

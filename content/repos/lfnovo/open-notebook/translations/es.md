@@ -67,7 +67,7 @@ En un mundo dominado por la Inteligencia Artificial, tener la capacidad de pensa
 - 🎙️ **Generar pódcasts profesionales** - Generación avanzada de pódcasts con múltiples locutores
 - 🔍 **Buscar con inteligencia** - Búsqueda de texto completo y vectorial en todo tu contenido
 - 💬 **Chatear con contexto** - Conversaciones de IA impulsadas por tu investigación
-- 🌐 **Interfaz multilingüe** - Inglés, bengalí, catalán, chino (simplificado y tradicional), francés, alemán, italiano, japonés, polaco, portugués, ruso, español y turco
+- 🌐 **Interfaz multilingüe** - Inglés, árabe, bengalí, catalán, chino (simplificado y tradicional), francés, alemán, indonesio, italiano, japonés, persa, polaco, portugués, ruso, español y turco
 
 Descubre más sobre nuestro proyecto en [https://www.open-notebook.ai](https://www.open-notebook.ai)
 
