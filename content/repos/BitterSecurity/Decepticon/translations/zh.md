@@ -92,15 +92,6 @@
   <video src="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96" width="800" controls></video>
 </div>
 
-<p align="center">
-  <a href="https://refuseless.com/?ref=yhh2qmei">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/refuseless-mobile.png">
-      <img src="assets/refuseless.png" alt="Refuseless AI 以 API 额度赞助 Decepticon；经 Abliterated 处理的模型通过 API 提供服务。访问 refuseless.com" width="720">
-    </picture>
-  </a>
-</p>
-
 ---
 
 ## 即将推出：自托管 Web 工作区
@@ -191,19 +182,6 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 ```
 
 `decepticon` 是一个**客户端 SDK**：它提供 Agent 工厂、中间件、工具与技能，并通过 HTTP 将 LLM 调用和沙箱执行路由至运行时服务（`DECEPTICON_LLM__PROXY_URL`、`SANDBOX_URL`）。运行 Agent 仍需这些后台服务——你可以使用上方的 Docker 技术栈，或将 URL 指向你自己的等效服务。有关工厂覆盖接口、声明式 `PluginBundle` 插件和安全门控，请参阅**[将 Decepticon 作为库使用](docs/library-usage.md)**。
-
----
-
-## 💖 支持 Decepticon
-
-<a href="https://github.com/sponsors/PurpleCHOIms">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&amp;logo=github&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&amp;logo=github" alt="赞助 Decepticon"/>
-  </picture>
-</a>
-
-我们正在将 Decepticon 打造成面向 AI 驱动威胁态势的**攻击性疫苗（Offensive Vaccine）**。如果你认同通过自主红队演练来构筑更强防线，欢迎赞助支持本项目。
 
 ---
 

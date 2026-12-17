@@ -92,15 +92,6 @@
   <video src="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96" width="800" controls></video>
 </div>
 
-<p align="center">
-  <a href="https://refuseless.com/?ref=yhh2qmei">
-    <picture>
-      <source media="(max-width: 640px)" srcset="assets/refuseless-mobile.png">
-      <img src="assets/refuseless.png" alt="Refuseless AI sponsors Decepticon with API credits. Abliterated models served via API. Visit refuseless.com" width="720">
-    </picture>
-  </a>
-</p>
-
 ---
 
 ## Coming soon: Self-hosted web workspace
@@ -207,19 +198,6 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 ```
 
 `decepticon` is a **client SDK**: it ships the agent factories, middleware, tools, and skills, and routes LLM calls and sandbox execution to runtime services over HTTP (`DECEPTICON_LLM__PROXY_URL`, `SANDBOX_URL`). Running agents still needs those services — use the Docker stack above, or point the URLs at your own equivalents. See **[Decepticon as a library](docs/library-usage.md)** for the factory override surface, declarative `PluginBundle` plugins, and the safety gate.
-
----
-
-## 💖 Support Decepticon
-
-<a href="https://github.com/sponsors/PurpleCHOIms">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&amp;logo=github&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Sponsor-Decepticon-red?style=for-the-badge&amp;logo=github" alt="Sponsor Decepticon"/>
-  </picture>
-</a>
-
-We're building Decepticon toward an **Offensive Vaccine** for the AI-driven threat landscape. If you believe in autonomous red teaming as a path to stronger defense, consider supporting the project.
 
 ---
 
