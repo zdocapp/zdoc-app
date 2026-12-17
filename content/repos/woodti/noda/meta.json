@@ -3,7 +3,7 @@
   "owner": "woodti",
   "repo": "noda",
   "default_branch": "main",
-  "stargazers_count": 138,
+  "stargazers_count": 140,
   "topics": [
     "agent-skill",
     "ai",
@@ -27,8 +27,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-    "committed_at": "2026-12-16T17:38:15Z"
+    "sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+    "committed_at": "2026-12-16T17:50:27Z"
   },
   "descriptions": {
     "de": "Lassen Sie Claude Code & Codex Architekturdiagramme zeichnen — und verfeinern Sie sie nativ auf macOS. Reines Swift-Whiteboard (Excalidraw × Draw.io) mit noda CLI & Agent Skill.",
@@ -43,36 +43,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "es": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "fr": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "ja": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "ko": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "pt": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "ru": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     },
     "zh": {
-      "source_sha": "3df84a554577227aeda8289e0c27f711f38c0fa5",
-      "translated_at": "2026-12-17T06:09:20Z"
+      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
+      "translated_at": "2026-12-17T14:12:57.882Z"
     }
   }
 }

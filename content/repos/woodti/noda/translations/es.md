@@ -184,17 +184,17 @@ Todo se guarda como archivos JSON locales portátiles y versionables en `~/Docum
 
 ## Por qué Noda
 
-| Capacidad | Noda | Excalidraw | Draw.io | Apple Freeform |
-| :--- | :---: | :---: | :---: | :---: |
-| **CLI para Claude Code y Codex + Agent Skill** | ✅ Integrado + recarga en vivo | ❌ | ❌ | ❌ |
-| **macOS nativo en Swift puro (sin Electron)** | ✅ Swift puro | ❌ Web / PWA | ❌ Electron / Web | ✅ Nativo |
-| **Cambio Sketchy ↔ Architectural en un clic** | ✅ Doble motor | Solo Sketchy | Solo Architectural | ❌ |
-| **Mapas mentales multidiseño y tablas nativas** | ✅ De primera clase | ❌ | Parcial | ❌ |
-| **Carpetas locales reales + Galería visual** | ✅ Local-First | Archivos manuales | Archivos manuales | Solo iCloud |
-| **Ida y vuelta con Mermaid y `.excalidraw`** | ✅ Bidireccional | Solo importación | Parcial | ❌ |
-| **Código abierto y gratis para siempre** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | Cerrado |
+| Capacidad | Noda | Excalidraw | Draw.io | Obsidian Canvas | Apple Freeform |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **CLI para Claude Code y Codex + Agent Skill** | ✅ Integrado + recarga en vivo | ❌ | ❌ | JSON manual | ❌ |
+| **macOS nativo en Swift puro (sin Electron)** | ✅ Swift puro | ❌ Web / PWA | ❌ Electron / Web | ❌ Electron | ✅ Nativo |
+| **Cambio Sketchy ↔ Architectural en un clic** | ✅ Doble motor | Solo Sketchy | Solo Architectural | Tarjetas de notas | ❌ |
+| **Mapas mentales multidiseño y tablas nativas** | ✅ De primera clase | ❌ | Parcial | Tarjetas Markdown | ❌ |
+| **Carpetas locales reales + Galería visual** | ✅ Local-First | Archivos manuales | Archivos manuales | ✅ Bóveda local | Solo iCloud |
+| **Ida y vuelta con Mermaid y `.excalidraw`** | ✅ Bidireccional | Solo importación | Parcial | Mediante plugins | ❌ |
+| **Código abierto y gratis para siempre** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | Código cerrado | Código cerrado |
 
-> Lee la guía completa tarea por tarea: [Noda vs Excalidraw vs Draw.io vs Freeform vs Miro (2026)](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/)
+> Lee las guías completas: [Comparativa de pizarras para macOS 2026 (incl. Miro y Canva)](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/) · [Obsidian Canvas vs Noda](https://woodui.com/noda/en/blog/obsidian-canvas-vs-noda/)
 
 ---
 

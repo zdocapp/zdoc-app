@@ -184,17 +184,17 @@ noda schema   # Print full CanvasPatchBatch JSON schema for AI agents
 
 ## Почему Noda
 
-| Возможность | Noda | Excalidraw | Draw.io | Apple Freeform |
-| :--- | :---: | :---: | :---: | :---: |
-| **Claude Code & Codex CLI + Agent Skill** | ✅ Встроено + горячая перезагрузка | ❌ | ❌ | ❌ |
-| **Нативный macOS на чистом Swift (без Electron)** | ✅ Чистый Swift | ❌ Web / PWA | ❌ Electron / Web | ✅ Нативный |
-| **Переключение Sketchy ↔ Architectural в 1 клик** | ✅ Двойной движок | Только Sketchy | Только Architectural | ❌ |
-| **Нативные интеллект-карты и таблицы** | ✅ Первоклассная поддержка | ❌ | Частично | ❌ |
-| **Настоящие локальные папки + Визуальная галерея** | ✅ Локальный приоритет | Файлы вручную | Файлы вручную | Только iCloud |
-| **Двусторонний обмен с Mermaid и `.excalidraw`** | ✅ Двусторонний | Только импорт | Частично | ❌ |
-| **Открытый исходный код и бесплатно навсегда** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | Закрытый |
+| Возможность | Noda | Excalidraw | Draw.io | Obsidian Canvas | Apple Freeform |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Claude Code & Codex CLI + Agent Skill** | ✅ Встроено + горячая перезагрузка | ❌ | ❌ | JSON вручную | ❌ |
+| **Нативный macOS на чистом Swift (без Electron)** | ✅ Чистый Swift | ❌ Web / PWA | ❌ Electron / Web | ❌ Electron | ✅ Нативный |
+| **Переключение Sketchy ↔ Architectural в 1 клик** | ✅ Двойной движок | Только Sketchy | Только Architectural | Карточки заметок | ❌ |
+| **Нативные интеллект-карты и таблицы** | ✅ Первоклассная поддержка | ❌ | Частично | Карточки Markdown | ❌ |
+| **Настоящие локальные папки + Визуальная галерея** | ✅ Локальный приоритет | Файлы вручную | Файлы вручную | ✅ Локальное хранилище | Только iCloud |
+| **Двусторонний обмен с Mermaid и `.excalidraw`** | ✅ Двусторонний | Только импорт | Частично | Через плагины | ❌ |
+| **Открытый исходный код и бесплатно навсегда** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | Закрытый код | Закрытый код |
 
-> Читайте полное сравнение по каждой задаче: [Noda vs Excalidraw vs Draw.io vs Freeform vs Miro (2026)](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/)
+> Читайте полные руководства: [Сравнение досок для macOS 2026 (вкл. Miro и Canva)](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/) · [Obsidian Canvas vs Noda](https://woodui.com/noda/en/blog/obsidian-canvas-vs-noda/)
 
 ---
 

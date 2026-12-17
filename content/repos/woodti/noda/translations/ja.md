@@ -184,17 +184,17 @@ noda schema   # Print full CanvasPatchBatch JSON schema for AI agents
 
 ## Noda が選ばれる理由
 
-| 機能 | Noda | Excalidraw | Draw.io | Apple Freeform |
-| :--- | :---: | :---: | :---: | :---: |
-| **Claude Code & Codex CLI + Agent Skill** | ✅ 標準搭載 + ライブリロード | ❌ | ❌ | ❌ |
-| **ピュア Swift ネイティブ macOS（Electron 不使用）** | ✅ ピュア Swift | ❌ Web / PWA | ❌ Electron / Web | ✅ ネイティブ |
-| **Sketchy ↔ Architectural ワンクリック切替** | ✅ デュアルエンジン | Sketchy のみ | Architectural のみ | ❌ |
-| **ネイティブ・マルチレイアウトマインドマップ＆テーブル** | ✅ ファーストクラス対応 | ❌ | 一部対応 | ❌ |
-| **実ローカルフォルダ + ビジュアルギャラリー** | ✅ ローカルファースト | 手動ファイル管理 | 手動ファイル管理 | iCloud のみ |
-| **Mermaid & `.excalidraw` 双方向変換** | ✅ 双方向対応 | インポートのみ | 一部対応 | ❌ |
-| **オープンソース＆永久無料** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | クローズド |
+| 機能 | Noda | Excalidraw | Draw.io | Obsidian Canvas | Apple Freeform |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Claude Code & Codex CLI + Agent Skill** | ✅ 標準搭載 + ライブリロード | ❌ | ❌ | 手動 JSON | ❌ |
+| **ピュア Swift ネイティブ macOS（Electron 不使用）** | ✅ ピュア Swift | ❌ Web / PWA | ❌ Electron / Web | ❌ Electron | ✅ ネイティブ |
+| **Sketchy ↔ Architectural ワンクリック切替** | ✅ デュアルエンジン | Sketchy のみ | Architectural のみ | ノートカード | ❌ |
+| **ネイティブ・マルチレイアウトマインドマップ＆テーブル** | ✅ ファーストクラス対応 | ❌ | 一部対応 | Markdown カード | ❌ |
+| **実ローカルフォルダ + ビジュアルギャラリー** | ✅ ローカルファースト | 手動ファイル管理 | 手動ファイル管理 | ✅ ローカル Vault | iCloud のみ |
+| **Mermaid & `.excalidraw` 双方向変換** | ✅ 双方向対応 | インポートのみ | 一部対応 | プラグイン経由 | ❌ |
+| **オープンソース＆永久無料** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | クローズドソース | クローズドソース |
 
-> タスクごとの完全比較ガイドを読む：[Noda vs Excalidraw vs Draw.io vs Freeform vs Miro（2026）](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/)
+> 完全な比較ガイドを読む：[2026 年 macOS ホワイトボード比較（Miro & Canva を含む）](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/) · [Obsidian Canvas vs Noda](https://woodui.com/noda/en/blog/obsidian-canvas-vs-noda/)
 
 ---
 
