@@ -10,8 +10,9 @@ name: Daily README Incremental & Trending API Sync
 # or manual `workflow_dispatch` inputs. First-round default: `gemini` (`gemini-3.5-flash-lite`).
 on:
   schedule:
-    # Daily at 00:23 BJT (16:23 UTC) — activates once merged to default branch (`main`).
-    - cron: "23 16 * * *"
+    # Daily once at 08:11 BJT (00:11 UTC): avoids 00:00 UTC/:05/:10 GitHub Actions spikes
+    # while staying comfortably inside DeepSeek's off-peak 50% window (before 09:00 BJT).
+    - cron: "11 0 * * *"
   workflow_dispatch:
     inputs:
       repo:
