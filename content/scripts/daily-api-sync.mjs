@@ -17,7 +17,7 @@
  * Usage:
  *   node content/scripts/daily-api-sync.mjs --dry-run
  *   node content/scripts/daily-api-sync.mjs --repo owner/repo --provider gemini --model gemini-3.5-flash-lite
- *   node content/scripts/daily-api-sync.mjs --provider deepseek --model deepseek-chat --max-cost-usd 1.00
+ *   node content/scripts/daily-api-sync.mjs --provider deepseek --model deepseek-flash --max-cost-usd 1.00
  */
 
 import { spawnSync } from "node:child_process";

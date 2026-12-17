@@ -6,8 +6,10 @@ import {
   callLLM,
   clampMaxTokens,
   extractJsonPayload,
+  isDeepSeekPeakUtc,
   normalizeProvider,
   normalizeThinkingBudget,
+  resolveDeepSeekThinkingParams,
   resolveGeminiThinkingConfig,
   resolveLLMConfig,
   resolveModelSpec,
@@ -30,8 +32,8 @@ test("normalizeProvider & resolveLLMConfig presets", () => {
 
   const ds = resolveLLMConfig({ provider: "deepseek", apiKey: "test-key" });
   assert.equal(ds.wire, "openai-compat");
-  assert.equal(ds.baseUrl, "https://api.deepseek.com/v1");
-  assert.equal(ds.model, "deepseek-chat");
+  assert.equal(ds.baseUrl, "https://api.deepseek.com");
+  assert.equal(ds.model, "deepseek-flash");
 
   const gem = resolveLLMConfig({ provider: "gemini", apiKey: "test-key" });
   assert.equal(gem.wire, "gemini");
@@ -41,10 +43,11 @@ test("normalizeProvider & resolveLLMConfig presets", () => {
   assert.equal(ant.wire, "anthropic");
   assert.equal(ant.model, "claude-sonnet-4-5");
 
-  // Google models are verified; non-Google placeholders are explicitly flagged unverified
+  // Google & DeepSeek models are verified; OpenAI & Anthropic placeholders remain explicitly unverified
   assert.equal(resolveModelSpec("gemini-3.5-flash-lite").verified, true);
   assert.equal(resolveModelSpec("gemini-4-hydrogen").verified, true);
-  assert.equal(resolveModelSpec("deepseek-chat").verified, false);
+  assert.equal(resolveModelSpec("deepseek-flash").verified, true);
+  assert.equal(resolveModelSpec("deepseek-v4-pro").verified, true);
   assert.equal(resolveModelSpec("gpt-4.1-mini").verified, false);
   assert.equal(resolveModelSpec("claude-sonnet-4-5").verified, false);
 });
@@ -108,15 +111,40 @@ test("calculateCostUsd accounts for verified 90%/95% cache discounts, thinking t
   });
   assert.ok(Math.abs(g25p.costUsd - (0.25 * 2.5 + 0.1 * 15.0)) < 1e-6);
 
-  // Unverified DeepSeek placeholder flags estimated=true & verified=false
-  const ds = calculateCostUsd("deepseek-chat", {
+  // Verified DeepSeek Flash Peak vs Off-Peak (50% discount) pricing
+  const peakTime = new Date("2026-12-17T02:30:00Z"); // Thursday 10:30 BJT (Peak)
+  const offPeakTime = new Date("2026-12-17T16:23:00Z"); // Friday 00:23 BJT (Off-Peak)
+  assert.equal(isDeepSeekPeakUtc(peakTime), true);
+  assert.equal(isDeepSeekPeakUtc(offPeakTime), false);
+
+  const dsPeak = calculateCostUsd(
+    "deepseek-flash",
+    { uncachedInputTokens: 1_000_000, cachedInputTokens: 1_000_000, outputTokens: 1_000_000 },
+    process.env,
+    peakTime
+  );
+  assert.equal(dsPeak.verified, true);
+  assert.equal(dsPeak.estimated, false);
+  assert.equal(dsPeak.offPeak, false);
+  assert.ok(Math.abs(dsPeak.costUsd - (0.3 + 0.006 + 1.2)) < 1e-6);
+
+  const dsOffPeak = calculateCostUsd(
+    "deepseek-flash",
+    { uncachedInputTokens: 1_000_000, cachedInputTokens: 1_000_000, outputTokens: 1_000_000 },
+    process.env,
+    offPeakTime
+  );
+  assert.equal(dsOffPeak.offPeak, true);
+  assert.ok(Math.abs(dsOffPeak.costUsd - (0.15 + 0.003 + 0.6)) < 1e-6);
+
+  // Unverified OpenAI placeholder flags estimated=true & verified=false
+  const oai = calculateCostUsd("gpt-4.1-mini", {
     uncachedInputTokens: 1_000_000,
-    cachedInputTokens: 1_000_000,
+    cachedInputTokens: 0,
     outputTokens: 1_000_000,
   });
-  assert.equal(ds.verified, false);
-  assert.equal(ds.estimated, true);
-  assert.ok(Math.abs(ds.costUsd - (0.27 + 0.07 + 1.1)) < 1e-6);
+  assert.equal(oai.verified, false);
+  assert.equal(oai.estimated, true);
 
   // Custom env override
   const custom = calculateCostUsd(
@@ -185,18 +213,20 @@ test("callLLM works across Gemini (thinkingLevel), DeepSeek (openai-compat), and
   assert.equal(gemRes.usage.thinkingTokens, 10);
   assert.equal(tracker.totalCalls, 1);
 
-  // 2. DeepSeek wire (openai-compat)
+  // 2. DeepSeek V4.1 Flash wire (openai-compat + explicit thinking disabled on MINIMAL)
   const dsRes = await callLLM({
     provider: "deepseek",
     apiKey: "fake-ds-key",
     systemPrompt: "sys",
     userPrompt: "translate",
     jsonMode: true,
+    thinkingLevel: "MINIMAL",
     fetchImpl: async (url, init) => {
-      assert.equal(url, "https://api.deepseek.com/v1/chat/completions");
+      assert.equal(url, "https://api.deepseek.com/chat/completions");
       const body = JSON.parse(init.body);
-      assert.equal(body.model, "deepseek-chat");
+      assert.equal(body.model, "deepseek-flash");
       assert.equal(body.response_format.type, "json_object");
+      assert.deepEqual(body.thinking, { type: "disabled" });
       return {
         ok: true,
         status: 200,
@@ -211,6 +241,10 @@ test("callLLM works across Gemini (thinkingLevel), DeepSeek (openai-compat), and
   });
   assert.equal(dsRes.usage.cachedInputTokens, 600);
   assert.equal(dsRes.usage.uncachedInputTokens, 400);
+  assert.deepEqual(resolveDeepSeekThinkingParams("deepseek-flash", { thinkingLevel: "LOW" }), {
+    thinking: { type: "enabled" },
+    reasoning_effort: "low",
+  });
 
   // 3. Anthropic wire (ephemeral cache_control)
   const antRes = await callLLM({
@@ -311,25 +345,28 @@ test("applyTrendingTranslations merges only descriptions without altering repo m
 });
 
 test("clampMaxTokens respects per-model ceilings and OpenAI reasoning wire uses max_completion_tokens", async () => {
-  assert.equal(clampMaxTokens("deepseek-chat", 24576), 8192);
-  assert.equal(clampMaxTokens("deepseek-reasoner", 24576), 24576);
+  assert.equal(clampMaxTokens("deepseek-flash", 24576), 24576);
+  assert.equal(clampMaxTokens("deepseek-flash", 500000), 393216);
   assert.equal(clampMaxTokens("gpt-4o", 24576), 16384);
   assert.equal(clampMaxTokens("gpt-4.1-mini", 24576), 24576);
   assert.equal(clampMaxTokens("claude-3-5-sonnet-20241022", 24576), 8192);
   assert.equal(clampMaxTokens("claude-sonnet-4-5", 24576), 24576);
-  assert.equal(clampMaxTokens("gemini-2.5-flash", 24576), 24576);
+  assert.equal(clampMaxTokens("gemini-3.5-flash-lite", 24576), 24576);
   assert.equal(clampMaxTokens("my-custom-model", 24576, { LLM_MAX_OUTPUT_TOKENS: "4096" }), 4096);
 
-  // Verify DeepSeek wire clamps max_tokens to 8192 even when caller passes 24576
+  // Verify DeepSeek Flash wire allows 24576 (within 384K ceiling) and passes thinkingLevel=LOW properly
   await callLLM({
     provider: "deepseek",
-    model: "deepseek-chat",
+    model: "deepseek-flash",
     apiKey: "fake-ds",
     userPrompt: "hi",
     maxTokens: 24576,
+    thinkingLevel: "LOW",
     fetchImpl: async (_url, init) => {
       const body = JSON.parse(init.body);
-      assert.equal(body.max_tokens, 8192);
+      assert.equal(body.max_tokens, 24576);
+      assert.deepEqual(body.thinking, { type: "enabled" });
+      assert.equal(body.reasoning_effort, "low");
       return {
         ok: true,
         status: 200,

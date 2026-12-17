@@ -8,7 +8,7 @@
  *
  * Provider presets:
  *   - gemini        (VERIFIED 2026-12-17 against official Google AI docs; default: gemini-3.5-flash-lite, key: GEMINI_API_KEY)
- *   - deepseek      (UNVERIFIED placeholder — re-verify model/pricing/limits before production use)
+ *   - deepseek      (VERIFIED 2026-12-17 against api-docs.deepseek.com; default: deepseek-flash, key: DEEPSEEK_API_KEY)
  *   - openai        (UNVERIFIED placeholder — re-verify model/pricing/limits before production use)
  *   - anthropic     (UNVERIFIED placeholder — re-verify model/pricing/limits before production use)
  *   - openrouter    (UNVERIFIED placeholder — re-verify model/pricing/limits before production use)
@@ -31,18 +31,19 @@ export const PROVIDER_PRESETS = {
     envKeys: ["LLM_API_KEY", "GEMINI_API_KEY", "GOOGLE_API_KEY"],
     verified: true,
   },
-  // =========================================================================
-  // UNVERIFIED PROVIDERS BELOW — interfaces only!
-  // Before using any non-Google provider in production, re-verify its current
-  // model IDs, pricing, caching rules, and max output limits against official docs.
-  // =========================================================================
   deepseek: {
     wire: "openai-compat",
-    baseUrl: "https://api.deepseek.com/v1",
-    defaultModel: "deepseek-chat",
+    baseUrl: "https://api.deepseek.com",
+    // Official active Flash model: DeepSeek-V4.1-Flash-1214 (verified 2026-12-17)
+    defaultModel: "deepseek-flash",
     envKeys: ["LLM_API_KEY", "DEEPSEEK_API_KEY"],
-    verified: false,
+    verified: true,
   },
+  // =========================================================================
+  // UNVERIFIED PROVIDERS BELOW — interfaces only!
+  // Before using any unverified provider in production, re-verify its current
+  // model IDs, pricing, caching rules, and max output limits against official docs.
+  // =========================================================================
   openai: {
     wire: "openai-compat",
     baseUrl: "https://api.openai.com/v1",
@@ -84,7 +85,12 @@ export const PROVIDER_PRESETS = {
  *     * Gemini 3.x & 4.x use `thinkingLevel` (NOT `thinkingBudget`, which causes HTTP 400 on Gemini 4.x / 3.x).
  *     * Context cache read discount: 90% off on Gemini 2.5/3.x; 95% off (implicit) on Gemini 4.x.
  *     * All generated thinking tokens are billed at the output token rate and count toward `maxOutputTokens`.
- *   - DeepSeek / OpenAI / Anthropic sections: UNVERIFIED placeholders (`verified: false`) — re-verify before use!
+ *   - DeepSeek section: VERIFIED on 2026-12-17 against https://api-docs.deepseek.com/quick_start/pricing/ & /guides/thinking_mode/.
+ *     * Active models: `deepseek-flash` (DeepSeek-V4.1-Flash-1214) and `deepseek-v4-pro` (DeepSeek-V4-Pro-0813).
+ *     * Context window: 1M tokens; Max output: 384K (393,216 tokens).
+ *     * Thinking mode is ON by default (`reasoning_effort: high`); switch via `thinking: { type: "disabled" | "enabled" }` + `reasoning_effort`.
+ *     * Peak vs Off-Peak pricing: off-peak is 50% of peak rates (peak = Mon–Fri 01:00–04:00 & 06:00–10:00 UTC, i.e. BJT 9-12 & 14-18).
+ *   - OpenAI / Anthropic sections: UNVERIFIED placeholders (`verified: false`) — re-verify before use!
  *
  * Env overrides:
  *   - LLM_INPUT_PRICE_PER_M / LLM_OUTPUT_PRICE_PER_M / LLM_CACHED_INPUT_PRICE_PER_M
@@ -217,10 +223,47 @@ const MODEL_SPECS = [
   },
 
   // =========================================================================
-  // DeepSeek — UNVERIFIED PLACEHOLDER (re-verify against official DeepSeek API docs before use)
+  // DeepSeek — VERIFIED 2026-12-17 (https://api-docs.deepseek.com/quick_start/pricing/)
+  // Peak USD rates listed; off-peak (outside UTC Mon-Fri 01:00-04:00 & 06:00-10:00) is 0.5x.
   // =========================================================================
-  { match: "deepseek-chat", verified: false, input: 0.27, cached: 0.07, output: 1.1, maxOutputTokens: 8192 },
-  { match: "deepseek-reasoner", verified: false, input: 0.55, cached: 0.14, output: 2.19, maxOutputTokens: 65536 },
+  {
+    match: "deepseek-flash",
+    verified: true,
+    input: 0.3,
+    cached: 0.006,
+    output: 1.2,
+    offPeakSchedule: "deepseek",
+    offPeakMultiplier: 0.5,
+    maxInputTokens: 1_000_000,
+    maxOutputTokens: 393_216,
+    thinkingMode: "deepseek",
+  },
+  {
+    // Legacy alias accepted by DeepSeek API and served/billed identically to deepseek-flash (V4.1-Flash-1214)
+    match: "deepseek-v4-flash",
+    verified: true,
+    deprecated: true,
+    input: 0.3,
+    cached: 0.006,
+    output: 1.2,
+    offPeakSchedule: "deepseek",
+    offPeakMultiplier: 0.5,
+    maxInputTokens: 1_000_000,
+    maxOutputTokens: 393_216,
+    thinkingMode: "deepseek",
+  },
+  {
+    match: "deepseek-v4-pro",
+    verified: true,
+    input: 1.32,
+    cached: 0.044,
+    output: 3.96,
+    offPeakSchedule: "deepseek",
+    offPeakMultiplier: 0.5,
+    maxInputTokens: 1_000_000,
+    maxOutputTokens: 393_216,
+    thinkingMode: "deepseek",
+  },
 
   // =========================================================================
   // OpenAI — UNVERIFIED PLACEHOLDER (re-verify against official OpenAI API docs before use)
@@ -263,6 +306,8 @@ const FALLBACK_SPEC = {
   reasoningModel: false,
   longContextThreshold: 0,
   longContextPricing: null,
+  offPeakSchedule: null,
+  offPeakMultiplier: 1,
   estimated: true,
 };
 
@@ -389,6 +434,8 @@ export function resolveModelSpec(model, env = process.env) {
         reasoningModel: Boolean(matched.reasoningModel),
         longContextThreshold: matched.longContextThreshold || 0,
         longContextPricing: matched.longContextPricing || null,
+        offPeakSchedule: matched.offPeakSchedule ?? null,
+        offPeakMultiplier: matched.offPeakMultiplier ?? 1,
         estimated: !matched.verified,
       }
     : {
@@ -410,6 +457,8 @@ export function resolveModelSpec(model, env = process.env) {
     base.cacheWrite = envIn;
     base.longContextThreshold = 0;
     base.longContextPricing = null;
+    base.offPeakSchedule = null;
+    base.offPeakMultiplier = 1;
     base.estimated = false;
   }
 
@@ -425,7 +474,20 @@ export function resolveModelPricing(model, env = process.env) {
   return resolveModelSpec(model, env);
 }
 
-export function calculateCostUsd(model, usage, env = process.env) {
+/**
+ * DeepSeek Peak Hours (official docs):
+ *   Monday–Friday, 01:00–04:00 UTC and 06:00–10:00 UTC (BJT 09:00–12:00 & 14:00–18:00),
+ *   excluding Chinese public holidays (not tracked locally; conservative peak assumed on weekdays).
+ * All other times (evenings, nights, weekends) are Off-Peak (50% discount).
+ */
+export function isDeepSeekPeakUtc(now = new Date()) {
+  const day = now.getUTCDay(); // 0 = Sun, 1..5 = Mon..Fri, 6 = Sat
+  if (day === 0 || day === 6) return false;
+  const hour = now.getUTCHours();
+  return (hour >= 1 && hour < 4) || (hour >= 6 && hour < 10);
+}
+
+export function calculateCostUsd(model, usage, env = process.env, now = new Date()) {
   const spec = resolveModelSpec(model, env);
   const uncachedInput = Math.max(0, Number(usage?.uncachedInputTokens ?? 0));
   const cachedInput = Math.max(0, Number(usage?.cachedInputTokens ?? 0));
@@ -440,17 +502,22 @@ export function calculateCostUsd(model, usage, env = process.env) {
   const cacheWriteRate = isLongContext ? spec.longContextPricing.input : spec.cacheWrite ?? spec.input;
   const outRate = isLongContext ? spec.longContextPricing.output : spec.output;
 
+  const timeMult =
+    spec.offPeakSchedule === "deepseek" && !isDeepSeekPeakUtc(now) ? spec.offPeakMultiplier : 1;
+
   const cost =
-    (uncachedInput * inRate +
+    ((uncachedInput * inRate +
       cachedInput * cachedRate +
       cacheWriteInput * cacheWriteRate +
       (output + thinking) * outRate) /
-    1_000_000;
+      1_000_000) *
+    timeMult;
 
   return {
     costUsd: Number.isFinite(cost) ? cost : 0,
     estimated: Boolean(spec.estimated),
     verified: Boolean(spec.verified),
+    offPeak: timeMult < 1,
   };
 }
 
@@ -515,6 +582,35 @@ export function resolveGeminiThinkingConfig(model, { thinkingLevel = null, think
         return { thinkingBudget: Math.max(minBudget, map[lvl]) };
       }
     }
+  }
+  return null;
+}
+
+/**
+ * Builds DeepSeek OpenAI-format thinking parameters (`thinking` + `reasoning_effort`).
+ * DeepSeek V4.1 Flash / V4 Pro enable thinking (`high`) by default; we explicitly map:
+ *   - MINIMAL / NONE / DISABLED -> `{ thinking: { type: "disabled" } }`
+ *   - LOW                       -> `{ thinking: { type: "enabled" }, reasoning_effort: "low" }`
+ *   - MEDIUM / HIGH             -> `{ thinking: { type: "enabled" }, reasoning_effort: "high" }`
+ *   - XHIGH / MAX               -> `{ thinking: { type: "enabled" }, reasoning_effort: "max" }`
+ */
+export function resolveDeepSeekThinkingParams(model, { thinkingLevel = null } = {}, env = process.env) {
+  const spec = resolveModelSpec(model, env);
+  if (spec.thinkingMode !== "deepseek") return null;
+  if (thinkingLevel === undefined || thinkingLevel === null || !String(thinkingLevel).trim()) return null;
+
+  const lvl = String(thinkingLevel).trim().toUpperCase();
+  if (lvl === "MINIMAL" || lvl === "NONE" || lvl === "DISABLED" || lvl === "OFF") {
+    return { thinking: { type: "disabled" } };
+  }
+  if (lvl === "LOW") {
+    return { thinking: { type: "enabled" }, reasoning_effort: "low" };
+  }
+  if (lvl === "MEDIUM" || lvl === "HIGH") {
+    return { thinking: { type: "enabled" }, reasoning_effort: "high" };
+  }
+  if (lvl === "XHIGH" || lvl === "MAX") {
+    return { thinking: { type: "enabled" }, reasoning_effort: "max" };
   }
   return null;
 }
@@ -709,12 +805,14 @@ async function callOpenAICompatWire(cfg, opts, fetchImpl) {
 
   const maxTokens = clampMaxTokens(cfg.model, opts.maxTokens ?? 16384);
   const { reasoningModel } = resolveModelSpec(cfg.model);
+  const deepSeekThinking = resolveDeepSeekThinkingParams(cfg.model, { thinkingLevel: opts.thinkingLevel });
   const body = {
     model: cfg.model,
     messages,
     ...(reasoningModel
       ? { max_completion_tokens: maxTokens }
       : { temperature: opts.temperature ?? 0.1, max_tokens: maxTokens }),
+    ...(deepSeekThinking || {}),
   };
   if (opts.jsonMode) {
     body.response_format = { type: "json_object" };
