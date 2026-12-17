@@ -1,23 +1,30 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency GitHub Trending fetcher + Gemini CLI 9-language description translator.
+ * Zero-dependency GitHub Trending fetcher + direct multi-provider LLM API 9-language description translator.
  *
  * Writes `content/trending/YYYY/MM/YYYY-MM-DD.json` (single source of truth, append-only daily archive):
  *   - Latest GitHub Trending repositories (~16-25/day), merged and deduplicated across multiple runs on the same day
  *   - Latest fetched ranking appears first; earlier-today repos no longer on the live list are retained at the end
  *   - Reuses existing 9-language translations from today's file and the most recent 7 daily archive files when description is unchanged
- *   - Invokes headless Gemini CLI (`gemini -p ... --yolo`) only for new/changed descriptions
+ *   - Invokes direct single-turn JSON LLM API (`lib/llm-client.mjs`) ONLY for new/changed descriptions and deterministically merges `descriptions`
  *
  * Usage:
  *   node content/scripts/sync-trending.mjs --fetch-only
  *   node content/scripts/sync-trending.mjs --validate-only [--date YYYY-MM-DD]
- *   node content/scripts/sync-trending.mjs [--model <model>] [--commit]
+ *   node content/scripts/sync-trending.mjs [--provider gemini|deepseek|openai|anthropic] [--model <model>] [--commit]
  */
 
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import {
+  CostTracker,
+  callLLM,
+  extractJsonPayload,
+  formatUsd,
+  resolveLLMConfig,
+} from "./lib/llm-client.mjs";
 
 const CONTENT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
@@ -30,9 +37,14 @@ function parseArgs(argv) {
     validateOnly: false,
     date: "",
     commit: false,
-    model: process.env.GEMINI_MODEL?.trim() || "",
-    timeoutMs: 300000,
+    provider: process.env.LLM_PROVIDER?.trim() || "gemini",
+    model: process.env.TRENDING_MODEL?.trim() || process.env.LLM_MODEL?.trim() || process.env.GEMINI_MODEL?.trim() || "",
+    baseUrl: process.env.LLM_BASE_URL?.trim() || "",
+    thinkingLevel: process.env.LLM_THINKING_LEVEL?.trim() || "MINIMAL",
+    thinkingBudget: null,
+    timeoutMs: 120000,
     cacheDays: 7,
+    reportPath: "",
   };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
@@ -40,8 +52,15 @@ function parseArgs(argv) {
     else if (a === "--validate-only") args.validateOnly = true;
     else if (a === "--date" && argv[i + 1]) args.date = argv[++i].trim();
     else if (a === "--commit") args.commit = true;
+    else if (a === "--provider" && argv[i + 1]) args.provider = argv[++i].trim();
     else if (a === "--model" && argv[i + 1]) args.model = argv[++i].trim();
-    else if (a === "--timeout-ms" && argv[i + 1]) args.timeoutMs = Math.max(30000, Number(argv[++i]) || 300000);
+    else if (a === "--base-url" && argv[i + 1]) args.baseUrl = argv[++i].trim();
+    else if (a === "--thinking-level" && argv[i + 1]) args.thinkingLevel = argv[++i].trim().toUpperCase();
+    else if (a === "--thinking-budget" && argv[i + 1]) {
+      const n = Number(argv[++i]);
+      if (Number.isFinite(n) && n >= 0) args.thinkingBudget = Math.round(n);
+    } else if (a === "--timeout-ms" && argv[i + 1]) args.timeoutMs = Math.max(30000, Number(argv[++i]) || 120000);
+    else if (a === "--report" && argv[i + 1]) args.reportPath = path.resolve(REPO_ROOT, argv[++i]);
   }
   return args;
 }
@@ -390,12 +409,82 @@ function run(cmd, cmdArgs, options = {}) {
   });
 }
 
+function buildTrendingTranslationPrompts(items, validationFeedback = "") {
+  const systemPrompt = [
+    "You are a concise, idiomatic technical translator for zdoc.app (a GitHub repository directory).",
+    "Translate each repository's one-line description into ALL 9 supported languages: de, en, es, fr, ja, ko, pt, ru, zh.",
+    "",
+    "Strict rules:",
+    "- Keep product names, repository names, proper nouns, protocols, and standard developer acronyms (AI, LLM, SDK, CLI, MCP, API, GPU, SQL, etc.) untranslated.",
+    "- If the original description is not in English, ensure `en` is translated into clear, natural technical English.",
+    "- Use natural technical phrasing in each target language (proper gender/number agreement in de/es/fr/pt/ru; concise natural Japanese/Korean; clean Simplified Chinese with balanced CJK-ASCII spacing).",
+    "- For `zh` and `ja`, do NOT mix full-width '。' with a trailing ASCII period '.'.",
+    "- Return ONLY a single valid JSON object matching this exact schema (no commentary, no markdown fences):",
+    '  {"translations":{"owner/repo":{"de":"...","en":"...","es":"...","fr":"...","ja":"...","ko":"...","pt":"...","ru":"..." ,"zh":"..."}}}',
+  ].join("\n");
+
+  const payload = items.map((it) => ({
+    repo: `${it.owner}/${it.repo}`,
+    description: it.description,
+  }));
+
+  const userLines = [
+    `Translate the following ${payload.length} repository description(s) into all 9 languages (de, en, es, fr, ja, ko, pt, ru, zh):`,
+    JSON.stringify(payload, null, 2),
+  ];
+  if (validationFeedback) {
+    userLines.push("", `Previous output failed validation (${validationFeedback}). Fix it and return complete valid JSON for every listed repo.`);
+  }
+  return { systemPrompt, userPrompt: userLines.join("\n") };
+}
+
+export function applyTrendingTranslations(repos, translationsMap) {
+  if (!translationsMap || typeof translationsMap !== "object") return 0;
+  const byLower = new Map();
+  for (const [slug, descs] of Object.entries(translationsMap)) {
+    if (descs && typeof descs === "object") {
+      byLower.set(slug.toLowerCase(), descs);
+    }
+  }
+
+  let updated = 0;
+  for (const item of repos) {
+    if (!item.description || !item.description.trim()) continue;
+    const key = `${item.owner}/${item.repo}`.toLowerCase();
+    const translated = byLower.get(key);
+    if (!translated) continue;
+    const next = { ...(item.descriptions || {}) };
+    for (const lang of SUPPORTED_LANGS) {
+      if (typeof translated[lang] === "string" && translated[lang].trim()) {
+        next[lang] = translated[lang].trim();
+      }
+    }
+    item.descriptions = Object.fromEntries(SUPPORTED_LANGS.map((l) => [l, next[l] || ""]));
+    updated++;
+  }
+  return updated;
+}
+
 function restoreTarget(targetPath, prevRaw) {
   if (prevRaw !== null) {
     fs.writeFileSync(targetPath, prevRaw, "utf8");
   } else if (fs.existsSync(targetPath)) {
     fs.unlinkSync(targetPath);
   }
+}
+
+function appendTrendingSummary(report) {
+  const summaryFile = process.env.GITHUB_STEP_SUMMARY;
+  if (!summaryFile) return;
+  const c = report.cost || {};
+  const lines = [
+    "### GitHub Trending Sync",
+    "",
+    `- **Date**: \`${report.date}\` | **Repos**: ${report.total_repos} (${report.translated_count} newly translated, ${report.reused_count} cached)`,
+    `- **LLM**: \`${report.provider || "-"}/${report.model || "-"}\` | **Calls**: ${c.total_calls ?? 0} | **Tokens**: in=${c.input_tokens ?? 0} (cached=${c.cached_input_tokens ?? 0}), out=${c.output_tokens ?? 0}, think=${c.thinking_tokens ?? 0} | **Cost**: **${formatUsd(c.total_cost_usd ?? 0)}**`,
+    "",
+  ];
+  fs.appendFileSync(summaryFile, `${lines.join("\n")}\n`, "utf8");
 }
 
 async function main() {
@@ -489,37 +578,96 @@ async function main() {
     return;
   }
 
+  const costTracker = new CostTracker();
+  let resolvedProvider = args.provider;
+  let resolvedModel = args.model;
+
   if (needTranslation.length > 0) {
-    if (!process.env.GEMINI_API_KEY?.trim()) {
-      console.error("[trending] Missing GEMINI_API_KEY; cannot invoke Gemini CLI.");
+    let llmCfg;
+    try {
+      llmCfg = resolveLLMConfig({
+        provider: args.provider,
+        model: args.model,
+        baseUrl: args.baseUrl,
+      });
+    } catch (err) {
+      console.error(`[trending] Invalid LLM configuration: ${err.message}`);
+      restoreTarget(targetPath, prevRaw);
+      process.exit(1);
+    }
+    resolvedProvider = llmCfg.provider;
+    resolvedModel = llmCfg.model;
+    if (!llmCfg.apiKey) {
+      console.error(`[trending] Missing API key for provider "${llmCfg.provider}" (expected one of: ${llmCfg.envKeys.join(", ")}).`);
       restoreTarget(targetPath, prevRaw);
       process.exit(1);
     }
 
-    const prompt = [
-      `请补全 \`${relTarget}\` 中尚未翻译完整的仓库 \`descriptions\` 字段，将其补全为全部 9 种语种（\`de, en, es, fr, ja, ko, pt, ru, zh\`）。`,
-      "",
-      "严格要求：",
-      `- **仅允许修改 \`${relTarget}\` 文件中的 \`repos[].descriptions\` 字段**，严禁改动 \`rank\`、\`owner\`、\`repo\`、\`url\`、\`description\`、\`language\`、\`stars\`、\`forks\`、\`today_stars\`、\`built_by\`、\`date\`、\`updated_at\` 等其他任何字段，也不要修改其他文件，不要执行 git commit 或 git push。`,
-      `- 对于 \`description\` 非空但 \`descriptions\` 缺少语种的仓库（本次待补全：${needTranslation.join(", ")}），将 \`description\` 准确、简洁、自然地翻译为 \`de, en, es, fr, ja, ko, pt, ru, zh\` 共 9 种语言（若原文非英文，请把 \`en\` 也规范为对应英文；专有名词、产品名、技术术语保持原样）。`,
-      "- 已有完整 9 语种的条目保持原样不动。",
-      "- 写入合法的格式化 JSON（2 空格缩进）后直接结束。",
-    ].join("\n");
+    const needSet = new Set(needTranslation.map((s) => s.toLowerCase()));
+    const targetItems = repos.filter((r) => needSet.has(`${r.owner}/${r.repo}`.toLowerCase()) && r.description?.trim());
 
-    const geminiArgs = ["-p", prompt, "--yolo"];
-    if (args.model) geminiArgs.unshift("-m", args.model);
-
-    console.log(`[trending] Launching Gemini CLI to translate ${needTranslation.length} description(s)...`);
-    const agentRes = run("gemini", geminiArgs, {
-      timeout: args.timeoutMs,
-      env: { ...process.env, GEMINI_CLI_TRUST_WORKSPACE: "true" },
-    });
-
-    if (agentRes.error || agentRes.status !== 0) {
-      console.error(
-        "[trending] Gemini CLI failed:",
-        agentRes.error?.message || (agentRes.stderr || agentRes.stdout || "").slice(-400)
+    let lastErr = "";
+    let translatedOk = false;
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const { systemPrompt, userPrompt } = buildTrendingTranslationPrompts(targetItems, lastErr);
+      console.log(
+        `[trending] Calling ${llmCfg.provider}/${llmCfg.model} API to translate ${targetItems.length} description(s)${attempt > 0 ? " (retry)" : ""}...`
       );
+      try {
+        const res = await callLLM({
+          provider: llmCfg.provider,
+          model: llmCfg.model,
+          baseUrl: llmCfg.baseUrl,
+          apiKey: llmCfg.apiKey,
+          systemPrompt,
+          userPrompt,
+          jsonMode: true,
+          maxTokens: 8192,
+          temperature: 0.1,
+          thinkingLevel: args.thinkingLevel,
+          thinkingBudget: args.thinkingBudget,
+          timeoutMs: args.timeoutMs,
+          label: `trending:${bjtDate}`,
+          costTracker,
+          costGroup: "trending",
+        });
+
+        const parsed = extractJsonPayload(res.text);
+        const translationsMap =
+          parsed?.translations && typeof parsed.translations === "object" ? parsed.translations : parsed;
+        if (!translationsMap || typeof translationsMap !== "object") {
+          lastErr = "LLM response did not contain a valid JSON translations object";
+          continue;
+        }
+
+        applyTrendingTranslations(repos, translationsMap);
+        const payload = {
+          schema_version: 1,
+          date: bjtDate,
+          updated_at: now.toISOString(),
+          repos,
+        };
+        const errMsg = validateTrendingData(payload);
+        if (errMsg) {
+          lastErr = errMsg;
+          console.warn(`[trending] Validation after API attempt ${attempt + 1} failed: ${errMsg}`);
+          continue;
+        }
+
+        fs.writeFileSync(targetPath, `${JSON.stringify(payload, null, 2)}\n`, "utf8");
+        console.log(
+          `[trending] Translated ${targetItems.length} description(s) via ${llmCfg.provider}/${llmCfg.model} in ${(res.elapsedMs / 1000).toFixed(1)}s (in=${res.usage.inputTokens}, out=${res.usage.outputTokens}, think=${res.usage.thinkingTokens}, cost=${formatUsd(res.costUsd)}).`
+        );
+        translatedOk = true;
+        break;
+      } catch (err) {
+        lastErr = err.message;
+        console.error(`[trending] API translation attempt ${attempt + 1} error: ${err.message}`);
+      }
+    }
+
+    if (!translatedOk) {
+      console.error(`[trending] Failed to translate descriptions: ${lastErr}`);
       restoreTarget(targetPath, prevRaw);
       process.exit(1);
     }
@@ -542,6 +690,21 @@ async function main() {
   }
 
   console.log(`[trending] Validated ${relTarget} (${finalData.repos.length} repos, all 9 languages).`);
+
+  const trendingReport = {
+    date: bjtDate,
+    total_repos: finalData.repos.length,
+    translated_count: needTranslation.length,
+    reused_count: stats.reusedCount,
+    provider: resolvedProvider,
+    model: resolvedModel,
+    cost: costTracker.toSummary(),
+  };
+  if (args.reportPath) {
+    fs.mkdirSync(path.dirname(args.reportPath), { recursive: true });
+    fs.writeFileSync(args.reportPath, `${JSON.stringify(trendingReport, null, 2)}\n`, "utf8");
+  }
+  appendTrendingSummary(trendingReport);
 
   if (args.commit) {
     const diffCheck = run("git", ["status", "--porcelain", relTarget]);

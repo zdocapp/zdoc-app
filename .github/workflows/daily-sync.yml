@@ -1,12 +1,17 @@
-name: Daily README & Trending Auto Sync
+name: Daily README Incremental & Trending API Sync
 
-# NOTE: Automatic cron schedule is intentionally disabled to avoid unexpected Gemini API costs.
-# Daily Trending + README sync now runs locally via Coding Agent (see AGENTS.md section 4).
-# Keep workflow_dispatch available for emergency manual cloud runs only.
+# Direct multi-provider LLM API workflow (zero headless Coding Agent CLI):
+#   - Translates daily GitHub Trending (9 languages) via single-turn JSON API
+#   - Incrementally syncs pure OUTDATED READMEs (<= 50 KB, diff <= 16 KB) via surgical patch API
+#   - Defers NEW, INCOMPLETE, and giant (> 50 KB) repos cleanly to local Coding Agent
+#   - Enforces hard USD cost cap (--max-cost-usd) and full strict validation + Astro build gate
+#
+# Switch provider/model anytime via repository Variables (`LLM_PROVIDER`, `LLM_MODEL`, `TRENDING_MODEL`)
+# or manual `workflow_dispatch` inputs. First-round default: `gemini` (`gemini-3.5-flash-lite`).
 on:
-  # schedule:
-  #   - cron: "23 16 * * *"
-  #   - cron: "37 21 * * *"
+  schedule:
+    # Daily at 00:23 BJT (16:23 UTC) — activates once merged to default branch (`main`).
+    - cron: "23 16 * * *"
   workflow_dispatch:
     inputs:
       repo:
@@ -18,28 +23,55 @@ on:
         type: boolean
         required: false
         default: false
-      max_repos:
-        description: "Max README repos to translate in a single run"
+      provider:
+        description: "LLM provider ('default' uses repo variable LLM_PROVIDER or falls back to gemini)"
+        type: choice
         required: false
-        default: "25"
-      max_bytes:
-        description: "Full-translation size limit in bytes (default 102400 = 100 KB; giant OUTDATED repos use max_diff_bytes)"
-        required: false
-        default: "102400"
-      max_diff_bytes:
-        description: "Incremental diff size limit in bytes for giant READMEs > max_bytes (default 40960 = 40 KB)"
-        required: false
-        default: "40960"
-      time_budget_minutes:
-        description: "Soft time budget in minutes before deferring remaining repos to next slot (default 35)"
-        required: false
-        default: "35"
+        default: "default"
+        options:
+          - default
+          - gemini
+          - deepseek
+          - openai
+          - anthropic
+          - openrouter
+          - openai-compat
       model:
-        description: "Optional Gemini model override (leave empty for Gemini CLI default)"
+        description: "Optional model override for README incremental sync (empty = provider default, e.g. gemini-3.5-flash-lite)"
         required: false
         default: ""
+      trending_model:
+        description: "Optional model override for GitHub Trending descriptions (empty = same as model/default)"
+        required: false
+        default: ""
+      thinking_level:
+        description: "Gemini 3/4 thinking level (MINIMAL / LOW / MEDIUM / HIGH; auto-clamped per model)"
+        type: choice
+        required: false
+        default: "MINIMAL"
+        options:
+          - MINIMAL
+          - LOW
+          - MEDIUM
+          - HIGH
+      max_cost_usd:
+        description: "Hard USD cost ceiling for README incremental sync per run (default 1.00)"
+        required: false
+        default: "1.00"
+      max_repos:
+        description: "Max pure OUTDATED repos to translate in a single run (default 15)"
+        required: false
+        default: "15"
+      max_bytes:
+        description: "Max source README size in bytes for cloud API sync (default 51200 = 50 KB)"
+        required: false
+        default: "51200"
+      max_diff_bytes:
+        description: "Max incremental diff size in bytes (default 16384 = 16 KB)"
+        required: false
+        default: "16384"
       dry_run:
-        description: "Check READMEs only without invoking Gemini CLI or pushing"
+        description: "Check repos only without invoking LLM API or pushing"
         type: boolean
         required: false
         default: false
@@ -55,7 +87,7 @@ permissions:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -67,6 +99,32 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: "22"
+
+      - name: Resolve LLM configuration
+        id: llm
+        env:
+          INPUT_PROVIDER: ${{ inputs.provider }}
+          INPUT_MODEL: ${{ inputs.model }}
+          INPUT_TRENDING_MODEL: ${{ inputs.trending_model }}
+          INPUT_THINKING_LEVEL: ${{ inputs.thinking_level }}
+          VAR_PROVIDER: ${{ vars.LLM_PROVIDER }}
+          VAR_MODEL: ${{ vars.LLM_MODEL }}
+          VAR_TRENDING_MODEL: ${{ vars.TRENDING_MODEL }}
+          VAR_THINKING_LEVEL: ${{ vars.LLM_THINKING_LEVEL }}
+        run: |
+          if [ -n "$INPUT_PROVIDER" ] && [ "$INPUT_PROVIDER" != "default" ]; then
+            PROVIDER="$INPUT_PROVIDER"
+          else
+            PROVIDER="${VAR_PROVIDER:-gemini}"
+          fi
+          MODEL="${INPUT_MODEL:-${VAR_MODEL:-}}"
+          TRENDING_MODEL="${INPUT_TRENDING_MODEL:-${VAR_TRENDING_MODEL:-$MODEL}}"
+          THINKING_LEVEL="${INPUT_THINKING_LEVEL:-${VAR_THINKING_LEVEL:-MINIMAL}}"
+          echo "provider=$PROVIDER" >> "$GITHUB_OUTPUT"
+          echo "model=$MODEL" >> "$GITHUB_OUTPUT"
+          echo "trending_model=$TRENDING_MODEL" >> "$GITHUB_OUTPUT"
+          echo "thinking_level=$THINKING_LEVEL" >> "$GITHUB_OUTPUT"
+          echo "Resolved LLM config: provider=$PROVIDER, model=${MODEL:-<default>}, trending_model=${TRENDING_MODEL:-<default>}, thinking_level=$THINKING_LEVEL"
 
       - name: Fast read-only check for upstream README updates
         id: precheck
@@ -83,8 +141,19 @@ jobs:
           set +e
           OUT=$(node "${ARGS[@]}")
           set -e
-          COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0)+(s.RENAMED||0));' "$OUT")
-          TRANSLATE_COUNT=$(node -e 'const d = JSON.parse(process.argv[1]); const s = d.summary || {}; console.log((s.NEW||0)+(s.OUTDATED||0)+(s.INCOMPLETE||0));' "$OUT")
+          INCREMENTAL_COUNT=$(node -e '
+            const d = JSON.parse(process.argv[1]);
+            const rows = d.results || [];
+            const inc = rows.filter(r => r.status === "OUTDATED" && (!r.missing_langs || r.missing_langs.length === 0)).length;
+            const ren = rows.filter(r => r.status === "RENAMED").length;
+            console.log(inc + ren);
+          ' "$OUT")
+          DEFERRED_LOCAL=$(node -e '
+            const d = JSON.parse(process.argv[1]);
+            const rows = d.results || [];
+            const def = rows.filter(r => r.status === "NEW" || r.status === "INCOMPLETE" || (r.status === "OUTDATED" && (r.missing_langs || []).length > 0)).length;
+            console.log(def);
+          ' "$OUT")
           ERRS=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.summary||{}).ERROR||0);' "$OUT")
           LINK_LOST=$(node -e 'const d = JSON.parse(process.argv[1]); console.log((d.results||[]).filter(r=>r.link_lost).length);' "$OUT")
           TODAY_TRENDING=$(node -e 'const d = new Date(Date.now() + 8*3600*1000).toISOString().slice(0,10); const [y,m] = d.split("-"); console.log(`content/trending/${y}/${m}/${d}.json`);')
@@ -92,19 +161,15 @@ jobs:
           if [ "$INPUT_SKIP_TRENDING" = "true" ] || [ -n "$INPUT_REPO" ]; then
             RUN_TRENDING="false"
           elif [ "$EVENT_NAME" = "schedule" ] && [ -f "$TODAY_TRENDING" ]; then
-            echo "Today's trending snapshot already exists ($TODAY_TRENDING); skipping on backup schedule."
+            echo "Today's trending snapshot already exists ($TODAY_TRENDING); skipping."
             RUN_TRENDING="false"
           fi
-          echo "actionable=$COUNT" >> "$GITHUB_OUTPUT"
-          echo "translate_count=$TRANSLATE_COUNT" >> "$GITHUB_OUTPUT"
+          echo "actionable=$INCREMENTAL_COUNT" >> "$GITHUB_OUTPUT"
+          echo "deferred_local=$DEFERRED_LOCAL" >> "$GITHUB_OUTPUT"
           echo "errors=$ERRS" >> "$GITHUB_OUTPUT"
           echo "link_lost=$LINK_LOST" >> "$GITHUB_OUTPUT"
           echo "run_trending=$RUN_TRENDING" >> "$GITHUB_OUTPUT"
-          echo "Found $COUNT actionable repo(s) ($TRANSLATE_COUNT need translation), $ERRS check error(s), $LINK_LOST link-lost warning(s), run_trending=$RUN_TRENDING."
-
-      - name: Install Gemini CLI
-        if: (steps.precheck.outputs.translate_count != '0' || steps.precheck.outputs.run_trending == 'true') && inputs.dry_run != true
-        run: npm install -g @google/gemini-cli
+          echo "Found $INCREMENTAL_COUNT cloud-actionable repo(s) (pure OUTDATED + RENAMED), $DEFERRED_LOCAL deferred to local (NEW/INCOMPLETE), $ERRS check error(s), $LINK_LOST link-lost warning(s), run_trending=$RUN_TRENDING."
 
       - name: Configure Git identity
         if: (steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.run_trending == 'true') && inputs.dry_run != true
@@ -112,18 +177,24 @@ jobs:
           git config user.name "neo"
           git config user.email "neo.dowithless@gmail.com"
 
-      - name: Sync GitHub Trending (9 languages)
+      - name: Sync GitHub Trending (9 languages via direct LLM API)
         id: trending
         if: steps.precheck.outputs.run_trending == 'true' && inputs.dry_run != true
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_CLI_TRUST_WORKSPACE: "true"
-          INPUT_MODEL: ${{ inputs.model }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_PROVIDER: ${{ steps.llm.outputs.provider }}
+          TRENDING_MODEL: ${{ steps.llm.outputs.trending_model }}
         run: |
           BEFORE=$(git rev-parse HEAD)
-          ARGS=("content/scripts/sync-trending.mjs" "--commit")
-          if [ -n "$INPUT_MODEL" ]; then
-            ARGS+=("--model" "$INPUT_MODEL")
+          ARGS=("content/scripts/sync-trending.mjs" "--commit" "--provider" "$LLM_PROVIDER" "--thinking-level" "MINIMAL" "--report" ".tmp/trending-report.json")
+          if [ -n "$TRENDING_MODEL" ]; then
+            ARGS+=("--model" "$TRENDING_MODEL")
           fi
           set +e
           node "${ARGS[@]}"
@@ -141,24 +212,37 @@ jobs:
             echo "updated=0" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Run daily README Agent sync
+      - name: Run daily README incremental API sync
         id: sync
         if: steps.precheck.outputs.actionable != '0' || steps.precheck.outputs.errors != '0' || steps.precheck.outputs.link_lost != '0'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_CLI_TRUST_WORKSPACE: "true"
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ vars.LLM_BASE_URL }}
+          LLM_PROVIDER: ${{ steps.llm.outputs.provider }}
+          LLM_MODEL: ${{ steps.llm.outputs.model }}
+          THINKING_LEVEL: ${{ steps.llm.outputs.thinking_level }}
           INPUT_REPO: ${{ inputs.repo }}
+          INPUT_MAX_COST_USD: ${{ inputs.max_cost_usd }}
           INPUT_MAX_REPOS: ${{ inputs.max_repos }}
           INPUT_MAX_BYTES: ${{ inputs.max_bytes }}
           INPUT_MAX_DIFF_BYTES: ${{ inputs.max_diff_bytes }}
-          INPUT_TIME_BUDGET_MINUTES: ${{ inputs.time_budget_minutes }}
-          INPUT_MODEL: ${{ inputs.model }}
           INPUT_DRY_RUN: ${{ inputs.dry_run }}
         run: |
-          ARGS=("content/scripts/daily-agent-sync.mjs" "--report" ".tmp/daily-sync-report.json")
+          ARGS=("content/scripts/daily-api-sync.mjs" "--provider" "$LLM_PROVIDER" "--thinking-level" "$THINKING_LEVEL" "--report" ".tmp/daily-sync-report.json")
+          if [ -n "$LLM_MODEL" ]; then
+            ARGS+=("--model" "$LLM_MODEL")
+          fi
           if [ -n "$INPUT_REPO" ]; then
             ARGS+=("--repo" "$INPUT_REPO")
+          fi
+          if [ -n "$INPUT_MAX_COST_USD" ]; then
+            ARGS+=("--max-cost-usd" "$INPUT_MAX_COST_USD")
           fi
           if [ -n "$INPUT_MAX_REPOS" ]; then
             ARGS+=("--max-repos" "$INPUT_MAX_REPOS")
@@ -169,21 +253,12 @@ jobs:
           if [ -n "$INPUT_MAX_DIFF_BYTES" ]; then
             ARGS+=("--max-diff-bytes" "$INPUT_MAX_DIFF_BYTES")
           fi
-          if [ -n "$INPUT_TIME_BUDGET_MINUTES" ]; then
-            BUDGET_MS=$(node -e 'const m = Number(process.argv[1]); if (Number.isFinite(m) && m > 0) console.log(Math.round(m * 60000));' "$INPUT_TIME_BUDGET_MINUTES")
-            if [ -n "$BUDGET_MS" ]; then
-              ARGS+=("--time-budget-ms" "$BUDGET_MS")
-            fi
-          fi
-          if [ -n "$INPUT_MODEL" ]; then
-            ARGS+=("--model" "$INPUT_MODEL")
-          fi
           if [ "$INPUT_DRY_RUN" = "true" ]; then
             ARGS+=("--dry-run")
           fi
           node "${ARGS[@]}"
-          UPDATED=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log(r.updated.length);')
-          ATTENTION=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log(r.failed.length + (r.dry_run ? 0 : r.skipped.length + (r.link_lost || []).length));')
+          UPDATED=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log((r.updated||[]).length);')
+          ATTENTION=$(node -e 'const r=JSON.parse(require("fs").readFileSync(".tmp/daily-sync-report.json","utf8")); console.log((r.failed||[]).length + (r.link_lost||[]).length);')
           echo "updated=$UPDATED" >> "$GITHUB_OUTPUT"
           echo "attention=$ATTENTION" >> "$GITHUB_OUTPUT"
 
@@ -232,13 +307,14 @@ jobs:
           pnpm --dir web install --frozen-lockfile
           pnpm --dir web build
 
-      - name: Push verified commits to main
+      - name: Push verified commits to current branch
         if: steps.publish_check.outputs.should_push == 'true'
         run: |
-          git pull --rebase origin main
-          git push origin HEAD:main
+          BRANCH="${GITHUB_REF_NAME:-main}"
+          git pull --rebase origin "$BRANCH"
+          git push origin "HEAD:$BRANCH"
 
-      - name: Open issue when any repo or trending sync needs attention
+      - name: Open issue when any repo or trending sync fails
         if: (steps.sync.outputs.attention != '' && steps.sync.outputs.attention != '0') || steps.trending.outputs.failed == 'true'
         uses: actions/github-script@v9
         with:
@@ -248,43 +324,36 @@ jobs:
             const hasReport = fs.existsSync(".tmp/daily-sync-report.json");
             const report = hasReport
               ? JSON.parse(fs.readFileSync(".tmp/daily-sync-report.json", "utf8"))
-              : { updated: [], deferred: [], skipped: [], link_lost: [], failed: [] };
-            const deferred = report.deferred || [];
-            const linkLost = report.link_lost || [];
+              : { updated: [], deferred_local: [], deferred_budget: [], link_lost: [], failed: [], cost: {} };
             const trendingFailed = "${{ steps.trending.outputs.failed }}" === "true";
+            const totalUsd = Number(report.cost?.total_cost_usd || 0).toFixed(4);
 
             const lines = [
-              `Automated daily sync on **${date}** completed with items requiring attention:`,
+              `Automated daily API sync on **${date}** completed with items requiring attention:`,
               "",
-              `- READMEs updated & pushed: **${report.updated.length}**`,
-              `- READMEs deferred (next slot): **${deferred.length}**`,
-              `- READMEs skipped: **${report.skipped.length}**`,
-              `- Partner links lost: **${linkLost.length}**`,
-              `- READMEs failed: **${report.failed.length}**`,
+              `- LLM: \`${report.provider || "-"}/${report.model || "-"}\` | README API Cost: **$${totalUsd}**`,
+              `- READMEs updated & pushed: **${(report.updated || []).length}**`,
+              `- Deferred to local (NEW/INCOMPLETE/giant): **${(report.deferred_local || []).length}**`,
+              `- Deferred by budget/cap: **${(report.deferred_budget || []).length}**`,
+              `- Partner links lost: **${(report.link_lost || []).length}**`,
+              `- READMEs failed: **${(report.failed || []).length}**`,
               `- GitHub Trending sync: **${trendingFailed ? "FAILED" : "OK"}**`,
               "",
             ];
             if (trendingFailed) {
               lines.push("### Trending Sync Failed", "", "- Daily `content/trending/YYYY/MM/YYYY-MM-DD.json` update failed (previous snapshots preserved).", "");
             }
-            if (linkLost.length > 0) {
+            if ((report.link_lost || []).length > 0) {
               lines.push("### Partner Link Lost (Check Upstream README)", "");
-              for (const l of linkLost) {
+              for (const l of report.link_lost) {
                 lines.push(`- \`${l.repo}\`: ${l.reason}`);
               }
               lines.push("");
             }
-            if (report.failed.length > 0) {
-              lines.push("### Failed READMEs (recommend Doubao / manual fallback)", "");
+            if ((report.failed || []).length > 0) {
+              lines.push("### Failed READMEs (recommend local Coding Agent fallback)", "");
               for (const f of report.failed) {
                 lines.push(`- \`${f.repo}\`: ${f.reason}`);
-              }
-              lines.push("");
-            }
-            if (report.skipped.length > 0) {
-              lines.push("### Skipped READMEs", "");
-              for (const s of report.skipped) {
-                lines.push(`- \`${s.repo}\`: ${s.reason}`);
               }
               lines.push("");
             }
@@ -293,6 +362,6 @@ jobs:
             await github.rest.issues.create({
               owner: context.repo.owner,
               repo: context.repo.repo,
-              title: `[Daily Sync] ${date} — ${report.failed.length} failed, ${report.skipped.length} skipped${linkLost.length > 0 ? `, ${linkLost.length} link lost` : ""}${trendingFailed ? ", trending failed" : ""}`,
+              title: `[Daily API Sync] ${date} — ${(report.failed || []).length} failed${(report.link_lost || []).length > 0 ? `, ${report.link_lost.length} link lost` : ""}${trendingFailed ? ", trending failed" : ""}`,
               body: lines.join("\n"),
             });
