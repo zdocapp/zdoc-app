@@ -1,72 +1,63 @@
 <div align="center">
 
-<img src="docs/assets/icon.png" width="108" height="108" alt="Иконка приложения Noda" />
+<img src="docs/assets/icon.png" width="104" height="104" alt="Иконка приложения Noda" />
 
 # Noda
 
-**Позвольте Claude Code и Codex рисовать архитектурные диаграммы — а затем дорабатывайте их нативно на macOS.**
+### Позвольте Claude Code и Codex рисовать архитектурные диаграммы — а затем дорабатывайте их нативно на macOS.
 
-*Эскизный стиль Excalidraw × архитектурная точность Draw.io · Встроенный `noda` CLI и Agent Skill · 3,5 МБ на чистом Swift*
+*Эскизная теплота в духе Excalidraw × архитектурная точность в духе Draw.io · Встроенный `noda` CLI и Agent Skill · Чистый Swift, без Electron*
 
 <p>
-  <a href="https://woodui.com/noda/en/">
-    <img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="Официальный сайт" />
-  </a>
-  <a href="https://woodui.com/noda/en/templates/">
-    <img src="https://img.shields.io/badge/Templates-Template%20Center-0EA5E9?style=flat-square" alt="Центр шаблонов" />
-  </a>
-  <a href="https://github.com/woodti/noda/releases/latest">
-    <img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="Последний релиз" />
-  </a>
+  <a href="https://woodui.com/noda/en/"><img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="Официальный сайт" /></a>
+  <a href="https://woodui.com/noda/en/templates/"><img src="https://img.shields.io/badge/Templates-10%20Free%20Boards-0EA5E9?style=flat-square" alt="Центр шаблонов" /></a>
+  <a href="https://github.com/woodti/noda/releases/latest"><img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="Последний релиз" /></a>
   <img src="https://img.shields.io/badge/macOS-26%2B%20Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 26+ Apple Silicon" />
   <img src="https://img.shields.io/badge/Swift-Pure%20Native-F05138?style=flat-square&logo=swift&logoColor=white" alt="Чистый Swift" />
   <img src="https://img.shields.io/badge/Apple-Notarized-0CA678?style=flat-square&logo=apple&logoColor=white" alt="Нотаризовано Apple" />
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-7950F2?style=flat-square" alt="Лицензия MIT" />
-  </a>
-  <a href="https://linux.do/">
-    <img src="https://img.shields.io/badge/LINUX%20DO-Community-f8c12c?style=flat-square" alt="LINUX DO" />
-  </a>
-  <a href="https://t.me/noda_mac">
-    <img src="https://img.shields.io/badge/Telegram-Community-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Группа в Telegram" />
-  </a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7950F2?style=flat-square" alt="Лицензия MIT" /></a>
+  <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX%20DO-Community-f8c12c?style=flat-square" alt="LINUX DO" /></a>
+  <a href="https://t.me/noda_mac"><img src="https://img.shields.io/badge/Telegram-Community-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Группа в Telegram" /></a>
 </p>
 
 <p>
-  <a href="#use-with-claude-code--codex"><b>Claude Code &amp; Codex</b></a> ·
-  <a href="#two-visual-engines"><b>Визуальные стили</b></a> ·
-  <a href="#why-noda"><b>Сравнение</b></a> ·
-  <a href="#installation"><b>Установка</b></a> ·
-  <a href="https://woodui.com/noda/en/templates/"><b>Шаблоны</b></a> ·
-  <a href="README.zh-CN.md"><b>简体中文</b></a>
+  <b>English</b> ·
+  <a href="README.zh-CN.md">简体中文</a> ·
+  <a href="README.zh-TW.md">繁體中文</a> ·
+  <a href="README.ja.md">日本語</a> ·
+  <a href="README.ko.md">한국어</a> ·
+  <a href="README.de.md">Deutsch</a> ·
+  <a href="README.es.md">Español</a> ·
+  <a href="README.fr.md">Français</a>
 </p>
 
-<!-- Keep these links. Translations will automatically update with the README. -->
-[简体中文](README.zh-CN.md) |
-[Deutsch](https://zdoc.app/de/woodti/noda) | 
-[Español](https://zdoc.app/es/woodti/noda) | 
-[Français](https://zdoc.app/fr/woodti/noda) | 
-[日本語](https://zdoc.app/ja/woodti/noda) | 
-[한국어](https://zdoc.app/ko/woodti/noda) | 
-[Português](https://zdoc.app/pt/woodti/noda) | 
-[Русский](https://zdoc.app/ru/woodti/noda)
+<p>
+  <a href="#use-with-claude-code--codex">Claude Code &amp; Codex</a> ·
+  <a href="#two-visual-engines">Двойные стили</a> ·
+  <a href="#mind-maps-tables--fluid-editing">Интеллект-карты &amp; таблицы</a> ·
+  <a href="#why-noda">Сравнение</a> ·
+  <a href="#installation">Установка</a> ·
+  <a href="https://woodui.com/noda/en/docs/cli-and-agent-skill/">Документация CLI</a>
+</p>
 
 <br />
 
-<img src="docs/assets/hero-showcase.gif" alt="Демо Noda: эскизный и чертёжный стили, архитектурные диаграммы, интеллект-карты и интерактивные таблицы" width="100%" />
+<img src="docs/assets/hero-showcase.gif" alt="Демо нативной доски Noda для macOS: эскизный и инженерно-чертёжный стили, архитектурные диаграммы, интеллект-карты и интерактивные таблицы" width="100%" />
 
 </div>
 
 ---
 
-> **Хватит довольствоваться статическим ASCII или одноразовыми блоками Mermaid в чате.**
-> Noda предоставляет **Claude Code**, **Codex** и другим ИИ-агентам для разработки нативный CLI (`noda`) и Agent Skill для создания, инспектирования, точечного редактирования и экспорта настоящих диаграмм — а вы можете перетаскивать элементы, перестраивать связи, менять стиль и доводить их до идеала в **нативном macOS-приложении весом 3,5 МБ на чистом Swift** без Electron, с масштабированием 120 Гц и локальными файлами `.noda`.
+> **Хватит довольствоваться статичным ASCII-артом или одноразовыми блоками Mermaid в чате терминала.**
+> **Noda** — это local-first-**приложение для досок и диаграмм на macOS на чистом Swift** (без Electron, без сторонних зависимостей, открытый код MIT) со встроенными **CLI `noda`** и **Agent Skill**. Позвольте **Claude Code**, **Codex**, **Cursor** или **OpenCode** просканировать вашу кодовую базу и создавать или точечно править настоящие `.noda`-диаграммы — а вы в это время перетаскиваете макет, переключаете стили Sketchy ↔ инженерный чертёж и экспортируете 2× Retina PNG/SVG на 120 Гц.
+>
+> 🌐 **Сайт**: [woodui.com/noda/en](https://woodui.com/noda/en/) · 🧩 **Бесплатные шаблоны**: [Центр шаблонов](https://woodui.com/noda/en/templates/) · 📖 **Руководство CLI**: [Документация CLI и Agent Skill](https://woodui.com/noda/en/docs/cli-and-agent-skill/)
 
 ---
 
 ## Использование с Claude Code и Codex
 
-Настройте прямое рисование ИИ-агентами в Noda за 30 секунд:
+Настройте прямое рисование ИИ-агентами на вашем нативном холсте macOS за 30 секунд:
 
 ### 1. Установите Noda и `noda` CLI
 
@@ -74,30 +65,25 @@
 brew install --cask woodti/tap/noda
 ```
 
-*(Предпочитаете прямой DMG? Скачайте с [GitHub Releases](https://github.com/woodti/noda/releases/latest) и создайте символическую ссылку `/Applications/Noda.app/Contents/Helpers/noda` в `/opt/homebrew/bin/noda`.)*
+*(Установили из DMG? Сделайте встроенный CLI доступным командой `ln -sf /Applications/Noda.app/Contents/Helpers/noda /opt/homebrew/bin/noda`.)*
 
-### 2. Добавьте Agent Skill
+### 2. Добавьте официальный плагин или Agent Skill
 
-**Claude Code** (официальный маркетплейс плагинов):
-```bash
-/plugin install noda --marketplace woodti/noda
-```
-
-**Codex / Cursor / OpenCode / Claude Code** (через `skills`):
-```bash
-npx skills add woodti/noda
-```
+| Инструмент | Команда установки |
+| :--- | :--- |
+| **Claude Code** (официальный плагин) | `/plugin install noda --marketplace woodti/noda` |
+| **Codex / Cursor / OpenCode / Claude Code** | `npx skills add woodti/noda` |
 
 ### 3. Попросите вашего ИИ-агента нарисовать схему
 
 - *«Просканируй этот репозиторий и нарисуй архитектуру сервисов в Noda в чертёжном стиле (blueprint).»*
-- *«Прочитай доску `Order Service` в Noda, добавь кэш Redis и Kafka DLQ, а затем открой её.»*
+- *«Прочитай доску `Order Service` в Noda, добавь кэш Redis и Kafka DLQ, не двигая существующие узлы, а затем открой её.»*
 - *«Преврати `docs/rfc-auth.md` в сбалансированную интеллект-карту и таблицу сравнения SLA на второй странице.»*
 - *«Экспортируй `Order Service` в PNG 2× по пути `./docs/architecture.png` для PR.»*
 
-### Горячая перезагрузка + отмена в один шаг по `⌘Z`
+### Горячая перезагрузка холста + отмена в один шаг по `⌘Z`
 
-Когда агент выполняет `noda patch` или `noda mermaid` для доски, уже открытой в **Noda.app**, холст **автоматически обновляется на лету** и сохраняет снимок состояния — нажмите `⌘Z` в любой момент, чтобы откатить правку агента, или продолжайте дорабатывать макет вручную.
+Когда агент выполняет `noda patch` или `noda mermaid` для доски, открытой в **Noda.app**, холст **обновляется на лету прямо на месте**, сохраняя вашу область просмотра и записывая снимок для отмены — нажмите `⌘Z` в любой момент, чтобы откатить правку агента, или продолжайте дорабатывать макет вручную.
 
 <details>
 <summary><b>Посмотреть команды <code>noda</code> CLI, которые использует ваш агент</b></summary>
@@ -131,7 +117,7 @@ EOF
 noda mindmap "Roadmap" --outline @roadmap.md --layout balanced --open
 noda table "Order Service" --new-page "SLAs" --markdown @slas.md
 noda export "Order Service" --to ./docs/architecture.png --scale 2
-noda schema   # Full CanvasPatchBatch JSON schema for AI agents
+noda schema   # Print full CanvasPatchBatch JSON schema for AI agents
 ```
 
 </details>
@@ -145,12 +131,12 @@ noda schema   # Full CanvasPatchBatch JSON schema for AI agents
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/assets/style-sketchy.png" alt="Стиль Sketchy на теме Warm Paper" />
+      <img src="docs/assets/style-sketchy.png" alt="Стиль Sketchy в Noda на теме Warm Paper" />
       <br />
       <sub><b>Sketchy · Warm Paper</b> — дружелюбная рукописная наглядность для поиска идей</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/style-blueprint.png" alt="Стиль Architectural на инженерной теме Blueprint" />
+      <img src="docs/assets/style-blueprint.png" alt="Стиль Architectural в Noda на инженерной теме Blueprint" />
       <br />
       <sub><b>Architectural · Blueprint</b> — чёткие векторы и ортогональные линии, готовые к ревью</sub>
     </td>
@@ -162,12 +148,12 @@ noda schema   # Full CanvasPatchBatch JSON schema for AI agents
 
 ---
 
-## Интеллект-карты, интерактивные таблицы и плавное редактирование
+## Интеллект-карты, таблицы и плавное редактирование
 
 Больше, чем просто прямоугольники и стрелки — Noda объединяет три самых востребованных инженерных формата визуализации (**архитектурные диаграммы, интеллект-карты и структурированные таблицы**) на одном бесконечном нативном холсте.
 
 <div align="center">
-  <img src="docs/assets/canvas-workflow.gif" alt="Плавающая панель типографики Liquid Glass, инспектор и многовариантные раскладки интеллект-карт" width="100%" />
+  <img src="docs/assets/canvas-workflow.gif" alt="Плавающая панель типографики Liquid Glass в Noda, инспектор и многовариантные раскладки интеллект-карт" width="100%" />
 </div>
 
 <br />
@@ -180,18 +166,19 @@ noda schema   # Full CanvasPatchBatch JSON schema for AI agents
 
 ## Локальная галерея, мгновенный поиск и встроенная ИИ-студия
 
-Всё хранится в виде аккуратных локальных JSON-файлов в `~/Documents/Noda/` — их легко структурировать, версионировать в Git или синхронизировать через iCloud.
+Всё хранится в виде переносимых, версионируемых локальных JSON-файлов в `~/Documents/Noda/` — готовых для Finder, Git или iCloud, без привязки к облаку.
 
 <div align="center">
-  <img src="docs/assets/ai-search-gallery.gif" alt="Визуальная галерея, папки, мгновенный поиск, AI & Skills Studio, Mermaid Studio и палитра команд" width="100%" />
+  <img src="docs/assets/ai-search-gallery.gif" alt="Визуальная галерея Noda, настоящие папки, мгновенный поиск, AI & Skills Studio, Mermaid Studio и палитра команд" width="100%" />
 </div>
 
 <br />
 
 - **Визуальная галерея и настоящие папки (`⇧⌘O`)**: галерея с живыми миниатюрами, сопоставленная 1:1 с реальными вложенными папками на диске, с закреплением, дублированием и мгновенной фильтрацией по папкам.
-- **Полнотекстовый поиск быстрее миллисекунды (`⌘F`) и macOS Spotlight**: ищите по всем доскам и страницам по тексту, `#tag`, `@role` или инициалам китайского пиньиня — плюс автоматическая индексация в macOS Spotlight.
+- **Полнотекстовый поиск быстрее миллисекунды (`⌘F`) и macOS Spotlight**: ищите по всем доскам и страницам по тексту, `#tag`, `@role` или инициалам китайского пиньиня — плюс автоматическая индексация через macOS CoreSpotlight.
 - **Встроенная AI & Skills Studio (`⇧⌘A`)**: создавайте диаграммы, интеллект-карты, таблицы или точечные правки прямо в приложении через **DeepSeek**, **Apple Intelligence**, любой **OpenAI-совместимый эндпоинт** или локальную **Ollama**, опираясь на комбинируемые промпты `SKILL.md`.
 - **Открытые форматы, никакой привязки к платформе**: двусторонняя **Mermaid Studio (`⇧⌘M`)**, нативный импорт/экспорт `.excalidraw`, векторный **SVG** и **2× Retina PNG** (`⇧⌘C` копирует сразу в буфер обмена).
+- **8 нативных языков интерфейса**: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Español и Français.
 
 ---
 
@@ -200,18 +187,20 @@ noda schema   # Full CanvasPatchBatch JSON schema for AI agents
 | Возможность | Noda | Excalidraw | Draw.io | Apple Freeform |
 | :--- | :---: | :---: | :---: | :---: |
 | **Claude Code & Codex CLI + Agent Skill** | ✅ Встроено + горячая перезагрузка | ❌ | ❌ | ❌ |
-| **Нативный macOS на чистом Swift (без Electron)** | ✅ ~3,5 МБ | ❌ Web / PWA | ❌ Electron / Web | ✅ Нативный |
+| **Нативный macOS на чистом Swift (без Electron)** | ✅ Чистый Swift | ❌ Web / PWA | ❌ Electron / Web | ✅ Нативный |
 | **Переключение Sketchy ↔ Architectural в 1 клик** | ✅ Двойной движок | Только Sketchy | Только Architectural | ❌ |
 | **Нативные интеллект-карты и таблицы** | ✅ Первоклассная поддержка | ❌ | Частично | ❌ |
 | **Настоящие локальные папки + Визуальная галерея** | ✅ Локальный приоритет | Файлы вручную | Файлы вручную | Только iCloud |
 | **Двусторонний обмен с Mermaid и `.excalidraw`** | ✅ Двусторонний | Только импорт | Частично | ❌ |
 | **Открытый исходный код и бесплатно навсегда** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | Закрытый |
 
+> Читайте полное сравнение по каждой задаче: [Noda vs Excalidraw vs Draw.io vs Freeform vs Miro (2026)](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/)
+
 ---
 
 ## Установка
 
-> **Требования**: macOS 26.0+ · Apple Silicon (серия M)
+> **Требования**: macOS 26.0+ · Apple Silicon (серия M) · Подписано Apple Developer ID и нотаризовано
 
 ### Вариант 1: Homebrew (рекомендуется — устанавливает `Noda.app` и `noda` CLI)
 
@@ -221,9 +210,8 @@ brew install --cask woodti/tap/noda
 
 ### Вариант 2: Подписанный и нотаризованный DMG
 
-Скачайте последний `Noda-x.y.z-arm64.dmg` с [GitHub Releases](https://github.com/woodti/noda/releases/latest) или [woodui.com/noda](https://woodui.com/noda/en/download/). Приложение подписано Apple Developer ID и прошло нотаризацию Apple.
+Скачайте `Noda-x.y.z-arm64.dmg` с [GitHub Releases](https://github.com/woodti/noda/releases/latest) или [woodui.com/noda/en/download](https://woodui.com/noda/en/download/). Перетащите **Noda.app** в **Программы**. Чтобы добавить CLI в `$PATH`:
 
-Чтобы сделать встроенный CLI доступным в `$PATH`:
 ```bash
 ln -sf /Applications/Noda.app/Contents/Helpers/noda /opt/homebrew/bin/noda
 ```
@@ -237,16 +225,24 @@ cd noda
 open dist/Noda.app
 ```
 
-### Опционально: настройка встроенного ИИ
-
-Все функции холста, CLI, интеллект-карт, таблиц, галереи и экспорта работают на 100 % офлайн без API-ключа. Если вы также хотите использовать встроенную AI Studio (`⇧⌘A`), откройте Настройки (`⌘,`), чтобы ввести ключ DeepSeek, переключиться на **Apple Intelligence**, подключить локальную **Ollama** или указать любой OpenAI-совместимый эндпоинт (либо добавьте `DEEPSEEK_API="sk-..."` в `~/.env`).
-
 ---
 
-## Горячие клавиши
+## FAQ и горячие клавиши
 
 <details>
-<summary>Развернуть полную шпаргалку по горячим клавишам</summary>
+<summary><b>Часто задаваемые вопросы</b></summary>
+
+- **Нужен ли API-ключ, чтобы использовать Noda или CLI `noda` с Claude Code / Codex?**
+  Нет. Все функции холста и все команды CLI `noda` работают на 100 % локально и офлайн. Ваш агент разработки вызывает `noda` напрямую, без каких-либо дополнительных API-ключей. Встроенный ИИ (`⇧⌘A`) опционален и поддерживает DeepSeek, Apple Intelligence, OpenAI-совместимые эндпоинты и локальную Ollama.
+- **Как делиться досками с коллегами на Windows или Linux?**
+  Экспортируйте в стандартный `.excalidraw`, SVG, PNG 2× или Mermaid из приложения либо через `noda export`.
+- **Поддерживает ли Noda многопользовательскую работу в реальном времени?**
+  Пока нет. Noda создан для локальных индивидуальных и Git-ориентированных сценариев. Если живая совместная работа в браузере для вас в приоритете, сочетайте Noda с веб-версией Excalidraw (через экспорт `.excalidraw`) или Miro.
+
+</details>
+
+<details>
+<summary><b>Полный список горячих клавиш</b></summary>
 
 | Категория | Сочетание | Действие |
 | :--- | :--- | :--- |
@@ -281,14 +277,12 @@ Noda написана на чистом Swift без сторонних зави
 - [Mermaid](https://github.com/mermaid-js/mermaid) — двусторонние сценарии «текст ↔ диаграмма»
 - [Homebrew](https://github.com/Homebrew/brew) — простая установка на macOS
 
-- Присоединяйтесь к [сообществу в Telegram](https://t.me/noda_mac), чтобы делиться схемами, собственными промптами `SKILL.md` и отзывами.
-- Мы рады вашим Issue и Pull Request.
-- Распространяется под лицензией [MIT License](LICENSE).
+Мы рады вашим Issue и Pull Request. Распространяется под лицензией [MIT License](LICENSE).
 
 <div align="center">
   <br />
   <a href="https://t.me/noda_mac">
-    <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="Присоединиться к группе Noda в Telegram" />
+    <img src="docs/assets/telegram-qr.png" width="156" height="156" alt="Присоединиться к группе Noda в Telegram" />
   </a>
   <br />
   <sub>Отсканируйте или нажмите, чтобы присоединиться к <a href="https://t.me/noda_mac">группе Noda в Telegram (t.me/noda_mac)</a></sub>
