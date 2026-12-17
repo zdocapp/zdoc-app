@@ -172,6 +172,7 @@
     { "owner": "Malaikalolz", "repo": "HISOL", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "Malaikalolz", "repo": "Apollo", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "rwong2026", "repo": "fixedincomeagent", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "google-gemini", "repo": "gemini-skills", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-17" }
+    { "owner": "google-gemini", "repo": "gemini-skills", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-17" },
+    { "owner": "commaai", "repo": "openpilot", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-17" }
   ]
 }

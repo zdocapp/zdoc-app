@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "commaai",
+  "repo": "openpilot",
+  "default_branch": "master",
+  "stargazers_count": 65011,
+  "topics": [
+    "advanced-driver-assistance-systems",
+    "driver-assistance-systems",
+    "robotics"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "ae850e51a2a814811a1443fb7fbb492915093ebc",
+    "committed_at": "2026-12-09T22:54:47Z"
+  },
+  "descriptions": {
+    "de": "openpilot ist ein Betriebssystem für Robotik. Derzeit verbessert es das Fahrerassistenzsystem in über 300 unterstützten Fahrzeugen.",
+    "en": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+    "es": "openpilot es un sistema operativo para robótica. Actualmente, mejora el sistema de asistencia al conductor en más de 300 vehículos compatibles.",
+    "fr": "openpilot est un système d'exploitation pour la robotique. Il améliore actuellement le système d'aide à la conduite sur plus de 300 véhicules pris en charge.",
+    "ja": "openpilot はロボティクス向けオペレーティングシステムです。現在、300 車種以上の対応車両で運転支援システムをアップグレードします。",
+    "ko": "openpilot은 로보틱스를 위한 운영체제입니다. 현재 300종 이상의 지원 차량에서 운전자 보조 시스템을 업그레이드합니다.",
+    "pt": "openpilot é um sistema operacional para robótica. Atualmente, ele aprimora o sistema de assistência ao motorista em mais de 300 carros compatíveis.",
+    "ru": "openpilot — операционная система для робототехники. В настоящее время она расширяет возможности систем помощи водителю на более чем 300 поддерживаемых автомобилях.",
+    "zh": "openpilot 是一套面向机器人领域的操作系统，目前可为 300 多款支持的车型升级驾驶辅助系统。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "ae850e51a2a814811a1443fb7fbb492915093ebc",
+      "translated_at": "2026-12-17T14:16:24.144Z"
+    }
+  }
+}
