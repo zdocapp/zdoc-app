@@ -250,10 +250,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
               data-committed-at={source.committed_at}
               data-snapshot-synced={isLatest ? "1" : "0"}
               data-label-latest={t(locale, "VersionInfo.Is latest")}
-              data-title-latest={t(locale, "VersionInfo.The translation is in sync with the README's latest commit")}
               data-label-pending={autoSync ? t(locale, "VersionInfo.Update pending") : t(locale, "VersionInfo.Update pending paused")}
-              data-title-pending={autoSync ? t(locale, "VersionInfo.The system will automatically sync once every 24 hours") : t(locale, "VersionInfo.Paused outdated notice")}
-              title={autoSync ? t(locale, "VersionInfo.The system will automatically sync once every 24 hours") : undefined}
             >
               {autoSync ? t(locale, "VersionInfo.The system will automatically sync once every 24 hours") : ""}
             </span>
@@ -280,7 +277,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
                   stroke-linecap="round"
                   stroke-linejoin="round"
                   aria-hidden="true"
-                  class="shrink-0 text-amber-600 dark:text-amber-400"
+                  class="shrink-0 text-text-secondary"
                 >
                   <circle cx="12" cy="12" r="10" />
                   <path d="M12 16v-4" />
@@ -344,9 +341,7 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             const snapshotSynced = el.getAttribute("data-snapshot-synced") === "1";
 
             const labelLatest = el.getAttribute("data-label-latest") || "Is latest";
-            const titleLatest = el.getAttribute("data-title-latest") || "";
-            const labelPending = el.getAttribute("data-label-pending") || "New commit";
-            const titlePending = el.getAttribute("data-title-pending") || "";
+            const labelPending = el.getAttribute("data-label-pending") || "Original updated (synced daily)";
 
             const sep = document.querySelector("[data-sync-sep]");
             const pausedBanner = document.querySelector("[data-paused-outdated-banner]");
@@ -363,15 +358,11 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             const applyStatus = (status) => {
               if (status === "latest") {
                 el.textContent = labelLatest;
-                el.setAttribute("title", titleLatest);
                 el.classList.remove("hidden");
-                el.classList.add("cursor-help");
                 if (sep) sep.classList.remove("hidden");
               } else if (status === "outdated") {
                 el.textContent = labelPending;
-                el.setAttribute("title", titlePending);
                 el.classList.remove("hidden");
-                el.classList.add("cursor-help", "text-amber-600", "dark:text-amber-400");
                 if (sep) sep.classList.remove("hidden");
                 if (pausedBanner) {
                   pausedBanner.classList.remove("hidden");
