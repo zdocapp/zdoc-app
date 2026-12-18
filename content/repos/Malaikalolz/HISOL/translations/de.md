@@ -46,6 +46,13 @@ HiSol basiert auf Sols; Sols sind Sparrunden, bei denen jedes Mitglied monatlich
 2. Dieses Tool bietet strenge Erinnerungen und finanzielle Logik innerhalb der Sol-Verfolgung
 
 </div>
+</div>
+
+## 🔎 Philosophie
+
+Unsere Philosophie beruht auf der Idee, dass Mitglieder, damit der Vertrauensaspekt eines Sol vollständig effizient ist, leicht darauf zugreifen können sollten, damit sie nicht betrogen werden. Wir möchten das gegenseitige Vertrauen beim Sparen in einer Ära stärken, die zunehmend digitaler wird und in der das gegenseitige menschliche Vertrauen verfällt, daher gewährleistet HiSol Vertrauen plus freie finanzielle Gerechtigkeit
+
+</div>
 
 ## 🛜 Website
 

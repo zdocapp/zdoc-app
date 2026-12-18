@@ -46,6 +46,13 @@ HiSol baseia-se nos sols; os sols são círculos de poupança em que cada membro
 2. Esta ferramenta fornece lembretes rigorosos e lógica financeira no acompanhamento dos sols
 
 </div>
+</div>
+
+## 🔎 Filosofia
+
+A nossa filosofia assenta na ideia de que, para que a parte de confiança do sol seja totalmente eficiente, os membros devem poder aceder-lhe facilmente para não serem enganados. Queremos reforçar a confiança mútua na poupança numa era que se está a tornar cada vez mais digitalizada e em que a confiança humana mútua está a decair, por isso HiSol garante confiança e equidade financeira gratuita
+
+</div>
 
 ## 🛜 Website
 

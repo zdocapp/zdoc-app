@@ -46,6 +46,13 @@ HiSol repose sur les sols ; les sols sont des cercles d'épargne où chaque memb
 2. Cet outil fournit des rappels stricts et une logique financière au sein du suivi des sols
 
 </div>
+</div>
+
+## 🔎 Philosophie
+
+Notre philosophie repose sur l'idée que, pour que la partie confiance du sol soit pleinement efficace, les membres doivent pouvoir y accéder facilement afin de ne pas se faire arnaquer. Nous voulons renforcer la confiance mutuelle dans l'épargne à une époque qui se numérise de plus en plus et où la confiance mutuelle entre humains s'effrite ; HiSol garantit donc la confiance ainsi qu'une équité financière libre.
+
+</div>
 
 ## 🛜 Site web
 
