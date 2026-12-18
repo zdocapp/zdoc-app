@@ -3,7 +3,7 @@
   "owner": "gofiber",
   "repo": "fiber",
   "default_branch": "main",
-  "stargazers_count": 40491,
+  "stargazers_count": 41055,
   "topics": [
     "express",
     "expressjs",
@@ -26,8 +26,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "c5836475588ccb4485657c5ffb49b10116fae8f4",
-    "committed_at": "2026-12-15T20:42:50Z"
+    "sha": "3c4145001c1f4e09da015a007fc2766be3f40d02",
+    "committed_at": "2026-12-18T06:12:04Z"
   },
   "descriptions": {
     "de": "⚡️ Von Express inspiriertes Web-Framework, geschrieben in Go",
@@ -42,8 +42,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "c5836475588ccb4485657c5ffb49b10116fae8f4",
-      "translated_at": "2026-12-16T12:57:47Z"
+      "source_sha": "3c4145001c1f4e09da015a007fc2766be3f40d02",
+      "translated_at": "2026-12-18T08:43:20Z"
     }
   }
 }
