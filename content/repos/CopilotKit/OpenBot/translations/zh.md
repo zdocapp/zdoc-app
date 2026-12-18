@@ -10,27 +10,30 @@
 模块化、可自托管的 AI 同事协作空间。<br>
 自选模型，接入自有智能体，完全掌控你的基础设施。
 
-<a href="https://my.open.bot"><img src="docs/assets/readme/sign-up-openbot-cloud.svg" alt="注册 OpenBot Cloud" width="320"></a>
-
-官网：[open.bot](https://open.bot) · [文档](docs/README.md) · [**OpenBot for Business →**](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access) · [Kubernetes 部署](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
-
 <a href="https://trendshift.io/repositories/175080"><img src="https://trendshift.io/api/badge/repositories/175080" alt="GitHub Trending：当日热门仓库" height="54"></a>
 &nbsp;
 <a href="https://www.producthunt.com/products/copilotkit?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-openbot-3"><img alt="OpenBot 亮相 Product Hunt" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1232008&amp;theme=light"></a>
 
-<a href="https://downloads.copilotkit.ai/latest/OpenBot-mac-arm64.dmg"><img src="docs/assets/readme/download-mac-apple-silicon.svg" alt="下载 Mac 版（Apple Silicon）" width="120"></a>
-<a href="https://downloads.copilotkit.ai/latest/OpenBot-mac-x64.dmg"><img src="docs/assets/readme/download-mac-intel.svg" alt="下载 Mac 版（Intel）" width="120"></a>
-<a href="https://downloads.copilotkit.ai/latest/OpenBot-windows-x64-setup.exe"><img src="docs/assets/readme/download-windows.svg" alt="下载 Windows 版" width="120"></a>
-<a href="https://go.copilotkit.ai/openbot-iphone"><img src="docs/assets/readme/download-iphone.svg" alt="在 App Store 下载 iPhone 版 OpenBot Mobile" width="120"></a>
-<a href="https://go.copilotkit.ai/openbot-android"><img src="docs/assets/readme/download-android.svg" alt="在 Google Play 获取 Android 版 OpenBot Mobile" width="120"></a>
+<a href="https://go.open.bot/openbot-cloud#gh-light-mode-only"><img src="docs/assets/readme/platform-web-light.svg" alt="体验 OpenBot Cloud" height="48"></a>
+<a href="https://go.open.bot/openbot-mac#gh-light-mode-only"><img src="docs/assets/readme/platform-mac-light.svg" alt="下载 Mac 版（Apple Silicon）" height="48"></a>
+<a href="https://go.copilotkit.ai/openbot-windows#gh-light-mode-only"><img src="docs/assets/readme/platform-windows-light.svg" alt="下载 Windows 版" height="48"></a>
+<a href="https://go.copilotkit.ai/openbot-iphone#gh-light-mode-only"><img src="docs/assets/readme/platform-iphone-light.svg" alt="在 App Store 获取 iOS 版 OpenBot Mobile" height="48"></a>
+<a href="https://go.copilotkit.ai/openbot-android#gh-light-mode-only"><img src="docs/assets/readme/platform-android-light.svg" alt="在 Google Play 获取 Android 版 OpenBot Mobile" height="48"></a>
+<a href="https://go.open.bot/openbot-cloud#gh-dark-mode-only"><img src="docs/assets/readme/platform-web-dark.svg" alt="体验 OpenBot Cloud" height="48"></a>
+<a href="https://go.open.bot/openbot-mac#gh-dark-mode-only"><img src="docs/assets/readme/platform-mac-dark.svg" alt="下载 Mac 版（Apple Silicon）" height="48"></a>
+<a href="https://go.copilotkit.ai/openbot-windows#gh-dark-mode-only"><img src="docs/assets/readme/platform-windows-dark.svg" alt="下载 Windows 版" height="48"></a>
+<a href="https://go.copilotkit.ai/openbot-iphone#gh-dark-mode-only"><img src="docs/assets/readme/platform-iphone-dark.svg" alt="在 App Store 获取 iOS 版 OpenBot Mobile" height="48"></a>
+<a href="https://go.copilotkit.ai/openbot-android#gh-dark-mode-only"><img src="docs/assets/readme/platform-android-dark.svg" alt="在 Google Play 获取 Android 版 OpenBot Mobile" height="48"></a>
 
-<sub><a href="https://github.com/CopilotKit/OpenBot/releases/latest"><img src="https://img.shields.io/github/v/release/CopilotKit/OpenBot?style=flat-square&amp;label=latest&amp;labelColor=3A3466&amp;color=6E6AE0" alt="最新版本" align="absmiddle"></a> &nbsp;Mac 版已公证 · Windows 版已签名 · 无需终端或开发者工具</sub>
+[官网](https://go.open.bot/openbot-website) · [文档](docs/README.md) · [**OpenBot for Business →**](https://go.open.bot/openbot-business) · [Kubernetes](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
+
+<a href="https://github.com/CopilotKit/OpenBot/releases/latest"><img src="https://img.shields.io/github/v/release/CopilotKit/OpenBot?style=flat-square&amp;label=latest&amp;labelColor=18181B&amp;color=3F3F46" alt="最新版本"></a>
 
 由 [AG-UI](https://github.com/ag-ui-protocol/ag-ui) 缔造者 [CopilotKit](https://www.copilotkit.ai) 打造。
 
 </div>
 
-https://github.com/user-attachments/assets/c60f07da-8b6d-46eb-a573-17fc1e65a644
+https://github.com/user-attachments/assets/6a82c300-4be5-4866-99d1-4671ca165231
 
 <p align="center"><sub>实时观看 Bot 使用浏览器与工具、以交互式结果作答，并在发送前等待你的审批。在需要时随时接管，并将你已运行的智能体接入其中。</sub></p>
 
@@ -474,8 +477,7 @@ AGENT_ENDPOINT_ALLOWED_HOSTS=agents.internal,10.0.0.42:9000
 | `agent-computer` | 4100 | Chromium 以及 `/workspace` 和浏览器配置。 |
 | `agent-langgraph-agui` | 宿主机 4201 / 容器 4206 | 托管 Bot：团队版 Risk Analyst 运行所依赖的 LangGraph 运行时。 |
 | `agent-langgraph-ts` | 4215 | 新建 Bot 运行所用的 TypeScript LangGraph 引擎。各版本 Compose 均会启动。 |
-| `agent-harness` | 4202 至 4216（按框架） | 在 OpenBot Desktop 安装向导中所选的智能体框架，位于 `harness` Compose profile 下。 |
-| `agent-claude-plan`, `agent-chatgpt-plan` | 宿主机无映射 | 用于已登录 Claude 或 ChatGPT 订阅方案的引擎，用户在 OpenBot Desktop 登录时启动。 |
+| `agent-harness` | 4202 至 4217（按框架） | 在 OpenBot Desktop 安装向导中所选的智能体框架，位于 `harness` Compose profile 下。 |
 | `supervisor` | 宿主机 4500 / 容器 4300 | 为每位用户及每个隔离 Bot 创建并管理独立计算机。 |
 | PostgreSQL | 5432 | 产品数据、策略、审计、凭据、授权、频道与组件元数据。 |
 | `object-storage` | 宿主机无映射 | 支持版本控制的 S3 兼容存储，用于保存产物及其历史版本。 |
