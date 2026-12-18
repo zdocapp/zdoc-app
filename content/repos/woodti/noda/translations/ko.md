@@ -4,25 +4,26 @@
 
 # Noda
 
-### Claude Code와 Codex로 아키텍처 다이어그램을 그리고, macOS에서 네이티브로 다듬으세요.
+### 순수 Swift, 외부 의존성 제로, Electron 없는 로컬 우선 경량 macOS 네이티브 무한 화이트보드 (AI Agent 지원)
 
-*Excalidraw 손그림의 따뜻함 × Draw.io 아키텍처 정밀도 · 내장 `noda` CLI 및 Agent Skill · 순수 Swift, Electron 제로*
+*Excalidraw의 손그림 감성 × Draw.io의 아키텍처 정밀도 · 약 5 MB 초경량 용량 · 내장 `noda` CLI &amp; Claude Code / Codex Skill*
 
 <p>
-  <a href="https://woodui.com/noda/en/"><img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="공식 웹사이트" /></a>
-  <a href="https://woodui.com/noda/en/templates/"><img src="https://img.shields.io/badge/Templates-10%20Free%20Boards-0EA5E9?style=flat-square" alt="템플릿 센터" /></a>
+  <a href="https://woodui.com/noda/"><img src="https://img.shields.io/badge/Website-woodui.com%2Fnoda-4263EB?style=flat-square" alt="공식 웹사이트" /></a>
+  <a href="https://woodui.com/noda/templates/"><img src="https://img.shields.io/badge/Templates-10%E5%A5%97%E5%85%8D%E8%B4%B9%E6%A8%A1%E6%9D%BF-0EA5E9?style=flat-square" alt="템플릿 센터" /></a>
   <a href="https://github.com/woodti/noda/releases/latest"><img src="https://img.shields.io/github/v/release/woodti/noda?style=flat-square&color=4263EB&label=Release" alt="최신 릴리스" /></a>
   <img src="https://img.shields.io/badge/macOS-26%2B%20Apple%20Silicon-111827?style=flat-square&logo=apple&logoColor=white" alt="macOS 26+ Apple Silicon" />
   <img src="https://img.shields.io/badge/Swift-Pure%20Native-F05138?style=flat-square&logo=swift&logoColor=white" alt="순수 Swift" />
   <img src="https://img.shields.io/badge/Apple-Notarized-0CA678?style=flat-square&logo=apple&logoColor=white" alt="Apple 공증 완료" />
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-7950F2?style=flat-square" alt="MIT 라이선스" /></a>
-  <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX%20DO-Community-f8c12c?style=flat-square" alt="LINUX DO" /></a>
-  <a href="https://t.me/noda_mac"><img src="https://img.shields.io/badge/Telegram-Community-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram 그룹" /></a>
+  <a href="https://linux.do/"><img src="https://img.shields.io/badge/LINUX%20DO-%E6%96%B0%E7%9A%84%E7%90%86%E6%83%B3%E5%9E%8B%E7%A4%BE%E5%8C%BA-f8c12c?style=flat-square" alt="LINUX DO" /></a>
+  <a href="https://t.me/noda_mac"><img src="https://img.shields.io/badge/Telegram-%E4%BA%A4%E6%B5%81%E7%BE%A4-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram 그룹" /></a>
+  <a href="#community"><img src="https://img.shields.io/badge/WeChat-%E5%BE%AE%E4%BF%A1%E4%BA%A4%E6%B5%81%E7%BE%A4-07C160?style=flat-square&logo=wechat&logoColor=white" alt="WeChat 그룹" /></a>
 </p>
 
 <p>
-  <b>English</b> ·
-  <a href="README.zh-CN.md">简体中文</a> ·
+  <b>简体中文</b> ·
+  <a href="README.en.md">English</a> ·
   <a href="README.zh-TW.md">繁體中文</a> ·
   <a href="README.ja.md">日本語</a> ·
   <a href="README.ko.md">한국어</a> ·
@@ -32,32 +33,33 @@
 </p>
 
 <p>
-  <a href="#use-with-claude-code--codex">Claude Code &amp; Codex</a> ·
-  <a href="#two-visual-engines">듀얼 스타일</a> ·
-  <a href="#mind-maps-tables--fluid-editing">마인드맵 &amp; 표</a> ·
-  <a href="#why-noda">비교</a> ·
-  <a href="#installation">설치</a> ·
-  <a href="https://woodui.com/noda/en/docs/cli-and-agent-skill/">CLI 문서</a>
+  <a href="#接入-claude-code-与-codex">Claude Code &amp; Codex</a> ·
+  <a href="#双风格与主题工作室">듀얼 스타일 엔진</a> ·
+  <a href="#丝滑创作思维导图表格与排版">마인드맵 &amp; 테이블</a> ·
+  <a href="#为什么选择诺达画板">비교</a> ·
+  <a href="#安装与使用">설치</a> ·
+  <a href="#community">WeChat / TG 커뮤니티</a> ·
+  <a href="https://woodui.com/noda/docs/cli-and-agent-skill/">CLI 문서</a>
 </p>
 
 <br />
 
-<img src="docs/assets/hero-showcase.gif" alt="Noda 네이티브 macOS 화이트보드 데모: 스케치 및 엔지니어링 블루프린트 스타일, 아키텍처 다이어그램, 마인드맵, 인터랙티브 표" width="100%" />
+<img src="docs/assets/hero-showcase.gif" alt="Noda 실제 데모: 듀얼 스타일 전환, 블루프린트, 마인드맵 및 인터랙티브 테이블" width="100%" />
 
 </div>
 
 ---
 
-> **터미널 채팅의 정적인 ASCII 아트나 일회성 Mermaid 블록에 더 이상 만족하지 마세요.**
-> **Noda**는 로컬 우선의 **순수 Swift macOS 화이트보드 및 다이어그램 앱**(Electron 제로, 서드파티 의존성 제로, MIT 오픈 소스)으로, **`noda` CLI**와 **Agent Skill**을 함께 제공합니다. **Claude Code**, **Codex**, **Cursor**, **OpenCode**가 코드베이스를 스캔해 실제 `.noda` 다이어그램을 생성하거나 정밀하게 패치하게 하세요 — 그동안 여러분은 레이아웃을 드래그하고, Sketchy ↔ 엔지니어링 블루프린트 스타일을 전환하며, 120Hz로 2× Retina PNG/SVG를 내보낼 수 있습니다.
+> **외부 의존성과 Electron 없이 순수 Swift로 구축한 로컬 우선 경량 macOS 네이티브 무한 화이트보드 및 아키텍처 다이어그램 도구 (MIT 영구 무료 오픈소스).**
+> **Excalidraw의 손그림 질감**과 **Draw.io의 정밀한 아키텍처 스타일**을 결합했으며, 다중 레이아웃 마인드맵, 편집 가능한 테이블, 로컬 폴더 갤러리, 밀리초 단위 병음 검색을 기본 제공합니다. 또한 **AI Agent**를 네이티브로 지원하여 내장 `noda` CLI와 Agent Skill을 통해 **Claude Code**, **Codex**, **Cursor**, **OpenCode**에서 직접 다이어그램 생성, 부분 패치 수정, 실시간 핫 리로드를 수행할 수 있습니다(앱 내 DeepSeek / Ollama / Apple Intelligence 연동도 지원).
 >
-> 🌐 **웹사이트**: [woodui.com/noda/en](https://woodui.com/noda/en/) · 🧩 **무료 템플릿**: [템플릿 센터](https://woodui.com/noda/en/templates/) · 📖 **CLI 가이드**: [CLI & Agent Skill 문서](https://woodui.com/noda/en/docs/cli-and-agent-skill/)
+> 🌐 **공식 웹사이트**: [woodui.com/noda](https://woodui.com/noda/) · 🧩 **무료 템플릿**: [오픈소스 템플릿 10종](https://woodui.com/noda/templates/) · 📖 **CLI 문서**: [CLI &amp; Agent Skill 가이드](https://woodui.com/noda/docs/cli-and-agent-skill/)
 
 ---
 
-## Claude Code 및 Codex와 함께 사용하기
+## Claude Code & Codex 연동
 
-30초 만에 AI 코딩 에이전트가 여러분의 네이티브 macOS 캔버스에 직접 다이어그램을 그리도록 설정할 수 있습니다:
+30초 만에 AI 코딩 어시스턴트가 Noda에서 직접 다이어그램을 그리고, 수정하고, 내보내도록 설정할 수 있습니다.
 
 ### 1. Noda 및 `noda` CLI 설치
 
@@ -65,47 +67,47 @@
 brew install --cask woodti/tap/noda
 ```
 
-*(DMG로 설치하셨나요? `ln -sf /Applications/Noda.app/Contents/Helpers/noda /opt/homebrew/bin/noda`로 내장 CLI를 노출하세요.)*
+*(DMG로 수동 설치한 경우 `ln -sf /Applications/Noda.app/Contents/Helpers/noda /opt/homebrew/bin/noda`를 실행해 내장 CLI를 PATH에 추가하세요.)*
 
-### 2. 공식 플러그인 또는 Agent Skill 추가
+### 2. 공식 플러그인 또는 Agent Skill 설치
 
 | 도구 | 설치 명령 |
 | :--- | :--- |
 | **Claude Code** (공식 플러그인) | `/plugin install noda --marketplace woodti/noda` |
 | **Codex / Cursor / OpenCode / Claude Code** | `npx skills add woodti/noda` |
 
-### 3. 코딩 에이전트에게 다이어그램 요청하기
+### 3. 채팅에서 바로 AI에게 그리기 요청하기
 
-- *"이 저장소를 스캔해서 블루프린트 스타일로 Noda에 서비스 아키텍처를 그려 줘."*
-- *"Noda에서 `Order Service` 보드를 읽고 기존 노드를 옮기지 말고 Redis 캐시와 Kafka DLQ를 추가한 다음 열어 줘."*
-- *"`docs/rfc-auth.md`를 균형형 마인드맵으로 만들고 두 번째 페이지에 SLA 비교 표를 작성해 줘."*
-- *"PR에 첨부할 수 있게 `Order Service`를 2× PNG로 `./docs/architecture.png`에 내보내 줘."*
+- "이 저장소의 서비스 호출 흐름을 읽고 블루프린트 스타일로 Noda에 시스템 아키텍처 다이어그램을 그려서 열어줘."
+- "Noda의 '주문 서비스 아키텍처' 보드를 읽고 기존 레이아웃을 해치지 않으면서 Redis 캐시와 Kafka 데드 레터 큐를 추가해줘."
+- "`docs/rfc-auth.md`를 한 페이지의 마인드맵과 한 페이지의 SLA 비교 테이블로 만들어줘."
+- "이 아키텍처 다이어그램을 2× 고해상도 PNG로 `./docs/architecture.png`에 내보내 PR에 넣어줘."
 
-### 캔버스 라이브 리로드 + 한 번에 `⌘Z` 실행 취소
+### 실시간 핫 리로드 + 단일 단계 `⌘Z` 실행 취소
 
-**Noda.app**에서 열어 둔 보드에 에이전트가 `noda patch` 또는 `noda mermaid`를 실행하면, 캔버스가 현재 보기 위치를 유지한 채 **그 자리에서 핫 리로드**되며 실행 취소 스냅샷을 기록합니다. 언제든 `⌘Z`를 눌러 에이전트의 편집을 되돌리거나 직접 레이아웃을 계속 다듬을 수 있습니다.
+**Noda.app**에서 열어 둔 보드를 Claude Code / Codex가 `noda patch`로 수정하면, 현재 뷰포트를 유지한 채 캔버스가 **자동으로 핫 리로드**되고 Undo 스냅샷 1단계가 쌓입니다. 마음에 들지 않으면 `⌘Z`로 즉시 되돌리고, 마음에 들면 바로 드래그해 레이아웃을 다듬을 수 있습니다.
 
 <details>
-<summary><b>에이전트가 사용하는 <code>noda</code> CLI 명령 살펴보기</b></summary>
+<summary><b>자주 쓰는 <code>noda</code> CLI 명령 펼쳐보기</b></summary>
 
 ```bash
-# Create a board from Mermaid and open it immediately in Noda.app
-noda create "Order Service" --style architectural --theme blueprint --bg grid --mermaid - --open <<'EOF'
+# 用 Mermaid 直接创建架构图并在 Noda.app 中打开
+noda create "订单服务架构" --style architectural --theme blueprint --bg grid --mermaid - --open <<'EOF'
 flowchart LR
   Client[Web & iOS] --> GW[API Gateway]
-  GW --> Order[Order Service]
+  GW --> Order[订单服务]
   Order --> DB[(PostgreSQL)]
   Order --> Cache[(Redis)]
 EOF
 
-# Inspect an existing board as token-efficient semantic JSON (node refs n1, n2, e1...)
+# 列出画板 & 读取 Token 优化语义 JSON（含节点引用 n1, n2, e1...）
 noda list
-noda read "Order Service" --format json
+noda read "订单服务架构" --format json
 
-# Surgically add/update/delete/connect/group nodes without redrawing the whole board
-noda patch "Order Service" --open <<'EOF'
+# 对已有画板做局部增量补丁（增/改/删节点、连线、分组、换肤，不重画整张图）
+noda patch "订单服务架构" --open <<'EOF'
 {
-  "summary": "Add Kafka event bus",
+  "summary": "补充 Kafka 事件总线",
   "operations": [
     { "op": "createNode", "ref": "mq", "kind": "database", "role": "queue", "text": "Kafka", "near": "n3", "placement": "below", "stroke": "purple", "fill": "fillPurple" },
     { "op": "connect", "from": "n3", "to": "mq", "label": "OrderCreated", "routing": "orthogonal" }
@@ -113,110 +115,111 @@ noda patch "Order Service" --open <<'EOF'
 }
 EOF
 
-# Generate native mind maps, Markdown tables, multi-page workbooks, and headless exports
-noda mindmap "Roadmap" --outline @roadmap.md --layout balanced --open
-noda table "Order Service" --new-page "SLAs" --markdown @slas.md
-noda export "Order Service" --to ./docs/architecture.png --scale 2
-noda schema   # Print full CanvasPatchBatch JSON schema for AI agents
+# 原生思维导图、Markdown 表格、多分页工作簿与无头高清导出
+noda mindmap "版本路线图" --outline @roadmap.md --layout balanced --open
+noda table "订单服务架构" --new-page "服务 SLA" --markdown @slas.md
+noda export "订单服务架构" --to ./docs/architecture.png --scale 2
+noda schema   # 查看完整 CanvasPatchBatch JSON 协议定义
 ```
 
 </details>
 
 ---
 
-## 두 가지 비주얼 엔진
+## 듀얼 스타일 & 테마 스튜디오
 
-클릭 한 번으로 동일한 다이어그램을 **Excalidraw 스타일의 따뜻한 손그림 감성**(브레인스토밍 및 RFC용)과 **Draw.io 스타일의 선명한 아키텍처 정밀도**(설계 문서 및 리뷰용) 사이에서 전환할 수 있습니다. **엄선된 7가지 테마**(*Warm Paper, Pure White, Sage, Mist, Blueprint, Midnight, Adaptive*)와 **5가지 무한 그리드 배경**을 포함합니다.
+하나의 다이어그램으로 브레인스토밍부터 기술 리뷰 문서까지 모두 해결할 수 있습니다. 하단에서 원클릭으로 **Excalidraw 손그림 스타일**과 **Draw.io 정밀 아키텍처 스타일**을 전환하고, **엄선된 7가지 캔버스 테마**(웜 페이퍼, 퓨어 화이트, 아이케어 민트, 스카이 블루, 엔지니어링 블루프린트, 딥 스페이스 다크, 시스템 설정 따르기)와 **5가지 무한 배경 패턴**(도트, 모눈 그리드, 30° 아이소메트릭 그리드, 줄무늬, 단색)을 조합할 수 있습니다.
 
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="docs/assets/style-sketchy.png" alt="Warm Paper 위의 Noda Sketchy 스타일" />
+      <img src="docs/assets/style-sketchy.png" alt="Excalidraw 손그림 스타일 + 웜 페이퍼 도트" />
       <br />
-      <sub><b>Sketchy · Warm Paper</b> — 아이디어 탐색에 어울리는 친근하고 명확한 손그림 스타일</sub>
+      <sub><b>손그림 스타일 · 웜 페이퍼</b> — 따뜻한 스케치 감성으로 아이디어를 자유롭게 표현</sub>
     </td>
     <td align="center" width="50%">
-      <img src="docs/assets/style-blueprint.png" alt="Engineering Blueprint 위의 Noda Architectural 스타일" />
+      <img src="docs/assets/style-blueprint.png" alt="Draw.io 정밀 아키텍처 스타일 + 엔지니어링 블루프린트 테마" />
       <br />
-      <sub><b>Architectural · Blueprint</b> — 리뷰에 바로 활용할 수 있는 선명한 벡터와 직교 라우팅</sub>
+      <sub><b>정밀 아키텍처 · 블루프린트</b> — 선명한 벡터와 직교 라우팅으로 발표 자료에 즉시 활용</sub>
     </td>
   </tr>
 </table>
 
-- **다중 페이지 워크북 (`⌘T`)**: 상위 아키텍처, 요청 흐름, 마인드맵, SLA 표를 하나의 `.noda` 문서 안에 함께 관리할 수 있습니다.
-- **스마트 앵커 커넥터**: 어느 모서리 포트에서나 드래그해 커넥터를 자석처럼 연결할 수 있으며, 노드를 이동하면 곡선, 직선 또는 90° 직교 화살표가 자동으로 다시 경로를 잡습니다.
+- **다중 페이지 워크북 (`⌘T`)**: 하나의 보드 안에서 '시스템 아키텍처', '마인드맵', '릴리스 일정' 등 여러 캔버스를 자유롭게 구성할 수 있습니다.
+- **스마트 앵커 연결선**: 노드 가장자리에 커서를 올려 자석처럼 붙는 화살표를 끌어낼 수 있으며, 노드를 이동하면 곡선·직선·90° 직교선이 자동으로 재라우팅됩니다.
 
 ---
 
-## 마인드맵, 표 및 매끄러운 편집
+## 매끄러운 작업 흐름: 마인드맵, 테이블, 타이포그래피
 
-단순한 상자와 화살표를 넘어, Noda는 엔지니어링에서 가장 자주 쓰이는 세 가지 시각 자료(**아키텍처 다이어그램, 마인드맵, 구조화된 표**)를 하나의 무한 네이티브 캔버스에 통합합니다.
+단순한 박스와 화살표를 넘어, 엔지니어와 프로덕트 매니저가 가장 자주 쓰는 **아키텍처 다이어그램, 마인드맵, 데이터 테이블**을 하나의 무한 캔버스에 통합하고 키보드 중심의 쾌적한 조작을 제공합니다.
 
 <div align="center">
-  <img src="docs/assets/canvas-workflow.gif" alt="Noda 플로팅 Liquid Glass 타이포그래피 바, 인스펙터 및 멀티 레이아웃 마인드맵" width="100%" />
+  <img src="docs/assets/canvas-workflow.gif" alt="플로팅 텍스트 서식 바, 속성 인스펙터, 마인드맵 3가지 자동 레이아웃 데모" width="100%" />
 </div>
 
 <br />
 
-- **네이티브 인터랙티브 마인드맵 (`M`)**: `Tab`으로 하위 노드를, `⌘↩`로 형제 노드를 추가할 수 있습니다. **균형형 / 오른쪽 트리 / 하향식 조직도** 자동 레이아웃 전환, 가지 접기(`+N` 배지), Markdown 개요 가져오기/내보내기를 지원합니다.
-- **편집 가능한 구조화 표 (`G`)**: 셀을 더블 클릭해 바로 편집하고, `Tab` / `⇧Tab`으로 셀 간 이동하며, 열 구분선을 드래그해 너비를 조절할 수 있습니다. 어떤 **Markdown 표**든 캔버스에 바로 붙여넣고(`⌘V`) 다시 Markdown으로 내보낼 수 있습니다.
-- **Liquid Glass 타이포그래피**: 텍스트 상자를 직접 드래그하거나 도형을 더블 클릭하면 macOS 26 플로팅 Liquid Glass 바가 나타나 글꼴 크기, 굵기, 서체, 정렬, 색상을 즉시 제어할 수 있습니다.
+- **네이티브 인터랙티브 마인드맵 (`M`)**: `Tab`으로 자식 노드, `⌘↩`로 형제 노드를 추가하고 **좌우 균형 / 오른쪽 확장 / 하향 조직도** 3가지 자동 레이아웃을 원클릭으로 전환합니다. 분기 접기(`+N` 배지)와 Markdown 개요 가져오기/내보내기를 지원합니다.
+- **편집 가능한 구조화 테이블 (`G`)**: 셀을 더블클릭해 테두리 없이 바로 편집하고 `Tab` / `⇧Tab`으로 셀을 이동하며 세로선을 드래그해 열 너비를 조절합니다. **Markdown 테이블**을 `⌘V`로 붙여넣으면 즉시 인터랙티브 테이블로 변환됩니다.
+- **Liquid Glass 플로팅 타이포그래피**: 드래그로 텍스트 상자를 그리거나 도형을 더블클릭해 바로 입력할 수 있습니다. 선택 시 macOS 26 Liquid Glass 서식 바가 나타나며, 일반 텍스트 상자의 네 모서리를 드래그해 글꼴 크기를 직접 조절할 수 있습니다.
 
 ---
 
-## 로컬 갤러리, 즉시 검색 및 내장 AI 스튜디오
+## 로컬 갤러리, 초고속 병음 검색 & 내장 AI 스튜디오
 
-모든 데이터는 `~/Documents/Noda/` 아래 이식 가능하고 버전 관리가 가능한 로컬 JSON 파일로 저장되어, 클라우드 종속 없이 Finder, Git, iCloud에서 바로 활용할 수 있습니다.
+모든 보드는 `schemaVersion`이 포함된 개방형 JSON으로 `~/Documents/Noda/`에 저장되어 Finder, Git, iCloud로 언제든 관리하고 백업할 수 있습니다.
 
 <div align="center">
-  <img src="docs/assets/ai-search-gallery.gif" alt="Noda 비주얼 갤러리, 실제 폴더, 즉시 검색, AI & Skills Studio, Mermaid Studio 및 명령 팔레트" width="100%" />
+  <img src="docs/assets/ai-search-gallery.gif" alt="갤러리 폴더, 병음 초성 검색, AI &amp; Skills 스튜디오, Mermaid 양방향 편집 및 ⌘K 명령 팔레트 데모" width="100%" />
 </div>
 
 <br />
 
-- **비주얼 갤러리 및 실제 폴더 (`⇧⌘O`)**: 디스크의 실제 중첩 폴더와 1:1로 매핑되는 실시간 썸네일 갤러리로, 고정, 복제 및 즉각적인 폴더 필터링을 제공합니다.
-- **밀리초 미만 전체 텍스트 검색 (`⌘F`) 및 macOS Spotlight**: 모든 보드와 페이지에서 텍스트, `#tag`, `@role` 또는 중국어 병음 초성으로 검색할 수 있으며 macOS CoreSpotlight 자동 인덱싱도 지원합니다.
-- **내장 AI & Skills Studio (`⇧⌘A`)**: **DeepSeek**, **Apple Intelligence**, 모든 **OpenAI 호환 엔드포인트** 또는 로컬 **Ollama**를 사용해 조합 가능한 `SKILL.md` 프롬프트에 따라 앱 안에서 다이어그램, 마인드맵, 표 또는 정밀 패치를 생성할 수 있습니다.
-- **개방형 포맷, 종속성 제로**: 양방향 **Mermaid Studio (`⇧⌘M`)**, 네이티브 `.excalidraw` 가져오기/내보내기, 벡터 **SVG**, **2× Retina PNG**(`⇧⌘C`로 클립보드에 바로 복사)를 지원합니다.
-- **8가지 네이티브 UI 언어**: English, 简体中文, 繁體中文, 日本語, 한국어, Deutsch, Español, Français.
+- **비주얼 갤러리 & 로컬 폴더 (`⇧⌘O`)**: 실시간 썸네일 갤러리가 실제 중첩 폴더 구조와 1:1로 매핑되며 고정, 폴더 이동, 복제를 지원합니다.
+- **밀리초 단위 병음 검색 (`⌘F`) & 시스템 Spotlight**: 중국어 전체 병음 및 초성 검색(`jg`로 '架构' 즉시 검색), `#태그` 및 `@역할` 필터링, 전체 보드 통합 검색을 지원하며 저장 시 CoreSpotlight에 자동 동기화됩니다.
+- **앱 내 AI &amp; Skills 스튜디오 (`⇧⌘A`)**: DeepSeek(수동 API 키 입력 또는 `~/.env` 읽기), 온디바이스 Apple Intelligence, 모든 OpenAI 호환 엔드포인트, 로컬 Ollama를 지원하며 8종의 기본 및 커스텀 `SKILL.md`를 조합할 수 있습니다.
+- **종속 없는 개방형 포맷**: 양방향 **Mermaid 스튜디오 (`⇧⌘M`)**, 네이티브 `.excalidraw` 읽기/쓰기, 벡터 **SVG**, **2× 고해상도 PNG**(`⇧⌘C` 원클릭 복사)를 지원합니다.
+- **8개 네이티브 UI 언어**: 중국어 간체, 중국어 번체, 영어, 일본어, 한국어, 독일어, 스페인어, 프랑스어.
 
 ---
 
-## 왜 Noda인가요
+## Noda를 선택해야 하는 이유
 
 | 기능 | Noda | Excalidraw | Draw.io | Obsidian Canvas | Apple Freeform |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Claude Code & Codex CLI + Agent Skill** | ✅ 내장 + 라이브 리로드 | ❌ | ❌ | 수동 JSON | ❌ |
-| **순수 Swift 네이티브 macOS (Electron 없음)** | ✅ 순수 Swift | ❌ Web / PWA | ❌ Electron / Web | ❌ Electron | ✅ 네이티브 |
-| **Sketchy ↔ Architectural 원클릭 전환** | ✅ 듀얼 엔진 | Sketchy 전용 | Architectural 전용 | 노트 카드 | ❌ |
-| **네이티브 멀티 레이아웃 마인드맵 및 표** | ✅ 퍼스트클래스 지원 | ❌ | 부분 지원 | Markdown 카드 | ❌ |
-| **실제 로컬 폴더 + 비주얼 갤러리** | ✅ 로컬 우선 | 수동 파일 관리 | 수동 파일 관리 | ✅ 로컬 볼트 | iCloud 전용 |
-| **Mermaid & `.excalidraw` 양방향 변환** | ✅ 양방향 지원 | 가져오기 전용 | 부분 지원 | 플러그인 사용 | ❌ |
-| **오픈 소스 및 영구 무료** | ✅ MIT | ✅ MIT | ✅ Apache-2.0 | 비공개 소스 | 비공개 소스 |
+| **Claude Code &amp; Codex CLI + Agent Skill** | ✅ 내장 + 핫 리로드 | ❌ | ❌ | JSON 수동 편집 | ❌ |
+| **순수 네이티브 macOS 성능 (Electron 없음)** | ✅ 순수 Swift 네이티브 | ❌ Web / PWA | ❌ Electron / Web | ❌ Electron | ✅ 네이티브 |
+| **손그림 ↔ 정밀 아키텍처 원클릭 전환** | ✅ 듀얼 엔진 | 손그림만 지원 | 아키텍처만 지원 | 카드 연결 | ❌ |
+| **네이티브 마인드맵 &amp; 인터랙티브 테이블** | ✅ 완전 네이티브 | ❌ | 일부 지원 | Markdown 카드 | ❌ |
+| **실제 로컬 폴더 + 썸네일 갤러리** | ✅ 로컬 우선 | 수동 관리 | 수동 관리 | ✅ 로컬 Vault | iCloud 전용 |
+| **중국어 병음 전문 검색 + Spotlight** | ✅ 밀리초 통합 검색 | ❌ | ❌ | Vault 내 검색 | 기본 검색 |
+| **Mermaid &amp; Excalidraw 양방향 호환** | ✅ 모두 지원 | 단방향 가져오기 | 일부 지원 | 플러그인 필요 | ❌ |
+| **오픈소스 &amp; 영구 무료** | ✅ MIT 오픈소스 | ✅ MIT | ✅ Apache-2.0 | 무료 클로즈드 | 무료 클로즈드 |
 
-> 전체 비교 가이드 읽기: [2026 macOS 화이트보드 비교 (Miro & Canva 포함)](https://woodui.com/noda/en/blog/best-macos-whiteboard-diagram-tools-comparison/) · [Obsidian Canvas vs Noda](https://woodui.com/noda/en/blog/obsidian-canvas-vs-noda/)
+> 전체 비교 가이드 읽기: [2026 Mac 화이트보드 및 다이어그램 도구 비교 (Miro / Canva 포함)](https://woodui.com/noda/blog/best-macos-whiteboard-diagram-tools-comparison/) · [Obsidian Canvas vs Noda](https://woodui.com/noda/blog/obsidian-canvas-vs-noda/)
 
 ---
 
-## 설치
+## 설치 및 사용 방법
 
-> **요구 사항**: macOS 26.0+ · Apple Silicon (M 시리즈) · Apple Developer ID 서명 및 공증 완료
+> **시스템 요구 사항**: macOS 26.0+ · Apple Silicon (M 시리즈 칩) · Apple Developer ID 서명 및 공증 완료
 
-### 방법 1: Homebrew (권장 — `Noda.app`과 `noda` CLI 함께 설치)
+### 방법 1: Homebrew로 설치 (권장 — 앱과 `noda` CLI 동시 설치)
 
 ```bash
 brew install --cask woodti/tap/noda
 ```
 
-### 방법 2: 서명 및 공증된 DMG
+### 방법 2: 공증된 DMG 직접 다운로드
 
-[GitHub Releases](https://github.com/woodti/noda/releases/latest) 또는 [woodui.com/noda/en/download](https://woodui.com/noda/en/download/)에서 `Noda-x.y.z-arm64.dmg`를 다운로드하세요. **Noda.app**을 **응용 프로그램**으로 드래그하세요. CLI를 `$PATH`에 추가하려면:
+[공식 다운로드 페이지](https://woodui.com/noda/download/) 또는 [GitHub Releases](https://github.com/woodti/noda/releases/latest)에서 `Noda-x.y.z-arm64.dmg`를 다운로드해 **Applications** 폴더로 드래그하면 바로 사용할 수 있습니다. Spotlight에서 `noda` 또는 `诺达画板`으로 실행할 수 있으며, 내장 CLI를 PATH에 추가하려면 다음 명령을 실행하세요.
 
 ```bash
 ln -sf /Applications/Noda.app/Contents/Helpers/noda /opt/homebrew/bin/noda
 ```
 
-### 방법 3: 소스에서 빌드
+### 방법 3: 소스 코드에서 직접 빌드
 
 ```bash
 git clone https://github.com/woodti/noda.git
@@ -227,65 +230,78 @@ open dist/Noda.app
 
 ---
 
-## FAQ 및 키보드 단축키
+## 자주 묻는 질문 및 단축키
 
 <details>
-<summary><b>자주 묻는 질문</b></summary>
+<summary><b>자주 묻는 질문 (FAQ)</b></summary>
 
-- **Noda나 `noda` CLI를 Claude Code / Codex와 함께 쓰려면 API 키가 필요한가요?**
-  아니요. 모든 캔버스 기능과 모든 `noda` CLI 명령은 100% 로컬 오프라인으로 실행됩니다. 코딩 에이전트는 추가 API 키 없이 `noda`를 직접 호출합니다. 앱 내 AI(`⇧⌘A`)는 선택 사항이며 DeepSeek, Apple Intelligence, OpenAI 호환 엔드포인트, 로컬 Ollama를 지원합니다.
-- **Windows나 Linux를 쓰는 팀원과 보드를 공유하려면 어떻게 하나요?**
-  앱에서 또는 `noda export`로 표준 `.excalidraw`, SVG, 2× PNG, Mermaid로 내보내세요.
-- **Noda는 실시간 멀티플레이어를 지원하나요?**
-  현재는 지원하지 않습니다. Noda는 로컬 우선 개인 작업과 Git 기반 워크플로를 위해 만들어졌습니다. 브라우저 실시간 공동 편집이 최우선이라면 Noda를 Excalidraw 웹(`.excalidraw` 내보내기 활용)이나 Miro와 함께 사용하세요.
+- **Claude Code / Codex가 `noda`를 호출할 때 별도의 AI API 키가 필요한가요?**
+  아니요. `noda` CLI는 완전히 로컬 오프라인으로 실행되며 코딩 에이전트가 직접 호출하므로 앱 내 API 키가 필요하지 않습니다. 앱 내 AI 스튜디오(`⇧⌘A`)는 선택 기능입니다.
+- **완성된 다이어그램을 Windows / Linux 동료에게 어떻게 공유하나요?**
+  앱 내 또는 `noda export`를 통해 표준 `.excalidraw`, 벡터 SVG, 2× PNG 또는 Mermaid 코드로 내보낼 수 있습니다.
+- **브라우저 기반 실시간 다중 사용자 협업을 지원하나요?**
+  현재는 로컬 우선 워크플로우와 Git 기반 파일 협업에 집중하고 있습니다. 실시간 동시 편집이 꼭 필요하다면 `.excalidraw`로 내보내 웹 버전을 사용하거나 Miro를 권장합니다.
 
 </details>
 
 <details>
-<summary><b>전체 키보드 단축키</b></summary>
+<summary><b>전체 키보드 단축키 치트시트</b></summary>
 
-| 분류 | 단축키 | 동작 |
+| 분류 | 단축키 | 기능 |
 | :--- | :--- | :--- |
-| **탐색** | `Space + Drag` / 두 손가락 스크롤 | 무한 캔버스 이동 |
-| | `⌘0` / `⌘1` | 확대/축소 초기화 / 화면에 맞추기 |
-| | `⌘T` | 워크북에 새 페이지 추가 |
-| **도구** | `V` / `H` | 선택 / 손 도구 |
+| **캔버스 탐색** | `Space + 드래그` / 두 손가락 스크롤 | 무한 캔버스 이동 |
+| | `⌘0` / `⌘1` | 확대/축소 초기화 / 전체 콘텐츠 맞추기 |
+| | `⌘T` | 새 캔버스 페이지 생성 |
+| **핵심 도구** | `V` / `H` | 선택 도구 / 손바닥 이동 |
 | | `R` / `U` / `O` / `D` / `B` | 사각형 / 둥근 카드 / 타원 / 마름모 / 데이터베이스 |
-| | `A` / `L` / `P` / `T` | 화살표 / 선 / 자유 그리기 / 텍스트 |
-| | `N` / `M` / `G` / `F` | 스티커 메모 / 마인드맵 / 표 / 프레임 |
-| **마인드맵 및 표** | `Tab` / `⌘↩` | 하위 / 형제 노드 추가 (또는 표 셀 이동) |
-| **생산성** | `⌘F` | 전체 텍스트 검색 (`#tag`, `@role`, 병음) |
+| | `A` / `L` / `P` / `T` | 화살표 연결선 / 직선 / 자유 그리기 / 텍스트 상자 |
+| | `N` / `M` / `G` / `F` | 스티커 메모 / 마인드맵 / 편집 가능 테이블 / 그룹 프레임 |
+| **마인드맵 &amp; 테이블** | `Tab` / `⌘↩` | 자식 노드 / 형제 노드 추가 (테이블에서는 셀 이동) |
+| **검색 &amp; 생산성** | `⌘F` | 밀리초 단위 풀스택 검색 (병음, `#태그`, `@역할`) |
 | | `⌘K` | Spotlight 스타일 명령 팔레트 |
-| | `⇧⌘O` | 비주얼 갤러리 및 폴더 |
-| | `⇧⌘A` / `⇧⌘M` | AI & Skills Studio / Mermaid Studio |
-| **내보내기** | `⇧⌘C` | 2× Retina PNG 클립보드 복사 |
-| | `⌘,` | 설정 |
+| | `⇧⌘O` | 갤러리 및 폴더 개요 열기 |
+| | `⇧⌘A` / `⇧⌘M` | AI &amp; Skills 스튜디오 / 양방향 Mermaid 스튜디오 열기 |
+| **공유 &amp; 내보내기** | `⇧⌘C` | 2× 고해상도 PNG 클립보드 복사 |
+| | `⌘,` | 앱 설정 열기 |
 
 </details>
 
 ---
 
-## 감사의 말 및 라이선스
+## 감사의 말 및 커뮤니티
 
-[LINUX DO](https://linux.do/) 커뮤니티와 함께 공유되었습니다.
+이 프로젝트는 진정성 있고 우호적이며 전문적인 기술 커뮤니티 [LINUX DO](https://linux.do/)에서 공유되었습니다.
 
-Noda는 서드파티 의존성 없이 순수 Swift로 제작되었으며, 다음 훌륭한 오픈 소스 프로젝트에서 영감을 받아 상호 운용됩니다:
+Noda는 외부 의존성 없는 순수 Swift로 네이티브 개발되었으며, 아래의 뛰어난 오픈소스 프로젝트들로부터 영감과 도움을 받았습니다.
 
-- [Excalidraw](https://github.com/excalidraw/excalidraw) & [Rough.js](https://github.com/rough-stuff/rough) — 손그림 미학 및 `.excalidraw` 양방향 포맷 지원
-- [Draw.io (diagrams.net)](https://github.com/jgraph/drawio) — 아키텍처 정밀도, 직교 커넥터 및 다중 페이지 워크북
-- [tldraw](https://github.com/tldraw/tldraw) — 유려한 무한 캔버스 인터랙션 및 로컬 우선 철학
-- [Mermaid](https://github.com/mermaid-js/mermaid) — 텍스트-다이어그램 및 다이어그램-텍스트 워크플로
-- [Homebrew](https://github.com/Homebrew/brew) — 간편한 macOS 설치
+- [Excalidraw](https://github.com/excalidraw/excalidraw) &amp; [Rough.js](https://github.com/rough-stuff/rough) — 손그림 스트로크 질감과 `.excalidraw` 양방향 읽기/쓰기
+- [Draw.io (diagrams.net)](https://github.com/jgraph/drawio) — 정밀한 아키텍처 벡터 스타일, 직교 연결선, 다중 페이지 워크북
+- [tldraw](https://github.com/tldraw/tldraw) — 가볍고 매끄러운 무한 캔버스 인터랙션과 로컬 우선 철학
+- [Mermaid](https://github.com/mermaid-js/mermaid) — 플로우차트 및 마인드맵의 텍스트 ↔ 캔버스 양방향 변환
+- [Homebrew](https://github.com/Homebrew/brew) — 매끄러운 macOS 원커맨드 설치 경험
 
-Issue와 Pull Request는 언제든 환영합니다. [MIT License](LICENSE)에 따라 배포됩니다.
+**Noda WeChat 커뮤니티** 또는 [Telegram 그룹](https://t.me/noda_mac)에 참여해 보세요. [Issue](https://github.com/woodti/noda/issues)와 Pull Request도 언제든 환영합니다. 본 프로젝트는 [MIT License](LICENSE)로 배포됩니다.
+
+<a id="community"></a>
 
 <div align="center">
   <br />
-  <a href="https://t.me/noda_mac">
-    <img src="docs/assets/telegram-qr.png" width="156" height="156" alt="Noda Telegram 그룹 참여" />
-  </a>
+  <table>
+    <tr>
+      <td align="center" width="220">
+        <img src="docs/assets/wechat-qr.png" width="160" alt="Noda WeChat 커뮤니티 참여 QR 코드" />
+        <br />
+        <sub><b>Noda WeChat 커뮤니티</b><br />WeChat으로 스캔해 참여 (QR 만료 시 Issue로 제보)</sub>
+      </td>
+      <td align="center" width="220">
+        <a href="https://t.me/noda_mac">
+          <img src="docs/assets/telegram-qr.png" width="160" height="160" alt="Noda Telegram 그룹 참여 QR 코드" />
+        </a>
+        <br />
+        <sub><b>Telegram 그룹</b><br /><a href="https://t.me/noda_mac">t.me/noda_mac</a></sub>
+      </td>
+    </tr>
+  </table>
   <br />
-  <sub>스캔하거나 클릭하여 <a href="https://t.me/noda_mac">Noda Telegram 그룹 (t.me/noda_mac)</a>에 참여하세요</sub>
-  <br /><br />
-  <sub>macOS용 Swift로 제작 · 사람과 AI 코딩 에이전트를 위해 만들어졌습니다</sub>
+  <sub>Swift로 macOS를 위해 네이티브 제작 · AI 코딩 도구와 함께 그리다</sub>
 </div>

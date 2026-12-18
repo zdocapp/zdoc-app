@@ -3,7 +3,7 @@
   "owner": "woodti",
   "repo": "noda",
   "default_branch": "main",
-  "stargazers_count": 140,
+  "stargazers_count": 143,
   "topics": [
     "agent-skill",
     "ai",
@@ -25,54 +25,54 @@
   "featured": false,
   "has_zdoc_link": true,
   "source": {
-    "lang": "en",
+    "lang": "zh",
     "path": "README.md",
-    "sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-    "committed_at": "2026-12-16T17:50:27Z"
+    "sha": "0a02ea873f05068427b4137e23b7b77201091425",
+    "committed_at": "2026-12-18T01:50:36Z"
   },
   "descriptions": {
-    "de": "Lassen Sie Claude Code & Codex Architekturdiagramme zeichnen — und verfeinern Sie sie nativ auf macOS. Reines Swift-Whiteboard (Excalidraw × Draw.io) mit noda CLI & Agent Skill.",
-    "en": "Let Claude Code & Codex draw architecture diagrams — then refine them natively on macOS. Pure Swift whiteboard (Excalidraw × Draw.io) with noda CLI & Agent Skill.",
-    "es": "Deja que Claude Code y Codex dibujen diagramas de arquitectura y refínalos de forma nativa en macOS. Pizarra en Swift puro (Excalidraw × Draw.io) con noda CLI y Agent Skill.",
-    "fr": "Laissez Claude Code et Codex dessiner des diagrammes d'architecture, puis peaufinez-les nativement sur macOS. Tableau blanc en pur Swift (Excalidraw × Draw.io) avec noda CLI et Agent Skill.",
-    "ja": "Claude Code や Codex にアーキテクチャ図を描かせ、macOS 上でネイティブに仕上げる。noda CLI と Agent Skill を備えたピュア Swift 製ホワイトボード（Excalidraw × Draw.io）。",
-    "ko": "Claude Code와 Codex로 아키텍처 다이어그램을 그리고 macOS에서 네이티브로 다듬으세요. noda CLI 및 Agent Skill을 갖춘 순수 Swift 화이트보드(Excalidraw × Draw.io).",
-    "pt": "Deixe o Claude Code e o Codex desenharem diagramas de arquitetura e refine-os nativamente no macOS. Quadro branco em Swift puro (Excalidraw × Draw.io) com noda CLI e Agent Skill.",
-    "ru": "Позвольте Claude Code и Codex рисовать архитектурные диаграммы и дорабатывайте их нативно на macOS. Доска на чистом Swift (Excalidraw × Draw.io) с noda CLI и Agent Skill.",
-    "zh": "让 Claude Code 与 Codex 直接绘制架构图，再在 macOS 上原生精修。内置 noda CLI 与 Agent Skill 的纯 Swift 白板应用（Excalidraw × Draw.io）。"
+    "de": "Noda — Leichtgewichtiges, natives macOS-Endlos-Whiteboard- und Architekturdiagramm-Tool in reinem Swift ohne Electron, lokal-first und mit AI-Agent-Unterstützung (Claude Code / Codex).",
+    "en": "Noda — Pure Swift, zero-Electron, local-first lightweight native macOS whiteboard & diagramming app with AI Agent (Claude Code / Codex) support.",
+    "es": "Noda — Pizarra infinita y herramienta de diagramas de arquitectura nativa para macOS en Swift puro, sin Electron, local-first, ligera y con soporte para AI Agent (Claude Code / Codex).",
+    "fr": "Noda — Tableau blanc infini et outil de diagrammes d'architecture natif macOS en pur Swift, sans Electron, local-first, léger et compatible AI Agent (Claude Code / Codex).",
+    "ja": "Noda — ピュア Swift・Electron レス・ローカルファーストの軽量 macOS ネイティブ無限ホワイトボード＆アーキテクチャ作図アプリ（Claude Code / Codex などの AI Agent 対応）。",
+    "ko": "Noda — 순수 Swift, Electron 없는 로컬 우선 경량 macOS 네이티브 무한 화이트보드 및 아키텍처 다이어그램 앱(Claude Code / Codex 등 AI Agent 지원).",
+    "pt": "Noda — Quadro branco infinito e ferramenta de diagramas de arquitetura nativo para macOS em Swift puro, sem Electron, local-first, leve e com suporte a AI Agent (Claude Code / Codex).",
+    "ru": "Noda — Лёгкая нативная бесконечная доска и инструмент архитектурных диаграмм для macOS на чистом Swift без Electron, local-first и с поддержкой AI Agent (Claude Code / Codex).",
+    "zh": "诺达画板 (Noda) — 纯 Swift 零依赖、零 Electron、本地优先的轻量 macOS 原生无限白板与架构画图工具，支持 AI Agent（Claude Code / Codex）。"
   },
   "translations": {
     "de": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
+    },
+    "en": {
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
     },
     "es": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
     },
     "fr": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
     },
     "ja": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
     },
     "ko": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
     },
     "pt": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
     },
     "ru": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
-    },
-    "zh": {
-      "source_sha": "fd8530dabb397df4ed48004f200b0dd1365aea4c",
-      "translated_at": "2026-12-17T14:12:57.882Z"
+      "source_sha": "0a02ea873f05068427b4137e23b7b77201091425",
+      "translated_at": "2026-12-18T05:56:00.000Z"
     }
   }
 }
