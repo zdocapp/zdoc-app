@@ -10,9 +10,12 @@ name: Daily README Incremental & Trending API Sync
 # or manual `workflow_dispatch` inputs. First-round default: `gemini` (`gemini-3.5-flash-lite`).
 on:
   schedule:
-    # Daily once at 08:11 BJT (00:11 UTC): avoids 00:00 UTC/:05/:10 GitHub Actions spikes
-    # while staying comfortably inside DeepSeek's off-peak 50% window (before 09:00 BJT).
-    - cron: "11 0 * * *"
+    # Primary slot: 08:37 BJT (00:37 UTC) — after UTC midnight rollover & past 00:00–00:30 UTC rush,
+    # still inside DeepSeek's 50% off-peak window (before 09:00 BJT).
+    - cron: "37 0 * * *"
+    # Backup idempotent slot: 12:23 BJT (04:23 UTC) — off-peak noon window (12:00–14:00 BJT, also 50% off on DeepSeek),
+    # 0-token no-op if the morning run succeeded and nothing new arrived; catches any midnight-hour GitHub cron drop.
+    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       repo:
