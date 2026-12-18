@@ -72,6 +72,7 @@ import {
   cmdTriageNeedsInfo,
   cmdTriageReject,
 } from "./lib/triage.mjs";
+import { upsertRegistryEntry } from "./register-repo.mjs";
 
 // Re-export pure utilities for backward compatibility with existing scripts and unit tests
 export {
@@ -325,79 +326,27 @@ async function cmdRegister(args) {
   }
 
   const registry = readRegistry();
-  const existing = findRegistryEntry(registry, upstream.canonicalSlug);
-  const todayUtc = new Date().toISOString().slice(0, 10);
-  const isPreview = !upstream.hasZdocLink;
+  const existing = findRegistryEntry(registry, upstream.canonicalSlug) || findRegistryEntry(registry, raw);
+  const localMeta = existing ? readPublishedMeta(existing.owner, existing.repo, true) : null;
 
-  if (existing) {
-    const prevSlug = `${existing.owner}/${existing.repo}`;
-    existing.owner = upstream.canonicalOwner;
-    existing.repo = upstream.canonicalRepo;
-    existing.enabled = true;
-    existing.has_zdoc_link = upstream.hasZdocLink;
-    if (args.preserveTerms.length > 0) {
-      existing.preserve_terms = [...new Set([...(existing.preserve_terms || []), ...args.preserveTerms])];
-    }
-    for (const candidateAlias of [prevSlug, raw]) {
-      if (candidateAlias.toLowerCase() !== upstream.canonicalSlug.toLowerCase()) {
-        const aliases = Array.isArray(existing.aliases) ? existing.aliases : [];
-        if (!aliases.some((a) => String(a).toLowerCase() === candidateAlias.toLowerCase())) {
-          aliases.push(candidateAlias);
-          existing.aliases = aliases;
-        }
-      }
-    }
-    // Additive target_langs sync if existing entry uses a subset
-    if (Array.isArray(existing.target_langs) && existing.target_langs.length > 0 && upstream.embeddedLangs.length > 0) {
-      const localMeta = readPublishedMeta(existing.owner, existing.repo, true);
-      const srcLang = SUPPORTED_LANG_SET.has(localMeta?.source?.lang)
-        ? localMeta.source.lang
-        : upstream.detectedSourceLang;
-      const merged = resolveTargetLangs([...existing.target_langs, ...upstream.embeddedLangs], srcLang);
-      if (merged === null) {
-        delete existing.target_langs;
-      } else {
-        existing.target_langs = merged;
-      }
-    }
-    if (upstream.hasZdocLink) {
-      delete existing.preview_since;
-      delete existing.auto_sync;
-    } else if (args.preview || isPreview) {
-      if (!existing.preview_since) existing.preview_since = todayUtc;
-    }
-    fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
-    const langsNote = Array.isArray(existing.target_langs) ? existing.target_langs.join(",") : "all(8)";
+  const outcome = upsertRegistryEntry(registry, upstream, {
+    rawSlug: raw,
+    preview: args.preview,
+    targetLangs: { mode: "auto", langs: [] },
+    preserveTerms: args.preserveTerms,
+    localSourceLang: localMeta?.source?.lang || null,
+  });
+
+  fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
+  const langsNote = Array.isArray(outcome.target_langs) ? outcome.target_langs.join(",") : "all(8)";
+  if (outcome.action === "updated") {
     console.log(
-      `[local-onboard] Updated existing registry entry for ${upstream.canonicalSlug} (has_zdoc_link=${upstream.hasZdocLink}, target_langs=${langsNote}).`
+      `[local-onboard] Updated existing registry entry for ${upstream.canonicalSlug} (has_zdoc_link=${outcome.entry.has_zdoc_link}, target_langs=${langsNote}).`
     );
     return;
   }
-
-  // Strictly append new repositories to the end of registry.json
-  const entry = {
-    owner: upstream.canonicalOwner,
-    repo: upstream.canonicalRepo,
-    enabled: true,
-    featured: false,
-    has_zdoc_link: upstream.hasZdocLink,
-    preserve_terms: [...new Set(args.preserveTerms)],
-  };
-  if (raw.toLowerCase() !== upstream.canonicalSlug.toLowerCase()) {
-    entry.aliases = [raw];
-  }
-  if (Array.isArray(upstream.targetLangs) && upstream.targetLangs.length > 0) {
-    entry.target_langs = upstream.targetLangs;
-  }
-  if (isPreview) {
-    entry.preview_since = todayUtc;
-  }
-
-  registry.repos.push(entry);
-  fs.writeFileSync(REGISTRY_PATH, formatRegistry(registry), "utf8");
-  const langsNote = Array.isArray(entry.target_langs) ? entry.target_langs.join(",") : "all(8)";
   console.log(
-    `[local-onboard] Appended ${upstream.canonicalSlug} to content/registry.json (has_zdoc_link=${upstream.hasZdocLink}, target_langs=${langsNote}${isPreview ? `, preview_since=${todayUtc}` : ""}).`
+    `[local-onboard] Appended ${upstream.canonicalSlug} to content/registry.json (has_zdoc_link=${outcome.entry.has_zdoc_link}, target_langs=${langsNote}${outcome.entry.preview_since ? `, preview_since=${outcome.entry.preview_since}` : ""}).`
   );
 }
 

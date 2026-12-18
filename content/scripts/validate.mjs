@@ -5,6 +5,7 @@
  * Usage:
  *   node scripts/validate.mjs
  *   node scripts/validate.mjs --repo onlook-dev/onlook
+ *   node scripts/validate.mjs --repo onlook-dev/onlook --lang zh,ja --strict
  *   node scripts/validate.mjs --strict
  */
 
@@ -25,12 +26,17 @@ const FORBIDDEN_PATTERNS = [
   { name: "AI preamble", regex: /^(?:here is the translat|sure,?\s+here|以下是翻译|好的，这是翻译)/i },
 ];
 
-function parseArgs(argv) {
-  const args = { repos: [], strict: false, json: false };
+export function parseArgs(argv) {
+  const args = { repos: [], langs: [], strict: false, json: false };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === "--repo" && argv[i + 1]) {
       args.repos.push(argv[++i]);
+    } else if (a === "--lang" && argv[i + 1]) {
+      for (const part of argv[++i].split(",")) {
+        const code = part.trim().toLowerCase();
+        if (code && !args.langs.includes(code)) args.langs.push(code);
+      }
     } else if (a === "--strict") {
       args.strict = true;
     } else if (a === "--json") {
@@ -548,14 +554,16 @@ function discoverExistingRepos() {
   return found;
 }
 
-function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
+export function validateRepo({ owner, repo }, registryEntry, supportedLangs, options = {}) {
   const errors = [];
   const warnings = [];
   const tag = `${owner}/${repo}`;
-  const repoDir = path.join(REPOS_DIR, owner, repo);
+  const reposRoot = options.reposDir || REPOS_DIR;
+  const repoDir = path.join(reposRoot, owner, repo);
   const metaPath = path.join(repoDir, "meta.json");
   const sourcePath = path.join(repoDir, "source", "README.md");
   const translationsDir = path.join(repoDir, "translations");
+  const langFilter = Array.isArray(options.langs) && options.langs.length > 0 ? options.langs : null;
 
   if (!fs.existsSync(metaPath)) {
     errors.push(`${tag}: missing meta.json`);
@@ -612,33 +620,35 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
     Array.isArray(registryEntry?.target_langs) && registryEntry.target_langs.length > 0 ? registryEntry.target_langs : supportedLangs;
   const expectedTargets = baseLangs.filter((l) => l !== src.lang).sort();
 
-  // Check descriptions
-  if (!meta.descriptions || typeof meta.descriptions !== "object") {
-    errors.push(`${tag}: missing descriptions object`);
-  } else {
-    if (src.lang && src.lang !== "und" && typeof meta.descriptions[src.lang] !== "string") {
-      errors.push(`${tag}: descriptions missing source lang "${src.lang}"`);
-    }
-    const hasSrcDesc = src.lang && typeof meta.descriptions[src.lang] === "string" && meta.descriptions[src.lang].trim().length > 0;
-    const expectedTargetSet = new Set(expectedTargets);
-    for (const lang of expectedTargets) {
-      if (typeof meta.descriptions[lang] !== "string") {
-        errors.push(`${tag}: descriptions missing target lang "${lang}"`);
-      } else if (hasSrcDesc && !meta.descriptions[lang].trim()) {
-        warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
+  // Check descriptions (skipped in --lang subset content-check mode; enforced in full repo validation)
+  if (!langFilter) {
+    if (!meta.descriptions || typeof meta.descriptions !== "object") {
+      errors.push(`${tag}: missing descriptions object`);
+    } else {
+      if (src.lang && src.lang !== "und" && typeof meta.descriptions[src.lang] !== "string") {
+        errors.push(`${tag}: descriptions missing source lang "${src.lang}"`);
       }
-    }
-    for (const lang of supportedLangs) {
-      if (lang === src.lang || expectedTargetSet.has(lang)) continue;
-      if (typeof meta.descriptions[lang] !== "string") {
-        warnings.push(`${tag}: descriptions missing supported lang "${lang}" (all ${supportedLangs.length} languages should be populated)`);
-      } else if (hasSrcDesc && !meta.descriptions[lang].trim()) {
-        warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
+      const hasSrcDesc = src.lang && typeof meta.descriptions[src.lang] === "string" && meta.descriptions[src.lang].trim().length > 0;
+      const expectedTargetSet = new Set(expectedTargets);
+      for (const lang of expectedTargets) {
+        if (typeof meta.descriptions[lang] !== "string") {
+          errors.push(`${tag}: descriptions missing target lang "${lang}"`);
+        } else if (hasSrcDesc && !meta.descriptions[lang].trim()) {
+          warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
+        }
       }
+      for (const lang of supportedLangs) {
+        if (lang === src.lang || expectedTargetSet.has(lang)) continue;
+        if (typeof meta.descriptions[lang] !== "string") {
+          warnings.push(`${tag}: descriptions missing supported lang "${lang}" (all ${supportedLangs.length} languages should be populated)`);
+        } else if (hasSrcDesc && !meta.descriptions[lang].trim()) {
+          warnings.push(`${tag}[${lang}]: descriptions.${lang} is empty while source description is non-empty`);
+        }
+      }
+      const descQuality = validateDescriptionsQuality(tag, meta.descriptions);
+      errors.push(...descQuality.errors);
+      warnings.push(...descQuality.warnings);
     }
-    const descQuality = validateDescriptionsQuality(tag, meta.descriptions);
-    errors.push(...descQuality.errors);
-    warnings.push(...descQuality.warnings);
   }
 
   // Check translations metadata vs filesystem
@@ -652,41 +662,59 @@ function validateRepo({ owner, repo }, registryEntry, supportedLangs) {
     errors.push(`${tag}: translations must NOT contain source.lang "${src.lang}"`);
   }
 
-  const diskFiles = fs.existsSync(translationsDir)
-    ? fs
-        .readdirSync(translationsDir)
-        .filter((f) => f.endsWith(".md"))
-        .map((f) => f.slice(0, -3))
-    : [];
-  const diskSet = new Set(diskFiles);
-  const metaKeys = Object.keys(transMeta);
-  const metaSet = new Set(metaKeys);
-
-  for (const lang of diskSet) {
-    if (!VALID_LANGS.has(lang)) errors.push(`${tag}: unsupported translation file translations/${lang}.md`);
-    if (lang === src.lang) errors.push(`${tag}: translations/${lang}.md should not exist for source.lang`);
-    if (!metaSet.has(lang)) errors.push(`${tag}: orphan file translations/${lang}.md not declared in meta.json`);
-  }
-
-  for (const lang of expectedTargets) {
-    if (!metaSet.has(lang)) {
-      errors.push(`${tag}: missing target language "${lang}" in meta.json.translations`);
+  let langsToValidate = [];
+  if (langFilter) {
+    for (const lang of langFilter) {
+      if (!VALID_LANGS.has(lang)) {
+        errors.push(`${tag}: unsupported --lang "${lang}"`);
+        continue;
+      }
+      if (lang === src.lang) {
+        errors.push(`${tag}: --lang "${lang}" matches source.lang`);
+        continue;
+      }
+      langsToValidate.push(lang);
     }
+  } else {
+    const diskFiles = fs.existsSync(translationsDir)
+      ? fs
+          .readdirSync(translationsDir)
+          .filter((f) => f.endsWith(".md"))
+          .map((f) => f.slice(0, -3))
+      : [];
+    const diskSet = new Set(diskFiles);
+    const metaKeys = Object.keys(transMeta);
+    const metaSet = new Set(metaKeys);
+
+    for (const lang of diskSet) {
+      if (!VALID_LANGS.has(lang)) errors.push(`${tag}: unsupported translation file translations/${lang}.md`);
+      if (lang === src.lang) errors.push(`${tag}: translations/${lang}.md should not exist for source.lang`);
+      if (!metaSet.has(lang)) errors.push(`${tag}: orphan file translations/${lang}.md not declared in meta.json`);
+    }
+
+    for (const lang of expectedTargets) {
+      if (!metaSet.has(lang)) {
+        errors.push(`${tag}: missing target language "${lang}" in meta.json.translations`);
+      }
+    }
+    langsToValidate = metaKeys;
   }
 
-  for (const lang of metaKeys) {
+  for (const lang of langsToValidate) {
     if (!VALID_LANGS.has(lang)) {
       errors.push(`${tag}: unsupported lang "${lang}" in meta.json.translations`);
       continue;
     }
     const entryMeta = transMeta[lang];
-    if (!entryMeta || typeof entryMeta.source_sha !== "string" || !entryMeta.source_sha) {
-      errors.push(`${tag}[${lang}]: missing source_sha`);
-    } else if (src.sha && entryMeta.source_sha !== src.sha) {
-      errors.push(`${tag}[${lang}]: source_sha (${entryMeta.source_sha.slice(0, 7)}) != source.sha (${src.sha.slice(0, 7)})`);
-    }
-    if (!isIsoDate(entryMeta?.translated_at)) {
-      errors.push(`${tag}[${lang}]: invalid translated_at "${entryMeta?.translated_at}"`);
+    if (!langFilter || entryMeta !== undefined) {
+      if (!entryMeta || typeof entryMeta.source_sha !== "string" || !entryMeta.source_sha) {
+        errors.push(`${tag}[${lang}]: missing source_sha`);
+      } else if (src.sha && entryMeta.source_sha !== src.sha) {
+        errors.push(`${tag}[${lang}]: source_sha (${entryMeta.source_sha.slice(0, 7)}) != source.sha (${src.sha.slice(0, 7)})`);
+      }
+      if (!isIsoDate(entryMeta?.translated_at)) {
+        errors.push(`${tag}[${lang}]: invalid translated_at "${entryMeta?.translated_at}"`);
+      }
     }
 
     const mdPath = path.join(translationsDir, `${lang}.md`);
@@ -987,7 +1015,9 @@ function main() {
 
   for (const t of targets) {
     const entry = registryMap.get(`${t.owner}/${t.repo}`.toLowerCase());
-    const res = validateRepo(t, entry, supportedLangs || [...VALID_LANGS]);
+    const res = validateRepo(t, entry, supportedLangs || [...VALID_LANGS], {
+      langs: args.langs,
+    });
     errors.push(...res.errors);
     warnings.push(...res.warnings);
   }
@@ -1022,4 +1052,6 @@ function main() {
   }
 }
 
-main();
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  main();
+}

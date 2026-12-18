@@ -15,10 +15,11 @@
  *   node content/scripts/reconcile-registry.mjs --commit
  */
 
-import { execSync, spawnSync } from "node:child_process";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { GITHUB_TOKEN } from "./lib/github-client.mjs";
 import {
   extractEmbeddedLangsFromReadme,
   readmeContainsRepoZdocLink,
@@ -149,15 +150,6 @@ function loadLocalReadmeInfoForSubsetRepos(repos) {
   return infoMap;
 }
 
-function resolveGithubToken() {
-  if (process.env.GITHUB_TOKEN?.trim()) return process.env.GITHUB_TOKEN.trim();
-  try {
-    return execSync("gh auth token", { stdio: ["ignore", "pipe", "ignore"] }).toString("utf8").trim() || null;
-  } catch {
-    return null;
-  }
-}
-
 async function checkRepoLiveLink(owner, repo, token) {
   const headers = {
     Accept: "application/vnd.github+json",
@@ -191,7 +183,7 @@ async function main() {
 
   const liveLinkMap = new Map();
   if (pending.length > 0) {
-    const token = resolveGithubToken();
+    const token = GITHUB_TOKEN;
     for (const entry of pending) {
       const slug = `${entry.owner}/${entry.repo}`;
       try {

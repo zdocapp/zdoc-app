@@ -176,31 +176,74 @@ export function resolveTargetLangs(embeddedLangs, sourceLang) {
   return filtered;
 }
 
-const NATIVE_ZH_FILENAME_RE =
-  /^readme[._-]?(?:zh(?:[._-]?(?:cn|hans|sg|tw|hk|hant))?|cn|chs|sc|chinese|中文)\.md$/i;
-const NATIVE_ZH_PATH_RE =
-  /(?:^|\/)(?:readme[._-]?(?:zh(?:[._-]?(?:cn|hans|sg|tw|hk|hant))?|cn|chs|sc|chinese|中文)\.md|(?:zh|zh[-_]cn|zh[-_]hans|cn)\/readme\.md)$/i;
+const NATIVE_LANG_PATTERNS = {
+  de: {
+    filename: /^readme[._-]?(?:de(?:[._-]?(?:de|at|ch))?|german|deutsch)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:de(?:[._-]?(?:de|at|ch))?|german|deutsch)\.md|(?:de|de[-_]de)\/readme\.md)$/i,
+  },
+  en: {
+    filename: /^readme[._-]?(?:en(?:[._-]?(?:us|gb))?|english)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:en(?:[._-]?(?:us|gb))?|english)\.md|(?:en|en[-_]us)\/readme\.md)$/i,
+  },
+  es: {
+    filename: /^readme[._-]?(?:es(?:[._-]?(?:es|mx|419))?|spanish|espanol|español)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:es(?:[._-]?(?:es|mx|419))?|spanish|espanol|español)\.md|(?:es|es[-_]es)\/readme\.md)$/i,
+  },
+  fr: {
+    filename: /^readme[._-]?(?:fr(?:[._-]?(?:fr|ca))?|french|francais|français)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:fr(?:[._-]?(?:fr|ca))?|french|francais|français)\.md|(?:fr|fr[-_]fr)\/readme\.md)$/i,
+  },
+  ja: {
+    filename: /^readme[._-]?(?:ja(?:[._-]?jp)?|jp|japanese|日本語)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:ja(?:[._-]?jp)?|jp|japanese|日本語)\.md|(?:ja|jp|ja[-_]jp)\/readme\.md)$/i,
+  },
+  ko: {
+    filename: /^readme[._-]?(?:ko(?:[._-]?kr)?|kr|korean|한국어)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:ko(?:[._-]?kr)?|kr|korean|한국어)\.md|(?:ko|kr|ko[-_]kr)\/readme\.md)$/i,
+  },
+  pt: {
+    filename: /^readme[._-]?(?:pt(?:[._-]?(?:br|pt))?|portuguese|portugues|português)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:pt(?:[._-]?(?:br|pt))?|portuguese|portugues|português)\.md|(?:pt|pt[-_]br|pt[-_]pt)\/readme\.md)$/i,
+  },
+  ru: {
+    filename: /^readme[._-]?(?:ru(?:[._-]?ru)?|russian|русский)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:ru(?:[._-]?ru)?|russian|русский)\.md|(?:ru|ru[-_]ru)\/readme\.md)$/i,
+  },
+  zh: {
+    filename: /^readme[._-]?(?:zh(?:[._-]?(?:cn|hans|sg|tw|hk|hant))?|cn|chs|sc|chinese|中文)\.md$/i,
+    path: /(?:^|\/)(?:readme[._-]?(?:zh(?:[._-]?(?:cn|hans|sg|tw|hk|hant))?|cn|chs|sc|chinese|中文)\.md|(?:zh|zh[-_]cn|zh[-_]hans|cn)\/readme\.md)$/i,
+  },
+};
+
 const ZDOC_HOST_RE = /^https?:\/\/(?:www\.)?(?:zdoc\.app|readme-i18n\.com)\//i;
 
 const GITHUB_REPO_URL_RE =
   /^https?:\/\/(?:www\.)?(?:github\.com|raw\.githubusercontent\.com)\/([^/]+)\/([^/]+)\/(.+)$/i;
 
 /**
- * Detects whether a repository already maintains its own native Chinese README
- * (either as a root-level file or linked from the main README, excluding zdoc.app links
- * and links pointing to unrelated GitHub repositories when `repoSlugs` is provided).
+ * Detects native translated README files/links maintained directly by the upstream repository
+ * across all 9 supported languages (excluding zdoc.app links and unrelated GitHub repos).
  */
-export function hasNativeChineseReadme(readmeText, rootFileNames = [], repoSlugs = []) {
-  const matches = new Set();
+export function detectNativeLangReadmes(readmeText, rootFileNames = [], repoSlugs = []) {
+  const matchesByLang = {};
   const allowedSlugs = new Set(
     (Array.isArray(repoSlugs) ? repoSlugs : [repoSlugs])
       .filter((s) => typeof s === "string" && s.includes("/"))
       .map((s) => s.trim().toLowerCase())
   );
 
+  const addMatch = (lang, value) => {
+    if (!matchesByLang[lang]) matchesByLang[lang] = new Set();
+    matchesByLang[lang].add(value);
+  };
+
   for (const name of rootFileNames || []) {
-    if (typeof name === "string" && NATIVE_ZH_FILENAME_RE.test(name.trim())) {
-      matches.add(`file:${name.trim()}`);
+    if (typeof name !== "string") continue;
+    const trimmed = name.trim();
+    for (const [lang, patterns] of Object.entries(NATIVE_LANG_PATTERNS)) {
+      if (patterns.filename.test(trimmed)) {
+        addMatch(lang, `file:${trimmed}`);
+      }
     }
   }
 
@@ -218,6 +261,8 @@ export function hasNativeChineseReadme(readmeText, rootFileNames = [], repoSlugs
     if (!href || ZDOC_HOST_RE.test(href)) continue;
     const clean = href.split(/[?#]/)[0].replace(/^\.\/+/, "");
     if (!clean) continue;
+
+    let pathToCheck = clean;
     if (/^https?:\/\//i.test(clean)) {
       const ghMatch = clean.match(GITHUB_REPO_URL_RE);
       if (!ghMatch) continue;
@@ -225,18 +270,38 @@ export function hasNativeChineseReadme(readmeText, rootFileNames = [], repoSlugs
       if (allowedSlugs.size > 0 && !allowedSlugs.has(targetSlug)) {
         continue;
       }
-      if (NATIVE_ZH_PATH_RE.test(ghMatch[3])) {
-        matches.add(`link:${clean}`);
-      }
-      continue;
+      pathToCheck = ghMatch[3];
     }
-    if (NATIVE_ZH_PATH_RE.test(clean)) {
-      matches.add(`link:${clean}`);
+
+    for (const [lang, patterns] of Object.entries(NATIVE_LANG_PATTERNS)) {
+      if (patterns.path.test(pathToCheck)) {
+        addMatch(lang, `link:${clean}`);
+      }
     }
   }
 
+  const normalized = {};
+  const langs = Object.keys(matchesByLang).sort();
+  for (const lang of langs) {
+    normalized[lang] = [...matchesByLang[lang]].sort();
+  }
+
   return {
-    detected: matches.size > 0,
-    matches: [...matches].sort(),
+    langs,
+    matchesByLang: normalized,
+  };
+}
+
+/**
+ * Detects whether a repository already maintains its own native Chinese README
+ * (either as a root-level file or linked from the main README, excluding zdoc.app links
+ * and links pointing to unrelated GitHub repositories when `repoSlugs` is provided).
+ */
+export function hasNativeChineseReadme(readmeText, rootFileNames = [], repoSlugs = []) {
+  const res = detectNativeLangReadmes(readmeText, rootFileNames, repoSlugs);
+  const zhMatches = res.matchesByLang.zh || [];
+  return {
+    detected: zhMatches.length > 0,
+    matches: zhMatches,
   };
 }
