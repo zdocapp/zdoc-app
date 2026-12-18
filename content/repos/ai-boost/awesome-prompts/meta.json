@@ -3,7 +3,7 @@
   "owner": "ai-boost",
   "repo": "awesome-prompts",
   "default_branch": "main",
-  "stargazers_count": 9471,
+  "stargazers_count": 9485,
   "topics": [
     "agents",
     "awesome",
@@ -20,12 +20,12 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-    "committed_at": "2026-12-16T08:35:42Z"
+    "sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+    "committed_at": "2026-12-18T08:33:56Z"
   },
   "descriptions": {
     "en": "Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
-    "de": "Kuratierte Prompts, Frameworks und Papiere für LLMs und Agenten mit technischer Ausrichtung. Prompt Engineering, Context Engineering, Agent-Harnesses, Red Teaming.",
+    "de": "Kuratierte Prompts, Frameworks und Paper für LLMs und Agenten mit technischer Ausrichtung. Prompt Engineering, Context Engineering, Agent-Harnesses, Red Teaming.",
     "es": "Prompts, marcos y papers seleccionados para LLM y agentes, con sesgo de ingeniería. Ingeniería de prompts, ingeniería de contexto, harnesses de agentes, red teaming.",
     "fr": "Prompts, frameworks et articles sélectionnés pour les LLM et les agents, avec un biais d'ingénierie. Ingénierie des prompts, ingénierie de contexte, harnesses d'agents, red teaming.",
     "ja": "LLM とエージェント向けの厳選プロンプト、フレームワーク、論文。エンジニアリング志向。プロンプトエンジニアリング、コンテキストエンジニアリング、エージェントハーネス、レッドチーミング。",
@@ -36,36 +36,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     },
     "es": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     },
     "fr": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     },
     "ja": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     },
     "ko": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     },
     "pt": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     },
     "ru": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     },
     "zh": {
-      "source_sha": "97449ce182224b6f868ab3c07b42ee62fd2d2682",
-      "translated_at": "2026-12-16T13:42:41Z"
+      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
+      "translated_at": "2026-12-18T08:52:18Z"
     }
   }
 }
