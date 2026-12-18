@@ -40,8 +40,8 @@
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
-      <a href="advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent"><img src="docs/gallery/ai-home-renovation.png" alt="AI Home Renovation Agent: фото на входе, фотореалистичный редизайн на выходе"></a>
-      <sub><b>AI Home Renovation Agent</b></sub>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/openbot-pr-review-team.png" alt="OpenBot Proactive AI Agent: самостоятельно тестирует каждый новый pull request"></a>
+      <sub><b>OpenBot Proactive AI Agent</b></sub>
     </td>
     <td align="center">
       <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/always-on-hn-briefing.png" alt="Always-on HN Briefing Agent: читает Hacker News, пока вы спите"></a>
@@ -172,6 +172,7 @@ streamlit run travel_agent.py
 *   [🎨 🍌 Multimodal UI/UX Feedback Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team/) — Разбор лендинга и автоматически сгенерированная улучшенная версия
 *   [🌏 AI Travel Planner Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/) — Полный маршрут путешествия, подготовленный командой агентов
 *   [⚖️ LLM Panel Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/llm_panel_agent_team/) — Три провайдера вслепую проверяют один и тот же diff, а затем анонимно обсуждают его
+*   [🔍 AI PR Review Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/) — Команда Google ADK на Gemini, которая каждую неделю клонирует ваш репозиторий и тестирует новые PR в OpenBot
 
 ### 🗣️ Голосовые ИИ-агенты
 

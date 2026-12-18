@@ -40,8 +40,8 @@ Claude、Gemini、GPT、DeepSeek、Llama、Qwen などのオープンソース�
       <sub><b>Self-Improving Agent Skills</b></sub>
     </td>
     <td align="center">
-      <a href="advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent"><img src="docs/gallery/ai-home-renovation.png" alt="AI Home Renovation Agent：写真を渡すだけでフォトリアルな改装案を生成"></a>
-      <sub><b>AI Home Renovation Agent</b></sub>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/openbot-pr-review-team.png" alt="OpenBot Proactive AI Agent：新しいプルリクエストを自らテスト"></a>
+      <sub><b>OpenBot Proactive AI Agent</b></sub>
     </td>
     <td align="center">
       <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/always-on-hn-briefing.png" alt="Always-on HN Briefing Agent：寝ている間に Hacker News をチェック"></a>
@@ -172,6 +172,7 @@ streamlit run travel_agent.py
 *   [🎨 🍌 Multimodal UI/UX Feedback Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team/) - ランディングページのフィードバックと改善版の自動生成
 *   [🌏 AI Travel Planner Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/) - チームで作り上げる完全な旅行日程
 *   [⚖️ LLM Panel Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/llm_panel_agent_team/) - 3 社のモデルが同じ diff をブラインドレビューし、匿名で議論
+*   [🔍 AI PR Review Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/) - Gemini 上の Google ADK チームが、OpenBot で毎週リポジトリの新しい PR をクローンしてテスト
 
 ### 🗣️ 音声 AI エージェント
 
