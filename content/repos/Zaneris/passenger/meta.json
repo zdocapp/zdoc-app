@@ -3,7 +3,7 @@
   "owner": "Zaneris",
   "repo": "passenger",
   "default_branch": "main",
-  "stargazers_count": 1680,
+  "stargazers_count": 2197,
   "topics": [
     "avalonia",
     "csharp",
@@ -19,24 +19,24 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "b4727aa72a1a4ed75fb0c106b9841a7e946f9861",
-    "committed_at": "2026-12-16T10:36:03Z"
+    "sha": "028caf02dd784b1d60270ef424c7d24d4e6d415b",
+    "committed_at": "2026-12-17T19:41:56Z"
   },
   "descriptions": {
-    "de": "Eine Open-Source-IDE für C# und .NET, gebaut mit Avalonia, für Windows, macOS und Linux: ein Roslyn-basierter Editor, ein eigener Debugger mit Hot Reload, ein CPU- und Speicher-Profiler, XAML-Tools für Avalonia und WPF sowie ein MCP-Server für Coding-Agenten.",
-    "en": "An open-source IDE for C# and .NET, built with Avalonia, for Windows, macOS and Linux: a Roslyn-powered editor, its own debugger with Hot Reload, a CPU and memory profiler, XAML tooling for Avalonia and WPF, and an MCP server for coding agents.",
-    "es": "Un IDE de código abierto para C# y .NET, construido con Avalonia, para Windows, macOS y Linux: un editor basado en Roslyn, su propio depurador con Hot Reload, un perfilador de CPU y memoria, herramientas XAML para Avalonia y WPF, y un servidor MCP para agentes de programación.",
-    "fr": "Un IDE open source pour C# et .NET, construit avec Avalonia, pour Windows, macOS et Linux : un éditeur basé sur Roslyn, son propre débogueur avec Hot Reload, un profileur CPU et mémoire, des outils XAML pour Avalonia et WPF, et un serveur MCP pour les agents de codage.",
-    "ja": "C# と .NET 向けのオープンソース IDE。Avalonia で構築され、Windows・macOS・Linux に対応：Roslyn ベースのエディタ、Hot Reload 対応の独自デバッガ、CPU とメモリのプロファイラ、Avalonia と WPF 向けの XAML ツール、コーディングエージェント向け MCP サーバーを備える。",
-    "ko": "C#과 .NET을 위한 오픈소스 IDE로, Avalonia 기반으로 Windows, macOS, Linux를 지원합니다. Roslyn 기반 에디터, Hot Reload를 지원하는 자체 디버거, CPU 및 메모리 프로파일러, Avalonia와 WPF용 XAML 도구, 코딩 에이전트를 위한 MCP 서버를 제공합니다.",
-    "pt": "Uma IDE de código aberto para C# e .NET, construída com Avalonia, para Windows, macOS e Linux: um editor baseado em Roslyn, seu próprio depurador com Hot Reload, um profiler de CPU e memória, ferramentas XAML para Avalonia e WPF, e um servidor MCP para agentes de programação.",
-    "ru": "IDE с открытым исходным кодом для C# и .NET на базе Avalonia для Windows, macOS и Linux: редактор на основе Roslyn, собственный отладчик с Hot Reload, профилировщик CPU и памяти, инструменты XAML для Avalonia и WPF, а также MCP-сервер для агентов программирования.",
-    "zh": "适用于 C# 和 .NET 的开源 IDE，基于 Avalonia 构建，支持 Windows、macOS 和 Linux：内置 Roslyn 驱动的编辑器、支持 Hot Reload 的自带调试器、CPU 与内存性能分析器、面向 Avalonia 和 WPF 的 XAML 工具，以及供编码智能体使用的 MCP 服务器。"
+    "de": "Eine kostenlose Open-Source-IDE für C# und .NET unter Windows, macOS und Linux: Step-back-Debugging, Hot Reload, ein CPU- und Speicher-Profiler, Datenbanktools, Live-XAML-Vorschauen, Godot-Spiele, Aspire und Container sowie Tools, die dein KI-Coding-Agent nutzen kann.",
+    "en": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
+    "es": "Un IDE gratuito y de código abierto para C# y .NET en Windows, macOS y Linux: depuración con retroceso, Hot Reload, un perfilador de CPU y memoria, herramientas de bases de datos, vistas previas de XAML en vivo, juegos de Godot, Aspire y contenedores, y herramientas que tu agente de programación con IA puede usar.",
+    "fr": "Un IDE gratuit et open source pour C# et .NET sous Windows, macOS et Linux : débogage avec retour en arrière, Hot Reload, un profileur CPU et mémoire, des outils de base de données, des aperçus XAML en direct, des jeux Godot, Aspire et des conteneurs, ainsi que des outils utilisables par votre agent de codage IA.",
+    "ja": "Windows、macOS、Linux 向けの C# と .NET のための無料オープンソース IDE：ステップバックデバッグ、Hot Reload、CPU とメモリのプロファイラー、データベースツール、ライブ XAML プレビュー、Godot ゲーム、Aspire とコンテナー、そして AI コーディングエージェントが利用できるツール。",
+    "ko": "Windows, macOS, Linux용 C# 및 .NET을 위한 무료 오픈 소스 IDE: 스텝 백 디버깅, Hot Reload, CPU 및 메모리 프로파일러, 데이터베이스 도구, 실시간 XAML 미리 보기, Godot 게임, Aspire 및 컨테이너, 그리고 AI 코딩 에이전트가 사용할 수 있는 도구.",
+    "pt": "Uma IDE gratuita e de código aberto para C# e .NET no Windows, macOS e Linux: depuração com retrocesso, Hot Reload, um profiler de CPU e memória, ferramentas de banco de dados, visualizações de XAML ao vivo, jogos Godot, Aspire e contêineres, e ferramentas que seu agente de codificação com IA pode usar.",
+    "ru": "Бесплатная IDE с открытым исходным кодом для C# и .NET в Windows, macOS и Linux: отладка с шагом назад, Hot Reload, профилировщик CPU и памяти, инструменты для работы с базами данных, предпросмотр XAML в реальном времени, игры на Godot, Aspire и контейнеры, а также инструменты, которые может использовать ваш ИИ-агент для программирования.",
+    "zh": "一款适用于 Windows、macOS 和 Linux 上 C# 与 .NET 的免费开源 IDE：支持回退调试、Hot Reload、CPU 和内存分析器、数据库工具、实时 XAML 预览、Godot 游戏、Aspire 和容器，以及可供你的 AI 编程代理使用的工具。"
   },
   "translations": {
     "zh": {
-      "source_sha": "b4727aa72a1a4ed75fb0c106b9841a7e946f9861",
-      "translated_at": "2026-12-16T12:46:30Z"
+      "source_sha": "028caf02dd784b1d60270ef424c7d24d4e6d415b",
+      "translated_at": "2026-12-18T05:05:52Z"
     }
   }
 }

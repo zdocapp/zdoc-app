@@ -116,6 +116,8 @@ Requests 窗口显示运行中 Web 应用处理的每个请求及其执行的数
 
 DB Deck 是 Passenger 的数据库工具：SQLite、PostgreSQL、SQL Server、MySQL 和 MariaDB、DuckDB、ClickHouse、Snowflake、Redshift 和 IBM Netezza、使用 Entra ID 的 Azure 数据库、使用 IAM 或 Secrets Manager 的 AWS 数据库，以及 Cosmos DB、MongoDB、Redis、DynamoDB 和 Cassandra，每种都经由 Passenger 携带的驱动连接。它能发现你的应用、其 user secrets 以及 Compose 或 Aspire 运行中已使用的连接，并仅在你要求时连接；SQLite 和 DuckDB 运行在 Passenger 内部，不会触及你打开的文件夹之外的文件。可浏览 schema、基于实时数据库补全编写 SQL、在网格中编辑行并在单事务中提交、读取执行计划、对比 schema、绘制关系图，以及通过 SSL 或 SSH 隧道连接数据库。其余内容见官网的 [DB Deck 页面](https://passenger-ide.net/databases)。
 
+对于 Azure SQL，请选择 SQL Server，并在 Cloud sign-in 下选择 Microsoft Entra ID。Connect 和 Test Connection 会在你需要登录时打开浏览器，登录到你的服务器所属的租户，并在你完成登录后自行继续。你的登录信息保存在系统的凭据存储中，绝不会写入文件。
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="site/images/db-deck-light.webp">
   <img src="site/images/db-deck-dark.webp" alt="Passenger 中的 DB Deck：API 的 SQLite 数据库从其 appsettings.json 中的连接字符串被发现，在右侧树中打开，包含 Plants 和 Waterings 表；Plants 表的行显示在编辑器标签页之间的网格中，网格工具栏提供添加、删除、筛选和提交操作">
