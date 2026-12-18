@@ -351,8 +351,12 @@ cd TradingAgentsX
 #### 2️⃣ Backend Setup
 
 ```bash
-# 建立並啟用 uv 虛擬環境（.venv，名稱 tradingagents；找不到會自動建立並安裝依賴）
-source scripts/ensure_venv.sh
+# First time only: create the tradingagentsx virtual environment (~/tradingagentsx) with uv and install dependencies; no need to repeat afterward
+uv venv ~/tradingagentsx --prompt tradingagentsx
+uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt
+
+# Activate the virtual environment
+source ~/tradingagentsx/bin/activate
 
 # 之後新增或更新套件一律用 uv，例如：
 # uv pip install -e . -r backend/requirements.txt
@@ -388,7 +392,7 @@ In addition to the web interface, you can run analyses directly in your terminal
 
 ```bash
 # 確保已完成後端設置並啟用虛擬環境
-source scripts/ensure_venv.sh
+source ~/tradingagentsx/bin/activate
 
 # 啟動 TUI
 python -m tui.main
