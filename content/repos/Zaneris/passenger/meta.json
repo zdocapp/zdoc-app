@@ -3,7 +3,7 @@
   "owner": "Zaneris",
   "repo": "passenger",
   "default_branch": "main",
-  "stargazers_count": 2197,
+  "stargazers_count": 2243,
   "topics": [
     "avalonia",
     "csharp",
@@ -19,8 +19,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "028caf02dd784b1d60270ef424c7d24d4e6d415b",
-    "committed_at": "2026-12-17T19:41:56Z"
+    "sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+    "committed_at": "2026-12-18T06:30:12Z"
   },
   "descriptions": {
     "de": "Eine kostenlose Open-Source-IDE für C# und .NET unter Windows, macOS und Linux: Step-back-Debugging, Hot Reload, ein CPU- und Speicher-Profiler, Datenbanktools, Live-XAML-Vorschauen, Godot-Spiele, Aspire und Container sowie Tools, die dein KI-Coding-Agent nutzen kann.",
@@ -35,8 +35,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "028caf02dd784b1d60270ef424c7d24d4e6d415b",
-      "translated_at": "2026-12-18T05:05:52Z"
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T08:43:20Z"
     }
   }
 }

@@ -13,6 +13,13 @@
   <a href="CONTRIBUTING.md">参与贡献</a>
 </p>
 
+<p align="center">
+  <a href="https://www.star-history.com/zaneris/passenger">
+    <picture><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=Zaneris/passenger&type=rank"><img alt="Star History：GitHub 顶级仓库，全球排名" src="https://api.star-history.com/badge?repo=Zaneris/passenger&type=rank&theme=dark"></picture>
+    <picture><source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/badge?repo=Zaneris/passenger&type=trending"><img alt="Star History：GitHub 当日趋势仓库" src="https://api.star-history.com/badge?repo=Zaneris/passenger&type=trending&theme=dark"></picture>
+  </a>
+</p>
+
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="site/images/step-back-light.webp">
   <img src="site/images/step-back-dark.webp" alt="Passenger 在一个 C# 方法中因未处理异常而停下：抛出异常的代码行下方是异常卡片，包含异常消息、Step Back to the Call That Threw（回退到抛出该异常的调用）及其堆栈跟踪；其下方是调试窗口的时间线，列出该方法记录的三次调用及其参数和结果，旁边是调用帧与各变量的取值">
