@@ -4,11 +4,12 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { analyzeReadmeDiff } from "../diff-summary.mjs";
+import { createBlindMapping, evaluateCandidates, parseCandidateSpec } from "../eval-metrics.mjs";
 import { detectNativeLangReadmes, hasNativeChineseReadme } from "../lib/readme-utils.mjs";
 import { buildRecommendedOutreachLangs, upsertOutreachLog } from "../outreach-pr.mjs";
 import { parseTargetLangsOption, upsertRegistryEntry } from "../register-repo.mjs";
 import { applyMetaUpdates } from "../update-meta.mjs";
-import { parseArgs as parseValidateArgs, validateRepo } from "../validate.mjs";
+import { evaluateTranslationContent, parseArgs as parseValidateArgs, validateRepo } from "../validate.mjs";
 
 test("detectNativeLangReadmes detects multi-language native files/links and ignores zdoc.app & external repos", () => {
   const readme = [
@@ -285,4 +286,82 @@ test("outreach-pr helpers exclude native langs and upsert outreach log idempoten
   assert.equal(second.action, "updated");
   assert.equal(log.entries.length, 1);
   assert.equal(log.entries[0].status, "merged");
+});
+
+test("evaluateTranslationContent & eval-metrics compute hard metrics and deterministic blind mappings", () => {
+  const sourceMd = [
+    "# Demo Project",
+    "",
+    "Run `npm run build` and check [Docs](https://example.com/docs).",
+    "",
+    "```bash",
+    "echo hello",
+    "```",
+  ].join("\n");
+
+  const goodZh = [
+    "# Demo Project",
+    "",
+    "运行 `npm run build` 并查看 [文档](https://example.com/docs)。",
+    "",
+    "```bash",
+    "echo hello",
+    "```",
+  ].join("\n");
+
+  const flawedZh = [
+    "# Demo Project",
+    "",
+    "运行 `npm run build` 并查看文档。",
+    "",
+    "```text",
+    "echo hello",
+    "```",
+  ].join("\n");
+
+  const goodRes = evaluateTranslationContent(sourceMd, goodZh, { lang: "zh", sourceLang: "en", tag: "good" });
+  assert.deepEqual(goodRes.errors, []);
+  assert.deepEqual(goodRes.warnings, []);
+  assert.equal(goodRes.metrics.urls.match_pct, 100);
+  assert.equal(goodRes.metrics.code_blocks.lang_mismatches, 0);
+
+  const flawedRes = evaluateTranslationContent(sourceMd, flawedZh, { lang: "zh", sourceLang: "en", tag: "flawed" });
+  assert.equal(flawedRes.metrics.urls.missing, 1);
+  assert.equal(flawedRes.metrics.urls.match_pct, 0);
+  assert.equal(flawedRes.metrics.code_blocks.lang_mismatches, 1);
+  assert.ok(flawedRes.warnings.length >= 2);
+
+  const spec = parseCandidateSpec("gemini=/tmp/gemini-zh.md");
+  assert.equal(spec.label, "gemini");
+  assert.ok(spec.path.endsWith("gemini-zh.md"));
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "zdoc-eval-unit-"));
+  try {
+    const aPath = path.join(tmpDir, "model-a.md");
+    const bPath = path.join(tmpDir, "model-b.md");
+    fs.writeFileSync(aPath, goodZh, "utf8");
+    fs.writeFileSync(bPath, flawedZh, "utf8");
+
+    const cands = [
+      { label: "model-a", path: aPath, lang: "zh" },
+      { label: "model-b", path: bPath, lang: "zh" },
+    ];
+    const evals = evaluateCandidates(sourceMd, "en", cands);
+    assert.equal(evals[0].strict_pass, true);
+    assert.equal(evals[1].strict_pass, false);
+
+    const blind1 = createBlindMapping(cands, "fixed-seed");
+    const blind2 = createBlindMapping(cands, "fixed-seed");
+    assert.deepEqual(blind1, blind2);
+    assert.deepEqual(
+      blind1.map((b) => b.blind_label),
+      ["Candidate A", "Candidate B"]
+    );
+    assert.deepEqual(
+      blind1.map((b) => b.real_label).sort(),
+      ["model-a", "model-b"]
+    );
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });

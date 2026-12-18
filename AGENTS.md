@@ -30,6 +30,7 @@
 | [outreach-pr](./.agents/skills/outreach-pr/SKILL.md) | 主动扩张（主会话） | 两段式外联：预收录 → 确认线上 200 → 隔离工作区起草最小化 PR → 人工确认后走 `gh` CLI 提交 |
 | [translate-readme](./.agents/skills/translate-readme/SKILL.md) | Worker 子会话 | **翻译规范唯一真源**：单仓 1~8 语种全量/增量/补全翻译、格式红线与严格自检 |
 | [review-translation](./.agents/skills/review-translation/SKILL.md) | Worker 子会话 | **审校规范唯一真源**：独立上下文母语视角质检、P0/P1 修复与 9 语种简介核验 |
+| [evaluate-translation](./.agents/skills/evaluate-translation/SKILL.md) | 只读评测（主会话 + 隔离只读子会话） | **只读质检与横评裁判**：单译文打分、单仓全 8 语种体检、多模型盲测对比与原生译文对标报告 |
 
 ---
 
@@ -52,6 +53,7 @@ node content/scripts/diff-summary.mjs --repo owner/repo --json
 node content/scripts/validate.mjs [--repo owner/repo] [--lang zh] [--strict]
 node content/scripts/reconcile-registry.mjs [--commit]
 node content/scripts/outreach-pr.mjs --check|--prepare|--submit|--record --repo owner/repo
+node content/scripts/eval-metrics.mjs --repo owner/repo --lang all|zh [--with-upstream-native] [--blind] [--json]
 ```
 
 ---

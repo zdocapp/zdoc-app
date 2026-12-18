@@ -554,6 +554,296 @@ function discoverExistingRepos() {
   return found;
 }
 
+/**
+ * Evaluates a single translated Markdown document against its source Markdown,
+ * returning both strict contract errors/warnings and structured quantitative metrics.
+ * Used by `eval-metrics.mjs` to ensure 100% parser parity with `validate.mjs --strict`.
+ */
+export function evaluateTranslationContent(sourceMd, translatedMd, options = {}) {
+  const { lang = "zh", sourceLang = "en", tag = "eval" } = options;
+  const errors = [];
+  const warnings = [];
+
+  const srcText = String(sourceMd || "");
+  const content = String(translatedMd || "");
+
+  const sourceStructure = srcText
+    ? parseMarkdownStructure(srcText)
+    : { prose: "", nonFenceLines: [], blocks: [], blockCount: 0, unclosed: false };
+  const sourceCleanText = srcText ? stripHtmlCommentsPreserveLines(sourceStructure.nonFenceLines.join("\n")) : "";
+  const sourceUnmatchedBackticks = srcText ? findUnmatchedBackticks(sourceStructure.nonFenceLines) : [];
+  const sourceCallouts = srcText ? countCallouts(srcText) : {};
+  const sourceUrls = srcText ? extractUrls(srcText) : new Set();
+  const sourceInlineIds = srcText ? extractInlineCodeIdentifiers(sourceStructure.prose) : new Set();
+  const sourceHeadings = srcText ? extractHeadings(sourceStructure.prose) : [];
+  const sourceTables = srcText ? extractTables(sourceStructure.prose) : [];
+  const sourceRelLinks = srcText ? extractRelativeLinks(sourceStructure.prose) : new Set();
+  const sourceHtmlTags = srcText ? countStructuralHtmlTags(sourceStructure.prose) : null;
+
+  const metrics = {
+    source_bytes: Buffer.byteLength(srcText, "utf8"),
+    translated_bytes: Buffer.byteLength(content, "utf8"),
+    source_chars: srcText.length,
+    translated_chars: content.length,
+    char_ratio: srcText.length > 0 ? Number((content.length / srcText.length).toFixed(3)) : 0,
+    code_blocks: {
+      source: sourceStructure.blockCount,
+      translated: 0,
+      lang_mismatches: 0,
+      line_drifts: 0,
+      unclosed: false,
+    },
+    inline_identifiers: {
+      source: sourceInlineIds.size,
+      retained: sourceInlineIds.size,
+      missing: 0,
+      retention_pct: 100,
+    },
+    headings: {
+      source: sourceHeadings.length,
+      translated: 0,
+      hierarchy_match: true,
+    },
+    tables: {
+      source: sourceTables.length,
+      translated: 0,
+      column_match: true,
+      has_malformed_row: false,
+    },
+    urls: {
+      source: sourceUrls.size,
+      missing: 0,
+      extra: 0,
+      match_pct: 100,
+    },
+    relative_links: {
+      source: sourceRelLinks.size,
+      missing: 0,
+      extra: 0,
+    },
+    html_tags_balanced: true,
+    callouts_match: true,
+    untranslated_alt_count: 0,
+    untranslated_summary_count: 0,
+    cjk_hard_wrap_count: 0,
+  };
+
+  if (!content.trim()) {
+    errors.push(`${tag}[${lang}]: translation content is empty`);
+    return { errors, warnings, metrics };
+  }
+
+  for (const rule of FORBIDDEN_PATTERNS) {
+    if (rule.regex.test(content)) {
+      errors.push(`${tag}[${lang}]: contains forbidden ${rule.name}`);
+    }
+  }
+
+  errors.push(...checkTranslationSubstance(tag, lang, sourceLang, srcText, content));
+
+  const structure = parseMarkdownStructure(content);
+  metrics.code_blocks.translated = structure.blockCount;
+  metrics.code_blocks.unclosed = structure.unclosed;
+
+  if (structure.unclosed) {
+    errors.push(`${tag}[${lang}]: unclosed fenced code block detected`);
+  } else if (srcText && structure.blockCount !== sourceStructure.blockCount) {
+    warnings.push(
+      `${tag}[${lang}]: fenced code block count mismatch (source=${sourceStructure.blockCount}, translated=${structure.blockCount})`
+    );
+  } else if (srcText) {
+    const langDiffs = [];
+    const lineDiffs = [];
+    for (let i = 0; i < structure.blocks.length; i++) {
+      const sBlock = sourceStructure.blocks[i];
+      const tBlock = structure.blocks[i];
+      if (sBlock.lang !== tBlock.lang) {
+        langDiffs.push(`#${i + 1}:${sBlock.lang || "(none)"}->${tBlock.lang || "(none)"}`);
+      }
+      if (sBlock.nonEmptyCount > 0 && tBlock.nonEmptyCount === 0) {
+        errors.push(`${tag}[${lang}]: fenced code block #${i + 1} is empty (source has ${sBlock.nonEmptyCount} lines)`);
+      } else if (
+        sBlock.nonEmptyCount >= 5 &&
+        Math.abs(tBlock.nonEmptyCount - sBlock.nonEmptyCount) / sBlock.nonEmptyCount > 0.3
+      ) {
+        lineDiffs.push(`#${i + 1}(${sBlock.lang || "text"}:${sBlock.nonEmptyCount}->${tBlock.nonEmptyCount})`);
+      }
+    }
+    metrics.code_blocks.lang_mismatches = langDiffs.length;
+    metrics.code_blocks.line_drifts = lineDiffs.length;
+    if (langDiffs.length > 0) {
+      warnings.push(`${tag}[${lang}]: fenced code block language mismatch (${langDiffs.slice(0, 3).join(", ")}${langDiffs.length > 3 ? " ..." : ""})`);
+    }
+    if (lineDiffs.length > 0) {
+      warnings.push(`${tag}[${lang}]: fenced code block line-count drift (${lineDiffs.slice(0, 3).join(", ")}${lineDiffs.length > 3 ? " ..." : ""})`);
+    }
+  }
+
+  if (srcText && sourceInlineIds.size > 0) {
+    const transInlineIds = extractInlineCodeIdentifiers(structure.prose);
+    const missingIds = [...sourceInlineIds].filter((tok) => !transInlineIds.has(tok));
+    metrics.inline_identifiers.missing = missingIds.length;
+    metrics.inline_identifiers.retained = sourceInlineIds.size - missingIds.length;
+    metrics.inline_identifiers.retention_pct = Number(
+      (((sourceInlineIds.size - missingIds.length) / sourceInlineIds.size) * 100).toFixed(1)
+    );
+    if (missingIds.length > 0) {
+      const sample = missingIds.slice(0, 4).join(", ");
+      warnings.push(
+        `${tag}[${lang}]: missing inline code identifier(s) (${missingIds.length}): ${sample}${missingIds.length > 4 ? " ..." : ""}`
+      );
+    }
+  }
+
+  if (srcText && sourceHeadings.length > 0) {
+    const transHeadings = extractHeadings(structure.prose);
+    metrics.headings.translated = transHeadings.length;
+    if (transHeadings.length !== sourceHeadings.length) {
+      metrics.headings.hierarchy_match = false;
+      warnings.push(`${tag}[${lang}]: heading count mismatch (source=${sourceHeadings.length}, translated=${transHeadings.length})`);
+    } else if (transHeadings.join(",") !== sourceHeadings.join(",")) {
+      metrics.headings.hierarchy_match = false;
+      warnings.push(`${tag}[${lang}]: heading level hierarchy mismatch vs source`);
+    }
+  }
+
+  if (srcText) {
+    const transTables = extractTables(structure.prose);
+    metrics.tables.translated = transTables.length;
+    if (transTables.length !== sourceTables.length) {
+      metrics.tables.column_match = false;
+      warnings.push(`${tag}[${lang}]: Markdown table count mismatch (source=${sourceTables.length}, translated=${transTables.length})`);
+    } else {
+      for (let i = 0; i < transTables.length; i++) {
+        if (transTables[i].cols !== sourceTables[i].cols) {
+          metrics.tables.column_match = false;
+          warnings.push(
+            `${tag}[${lang}]: Markdown table #${i + 1} column count mismatch (source=${sourceTables[i].cols}, translated=${transTables[i].cols})`
+          );
+          break;
+        }
+      }
+    }
+    if (transTables.some((t) => t.badRow) && !sourceTables.some((t) => t.badRow)) {
+      metrics.tables.has_malformed_row = true;
+      warnings.push(`${tag}[${lang}]: malformed Markdown table row detected (column count differs from header)`);
+    }
+  }
+
+  if (srcText && sourceHtmlTags) {
+    const transHtmlTags = countStructuralHtmlTags(structure.prose);
+    for (const htmlTag of STRUCTURAL_HTML_TAGS) {
+      const s = sourceHtmlTags[htmlTag];
+      const t = transHtmlTags[htmlTag];
+      if (t.open !== s.open || t.close !== s.close) {
+        metrics.html_tags_balanced = false;
+        warnings.push(
+          `${tag}[${lang}]: <${htmlTag}> tag count mismatch (source=${s.open}/${s.close}, translated=${t.open}/${t.close})`
+        );
+      }
+    }
+  }
+
+  const callouts = countCallouts(content);
+  for (const [type, expectedCount] of Object.entries(sourceCallouts)) {
+    const actualCount = callouts[type] || 0;
+    if (actualCount !== expectedCount) {
+      metrics.callouts_match = false;
+      errors.push(`${tag}[${lang}]: GitHub callout [!${type}] count mismatch (source=${expectedCount}, translated=${actualCount})`);
+    }
+  }
+
+  if (srcText.length >= 400) {
+    const ratio = content.length / srcText.length;
+    if (ratio < 0.25) {
+      warnings.push(`${tag}[${lang}]: suspiciously short translation (${Math.round(ratio * 100)}% of source length)`);
+    }
+  }
+
+  if (srcText) {
+    const transUrls = extractUrls(content);
+    const missingUrls = [...sourceUrls].filter((u) => !transUrls.has(u));
+    const extraUrls = [...transUrls].filter((u) => !sourceUrls.has(u));
+    metrics.urls.missing = missingUrls.length;
+    metrics.urls.extra = extraUrls.length;
+    if (sourceUrls.size > 0) {
+      metrics.urls.match_pct = Number((((sourceUrls.size - missingUrls.length) / sourceUrls.size) * 100).toFixed(1));
+    }
+    if (missingUrls.length > 0 || extraUrls.length > 0) {
+      const parts = [];
+      if (missingUrls.length > 0) {
+        const sample = missingUrls.slice(0, 3).join(", ");
+        parts.push(`missing(${missingUrls.length}): ${sample}${missingUrls.length > 3 ? " ..." : ""}`);
+      }
+      if (extraUrls.length > 0) {
+        const sample = extraUrls.slice(0, 3).join(", ");
+        parts.push(`extra(${extraUrls.length}): ${sample}${extraUrls.length > 3 ? " ..." : ""}`);
+      }
+      warnings.push(`${tag}[${lang}]: URL mismatch (${parts.join("; ")})`);
+    }
+
+    const transRelLinks = extractRelativeLinks(structure.prose);
+    const missingRels = [...sourceRelLinks].filter((u) => !transRelLinks.has(u));
+    const extraRels = [...transRelLinks].filter((u) => !sourceRelLinks.has(u));
+    metrics.relative_links.missing = missingRels.length;
+    metrics.relative_links.extra = extraRels.length;
+    if (missingRels.length > 0 || extraRels.length > 0) {
+      const parts = [];
+      if (missingRels.length > 0) {
+        const sample = missingRels.slice(0, 3).join(", ");
+        parts.push(`missing(${missingRels.length}): ${sample}${missingRels.length > 3 ? " ..." : ""}`);
+      }
+      if (extraRels.length > 0) {
+        const sample = extraRels.slice(0, 3).join(", ");
+        parts.push(`extra(${extraRels.length}): ${sample}${extraRels.length > 3 ? " ..." : ""}`);
+      }
+      warnings.push(`${tag}[${lang}]: relative path mismatch (${parts.join("; ")})`);
+    }
+
+    const transUnmatchedBackticks = findUnmatchedBackticks(structure.nonFenceLines);
+    if (transUnmatchedBackticks.length > sourceUnmatchedBackticks.length) {
+      const first = transUnmatchedBackticks[0];
+      errors.push(
+        `${tag}[${lang}]: unmatched inline backtick detected (source=${sourceUnmatchedBackticks.length}, translated=${transUnmatchedBackticks.length}, first at L${first.line}: "${first.snippet}")`
+      );
+    }
+
+    const { alts: untranslatedAlts, summaries: untranslatedSummaries } = findUntranslatedLongAltAndSummary(
+      structure.nonFenceLines,
+      sourceCleanText,
+      lang,
+      sourceLang
+    );
+    metrics.untranslated_alt_count = untranslatedAlts.length;
+    metrics.untranslated_summary_count = untranslatedSummaries.length;
+    if (untranslatedAlts.length > 0) {
+      const sample = untranslatedAlts[0].slice(0, 70);
+      warnings.push(
+        `${tag}[${lang}]: untranslated long image alt (${untranslatedAlts.length}): "${sample}${untranslatedAlts[0].length > 70 ? "..." : ""}"`
+      );
+    }
+    if (untranslatedSummaries.length > 0) {
+      const sample = untranslatedSummaries[0].slice(0, 70);
+      warnings.push(
+        `${tag}[${lang}]: untranslated long <summary> (${untranslatedSummaries.length}): "${sample}${untranslatedSummaries[0].length > 70 ? "..." : ""}"`
+      );
+    }
+  }
+
+  if (lang === "zh" || lang === "ja") {
+    const wrapLines = findCjkHardWraps(structure.nonFenceLines, lang);
+    metrics.cjk_hard_wrap_count = wrapLines.length;
+    if (wrapLines.length > 0) {
+      const sampleLines = wrapLines.slice(0, 5).map((n) => `L${n}`).join(", ");
+      warnings.push(
+        `${tag}[${lang}]: ${lang} prose contains ${wrapLines.length} hard-wrapped line break(s) (${sampleLines}${wrapLines.length > 5 ? " ..." : ""})`
+      );
+    }
+  }
+
+  return { errors, warnings, metrics };
+}
+
 export function validateRepo({ owner, repo }, registryEntry, supportedLangs, options = {}) {
   const errors = [];
   const warnings = [];

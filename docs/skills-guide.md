@@ -13,7 +13,8 @@
 | **只同步今日 GitHub Trending**（抓榜、简介翻译、英文仓中文预收录） | [`sync-trending`](../.agents/skills/sync-trending/SKILL.md) | “运行 `sync-trending`”（或“只同步榜单，先不做预收录”） |
 | **单独上架 / 预收录 / 增量同步某一个仓库**（完整闭环并提交） | [`sync-repo`](../.agents/skills/sync-repo/SKILL.md) | “用 `sync-repo` 正式上架 `owner/repo`” / “用 `sync-repo` 同步 `owner/repo` 的 README 更新” |
 | **单独翻译或调试某一个仓库的 1~8 种语言**（不提交 Git，适合调优/重翻） | [`translate-readme`](../.agents/skills/translate-readme/SKILL.md) | “用 `translate-readme` 把 `owner/repo` 重新翻译为 `zh` 和 `ja`” |
-| **单独审校润色某一个仓库的译文质量**（母语视角 + 严格校验） | [`review-translation`](../.agents/skills/review-translation/SKILL.md) | “用 `review-translation` 审校一下 `owner/repo` 的全部译文” |
+| **单独审校润色某一个仓库的译文质量**（直接修改译文并严格校验） | [`review-translation`](../.agents/skills/review-translation/SKILL.md) | “用 `review-translation` 审校修复 `owner/repo` 的全部译文” |
+| **只读评测译文质量 / 全 8 语种体检 / 多模型盲测横评 / 对标原仓原生译文** | [`evaluate-translation`](../.agents/skills/evaluate-translation/SKILL.md) | “用 `evaluate-translation` 评测 `owner/repo` 全部 8 语种” / “盲测对比 `a.md` 和 `b.md`” / “对比 `owner/repo` 中文译文和原仓自带 `README_zh.md`” |
 | **主动选一个热门开源仓预收录并向对方提 PR**（先上线 200，再人工确认发 PR） | [`outreach-pr`](../.agents/skills/outreach-pr/SKILL.md) | “用 `outreach-pr` 对 `owner/repo` 做 Stage 1 预收录” → 推送上线后：“继续执行 `outreach-pr` Stage 2 起草 PR” |
 
 ---
@@ -28,23 +29,25 @@
 * **有新用户催单或只想清 Issue**：单跑 **`triage-issues`**；想立刻单独上架其中某个仓，单跑 **`sync-repo`**。
 * **想提前刷一次今日 Trending**：单跑 **`sync-trending`**（完全幂等，同一天可多次跑）。
 * **某个仓库翻译质量不满意或想修单个语种**：单跑 **`translate-readme`** 或 **`review-translation`**。
+* **迭代调优模型 / Prompt、想做只读打分或多模型横评**：单跑 **`evaluate-translation`**（支持一句话扫全 8 语种、多模型盲测对比、以及与目标仓自带原生译文对标，不修改任何文件）。
 * **主动拓展收录范围**：挑中目标开源仓后跑 **`outreach-pr`**（先预收录并推送上线，确认 `zdoc.app` 返回 200 后，由你审核 diff 与文案再确认发出 PR）。
 
 ---
 
-## 三、7 个技能的分层关系
+## 三、8 个技能的分层关系
 
 ```text
 日常编排与业务任务（主会话执行，负责注册与单仓原子 commit）
-  ├── daily-maintenance   ← 每日一键全量编排（串联下方技能）
-  ├── triage-issues       ← Issue 审查分流
-  ├── sync-trending       ← Trending 榜单 + 英文仓 zh 预收录
-  ├── sync-repo           ← 单仓闭环（注册/拉源 → 翻译 → 审校 → 原子提交）
-  └── outreach-pr         ← 主动预收录 + 线上 200 校验 + 上游提 PR（需人工确认）
+  ├── daily-maintenance     ← 每日一键全量编排（串联下方技能）
+  ├── triage-issues         ← Issue 审查分流
+  ├── sync-trending         ← Trending 榜单 + 英文仓 zh 预收录
+  ├── sync-repo             ← 单仓闭环（注册/拉源 → 翻译 → 审校 → 原子提交）
+  └── outreach-pr           ← 主动预收录 + 线上 200 校验 + 上游提 PR（需人工确认）
 
 原子内容执行（隔离 Worker 子会话，不碰 Git 与 registry.json）
-  ├── translate-readme    ← 单仓翻译（1~8 语种全量 / 增量 / 补全）
-  └── review-translation  ← 独立上下文审校与 P0/P1 修复
+  ├── translate-readme      ← 单仓翻译（1~8 语种全量 / 增量 / 补全）
+  ├── review-translation    ← 独立上下文审校与 P0/P1 修复（会改译文）
+  └── evaluate-translation  ← 严格只读质量评测、全 8 语种体检与多模型盲测报告（不改文件）
 ```
 
 ---
