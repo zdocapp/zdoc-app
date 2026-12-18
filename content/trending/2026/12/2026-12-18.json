@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "updated_at": "2026-12-18T05:05:08.722Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "openai",
+      "repo": "plugins",
+      "url": "https://github.com/openai/plugins",
+      "description": "OpenAI Plugins",
+      "descriptions": {
+        "de": "OpenAI-Plugins",
+        "en": "OpenAI Plugins",
+        "es": "Plugins de OpenAI",
+        "fr": "Plugins OpenAI",
+        "ja": "OpenAI プラグイン",
+        "ko": "OpenAI 플러그인",
+        "pt": "Plugins da OpenAI",
+        "ru": "Плагины OpenAI",
+        "zh": "OpenAI 插件"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 11464,
+      "forks": 1349,
+      "today_stars": 1248,
+      "built_by": [
+        {
+          "username": "cching-openai",
+          "profile_url": "https://github.com/cching-openai",
+          "avatar": "https://avatars.githubusercontent.com/u/239646192?s=40&v=4"
+        },
+        {
+          "username": "ashwinm-oai",
+          "profile_url": "https://github.com/ashwinm-oai",
+          "avatar": "https://avatars.githubusercontent.com/u/264544061?s=40&v=4"
+        },
+        {
+          "username": "Aismit",
+          "profile_url": "https://github.com/Aismit",
+          "avatar": "https://avatars.githubusercontent.com/u/24821844?s=40&v=4"
+        },
+        {
+          "username": "vb-openai",
+          "profile_url": "https://github.com/vb-openai",
+          "avatar": "https://avatars.githubusercontent.com/u/250380837?s=40&v=4"
+        },
+        {
+          "username": "gverma-openai",
+          "profile_url": "https://github.com/gverma-openai",
+          "avatar": "https://avatars.githubusercontent.com/u/235382312?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "mattpocock",
+      "repo": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptions": {
+        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+        "en": "Skills for Real Engineers. Straight from my .agents directory.",
+        "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
+        "fr": "Des skills pour de vrais ingénieurs. Directement tirées de mon répertoire .agents.",
+        "ja": "実務エンジニア向けの Skills。自身の .agents ディレクトリからそのまま公開。",
+        "ko": "현업 엔지니어를 위한 Skills. 제 .agents 디렉터리에서 그대로 가져왔습니다.",
+        "pt": "Skills para engenheiros de verdade. Diretamente do meu diretório .agents.",
+        "ru": "Навыки (Skills) для практикующих инженеров. Прямо из моей директории .agents.",
+        "zh": "面向实战工程师的 Skills，直接出自我的 .agents 目录。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 351095,
+      "forks": 29767,
+      "today_stars": 1347,
+      "built_by": [
+        {
+          "username": "mattpocock",
+          "profile_url": "https://github.com/mattpocock",
+          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "gabimoncha",
+          "profile_url": "https://github.com/gabimoncha",
+          "avatar": "https://avatars.githubusercontent.com/u/39256258?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "shanraisshan",
+      "repo": "claude-code-best-practice",
+      "url": "https://github.com/shanraisshan/claude-code-best-practice",
+      "description": "from vibe coding to agentic engineering - practice makes claude perfect",
+      "descriptions": {
+        "de": "Von Vibe Coding zu Agentic Engineering – Übung macht Claude perfekt",
+        "en": "from vibe coding to agentic engineering - practice makes claude perfect",
+        "es": "Del vibe coding a la ingeniería agéntica: la práctica hace a Claude perfecto",
+        "fr": "Du vibe coding à l'ingénierie agentique : c'est en pratiquant que Claude devient parfait",
+        "ja": "vibe coding からエージェントエンジニアリングへ——実践が Claude を完璧にする",
+        "ko": "바이브 코딩에서 에이전틱 엔지니어링까지 - 실천이 Claude를 완벽하게 만든다",
+        "pt": "Do vibe coding à engenharia agêntica: a prática torna Claude perfeito",
+        "ru": "От вайб-кодинга к агентной инженерии — практика делает Claude совершенным",
+        "zh": "从 vibe coding 到智能体工程——实践让 Claude 更完美"
+      },
+      "language": "HTML",
+      "language_color": "#e34c26",
+      "stars": 72741,
+      "forks": 7109,
+      "today_stars": 1265,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "shanraisshan",
+          "profile_url": "https://github.com/shanraisshan",
+          "avatar": "https://avatars.githubusercontent.com/u/11731897?s=40&v=4"
+        },
+        {
+          "username": "neutmute",
+          "profile_url": "https://github.com/neutmute",
+          "avatar": "https://avatars.githubusercontent.com/u/1303131?s=40&v=4"
+        },
+        {
+          "username": "shayangd",
+          "profile_url": "https://github.com/shayangd",
+          "avatar": "https://avatars.githubusercontent.com/u/192189596?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "google-gemini",
+      "repo": "gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "description": "Skills for the Gemini API, SDK and model/agent interactions",
+      "descriptions": {
+        "de": "Skills für die Gemini API, das SDK sowie Modell- und Agent-Interaktionen",
+        "en": "Skills for the Gemini API, SDK and model/agent interactions",
+        "es": "Skills para la API de Gemini, el SDK y las interacciones con modelos y agentes",
+        "fr": "Skills pour l'API Gemini, le SDK et les interactions avec les modèles et agents",
+        "ja": "Gemini API、SDK、およびモデル／エージェント連携のための Skills",
+        "ko": "Gemini API, SDK 및 모델/에이전트 상호작용을 위한 Skills",
+        "pt": "Skills para a API Gemini, o SDK e interações com modelos e agentes",
+        "ru": "Skills для Gemini API, SDK и взаимодействия с моделями и агентами",
+        "zh": "面向 Gemini API、SDK 以及模型与 Agent 交互的 Skills"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 6123,
+      "forks": 651,
+      "today_stars": 265,
+      "built_by": [
+        {
+          "username": "philschmid",
+          "profile_url": "https://github.com/philschmid",
+          "avatar": "https://avatars.githubusercontent.com/u/32632186?s=40&v=4"
+        },
+        {
+          "username": "markmcd",
+          "profile_url": "https://github.com/markmcd",
+          "avatar": "https://avatars.githubusercontent.com/u/109308?s=40&v=4"
+        },
+        {
+          "username": "Giom-V",
+          "profile_url": "https://github.com/Giom-V",
+          "avatar": "https://avatars.githubusercontent.com/u/3638972?s=40&v=4"
+        },
+        {
+          "username": "thorwebdev",
+          "profile_url": "https://github.com/thorwebdev",
+          "avatar": "https://avatars.githubusercontent.com/u/5748289?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "danieldaeschle",
+      "repo": "rusty-teams",
+      "url": "https://github.com/danieldaeschle/rusty-teams",
+      "description": "A fast, native Microsoft Teams chat client.",
+      "descriptions": {
+        "de": "Ein schneller, nativer Chat-Client für Microsoft Teams.",
+        "en": "A fast, native Microsoft Teams chat client.",
+        "es": "Un cliente de chat rápido y nativo para Microsoft Teams.",
+        "fr": "Un client de messagerie rapide et natif pour Microsoft Teams.",
+        "ja": "高速なネイティブ Microsoft Teams チャットクライアント。",
+        "ko": "빠른 네이티브 Microsoft Teams 채팅 클라이언트.",
+        "pt": "Um cliente de chat rápido e nativo para o Microsoft Teams.",
+        "ru": "Быстрый нативный чат-клиент для Microsoft Teams.",
+        "zh": "快速、原生的 Microsoft Teams 聊天客户端。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 3105,
+      "forks": 331,
+      "today_stars": 670,
+      "built_by": [
+        {
+          "username": "danieldaeschle",
+          "profile_url": "https://github.com/danieldaeschle",
+          "avatar": "https://avatars.githubusercontent.com/u/30751516?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "d0dg3r",
+          "profile_url": "https://github.com/d0dg3r",
+          "avatar": "https://avatars.githubusercontent.com/u/5613114?s=40&v=4"
+        },
+        {
+          "username": "cseda-gullivernet",
+          "profile_url": "https://github.com/cseda-gullivernet",
+          "avatar": "https://avatars.githubusercontent.com/u/264106285?s=40&v=4"
+        },
+        {
+          "username": "sedax90",
+          "profile_url": "https://github.com/sedax90",
+          "avatar": "https://avatars.githubusercontent.com/u/5001801?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "gofiber",
+      "repo": "fiber",
+      "url": "https://github.com/gofiber/fiber",
+      "description": "⚡️ Express inspired web framework written in Go",
+      "descriptions": {
+        "de": "⚡️ Von Express inspiriertes Web-Framework, geschrieben in Go",
+        "en": "⚡️ Express inspired web framework written in Go",
+        "es": "⚡️ Framework web inspirado en Express, escrito en Go",
+        "fr": "⚡️ Framework web inspiré d'Express, écrit en Go",
+        "ja": "⚡️ Express にインスパイアされた Go 製 Web フレームワーク",
+        "ko": "⚡️ Express에서 영감을 받은 Go로 작성된 웹 프레임워크",
+        "pt": "⚡️ Framework web inspirado no Express, escrito em Go",
+        "ru": "⚡️ Веб-фреймворк на Go, вдохновлённый Express",
+        "zh": "⚡️ 受 Express 启发、用 Go 编写的 Web 框架"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 41021,
+      "forks": 2251,
+      "today_stars": 385,
+      "built_by": [
+        {
+          "username": "ReneWerner87",
+          "profile_url": "https://github.com/ReneWerner87",
+          "avatar": "https://avatars.githubusercontent.com/u/7063188?s=40&v=4"
+        },
+        {
+          "username": "Fenny",
+          "profile_url": "https://github.com/Fenny",
+          "avatar": "https://avatars.githubusercontent.com/u/25108519?s=40&v=4"
+        },
+        {
+          "username": "gaby",
+          "profile_url": "https://github.com/gaby",
+          "avatar": "https://avatars.githubusercontent.com/u/835733?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "commaai",
+      "repo": "openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "descriptions": {
+        "de": "openpilot ist ein Betriebssystem für Robotik. Derzeit verbessert es das Fahrerassistenzsystem in über 300 unterstützten Fahrzeugen.",
+        "en": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+        "es": "openpilot es un sistema operativo para robótica. Actualmente, mejora el sistema de asistencia al conductor en más de 300 vehículos compatibles.",
+        "fr": "openpilot est un système d'exploitation pour la robotique. Il améliore actuellement le système d'aide à la conduite sur plus de 300 véhicules pris en charge.",
+        "ja": "openpilot はロボティクス向けオペレーティングシステムです。現在、300 車種以上の対応車両で運転支援システムをアップグレードします。",
+        "ko": "openpilot은 로보틱스를 위한 운영체제입니다. 현재 300종 이상의 지원 차량에서 운전자 보조 시스템을 업그레이드합니다.",
+        "pt": "openpilot é um sistema operacional para robótica. Atualmente, ele aprimora o sistema de assistência ao motorista em mais de 300 carros compatíveis.",
+        "ru": "openpilot — операционная система для робототехники. В настоящее время она расширяет возможности систем помощи водителю на более чем 300 поддерживаемых автомобилях.",
+        "zh": "openpilot 是一套面向机器人领域的操作系统，目前可为 300 多款支持的车型升级驾驶辅助系统。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 65460,
+      "forks": 11588,
+      "today_stars": 218,
+      "built_by": [
+        {
+          "username": "adeebshihadeh",
+          "profile_url": "https://github.com/adeebshihadeh",
+          "avatar": "https://avatars.githubusercontent.com/u/8762862?s=40&v=4"
+        },
+        {
+          "username": "sshane",
+          "profile_url": "https://github.com/sshane",
+          "avatar": "https://avatars.githubusercontent.com/u/25857203?s=40&v=4"
+        },
+        {
+          "username": "deanlee",
+          "profile_url": "https://github.com/deanlee",
+          "avatar": "https://avatars.githubusercontent.com/u/27770?s=40&v=4"
+        },
+        {
+          "username": "pd0wm",
+          "profile_url": "https://github.com/pd0wm",
+          "avatar": "https://avatars.githubusercontent.com/u/1314752?s=40&v=4"
+        },
+        {
+          "username": "haraschax",
+          "profile_url": "https://github.com/haraschax",
+          "avatar": "https://avatars.githubusercontent.com/u/6804392?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "aquasecurity",
+      "repo": "trivy",
+      "url": "https://github.com/aquasecurity/trivy",
+      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+      "descriptions": {
+        "de": "Findet Schwachstellen, Fehlkonfigurationen, Secrets und SBOM in Containern, Kubernetes, Code-Repositories, Clouds und mehr",
+        "en": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+        "es": "Encuentra vulnerabilidades, configuraciones erróneas, secretos y SBOM en contenedores, Kubernetes, repositorios de código, nubes y más",
+        "fr": "Détecte les vulnérabilités, les mauvaises configurations, les secrets et les SBOM dans les conteneurs, Kubernetes, les dépôts de code, les clouds et plus encore",
+        "ja": "コンテナ、Kubernetes、コードリポジトリ、クラウドなどで脆弱性、設定ミス、シークレット、SBOM を検出",
+        "ko": "컨테이너, Kubernetes, 코드 저장소, 클라우드 등에서 취약점, 잘못된 설정, 시크릿, SBOM을 탐지",
+        "pt": "Encontre vulnerabilidades, configurações incorretas, segredos e SBOM em contêineres, Kubernetes, repositórios de código, nuvens e muito mais",
+        "ru": "Поиск уязвимостей, ошибок конфигурации, секретов и SBOM в контейнерах, Kubernetes, репозиториях кода, облаках и не только",
+        "zh": "在容器、Kubernetes、代码仓库、云环境等中发现漏洞、错误配置、敏感凭据与 SBOM"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 40875,
+      "forks": 1083,
+      "today_stars": 369,
+      "built_by": [
+        {
+          "username": "knqyf263",
+          "profile_url": "https://github.com/knqyf263",
+          "avatar": "https://avatars.githubusercontent.com/u/2253692?s=40&v=4"
+        },
+        {
+          "username": "DmitriyLewen",
+          "profile_url": "https://github.com/DmitriyLewen",
+          "avatar": "https://avatars.githubusercontent.com/u/91113035?s=40&v=4"
+        },
+        {
+          "username": "nikpivkin",
+          "profile_url": "https://github.com/nikpivkin",
+          "avatar": "https://avatars.githubusercontent.com/u/100182843?s=40&v=4"
+        },
+        {
+          "username": "simar7",
+          "profile_url": "https://github.com/simar7",
+          "avatar": "https://avatars.githubusercontent.com/u/1254783?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "Zaneris",
+      "repo": "passenger",
+      "url": "https://github.com/Zaneris/passenger",
+      "description": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
+      "descriptions": {
+        "de": "Eine kostenlose Open-Source-IDE für C# und .NET unter Windows, macOS und Linux: Step-back-Debugging, Hot Reload, ein CPU- und Speicherprofiler, Datenbanktools, Live-XAML-Vorschauen, Godot-Spiele, Aspire und Container sowie Tools, die Ihr AI-Coding-Agent nutzen kann.",
+        "en": "A free, open-source IDE for C# and .NET on Windows, macOS and Linux: step back debugging, Hot Reload, a CPU and memory profiler, database tools, live XAML previews, Godot games, Aspire and containers, and tools your AI coding agent can use.",
+        "es": "Un IDE gratuito y de código abierto para C# y .NET en Windows, macOS y Linux: depuración con retroceso, Hot Reload, un perfilador de CPU y memoria, herramientas de bases de datos, vistas previas de XAML en vivo, juegos de Godot, Aspire y contenedores, y herramientas que tu agente de codificación con AI puede usar.",
+        "fr": "Un IDE gratuit et open source pour C# et .NET sous Windows, macOS et Linux : débogage avec retour en arrière, Hot Reload, un profileur CPU et mémoire, des outils de base de données, des aperçus XAML en direct, des jeux Godot, Aspire et des conteneurs, ainsi que des outils utilisables par votre agent de codage AI.",
+        "ja": "Windows、macOS、Linux 向けの C# と .NET 用の無料オープンソース IDE。ステップバックデバッグ、Hot Reload、CPU とメモリのプロファイラー、データベースツール、XAML のライブプレビュー、Godot ゲーム、Aspire とコンテナ、さらに AI コーディングエージェントが利用できるツールを備えています。",
+        "ko": "Windows, macOS, Linux용 C# 및 .NET 무료 오픈소스 IDE: 스텝 백 디버깅, Hot Reload, CPU 및 메모리 프로파일러, 데이터베이스 도구, 실시간 XAML 미리보기, Godot 게임, Aspire 및 컨테이너, 그리고 AI 코딩 에이전트가 사용할 수 있는 도구를 제공합니다.",
+        "pt": "Uma IDE gratuita e de código aberto para C# e .NET no Windows, macOS e Linux: depuração com retrocesso, Hot Reload, um profiler de CPU e memória, ferramentas de banco de dados, visualizações de XAML ao vivo, jogos Godot, Aspire e contêineres, além de ferramentas que seu agente de codificação com AI pode usar.",
+        "ru": "Бесплатная IDE с открытым исходным кодом для C# и .NET в Windows, macOS и Linux: отладка с шагом назад, Hot Reload, профилировщик CPU и памяти, инструменты для работы с базами данных, живые предпросмотры XAML, игры на Godot, Aspire и контейнеры, а также инструменты, которые может использовать ваш AI-агент для программирования.",
+        "zh": "一款适用于 Windows、macOS 和 Linux 的免费开源 C# 与 .NET IDE：支持步退调试、Hot Reload、CPU 和内存分析器、数据库工具、实时 XAML 预览、Godot 游戏、Aspire 与容器，以及可供 AI 编码代理使用的工具。"
+      },
+      "language": "C#",
+      "language_color": "#7355dd",
+      "stars": 2197,
+      "forks": 155,
+      "today_stars": 386,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Zaneris",
+          "profile_url": "https://github.com/Zaneris",
+          "avatar": "https://avatars.githubusercontent.com/u/1270698?s=40&v=4"
+        },
+        {
+          "username": "snow-jallen",
+          "profile_url": "https://github.com/snow-jallen",
+          "avatar": "https://avatars.githubusercontent.com/u/42281341?s=40&v=4"
+        },
+        {
+          "username": "CXRommel",
+          "profile_url": "https://github.com/CXRommel",
+          "avatar": "https://avatars.githubusercontent.com/u/163598847?s=40&v=4"
+        },
+        {
+          "username": "MangoDevx",
+          "profile_url": "https://github.com/MangoDevx",
+          "avatar": "https://avatars.githubusercontent.com/u/49873540?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "BitterSecurity",
+      "repo": "Decepticon",
+      "url": "https://github.com/BitterSecurity/Decepticon",
+      "description": "Autonomous Hacking Agent for Red Team",
+      "descriptions": {
+        "de": "Autonomer Hacking-Agent für das Red Team",
+        "en": "Autonomous Hacking Agent for Red Team",
+        "es": "Agente de hacking autónomo para Red Team",
+        "fr": "Agent de hacking autonome pour Red Team",
+        "ja": "レッドチーム向け自律型ハッキングエージェント",
+        "ko": "레드팀을 위한 자율 해킹 에이전트",
+        "pt": "Agente autônomo de hacking para Red Team",
+        "ru": "Автономный агент для хакерских атак и Red Team",
+        "zh": "面向红队的自主渗透测试 Agent"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 19362,
+      "forks": 3261,
+      "today_stars": 1419,
+      "built_by": [
+        {
+          "username": "PurpleCHOIms",
+          "profile_url": "https://github.com/PurpleCHOIms",
+          "avatar": "https://avatars.githubusercontent.com/u/31537001?s=40&v=4"
+        },
+        {
+          "username": "NetVar1337",
+          "profile_url": "https://github.com/NetVar1337",
+          "avatar": "https://avatars.githubusercontent.com/u/89574102?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ChazyTheBest",
+          "profile_url": "https://github.com/ChazyTheBest",
+          "avatar": "https://avatars.githubusercontent.com/u/654229?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "obra",
+      "repo": "superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "An agentic skills framework & software development methodology that works.",
+      "descriptions": {
+        "de": "Ein agentisches Skills-Framework und eine bewährte Softwareentwicklungsmethodik.",
+        "en": "An agentic skills framework & software development methodology that works.",
+        "es": "Un framework de skills agénticas y una metodología de desarrollo de software que funciona.",
+        "fr": "Un framework de skills agentiques et une méthodologie de développement logiciel qui fonctionne.",
+        "ja": "実践的に機能するエージェント向けスキルフレームワークおよびソフトウェア開発手法。",
+        "ko": "실제로 작동하는 에이전틱 스킬 프레임워크 및 소프트웨어 개발 방법론.",
+        "pt": "Um framework de skills agênticas e uma metodologia de desenvolvimento de software que funciona.",
+        "ru": "Агентный фреймворк навыков и практичная методология разработки программного обеспечения.",
+        "zh": "一套行之有效的 Agent 技能框架与软件开发方法论。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 339910,
+      "forks": 30263,
+      "today_stars": 571,
+      "built_by": [
+        {
+          "username": "obra",
+          "profile_url": "https://github.com/obra",
+          "avatar": "https://avatars.githubusercontent.com/u/45416?s=40&v=4"
+        },
+        {
+          "username": "arittr",
+          "profile_url": "https://github.com/arittr",
+          "avatar": "https://avatars.githubusercontent.com/u/5742859?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "clkao",
+          "profile_url": "https://github.com/clkao",
+          "avatar": "https://avatars.githubusercontent.com/u/69736?s=40&v=4"
+        },
+        {
+          "username": "arimu1",
+          "profile_url": "https://github.com/arimu1",
+          "avatar": "https://avatars.githubusercontent.com/u/19286898?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
