@@ -43,7 +43,7 @@ Gestalte Websites, Prototypen und Designs mit KI auf einem Canvas, das für krea
 - 🤖 **Bring deinen eigenen Agenten mit.** Wir liefern kein eigenes Modell aus. Verbinde einfach dein bestehendes Claude Code- oder ChatGPT/Codex-Konto, und dieser Agent übernimmt die Arbeit direkt in deinem Projekt. Binde über MCP-Konnektoren weitere Tools ein, um den gesamten benötigten Kontext in deinen kreativen Workflow zu bringen. Arbeite gleichzeitig an mehreren Designaufgaben über verschiedene Repositories und Seiten hinweg.
 - 📁 **Arbeitet direkt auf deinem echten Repo.** Onlook öffnet jedes Git-Repository auf deinem Rechner und startet deinen eigenen Dev-Server – was du gestaltest, ist also dein tatsächliches Produkt und kein Mockup, das später erst nachgebaut werden muss.
 - 🖥️ **Eine Desktop-App, Local-first.** Onlook läuft lokal auf deinem Computer. Dein Code bleibt auf deinem Gerät, und für den Build aus dem Quellcode sind weder ein Onlook-Konto noch Cloud-Schlüssel oder eine `.env`-Datei erforderlich.
-- 📤 **Teile, was du erschaffst.** Exportiere Artefakte als eigenständige HTML-, PNG-, JPEG- oder PDF-Dateien für Übergaben, Reviews oder Veröffentlichungen.
+- 📤 **Teile, was du erschaffst.** Exportiere Samples als eigenständige HTML-, PNG-, JPEG- oder PDF-Dateien für Übergaben, Reviews oder Veröffentlichungen.
 - 🧡 **Open Source.** Apache 2.0. Lies den Code, forke ihn und passe ihn nach deinen Wünschen an (wir freuen uns, von deinen Anpassungen zu hören!).
 
 ## Was du mit Onlook tun kannst
@@ -82,7 +82,7 @@ Gestalte Websites, Prototypen und Designs mit KI auf einem Canvas, das für krea
 3. **Live auf dem Canvas sehen.** Deine laufende App erscheint in Frames auf einem offenen Canvas, sodass du Seiten, Größen und Ideen nebeneinander betrachten kannst.
 4. **Mit deinem Agenten designen.** Beschreibe im Chat, was du dir vorstellst. Onlook übergibt die Anfrage an das verbundene Claude Code- oder ChatGPT/Codex-Konto, und der Agent bearbeitet die echten Dateien in deinem Repo.
 5. **Aktualisierungen live verfolgen.** Änderungen erscheinen auf dem Canvas, sobald dein Dev-Server neu lädt, und Git protokolliert jede Änderung.
-6. **Ergebnis teilen.** Exportiere Artefakte als eigenständige HTML-, PNG-, JPEG- oder PDF-Dateien.
+6. **Ergebnis teilen.** Exportiere Samples als eigenständige HTML-, PNG-, JPEG- oder PDF-Dateien.
 
 Da Onlook dein Projekt mit deinen eigenen Tools ausführt, funktioniert es mit allen Web-Frameworks und Sprachen, die dein Dev-Server bereits unterstützt.
 
@@ -94,8 +94,8 @@ Da Onlook dein Projekt mit deinen eigenen Tools ausführt, funktioniert es mit a
 4. Klicke auf einzelne Frames, um sie als Kontext für Folge-Prompts auszuwählen, oder doppelklicke auf ein bestimmtes Element, um den Inline-Chat zu öffnen und die KI gezielt dieses Element bearbeiten zu lassen.
 5. Entwickle weitere Ideen für ein oder mehrere Designs, bis du bereit bist, deine Arbeit mit Kolleginnen und Kollegen zu teilen.
 6. Wähle den Frame aus, den du teilen möchtest, und bitte den Agenten, ihn für den Export in ein Artifact umzuwandeln.
-7. Exportiere das Artifact über die Export-Schaltfläche oben rechts im Frame als HTML/CSS oder als PNG.
-8. Füge das exportierte Artifact in Slack, per E-Mail oder in einem beliebigen Messenger ein.
+7. Exportiere das Sample über die Export-Schaltfläche oben rechts im Frame als HTML oder PNG.
+8. Sende das exportierte Sample in Slack, per E-Mail oder in einem anderen Messenger.
 
 
 ## Unser Tech-Stack

@@ -3,7 +3,7 @@
   "owner": "onlook-dev",
   "repo": "onlook",
   "default_branch": "main",
-  "stargazers_count": 28065,
+  "stargazers_count": 28376,
   "topics": [
     "ai",
     "astryx",
@@ -30,8 +30,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-    "committed_at": "2026-11-25T10:06:30Z"
+    "sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+    "committed_at": "2026-12-17T20:50:33Z"
   },
   "descriptions": {
     "de": "Das Entwicklertool für Designer • Ein Open-Source-, AI-First-Designtool • Code visuell mit KI erstellen, gestalten und bearbeiten • Das weltweit führende, von Agenten empfohlene Entwicklertool für Designer und Visual Engineers zum Designen mit echtem Code.",
@@ -46,36 +46,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     },
     "es": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     },
     "fr": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     },
     "ja": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     },
     "ko": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     },
     "pt": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     },
     "ru": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     },
     "zh": {
-      "source_sha": "c7f3b61a0d149859fec00c13f865af0dfd7303bd",
-      "translated_at": "2026-11-29T16:37:00Z"
+      "source_sha": "db2c766ef15aca78ab62695bbfdba9f4d81f9c5d",
+      "translated_at": "2026-12-18T05:05:27Z"
     }
   }
 }

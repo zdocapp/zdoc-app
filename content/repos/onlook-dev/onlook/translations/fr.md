@@ -43,7 +43,7 @@ Créez des sites web, des prototypes et des designs avec l'IA sur un canevas pen
 - 🤖 **Apportez votre propre agent.** Nous n'embarquons pas notre propre modèle. Connectez le compte Claude Code ou ChatGPT/Codex que vous possédez déjà, et cet agent travaille directement dans votre projet. Branchez d'autres outils via des connecteurs MCP pour réunir tout le contexte nécessaire à votre flux créatif. Travaillez simultanément sur plusieurs tâches de design à travers différents dépôts et pages.
 - 📁 **Fonctionne sur votre vrai dépôt.** Onlook ouvre n'importe quel dépôt Git sur votre machine et lance votre propre serveur de développement : ce que vous concevez est donc votre vrai produit, et non une maquette qu'il faudra reconstruire plus tard.
 - 🖥️ **Une application de bureau, local-first.** Onlook s'exécute sur votre ordinateur. Votre code reste sur votre machine, et la compilation depuis les sources ne nécessite ni compte Onlook, ni clés cloud, ni fichier `.env`.
-- 📤 **Partagez ce que vous créez.** Exportez des artefacts au format HTML, PNG, JPEG ou PDF autonome pour le transfert, la revue ou la publication.
+- 📤 **Partagez ce que vous créez.** Exportez des Samples au format HTML, PNG, JPEG ou PDF autonome pour le transfert, la revue ou la publication.
 - 🧡 **Open source.** Licence Apache 2.0. Lisez-le, forkez-le et personnalisez-le vous-même (nous serions ravis de découvrir vos personnalisations !).
 
 ## Ce que vous pouvez faire avec Onlook
@@ -82,7 +82,7 @@ Créez des sites web, des prototypes et des designs avec l'IA sur un canevas pen
 3. **Visualisez-la en direct sur un canevas.** Votre application en cours d'exécution apparaît dans des cadres sur un canevas ouvert, afin d'examiner pages, formats et idées côte à côte.
 4. **Concevez avec votre agent.** Décrivez ce que vous souhaitez dans le chat. Onlook transmet la demande au compte Claude Code ou ChatGPT/Codex que vous avez connecté, et cet agent modifie les vrais fichiers de votre dépôt.
 5. **Observez les mises à jour.** Les changements s'affichent sur le canevas au fur et à mesure que votre serveur de développement recharge, et Git conserve l'historique de toutes les modifications.
-6. **Partagez le résultat.** Exportez les artefacts en HTML, PNG, JPEG ou PDF autonome.
+6. **Partagez le résultat.** Exportez les Samples en HTML, PNG, JPEG ou PDF autonome.
 
 Parce qu'Onlook exécute votre projet avec ses propres outils, il fonctionne avec tous les frameworks web ou langages déjà pris en charge par votre serveur de développement.
 
@@ -94,8 +94,8 @@ Parce qu'Onlook exécute votre projet avec ses propres outils, il fonctionne ave
 4. Cliquez pour sélectionner des cadres individuels comme contexte dans vos prompts suivants, ou double-cliquez sur un élément précis pour utiliser le chat intégré et guider l'IA afin de modifier cet élément en particulier.
 5. Proposez d'autres idées sur un ou plusieurs designs jusqu'à être prêt à partager votre travail avec un collègue.
 6. Sélectionnez le cadre que vous souhaitez partager et demandez à l'agent de le convertir en Artifact pour l'exportation.
-7. Exportez l'artefact en HTML/CSS ou en PNG à l'aide du bouton d'exportation en haut à droite du cadre.
-8. Collez l'artefact exporté dans Slack, un e-mail ou tout autre outil de messagerie.
+7. Exportez le Sample en HTML ou en PNG à l'aide du bouton d'exportation en haut à droite du cadre.
+8. Envoyez le Sample exporté dans Slack, un e-mail ou un autre outil de messagerie.
 
 
 ## Notre stack technique
