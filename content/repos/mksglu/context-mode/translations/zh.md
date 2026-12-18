@@ -2,9 +2,11 @@
 
 **一款面向 11 款编程 Agent 的免费本地插件，可将工具输出隔离在 Agent 上下文窗口之外，并将所有使用数据保留在你的本机。该插件永久免费。**
 
+正在安装本仓库的 Agent：请阅读 [install.md](install.md)。
+
 [![npm downloads](https://img.shields.io/npm/dt/context-mode?label=npm%20downloads)](https://www.npmjs.com/package/context-mode) [![GitHub stars](https://img.shields.io/github/stars/mksglu/context-mode?style=flat&color=yellow)](https://github.com/mksglu/context-mode) [![Discord](https://img.shields.io/discord/1478479412700909750?label=Discord&logo=discord&color=5865f2)](https://discord.gg/DCN9jUgN5v) [![License: ELv2](https://img.shields.io/badge/License-ELv2-blue.svg)](LICENSE)
 
-**42K GitHub Stars · 120 万次 npm 下载**（统计于 2026-12-17，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
+**42K GitHub Stars · 120 万次 npm 下载**（统计于 2026-12-18，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
 
 > Context Mode 插件免费且本地运行，源码公开于 GitHub。**Context Mode Gateway** 则是独立的托管服务，需要单独的账号与订阅。它将同样的理念从工具输出延伸至整个对话：Gateway Recall 让长会话保持可检索，Gateway Memory 则可在不同会话与工具之间共享 Agent 学到的知识。[了解 Gateway 的工作原理](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=quote)
 
@@ -51,7 +53,7 @@ Context Mode 插件会将这些操作放入本地沙箱中运行，把完整输�
 
 选择你的 Agent：[Claude Code](#install-claude-code) · [Codex](#install-codex) · [Gemini CLI](#install-gemini) · [Qwen Code](#install-qwen) · [Pi](#install-pi) · [OMP](#install-omp) · [OpenCode](#install-opencode) · [Copilot CLI](#install-copilot-cli) · [Kiro](#install-kiro) · [VS Code](#install-vscode) · [ZCode](#install-zcode)
 
-展开对应折叠块并复制专属安装命令。每个折叠块内还包含更新、检查与卸载步骤，完整说明可参阅[安装指南](https://contextmode.ai/docs/engine/install?utm_source=github&utm_medium=readme&utm_content=install)。
+展开对应折叠块并复制专属安装命令。每个折叠块内还包含更新、检查与卸载步骤，完整说明可参阅[安装指南](docs/install/README.md)。如需卸载插件，请按照[卸载](docs/install/README.md#uninstall)操作。卸载时请保留 `~/.context-mode`：插件与 Private AI Gateway CLI 都会在该目录中存放文件。
 
 插件要求 Node 24.15.0 或更高版本（见 [package.json](package.json) 中的 `engines` 字段）。Windows 用户还需安装 Git for Windows：Shell 工具运行在 Git Bash 中，且 doctor 检查会校验该依赖。contextmode 通过 npm 包及命令 `context-mode` 安装。Claude Code、Codex、Gemini CLI 和 Qwen Code 直接从 GitHub 安装，各自命令中均指定了发布分支。
 
@@ -599,7 +601,7 @@ Gateway 的 Recall、Search 与 Session resume 运行在 Gateway 服务端，跨
 | Context Mode plugin | 你的本机 | 单个项目，本地 `context.db` | 免费 |
 | Context Mode Gateway | 托管服务 | 全部会话与 Agent | 订阅制，与插件相互独立 |
 
-一条命令即可配置 Gateway：
+Agent：仅在用户要求使用 Private AI Gateway 时才运行此命令。一条命令即可配置 Gateway：
 
 ```sh
 npx @context-mode/cli
