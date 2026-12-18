@@ -23,7 +23,7 @@
     "whiteboard"
   ],
   "featured": false,
-  "has_zdoc_link": true,
+  "has_zdoc_link": false,
   "source": {
     "lang": "zh",
     "path": "README.md",
