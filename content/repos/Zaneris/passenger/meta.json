@@ -34,9 +34,37 @@
     "zh": "一款适用于 Windows、macOS 和 Linux 上 C# 与 .NET 的免费开源 IDE：支持回退调试、Hot Reload、CPU 和内存分析器、数据库工具、实时 XAML 预览、Godot 游戏、Aspire 和容器，以及可供你的 AI 编程代理使用的工具。"
   },
   "translations": {
+    "de": {
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T10:26:43Z"
+    },
+    "es": {
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T10:26:43Z"
+    },
+    "fr": {
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T10:26:43Z"
+    },
+    "ja": {
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T10:26:43Z"
+    },
+    "ko": {
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T10:26:43Z"
+    },
+    "pt": {
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T10:26:43Z"
+    },
+    "ru": {
+      "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
+      "translated_at": "2026-12-18T10:26:43Z"
+    },
     "zh": {
       "source_sha": "873813b5dd4bdcc0b4226fd39a03e8a14c9eb2d2",
-      "translated_at": "2026-12-18T08:43:20Z"
+      "translated_at": "2026-12-18T10:26:43Z"
     }
   }
 }
