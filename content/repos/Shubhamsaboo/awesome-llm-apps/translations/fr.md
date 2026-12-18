@@ -85,7 +85,9 @@ streamlit run travel_agent.py
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - Méta-boucle avec Claude Fable 5.1 comme conseiller, GPT-6 Astra comme orchestrateur et Gemini 3.8 Flash comme exécutant
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - Restitue une réflexion vocale libre sous forme de brief synthétique, en isolant les suppositions du modèle et en signalant vos changements d'avis
 *   [🧾 Notary](agent_skills/notary/) - Fait montrer à votre agent un reçu vérifiable pour chaque chiffre qu'il rapporte, afin qu'aucune donnée obsolète ou inventée n'atteigne votre synthèse
+*   [📨 Shift Brief](agent_skills/shift-brief/) - Transmet une sous-tâche à un collègue de labo sous forme d'un lot que son agent peut exploiter seul, vérifié pour les fichiers manquants et les secrets divulgués avant l'envoi
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Optimise automatiquement des Agent Skills avec Gemini et ADK
+*   [🔤 Arabic Text Doctor](agent_skills/arabic-text-doctor/) - Détecte dans le texte arabe les problèmes cachés d'encodage, de ponctuation et de chiffres (formes de présentation PDF, lettres persanes similaires, tatweel, contrôles bidi) et n'applique que des corrections mécaniques sûres
 
 ### 🔌 Plugins d'agents de codage
 
@@ -240,6 +242,7 @@ streamlit run travel_agent.py
 *   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - Le pipeline de récupération minimal, appliqué à la recherche pharmaceutique
 *   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - Oriente automatiquement chaque question vers la bonne base de données
 *   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Posez des questions sur des images et des pages PDF avec Embed-4
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - Repérez les citations avec une année erronée et les entrées non étayées en recalculant les réponses du LLM à partir des cellules du PDF
 *   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - Découvrez systématiquement pourquoi votre pipeline RAG se trompe
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - Réponses multi-sauts avec attribution vérifiable des sources
 

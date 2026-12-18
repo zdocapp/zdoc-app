@@ -85,7 +85,9 @@ streamlit run travel_agent.py
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - Claude Fable 5.1 をアドバイザー、GPT-6 Astra をオーケストレーター、Gemini 3.8 Flash をワーカーとしたメタループ
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 音声の独り言を読みやすい要約に整理し、モデルの推測部分を切り分けつつ方針転換も明示します
 *   [🧾 Notary](agent_skills/notary/) - Agent が報告する数値ごとに検証可能なレシートを提示し、古い数値や創作された数値がサマリーに混入しないようにします
+*   [📨 Shift Brief](agent_skills/shift-brief/) - サブタスクを、相手の Agent が単独で着手できるバンドルとして研究室の仲間に引き渡します。送信前にファイルの欠落や秘密情報の漏洩をチェックします
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Gemini と ADK を使って Agent Skills を自動最適化します
+*   [🔤 Arabic Text Doctor](agent_skills/arabic-text-doctor/) - アラビア語テキストに潜むエンコーディング・句読点・数字の問題（PDF 表示形、ペルシア語の紛らわしい文字、タトウィール、双方向制御文字）を検出し、安全な機械的修正のみを適用します
 
 ### 🔌 コーディングエージェント向けプラグイン
 
@@ -240,6 +242,7 @@ streamlit run travel_agent.py
 *   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 製薬研究に適用した最小構成の検索パイプライン
 *   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 各質問を適切なデータベースへ自動ルーティング
 *   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Embed-4 を使って画像や PDF ページに質問
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - PDF のセルから LLM の回答を再計算し、年号の誤った引用や根拠のない入力を検出
 *   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - RAG パイプラインが誤る原因を体系的に診断
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 検証可能な出典付きのマルチホップ回答
 

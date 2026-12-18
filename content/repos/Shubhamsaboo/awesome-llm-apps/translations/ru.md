@@ -85,7 +85,9 @@ streamlit run travel_agent.py
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) — Мета-цикл с Claude Fable 5.1 в роли советника, GPT-6 Astra в роли оркестратора и Gemini 3.8 Flash в роли исполнителя
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) — Превращает поток голосовых мыслей в структурированную сводку, отделяя догадки модели и отмечая ваши изменения позиции
 *   [🧾 Notary](agent_skills/notary/) — Заставляет агента показывать проверяемую квитанцию по каждому сообщаемому числу, чтобы устаревшая или выдуманная цифра не попала в вашу сводку
+*   [📨 Shift Brief](agent_skills/shift-brief/) — Передаёт подзадачу коллеге по лаборатории в виде пакета, с которым его агент может начать работу самостоятельно; перед отправкой проверяются отсутствующие файлы и утечки секретов
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) — Автоматически оптимизирует Agent Skills с помощью Gemini и ADK
+*   [🔤 Arabic Text Doctor](agent_skills/arabic-text-doctor/) — Проверяет арабский текст на скрытые проблемы кодировки, пунктуации и цифр (формы представления PDF, похожие персидские буквы, татвиль, управляющие символы bidi) и применяет только безопасные механические исправления
 
 ### 🔌 Плагины для агентов программирования
 
@@ -240,6 +242,7 @@ streamlit run travel_agent.py
 *   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) — Минимальный конвейер поиска, примененный к фармацевтическим исследованиям
 *   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) — Автоматически направляет каждый вопрос в нужную базу данных
 *   [🖼️ Vision RAG](rag_tutorials/vision_rag/) — Задавайте вопросы по изображениям и страницам PDF с Embed-4
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) — Выявляйте ссылки с неверным годом и необоснованные входные данные, пересчитывая ответы LLM по ячейкам PDF
 *   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) — Системная диагностика причин ошибок вашего RAG-конвейера
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) — Многошаговые ответы с проверяемыми ссылками на источники
 

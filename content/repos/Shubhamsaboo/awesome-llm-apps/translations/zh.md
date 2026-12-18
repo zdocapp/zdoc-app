@@ -85,7 +85,9 @@ streamlit run travel_agent.py
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - 以 Claude Fable 5.1 为顾问、GPT-6 Astra 为编排器、Gemini 3.8 Flash 为执行器的 Meta Loop
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 将语音碎碎念整理为易于浏览的简报，隔离模型猜测并标记你的观点反转
 *   [🧾 Notary](agent_skills/notary/) - 让 Agent 为它报告的每个数字出示可核验的凭据，避免过时或编造的数据进入你的总结
+*   [📨 Shift Brief](agent_skills/shift-brief/) - 把子任务打包成对方 Agent 可独立上手的任务包交给实验室同伴，发送前会检查缺失文件与泄露的机密信息
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - 使用 Gemini 与 ADK 自动优化 Agent Skills
+*   [🔤 Arabic Text Doctor](agent_skills/arabic-text-doctor/) - 检查阿拉伯语文本中隐藏的编码、标点与数字问题（PDF 呈现形式、波斯语形近字母、tatweel 拉长符、bidi 双向控制符），并只应用安全的机械性修复
 
 ### 🔌 编程 Agent 插件
 
@@ -240,6 +242,7 @@ streamlit run travel_agent.py
 *   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 应用于医药研究的极简检索流水线
 *   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 自动将每个问题路由到最合适的数据库
 *   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - 使用 Embed-4 对图片与 PDF 页面提问
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 基于 PDF 单元格重新计算 LLM 的回答，揪出年份错误的引用与缺乏依据的输入
 *   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - 系统化定位 RAG 流水线出错的根因
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 带可验证来源归因的多跳问答
 

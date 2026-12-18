@@ -85,7 +85,9 @@ streamlit run travel_agent.py
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - Claude Fable 5.1을 어드바이저, GPT-6 Astra를 오케스트레이터, Gemini 3.8 Flash를 워커로 구성한 메타 루프
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 음성으로 늘어놓은 생각을 읽기 쉬운 브리프로 정리하고, 모델의 추측은 분리하며 본인의 입장 변경을 표시합니다
 *   [🧾 Notary](agent_skills/notary/) - 에이전트가 보고하는 모든 숫자에 대해 확인 가능한 영수증을 표시하도록 하여, 오래되거나 날조된 수치가 요약에 포함되지 않게 합니다
+*   [📨 Shift Brief](agent_skills/shift-brief/) - 하위 작업을 동료의 에이전트가 혼자서 시작할 수 있는 번들로 넘기며, 보내기 전에 누락된 파일과 유출된 비밀 정보를 검사합니다
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Gemini와 ADK를 사용해 Agent Skills를 자동으로 최적화합니다
+*   [🔤 Arabic Text Doctor](agent_skills/arabic-text-doctor/) - 아랍어 텍스트에 숨은 인코딩, 문장 부호, 숫자 문제(PDF 표시 형식, 페르시아어 유사 문자, 타트윌, 양방향 제어 문자)를 점검하고 안전한 기계적 수정만 적용합니다
 
 ### 🔌 코딩 에이전트 플러그인
 
@@ -240,6 +242,7 @@ streamlit run travel_agent.py
 *   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 제약 연구에 적용한 최소 검색 파이프라인
 *   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 각 질문을 적절한 데이터베이스로 자동 라우팅
 *   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Embed-4로 이미지와 PDF 페이지에 질문
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - PDF 셀에서 LLM 답변을 다시 계산해 연도가 잘못된 인용과 근거 없는 입력을 검출
 *   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - RAG 파이프라인이 오답을 내는 원인을 체계적으로 진단
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 검증 가능한 출처 표기를 포함한 멀티홉 답변
 

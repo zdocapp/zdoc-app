@@ -85,7 +85,9 @@ streamlit run travel_agent.py
 *   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - Meta-loop com Claude Fable 5.1 como consultor, GPT-6 Astra como orquestrador e Gemini 3.8 Flash como executor
 *   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - Transforma um áudio livre de ideias em um resumo objetivo, isolando as suposições do modelo e sinalizando suas mudanças de direção
 *   [🧾 Notary](agent_skills/notary/) - Faz seu agente mostrar um recibo verificável para cada número que ele relata, para que um dado obsoleto ou inventado nunca chegue ao seu resumo
+*   [📨 Shift Brief](agent_skills/shift-brief/) - Entrega uma subtarefa a um colega de laboratório como um pacote com o qual o agente dele pode começar sozinho, verificado quanto a arquivos ausentes e segredos vazados antes do envio
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Otimiza automaticamente Agent Skills usando Gemini e ADK
+*   [🔤 Arabic Text Doctor](agent_skills/arabic-text-doctor/) - Verifica o texto árabe em busca de problemas ocultos de codificação, pontuação e dígitos (formas de apresentação de PDF, letras persas semelhantes, tatweel, controles bidi) e aplica apenas correções mecânicas seguras
 
 ### 🔌 Plugins para Agentes de Programação
 
@@ -240,6 +242,7 @@ streamlit run travel_agent.py
 *   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - O pipeline mínimo de recuperação, aplicado à pesquisa farmacêutica
 *   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - Roteia automaticamente cada pergunta para o banco de dados certo
 *   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Faça perguntas sobre imagens e páginas de PDF com Embed-4
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - Detecte citações com ano errado e entradas sem respaldo recalculando as respostas do LLM a partir das células do PDF
 *   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - Descubra sistematicamente por que seu pipeline RAG está errando
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - Respostas multi-hop com atribuição verificável de fontes
 
