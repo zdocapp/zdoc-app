@@ -101,7 +101,7 @@
 ### ポスター生成
 - [Paper2Poster](https://github.com/Paper2Poster/Paper2Poster) - Parser-Planner-Painter アーキテクチャを採用したマルチエージェントシステムで、`paper.pdf` を編集可能な `poster.pptx` に変換し、GPT-4o を 87% 少ないトークンで上回ります
 - [mPLUG-PaperOwl](https://github.com/X-PLUG/mPLUG-DocOwl) - 科学分野のチャートや図の理解・生成のためのマルチモーダル LLM
-- [VASP](https://github.com/WTHH031230/VASP) - 意味・幾何の分離を採用した視覚アンカー型ポスター生成エージェントです。SemParser が PDF から図表をロスレスに抽出し、VisComposer が DOM で検証されたレイアウトを合成します。印刷可能な PDF と編集可能な PPTX を出力し、Claude Code/Codex/Cursor 向けのすぐに使えるエージェントスキルも提供します（arXiv 2611.36048、MIT、2026）
+- [VASP](https://github.com/WTHH031230/VASP) - 意味・幾何の分離を採用した視覚アンカー型ポスター生成エージェントです。SemParser が PDF から図表をロスレスに抽出し、VisComposer が DOM で検証されたレイアウトを合成します。印刷可能な PDF と編集可能な PPTX を出力し、Claude Code/Codex/Cursor 向けのすぐに使えるエージェントスキルも提供します（ICLR 2027、arXiv 2611.36048、MIT）
 
 ### スライド・プレゼンテーション生成
 - [Auto-Slides](https://auto-slides.github.io/) - 学術論文を高品質なプレゼンスライドへ変換するマルチエージェント手法で、対話的な修正にも対応します
@@ -341,6 +341,8 @@
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - ターミナル環境における複雑で現実的な科学ワークフローで AI エージェントを評価するベンチマークで、生命科学、物理科学、地球科学、数理科学を対象とします。Claude Opus 4.7、GPT-5.5、Gemini 3.1 Pro のモデルカードに掲載されています（200+ スター、Apache 2.0）
 - [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam：構造、土木、電気、機械工学にわたる実務エンジニアリング作業の 85 タスクからなるベンチマークで、エージェントは隔離されたコンテナ内で計算書パッケージ、設計レビュー、図面、技術メモなどのプロジェクト成果物を作成し、自動チェックと LLM ルーブリック評価者によって 0〜1 で採点されます。準備チェックとオフライン再採点を備えた Harbor ベースの評価キット、ゲート付き HuggingFace 開発タスクデータセット（公開 29 タスク / 非公開テスト 56 タスク）、リーダーボード付きコンペティションを提供します（arXiv 2610.30537、146+ スター、Apache 2.0）
 - [Dream-Folding-Bench (Google Research, 2026)](https://github.com/google-research/dream-folding-bench) - 汎用コーディングエージェントが、ニューラルネットワークを呼び出し・訓練せずに（構造予測器やタンパク質言語モデルなしで）アミノ酸配列のみからタンパク質 3D 構造を予測できるかを測るベンチマーク。Landlock/seccomp または Docker サンドボックスの各セッションに CASP16 または CASP12 ターゲット、ターミナル、CPU 1 コア、時間予算（既定 3 時間）を割り当て、クローズドブック/オープンブック（時間分割 PDB + HH-suite/MMseqs2/HMMER）設定、3D 構造レンダラー、形状/力場チェックを備え、実験構造に対し GDT_TS でスコアリング。CASP16 で最良エージェントはオープンブック平均 GDT_TS 56.9、クローズドブック 24.1（AlphaFold 3 は 85.4）、2016 年 CASP12 データではターゲットあたり 10 時間で 57.4 に達し Zhang-Server の 54.9 を上回る（8+ stars, Apache 2.0）
+- [DogmaBench (SEEK-Bio, 2026)](https://github.com/SEEK-Bio/DogmaBench) - Harbor/Terminal-Bench-Science のコンテナ仕様で、専門家が作成したセントラルドグマの生体分子研究タスク 46 件（DNA 10、RNA 11、タンパク質 12、クロスメダル複合体 13）を実行に基づいて評価するベンチマーク。一次実験読み取り値と高分子構造を隔離オフライン検証器と組み合わせ、未公開の摂動で科学的正確性と単体 CLI の再現性の両方を検証する。8 つのモデルファミリーにわたる最先端エージェント構成 15 種で Pass@1 は 15.2%～67.4%、平均 Scientific Completion は 70.1%～89.2%。HuggingFace の公開データセットとエージェント軌跡も公開 (31+ stars, Apache 2.0)
+- [ArchEval-Bench (arXiv 2026)](https://github.com/billwang485/ArchEval-Bench) - 10 分野（分岐予測、LLM アクセラレータマッピング、中性原子量子コンパイルなど）にわたる Harbor 形式タスク 15 件からなるオープンエンドなコンピュータアーキテクチャ設計ベンチマーク。未知のワークロード上で公開ベースラインと未公開の改良ベースラインに対して個別に採点する。既製のコーディングエージェント 6 種では、最大 3 分の 2 の実行で公開ベースラインを上回るが、改良ベースラインを過半数の実行で上回るエージェントは存在しない (arXiv 2612.21142, Apache 2.0, 2026)
 - [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - オフライン・依存関係ゼロの Python 標準ライブラリ製投稿前検証ツールキット（CLI サブコマンド 16、読み取り専用 MCP ツール 16、PyPI パッケージ）。GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 統計的整合性の厳密チェック、区間閉じた検定統計量 ↔ p 値の検証、ClinicalTrials.gov 監査、ベクター PDF ↔ .xlsx 図の突合に対応。906 件の公開実証検証台帳付き（MIT License, 2026）
 
 ### 学術査読と評価
@@ -944,6 +946,7 @@
 ### 電気・電子工学
 - [kicad-happy](https://github.com/aklofas/kicad-happy) - KiCad 電子設計向けの AI コーディングエージェントスキルです。Claude Code、Codex、Gemini CLI などのコーディングエージェントを本格的な電子設計アシスタントに変えます。回路図と PCB レイアウトを解析し、パワーツリーを構築し、コネクタ/ESD 保護を監査し、パッシブネットワークを検証し、SPICE シミュレーションを実行し、主要ディストリビュータから部品を調達し、基板を製造可能な状態に整えます（aklofas、974+ stars、MIT License、2026）
 - [Circuit Training / AlphaChip (Google Research, Nature 2021)](https://github.com/google-research/circuit_training) - AlphaChip の背後にあるオープンソースフレームワークです。AlphaChip は、Google TPU の量産ブロックで使われる超人レベルのチップフロアプランを設計した初の ML システムです。エッジベースのグラフニューラルネットワークを分散 PPO で学習し、シミュレーテッドアニーリングで微調整して、タイミング、混雑、密度の制約下でマクロを配置し、チップのネットリスト間で汎化します（Google Research、1.7K+ stars、Apache 2.0）
+- [Cherry Blossom](https://github.com/cherryblossomhq/pcb-editor) - オープンソースのオフラインデスクトップ PCB 設計エディタ（macOS、Windows、Linux）。Claude Code、Codex、Gemini CLI、OpenCode、Qwen Code、Goose 向けのエージェント型 AI 統合と MCP サーバーを内蔵します。エージェントが部品選定、回路図作成、配置・配線、デザインルールチェックを、エディタのライブプレビューとロールバック付きで実行します。KiCad、Altium、EAGLE の設計を読み込み、Gerber、KiCad、Altium、STEP を出力できます（21+ stars、AGPL-3.0、2026）
 
 ---
 

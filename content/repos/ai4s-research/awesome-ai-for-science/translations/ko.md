@@ -101,7 +101,7 @@
 ### 포스터 생성
 - [Paper2Poster](https://github.com/Paper2Poster/Paper2Poster) - Parser-Planner-Painter 아키텍처를 갖춘 멀티 에이전트 시스템으로, `paper.pdf`를 편집 가능한 `poster.pptx`로 변환하며 GPT-4o보다 87% 적은 토큰으로 더 나은 성능을 냅니다
 - [mPLUG-PaperOwl](https://github.com/X-PLUG/mPLUG-DocOwl) - 과학 차트와 도해의 이해 및 생성을 위한 멀티모달 LLM
-- [VASP](https://github.com/WTHH031230/VASP) - 의미-기하 분리를 적용한 시각 앵커 기반 포스터 생성 에이전트입니다. SemParser가 PDF에서 그림과 표를 손실 없이 추출하고 VisComposer가 DOM으로 검증된 레이아웃을 합성하며, 인쇄 가능한 PDF와 편집 가능한 PPTX를 내보냅니다. Claude Code/Codex/Cursor용 에이전트 스킬도 바로 사용할 수 있습니다 (arXiv 2611.36048, MIT, 2026)
+- [VASP](https://github.com/WTHH031230/VASP) - 의미-기하 분리를 적용한 시각 앵커 기반 포스터 생성 에이전트입니다. SemParser가 PDF에서 그림과 표를 손실 없이 추출하고 VisComposer가 DOM으로 검증된 레이아웃을 합성하며, 인쇄 가능한 PDF와 편집 가능한 PPTX를 내보냅니다. Claude Code/Codex/Cursor용 에이전트 스킬도 바로 사용할 수 있습니다 (ICLR 2027, arXiv 2611.36048, MIT)
 
 ### 슬라이드 및 프레젠테이션 생성
 - [Auto-Slides](https://auto-slides.github.io/) - 학술 논문을 고품질 프레젠테이션 슬라이드로 바꾸는 멀티 에이전트 방식으로, 대화형 수정을 지원합니다
@@ -341,6 +341,8 @@
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - 터미널 환경에서 복잡한 실제 과학 워크플로를 수행하는 AI 에이전트를 평가하는 벤치마크로, 생명과학, 물리과학, 지구과학, 수리과학을 대상으로 합니다. Claude Opus 4.7, GPT-5.5, Gemini 3.1 Pro의 모델 카드에 소개되었습니다 (200+ 스타, Apache 2.0)
 - [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam: 구조, 토목, 전기, 기계 공학 전반의 실제 엔지니어링 작업 85개 태스크로 구성된 벤치마크로, 에이전트는 격리된 컨테이너에서 계산 패키지, 설계 검토, 도면, 기술 메모 등의 프로젝트 산출물을 생성해야 하며 자동 검증과 LLM 루브릭 심사자가 0~1점으로 채점합니다. 준비 상태 점검 및 오프라인 재채점을 지원하는 Harbor 기반 평가 키트, 게이트된 HuggingFace 개발 태스크 데이터셋(공개 29개 / 비공개 테스트 56개), 리더보드가 포함된 대회를 제공합니다 (arXiv 2610.30537, 146+ 스타, Apache 2.0)
 - [Dream-Folding-Bench (Google Research, 2026)](https://github.com/google-research/dream-folding-bench) - 범용 코딩 에이전트가 신경망을 호출하거나 학습하지 않고(구조 예측기나 단백질 언어 모델 없이) 아미노산 서열만으로 단백질 3D 구조를 예측할 수 있는지 측정하는 벤치마크. Landlock/seccomp 또는 Docker 샌드박스 세션마다 CASP16 또는 CASP12 타깃, 터미널, CPU 1 코어, 시간 예산(기본 3시간)을 할당하고, closed-book/open-book(시간 분할 PDB + HH-suite/MMseqs2/HMMER) 설정, 3D 구조 렌더러, 기하/역장 검사를 제공하며 실험 구조 대비 GDT_TS로 채점. CASP16에서 최고 에이전트는 open-book 평균 GDT_TS 56.9, closed-book 24.1(AlphaFold 3 85.4), 2016년 CASP12 데이터에서는 타깃당 10시간으로 57.4에 도달해 Zhang-Server 54.9를 능가(8+ stars, Apache 2.0)
+- [DogmaBench (SEEK-Bio, 2026)](https://github.com/SEEK-Bio/DogmaBench) - Harbor/Terminal-Bench-Science 컨테이너 사양 기반의 실행 검증형 벤치마크로, 전문가가 작성한 중심 원리(central dogma) 생체분자 연구 과제 46개(DNA 10, RNA 11, 단백질 12, 교차 모달 복합체 13)를 평가. 1차 실험 측정값과 거대분자 구조를 격리된 오프라인 검증기와 짝지어 미공개 변형에서 과학적 정확성과 독립 실행형 CLI 재현성을 함께 검증. 8개 모델 계열의 프런티어 에이전트 구성 15종에서 Pass@1은 15.2%~67.4%, 평균 Scientific Completion은 70.1%~89.2%. HuggingFace 공개 데이터셋과 에이전트 궤적 공개(31+ stars, Apache 2.0)
+- [ArchEval-Bench (arXiv 2026)](https://github.com/billwang485/ArchEval-Bench) - 개방형 컴퓨터 아키텍처 설계 벤치마크로, 10개 분야(분기 예측, LLM 가속기 매핑, 중성 원자 양자 컴파일 등)의 Harbor 패키징 과제 15개로 구성되며 미공개 워크로드에서 공개 베이스라인과 미공개 개선 베이스라인에 대해 각각 채점. 기성 코딩 에이전트 6종에서 최대 3분의 2의 실행에서 공개 베이스라인을 능가하지만, 개선 베이스라인을 절반 넘는 실행에서 능가하는 에이전트는 없음(arXiv 2612.21142, Apache 2.0, 2026)
 - [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - 오프라인 무의존성 Python 표준 라이브러리 기반 제출 전 검증 툴킷(CLI 하위 명령 16개, 읽기 전용 MCP 도구 16개, PyPI 패키지). GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 통계 일관성 정확 검사, 폐구간 검정 통계량 ↔ p값 검증, ClinicalTrials.gov 감사, 벡터 PDF ↔ .xlsx 그래프 대조를 제공하며 906건의 공개 실증 검증 원장을 동봉(MIT License, 2026)
 
 ### 학술 심사와 평가
@@ -944,6 +946,7 @@
 ### 전기·전자 공학
 - [kicad-happy](https://github.com/aklofas/kicad-happy) - KiCad 전자 설계용 AI 코딩 에이전트 스킬로, Claude Code, Codex, Gemini CLI 등 코딩 에이전트를 완전한 전자 설계 어시스턴트로 바꿉니다. 회로도와 PCB 레이아웃을 분석하고, 전원 트리를 구성하며, 커넥터/ESD 보호를 감사하고, 수동 네트워크를 검증하며, SPICE 시뮬레이션을 실행하고, 주요 유통사에서 부품을 조달하며, 기판을 제조 가능한 상태로 준비합니다 (aklofas, 974+ stars, MIT License, 2026)
 - [Circuit Training / AlphaChip (Google Research, Nature 2021)](https://github.com/google-research/circuit_training) - AlphaChip 뒤의 오픈소스 프레임워크로, AlphaChip은 Google TPU 양산 블록에 사용되는 초인적 칩 플로어플랜을 설계한 최초의 ML 시스템입니다. 분산 PPO로 에지 기반 그래프 신경망을 학습하고 시뮬레이티드 어닐링으로 미세 조정하여 타이밍, 혼잡, 밀도 제약 아래 매크로를 배치하며 칩 넷리스트 전반에 일반화합니다 (Google Research, 1.7K+ stars, Apache 2.0)
+- [Cherry Blossom](https://github.com/cherryblossomhq/pcb-editor) - 오픈소스 오프라인 데스크톱 PCB 설계 편집기(macOS, Windows, Linux)로, Claude Code, Codex, Gemini CLI, OpenCode, Qwen Code, Goose를 위한 에이전트형 AI 통합과 MCP 서버를 내장했습니다. 에이전트가 부품 선택, 회로도 작성, 배치 및 배선, 설계 규칙 검사를 편집기 실시간 미리보기와 롤백과 함께 수행하며, KiCad, Altium, EAGLE 설계를 가져오고 Gerber, KiCad, Altium, STEP을 내보냅니다 (21+ stars, AGPL-3.0, 2026)
 
 ---
 

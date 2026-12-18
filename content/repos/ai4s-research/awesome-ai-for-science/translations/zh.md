@@ -101,7 +101,7 @@
 ### 海报生成
 - [Paper2Poster](https://github.com/Paper2Poster/Paper2Poster) - 采用 Parser-Planner-Painter 架构的多智能体系统，可将 `paper.pdf` 转换为可编辑的 `poster.pptx`，在节省 87% token 的情况下优于 GPT-4o
 - [mPLUG-PaperOwl](https://github.com/X-PLUG/mPLUG-DocOwl) - 用于理解与生成科学图表和图解的多模态大模型
-- [VASP](https://github.com/WTHH031230/VASP) - 视觉锚定的海报生成智能体，采用语义—几何解耦：SemParser 无损提取 PDF 中的图表，VisComposer 合成经 DOM 校验的版面，输出可打印 PDF 与可编辑 PPTX；同时可直接用于 Claude Code/Codex/Cursor 的智能体技能（arXiv 2611.36048，MIT，2026）
+- [VASP](https://github.com/WTHH031230/VASP) - 视觉锚定的海报生成智能体，采用语义—几何解耦：SemParser 无损提取 PDF 中的图表，VisComposer 合成经 DOM 校验的版面，输出可打印 PDF 与可编辑 PPTX；同时可直接用于 Claude Code/Codex/Cursor 的智能体技能（ICLR 2027，arXiv 2611.36048，MIT）
 
 ### 幻灯片与演示文稿生成
 - [Auto-Slides](https://auto-slides.github.io/) - 多智能体将学术论文转化为高质量演示幻灯片，并支持交互式打磨
@@ -342,6 +342,8 @@
 - [Terminal-Bench Science (Harbor Framework, 2026)](https://github.com/harbor-framework/terminal-bench-science) - 在终端环境中评估 AI 智能体处理生命科学、物理科学、地球科学与数学科学等真实复杂科研工作流的基准；已出现在 Claude Opus 4.7、GPT-5.5 与 Gemini 3.1 Pro 的模型卡中（200+ stars，Apache 2.0）
 - [PLE-Bench (Google Research, arXiv 2026)](https://github.com/google-research/ple) - Physical-Engineering's Last Exam：涵盖结构、土木、电气与机械工程的 85 项真实工程任务基准，要求智能体在隔离容器中产出项目交付物——计算书包、设计评审、图纸与技术备忘录，并由自动检查与 LLM 评分标准裁判按 0-1 分制评分；提供基于 Harbor 的评估套件（含就绪检查与离线重评）、需申请访问的 HuggingFace 开发任务数据集（29 个公开任务 / 56 个隐藏测试任务）以及带排行榜的竞赛（arXiv 2610.30537，146+ stars，Apache 2.0）
 - [Dream-Folding-Bench (Google Research, 2026)](https://github.com/google-research/dream-folding-bench) - 基准测试通用编码 Agent 能否仅从氨基酸序列预测 3D 蛋白质结构，且不调用或训练任何神经网络（不使用结构预测器或蛋白质语言模型）：每个 Landlock/seccomp 或 Docker 沙箱会话分配一个 CASP16 或 CASP12 靶标、一个终端、一个 CPU 核和时间预算（默认 3 小时），含闭卷与开卷（分时 PDB + HH-suite/MMseqs2/HMMER）设置、3D 结构渲染器，以及几何/力场检查，按 GDT_TS 对照实验结构评分；CASP16 上最佳 Agent 开卷平均 GDT_TS 56.9、闭卷 24.1（AlphaFold 3 为 85.4），2016 年 CASP12 数据上每靶标 10 小时达到 57.4，超过 Zhang-Server 的 54.9（8+ stars，Apache 2.0）
+- [DogmaBench (SEEK-Bio, 2026)](https://github.com/SEEK-Bio/DogmaBench) - 基于真实执行的基准测试，包含 46 个由专家编写的中心法则生物分子研究任务（10 个 DNA、11 个 RNA、12 个蛋白质、13 个跨模态复合物），采用 Harbor/Terminal-Bench-Science 容器规范；将原始实验读数与生物大分子结构同隔离的离线校验器配对，在保留的扰动样本上同时检验科学准确性与独立 CLI 可复现性；在来自 8 个模型家族的 15 种前沿 Agent 配置中，Pass@1 介于 15.2%–67.4%，而平均 Scientific Completion 为 70.1%–89.2%；提供公开 HuggingFace 数据集与已发布的 Agent 轨迹（31+ stars，Apache 2.0）
+- [ArchEval-Bench (arXiv 2026)](https://github.com/billwang485/ArchEval-Bench) - 开放式计算机体系结构设计基准，包含 10 个领域（分支预测、LLM 加速器映射、中性原子量子编译等）的 15 个 Harbor 封装任务，在保留工作负载上分别对照已发表基线与未公开的改进基线评分；在 6 个现成编码 Agent 中，Agent 最多在三分之二的运行中击败已发表基线，但没有任何一个能在超过半数的运行中击败改进基线（arXiv 2612.21142，Apache 2.0，2026）
 - [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - 离线、零依赖的 Python 标准库提交前核验工具包（16 个 CLI 子命令、16 个只读 MCP 工具和 PyPI 包），用于 GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 统计一致性精确检查、闭区间检验统计量 ↔ p 值核验、ClinicalTrials.gov 审计、矢量 PDF ↔ .xlsx 图表对账，并附 906 条记录的公开实证核验台账（MIT License，2026）
 
 ### 学术评审与评估
@@ -945,6 +947,7 @@
 ### 电气与电子工程
 - [kicad-happy](https://github.com/aklofas/kicad-happy) - 面向 KiCad 电子设计的 AI 编程智能体技能，可把 Claude Code、Codex、Gemini CLI 等编程智能体变成完整的电子设计助手；能解析原理图与 PCB 布局、构建电源树、审计连接器/ESD 保护、校验无源网络、运行 SPICE 仿真、从主要分销商寻源元件并为制板做准备（aklofas，974+ stars，MIT License，2026）
 - [Circuit Training / AlphaChip (Google Research, Nature 2021)](https://github.com/google-research/circuit_training) - AlphaChip 背后的开源框架，这是首个设计出超人级芯片布局、并被用于量产 Google TPU 模块的机器学习系统；用分布式 PPO 训练基于边的图神经网络，并用模拟退火微调，在时序、拥塞与密度约束下放置宏单元，且可跨芯片网表泛化（Google Research，1.7K+ stars，Apache 2.0）
+- [Cherry Blossom](https://github.com/cherryblossomhq/pcb-editor) - 开源离线桌面 PCB 设计编辑器（macOS、Windows、Linux），内置面向 Claude Code、Codex、Gemini CLI、OpenCode、Qwen Code 与 Goose 的智能体 AI 集成，并提供 MCP 服务器；Agent 可选型元器件、绘制原理图、布局布线并运行设计规则检查，编辑器实时预览且支持回滚；可导入 KiCad、Altium、EAGLE 设计，导出 Gerber、KiCad、Altium 与 STEP（21+ stars，AGPL-3.0，2026）
 
 ---
 
