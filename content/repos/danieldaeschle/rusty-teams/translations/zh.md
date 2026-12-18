@@ -23,22 +23,24 @@
 
 ## 安装
 
-从 [Releases](https://github.com/danieldaeschle/rusty-teams/releases) 下载对应平台的构建版本，并使用你的工作账号登录即可。
-
-在 macOS 上也可以通过 Homebrew 安装，之后 `brew upgrade` 即可获取新版本：
-
 ```sh
+# Linux and macOS (recommended)
+curl -fsSL https://rusty-teams.app/install.sh | sh
+
+# macOS with Homebrew
 brew tap danieldaeschle/rusty-teams https://github.com/danieldaeschle/rusty-teams
 brew install --cask danieldaeschle/rusty-teams/rusty-teams
+
+# Nightly build of main
+curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 ```
 
-macOS 应用尚未完成公证（[#876](https://github.com/danieldaeschle/rusty-teams/issues/876)），因此首次启动时会被 macOS 拦截。请在系统设置 > 隐私与安全性中点击“仍要打开（Open Anyway）”予以放行。
+在 Windows 上，请运行 [Releases](https://github.com/danieldaeschle/rusty-teams/releases) 中的安装程序。然后使用你的工作账号登录：无需注册，因此同样适用于企业租户。
 
-- 兼容企业租户：只需使用你的工作账号登录，无需额外注册，直接复用你账号已可访问的 Teams 网页版服务。
-- 启动时先从本地缓存加载，随后通过 Teams 实时 WebSocket 保持同步。
-- 绝不接触你的密码。Microsoft 会话保留在登录浏览器配置档中；Google Calendar 刷新令牌则存储在操作系统密钥环（keyring）内。
+> [!NOTE]
+> macOS 应用尚未完成公证（[#876](https://github.com/danieldaeschle/rusty-teams/issues/876)），因此 macOS 会拦截首次启动。请在系统设置 > 隐私与安全性中点击“仍要打开（Open Anyway）”予以放行。
 
-`main` 分支的每夜构建（Nightly）版本为带有 `v<next version>-nightly.<date>` 标签的预发布版本。每夜构建版会自动更新至更新的每夜构建版，并在正式版发布后升级至下一正式版本。
+每夜构建版会自动更新至更新的每夜构建版，并在正式版发布后升级至下一正式版本。通过 Homebrew 安装的版本使用 `brew upgrade` 更新。
 
 ## 功能特性
 
@@ -151,6 +153,8 @@ macOS 应用尚未完成公证（[#876](https://github.com/danieldaeschle/rusty-
 ## 工作原理
 
 Rusty Teams 通过隐藏的 Teams 网页完成登录，并借用该页面的令牌发起 API 请求。
+
+它绝不接触你的密码：Microsoft 会话保留在登录浏览器配置档中，Google Calendar 刷新令牌则存储在操作系统密钥环（keyring）内。应用启动时先从本地缓存加载，随后通过 Teams 实时 WebSocket 保持同步。
 
 ```text
 ┌─ Rusty Teams (Rust) ─────────────────────────────────────────────┐
