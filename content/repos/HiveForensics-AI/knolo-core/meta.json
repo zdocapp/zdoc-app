@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "owner": "HiveForensics-AI",
+  "repo": "knolo-core",
+  "default_branch": "main",
+  "stargazers_count": 345,
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "deterministic-search",
+    "gemini-cli-extension",
+    "knolo",
+    "knowledge-bases",
+    "knowledge-sharing",
+    "llm",
+    "local-first-ai",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "multi-agent-systems",
+    "provenance",
+    "rag",
+    "retrieval-engineering",
+    "verifiable-ai"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "8e9bdff148210523056ac60bb9c84564a453c48a",
+    "committed_at": "2026-12-14T10:57:18Z"
+  },
+  "descriptions": {
+    "de": "Das offene Framework, mit dem AI-Agents Wissen untereinander teilen. Verpacke Wissen in ein portables, verifizierbares Knowledge Image, fixiere es per Digest, binde es lokal über MCP ein und weise nach, was genutzt wurde. Local-first, deterministisch, ohne Vektordatenbank.",
+    "en": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+    "es": "El framework abierto que los agentes de IA utilizan para compartir conocimiento entre sí. Empaqueta el conocimiento en una Knowledge Image portátil y verificable, fíjala por digest, móntala localmente vía MCP y demuestra qué se utilizó. Local-first, determinista y sin necesidad de base de datos vectorial.",
+    "fr": "Le framework ouvert utilisé par les agents IA pour partager leurs connaissances. Empaquetez les connaissances dans une Knowledge Image portable et vérifiable, figez-la par digest, montez-la localement via MCP et prouvez ce qui a été utilisé. Local-first, déterministe, sans base de données vectorielle.",
+    "ja": "AI エージェント同士が知識を共有するためのオープンフレームワーク。知識をポータブルで検証可能な Knowledge Image にパッケージ化し、ダイジェストで固定、MCP 経由でローカルにマウントして使用された内容を証明可能。ローカルファースト、決定論的、ベクトル DB 不要。",
+    "ko": "AI 에이전트 간 지식 공유를 위한 오픈 프레임워크. 지식을 이식 가능하고 검증 가능한 Knowledge Image로 패키징하고, 다이제스트로 고정하며, MCP로 로컬에 마운트해 사용 내역을 증명할 수 있습니다. 로컬 우선, 결정론적, 벡터 DB 불필요.",
+    "pt": "O framework aberto usado por agentes de IA para compartilhar conhecimento entre si. Empacote conhecimento em uma Knowledge Image portável e verificável, fixe-a por digest, monte-a localmente via MCP e comprove o que foi usado. Local-first, determinístico e sem necessidade de banco de dados vetorial.",
+    "ru": "Открытый фреймворк для обмена знаниями между AI-агентами. Упаковывайте знания в переносимый и проверяемый Knowledge Image, фиксируйте по дайджесту, монтируйте локально через MCP и подтверждайте, что именно было использовано. Local-first, детерминированный, без векторной БД.",
+    "zh": "供 AI Agent 相互共享知识的开放框架。将知识打包为可移植、可验证的 Knowledge Image，通过摘要固定版本、经由 MCP 本地挂载，并可证明所引用的内容。本地优先、确定性执行，无需向量数据库。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "8e9bdff148210523056ac60bb9c84564a453c48a",
+      "translated_at": "2026-12-19T15:50:36Z"
+    }
+  }
+}
