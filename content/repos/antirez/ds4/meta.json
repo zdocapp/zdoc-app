@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "antirez",
+  "repo": "ds4",
+  "default_branch": "main",
+  "stargazers_count": 24791,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "eafda00ba754cdbe4b726733e6b9556eb568cb4d",
+    "committed_at": "2026-12-18T14:50:40Z"
+  },
+  "descriptions": {
+    "de": "Lokale Inferenz-Engine für DeepSeek 4 Flash und PRO unter Metal, CUDA und ROCm",
+    "en": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+    "es": "Motor de inferencia local de DeepSeek 4 Flash y PRO para Metal, CUDA y ROCm",
+    "fr": "Moteur d'inférence local DeepSeek 4 Flash et PRO pour Metal, CUDA et ROCm",
+    "ja": "Metal、CUDA、ROCm 向けの DeepSeek 4 Flash および PRO ローカル推論エンジン",
+    "ko": "Metal, CUDA 및 ROCm용 DeepSeek 4 Flash 및 PRO 로컬 추론 엔진",
+    "pt": "Motor de inferência local do DeepSeek 4 Flash e PRO para Metal, CUDA e ROCm",
+    "ru": "Локальный движок инференса DeepSeek 4 Flash и PRO для Metal, CUDA и ROCm",
+    "zh": "面向 Metal、CUDA 和 ROCm 的 DeepSeek 4 Flash 与 PRO 本地推理引擎"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "eafda00ba754cdbe4b726733e6b9556eb568cb4d",
+      "translated_at": "2026-12-19T15:56:11Z"
+    }
+  }
+}

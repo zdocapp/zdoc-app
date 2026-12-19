@@ -184,6 +184,7 @@
     { "owner": "klok123", "repo": "Kronos", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "klok123", "repo": "MarketOracle", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
     { "owner": "google", "repo": "GNM", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-19" },
-    { "owner": "HiveForensics-AI", "repo": "knolo-core", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-19" }
+    { "owner": "HiveForensics-AI", "repo": "knolo-core", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-19" },
+    { "owner": "antirez", "repo": "ds4", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-19" }
   ]
 }
