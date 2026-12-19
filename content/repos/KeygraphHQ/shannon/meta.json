@@ -3,7 +3,7 @@
   "owner": "KeygraphHQ",
   "repo": "shannon",
   "default_branch": "main",
-  "stargazers_count": 53688,
+  "stargazers_count": 54858,
   "topics": [
     "ai-penetration-testing",
     "ai-security",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "3dae7f76b2dcf4d06b20f471b6463536d71873e0",
-    "committed_at": "2026-12-02T08:47:22Z"
+    "sha": "b3a5d0032c00f885560194bc687b64ab0f247908",
+    "committed_at": "2026-12-18T19:57:16Z"
   },
   "descriptions": {
     "de": "Shannon ist ein KI-Pentester für Webanwendungen und APIs. Es analysiert Ihren Quellcode, identifiziert Angriffsvektoren und führt echte Exploits aus, um Schwachstellen nachzuweisen, bevor sie in die Produktion gelangen.",
@@ -47,8 +47,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "3dae7f76b2dcf4d06b20f471b6463536d71873e0",
-      "translated_at": "2026-12-14T08:46:21Z"
+      "source_sha": "b3a5d0032c00f885560194bc687b64ab0f247908",
+      "translated_at": "2026-12-19T05:39:38Z"
     }
   }
 }
