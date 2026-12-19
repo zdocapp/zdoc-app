@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "php",
+  "repo": "php-src",
+  "default_branch": "master",
+  "stargazers_count": 42009,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "80618f2d6f94c8520ff62a0e0d30fe733a3e9fc3",
+    "committed_at": "2026-08-10T09:33:43Z"
+  },
+  "descriptions": {
+    "de": "Der PHP-Interpreter",
+    "en": "The PHP Interpreter",
+    "es": "El intérprete de PHP",
+    "fr": "L'interpréteur PHP",
+    "ja": "PHP インタープリター",
+    "ko": "PHP 인터프리터",
+    "pt": "O interpretador PHP",
+    "ru": "Интерпретатор PHP",
+    "zh": "PHP 解释器"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "80618f2d6f94c8520ff62a0e0d30fe733a3e9fc3",
+      "translated_at": "2026-12-19T07:56:10Z"
+    }
+  }
+}
