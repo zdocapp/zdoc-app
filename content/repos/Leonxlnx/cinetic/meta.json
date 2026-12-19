@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "owner": "Leonxlnx",
+  "repo": "cinetic",
+  "default_branch": "main",
+  "stargazers_count": 4362,
+  "topics": [
+    "agent-skills",
+    "claude-code",
+    "claude-skills",
+    "launch-video",
+    "motion-design",
+    "remotion"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "63f3be774152681519663a04bdcebe37d70d3090",
+    "committed_at": "2026-12-16T09:24:39Z"
+  },
+  "descriptions": {
+    "de": "Filmreife Launch-Filme und Motion Design aus Code, inszeniert von deinem Coding-Agent.",
+    "en": "Cinematic launch films and motion design from code, directed by your coding agent.",
+    "es": "Películas de lanzamiento cinematográficas y motion design a partir de código, dirigidos por tu agente de programación.",
+    "fr": "Films de lancement cinématographiques et motion design générés à partir de code, dirigés par votre agent de codage.",
+    "ja": "コードからシネマティックなローンチ映像とモーションデザインを生成。コーディングエージェントが演出します。",
+    "ko": "코드로 제작하는 시네마틱 런치 필름과 모션 디자인, 코딩 에이전트가 연출합니다.",
+    "pt": "Filmes de lançamento cinematográficos e motion design a partir de código, dirigidos pelo seu agente de programação.",
+    "ru": "Кинематографичные ролики для запусков и motion design из кода, режиссируемые вашим кодинг-агентом.",
+    "zh": "由代码生成的电影级发布影片与动态设计，由你的编码 Agent 执导。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "63f3be774152681519663a04bdcebe37d70d3090",
+      "translated_at": "2026-12-19T07:52:41Z"
+    }
+  }
+}
