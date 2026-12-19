@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "klok123",
+  "repo": "Kronos",
+  "default_branch": "master",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+    "committed_at": "2026-06-20T06:24:22Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "de": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    },
+    "es": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    },
+    "fr": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    },
+    "ja": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    },
+    "ko": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    },
+    "pt": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    },
+    "ru": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    },
+    "zh": {
+      "source_sha": "990233d32292a52a8c1c35766e19058a67cb8a8b",
+      "translated_at": "2026-12-19T08:07:29Z"
+    }
+  }
+}
