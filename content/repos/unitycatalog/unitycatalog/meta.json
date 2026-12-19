@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "owner": "unitycatalog",
+  "repo": "unitycatalog",
+  "default_branch": "main",
+  "stargazers_count": 4129,
+  "topics": [
+    "apache-iceberg",
+    "apache-spark",
+    "catalog-managed-tables",
+    "delta-lake",
+    "iceberg-rest-catalog",
+    "unity-catalog"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "092d7e00da1014107cccb60d83daf4ac39dcb23c",
+    "committed_at": "2026-12-16T17:25:30Z"
+  },
+  "descriptions": {
+    "de": "Offener, multimodaler Katalog für Daten & AI",
+    "en": "Open, Multi-modal Catalog for Data & AI",
+    "es": "Catálogo abierto y multimodal para datos e IA",
+    "fr": "Catalogue ouvert et multimodal pour les données et l'IA",
+    "ja": "データと AI のためのオープンなマルチモーダルカタログ",
+    "ko": "데이터 및 AI를 위한 개방형 멀티모달 카탈로그",
+    "pt": "Catálogo aberto e multimodal para dados e IA",
+    "ru": "Открытый мультимодальный каталог для данных и AI",
+    "zh": "面向数据与 AI 的开放多模态目录"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "092d7e00da1014107cccb60d83daf4ac39dcb23c",
+      "translated_at": "2026-12-19T07:57:13Z"
+    }
+  }
+}
