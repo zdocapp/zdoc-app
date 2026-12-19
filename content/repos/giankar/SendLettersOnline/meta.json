@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "giankar",
+  "repo": "SendLettersOnline",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+    "committed_at": "2026-12-18T15:19:56Z"
+  },
+  "descriptions": {
+    "de": "Öffentliches Repository des MCP-Servers von SendLettersOnline.co.uk",
+    "en": "Public repository of the MCP server of SendLettersOnline.co.uk",
+    "es": "Repositorio público del servidor MCP de SendLettersOnline.co.uk",
+    "fr": "Dépôt public du serveur MCP de SendLettersOnline.co.uk",
+    "ja": "SendLettersOnline.co.uk の MCP サーバー公開リポジトリ",
+    "ko": "SendLettersOnline.co.uk의 MCP 서버 공개 저장소",
+    "pt": "Repositório público do servidor MCP do SendLettersOnline.co.uk",
+    "ru": "Публичный репозиторий MCP-сервера SendLettersOnline.co.uk",
+    "zh": "SendLettersOnline.co.uk 的 MCP 服务器公开仓库"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    },
+    "es": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    },
+    "fr": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    },
+    "ja": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    },
+    "ko": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    },
+    "pt": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    },
+    "ru": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    },
+    "zh": {
+      "source_sha": "2459db5ad8951161814bb5a1169a3a8630a8af44",
+      "translated_at": "2026-12-19T08:01:26Z"
+    }
+  }
+}
