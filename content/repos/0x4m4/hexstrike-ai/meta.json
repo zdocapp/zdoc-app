@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "0x4m4",
+  "repo": "hexstrike-ai",
+  "default_branch": "master",
+  "stargazers_count": 15535,
+  "topics": [
+    "0x4m4",
+    "ai",
+    "ai-agents",
+    "ai-cybersecurity",
+    "ai-hacking",
+    "ai-penetration-testing",
+    "ai-security-tool",
+    "artificial-intelligence",
+    "ctf-tools",
+    "generative-ai",
+    "hexstrike",
+    "kali-linux",
+    "kali-tools",
+    "llm",
+    "llm-integration",
+    "mcp",
+    "mcp-server",
+    "mcp-tools",
+    "pentesting",
+    "pentesting-tools"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "eeb3b3e8585051339189cdf10f49e5cdcd60c8ac",
+    "committed_at": "2026-08-03T14:33:01Z"
+  },
+  "descriptions": {
+    "de": "HexStrike AI MCP Agents ist ein fortschrittlicher MCP-Server, mit dem AI-Agents (Claude, GPT, Copilot usw.) autonom über 150 Cybersecurity-Tools für automatisiertes Pentesting, Schwachstellenanalyse, Bug-Bounty-Automatisierung und Sicherheitsforschung ausführen. Verbindet LLMs nahtlos mit praxisnahen Offensive-Security-Fähigkeiten.",
+    "en": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+    "es": "HexStrike AI MCP Agents es un servidor MCP avanzado que permite a los agentes de IA (Claude, GPT, Copilot, etc.) ejecutar de forma autónoma más de 150 herramientas de ciberseguridad para pentesting automatizado, descubrimiento de vulnerabilidades, automatización de bug bounty e investigación de seguridad. Conecta sin fricción los LLM con capacidades reales de seguridad ofensiva.",
+    "fr": "HexStrike AI MCP Agents est un serveur MCP avancé qui permet aux agents IA (Claude, GPT, Copilot, etc.) d'exécuter de manière autonome plus de 150 outils de cybersécurité pour les tests d'intrusion automatisés, la découverte de vulnérabilités, l'automatisation de bug bounty et la recherche en sécurité. Relie de façon fluide les LLM à de véritables capacités de sécurité offensive.",
+    "ja": "HexStrike AI MCP Agents は、AI エージェント（Claude、GPT、Copilot など）が 150 以上のサイバーセキュリティツールを自律的に実行し、自動ペネトレーションテスト、脆弱性発見、バグバウンティ自動化、セキュリティ研究を行える高度な MCP サーバーです。LLM と実践的な攻撃的セキュリティ機能をシームレスにつなぎます。",
+    "ko": "HexStrike AI MCP Agents는 AI 에이전트(Claude, GPT, Copilot 등)가 150개 이상의 사이버 보안 도구를 자율적으로 실행해 자동화된 모의 침투, 취약점 탐색, 버그 바운티 자동화 및 보안 연구를 수행하도록 돕는 고급 MCP 서버입니다. LLM과 실전 공격 보안 역량을 매끄럽게 연결합니다.",
+    "pt": "HexStrike AI MCP Agents é um servidor MCP avançado que permite que agentes de IA (Claude, GPT, Copilot, etc.) executem de forma autônoma mais de 150 ferramentas de cibersegurança para pentesting automatizado, descoberta de vulnerabilidades, automação de bug bounty e pesquisa de segurança. Conecta perfeitamente LLMs a capacidades reais de segurança ofensiva.",
+    "ru": "HexStrike AI MCP Agents — продвинутый MCP-сервер, позволяющий AI-агентам (Claude, GPT, Copilot и др.) автономно запускать более 150 инструментов кибербезопасности для автоматизированного пентеста, поиска уязвимостей, автоматизации bug bounty и исследований безопасности. Бесшовно связывает LLM с практическими возможностями наступательной безопасности.",
+    "zh": "HexStrike AI MCP Agents 是一款高级 MCP 服务器，可让 AI Agent（Claude、GPT、Copilot 等）自主调用 150+ 网络安全工具，实现自动化渗透测试、漏洞挖掘、漏洞赏金自动化与安全研究，无缝衔接 LLM 与实战进攻性安全能力。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "eeb3b3e8585051339189cdf10f49e5cdcd60c8ac",
+      "translated_at": "2026-12-19T16:03:38Z"
+    }
+  }
+}
