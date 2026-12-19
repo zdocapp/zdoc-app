@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "owner": "google",
+  "repo": "GNM",
+  "default_branch": "main",
+  "stargazers_count": 2557,
+  "topics": [
+    "3dmm",
+    "digital-human",
+    "gnm",
+    "parametric-model"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "03b2c62f858ac9bbce3a1575070ce699d0b9289a",
+    "committed_at": "2026-12-17T21:36:18Z"
+  },
+  "descriptions": {
+    "de": "Ein offenes Ökosystem aus parametrischen Menschenmodellen und Wahrnehmungs-Stacks, beginnend mit GNM Head.",
+    "en": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+    "es": "Un ecosistema abierto de modelos humanos paramétricos y stacks de percepción, comenzando con GNM Head.",
+    "fr": "Un écosystème ouvert de modèles humains paramétriques et de stacks de perception, à commencer par GNM Head.",
+    "ja": "GNM Head を起点とする、パラメトリック人体モデルおよび知覚スタックのオープンエコシステム。",
+    "ko": "GNM Head를 시작으로 하는 파라메트릭 인체 모델 및 인식 스택의 오픈 생태계.",
+    "pt": "Um ecossistema aberto de modelos humanos paramétricos e stacks de percepção, começando pelo GNM Head.",
+    "ru": "Открытая экосистема параметрических моделей человека и стеков восприятия, начиная с GNM Head.",
+    "zh": "由参数化人体模型与感知技术栈组成的开放生态，从 GNM Head 起步。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "03b2c62f858ac9bbce3a1575070ce699d0b9289a",
+      "translated_at": "2026-12-19T15:43:53Z"
+    }
+  }
+}
