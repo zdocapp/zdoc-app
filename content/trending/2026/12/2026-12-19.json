@@ -1,45 +1,55 @@
 {
   "schema_version": 1,
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T07:40:33.006Z",
+  "updated_at": "2026-12-19T15:36:19.921Z",
   "repos": [
     {
       "rank": 1,
-      "owner": "mattpocock",
-      "repo": "skills",
-      "url": "https://github.com/mattpocock/skills",
-      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "owner": "google",
+      "repo": "GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
       "descriptions": {
-        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
-        "en": "Skills for Real Engineers. Straight from my .agents directory.",
-        "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
-        "fr": "Des skills pour de vrais ingénieurs. Directement tirées de mon répertoire .agents.",
-        "ja": "実務エンジニア向けの Skills。自身の .agents ディレクトリからそのまま公開。",
-        "ko": "현업 엔지니어를 위한 Skills. 제 .agents 디렉터리에서 그대로 가져왔습니다.",
-        "pt": "Skills para engenheiros de verdade. Diretamente do meu diretório .agents.",
-        "ru": "Навыки (Skills) для практикующих инженеров. Прямо из моей директории .agents.",
-        "zh": "面向实战工程师的 Skills，直接出自我的 .agents 目录。"
+        "de": "Ein offenes Ökosystem aus parametrischen Menschenmodellen und Wahrnehmungs-Stacks, beginnend mit GNM Head.",
+        "en": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+        "es": "Un ecosistema abierto de modelos humanos paramétricos y stacks de percepción, comenzando con GNM Head.",
+        "fr": "Un écosystème ouvert de modèles humains paramétriques et de stacks de perception, à commencer par GNM Head.",
+        "ja": "GNM Head を起点とする、パラメトリック人体モデルおよび知覚スタックのオープンエコシステム。",
+        "ko": "GNM Head를 시작으로 하는 파라메트릭 인체 모델 및 인식 스택의 오픈 생태계.",
+        "pt": "Um ecossistema aberto de modelos humanos paramétricos e stacks de percepção, começando pelo GNM Head.",
+        "ru": "Открытая экосистема параметрических моделей человека и стеков восприятия, начиная с GNM Head.",
+        "zh": "由参数化人体模型与感知技术栈组成的开放生态，从 GNM Head 起步。"
       },
-      "language": "Shell",
-      "language_color": "#89e051",
-      "stars": 352337,
-      "forks": 29882,
-      "today_stars": 1243,
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 2552,
+      "forks": 263,
+      "today_stars": 329,
       "built_by": [
         {
-          "username": "mattpocock",
-          "profile_url": "https://github.com/mattpocock",
-          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+          "username": "gaspardzoss",
+          "profile_url": "https://github.com/gaspardzoss",
+          "avatar": "https://avatars.githubusercontent.com/u/1136795?s=40&v=4"
         },
         {
-          "username": "claude",
-          "profile_url": "https://github.com/claude",
-          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+          "username": "bednarikjan",
+          "profile_url": "https://github.com/bednarikjan",
+          "avatar": "https://avatars.githubusercontent.com/u/5279482?s=40&v=4"
         },
         {
-          "username": "gabimoncha",
-          "profile_url": "https://github.com/gabimoncha",
-          "avatar": "https://avatars.githubusercontent.com/u/39256258?s=40&v=4"
+          "username": "mircom-g",
+          "profile_url": "https://github.com/mircom-g",
+          "avatar": "https://avatars.githubusercontent.com/u/296568301?s=40&v=4"
+        },
+        {
+          "username": "alexanderwaldin",
+          "profile_url": "https://github.com/alexanderwaldin",
+          "avatar": "https://avatars.githubusercontent.com/u/3314985?s=40&v=4"
+        },
+        {
+          "username": "winbergs",
+          "profile_url": "https://github.com/winbergs",
+          "avatar": "https://avatars.githubusercontent.com/u/26604270?s=40&v=4"
         }
       ]
     },
@@ -62,9 +72,9 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 4356,
-      "forks": 292,
-      "today_stars": 677,
+      "stars": 4847,
+      "forks": 314,
+      "today_stars": 1319,
       "built_by": [
         {
           "username": "claude",
@@ -90,6 +100,556 @@
     },
     {
       "rank": 3,
+      "owner": "sickn33",
+      "repo": "agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+      "descriptions": {
+        "de": "Über 3.823 wiederverwendbare AI-Agent-Skills für Claude Code, Codex, Cursor und Gemini CLI. AAS Core ergänzt lokale Katalogsuche, agentengesteuerte Auswahl und Planvorschau. CLI, MCP und Plugins.",
+        "en": "3,823+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins.",
+        "es": "Más de 3.823 skills reutilizables para agentes de IA en Claude Code, Codex, Cursor y Gemini CLI. AAS Core añade descubrimiento de catálogos locales, selección gestionada por el agente y vista previa de planes. CLI, MCP y plugins.",
+        "fr": "Plus de 3 823 skills réutilisables pour agents IA compatibles avec Claude Code, Codex, Cursor et Gemini CLI. AAS Core ajoute la découverte de catalogues locaux, la sélection pilotée par l'agent et l'aperçu de plan. CLI, MCP et plugins.",
+        "ja": "Claude Code、Codex、Cursor、Gemini CLI 向けの 3,823 以上の再利用可能な AI エージェントスキル集。AAS Core によりローカルカタログ検索、エージェント主導の選択、プランプレビューに対応。CLI、MCP、プラグイン対応。",
+        "ko": "Claude Code, Codex, Cursor, Gemini CLI를 위한 3,823개 이상의 재사용 가능한 AI 에이전트 스킬. AAS Core는 로컬 카탈로그 탐색, 에이전트 주도 선택 및 플랜 미리보기를 제공합니다. CLI, MCP 및 플러그인 지원.",
+        "pt": "Mais de 3.823 skills reutilizáveis para agentes de IA no Claude Code, Codex, Cursor e Gemini CLI. O AAS Core adiciona descoberta de catálogos locais, seleção gerenciada pelo agente e pré-visualização de planos. CLI, MCP e plugins.",
+        "ru": "Более 3 823 переиспользуемых навыков для AI-агентов в Claude Code, Codex, Cursor и Gemini CLI. AAS Core добавляет обнаружение локального каталога, выбор под управлением агента и предпросмотр плана. CLI, MCP и плагины.",
+        "zh": "面向 Claude Code、Codex、Cursor 和 Gemini CLI 的 3,823+ 可复用 AI Agent 技能库。AAS Core 提供本地目录发现、Agent 自主选择与计划预览，支持 CLI、MCP 和插件。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 51931,
+      "forks": 7582,
+      "today_stars": 83,
+      "built_by": [
+        {
+          "username": "sickn33",
+          "profile_url": "https://github.com/sickn33",
+          "avatar": "https://avatars.githubusercontent.com/u/184072420?s=40&v=4"
+        },
+        {
+          "username": "sck000",
+          "profile_url": "https://github.com/sck000",
+          "avatar": "https://avatars.githubusercontent.com/u/188885273?s=40&v=4"
+        },
+        {
+          "username": "WHOISABHISHEKADHIKARI",
+          "profile_url": "https://github.com/WHOISABHISHEKADHIKARI",
+          "avatar": "https://avatars.githubusercontent.com/u/84014263?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "HiveForensics-AI",
+      "repo": "knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "descriptions": {
+        "de": "Das offene Framework, mit dem AI-Agents Wissen untereinander teilen. Verpacke Wissen in ein portables, verifizierbares Knowledge Image, fixiere es per Digest, binde es lokal über MCP ein und weise nach, was genutzt wurde. Local-first, deterministisch, ohne Vektordatenbank.",
+        "en": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+        "es": "El framework abierto que los agentes de IA utilizan para compartir conocimiento entre sí. Empaqueta el conocimiento en una Knowledge Image portátil y verificable, fíjala por digest, móntala localmente vía MCP y demuestra qué se utilizó. Local-first, determinista y sin necesidad de base de datos vectorial.",
+        "fr": "Le framework ouvert utilisé par les agents IA pour partager leurs connaissances. Empaquetez les connaissances dans une Knowledge Image portable et vérifiable, figez-la par digest, montez-la localement via MCP et prouvez ce qui a été utilisé. Local-first, déterministe, sans base de données vectorielle.",
+        "ja": "AI エージェント同士が知識を共有するためのオープンフレームワーク。知識をポータブルで検証可能な Knowledge Image にパッケージ化し、ダイジェストで固定、MCP 経由でローカルにマウントして利用履歴を証明可能。ローカルファースト、決定論的、ベクトル DB 不要。",
+        "ko": "AI 에이전트 간 지식 공유를 위한 오픈 프레임워크. 지식을 이식 가능하고 검증 가능한 Knowledge Image로 패키징하고, 다이제스트로 고정하며, MCP로 로컬에 마운트해 사용 내역을 증명할 수 있습니다. 로컬 우선, 결정론적, 벡터 DB 불필요.",
+        "pt": "O framework aberto usado por agentes de IA para compartilhar conhecimento entre si. Empacote conhecimento em uma Knowledge Image portável e verificável, fixe-a por digest, monte-a localmente via MCP e comprove o que foi usado. Local-first, determinístico e sem necessidade de banco de dados vetorial.",
+        "ru": "Открытый фреймворк для обмена знаниями между AI-агентами. Упаковывайте знания в переносимый и проверяемый Knowledge Image, фиксируйте по дайджесту, монтируйте локально через MCP и подтверждайте, что именно было использовано. Local-first, детерминированный, без векторной БД.",
+        "zh": "供 AI Agent 相互共享知识的开放框架。将知识打包为可移植、可验证的 Knowledge Image，通过摘要固定版本、经由 MCP 本地挂载，并可证明所引用的内容。本地优先、确定性执行，无需向量数据库。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 344,
+      "forks": 259,
+      "today_stars": 12,
+      "built_by": [
+        {
+          "username": "The3seus",
+          "profile_url": "https://github.com/The3seus",
+          "avatar": "https://avatars.githubusercontent.com/u/48400442?s=40&v=4"
+        },
+        {
+          "username": "HiveForensicsAI",
+          "profile_url": "https://github.com/HiveForensicsAI",
+          "avatar": "https://avatars.githubusercontent.com/u/55617089?s=40&v=4"
+        },
+        {
+          "username": "newgodev",
+          "profile_url": "https://github.com/newgodev",
+          "avatar": "https://avatars.githubusercontent.com/u/229359664?s=40&v=4"
+        },
+        {
+          "username": "mahdikarray",
+          "profile_url": "https://github.com/mahdikarray",
+          "avatar": "https://avatars.githubusercontent.com/u/80113774?s=40&v=4"
+        },
+        {
+          "username": "Bxsi-ai",
+          "profile_url": "https://github.com/Bxsi-ai",
+          "avatar": "https://avatars.githubusercontent.com/u/363481377?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "mattpocock",
+      "repo": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptions": {
+        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+        "en": "Skills for Real Engineers. Straight from my .agents directory.",
+        "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
+        "fr": "Des skills pour de vrais ingénieurs. Directement tirées de mon répertoire .agents.",
+        "ja": "実務エンジニア向けの Skills。自身の .agents ディレクトリからそのまま公開。",
+        "ko": "현업 엔지니어를 위한 Skills. 제 .agents 디렉터리에서 그대로 가져왔습니다.",
+        "pt": "Skills para engenheiros de verdade. Diretamente do meu diretório .agents.",
+        "ru": "Навыки (Skills) для практикующих инженеров. Прямо из моей директории .agents.",
+        "zh": "面向实战工程师的 Skills，直接出自我的 .agents 目录。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 352743,
+      "forks": 29918,
+      "today_stars": 1170,
+      "built_by": [
+        {
+          "username": "mattpocock",
+          "profile_url": "https://github.com/mattpocock",
+          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "gabimoncha",
+          "profile_url": "https://github.com/gabimoncha",
+          "avatar": "https://avatars.githubusercontent.com/u/39256258?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "commaai",
+      "repo": "openpilot",
+      "url": "https://github.com/commaai/openpilot",
+      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+      "descriptions": {
+        "de": "openpilot ist ein Betriebssystem für Robotik. Derzeit verbessert es das Fahrerassistenzsystem in über 300 unterstützten Fahrzeugen.",
+        "en": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
+        "es": "openpilot es un sistema operativo para robótica. Actualmente, mejora el sistema de asistencia al conductor en más de 300 vehículos compatibles.",
+        "fr": "openpilot est un système d'exploitation pour la robotique. Il améliore actuellement le système d'aide à la conduite sur plus de 300 véhicules pris en charge.",
+        "ja": "openpilot はロボティクス向けオペレーティングシステムです。現在、300 車種以上の対応車両で運転支援システムをアップグレードします。",
+        "ko": "openpilot은 로보틱스를 위한 운영체제입니다. 현재 300종 이상의 지원 차량에서 운전자 보조 시스템을 업그레이드합니다.",
+        "pt": "openpilot é um sistema operacional para robótica. Atualmente, ele aprimora o sistema de assistência ao motorista em mais de 300 carros compatíveis.",
+        "ru": "openpilot — операционная система для робототехники. В настоящее время она расширяет возможности систем помощи водителю на более чем 300 поддерживаемых автомобилях.",
+        "zh": "openpilot 是一套面向机器人领域的操作系统，目前可为 300 多款支持的车型升级驾驶辅助系统。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 66057,
+      "forks": 11630,
+      "today_stars": 383,
+      "built_by": [
+        {
+          "username": "adeebshihadeh",
+          "profile_url": "https://github.com/adeebshihadeh",
+          "avatar": "https://avatars.githubusercontent.com/u/8762862?s=40&v=4"
+        },
+        {
+          "username": "sshane",
+          "profile_url": "https://github.com/sshane",
+          "avatar": "https://avatars.githubusercontent.com/u/25857203?s=40&v=4"
+        },
+        {
+          "username": "deanlee",
+          "profile_url": "https://github.com/deanlee",
+          "avatar": "https://avatars.githubusercontent.com/u/27770?s=40&v=4"
+        },
+        {
+          "username": "pd0wm",
+          "profile_url": "https://github.com/pd0wm",
+          "avatar": "https://avatars.githubusercontent.com/u/1314752?s=40&v=4"
+        },
+        {
+          "username": "haraschax",
+          "profile_url": "https://github.com/haraschax",
+          "avatar": "https://avatars.githubusercontent.com/u/6804392?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "fastrepl",
+      "repo": "anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "descriptions": {
+        "de": "Open-Source, Local-First-AI-Notizbuch für private Meetings. Bot-frei, lokales SQLite, BYOK & native Rust/GPUI-Alternative zu Granola.",
+        "en": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+        "es": "Bloc de notas con IA de código abierto y local-first para reuniones privadas. Sin bots, SQLite local, BYOK y alternativa nativa en Rust/GPUI a Granola.",
+        "fr": "Bloc-notes IA open source et local-first pour les réunions privées. Sans bot, SQLite local, BYOK et alternative native Rust/GPUI à Granola.",
+        "ja": "プライベートな会議向けのオープンソース・ローカルファースト AI ノートパッド。ボット不要、ローカル SQLite、BYOK、Rust/GPUI ネイティブによる Granola の代替。",
+        "ko": "비공개 회의를 위한 오픈소스 로컬 우선 AI 노트패드. 봇 없이 로컬 SQLite, BYOK, 네이티브 Rust/GPUI 기반 Granola 대안.",
+        "pt": "Bloco de notas com IA de código aberto e local-first para reuniões privadas. Sem bots, SQLite local, BYOK e alternativa nativa em Rust/GPUI ao Granola.",
+        "ru": "Открытый local-first AI-блокнот для приватных встреч. Без ботов, локальный SQLite, BYOK и нативная альтернатива Granola на Rust/GPUI.",
+        "zh": "面向私密会议的开源、本地优先 AI 记事本。无需机器人，本地 SQLite，BYOK，基于原生 Rust/GPUI 的 Granola 替代方案。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 10903,
+      "forks": 894,
+      "today_stars": 598,
+      "built_by": [
+        {
+          "username": "yujonglee",
+          "profile_url": "https://github.com/yujonglee",
+          "avatar": "https://avatars.githubusercontent.com/u/61503739?s=40&v=4"
+        },
+        {
+          "username": "ComputelessComputer",
+          "profile_url": "https://github.com/ComputelessComputer",
+          "avatar": "https://avatars.githubusercontent.com/u/63365510?s=40&v=4"
+        },
+        {
+          "username": "duckduckhero",
+          "profile_url": "https://github.com/duckduckhero",
+          "avatar": "https://avatars.githubusercontent.com/u/16167972?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "NVIDIA",
+      "repo": "physicsnemo",
+      "url": "https://github.com/NVIDIA/physicsnemo",
+      "description": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
+      "descriptions": {
+        "de": "PhysicsNeMo ist ein Open-Source-Framework für Forschung, Implementierung, Training und Deployment modernster Physics-AI-Modelle",
+        "en": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
+        "es": "PhysicsNeMo es un framework de código abierto para investigar, implementar, entrenar y desplegar modelos Physics-AI de última generación",
+        "fr": "PhysicsNeMo est un framework open source pour la recherche, l'implémentation, l'entraînement et le déploiement de modèles Physics-AI de pointe",
+        "ja": "PhysicsNeMo は、最先端の Physics-AI モデルの研究、実装、トレーニング、デプロイのためのオープンソースフレームワークです",
+        "ko": "PhysicsNeMo는 최신 Physics-AI 모델의 연구, 구현, 학습 및 배포를 위한 오픈소스 프레임워크입니다",
+        "pt": "PhysicsNeMo é um framework de código aberto para pesquisar, implementar, treinar e implantar modelos Physics-AI de última geração",
+        "ru": "PhysicsNeMo — это открытый фреймворк для исследований, реализации, обучения и развёртывания передовых моделей Physics-AI",
+        "zh": "PhysicsNeMo 是一个开源框架，用于研究、实现、训练和部署最先进的 Physics-AI 模型"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 4002,
+      "forks": 904,
+      "today_stars": 305,
+      "built_by": [
+        {
+          "username": "peterdsharpe",
+          "profile_url": "https://github.com/peterdsharpe",
+          "avatar": "https://avatars.githubusercontent.com/u/6295985?s=40&v=4"
+        },
+        {
+          "username": "ktangsali",
+          "profile_url": "https://github.com/ktangsali",
+          "avatar": "https://avatars.githubusercontent.com/u/71059996?s=40&v=4"
+        },
+        {
+          "username": "coreyjadams",
+          "profile_url": "https://github.com/coreyjadams",
+          "avatar": "https://avatars.githubusercontent.com/u/6619961?s=40&v=4"
+        },
+        {
+          "username": "mnabian",
+          "profile_url": "https://github.com/mnabian",
+          "avatar": "https://avatars.githubusercontent.com/u/20804484?s=40&v=4"
+        },
+        {
+          "username": "CharlelieLrt",
+          "profile_url": "https://github.com/CharlelieLrt",
+          "avatar": "https://avatars.githubusercontent.com/u/84199758?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "antirez",
+      "repo": "ds4",
+      "url": "https://github.com/antirez/ds4",
+      "description": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+      "descriptions": {
+        "de": "Lokale Inferenz-Engine für DeepSeek 4 Flash und PRO unter Metal, CUDA und ROCm",
+        "en": "DeepSeek 4 Flash and PRO local inference engine for Metal, CUDA and ROCm",
+        "es": "Motor de inferencia local de DeepSeek 4 Flash y PRO para Metal, CUDA y ROCm",
+        "fr": "Moteur d'inférence local DeepSeek 4 Flash et PRO pour Metal, CUDA et ROCm",
+        "ja": "Metal、CUDA、ROCm 向けの DeepSeek 4 Flash および PRO ローカル推論エンジン",
+        "ko": "Metal, CUDA 및 ROCm용 DeepSeek 4 Flash 및 PRO 로컬 추론 엔진",
+        "pt": "Motor de inferência local do DeepSeek 4 Flash e PRO para Metal, CUDA e ROCm",
+        "ru": "Локальный движок инференса DeepSeek 4 Flash и PRO для Metal, CUDA и ROCm",
+        "zh": "面向 Metal、CUDA 和 ROCm 的 DeepSeek 4 Flash 与 PRO 本地推理引擎"
+      },
+      "language": "C",
+      "language_color": "#555555",
+      "stars": 24790,
+      "forks": 2445,
+      "today_stars": 75,
+      "built_by": [
+        {
+          "username": "antirez",
+          "profile_url": "https://github.com/antirez",
+          "avatar": "https://avatars.githubusercontent.com/u/65632?s=40&v=4"
+        },
+        {
+          "username": "kernelpool",
+          "profile_url": "https://github.com/kernelpool",
+          "avatar": "https://avatars.githubusercontent.com/u/260404?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "kyuz0",
+          "profile_url": "https://github.com/kyuz0",
+          "avatar": "https://avatars.githubusercontent.com/u/6874658?s=40&v=4"
+        },
+        {
+          "username": "ivanfioravanti",
+          "profile_url": "https://github.com/ivanfioravanti",
+          "avatar": "https://avatars.githubusercontent.com/u/1069210?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "0x4m4",
+      "repo": "hexstrike-ai",
+      "url": "https://github.com/0x4m4/hexstrike-ai",
+      "description": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+      "descriptions": {
+        "de": "HexStrike AI MCP Agents ist ein fortschrittlicher MCP-Server, mit dem AI-Agents (Claude, GPT, Copilot usw.) autonom über 150 Cybersecurity-Tools für automatisiertes Pentesting, Schwachstellenanalyse, Bug-Bounty-Automatisierung und Sicherheitsforschung ausführen. Verbindet LLMs nahtlos mit praxisnahen Offensive-Security-Fähigkeiten.",
+        "en": "HexStrike AI MCP Agents is an advanced MCP server that lets AI agents (Claude, GPT, Copilot, etc.) autonomously run 150+ cybersecurity tools for automated pentesting, vulnerability discovery, bug bounty automation, and security research. Seamlessly bridge LLMs with real-world offensive security capabilities.",
+        "es": "HexStrike AI MCP Agents es un servidor MCP avanzado que permite a los agentes de IA (Claude, GPT, Copilot, etc.) ejecutar de forma autónoma más de 150 herramientas de ciberseguridad para pentesting automatizado, descubrimiento de vulnerabilidades, automatización de bug bounty e investigación de seguridad. Conecta sin fricción los LLM con capacidades reales de seguridad ofensiva.",
+        "fr": "HexStrike AI MCP Agents est un serveur MCP avancé qui permet aux agents IA (Claude, GPT, Copilot, etc.) d'exécuter de manière autonome plus de 150 outils de cybersécurité pour les tests d'intrusion automatisés, la découverte de vulnérabilités, l'automatisation de bug bounty et la recherche en sécurité. Relie de façon fluide les LLM à de véritables capacités de sécurité offensive.",
+        "ja": "HexStrike AI MCP Agents は、AI エージェント（Claude、GPT、Copilot など）が 150 以上のサイバーセキュリティツールを自律的に実行し、自動ペネトレーションテスト、脆弱性発見、バグバウンティ自動化、セキュリティ研究を行える高度な MCP サーバーです。LLM と実践的な攻撃的セキュリティ機能をシームレスにつなぎます。",
+        "ko": "HexStrike AI MCP Agents는 AI 에이전트(Claude, GPT, Copilot 등)가 150개 이상의 사이버 보안 도구를 자율적으로 실행해 자동화된 모의 침투, 취약점 탐색, 버그 바운티 자동화 및 보안 연구를 수행하도록 돕는 고급 MCP 서버입니다. LLM과 실전 공격 보안 역량을 매끄럽게 연결합니다.",
+        "pt": "HexStrike AI MCP Agents é um servidor MCP avançado que permite que agentes de IA (Claude, GPT, Copilot, etc.) executem de forma autônoma mais de 150 ferramentas de cibersegurança para pentesting automatizado, descoberta de vulnerabilidades, automação de bug bounty e pesquisa de segurança. Conecta perfeitamente LLMs a capacidades reais de segurança ofensiva.",
+        "ru": "HexStrike AI MCP Agents — продвинутый MCP-сервер, позволяющий AI-агентам (Claude, GPT, Copilot и др.) автономно запускать более 150 инструментов кибербезопасности для автоматизированного пентеста, поиска уязвимостей, автоматизации bug bounty и исследований безопасности. Бесшовно связывает LLM с практическими возможностями наступательной безопасности.",
+        "zh": "HexStrike AI MCP Agents 是一款高级 MCP 服务器，可让 AI Agent（Claude、GPT、Copilot 等）自主调用 150+ 网络安全工具，实现自动化渗透测试、漏洞挖掘、漏洞赏金自动化与安全研究，无缝衔接 LLM 与实战攻防安全能力。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 15529,
+      "forks": 3247,
+      "today_stars": 654,
+      "built_by": [
+        {
+          "username": "0x4m4",
+          "profile_url": "https://github.com/0x4m4",
+          "avatar": "https://avatars.githubusercontent.com/u/127080303?s=40&v=4"
+        },
+        {
+          "username": "aoxley",
+          "profile_url": "https://github.com/aoxley",
+          "avatar": "https://avatars.githubusercontent.com/u/24130283?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "seemoo-lab",
+      "repo": "openhaystack",
+      "url": "https://github.com/seemoo-lab/openhaystack",
+      "description": "Build your own 'AirTags' 🏷 today! Framework for tracking personal Bluetooth devices via Apple's massive Find My network.",
+      "descriptions": {
+        "de": "Baue noch heute deine eigenen „AirTags“ 🏷! Framework zur Ortung persönlicher Bluetooth-Geräte über Apples riesiges „Wo ist?“-Netzwerk.",
+        "en": "Build your own 'AirTags' 🏷 today! Framework for tracking personal Bluetooth devices via Apple's massive Find My network.",
+        "es": "¡Crea tus propios «AirTags» 🏷 hoy mismo! Framework para rastrear dispositivos Bluetooth personales a través de la enorme red Buscar (Find My) de Apple.",
+        "fr": "Créez vos propres « AirTags » 🏷 dès aujourd'hui ! Framework de suivi d'appareils Bluetooth personnels via le vaste réseau Localiser (Find My) d'Apple.",
+        "ja": "自分だけの「AirTag」🏷を今すぐ作ろう！Apple の大規模な「探す（Find My）」ネットワーク経由で個人用 Bluetooth デバイスを追跡するフレームワーク。",
+        "ko": "나만의 'AirTags' 🏷를 지금 바로 만들어 보세요! Apple의 거대한 나의 찾기(Find My) 네트워크를 통해 개인 Bluetooth 기기를 추적하는 프레임워크입니다.",
+        "pt": "Crie seus próprios 'AirTags' 🏷 hoje mesmo! Framework para rastrear dispositivos Bluetooth pessoais por meio da vasta rede Buscar (Find My) da Apple.",
+        "ru": "Создайте собственные «AirTags» 🏷 уже сегодня! Фреймворк для отслеживания личных Bluetooth-устройств через масштабную сеть Apple «Локатор» (Find My).",
+        "zh": "今天就打造你自己的「AirTags」🏷！借助 Apple 庞大的「查找（Find My）」网络追踪个人蓝牙设备的框架。"
+      },
+      "language": "Swift",
+      "language_color": "#F05138",
+      "stars": 14804,
+      "forks": 747,
+      "today_stars": 245,
+      "built_by": [
+        {
+          "username": "schmittner",
+          "profile_url": "https://github.com/schmittner",
+          "avatar": "https://avatars.githubusercontent.com/u/5541715?s=40&v=4"
+        },
+        {
+          "username": "Sn0wfreezeDev",
+          "profile_url": "https://github.com/Sn0wfreezeDev",
+          "avatar": "https://avatars.githubusercontent.com/u/3126229?s=40&v=4"
+        },
+        {
+          "username": "sebinbash",
+          "profile_url": "https://github.com/sebinbash",
+          "avatar": "https://avatars.githubusercontent.com/u/82781994?s=40&v=4"
+        },
+        {
+          "username": "MaxGranzow",
+          "profile_url": "https://github.com/MaxGranzow",
+          "avatar": "https://avatars.githubusercontent.com/u/26263044?s=40&v=4"
+        },
+        {
+          "username": "tomasharkema",
+          "profile_url": "https://github.com/tomasharkema",
+          "avatar": "https://avatars.githubusercontent.com/u/4534203?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "immich-app",
+      "repo": "immich",
+      "url": "https://github.com/immich-app/immich",
+      "description": "High performance self-hosted photo and video management solution.",
+      "descriptions": {
+        "de": "Leistungsstarke selbstgehostete Lösung für die Foto- und Videoverwaltung.",
+        "en": "High performance self-hosted photo and video management solution.",
+        "es": "Solución autoalojada de alto rendimiento para la gestión de fotos y vídeos.",
+        "fr": "Solution auto-hébergée haute performance de gestion de photos et de vidéos.",
+        "ja": "高性能なセルフホスト型写真・動画管理ソリューション。",
+        "ko": "고성능 셀프 호스팅 사진 및 동영상 관리 솔루션.",
+        "pt": "Solução auto-hospedada de alto desempenho para gerenciamento de fotos e vídeos.",
+        "ru": "Высокопроизводительное self-hosted решение для управления фотографиями и видео.",
+        "zh": "高性能自托管照片与视频管理方案。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 122068,
+      "forks": 7945,
+      "today_stars": 197,
+      "built_by": [
+        {
+          "username": "alextran1502",
+          "profile_url": "https://github.com/alextran1502",
+          "avatar": "https://avatars.githubusercontent.com/u/27055614?s=40&v=4"
+        },
+        {
+          "username": "jrasm91",
+          "profile_url": "https://github.com/jrasm91",
+          "avatar": "https://avatars.githubusercontent.com/u/4334196?s=40&v=4"
+        },
+        {
+          "username": "danieldietzler",
+          "profile_url": "https://github.com/danieldietzler",
+          "avatar": "https://avatars.githubusercontent.com/u/36593685?s=40&v=4"
+        },
+        {
+          "username": "mertalev",
+          "profile_url": "https://github.com/mertalev",
+          "avatar": "https://avatars.githubusercontent.com/u/101130780?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "google-gemini",
+      "repo": "gemini-skills",
+      "url": "https://github.com/google-gemini/gemini-skills",
+      "description": "Skills for the Gemini API, SDK and model/agent interactions",
+      "descriptions": {
+        "de": "Skills für die Gemini API, das SDK sowie Modell- und Agent-Interaktionen",
+        "en": "Skills for the Gemini API, SDK and model/agent interactions",
+        "es": "Skills para la API de Gemini, el SDK y las interacciones con modelos y agentes",
+        "fr": "Skills pour l'API Gemini, le SDK et les interactions avec les modèles et agents",
+        "ja": "Gemini API、SDK、およびモデル／エージェント連携のための Skills",
+        "ko": "Gemini API, SDK 및 모델/에이전트 상호작용을 위한 Skills",
+        "pt": "Skills para a API Gemini, o SDK e interações com modelos e agentes",
+        "ru": "Skills для Gemini API, SDK и взаимодействия с моделями и агентами",
+        "zh": "面向 Gemini API、SDK 以及模型与 Agent 交互的 Skills"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 6899,
+      "forks": 704,
+      "today_stars": 464,
+      "built_by": [
+        {
+          "username": "philschmid",
+          "profile_url": "https://github.com/philschmid",
+          "avatar": "https://avatars.githubusercontent.com/u/32632186?s=40&v=4"
+        },
+        {
+          "username": "markmcd",
+          "profile_url": "https://github.com/markmcd",
+          "avatar": "https://avatars.githubusercontent.com/u/109308?s=40&v=4"
+        },
+        {
+          "username": "Giom-V",
+          "profile_url": "https://github.com/Giom-V",
+          "avatar": "https://avatars.githubusercontent.com/u/3638972?s=40&v=4"
+        },
+        {
+          "username": "thorwebdev",
+          "profile_url": "https://github.com/thorwebdev",
+          "avatar": "https://avatars.githubusercontent.com/u/5748289?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "HKUDS",
+      "repo": "Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "descriptions": {
+        "de": "„Vibe-Trading: Dein persönlicher Trading-Agent“",
+        "en": "\"Vibe-Trading: Your Personal Trading Agent\"",
+        "es": "«Vibe-Trading: Tu agente personal de trading»",
+        "fr": "« Vibe-Trading : votre agent de trading personnel »",
+        "ja": "「Vibe-Trading：あなた専用のトレーディングエージェント」",
+        "ko": "\"Vibe-Trading: 당신의 개인 트레이딩 에이전트\"",
+        "pt": "\"Vibe-Trading: Seu agente pessoal de trading\"",
+        "ru": "«Vibe-Trading: ваш персональный трейдинг-агент»",
+        "zh": "“Vibe-Trading：你的个人交易 Agent”"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 40452,
+      "forks": 6560,
+      "today_stars": 62,
+      "built_by": [
+        {
+          "username": "warren618",
+          "profile_url": "https://github.com/warren618",
+          "avatar": "https://avatars.githubusercontent.com/u/127300695?s=40&v=4"
+        },
+        {
+          "username": "shadowinlife",
+          "profile_url": "https://github.com/shadowinlife",
+          "avatar": "https://avatars.githubusercontent.com/u/2840631?s=40&v=4"
+        },
+        {
+          "username": "he-yufeng",
+          "profile_url": "https://github.com/he-yufeng",
+          "avatar": "https://avatars.githubusercontent.com/u/40085740?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
       "owner": "openai",
       "repo": "plugins",
       "url": "https://github.com/openai/plugins",
@@ -139,7 +699,7 @@
       ]
     },
     {
-      "rank": 4,
+      "rank": 16,
       "owner": "php",
       "repo": "php-src",
       "url": "https://github.com/php/php-src",
@@ -189,102 +749,7 @@
       ]
     },
     {
-      "rank": 5,
-      "owner": "google-gemini",
-      "repo": "gemini-skills",
-      "url": "https://github.com/google-gemini/gemini-skills",
-      "description": "Skills for the Gemini API, SDK and model/agent interactions",
-      "descriptions": {
-        "de": "Skills für die Gemini API, das SDK sowie Modell- und Agent-Interaktionen",
-        "en": "Skills for the Gemini API, SDK and model/agent interactions",
-        "es": "Skills para la API de Gemini, el SDK y las interacciones con modelos y agentes",
-        "fr": "Skills pour l'API Gemini, le SDK et les interactions avec les modèles et agents",
-        "ja": "Gemini API、SDK、およびモデル／エージェント連携のための Skills",
-        "ko": "Gemini API, SDK 및 모델/에이전트 상호작용을 위한 Skills",
-        "pt": "Skills para a API Gemini, o SDK e interações com modelos e agentes",
-        "ru": "Skills для Gemini API, SDK и взаимодействия с моделями и агентами",
-        "zh": "面向 Gemini API、SDK 以及模型与 Agent 交互的 Skills"
-      },
-      "language": "Python",
-      "language_color": "#3572A5",
-      "stars": 6704,
-      "forks": 685,
-      "today_stars": 718,
-      "built_by": [
-        {
-          "username": "philschmid",
-          "profile_url": "https://github.com/philschmid",
-          "avatar": "https://avatars.githubusercontent.com/u/32632186?s=40&v=4"
-        },
-        {
-          "username": "markmcd",
-          "profile_url": "https://github.com/markmcd",
-          "avatar": "https://avatars.githubusercontent.com/u/109308?s=40&v=4"
-        },
-        {
-          "username": "Giom-V",
-          "profile_url": "https://github.com/Giom-V",
-          "avatar": "https://avatars.githubusercontent.com/u/3638972?s=40&v=4"
-        },
-        {
-          "username": "thorwebdev",
-          "profile_url": "https://github.com/thorwebdev",
-          "avatar": "https://avatars.githubusercontent.com/u/5748289?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "owner": "commaai",
-      "repo": "openpilot",
-      "url": "https://github.com/commaai/openpilot",
-      "description": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
-      "descriptions": {
-        "de": "openpilot ist ein Betriebssystem für Robotik. Derzeit verbessert es das Fahrerassistenzsystem in über 300 unterstützten Fahrzeugen.",
-        "en": "openpilot is an operating system for robotics. Currently, it upgrades the driver assistance system on 300+ supported cars.",
-        "es": "openpilot es un sistema operativo para robótica. Actualmente, mejora el sistema de asistencia al conductor en más de 300 vehículos compatibles.",
-        "fr": "openpilot est un système d'exploitation pour la robotique. Il améliore actuellement le système d'aide à la conduite sur plus de 300 véhicules pris en charge.",
-        "ja": "openpilot はロボティクス向けオペレーティングシステムです。現在、300 車種以上の対応車両で運転支援システムをアップグレードします。",
-        "ko": "openpilot은 로보틱스를 위한 운영체제입니다. 현재 300종 이상의 지원 차량에서 운전자 보조 시스템을 업그레이드합니다.",
-        "pt": "openpilot é um sistema operacional para robótica. Atualmente, ele aprimora o sistema de assistência ao motorista em mais de 300 carros compatíveis.",
-        "ru": "openpilot — операционная система для робототехники. В настоящее время она расширяет возможности систем помощи водителю на более чем 300 поддерживаемых автомобилях.",
-        "zh": "openpilot 是一套面向机器人领域的操作系统，目前可为 300 多款支持的车型升级驾驶辅助系统。"
-      },
-      "language": "Python",
-      "language_color": "#3572A5",
-      "stars": 65934,
-      "forks": 11627,
-      "today_stars": 719,
-      "built_by": [
-        {
-          "username": "adeebshihadeh",
-          "profile_url": "https://github.com/adeebshihadeh",
-          "avatar": "https://avatars.githubusercontent.com/u/8762862?s=40&v=4"
-        },
-        {
-          "username": "sshane",
-          "profile_url": "https://github.com/sshane",
-          "avatar": "https://avatars.githubusercontent.com/u/25857203?s=40&v=4"
-        },
-        {
-          "username": "deanlee",
-          "profile_url": "https://github.com/deanlee",
-          "avatar": "https://avatars.githubusercontent.com/u/27770?s=40&v=4"
-        },
-        {
-          "username": "pd0wm",
-          "profile_url": "https://github.com/pd0wm",
-          "avatar": "https://avatars.githubusercontent.com/u/1314752?s=40&v=4"
-        },
-        {
-          "username": "haraschax",
-          "profile_url": "https://github.com/haraschax",
-          "avatar": "https://avatars.githubusercontent.com/u/6804392?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 7,
+      "rank": 17,
       "owner": "shanraisshan",
       "repo": "claude-code-best-practice",
       "url": "https://github.com/shanraisshan/claude-code-best-practice",
@@ -329,7 +794,7 @@
       ]
     },
     {
-      "rank": 8,
+      "rank": 18,
       "owner": "obra",
       "repo": "superpowers",
       "url": "https://github.com/obra/superpowers",
@@ -379,7 +844,7 @@
       ]
     },
     {
-      "rank": 9,
+      "rank": 19,
       "owner": "unitycatalog",
       "repo": "unitycatalog",
       "url": "https://github.com/unitycatalog/unitycatalog",
@@ -429,52 +894,7 @@
       ]
     },
     {
-      "rank": 10,
-      "owner": "fastrepl",
-      "repo": "anarlog",
-      "url": "https://github.com/fastrepl/anarlog",
-      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
-      "descriptions": {
-        "de": "Open-Source, Local-First-AI-Notizbuch für private Meetings. Bot-frei, lokales SQLite, BYOK & native Rust/GPUI-Alternative zu Granola.",
-        "en": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
-        "es": "Bloc de notas con IA de código abierto y local-first para reuniones privadas. Sin bots, SQLite local, BYOK y alternativa nativa en Rust/GPUI a Granola.",
-        "fr": "Bloc-notes IA open source et local-first pour les réunions privées. Sans bot, SQLite local, BYOK et alternative native Rust/GPUI à Granola.",
-        "ja": "プライベートな会議向けのオープンソース・ローカルファースト AI ノートパッド。ボット不要、ローカル SQLite、BYOK、Rust/GPUI ネイティブによる Granola の代替。",
-        "ko": "비공개 회의를 위한 오픈소스 로컬 우선 AI 노트패드. 봇 없이 로컬 SQLite, BYOK, 네이티브 Rust/GPUI 기반 Granola 대안.",
-        "pt": "Bloco de notas com IA de código aberto e local-first para reuniões privadas. Sem bots, SQLite local, BYOK e alternativa nativa em Rust/GPUI ao Granola.",
-        "ru": "Открытый local-first AI-блокнот для приватных встреч. Без ботов, локальный SQLite, BYOK и нативная альтернатива Granola на Rust/GPUI.",
-        "zh": "面向私密会议的开源、本地优先 AI 记事本。无需机器人，本地 SQLite，BYOK，基于原生 Rust/GPUI 的 Granola 替代方案。"
-      },
-      "language": "Rust",
-      "language_color": "#dea584",
-      "stars": 10712,
-      "forks": 890,
-      "today_stars": 24,
-      "built_by": [
-        {
-          "username": "yujonglee",
-          "profile_url": "https://github.com/yujonglee",
-          "avatar": "https://avatars.githubusercontent.com/u/61503739?s=40&v=4"
-        },
-        {
-          "username": "ComputelessComputer",
-          "profile_url": "https://github.com/ComputelessComputer",
-          "avatar": "https://avatars.githubusercontent.com/u/63365510?s=40&v=4"
-        },
-        {
-          "username": "duckduckhero",
-          "profile_url": "https://github.com/duckduckhero",
-          "avatar": "https://avatars.githubusercontent.com/u/16167972?s=40&v=4"
-        },
-        {
-          "username": "cursoragent",
-          "profile_url": "https://github.com/cursoragent",
-          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 11,
+      "rank": 20,
       "owner": "aquasecurity",
       "repo": "trivy",
       "url": "https://github.com/aquasecurity/trivy",
@@ -519,7 +939,7 @@
       ]
     },
     {
-      "rank": 12,
+      "rank": 21,
       "owner": "vllm-project",
       "repo": "vllm-ascend",
       "url": "https://github.com/vllm-project/vllm-ascend",
@@ -565,56 +985,6 @@
           "username": "MrZ20",
           "profile_url": "https://github.com/MrZ20",
           "avatar": "https://avatars.githubusercontent.com/u/121143079?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 13,
-      "owner": "NVIDIA",
-      "repo": "physicsnemo",
-      "url": "https://github.com/NVIDIA/physicsnemo",
-      "description": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
-      "descriptions": {
-        "de": "PhysicsNeMo ist ein Open-Source-Framework für Forschung, Implementierung, Training und Deployment modernster Physics-AI-Modelle",
-        "en": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
-        "es": "PhysicsNeMo es un framework de código abierto para investigar, implementar, entrenar y desplegar modelos Physics-AI de última generación",
-        "fr": "PhysicsNeMo est un framework open source pour la recherche, l'implémentation, l'entraînement et le déploiement de modèles Physics-AI de pointe",
-        "ja": "PhysicsNeMo は、最先端の Physics-AI モデルの研究、実装、トレーニング、デプロイのためのオープンソースフレームワークです",
-        "ko": "PhysicsNeMo는 최신 Physics-AI 모델의 연구, 구현, 학습 및 배포를 위한 오픈소스 프레임워크입니다",
-        "pt": "PhysicsNeMo é um framework de código aberto para pesquisar, implementar, treinar e implantar modelos Physics-AI de última geração",
-        "ru": "PhysicsNeMo — это открытый фреймворк для исследований, реализации, обучения и развёртывания передовых моделей Physics-AI",
-        "zh": "PhysicsNeMo 是一个开源框架，用于研究、实现、训练和部署最先进的 Physics-AI 模型"
-      },
-      "language": "Python",
-      "language_color": "#3572A5",
-      "stars": 3892,
-      "forks": 896,
-      "today_stars": 38,
-      "built_by": [
-        {
-          "username": "peterdsharpe",
-          "profile_url": "https://github.com/peterdsharpe",
-          "avatar": "https://avatars.githubusercontent.com/u/6295985?s=40&v=4"
-        },
-        {
-          "username": "ktangsali",
-          "profile_url": "https://github.com/ktangsali",
-          "avatar": "https://avatars.githubusercontent.com/u/71059996?s=40&v=4"
-        },
-        {
-          "username": "coreyjadams",
-          "profile_url": "https://github.com/coreyjadams",
-          "avatar": "https://avatars.githubusercontent.com/u/6619961?s=40&v=4"
-        },
-        {
-          "username": "mnabian",
-          "profile_url": "https://github.com/mnabian",
-          "avatar": "https://avatars.githubusercontent.com/u/20804484?s=40&v=4"
-        },
-        {
-          "username": "CharlelieLrt",
-          "profile_url": "https://github.com/CharlelieLrt",
-          "avatar": "https://avatars.githubusercontent.com/u/84199758?s=40&v=4"
         }
       ]
     }
