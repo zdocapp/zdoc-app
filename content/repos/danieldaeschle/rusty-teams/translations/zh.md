@@ -277,10 +277,17 @@ sudo apt install clang mold sccache pkg-config libclang-dev libglib2.0-dev libfo
 
 ### 维护者
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/maintainers-dark.svg">
-  <img src="site/assets/img/maintainers-light.svg" width="400" alt="维护者：Daniel Däschle（创建者、维护者）与 Joe Mild（维护者）">
-</picture>
+<a href="https://github.com/danieldaeschle">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/maintainers-danieldaeschle-dark.svg">
+    <img src="site/assets/img/maintainers-danieldaeschle-light.svg" width="200" alt="Daniel Däschle，创建者兼维护者">
+  </picture>
+</a><a href="https://github.com/d0dg3r">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/assets/img/maintainers-d0dg3r-dark.svg">
+    <img src="site/assets/img/maintainers-d0dg3r-light.svg" width="200" alt="Joe Mild，维护者">
+  </picture>
+</a>
 
 ### 所有贡献者
 
