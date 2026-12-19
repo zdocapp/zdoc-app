@@ -17,7 +17,7 @@
 
 <h1 align="center">Decepticon — 자율 레드팀 에이전트</h1>
 
-> **설치할 수 있는 구성:** [최신 최종 OSS 릴리스](https://github.com/BitterSecurity/Decepticon/releases/latest)는 터미널 CLI와 Docker Compose 스택을 제공합니다. Rust 런타임은 선택적으로 사용할 수 있는 소스 미리보기입니다. 새로운 네이티브 데스크톱 앱과 곧 공개될 셀프 호스팅 웹 워크스페이스는 현재 OSS 설치 프로그램에 포함되어 있지 않습니다.
+> **설치할 수 있는 구성:** [최신 최종 OSS 릴리스](https://github.com/BitterSecurity/Decepticon/releases/latest)는 터미널 CLI와 Docker Compose 스택을 제공합니다. Rust 런타임은 선택적으로 사용할 수 있는 소스 미리보기입니다. 데스크톱 앱은 아직 출시되지 않았으며, 모바일 앱은 존재하지 않습니다. 둘 다 현재 OSS 설치 프로그램에 포함되어 있지 않습니다.
 
 <p align="center"><i>"또 AI 해커야? 뻔하지 — nmap 돌리고 보고서 하나 써주는 거겠지."</i></p>
 
@@ -94,15 +94,21 @@
 
 ---
 
-## 곧 공개: 셀프 호스팅 웹 워크스페이스
+## 로드맵
 
-데스크톱 앱 개발이 생각보다 오래 걸리고 있습니다. 그동안 예전에 유료로 제공하던 웹 앱을 무료 셀프 호스팅 Docker 이미지로 공개하기로 했습니다.
+제품 우선순위를 순서대로 정리했습니다. 뒤의 항목이 앞의 항목보다 먼저 출시되지는 않습니다. 상태는 공개 소스의 현재 상태를 나타내며, 출시일을 의미하지 않습니다.
 
-웹 워크스페이스는 터미널, 브라우저, Ghidra, BloodHound를 한곳에 통합합니다. 브라우저에서 바로 에이전트가 이 도구들을 사용하는 모습을 실시간으로 지켜볼 수 있습니다.
+1. **Decepticon을 Rust로 포팅.** 진행 중입니다. 설치 가능한 릴리스는 여전히 Python CLI와 Compose 스택입니다. Rust 런타임은 선택적으로 사용할 수 있는 소스 미리보기입니다.
+2. **에이전트 런타임을 Quantum Agent로 마이그레이션.** Rust 포팅과 동일한 전환 작업이며, 별도의 재작성이 아닙니다. [v3.0.0 패리티 게이트](https://github.com/BitterSecurity/Decepticon/issues/1254)로 추적됩니다. 기본 Compose는 여전히 Python LangGraph를 사용합니다.
+3. **데스크톱 앱 출시.** `clients/desktop`의 Tauri 워크 셸은 Rust `work_server`에 연결됩니다. 설치 프로그램에는 포함되어 있지 않습니다. 현재 OSS 런타임은 아직 해당 셸에서 인테이크 턴에 응답하거나 실행을 승인하지 못합니다.
+4. **모바일 앱 출시.** 공개 트리에서는 시작되지 않았습니다. `clients/mobile` 디렉터리도, 모바일 저장소도 없습니다.
+5. **Decepticon과 AutoBot 통합.** 비인간, AI 네이티브 보안 시스템입니다. 메커니즘은 일회성 보고서가 아니라 지속적인 공격과 방어의 상호작용입니다. [AutoBot](https://github.com/BitterSecurity/AutoBot)은 별도의 프리릴리스 프로젝트입니다. Rust Quantum 서버는 아직 `autobot`을 등록하지 않습니다([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 
-**[대화형 미리보기 체험하기](https://decepticon.red/#workspace-preview)**
+아래의 대화형 미리보기는 사이트 미리보기입니다. OSS 설치 프로그램이 아니며, 데스크톱 앱보다 먼저 출시되는 릴리스도 아닙니다.
 
-### 웹 데모
+**[사이트 미리보기 열기](https://decepticon.red/#workspace-preview)**
+
+### 사이트 미리보기
 
 <div align="center">
   <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
@@ -227,7 +233,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 
 **강화된 샌드박스 격리.** 모든 명령어는 관리 평면(`decepticon-net`)과 분리된 전용 운영 네트워크(`sandbox-net`) 위의 Kali Linux 샌드박스에서 실행됩니다. LangGraph가 Docker 소켓을 통해 샌드박스를 구동합니다. → **[아키텍처](docs/architecture.md)**
 
-**공격이 방어에 기여합니다.** 계획 중인 [Offensive Vaccine](docs/offensive-vaccine.md) 루프는 공격 → 방어 → 검증 주기를 통해 발견 사항을 방어력 개선으로 연결합니다.
+**공격이 방어에 기여합니다.** 계획 중인 [Offensive Vaccine](docs/offensive-vaccine.md) 루프는 공격 → 방어 → 검증 주기를 통해 발견 사항을 방어력 개선으로 연결합니다. 이 루프를 완성하는 Decepticon과 AutoBot 시스템은 Rust 포팅, Quantum Agent 런타임, 데스크톱 앱, 모바일 앱에 이어 우선순위 5입니다.
 
 ---
 

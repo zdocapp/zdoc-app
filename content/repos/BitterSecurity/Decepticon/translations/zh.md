@@ -17,7 +17,7 @@
 
 <h1 align="center">Decepticon — 自主红队 Agent</h1>
 
-> **可安装内容：** [最新最终开源版本](https://github.com/BitterSecurity/Decepticon/releases/latest)提供终端 CLI 及其 Docker Compose 技术栈。Rust 运行时为可选的源码预览版。全新的原生桌面端应用以及即将推出的自托管 Web 工作台暂不包含在当前开源安装包中。
+> **可安装内容：** [最新最终开源版本](https://github.com/BitterSecurity/Decepticon/releases/latest)提供终端 CLI 及其 Docker Compose 技术栈。Rust 运行时为可选的源码预览版。桌面端应用尚未发布，也没有移动端应用。两者均不包含在当前开源安装包中。
 
 <p align="center"><i>“又一个 AI 黑客工具？让我们猜猜——它就是跑一遍 nmap 然后写份报告吧。”</i></p>
 
@@ -94,15 +94,21 @@
 
 ---
 
-## 即将推出：自托管 Web 工作区
+## 路线图
 
-桌面端应用的开发耗时比我预想的要长。在此期间，我决定将我们原本收费的 Web 应用以免费、自托管 Docker 镜像的形式公开发布。
+按优先级排列的产品规划。后一项不会先于前一项发布。状态反映的是公开源码的现状，而非发布日期。
 
-该 Web 工作区将终端、浏览器、Ghidra 和 BloodHound 集成在同一界面中。你可以直接在浏览器里实时观看 Agent 使用这些工具。
+1. **将 Decepticon 移植到 Rust。** 进行中。可安装的版本仍是 Python CLI 与 Compose 技术栈。Rust 运行时为可选的源码预览版。
+2. **将 Agent 运行时迁移到 Quantum Agent。** 与 Rust 移植是同一次切换，而非第二次重写。跟踪项为 [v3.0.0 对等性门槛](https://github.com/BitterSecurity/Decepticon/issues/1254)。默认 Compose 仍使用 Python LangGraph。
+3. **发布桌面端应用。** `clients/desktop` 中的 Tauri 工作外壳连接到 Rust 的 `work_server`。它不在安装包中。当前开源运行时尚未能响应接入轮次，也无法从该外壳授权一次运行。
+4. **发布移动端应用。** 公开代码树中尚未开始。没有 `clients/mobile` 目录，也没有移动端仓库。
+5. **整合 Decepticon 与 AutoBot。** 一个非人类、AI 原生的安全系统。其机制是持续的攻防交互，而非一次性报告。[AutoBot](https://github.com/BitterSecurity/AutoBot) 是一个独立的预发布项目。Rust Quantum 服务器尚未注册 `autobot`（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
 
-**[体验交互式预览](https://decepticon.red/#workspace-preview)**
+下方的交互式预览是站点预览。它不是开源安装包，也不是先于桌面端应用发布的版本。
 
-### WEB 演示
+**[打开站点预览](https://decepticon.red/#workspace-preview)**
+
+### 站点预览
 
 <div align="center">
   <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
@@ -226,7 +232,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 
 **加固的沙箱隔离。** 所有命令均在位于专用作战网络（`sandbox-net`）的 Kali Linux 沙箱中运行，与管理平面（`decepticon-net`）隔离。LangGraph 通过 Docker socket 驱动沙箱。→ **[系统架构](docs/architecture.md)**
 
-**以攻促防。** 规划中的[攻击性疫苗（Offensive Vaccine）](docs/offensive-vaccine.md)闭环将通过“攻击 → 防御 → 验证”的循环，把攻防发现转化为防御能力的提升。
+**以攻促防。** 规划中的[攻击性疫苗（Offensive Vaccine）](docs/offensive-vaccine.md)闭环将通过“攻击 → 防御 → 验证”的循环，把攻防发现转化为防御能力的提升。闭合该闭环的 Decepticon 与 AutoBot 系统是优先级 5，排在 Rust 移植、Quantum Agent 运行时、桌面端应用和移动端应用之后。
 
 ---
 

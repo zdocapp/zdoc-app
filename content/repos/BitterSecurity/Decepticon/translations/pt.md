@@ -17,7 +17,7 @@
 
 <h1 align="center">Decepticon — Agente autônomo de Red Team</h1>
 
-> **O que você pode instalar:** A [última versão final OSS](https://github.com/BitterSecurity/Decepticon/releases/latest) fornece a CLI de terminal e sua pilha Docker Compose. O runtime em Rust é uma prévia opcional a partir do código-fonte. O novo aplicativo desktop nativo e o futuro workspace web auto-hospedado não fazem parte do instalador OSS atual.
+> **O que você pode instalar:** A [última versão final OSS](https://github.com/BitterSecurity/Decepticon/releases/latest) fornece a CLI de terminal e sua pilha Docker Compose. O runtime em Rust é uma prévia opcional a partir do código-fonte. O aplicativo desktop não foi lançado e não há aplicativo mobile. Nenhum dos dois faz parte do instalador OSS atual.
 
 <p align="center"><i>"Mais um hacker de IA? Deixa a gente adivinhar — ele roda nmap e escreve um relatório."</i></p>
 
@@ -94,15 +94,21 @@
 
 ---
 
-## Em breve: Workspace web auto-hospedado
+## Roadmap
 
-O aplicativo desktop está demorando mais do que eu pensava. Enquanto isso, resolvi liberar o aplicativo web pelo qual cobrávamos antes como uma imagem Docker gratuita e auto-hospedada.
+Prioridade de produto, em ordem. Um item posterior não é lançado antes de um anterior. O status é o estado público do código-fonte, não uma data de lançamento.
 
-O workspace web reúne o terminal, o navegador, o Ghidra e o BloodHound em um só lugar. Você pode acompanhar os agentes usando tudo ao vivo, diretamente pelo seu navegador.
+1. **Portar o Decepticon para Rust.** Em andamento. A versão instalável ainda é a CLI Python e a pilha Compose. O runtime em Rust é uma prévia opcional a partir do código-fonte.
+2. **Migrar o runtime de agentes para o Quantum Agent.** A mesma transição da portabilidade para Rust, não uma segunda reescrita. Acompanhado como o [portão de paridade v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). O Compose padrão ainda usa Python LangGraph.
+3. **Lançar o aplicativo desktop.** O shell de trabalho Tauri em `clients/desktop` se conecta ao `work_server` em Rust. Ele não está no instalador. O runtime OSS atual ainda não responde a turnos de intake nem autoriza uma execução a partir desse shell.
+4. **Lançar o aplicativo mobile.** Não iniciado na árvore pública. Não há diretório `clients/mobile` nem repositório mobile.
+5. **Integrar Decepticon e AutoBot.** Um sistema de segurança não humano e nativo de IA. O mecanismo é a interação ofensiva e defensiva contínua, não um relatório único. [AutoBot](https://github.com/BitterSecurity/AutoBot) é um projeto separado em pré-lançamento. O servidor Rust Quantum ainda não registra `autobot` ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 
-**[Experimente a prévia interativa](https://decepticon.red/#workspace-preview)**
+A prévia interativa abaixo é uma prévia do site. Não é o instalador OSS e não é um lançamento anterior ao aplicativo desktop.
 
-### DEMO WEB
+**[Abrir a prévia do site](https://decepticon.red/#workspace-preview)**
+
+### Prévia do site
 
 <div align="center">
   <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
@@ -227,7 +233,7 @@ Todo engajamento Red começa com um alvo e um RoE aprovados pelo operador. O mod
 
 **Isolamento reforçado em sandbox.** Todos os comandos rodam dentro de um sandbox Kali Linux em uma rede operacional dedicada (`sandbox-net`), separada do plano de gerenciamento (`decepticon-net`). O LangGraph controla o sandbox pelo socket do Docker. → **[Arquitetura](docs/architecture.md)**
 
-**A ofensiva serve à defesa.** O loop planejado [Offensive Vaccine](docs/offensive-vaccine.md) transformará descobertas em melhorias defensivas por meio de um ciclo de ataque → defesa → verificação.
+**A ofensiva serve à defesa.** O loop planejado [Offensive Vaccine](docs/offensive-vaccine.md) transforma descobertas em melhorias defensivas por meio de um ciclo de ataque → defesa → verificação. O sistema Decepticon e AutoBot que fecha esse loop é a prioridade 5, depois da portabilidade para Rust, do runtime Quantum Agent, do aplicativo desktop e do aplicativo mobile.
 
 ---
 

@@ -17,7 +17,7 @@
 
 <h1 align="center">Decepticon — Agent autonome de Red Team</h1>
 
-> **Ce que vous pouvez installer :** La [dernière version OSS finale](https://github.com/BitterSecurity/Decepticon/releases/latest) fournit la CLI terminal et sa pile Docker Compose. L'environnement d'exécution Rust est un aperçu optionnel depuis les sources. La nouvelle application de bureau native et le prochain espace de travail web auto-hébergé ne font pas partie de l'installeur OSS actuel.
+> **Ce que vous pouvez installer :** La [dernière version OSS finale](https://github.com/BitterSecurity/Decepticon/releases/latest) fournit la CLI terminal et sa pile Docker Compose. L'environnement d'exécution Rust est un aperçu optionnel depuis les sources. L'application de bureau n'est pas publiée, et il n'existe pas d'application mobile. Ni l'une ni l'autre ne fait partie de l'installeur OSS actuel.
 
 <p align="center"><i>« Encore un hacker IA ? Laissez-nous deviner — il lance nmap et rédige un rapport. »</i></p>
 
@@ -94,15 +94,21 @@
 
 ---
 
-## Bientôt disponible : Espace de travail web auto-hébergé
+## Feuille de route
 
-L'application de bureau prend plus de temps que prévu. En attendant, j'ai décidé de publier l'application web qui était auparavant payante sous forme d'image Docker gratuite et auto-hébergée.
+Priorité produit, dans l'ordre. Un élément ultérieur n'est pas livré avant un élément antérieur. Le statut correspond à l'état public des sources, et non à une date de publication.
 
-L'espace de travail web réunit le terminal, le navigateur, Ghidra et BloodHound au même endroit. Vous pouvez observer les agents les utiliser en direct, directement depuis votre navigateur.
+1. **Porter Decepticon vers Rust.** En cours. La version installable reste la CLI Python et la pile Compose. L'environnement d'exécution Rust est un aperçu optionnel depuis les sources.
+2. **Migrer l'environnement d'exécution des agents vers Quantum Agent.** Le même basculement que le portage Rust, et non une seconde réécriture. Suivi via le [jalon de parité v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). Le Compose par défaut utilise toujours Python LangGraph.
+3. **Publier l'application de bureau.** Le shell de travail Tauri dans `clients/desktop` se connecte au `work_server` Rust. Il ne fait pas partie de l'installeur. L'environnement d'exécution OSS actuel ne répond pas encore aux tours d'accueil ni n'autorise une exécution depuis ce shell.
+4. **Publier l'application mobile.** Non commencée dans l'arborescence publique. Il n'existe ni répertoire `clients/mobile` ni dépôt mobile.
+5. **Intégrer Decepticon et AutoBot.** Un système de sécurité non humain et natif IA. Le mécanisme repose sur une interaction offensive et défensive continue, et non sur un rapport ponctuel. [AutoBot](https://github.com/BitterSecurity/AutoBot) est un projet distinct en prépublication. Le serveur Quantum Rust n'enregistre pas encore `autobot` ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 
-**[Essayer l'aperçu interactif](https://decepticon.red/#workspace-preview)**
+L'aperçu interactif ci-dessous est un aperçu du site. Ce n'est pas l'installeur OSS, et ce n'est pas une version publiée avant l'application de bureau.
 
-### DÉMO WEB
+**[Ouvrir l'aperçu du site](https://decepticon.red/#workspace-preview)**
+
+### Aperçu du site
 
 <div align="center">
   <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
@@ -227,7 +233,7 @@ Chaque engagement Red démarre avec une cible et des RoE approuvées par l'opér
 
 **Isolation sandbox durcie.** Toutes les commandes s'exécutent dans une sandbox Kali Linux sur un réseau opérationnel dédié (`sandbox-net`), séparé du plan de gestion (`decepticon-net`). LangGraph pilote la sandbox via le socket Docker. → **[Architecture](docs/architecture.md)**
 
-**L'offensive au service de la défense.** La boucle prévue [Offensive Vaccine](docs/offensive-vaccine.md) transformera les constats en améliorations défensives via un cycle attaque → défense → vérification.
+**L'offensive au service de la défense.** La boucle prévue [Offensive Vaccine](docs/offensive-vaccine.md) transforme les constats en améliorations défensives via un cycle attaque → défense → vérification. Le système Decepticon et AutoBot qui boucle ce cycle est la priorité 5, après le portage Rust, l'environnement d'exécution Quantum Agent, l'application de bureau et l'application mobile.
 
 ---
 
