@@ -275,7 +275,7 @@ O site está em [`site/`](site), HTML e CSS puros que `just site` gera a partir 
 
 ## Contribuir
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) diz como relatar um bug, propor uma mudança, abrir um pull request e o que é necessário para trabalhar no Passenger.
+Relatar um problema é o que mais ajuda. [`CONTRIBUTING.md`](CONTRIBUTING.md) explica como fazer isso, quais issues aceitam pull request (`help wanted`) e o que é necessário para trabalhar no Passenger.
 
 ## Licença
 

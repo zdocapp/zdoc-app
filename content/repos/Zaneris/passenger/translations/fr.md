@@ -275,7 +275,7 @@ Le site web se trouve dans [`site/`](site), en HTML et CSS simples générés pa
 
 ## Contribuer
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) explique comment signaler un bug, proposer une modification, ouvrir une pull request et ce qu'il faut pour travailler sur Passenger.
+Signaler un problème est ce qui aide le plus. [`CONTRIBUTING.md`](CONTRIBUTING.md) explique comment procéder, quelles issues accueillent volontiers une pull request (`help wanted`) et ce qu'il faut pour travailler sur Passenger.
 
 ## Licence
 

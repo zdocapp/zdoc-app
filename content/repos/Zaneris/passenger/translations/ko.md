@@ -275,7 +275,7 @@ just notices               # fail naming any package THIRD_PARTY_NOTICES.md does
 
 ## 기여하기
 
-버그 보고, 변경 제안, 풀 리퀘스트 작성 방법과 Passenger 작업에 필요한 사항은 [`CONTRIBUTING.md`](CONTRIBUTING.md)에서 확인할 수 있습니다.
+문제를 보고하는 것이 가장 큰 도움이 됩니다. 보고 방법, 풀 리퀘스트를 환영하는 이슈(`help wanted`), 그리고 Passenger 작업에 필요한 사항은 [`CONTRIBUTING.md`](CONTRIBUTING.md)에서 확인할 수 있습니다.
 
 ## 라이선스
 

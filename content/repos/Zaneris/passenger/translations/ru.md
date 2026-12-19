@@ -275,7 +275,7 @@ just notices               # fail naming any package THIRD_PARTY_NOTICES.md does
 
 ## Участие в разработке
 
-В [`CONTRIBUTING.md`](CONTRIBUTING.md) описано, как сообщить об ошибке, предложить изменение, открыть pull request и что нужно для работы над Passenger.
+Больше всего помогает сообщение о проблеме. В [`CONTRIBUTING.md`](CONTRIBUTING.md) описано, как это сделать, какие задачи открыты для pull request (`help wanted`) и что нужно для работы над Passenger.
 
 ## Лицензия
 

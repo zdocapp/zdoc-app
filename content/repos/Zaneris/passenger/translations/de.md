@@ -275,7 +275,7 @@ Die Website liegt in [`site/`](site) – reines HTML und CSS, das `just site` au
 
 ## Mitwirken
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) erklärt, wie du einen Fehler meldest, eine Änderung vorschlägst, einen Pull Request öffnest und was für die Arbeit an Passenger benötigt wird.
+Ein Problem zu melden hilft am meisten. [`CONTRIBUTING.md`](CONTRIBUTING.md) erklärt, wie das geht, bei welchen Issues ein Pull Request willkommen ist (`help wanted`) und was für die Arbeit an Passenger benötigt wird.
 
 ## Lizenz
 

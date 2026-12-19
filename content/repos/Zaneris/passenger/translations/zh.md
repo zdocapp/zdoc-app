@@ -275,7 +275,7 @@ just notices               # fail naming any package THIRD_PARTY_NOTICES.md does
 
 ## 参与贡献
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) 说明了如何报告 bug、提出更改和发起 pull request，以及参与 Passenger 开发所需的条件。
+报告问题是最有帮助的贡献方式。[`CONTRIBUTING.md`](CONTRIBUTING.md) 说明了如何报告、哪些 issue 欢迎提交 pull request（`help wanted`）以及参与 Passenger 开发所需的条件。
 
 ## 许可证
 

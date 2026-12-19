@@ -275,7 +275,7 @@ just notices               # fail naming any package THIRD_PARTY_NOTICES.md does
 
 ## コントリビュート
 
-バグ報告、変更提案、プルリクエストの作成方法、および開発に必要な環境については [`CONTRIBUTING.md`](CONTRIBUTING.md) を参照してください。
+問題の報告が最も役に立ちます。報告方法、プルリクエストを歓迎している Issue（`help wanted`）、および Passenger の開発に必要な環境については [`CONTRIBUTING.md`](CONTRIBUTING.md) を参照してください。
 
 ## ライセンス
 
