@@ -22,9 +22,7 @@ O sucesso retorna código de saída 0 com a identidade da sua conta. Comandos de
 `dexto --version` não exigem login. Requisições de conta e workspace exigem; execuções de modelo também exigem um
 modelo configurado ou créditos. Essa verificação não inicia nenhuma execução de modelo.
 
-Ordem de autenticação: cada comando usa primeiro `--api-key`, depois o login `dexto login` salvo no perfil,
-depois `DEXTO_API_KEY`, e então uma chave de API salva. Uma variável `DEXTO_API_KEY` no ambiente nunca
-sobrescreve um login; `dexto whoami` informa qual está em uso.
+Ordem de autenticação: cada comando usa primeiro `--api-key`, depois `DEXTO_API_KEY`, e então o login `dexto login` salvo no perfil ou uma chave de API salva, de modo que uma chave definida para uma execução (incluindo uma em um arquivo `.env`) prevalece sobre um login e é cobrada na própria organização. Desative `DEXTO_API_KEY` para usar o login; `dexto whoami` informa qual está em uso.
 
 Novos usuários que se cadastrarem com Google ou GitHub recebem um crédito único de uso de US$ 5 por e-mail verificado.
 

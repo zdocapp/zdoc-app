@@ -22,9 +22,10 @@ Le succès renvoie le code de sortie 0 avec l'identité de votre compte. Les com
 `dexto --version` ne nécessitent aucune connexion. Les requêtes de compte et d'espace de travail en nécessitent une ; les exécutions de modèles nécessitent également un
 modèle configuré ou des crédits. Cette vérification ne lance aucune exécution de modèle.
 
-Ordre d'authentification : chaque commande utilise d'abord `--api-key`, puis la connexion `dexto login` enregistrée dans le profil,
-ensuite `DEXTO_API_KEY`, puis une clé API enregistrée. Une variable `DEXTO_API_KEY` dans l'environnement ne
-remplace jamais une connexion ; `dexto whoami` indique celle qui est utilisée.
+Ordre d'authentification : chaque commande utilise d'abord `--api-key`, puis `DEXTO_API_KEY`, puis la connexion `dexto login` enregistrée dans le profil
+ou une clé API enregistrée, de sorte qu'une clé définie pour une exécution (y compris dans un fichier `.env`)
+prime sur une connexion et est facturée à sa propre organisation. Supprimez `DEXTO_API_KEY` pour utiliser la connexion ;
+`dexto whoami` indique celle qui est utilisée.
 
 Les nouveaux utilisateurs qui s'inscrivent avec Google ou GitHub reçoivent un crédit d'utilisation unique de 5 $ par adresse e-mail vérifiée.
 

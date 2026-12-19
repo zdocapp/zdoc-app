@@ -3,7 +3,7 @@
   "owner": "truffle-ai",
   "repo": "dexto",
   "default_branch": "main",
-  "stargazers_count": 662,
+  "stargazers_count": 661,
   "topics": [
     "ai",
     "ai-agent",
@@ -22,8 +22,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-    "committed_at": "2026-12-08T11:17:46Z"
+    "sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+    "committed_at": "2026-12-18T16:40:23Z"
   },
   "descriptions": {
     "en": "Agent harness and tookit for building AI agents and agentic applications. CLI and SDKs included",
@@ -38,36 +38,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     },
     "es": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     },
     "fr": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     },
     "ja": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     },
     "ko": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     },
     "pt": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     },
     "ru": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     },
     "zh": {
-      "source_sha": "9453e488c8e607f57fc5bc4281799e92493e0e00",
-      "translated_at": "2026-12-09T01:23:57Z"
+      "source_sha": "fa3932e5633bd6ead8936f79380c6713df1b5df8",
+      "translated_at": "2026-12-19T05:39:26Z"
     }
   }
 }

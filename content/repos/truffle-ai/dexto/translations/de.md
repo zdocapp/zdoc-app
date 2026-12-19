@@ -22,9 +22,10 @@ Bei Erfolg wird Exit-Code 0 mit Ihrer Kontoidentität zurückgegeben. Abgemeldet
 `dexto --version` erfordern keine Anmeldung. Konto- und Workspace-Anfragen schon; Modellläufe benötigen außerdem ein
 konfiguriertes Modell oder Guthaben. Diese Prüfung startet keinen Modelllauf.
 
-Authentifizierungsreihenfolge: Jeder Befehl verwendet zuerst `--api-key`, dann die im Profil gespeicherte `dexto login`-Anmeldung,
-danach `DEXTO_API_KEY` und schließlich einen gespeicherten API-Schlüssel. Eine Umgebungsvariable `DEXTO_API_KEY` überschreibt niemals
-eine bestehende Anmeldung; `dexto whoami` zeigt an, welche Methode verwendet wird.
+Authentifizierungsreihenfolge: Jeder Befehl verwendet zuerst `--api-key`, dann `DEXTO_API_KEY` und schließlich die im Profil gespeicherte
+`dexto login`-Anmeldung oder einen gespeicherten API-Schlüssel. Ein für einen Lauf gesetzter Schlüssel (einschließlich eines in einer `.env`-Datei)
+hat daher Vorrang vor einer Anmeldung und wird über seine eigene Organisation abgerechnet. Heben Sie `DEXTO_API_KEY` auf, um die Anmeldung zu
+verwenden; `dexto whoami` zeigt an, welche Methode verwendet wird.
 
 Neue Benutzer, die sich mit Google oder GitHub registrieren, erhalten einmalig 5 $ Nutzungsguthaben pro verifizierter E-Mail-Adresse.
 

@@ -17,7 +17,7 @@ dexto whoami --json
 
 成功时会携带你的账号身份并返回退出码 0。未登录状态下的账号命令会以退出码 3 和 `needs_sign_in` 退出；在无头机器上请运行 `dexto login --device` 后重试。安装与 `dexto --version` 无需登录。账号与工作区请求需要登录；模型运行还需要已配置的模型或额度。此检查不会启动任何模型运行。
 
-认证优先级：每个命令依次使用 `--api-key`、配置档案中保存的 `dexto login` 登录态、`DEXTO_API_KEY`，最后是已保存的 API 密钥。环境变量中的 `DEXTO_API_KEY` 绝不会覆盖已有的登录态；`dexto whoami` 会显示当前使用的认证方式。
+认证优先级：每个命令依次使用 `--api-key`、`DEXTO_API_KEY`，然后是配置档案中保存的 `dexto login` 登录态或 API 密钥，因此为某次运行设置的密钥（包括 `.env` 文件中的密钥）会优先于登录态，并计入其所属组织的账单。取消设置 `DEXTO_API_KEY` 即可使用登录态；`dexto whoami` 会显示当前使用的认证方式。
 
 使用 Google 或 GitHub 注册的新用户，每个已验证邮箱可获得一次性 $5 使用额度。
 
