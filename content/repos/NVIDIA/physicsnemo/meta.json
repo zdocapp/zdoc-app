@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "owner": "NVIDIA",
+  "repo": "physicsnemo",
+  "default_branch": "main",
+  "stargazers_count": 3897,
+  "topics": [
+    "cfd",
+    "deep-learning",
+    "machine-learning",
+    "nvidia-gpu",
+    "nvidia-warp",
+    "pde",
+    "physics",
+    "physics-ai",
+    "pytorch",
+    "scientific-machine-learning",
+    "sciml",
+    "structural-engineering",
+    "weather"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "8d54c23ffc4b11ba3230123b80c8f34939cff21e",
+    "committed_at": "2026-11-13T18:46:38Z"
+  },
+  "descriptions": {
+    "de": "PhysicsNeMo ist ein Open-Source-Framework für Forschung, Implementierung, Training und Deployment modernster Physics-AI-Modelle",
+    "en": "PhysicsNeMo is an open-source framework for researching, implementing, training, and deploying state-of-the-art Physics-AI models",
+    "es": "PhysicsNeMo es un framework de código abierto para investigar, implementar, entrenar y desplegar modelos Physics-AI de última generación",
+    "fr": "PhysicsNeMo est un framework open source pour la recherche, l'implémentation, l'entraînement et le déploiement de modèles Physics-AI de pointe",
+    "ja": "PhysicsNeMo は、最先端の Physics-AI モデルの研究、実装、トレーニング、デプロイのためのオープンソースフレームワークです",
+    "ko": "PhysicsNeMo는 최신 Physics-AI 모델의 연구, 구현, 학습 및 배포를 위한 오픈소스 프레임워크입니다",
+    "pt": "PhysicsNeMo é um framework de código aberto para pesquisar, implementar, treinar e implantar modelos Physics-AI de última geração",
+    "ru": "PhysicsNeMo — это открытый фреймворк для исследований, реализации, обучения и развёртывания передовых моделей Physics-AI",
+    "zh": "PhysicsNeMo 是一个开源框架，用于研究、实现、训练和部署最先进的 Physics-AI 模型"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "8d54c23ffc4b11ba3230123b80c8f34939cff21e",
+      "translated_at": "2026-12-19T07:59:51Z"
+    }
+  }
+}
