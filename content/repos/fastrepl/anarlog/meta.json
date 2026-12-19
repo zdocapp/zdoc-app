@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "owner": "fastrepl",
+  "repo": "anarlog",
+  "default_branch": "main",
+  "stargazers_count": 10718,
+  "topics": [
+    "ai-notetaker",
+    "byok",
+    "gpui",
+    "local-first",
+    "mcp",
+    "meeting-notes",
+    "notetaking",
+    "open-source",
+    "privacy",
+    "rust",
+    "sqlite",
+    "typescript",
+    "whisper"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1c7354cc9e3fda02dcfe03a5b8c5c1663e19db17",
+    "committed_at": "2026-12-19T03:45:43Z"
+  },
+  "descriptions": {
+    "de": "Open-Source, Local-First-AI-Notizbuch für private Meetings. Bot-frei, lokales SQLite, BYOK & native Rust/GPUI-Alternative zu Granola.",
+    "en": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+    "es": "Bloc de notas con IA de código abierto y local-first para reuniones privadas. Sin bots, SQLite local, BYOK y alternativa nativa en Rust/GPUI a Granola.",
+    "fr": "Bloc-notes IA open source et local-first pour les réunions privées. Sans bot, SQLite local, BYOK et alternative native Rust/GPUI à Granola.",
+    "ja": "プライベートな会議向けのオープンソース・ローカルファースト AI ノートパッド。ボット不要、ローカル SQLite、BYOK、Rust/GPUI ネイティブによる Granola の代替。",
+    "ko": "비공개 회의를 위한 오픈소스 로컬 우선 AI 노트패드. 봇 없이 로컬 SQLite, BYOK, 네이티브 Rust/GPUI 기반 Granola 대안.",
+    "pt": "Bloco de notas com IA de código aberto e local-first para reuniões privadas. Sem bots, SQLite local, BYOK e alternativa nativa em Rust/GPUI ao Granola.",
+    "ru": "Открытый local-first AI-блокнот для приватных встреч. Без ботов, локальный SQLite, BYOK и нативная альтернатива Granola на Rust/GPUI.",
+    "zh": "面向私密会议的开源、本地优先 AI 记事本。无需机器人，本地 SQLite，BYOK，基于原生 Rust/GPUI 的 Granola 替代方案。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "1c7354cc9e3fda02dcfe03a5b8c5c1663e19db17",
+      "translated_at": "2026-12-19T07:58:23Z"
+    }
+  }
+}
