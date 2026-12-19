@@ -198,6 +198,8 @@ shrike fix --help         # full reference
 
 - `--output markdown` ist der Standardwert und gibt menschenlesbare Berichte und Fehlermeldungen aus.
 - `--output json` gibt maschinenlesbare Berichte und Fehler-Envelopes aus.
+
+Headless-Scans (`shrike scan --no-ui`) speichern außerdem ein PR-Review in `.openshrike/review.md` und `.openshrike/review.json`. Die Markdown-Ausgabe enthält das Review; die JSON-Ausgabe auf stdout bleibt der ursprüngliche Scan-Bericht. Ein nativer Scan mit fehlgeschlagenen Prüfungen stellt eine zusätzliche Anfrage an das konfigurierte Modell unter Verwendung des gespeicherten Scan-Markdowns. Docker-Scans, Scans ohne Fehlschläge und eine fehlgeschlagene Synthese verwenden stattdessen eine lokale Zusammenfassung. `--last-scan` spielt gespeicherte Ausgaben erneut ab, ohne das Modell aufzurufen.
 - Exit-Code `0`: keine fehlgeschlagenen Prüfungen.
 - Exit-Code `1`: Befehls- oder Laufzeitfehler.
 - Exit-Code `2`: eine oder mehrere fehlgeschlagene Prüfungen.
@@ -233,6 +235,8 @@ npm test
 ```
 
 Der Launcher `./shrike` verwendet `tsx src/cli.ts`, sofern verfügbar, und fällt andernfalls auf `dist/cli.js` zurück.
+
+Gemeinsame Scan-, Fix- und Konfigurationslogik gehört in `src/lib`. Die CLI verbindet `src/commands` mit der Ink-Oberfläche in `src/ui`; Headless-Worker überspringen die UI. Die VS Code-Erweiterung in `src/vscode` verwendet die Bibliothek direkt, nicht die CLI. Führe `npx vitest run tests/architecture.test.ts` aus, um Importe und Zyklen zu prüfen.
 
 ### Bundle veröffentlichen
 

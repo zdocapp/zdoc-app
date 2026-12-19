@@ -250,6 +250,14 @@ shrike fix --help         # full reference
 
 - `--output markdown` is the default and emits human-readable reports and error messages.
 - `--output json` emits machine-readable reports and error envelopes.
+
+Headless scans (`shrike scan --no-ui`) also save a PR review in
+`.openshrike/review.md` and `.openshrike/review.json`. Markdown output includes
+the review; JSON stdout remains the original scan report. A native scan with
+failing checks makes an additional request to the configured model using the
+saved scan Markdown. Docker scans, scans without failures and failed synthesis
+use a local summary instead. `--last-scan` replays saved output without calling
+the model.
 - Exit code `0`: no failing checks.
 - Exit code `1`: command or runtime error.
 - Exit code `2`: one or more failing checks.
@@ -295,6 +303,11 @@ npm test
 
 The `./shrike` launcher uses `tsx src/cli.ts` when available and falls back to
 `dist/cli.js`.
+
+Keep shared scan, fix, and configuration logic in `src/lib`. The CLI wires
+`src/commands` to the Ink interface in `src/ui`; headless workers skip the UI.
+The VS Code extension in `src/vscode` uses the library directly, not the CLI.
+Run `npx vitest run tests/architecture.test.ts` to check imports and cycles.
 
 ### Publishing a bundle
 

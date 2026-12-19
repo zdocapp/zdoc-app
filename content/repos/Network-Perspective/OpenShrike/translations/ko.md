@@ -198,6 +198,8 @@ shrike fix --help         # full reference
 
 - `--output markdown`이 기본값이며 사람이 읽을 수 있는 보고서와 오류 메시지를 출력합니다.
 - `--output json`은 기계가 읽을 수 있는 보고서와 오류 엔벨로프를 출력합니다.
+
+헤드리스 스캔(`shrike scan --no-ui`)은 `.openshrike/review.md`와 `.openshrike/review.json`에 PR 리뷰도 저장합니다. Markdown 출력에는 리뷰가 포함되며, JSON stdout은 원래의 스캔 보고서로 유지됩니다. 검사가 실패한 네이티브 스캔은 저장된 스캔 Markdown을 사용하여 구성된 모델에 추가 요청을 보냅니다. Docker 스캔, 실패가 없는 스캔, 합성 실패의 경우에는 대신 로컬 요약을 사용합니다. `--last-scan`은 모델을 호출하지 않고 저장된 출력을 재생합니다.
 - 종료 코드 `0`: 실패한 검사 없음.
 - 종료 코드 `1`: 명령어 또는 런타임 오류.
 - 종료 코드 `2`: 하나 이상의 검사 실패.
@@ -233,6 +235,8 @@ npm test
 ```
 
 `./shrike` 런처는 가능한 경우 `tsx src/cli.ts`를 사용하고, 그렇지 않으면 `dist/cli.js`로 폴백합니다.
+
+공유 스캔, 수정 및 구성 로직은 `src/lib`에 두세요. CLI는 `src/commands`를 `src/ui`의 Ink 인터페이스에 연결하며, 헤드리스 워커는 UI를 건너뜁니다. `src/vscode`의 VS Code 확장 프로그램은 CLI가 아니라 라이브러리를 직접 사용합니다. `npx vitest run tests/architecture.test.ts`를 실행하여 임포트와 순환을 확인하세요.
 
 ### 번들 게시
 

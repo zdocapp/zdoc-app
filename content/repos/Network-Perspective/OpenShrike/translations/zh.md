@@ -198,6 +198,8 @@ shrike fix --help         # full reference
 
 - `--output markdown` 为默认值，输出人类可读的报告与错误信息。
 - `--output json` 输出机器可读的报告与错误信封。
+
+无头扫描（`shrike scan --no-ui`）还会将 PR 审查结果保存到 `.openshrike/review.md` 和 `.openshrike/review.json`。Markdown 输出中包含该审查结果；JSON 标准输出仍为原始扫描报告。当原生扫描存在未通过的检查项时，会使用已保存的扫描 Markdown 向所配置的模型发起一次额外请求。Docker 扫描、没有失败项的扫描以及合成失败的扫描则使用本地摘要。`--last-scan` 会重放已保存的输出，而不会调用模型。
 - 退出码 `0`：没有未通过的检查项。
 - 退出码 `1`：命令或运行时错误。
 - 退出码 `2`：存在一个或多个未通过的检查项。
@@ -233,6 +235,8 @@ npm test
 ```
 
 `./shrike` 启动器在可用时会使用 `tsx src/cli.ts`，否则回退到 `dist/cli.js`。
+
+将共享的扫描、修复和配置逻辑放在 `src/lib` 中。CLI 将 `src/commands` 连接到 `src/ui` 中的 Ink 界面；无头工作进程会跳过 UI。`src/vscode` 中的 VS Code 扩展直接使用该库，而非 CLI。运行 `npx vitest run tests/architecture.test.ts` 以检查导入关系和循环依赖。
 
 ### 发布安装包
 

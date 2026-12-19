@@ -198,6 +198,8 @@ shrike fix --help         # full reference
 
 - `--output markdown` es el valor predeterminado y emite informes y mensajes de error legibles por humanos.
 - `--output json` emite informes y sobres de error legibles por máquina.
+
+Los escaneos sin interfaz (`shrike scan --no-ui`) también guardan una revisión de PR en `.openshrike/review.md` y `.openshrike/review.json`. La salida Markdown incluye la revisión; la salida JSON por stdout sigue siendo el informe de escaneo original. Un escaneo nativo con comprobaciones fallidas realiza una solicitud adicional al modelo configurado usando el Markdown del escaneo guardado. Los escaneos con Docker, los escaneos sin fallos y la síntesis fallida usan en su lugar un resumen local. `--last-scan` reproduce la salida guardada sin llamar al modelo.
 - Código de salida `0`: sin comprobaciones fallidas.
 - Código de salida `1`: error de comando o de tiempo de ejecución.
 - Código de salida `2`: una o más comprobaciones fallidas.
@@ -233,6 +235,8 @@ npm test
 ```
 
 El lanzador `./shrike` usa `tsx src/cli.ts` cuando está disponible y recurre a `dist/cli.js` en caso contrario.
+
+Mantén la lógica compartida de escaneo, corrección y configuración en `src/lib`. La CLI conecta `src/commands` con la interfaz de Ink en `src/ui`; los workers sin interfaz omiten la UI. La extensión de VS Code en `src/vscode` usa la biblioteca directamente, no la CLI. Ejecuta `npx vitest run tests/architecture.test.ts` para comprobar las importaciones y los ciclos.
 
 ### Publicar un paquete
 

@@ -10,8 +10,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-    "committed_at": "2026-06-23T13:15:12Z"
+    "sha": "05d96c8565be235e1213943ccc59500e0457e455",
+    "committed_at": "2026-12-18T14:23:36Z"
   },
   "descriptions": {
     "de": "Selbst gehosteter, sicherheitsorientierter agentischer Code-Reviewer und Best-Practice-Auditor.",
@@ -26,32 +26,32 @@
   },
   "translations": {
     "de": {
-      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-      "translated_at": "2026-12-02T01:52:00Z"
+      "source_sha": "05d96c8565be235e1213943ccc59500e0457e455",
+      "translated_at": "2026-12-19T05:39:33Z"
     },
     "es": {
-      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-      "translated_at": "2026-12-02T01:52:00Z"
+      "source_sha": "05d96c8565be235e1213943ccc59500e0457e455",
+      "translated_at": "2026-12-19T05:39:33Z"
     },
     "fr": {
-      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-      "translated_at": "2026-12-02T01:52:00Z"
+      "source_sha": "05d96c8565be235e1213943ccc59500e0457e455",
+      "translated_at": "2026-12-19T05:39:33Z"
     },
     "ja": {
-      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-      "translated_at": "2026-12-02T01:52:00Z"
+      "source_sha": "05d96c8565be235e1213943ccc59500e0457e455",
+      "translated_at": "2026-12-19T05:39:33Z"
     },
     "ko": {
-      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-      "translated_at": "2026-12-02T01:52:00Z"
+      "source_sha": "05d96c8565be235e1213943ccc59500e0457e455",
+      "translated_at": "2026-12-19T05:39:33Z"
     },
     "pt": {
-      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-      "translated_at": "2026-12-02T01:52:00Z"
+      "source_sha": "05d96c8565be235e1213943ccc59500e0457e455",
+      "translated_at": "2026-12-19T05:39:33Z"
     },
     "zh": {
-      "source_sha": "5816fd4fb5aa8174dd065bf163ab49ad629ec178",
-      "translated_at": "2026-12-02T01:52:00Z"
+      "source_sha": "05d96c8565be235e1213943ccc59500e0457e455",
+      "translated_at": "2026-12-19T05:39:33Z"
     }
   }
 }

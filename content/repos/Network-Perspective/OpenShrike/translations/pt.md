@@ -198,6 +198,8 @@ shrike fix --help         # full reference
 
 - `--output markdown` é o padrão e emite relatórios e mensagens de erro legíveis por humanos.
 - `--output json` emite relatórios e envelopes de erro legíveis por máquina.
+
+Varreduras headless (`shrike scan --no-ui`) também salvam uma revisão de PR em `.openshrike/review.md` e `.openshrike/review.json`. A saída Markdown inclui a revisão; o stdout JSON permanece o relatório de varredura original. Uma varredura nativa com verificações que falharam faz uma solicitação adicional ao modelo configurado usando o Markdown da varredura salva. Varreduras Docker, varreduras sem falhas e síntese com falha usam um resumo local em vez disso. `--last-scan` reproduz a saída salva sem chamar o modelo.
 - Código de saída `0`: nenhuma verificação falhou.
 - Código de saída `1`: erro de comando ou de runtime.
 - Código de saída `2`: uma ou mais verificações falharam.
@@ -233,6 +235,8 @@ npm test
 ```
 
 O inicializador `./shrike` usa `tsx src/cli.ts` quando disponível e recorre a `dist/cli.js`.
+
+Mantenha a lógica compartilhada de varredura, correção e configuração em `src/lib`. A CLI conecta `src/commands` à interface Ink em `src/ui`; workers headless ignoram a UI. A extensão do VS Code em `src/vscode` usa a biblioteca diretamente, não a CLI. Execute `npx vitest run tests/architecture.test.ts` para verificar imports e ciclos.
 
 ### Publicar um pacote
 

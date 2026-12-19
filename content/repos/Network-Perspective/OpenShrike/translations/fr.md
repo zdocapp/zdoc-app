@@ -198,6 +198,8 @@ shrike fix --help         # full reference
 
 - `--output markdown` est la valeur par défaut et produit des rapports et messages d'erreur lisibles par l'humain.
 - `--output json` produit des rapports et enveloppes d'erreur lisibles par machine.
+
+Les analyses sans interface (`shrike scan --no-ui`) enregistrent également une revue de PR dans `.openshrike/review.md` et `.openshrike/review.json`. La sortie Markdown inclut la revue ; la sortie JSON sur stdout reste le rapport d'analyse d'origine. Une analyse native comportant des vérifications en échec effectue une requête supplémentaire au modèle configuré en utilisant le Markdown d'analyse enregistré. Les analyses Docker, les analyses sans échec et les synthèses échouées utilisent un résumé local à la place. `--last-scan` rejoue la sortie enregistrée sans appeler le modèle.
 - Code de retour `0` : aucune vérification en échec.
 - Code de retour `1` : erreur de commande ou d'exécution.
 - Code de retour `2` : une ou plusieurs vérifications en échec.
@@ -233,6 +235,8 @@ npm test
 ```
 
 Le lanceur `./shrike` utilise `tsx src/cli.ts` lorsqu'il est disponible et se rabat sur `dist/cli.js`.
+
+Conservez la logique partagée d'analyse, de correction et de configuration dans `src/lib`. La CLI relie `src/commands` à l'interface Ink dans `src/ui` ; les workers sans interface ignorent l'UI. L'extension VS Code dans `src/vscode` utilise directement la bibliothèque, et non la CLI. Exécutez `npx vitest run tests/architecture.test.ts` pour vérifier les imports et les cycles.
 
 ### Publier un bundle
 

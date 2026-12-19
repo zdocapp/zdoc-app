@@ -198,6 +198,8 @@ shrike fix --help         # full reference
 
 - `--output markdown` がデフォルトで、人間が読みやすいレポートとエラーメッセージを出力します。
 - `--output json` は機械可読なレポートとエラーエンベロープを出力します。
+
+ヘッドレススキャン（`shrike scan --no-ui`）は、PR レビューを `.openshrike/review.md` と `.openshrike/review.json` にも保存します。Markdown 出力にはレビューが含まれますが、JSON の標準出力は元のスキャンレポートのままです。チェックが失敗したネイティブスキャンでは、保存されたスキャンの Markdown を使用して設定済みモデルへ追加のリクエストを行います。Docker スキャン、失敗のないスキャン、および合成に失敗した場合は、代わりにローカルサマリーを使用します。`--last-scan` はモデルを呼び出さずに保存済みの出力を再生します。
 - 終了コード `0`: 失敗したチェックなし。
 - 終了コード `1`: コマンドまたはランタイムエラー。
 - 終了コード `2`: 1 つ以上のチェックが失敗。
@@ -233,6 +235,8 @@ npm test
 ```
 
 `./shrike` ランチャーは利用可能であれば `tsx src/cli.ts` を使用し、そうでなければ `dist/cli.js` にフォールバックします。
+
+共有のスキャン、修正、設定ロジックは `src/lib` に置いてください。CLI は `src/commands` を `src/ui` の Ink インターフェースに接続し、ヘッドレスワーカーは UI をスキップします。`src/vscode` の VS Code 拡張機能は CLI ではなくライブラリを直接使用します。インポートと循環を確認するには `npx vitest run tests/architecture.test.ts` を実行してください。
 
 ### バンドルの公開
 
