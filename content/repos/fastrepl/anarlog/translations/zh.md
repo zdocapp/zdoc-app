@@ -1,6 +1,6 @@
 <div align="center">
 
-<img width="110" src="apps/desktop-gpui/packaging/icons/stable/128x128@2x.png" alt="anarlog 图标" />
+<img width="110" src="apps/desktop/packaging/icons/stable/128x128@2x.png" alt="anarlog 图标" />
 
 <h1>anarlog</h1>
 
@@ -31,7 +31,7 @@
     <a href="https://deepwiki.com/fastrepl/anarlog"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki" /></a>
   </p>
 
-<img width="100%" src="assets/readme/anarlog-2.0-demo.gif" alt="Anarlog 2.0 演示（使用虚构数据）：首页显示即将开始的会议、实时会议转写、笔记摘要与逐字稿，随后展示本机运行 Whisper 转写与 Ollama 模型的 AI 设置。" />
+<img width="100%" src="assets/readme/anarlog-2.0-demo.gif" alt="Anarlog 演示：示例会议议程、实时逐字稿与摘要。团队将于周五发布 Beta 版。Mina 将在中午前发送邀请。" />
 
 </div>
 
@@ -174,7 +174,7 @@ anarlog --version
 
 | 路径                | 内容说明                                                                               |
 | ------------------- | -------------------------------------------------------------------------------------- |
-| `apps/desktop-gpui` | 基于 GPUI 构建的原生 Rust 桌面应用                                                     |
+| `apps/desktop`      | 基于 GPUI 构建的原生 Rust 桌面应用                                                     |
 | `apps/web`          | anarlog.so 官网、账号门户与分享笔记页面；非桌面记事本                                  |
 | `apps/api`          | 用于 AI、同步、分享与集成的可选托管服务                                                |
 | `apps/cli`          | 本地 CLI 与 MCP 服务器                                                                 |
@@ -191,7 +191,7 @@ anarlog --version
 
 本地优先的桌面应用与网站无需配置密钥即可启动。托管 AI、CloudSync、认证、计费以及外部集成需要对应的可选本地服务与配置。
 
-你需要 Node.js 22 或更高版本、pnpm 11.1.1、Rust（根工作区见 `rust-toolchain.toml`，桌面应用见 `apps/desktop-gpui/rust-toolchain.toml`）以及 [process-compose](https://f1bonacc1.github.io/process-compose/installation/) 1.122.0 或更高版本（macOS 上运行 `brew install process-compose`）。Apple Silicon Mac 还需要安装包含 Metal Toolchain 组件的 Xcode 以编译 MLX 着色器库（Xcode 26 及以上版本可运行 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -downloadComponent MetalToolchain`）；仅安装 Command Line Tools 并不足够。在 Debian 或 Ubuntu 上，仓库提供了自动安装所需工具链与系统包的脚本：
+你需要 Node.js 22 或更高版本、pnpm 11.1.1、Rust（根工作区见 `rust-toolchain.toml`，桌面应用见 `apps/desktop/rust-toolchain.toml`）以及 [process-compose](https://f1bonacc1.github.io/process-compose/installation/) 1.122.0 或更高版本（macOS 上运行 `brew install process-compose`）。Apple Silicon Mac 还需要安装包含 Metal Toolchain 组件的 Xcode 以编译 MLX 着色器库（Xcode 26 及以上版本可运行 `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer xcodebuild -downloadComponent MetalToolchain`）；仅安装 Command Line Tools 并不足够。在 Debian 或 Ubuntu 上，仓库提供了自动安装所需工具链与系统包的脚本：
 
 ```bash
 bash scripts/setup-linux.sh
