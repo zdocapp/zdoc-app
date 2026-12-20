@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <b>使用 Rust 从零重写的 Minecraft 26.4。</b><br>
+  <b>使用 Rust 从零重写的 Minecraft 26.4.1。</b><br>
   支持畅玩现有存档与服务器。
 </p>
 
@@ -57,7 +57,7 @@
 
 <h2 align="center">所需条件</h2>
 
-- **正版《Minecraft: Java Edition》：** Horizon 不附带任何 Minecraft 游戏文件，而是基于你已购买的游戏构建，请先安装 26.4 版本并至少启动一次。
+- **正版《Minecraft: Java Edition》：** Horizon 不附带任何 Minecraft 游戏文件，而是基于你已购买的游戏构建，请先安装 26.4.1 版本并至少启动一次。
 - **Windows、macOS 或 Linux：** Windows（x64 或 ARM64）、macOS 12 及以上版本，或 Linux（x86-64）。
 
 <h2 align="center">由 Horizon 团队打造</h2>
