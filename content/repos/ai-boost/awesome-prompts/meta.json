@@ -3,7 +3,7 @@
   "owner": "ai-boost",
   "repo": "awesome-prompts",
   "default_branch": "main",
-  "stargazers_count": 9485,
+  "stargazers_count": 9499,
   "topics": [
     "agents",
     "awesome",
@@ -20,52 +20,52 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-    "committed_at": "2026-12-18T08:33:56Z"
+    "sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+    "committed_at": "2026-12-19T08:36:48Z"
   },
   "descriptions": {
     "en": "Curated prompts, frameworks and papers for LLMs and agents, with an engineering bias. Prompt engineering, context engineering, agent harnesses, red teaming.",
     "de": "Kuratierte Prompts, Frameworks und Paper für LLMs und Agenten mit technischer Ausrichtung. Prompt Engineering, Context Engineering, Agent-Harnesses, Red Teaming.",
-    "es": "Prompts, marcos y papers seleccionados para LLM y agentes, con sesgo de ingeniería. Ingeniería de prompts, ingeniería de contexto, harnesses de agentes, red teaming.",
+    "es": "Prompts, frameworks y papers seleccionados para LLM y agentes, con sesgo de ingeniería. Ingeniería de prompts, ingeniería de contexto, harnesses de agentes, red teaming.",
     "fr": "Prompts, frameworks et articles sélectionnés pour les LLM et les agents, avec un biais d'ingénierie. Ingénierie des prompts, ingénierie de contexte, harnesses d'agents, red teaming.",
     "ja": "LLM とエージェント向けの厳選プロンプト、フレームワーク、論文。エンジニアリング志向。プロンプトエンジニアリング、コンテキストエンジニアリング、エージェントハーネス、レッドチーミング。",
     "ko": "LLM과 에이전트를 위한 엄선된 프롬프트, 프레임워크, 논문. 엔지니어링 지향. 프롬프트 엔지니어링, 컨텍스트 엔지니어링, 에이전트 하네스, 레드팀.",
     "pt": "Prompts, frameworks e papers selecionados para LLMs e agentes, com viés de engenharia. Engenharia de prompts, engenharia de contexto, harnesses de agentes, red teaming.",
-    "ru": "Отобранные промпты, фреймворки и статьи для LLM и агентов с инженерным уклоном. Инжиниринг промптов, инжиниринг контекста, агентные harness, red teaming.",
+    "ru": "Отобранные промпты, фреймворки и статьи для LLM и агентов с инженерным уклоном. Инжиниринг промптов, инжиниринг контекста, агентные harnesses, red teaming.",
     "zh": "面向 LLM 与智能体的精选提示词、框架与论文，偏向工程实践。涵盖提示词工程、上下文工程、智能体 Harness、红队测试。"
   },
   "translations": {
     "de": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     },
     "es": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     },
     "fr": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     },
     "ja": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     },
     "ko": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     },
     "pt": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     },
     "ru": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     },
     "zh": {
-      "source_sha": "fe0d76e7280979c644a7c6aba30fbbbb25d29008",
-      "translated_at": "2026-12-18T08:52:18Z"
+      "source_sha": "5ed72ac98da98fc605700b2b85ed3a673c3bdfce",
+      "translated_at": "2026-12-20T02:57:43Z"
     }
   }
 }
