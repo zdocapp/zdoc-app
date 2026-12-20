@@ -231,7 +231,7 @@ streamlit run travel_agent.py
 *   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) — Поиск, который сам оценивает результаты и повторяет запрос перед ответом
 *   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) — Проверенные ответы с точными ссылками или отказ при слабой доказательной базе
 *   [🐋 Deepseek Local RAG Agent](rag_tutorials/deepseek_local_rag_agent/) — Локальные рассуждения DeepSeek по вашим собственным документам
-*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) — Переформулировка запросов и веб-поиск с Gemini Flash Thinking
+*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) — Переформулировка запросов и веб-поиск с Gemini Helium
 *   [👀 Hybrid Search RAG (Cloud)](rag_tutorials/hybrid_search_rag/) — Поиск по ключевым словам и векторный поиск для Claude
 *   [🔄 Llama 3.1 Local RAG](rag_tutorials/llama3.1_local_rag/) — Общайтесь с любой веб-страницей полностью офлайн
 *   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) — Гибридный поиск, полностью работающий на вашем компьютере
