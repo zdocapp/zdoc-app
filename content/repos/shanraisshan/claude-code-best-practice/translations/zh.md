@@ -1,7 +1,7 @@
 # claude-code-best-practice
 从 vibe coding 到智能体工程——实践让 Claude 臻于完美
 
-![由 Claude Code 更新](https://img.shields.io/badge/updated_with_Claude_Code-Dec%2019%2C%202026%209%3A36%20AM%20PKT-white?style=flat&labelColor=555) <a href="https://github.com/shanraisshan/claude-code-best-practice/stargazers"><img src="https://img.shields.io/github/stars/shanraisshan/claude-code-best-practice?style=flat&label=%E2%98%85&labelColor=555&color=white" alt="GitHub Star 数"></a><br>
+![由 Claude Code 更新](https://img.shields.io/badge/updated_with_Claude_Code-Dec%2020%2C%202026%208%3A31%20AM%20PKT-white?style=flat&labelColor=555) <a href="https://github.com/shanraisshan/claude-code-best-practice/stargazers"><img src="https://img.shields.io/github/stars/shanraisshan/claude-code-best-practice?style=flat&label=%E2%98%85&labelColor=555&color=white" alt="GitHub Star 数"></a><br>
 
 [![最佳实践](!/tags/best-practice.svg)](best-practice/) [![已实现](!/tags/implemented.svg)](implementation/) [![编排工作流](!/tags/orchestration-workflow.svg)](orchestration-workflow/orchestration-workflow.md) [![Claude](!/tags/claude.svg)](https://code.claude.com/docs) [![Boris](!/tags/boris-cherny.svg)](#-tips-and-tricks) [![社区](!/tags/community.svg)](#-subscribe) ![点击下方徽章可查看真实来源](!/tags/click-badges.svg)<br>
 <img src="!/tags/a.svg" height="14"> = 代理（Agents） · <img src="!/tags/c.svg" height="14"> = 命令（Commands） · <img src="!/tags/s.svg" height="14"> = 技能（Skills）
@@ -173,7 +173,7 @@ claude
 
 | 名称 | ★ | <img src="!/tags/s.svg" height="14"> |
 |------|---|---|
-| [mattpocock/skills](https://github.com/mattpocock/skills) | 352k | 30 |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 353k | 30 |
 | [anthropics/skills](https://github.com/anthropics/skills) | 210k | 19 |
 | [Egonex-AI/Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) | 67k | 8 |
 | [scientific-agent-skills](https://github.com/K-Dense-AI/scientific-agent-skills) | 61k | 177 |
@@ -194,7 +194,7 @@ claude
 
 | 名称 | ★ | <img src="!/tags/a.svg" height="14"> |
 |------|---|---|
-| [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | 174k | 283 |
+| [msitarzewski/agency-agents](https://github.com/msitarzewski/agency-agents) | 177k | 283 |
 | [VoltAgent/awesome-claude-code-subagents](https://github.com/VoltAgent/awesome-claude-code-subagents) | 27k | 170（精选列表） |
 
 <p align="center">
