@@ -175,6 +175,7 @@
 - [Marker](https://github.com/datalab-to/marker) - 표, 수식, 코드 블록에 특화된 고정밀 PDF→Markdown/JSON/HTML 변환으로 벤치마크 스크립트를 포함합니다
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 이미지와 PDF를 레이아웃 충실도가 높은 구조화 HTML/Markdown/JSON으로 변환하는 최신 OCR 모델로, 복잡한 표, 손글씨 메모, 수학 방정식, 양식, 90개 이상 언어에서 강점을 보입니다. 외부 olmOCR 벤치마크에서 선두를 기록하며, pip로 설치 가능한 `chandra-ocr` 패키지로 로컬 HuggingFace 및 vLLM 서버 추론을 제공합니다 (datalab.to, Marker를 만든 팀, 12.5K+ 스타, Apache 2.0 코드 / OpenRAIL-M 모델 라이선스)
 - [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) - PDF, 스캔본, Office 파일을 블록별 바운딩 박스 출처 인용이 포함된 Markdown, JSON, 표로 변환하는 오픈소스 문서 파서로, Python 라이브러리, CLI, MCP 서버 또는 Reducto 호환 API를 통해 로컬 레이아웃/OCR 엔진과 교체 가능한 클라우드/로컬 비전 모델을 결합하며 olmOCR-bench 85.4점과 ExtractBench 연구 논문 68.4% 값 재현율을 기록(12+ 스타, Apache 2.0, 2026)
+- [InkProof (2026)](https://github.com/nazeeh111/inkproof) - 과학 및 아카이브 표를 위한 로컬 우선 전사 검증 툴킷으로, 폰트 아틀라스 템플릿 적응과 픽셀 수준 반사실 검증을 사용해 OCR 판독 결과를 원본 페이지 픽셀과 대조·감사하며 PP-OCRv6와 Tesseract가 동일한 오답으로 일치하는 소수점 누락 같은 공통 인식기 오류를 잡아냅니다. 로컬 검토 워크벤치, Python API, CLI 및 재현 가능한 역사 문서 벤치마크 사례를 함께 제공합니다 (Apache 2.0)
 - [S2ORC doc2json (AllenAI)](https://github.com/allenai/s2orc-doc2json) - 수백만 편의 논문을 대상으로 PDF/LaTeX/JATS를 표준화된 JSON으로 대규모 파싱합니다
 - [GROBID](https://github.com/kermitt2/grobid) - 과학 문서에서 구조화된 메타데이터를 추출하는 머신러닝 소프트웨어
 - [Science-Parse / SPv2 (AllenAI)](https://github.com/allenai/science-parse) - 과학 논문을 구조화된 필드(제목/저자/섹션/참고문헌)로 파싱합니다
@@ -808,6 +809,7 @@
 - [Molecular Transformers](https://github.com/pschwllr/MolecularTransformer) - 화학 반응 예측과 합성 계획을 위한 AI
 - [Syntheseus (Microsoft Research, Faraday Discussions 2024)](https://github.com/microsoft/syntheseus) - 엔드투엔드 역합성 계획을 위한 오픈소스 프레임워크로, 다단계 탐색 알고리즘(MCTS, retro*, retro-fallback)을 표준화된 API 뒤에서 최신 단일 단계 반응 모델 래퍼와 결합하여 합성 계획 파이프라인의 벤치마킹과 신속한 프로토타이핑을 가능하게 합니다. RetroGFN, TANGO, SimpRetro에서 사용됩니다 (arXiv 2310.19796, 217+ stars, MIT License, 활발히 유지 관리)
 - [SyntheMol (Stanford, Nature Machine Intelligence 2024)](https://github.com/swansonk14/SyntheMol) - 항생제 탐색을 위한 생성 AI 시스템으로, 실제 화학 반응으로 분자 빌딩 블록을 조합하여 수십억 개의 합성 가능한 분자를 탐색하고 내성균에 유효한 신규 화합물을 실험적으로 검증합니다
+- [ReaSyn V3 (NVIDIA BioNeMo, ICLR 2026 Oral)](https://github.com/NVIDIA-BioNeMo/ReaSyn) - 입체화학을 인식하는 생성형 합성 경로 모델로, 상향식 및 하향식 탐색을 갖춘 인코더-디코더 Transformer를 통해 구매 가능한 빌딩 블록에서 표적 분자까지의 완전한 반응 트리를 Chain-of-Reaction 시퀀스로 인코딩합니다. 단일 ~143M 파라미터 V3 모델(2026-12-16 공개)이 V2의 이중 모델 파이프라인을 대체하여 추론 속도를 6~20배 높이고 nvMolKit을 통해 GPU 상주 빌딩 블록 인덱스를 40배 축소(830만 개 빌딩 블록 기준 130 GB → 3.3 GB)하는 한편, ChEMBL-1K 재구성률을 ~25%에서 ~43%로 끌어올렸습니다. 오픈 학습/추론 코드와 HuggingFace/NGC 가중치를 제공합니다 (122+ stars, Apache 2.0 코드 / NVIDIA Open Model License 가중치)
 
 #### 실험 자동화 및 로보틱스
 - [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) - 실험 자동화를 위한 대화형·하드웨어 독립 SDK로, 여러 제조사의 액체 분주기, 플레이트 리더, 기타 실험 기기를 프로그래밍 방식으로 제어할 수 있어 자기주도 실험실과 AI 기반 실험 실행의 기반 인프라입니다 (447+ stars)
@@ -836,6 +838,7 @@
 #### 천문학 및 천체물리학
 - [AstroCLIP](https://github.com/PolymathicAI/AstroCLIP) - Polymathic AI의 은하를 위한 교차 모달 자기 지도 기반 모델로, 다중 대역 은하 이미지와 광학 스펙트럼을 공유 잠재 공간에 함께 임베딩하여 제로/퓨샷 적색편이 추정, 은하 물성 예측, 형태 분류, 교차 모달 유사도 검색을 가능하게 합니다 (MNRAS Letters 2024)
 - [AION (arXiv 2025)](https://github.com/PolymathicAI/AION) - Polymathic AI의 천문 탐사를 위한 대형 옴니모달 기반 모델로, 이미지, 스펙트럼, 측광, 카탈로그 항목을 포함한 39개 데이터 모달리티를 원활하게 통합하여 과거 탐사 전반의 유사도 검색, 물성 예측, 생성 모델링을 지원합니다 (MIT)
+- [Tyche-1](https://huggingface.co/tyche-space/tyche-1) - Thinking Machines의 Inkling-2-Mini를 사후 학습한 자율적·실행 가능 관측 천문학용 오픈 가중치 26B 파라미터 모델로, 광학, 적외선, 서브밀리미터, 전파 및 X선 아카이브 데이터 전반에서 과학용 Python(`astropy`, `scipy`, `numpy`) 코드를 작성·실행·자가 복구합니다. NVFP4/MLX 로컬 빌드, 2턴 ReTool 스캔 CLI, 재현 가능한 평가 로그를 함께 제공하며 Astro2Method-50에서 86.0%, 181개 과제 전파장 실행 가능 벤치마크에서 89.75%를 기록했고 실제 관측 데이터에서 숨겨진 TESS 식쌍성을 찾아냈습니다 (Tyche Labs, Apache 2.0, 2026)
 - [ML4GW (A3D3 Institute, JOSS 2025)](https://github.com/ML4GW/ml4gw) - 중력파 물리에서 신경망을 학습하기 위한 PyTorch 라이브러리로, 미분 가능한 PSD 추정, 화이트닝, SNR 계산, 간섭계 응답 투영, 파형 시뮬레이션, 스트리밍 데이터 로더를 제공합니다. LIGO–Virgo–KAGRA 관측 운용에서 컴팩트 쌍성 병합의 실시간 검출에 배포된 NSF A3D3/ML4GW 파이프라인의 공용 백엔드입니다 (35+ stars, GPL-3.0, 2022-2026)
 - [DINGO (PRL 2021 / ICLR 2022)](https://github.com/dingo-gw/dingo) - 중력파 베이즈 매개변수 추정을 위한 상각 시뮬레이션 기반 추론으로, 수백만 개의 시뮬레이션 파형과 검출기 잡음 PSD에서 조건부 정규화 흐름을 학습하여 실제 컴팩트 쌍성 병합 이벤트의 사후 추론을 MCMC의 약 1일 대비 약 1분에 완료합니다. 물리적 대칭을 활용하는 군 등변 GNPE, 점근적으로 정확한 DINGO-IS 신경 중요도 샘플링 보정, 유연한 추론을 위한 Transformer 기반 DINGO-T1 변형, 중성자별 병합의 전자기 후속 관측을 위한 서브초 추론을 가능하게 하는 BNS 확장을 도입했습니다 (Max Planck Institute for Intelligent Systems & AEI Potsdam, 132+ stars, MIT License, 활발히 유지 관리)
 - [AstroPy](https://github.com/astropy/astropy) - Python 천문학 도구

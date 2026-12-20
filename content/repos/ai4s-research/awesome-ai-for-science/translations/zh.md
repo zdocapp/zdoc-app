@@ -175,6 +175,7 @@
 - [Marker](https://github.com/datalab-to/marker) - 高精度 PDF→Markdown/JSON/HTML 转换，专长于表格、公式与代码块，并附基准测试脚本
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 现代 OCR 模型，可将图片与 PDF 转为版面高度保真的结构化 HTML/Markdown/JSON，在复杂表格、手写笔记、数学公式、表单以及 90 多种语言上表现突出；在外部 olmOCR 基准中领先，并提供可通过 pip 安装的 `chandra-ocr` 包，支持本地 HuggingFace 推理与 vLLM 服务端推理（datalab.to，Marker 背后的团队，12.5K+ stars，Apache 2.0 代码／OpenRAIL-M 模型许可）
 - [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) - 开源文档解析器，可将 PDF、扫描件与 Office 文件转换为带分块边界框来源引用的 Markdown、JSON 和表格，通过 Python 库、CLI、MCP 服务器或 Reducto 兼容 API 将本地版面/OCR 引擎与可插拔云端或本地视觉模型结合；在 olmOCR-bench 上取得 85.4 分，在 ExtractBench 研究论文上达到 68.4% 值召回率（12+ 星标，Apache 2.0，2026 年）
+- [InkProof (2026)](https://github.com/nazeeh111/inkproof) - 面向科学表格与档案表格的本地优先转录校验工具包，利用字体图集模板自适应与像素级反事实核查，对照原始页面像素审计 OCR 识别结果，捕捉 PP-OCRv6 与 Tesseract 同时判错的共性识别错误（如漏掉小数点）；附带本地复核工作台、Python API、CLI 及可复现的历史文档基准测试集（Apache 2.0）
 - [S2ORC doc2json (AllenAI)](https://github.com/allenai/s2orc-doc2json) - 面向数百万篇论文的 PDF/LaTeX/JATS 大规模解析为标准 JSON
 - [GROBID](https://github.com/kermitt2/grobid) - 从科学文档中抽取结构化元数据的机器学习软件
 - [Science-Parse / SPv2 (AllenAI)](https://github.com/allenai/science-parse) - 把科学论文解析为结构化字段（标题/作者/章节/参考文献）
@@ -809,6 +810,7 @@
 - [Molecular Transformers](https://github.com/pschwllr/MolecularTransformer) - 用于化学反应预测与合成规划的 AI
 - [Syntheseus (Microsoft Research, Faraday Discussions 2024)](https://github.com/microsoft/syntheseus) - 用于端到端逆合成规划的开源框架，在标准化 API 之后把多步搜索算法（MCTS、retro*、retro-fallback）与最先进的单步反应模型封装结合，支持基准测试与合成规划流水线的快速原型；被 RetroGFN、TANGO 与 SimpRetro 使用（arXiv 2310.19796，217+ stars，MIT License，持续维护）
 - [SyntheMol (Stanford, Nature Machine Intelligence 2024)](https://github.com/swansonk14/SyntheMol) - 用于抗生素发现的生成式 AI 系统，通过真实化学反应把分子构建块组合起来，在数十亿可合成分子中搜索，并实验验证了对耐药菌有活性的新化合物
+- [ReaSyn V3 (NVIDIA BioNeMo, ICLR 2026 Oral)](https://github.com/NVIDIA-BioNeMo/ReaSyn) - 具备立体化学感知能力的生成式合成路径模型，通过结合自底向上与自顶向下遍历的编码器-解码器 Transformer，将从可购买分子构建块到目标分子的完整反应树编码为反应链（Chain-of-Reaction）序列；单个约 143M 参数的 V3 模型（2026-12-16 发布）替代了 V2 的双模型流水线，借助 nvMolKit 实现 6–20 倍推理加速，并将 GPU 常驻构建块索引缩小 40 倍（830 万个构建块从 130 GB 降至 3.3 GB），同时将 ChEMBL-1K 重构率从约 25% 提升至约 43%；开放训练/推理代码及 HuggingFace/NGC 权重（122+ stars，Apache 2.0 代码／NVIDIA Open Model License 权重）
 
 #### 实验室自动化与机器人
 - [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) - 交互式且与硬件无关的实验室自动化 SDK，可跨多个厂商以程序化方式控制移液工作站、酶标仪等实验仪器；是自驱动实验室与 AI 驱动实验执行的基础设施（447+ stars）
@@ -837,6 +839,7 @@
 #### 天文学与天体物理学
 - [AstroCLIP](https://github.com/PolymathicAI/AstroCLIP) - Polymathic AI 面向星系的跨模态自监督基础模型，将多波段星系成像与光学光谱共同嵌入共享潜空间，支持零样本/少样本红移估计、星系属性预测、形态分类与跨模态相似检索（MNRAS Letters 2024）
 - [AION (arXiv 2025)](https://github.com/PolymathicAI/AION) - Polymathic AI 面向天文巡天的大型全模态基础模型，无缝整合成像、光谱、测光与星表条目等 39 种不同数据模态，支持跨历史巡天的相似检索、属性预测与生成建模（MIT）
+- [Tyche-1](https://huggingface.co/tyche-space/tyche-1) - 基于 Thinking Machines 的 Inkling-2-Mini 后训练得到的 26B 参数开放权重模型，面向自主、可执行的观测天文学，可跨光学、红外、亚毫米波、射电与 X 射线档案数据编写、运行并自修复科学计算 Python 代码（`astropy`、`scipy`、`numpy`）；提供 NVFP4/MLX 本地构建、2 轮 ReTool 扫描 CLI 及可复现评估日志，在 Astro2Method-50 上得分 86.0%，在 181 项任务的全波段可执行基准上得分 89.75%，并在真实天区数据中成功找回隐藏的 TESS 食双星（Tyche Labs，Apache 2.0，2026）
 - [ML4GW (A3D3 Institute, JOSS 2025)](https://github.com/ML4GW/ml4gw) - 用于在引力波物理上训练神经网络的 PyTorch 库，提供可微分 PSD 估计、白化、信噪比计算、干涉仪响应投影、波形仿真与流式数据加载器；是 NSF A3D3/ML4GW 流程的共享后端，已部署用于 LIGO–Virgo–KAGRA 观测运行中紧凑双星并合的实时探测（35+ stars，GPL-3.0，2022-2026）
 - [DINGO (PRL 2021 / ICLR 2022)](https://github.com/dingo-gw/dingo) - 面向引力波贝叶斯参数估计的摊销式仿真推断方法，在数百万条仿真波形与探测器噪声 PSD 上训练条件归一化流，使真实紧凑双星并合事件的后验推断约 1 分钟即可完成，而 MCMC 需要约一天；提出利用物理对称性的群等变 GNPE、渐近精确的 DINGO-IS 神经重要性采样校正、面向灵活推断的 Transformer 变体 DINGO-T1，以及可为中子星并合电磁跟踪提供亚秒级推断的 BNS 扩展（Max Planck Institute for Intelligent Systems & AEI Potsdam，132+ stars，MIT License，活跃维护）
 - [AstroPy](https://github.com/astropy/astropy) - Python 天文学工具

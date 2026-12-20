@@ -175,6 +175,7 @@
 - [Marker](https://github.com/datalab-to/marker) - 表、数式、コードブロックに特化した高精度な PDF→Markdown/JSON/HTML 変換で、ベンチマーク用スクリプトも同梱しています
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 画像や PDF をレイアウト忠実な構造化 HTML/Markdown/JSON に変換する現代的な OCR モデルで、複雑な表、手書きメモ、数式、フォーム、90 以上の言語に強みを持ちます。外部の olmOCR ベンチマークで首位となり、pip でインストールできる `chandra-ocr` パッケージとして、ローカルの HuggingFace 推論と vLLM サーバー推論を提供します（datalab.to、Marker の開発チーム、12.5K+ スター、Apache 2.0 コード／OpenRAIL-M モデルライセンス）
 - [ReadAnyDoc](https://github.com/arpitpatel25/ReadAnyDoc) - PDF・スキャン文書・Office ファイルをブロック単位のバウンディングボックス出典付きで Markdown・JSON・表へ変換するオープンソース文書パーサー。ローカルのレイアウト/OCR エンジンと差し替え可能なクラウドまたはローカルのビジョンモデルを Python ライブラリ、CLI、MCP サーバー、Reducto 互換 API 経由で組み合わせ、olmOCR-bench で 85.4、ExtractBench 研究論文で 68.4% の値再現率を達成（12+ スター、Apache 2.0、2026 年）
+- [InkProof (2026)](https://github.com/nazeeh111/inkproof) - 科学・アーカイブ表向けのローカルファーストな文字起こし検証ツールキットです。フォントアトラスのテンプレート適応とピクセルレベルの反事実チェックを用いて OCR の読み取り結果を元ページのピクセルと照合・監査し、PP-OCRv6 と Tesseract が同じ誤った値で一致してしまう小数点の欠落といった共通の認識エラーを検出します。ローカルのレビューワークベンチ、Python API、CLI、および再現可能な歴史文書ベンチマークケースを同梱しています（Apache 2.0）
 - [S2ORC doc2json (AllenAI)](https://github.com/allenai/s2orc-doc2json) - 数百万件の論文を対象に、PDF/LaTeX/JATS を標準化 JSON へ大規模にパースします
 - [GROBID](https://github.com/kermitt2/grobid) - 科学文書から構造化メタデータを抽出する機械学習ソフトウェア
 - [Science-Parse / SPv2 (AllenAI)](https://github.com/allenai/science-parse) - 科学論文を構造化フィールド（タイトル／著者／セクション／参考文献）にパースします
@@ -808,6 +809,7 @@
 - [Molecular Transformers](https://github.com/pschwllr/MolecularTransformer) - 化学反応予測と合成計画のための AI
 - [Syntheseus (Microsoft Research, Faraday Discussions 2024)](https://github.com/microsoft/syntheseus) - エンドツーエンドの逆合成計画のためのオープンソースフレームワークです。多段階探索アルゴリズム（MCTS、retro*、retro-fallback）を標準化された API の背後で最先端の単段階反応モデルのラッパーと組み合わせ、合成計画パイプラインのベンチマークと迅速な試作を可能にします。RetroGFN、TANGO、SimpRetro で採用されています（arXiv 2310.19796、217+ stars、MIT License、活発にメンテナンス中）
 - [SyntheMol (Stanford, Nature Machine Intelligence 2024)](https://github.com/swansonk14/SyntheMol) - 抗生物質探索のための生成 AI システムです。実際の化学反応を介して分子ビルディングブロックを組み合わせることで数十億の合成可能な分子を探索し、耐性菌に有効な新規化合物を実験的に検証します
+- [ReaSyn V3 (NVIDIA BioNeMo, ICLR 2026 Oral)](https://github.com/NVIDIA-BioNeMo/ReaSyn) - 立体化学を考慮した生成型合成経路モデルです。購入可能なビルディングブロックから標的分子までの完全な反応ツリーを、ボトムアップおよびトップダウン探索を備えたエンコーダ・デコーダ Transformer により Chain-of-Reaction 系列として符号化します。単一の約 143M パラメータの V3 モデル（2026-12-16 公開）が V2 のデュアルモデルパイプラインを置き換え、推論を 6〜20 倍高速化し、nvMolKit により GPU 常駐のビルディングブロックインデックスを 40 分の 1 に縮小（830 万個のビルディングブロックで 130 GB → 3.3 GB）しつつ、ChEMBL-1K の再構築率を約 25% から約 43% へ引き上げました。学習／推論コードと HuggingFace／NGC の重みを公開しています（122+ stars、Apache 2.0 コード／NVIDIA Open Model License 重み）
 
 #### 実験自動化とロボティクス
 - [PyLabRobot](https://github.com/PyLabRobot/pylabrobot) - 実験自動化のためのインタラクティブでハードウェア非依存の SDK です。複数メーカーの分注装置、プレートリーダー、その他の実験機器をプログラムで制御でき、自己駆動型ラボや AI 駆動の実験実行の基盤インフラとなります（447+ stars）
@@ -836,6 +838,7 @@
 #### 天文学と天体物理学
 - [AstroCLIP](https://github.com/PolymathicAI/AstroCLIP) - Polymathic AI による銀河向けのクロスモーダル自己教師あり基盤モデルです。マルチバンド銀河画像と光学スペクトルを共有潜在空間に同時に埋め込み、ゼロショット／少数ショットの赤方偏移推定、銀河物性予測、形態分類、クロスモーダル類似検索を可能にします（MNRAS Letters 2024）
 - [AION (arXiv 2025)](https://github.com/PolymathicAI/AION) - Polymathic AI の天文サーベイ向け大規模オムニモーダル基盤モデルです。画像、スペクトル、測光、カタログ項目を含む 39 種類のデータモダリティをシームレスに統合し、過去のサーベイにまたがる類似検索、物性予測、生成モデリングを実現します（MIT）
+- [Tyche-1](https://huggingface.co/tyche-space/tyche-1) - Thinking Machines の Inkling-2-Mini を事後学習した、自律的で実行可能な観測天文学向けのオープンウェイト 26B パラメータモデルです。可視光、赤外線、サブミリ波、電波、X 線のアーカイブデータにわたり、科学計算用 Python（`astropy`、`scipy`、`numpy`）を記述・実行・自己修復します。NVFP4/MLX のローカルビルド、2 ターンの ReTool スキャン CLI、再現可能な評価ログを同梱し、Astro2Method-50 で 86.0%、181 タスクの全波長実行可能ベンチマークで 89.75% を達成しており、実観測データから隠れた TESS 食連星を検出しています（Tyche Labs、Apache 2.0、2026）
 - [ML4GW (A3D3 Institute, JOSS 2025)](https://github.com/ML4GW/ml4gw) - 重力波物理でニューラルネットワークを学習するための PyTorch ライブラリです。微分可能な PSD 推定、ホワイトニング、SNR 計算、干渉計応答の投影、波形シミュレーション、ストリーミングデータローダを提供します。LIGO–Virgo–KAGRA の観測運転でコンパクト連星合体のリアルタイム検出に展開される NSF A3D3/ML4GW パイプラインの共通バックエンドです（35+ stars、GPL-3.0、2022-2026）
 - [DINGO (PRL 2021 / ICLR 2022)](https://github.com/dingo-gw/dingo) - 重力波のベイズパラメータ推定のための償却型シミュレーションベース推論です。数百万のシミュレーション波形と検出器ノイズ PSD で条件付き正規化流を学習し、実際のコンパクト連星合体イベントの事後推論を MCMC の約 1 日に対し約 1 分で完了させます。物理的対称性を利用する群等変 GNPE、漸近的に正確な DINGO-IS ニューラル重要度サンプリング補正、柔軟な推論のための Transformer ベースの DINGO-T1 変種、中性子星合体の電磁波フォローアップのためのサブ秒推論を可能にする BNS 拡張を導入しています（Max Planck Institute for Intelligent Systems & AEI Potsdam、132+ stars、MIT License、活発にメンテナンス中）
 - [AstroPy](https://github.com/astropy/astropy) - Python 天文学ツール
