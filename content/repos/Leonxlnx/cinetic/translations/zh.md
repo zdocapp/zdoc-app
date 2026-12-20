@@ -10,6 +10,10 @@
   <a href="https://github.com/Leonxlnx/cinetic/blob/media/cinetic-v3-launch.credits.md">鸣谢</a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/sponsors/Leonxlnx"><img src=".github/sponsor.svg" alt="在 GitHub 上赞助 Leon Lin"></a>
+</p>
+
 **Cinetic v3** 是一款面向编程智能体（coding agents）的动态设计技能。只需给你的智能体一份关于发布片、功能演示、产品更新或解说视频的简报，Cinetic Studio 就能协助它撰写脚本、制作画面动画、配合音乐剪辑并检查导出成片。你最终得到的不仅是影片，**还有可供修改的代码**。
 
 这段一分钟的展示片正是由 Studio 制作而成。片中的片段展示了你可以创作的影片示例。

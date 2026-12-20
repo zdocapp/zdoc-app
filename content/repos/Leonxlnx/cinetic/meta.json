@@ -3,7 +3,7 @@
   "owner": "Leonxlnx",
   "repo": "cinetic",
   "default_branch": "main",
-  "stargazers_count": 4362,
+  "stargazers_count": 5402,
   "topics": [
     "agent-skills",
     "claude-code",
@@ -17,8 +17,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "63f3be774152681519663a04bdcebe37d70d3090",
-    "committed_at": "2026-12-16T09:24:39Z"
+    "sha": "1a61ba4c23b157a970fbf8c444430a16fbc861a3",
+    "committed_at": "2026-12-19T21:37:38Z"
   },
   "descriptions": {
     "de": "Filmreife Launch-Filme und Motion Design aus Code, inszeniert von deinem Coding-Agent.",
@@ -33,8 +33,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "63f3be774152681519663a04bdcebe37d70d3090",
-      "translated_at": "2026-12-19T07:52:41Z"
+      "source_sha": "1a61ba4c23b157a970fbf8c444430a16fbc861a3",
+      "translated_at": "2026-12-20T02:34:39Z"
     }
   }
 }
