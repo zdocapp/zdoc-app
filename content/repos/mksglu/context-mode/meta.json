@@ -3,7 +3,7 @@
   "owner": "mksglu",
   "repo": "context-mode",
   "default_branch": "main",
-  "stargazers_count": 42592,
+  "stargazers_count": 42928,
   "topics": [
     "antigravity",
     "claude",
@@ -31,13 +31,13 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "88872533bcef7ab4fb09f7ef3f43c7628984e310",
-    "committed_at": "2026-12-19T03:25:01Z"
+    "sha": "a4efe943d66eedd4805751ac8a6d4a427225887a",
+    "committed_at": "2026-12-19T09:28:00Z"
   },
   "descriptions": {
     "de": "Kostenloses lokales Plugin, das Tool-Ausgaben aus dem Kontextfenster Ihres Coding-Agents heraushält. Sandbox und SQLite-FTS5-Suche, 99 % weniger Bytes im Kontext. Funktioniert mit Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI und 4 weiteren Agents. Keine Telemetrie.",
     "en": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry.",
-    "es": "Complemento local gratuito que mantiene la salida de herramientas fuera de la ventana de contexto de tu agente de programación. Sandbox y búsqueda SQLite FTS5, 99 % menos bytes en contexto. Compatible con Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI y 4 agentes más. Cero telemetría.",
+    "es": "Complemento local gratuito que mantiene la salida de herramientas fuera de la ventana de contexto de tu agente de programación. Sandbox y búsqueda SQLite FTS5, un 99 % menos de bytes en el contexto. Compatible con Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI y 4 agentes más. Cero telemetría.",
     "fr": "Plugin local gratuit qui maintient les sorties d'outils hors de la fenêtre de contexte de votre agent de codage. Sandbox et recherche SQLite FTS5, 99 % d'octets en moins dans le contexte. Compatible avec Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI et 4 autres agents. Zéro télémétrie.",
     "ja": "ツール出力をコーディングエージェントのコンテキストウィンドウから除外する無料のローカルプラグイン。サンドボックスと SQLite FTS5 検索によりコンテキスト消費を 99% 削減。Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI など計 11 種のエージェントに対応。テレメトリなし。",
     "ko": "도구 출력을 코딩 에이전트의 컨텍스트 창 밖으로 분리해 주는 무료 로컬 플러그인. 샌드박스와 SQLite FTS5 검색으로 컨텍스트 바이트를 99% 절감합니다. Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI 외 4개 에이전트를 지원하며 텔레메트리가 전혀 없습니다.",
@@ -47,8 +47,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "88872533bcef7ab4fb09f7ef3f43c7628984e310",
-      "translated_at": "2026-12-19T05:39:35Z"
+      "source_sha": "a4efe943d66eedd4805751ac8a6d4a427225887a",
+      "translated_at": "2026-12-20T02:41:14Z"
     }
   }
 }

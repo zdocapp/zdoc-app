@@ -589,7 +589,7 @@ Agent 内置命令：`/ctx-stats` 显示 `ctx_stats` 结果，`/ctx-doctor` 运�
 - [tests/0008-enforcement.test.mjs](tests/0008-enforcement.test.mjs) 中的守卫测试 `D-PRIVACY-NET-1` 会扫描源码中的 HTTP 客户端、Socket、DNS 查询、git 网络调用以及 `gh` / `npm` 子进程调用。任何新增调用点都会被标记，确保上表始终与代码一致。
 - `ctx_doctor` 在打印前会对敏感键（如 token、password、api_key 等）的值以及 GitHub、Slack、AWS 密钥等已知令牌格式进行脱敏。CLI 调试报告会将你的主目录路径缩写为 ~，对解析失败的配置文件仅引用解析器的报错原因，且仅在你按键确认后才会发送。
 
-`ctx_execute` 中的代码以你的本机用户身份在宿主机上运行，可访问你的文件、网络与环境变量（除预加载变量外），因此请保持开启 Agent 自身的权限确认提示。这里的“沙箱”指输出被隔离在沙箱内、不进入上下文。在 OpenCode 中，其自身的权限规则会检查每次 contextmode 工具调用。在 Claude Code 中，配置文件里的 Bash 拒绝与询问规则同样适用于 `ctx_execute` 和 `ctx_batch`：不仅覆盖每条 Shell 命令，也覆盖写在其他语言代码或行内解释器代码（如 `python -c`，例如 `os.system('git push')`）中的命令。这些规则针对 Agent 发送的代码文本进行匹配。代码在运行时通过字符串拼接或解码动态构造的命令不在文本匹配范围内，且最终由操作系统决定代码可以打开哪些文件。当某个 Claude Code 配置文件解析失败时，其余文件的规则仍会生效，且 `ctx_doctor` 会指出该故障文件。关于插件存储的内容、位置与删除方式，见[隐私说明](https://contextmode.ai/docs/engine/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。
+`ctx_execute` 中的代码以你的本机用户身份在宿主机上运行，可访问你的文件、网络与环境变量（除预加载变量外），因此请保持开启 Agent 自身的权限确认提示。这里的“沙箱”指输出被隔离在沙箱内、不进入上下文。在 OpenCode 中，其自身的权限规则会检查每次 contextmode 工具调用。在 Claude Code 中，配置文件里的 Bash 拒绝与询问规则同样适用于 `ctx_execute` 和 `ctx_batch`：不仅覆盖每条 Shell 命令，也覆盖写在其他语言代码或行内解释器代码（如 `python -c`）中的命令（以字符串或带引号的参数列表形式，例如 `os.system('git push')` 或 `subprocess.run(["sudo", "id"])`）。这些规则针对 Agent 发送的代码文本进行匹配。代码在运行时通过字符串拼接或解码动态构造的命令不在文本匹配范围内，且最终由操作系统决定代码可以打开哪些文件。Read 拒绝与询问规则遵循与 Claude Code 相同的解析方式（`Read(.env)` 会匹配任意目录深度的 `.env`），适用于 `ctx_execute` 的 `file` 参数与 `ctx_index` 的 `path` 参数；向 `ctx_index` 传入目录时，会跳过这些规则所覆盖的每个文件。当某个 Claude Code 配置文件解析失败时，其余文件的规则仍会生效，且 `ctx_doctor` 会指出该故障文件。关于插件存储的内容、位置与删除方式，见[隐私说明](https://contextmode.ai/docs/engine/privacy?utm_source=github&utm_medium=readme&utm_content=privacy)。
 
 ## Context Mode Gateway
 
