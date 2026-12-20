@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "owner": "seemoo-lab",
+  "repo": "openhaystack",
+  "default_branch": "main",
+  "stargazers_count": 14984,
+  "topics": [
+    "airtag",
+    "apple",
+    "bluetooth",
+    "find-my",
+    "location-tracker",
+    "macos",
+    "microbit",
+    "offline-finding",
+    "reverse-engineering"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "328d7073ba2b06373b5d6450e8a55af03770bac3",
+    "committed_at": "2026-08-17T12:23:59Z"
+  },
+  "descriptions": {
+    "de": "Baue noch heute deine eigenen „AirTags“ 🏷! Framework zur Ortung persönlicher Bluetooth-Geräte über Apples riesiges „Wo ist?“-Netzwerk.",
+    "en": "Build your own 'AirTags' 🏷 today! Framework for tracking personal Bluetooth devices via Apple's massive Find My network.",
+    "es": "¡Crea tus propios «AirTags» 🏷 hoy mismo! Framework para rastrear dispositivos Bluetooth personales a través de la enorme red Buscar (Find My) de Apple.",
+    "fr": "Créez vos propres « AirTags » 🏷 dès aujourd'hui ! Framework de suivi d'appareils Bluetooth personnels via le vaste réseau Localiser (Find My) d'Apple.",
+    "ja": "自分だけの「AirTag」🏷を今すぐ作ろう！Apple の大規模な「探す（Find My）」ネットワーク経由で個人用 Bluetooth デバイスを追跡するフレームワーク。",
+    "ko": "나만의 'AirTags' 🏷를 지금 바로 만들어 보세요! Apple의 거대한 나의 찾기(Find My) 네트워크를 통해 개인 Bluetooth 기기를 추적하는 프레임워크입니다.",
+    "pt": "Crie seus próprios 'AirTags' 🏷 hoje mesmo! Framework para rastrear dispositivos Bluetooth pessoais por meio da vasta rede Buscar (Find My) da Apple.",
+    "ru": "Создайте собственные «AirTags» 🏷 уже сегодня! Фреймворк для отслеживания личных Bluetooth-устройств через масштабную сеть Apple «Локатор» (Find My).",
+    "zh": "今天就打造你自己的「AirTags」🏷！借助 Apple 庞大的「查找（Find My）」网络追踪个人蓝牙设备的框架。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "328d7073ba2b06373b5d6450e8a55af03770bac3",
+      "translated_at": "2026-12-20T02:27:41Z"
+    }
+  }
+}
