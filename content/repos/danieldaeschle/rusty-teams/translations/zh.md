@@ -111,7 +111,8 @@ curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 
 | | Windows | Linux | macOS |
 |---|---|---|---|
-| 下载包格式 | `.exe`（x64、ARM64） | `.tar.gz`、AppImage、deb、rpm、Arch 软件包、Flatpak | `.app`（Apple Silicon，macOS 14+） |
+| 支持范围 | x64 和 ARM64 | Wayland 下的 x86_64 | 仅限 Apple Silicon 的 macOS 14+（不提供 Intel 构建版） |
+| 下载包格式 | `.exe` | `.tar.gz`、AppImage、deb、rpm、Arch 软件包、Flatpak | `.app` |
 | 登录方式 | 内嵌 WebView2 | 使用你的浏览器（无头模式） | 使用你的浏览器（无头模式） |
 | 系统托盘 | 支持 | StatusNotifierItem | 菜单栏图标 |
 | 更新机制 | 后台静默下载，空闲时重启更新 | 安装在 `~/.local` 下时弹窗询问；Flatpak 不检查更新 | 跳转至 Release 发布页 |
@@ -131,6 +132,7 @@ curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 <details>
 <summary><b>Linux 平台细节</b></summary>
 
+- **X11：** 仅作尽力兼容的回退方案，并非受支持的 Linux 会话。在着手仅针对 X11 的修复前，请先查阅 [X11 贡献政策](CONTRIBUTING.md#linux-x11)。
 - **安装：** 首次启动时，应用会询问是否安装到 `~/.local/share/rusty-teams/teams` 并创建桌面菜单项。你可在 Settings > General 中执行安装、替换或移除。通过 deb、rpm、Flatpak、Nix 或 AppImage 安装的版本自带菜单项，因此应用内不再提供安装选项；此前安装的副本仍可移除。
 - **系统托盘：** 支持任意 StatusNotifierItem 宿主（Flatpak 版本同样支持）：KDE Plasma 原生支持，GNOME 需配合 AppIndicator 扩展，Hyprland 可使用 Quickshell 状态栏。
 - **窗口标识：** `rusty-teams`，可用于配置窗口管理器规则。
@@ -264,7 +266,7 @@ sudo apt install clang mold sccache pkg-config libclang-dev libglib2.0-dev libfo
 | 运行测试 | `cargo test` |
 | 在 WSL 或 Linux 下构建 Windows `.exe` | `scripts/build-windows.sh crates/app teams` |
 | 构建 Apple Silicon macOS `.app` | `scripts/build-macos.sh crates/app teams` |
-| 构建 Intel Mac macOS `.app` | `MACOS_TARGET=x86_64-apple-darwin scripts/build-macos.sh crates/app teams` |
+| 构建 Intel Mac macOS `.app`（不受支持的源码构建） | `MACOS_TARGET=x86_64-apple-darwin scripts/build-macos.sh crates/app teams` |
 | 在 `dist/release` 生成 Linux 安装包（deb 和 rpm 需安装 [nfpm](https://nfpm.goreleaser.com)） | `packaging/linux/package.sh` |
 | 连接处于调试端口的 Chrome | `cargo run -p app -- --endpoint http://127.0.0.1:9222` |
 | 以调试端口启动登录 Chrome，供 `scripts/*.mjs` 使用（此后本机上的任何程序都可操控该会话） | `TEAMS_DEBUG_PORT=1 cargo run -p app` |
