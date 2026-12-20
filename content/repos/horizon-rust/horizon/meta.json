@@ -3,7 +3,7 @@
   "owner": "horizon-rust",
   "repo": "horizon",
   "default_branch": "main",
-  "stargazers_count": 14942,
+  "stargazers_count": 15367,
   "topics": [
     "game-engine",
     "gamedev",
@@ -21,8 +21,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "bbd5b39bfb376965654ffc11cd78eec73c85bc9c",
-    "committed_at": "2026-12-16T14:40:41Z"
+    "sha": "071058e94ff42bf79352675951247ce76d0fd5cd",
+    "committed_at": "2026-12-20T03:00:01Z"
   },
   "descriptions": {
     "de": "Minecraft 26.3, neu geschrieben in Rust.",
@@ -37,8 +37,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "bbd5b39bfb376965654ffc11cd78eec73c85bc9c",
-      "translated_at": "2026-12-17T06:02:40Z"
+      "source_sha": "071058e94ff42bf79352675951247ce76d0fd5cd",
+      "translated_at": "2026-12-20T03:51:05Z"
     }
   }
 }
