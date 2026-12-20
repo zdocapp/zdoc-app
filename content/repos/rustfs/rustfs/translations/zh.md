@@ -149,6 +149,17 @@ docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/log
 docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
+当前发布流水线发布的官方发行镜像均采用 Cosign 无密钥方式按摘要签名，并附带 SLSA 溯源（provenance）与 CycloneDX SBOM 证明（attestation）。部署前请对照发布说明校验精确的镜像摘要：
+
+```bash
+IMAGE="docker.io/rustfs/rustfs@sha256:<index-digest>"
+IMAGE_IDENTITY="https://github.com/rustfs/rustfs/.github/workflows/release-publish.yml@refs/heads/main"
+cosign verify --certificate-identity "$IMAGE_IDENTITY" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE"
+gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAGE_IDENTITY"
+```
+
+有关溯源信息、SBOM 及发布资产的校验命令，请参阅[发布校验](docs/operations/release-pipeline.md#verify-a-published-release)。
+
 如果你使用 [podman](https://github.com/containers/podman) 而非 Docker，可通过以下命令运行 RustFS：
 
 ```bash

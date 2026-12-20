@@ -149,6 +149,17 @@ docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/log
 docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
+Официальные релизные образы, публикуемые текущим конвейером релизов, подписываются по дайджесту с помощью бесключевой подписи Cosign и сопровождаются аттестациями SLSA provenance и CycloneDX SBOM. Перед развертыванием проверьте точный дайджест образа из примечаний к релизу:
+
+```bash
+IMAGE="docker.io/rustfs/rustfs@sha256:<index-digest>"
+IMAGE_IDENTITY="https://github.com/rustfs/rustfs/.github/workflows/release-publish.yml@refs/heads/main"
+cosign verify --certificate-identity "$IMAGE_IDENTITY" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE"
+gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAGE_IDENTITY"
+```
+
+Команды для проверки provenance, SBOM и артефактов релиза см. в разделе [проверка релиза](docs/operations/release-pipeline.md#verify-a-published-release).
+
 Если вместо Docker вы используете [podman](https://github.com/containers/podman), запустите RustFS следующей командой:
 
 ```bash

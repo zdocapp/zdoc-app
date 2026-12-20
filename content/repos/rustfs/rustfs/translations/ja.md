@@ -149,6 +149,17 @@ docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/log
 docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
+現行のリリースパイプラインで公開される公式リリースイメージは、Cosign キーレス署名によりダイジェスト単位で署名されており、SLSA プロベナンスおよび CycloneDX SBOM アテステーションが付与されています。デプロイ前にリリースノートに記載された正確なイメージダイジェストを検証してください：
+
+```bash
+IMAGE="docker.io/rustfs/rustfs@sha256:<index-digest>"
+IMAGE_IDENTITY="https://github.com/rustfs/rustfs/.github/workflows/release-publish.yml@refs/heads/main"
+cosign verify --certificate-identity "$IMAGE_IDENTITY" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE"
+gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAGE_IDENTITY"
+```
+
+プロベナンス、SBOM、およびリリースアセットの検証コマンドについては、[リリース検証](docs/operations/release-pipeline.md#verify-a-published-release)を参照してください。
+
 Docker の代わりに [podman](https://github.com/containers/podman) を使用している場合は、次のコマンドで RustFS を起動できます：
 
 ```bash

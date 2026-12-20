@@ -149,6 +149,17 @@ docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/log
 docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
+Las imágenes oficiales de lanzamiento publicadas con el pipeline de lanzamiento actual están firmadas por digest con firma sin clave de Cosign e incluyen atestaciones de procedencia SLSA y SBOM de CycloneDX. Verifica el digest exacto de la imagen en las notas de lanzamiento antes de desplegar:
+
+```bash
+IMAGE="docker.io/rustfs/rustfs@sha256:<index-digest>"
+IMAGE_IDENTITY="https://github.com/rustfs/rustfs/.github/workflows/release-publish.yml@refs/heads/main"
+cosign verify --certificate-identity "$IMAGE_IDENTITY" --certificate-oidc-issuer https://token.actions.githubusercontent.com "$IMAGE"
+gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAGE_IDENTITY"
+```
+
+Consulta [verificación de lanzamientos](docs/operations/release-pipeline.md#verify-a-published-release) para ver los comandos de verificación de procedencia, SBOM y artefactos de lanzamiento.
+
 Si utilizas [podman](https://github.com/containers/podman) en lugar de Docker, puedes instalar RustFS con el siguiente comando:
 
 ```bash
