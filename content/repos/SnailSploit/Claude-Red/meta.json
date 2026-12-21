@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "owner": "SnailSploit",
+  "repo": "Claude-Red",
+  "default_branch": "main",
+  "stargazers_count": 13098,
+  "topics": [
+    "claude-ai",
+    "claude-pt",
+    "claude-skills",
+    "redteam",
+    "redteam-tools",
+    "skills"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "0858a54b75c0a29021e4ca7b7d69fbbee40c3bce",
+    "committed_at": "2026-10-12T15:02:40Z"
+  },
+  "descriptions": {
+    "de": "claude-red ist eine kuratierte Bibliothek von Offensive-Security-Skills für das Claude-Skills-System. Jeder Skill ist eine strukturierte SKILL.md-Datei, die Claude mit einer Methodik auf Expertenniveau für eine bestimmte Angriffsfläche ausstattet – von SQLi bis Shellcode, von EDR-Evasion bis Exploit-Entwicklung.",
+    "en": "claude-red is a curated library of offensive security skills designed for the Claude skills system. Each skill is a structured SKILL.md file that primes Claude with expert-level methodology for a specific attack surface — from SQLi to shellcode, EDR evasion to exploit development.",
+    "es": "claude-red es una biblioteca curada de skills de seguridad ofensiva diseñada para el sistema de skills de Claude. Cada skill es un archivo SKILL.md estructurado que prepara a Claude con metodología de nivel experto para una superficie de ataque específica: desde SQLi hasta shellcode, desde evasión de EDR hasta desarrollo de exploits.",
+    "fr": "claude-red est une bibliothèque sélectionnée de skills de sécurité offensive conçue pour le système de skills de Claude. Chaque skill est un fichier SKILL.md structuré qui prépare Claude avec une méthodologie de niveau expert pour une surface d'attaque spécifique — de SQLi au shellcode, de l'évasion EDR au développement d'exploits.",
+    "ja": "claude-red は Claude skills システム向けに設計された、オフェンシブセキュリティスキルの厳選ライブラリです。各スキルは構造化された SKILL.md ファイルで、SQLi からシェルコード、EDR 回避からエクスプロイト開発まで、特定の攻撃対象領域に対するエキスパートレベルの手法を Claude に与えます。",
+    "ko": "claude-red는 Claude skills 시스템을 위해 설계된 오펜시브 보안 스킬 큐레이션 라이브러리입니다. 각 스킬은 구조화된 SKILL.md 파일로, SQLi부터 셸코드, EDR 우회부터 익스플로잇 개발까지 특정 공격 표면에 대한 전문가 수준의 방법론을 Claude에 제공합니다.",
+    "pt": "claude-red é uma biblioteca curada de skills de segurança ofensiva projetada para o sistema de skills do Claude. Cada skill é um arquivo SKILL.md estruturado que prepara o Claude com metodologia de nível especialista para uma superfície de ataque específica — de SQLi a shellcode, de evasão de EDR a desenvolvimento de exploits.",
+    "ru": "claude-red — это курируемая библиотека навыков наступательной безопасности, созданная для системы skills Claude. Каждый навык представляет собой структурированный файл SKILL.md, который снабжает Claude методологией экспертного уровня для конкретной поверхности атаки — от SQLi до shellcode, от обхода EDR до разработки эксплойтов.",
+    "zh": "claude-red 是为 Claude skills 系统设计的精选攻击性安全技能库。每个技能都是一个结构化的 SKILL.md 文件，为 Claude 提供针对特定攻击面的专家级方法论——从 SQLi 到 shellcode，从 EDR 规避到漏洞利用开发。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "0858a54b75c0a29021e4ca7b7d69fbbee40c3bce",
+      "translated_at": "2026-12-21T06:26:18Z"
+    }
+  }
+}
