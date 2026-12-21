@@ -150,16 +150,11 @@ streamlit run travel_agent.py
 *多个 Agent 协同合作，完成复杂的跨领域任务。*
 
 *   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) - 基于竞品官网构建结构化竞品拆解报告
-*   [💲 AI Finance Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_finance_agent_team/) - 仅用 20 行 Python 打造的金融分析师团队
 *   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) - 由设计专家 Agent 集群产出完整游戏概念
-*   [🧭 AG2 Adaptive Research Team](advanced_ai_agents/multi_agent_apps/agent_teams/ag2_adaptive_research_team/) - 基于 AG2 构建、具备路由与回退机制的 Agent 协作团队
 *   [👨‍⚖️ AI Legal Agent Team (Cloud & Local)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) - 覆盖法律研究、合同审查与策略制定的完整法务团队
 *   [💼 AI Recruitment Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_recruitment_agent_team/) - 从简历筛选到面试安排的端到端招聘流程
 *   [🏠 AI Real Estate Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_real_estate_agent_team) - 房源检索、市场分析与购房推荐
-*   [👨‍💼 AI Services Agency (CrewAI)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_services_agency/) - 为你的软件项目界定范围并制定计划的数字代理团队
-*   [👨‍🏫 AI Teaching Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_teaching_agent_team/) - 为你量身定制完整学习路径的教师 Agent 团队
 *   [💻 Multimodal Coding Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_coding_agent_team/) - 拍下编程题照片，获取经过沙箱验证的解答
-*   [✨ Multimodal Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_design_agent_team/) - 由 Gemini 驱动的专家评审团提供设计点评
 *   [🎨 🍌 Multimodal UI/UX Feedback Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team/) - 落地页反馈并自动生成优化版本
 *   [🌏 AI Travel Planner Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/) - 由多 Agent 团队联手打造的完整旅行行程
 *   [⚖️ LLM Panel Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/llm_panel_agent_team/) - 三家模型盲审同一份 diff，随后匿名展开辩论
@@ -167,13 +162,11 @@ streamlit run travel_agent.py
 
 ### 🗣️ 语音 AI Agent
 
-*使用实时语音 API 实现语音输入与语音输出的 Agent。*
+*构建具备实时对话、语音生成与多模态交互能力的语音 AI Agent。*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - 根据你的位置、兴趣与节奏定制自助语音导览
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - 基于自有文档提供有据可依的语音客服回复
 *   [🛡️ Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/) - 基于 Gemini 3.8 Live 的语音理赔受理，自动撰写现场记录、通过摄像头查看损伤并绘制事故草图
-*   [🔊 Voice RAG Agent (OpenAI SDK)](voice_ai_agents/voice_rag_openaisdk/) - 向你的 PDF 提问并收听语音回答
-*   [🎙️ 开源语音听写 Agent（Wispr Flow 克隆）](https://github.com/akshayaggarwal99/jarvis-ai-assistant) <sub>↗ 外部链接</sub> - 随说随输的开源语音听写工具
 
 ### 🖼️ 生成式 UI 与 Agent 前端
 

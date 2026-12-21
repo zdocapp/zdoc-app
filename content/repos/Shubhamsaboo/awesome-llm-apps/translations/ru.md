@@ -150,16 +150,11 @@ streamlit run travel_agent.py
 *Несколько агентов работают вместе над сложными междисциплинарными задачами.*
 
 *   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) — Структурированный разбор конкурентов на основе их собственных сайтов
-*   [💲 AI Finance Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_finance_agent_team/) — Команда финансовых аналитиков в 20 строках на Python
 *   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) — Полноценные концепции игр от группы специалистов по геймдизайну
-*   [🧭 AG2 Adaptive Research Team](advanced_ai_agents/multi_agent_apps/agent_teams/ag2_adaptive_research_team/) — Командная работа агентов с маршрутизацией и резервными сценариями на базе AG2
 *   [👨‍⚖️ AI Legal Agent Team (Cloud & Local)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) — Исследование, анализ договоров и стратегия от полноценной юридической команды
 *   [💼 AI Recruitment Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_recruitment_agent_team/) — От скрининга резюме до планирования собеседований — полный цикл
 *   [🏠 AI Real Estate Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_real_estate_agent_team) — Поиск недвижимости, анализ рынка и рекомендации
-*   [👨‍💼 AI Services Agency (CrewAI)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_services_agency/) — Цифровое агентство, которое определяет объем и план вашего программного проекта
-*   [👨‍🏫 AI Teaching Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_teaching_agent_team/) — Преподавательский состав агентов, выстраивающий полный план обучения
 *   [💻 Multimodal Coding Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_coding_agent_team/) — Сделайте фото задачи по программированию и получите решение, проверенное в песочнице
-*   [✨ Multimodal Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_design_agent_team/) — Критика дизайна от экспертной комиссии на базе Gemini
 *   [🎨 🍌 Multimodal UI/UX Feedback Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team/) — Разбор лендинга и автоматически сгенерированная улучшенная версия
 *   [🌏 AI Travel Planner Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/) — Полный маршрут путешествия, подготовленный командой агентов
 *   [⚖️ LLM Panel Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/llm_panel_agent_team/) — Три провайдера вслепую проверяют один и тот же diff, а затем анонимно обсуждают его
@@ -167,13 +162,11 @@ streamlit run travel_agent.py
 
 ### 🗣️ Голосовые ИИ-агенты
 
-*Агенты с голосовым вводом и выводом на базе голосовых API реального времени.*
+*Создавайте голосовых ИИ-агентов с диалогами в реальном времени, генерацией речи и мультимодальным взаимодействием.*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) — Самостоятельные аудиоэкскурсии с учетом вашего местоположения, интересов и темпа
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) — Голосовые ответы на основе вашей собственной документации
 *   [🛡️ Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/) — Голосовой прием страховых заявлений на Gemini 3.8 Live: ведет полевой журнал, осматривает повреждения через веб-камеру и делает схему инцидента
-*   [🔊 Voice RAG Agent (OpenAI SDK)](voice_ai_agents/voice_rag_openaisdk/) — Задавайте вопросы по PDF и слушайте ответы
-*   [🎙️ Открытый агент голосовой диктовки (клон Wispr Flow)](https://github.com/akshayaggarwal99/jarvis-ai-assistant) <sub>↗ внешний</sub> — Открытый инструмент диктовки, который печатает там, где вы говорите
 
 ### 🖼️ Генеративный UI и агентные фронтенды
 

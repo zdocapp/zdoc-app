@@ -150,16 +150,11 @@ streamlit run travel_agent.py
 *複数のエージェントが協調し、領域横断の複雑なタスクを遂行します。*
 
 *   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) - 競合の公式サイトから構造化された競合分析を作成
-*   [💲 AI Finance Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_finance_agent_team/) - わずか 20 行の Python で構築する金融アナリストチーム
 *   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) - デザイン専門エージェント群による本格的なゲーム企画
-*   [🧭 AG2 Adaptive Research Team](advanced_ai_agents/multi_agent_apps/agent_teams/ag2_adaptive_research_team/) - AG2 上に構築されたルーティングとフォールバック付きエージェント連携
 *   [👨‍⚖️ AI Legal Agent Team (Cloud & Local)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) - 調査、契約分析、戦略立案を担う法務エージェントチーム
 *   [💼 AI Recruitment Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_recruitment_agent_team/) - 履歴書スクリーニングから面接日程調整までを一貫処理
 *   [🏠 AI Real Estate Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_real_estate_agent_team) - 物件検索、市場分析、おすすめ提案
-*   [👨‍💼 AI Services Agency (CrewAI)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_services_agency/) - ソフトウェアプロジェクトの要件定義と計画を行うデジタルエージェンシー
-*   [👨‍🏫 AI Teaching Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_teaching_agent_team/) - 完全な学習ロードマップを構築する講師エージェントチーム
 *   [💻 Multimodal Coding Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_coding_agent_team/) - プログラミング問題の写真を撮るだけで、サンドボックス検証済みの解答を取得
-*   [✨ Multimodal Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_design_agent_team/) - Gemini 搭載の専門家パネルによるデザイン批評
 *   [🎨 🍌 Multimodal UI/UX Feedback Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team/) - ランディングページのフィードバックと改善版の自動生成
 *   [🌏 AI Travel Planner Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/) - チームで作り上げる完全な旅行日程
 *   [⚖️ LLM Panel Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/llm_panel_agent_team/) - 3 社のモデルが同じ diff をブラインドレビューし、匿名で議論
@@ -167,13 +162,11 @@ streamlit run travel_agent.py
 
 ### 🗣️ 音声 AI エージェント
 
-*リアルタイム音声 API を使った音声入力・音声出力エージェント。*
+*リアルタイムの会話、音声生成、マルチモーダルなインタラクションを備えた音声 AI エージェントを構築します。*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - 現在地、興味、ペースに合わせたセルフガイド音声ツアー
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - 自社ドキュメントに基づく音声カスタマーサポート
 *   [🛡️ Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/) - Gemini 3.8 Live による音声での請求受付。現場ノートを作成し、Web カメラで損傷を確認し、事故状況を図解
-*   [🔊 Voice RAG Agent (OpenAI SDK)](voice_ai_agents/voice_rag_openaisdk/) - PDF に質問して音声で回答を取得
-*   [🎙️ オープンソース音声ディクテーションエージェント（Wispr Flow クローン）](https://github.com/akshayaggarwal99/jarvis-ai-assistant) <sub>↗ 外部</sub> - 話した内容をそのまま入力するオープンソース音声入力
 
 ### 🖼️ Generative UI とエージェントフロントエンド
 
