@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "google-research",
+  "repo": "harness2",
+  "default_branch": "main",
+  "stargazers_count": 31193,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "a5e91206948cd3d5bbed30c2a951923020e780d2",
+    "committed_at": "2026-10-14T02:22:49Z"
+  },
+  "descriptions": {
+    "de": "",
+    "en": "",
+    "es": "",
+    "fr": "",
+    "ja": "",
+    "ko": "",
+    "pt": "",
+    "ru": "",
+    "zh": ""
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "a5e91206948cd3d5bbed30c2a951923020e780d2",
+      "translated_at": "2026-12-21T06:24:43Z"
+    }
+  }
+}
