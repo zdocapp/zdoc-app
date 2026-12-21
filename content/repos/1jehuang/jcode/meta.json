@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "owner": "1jehuang",
+  "repo": "jcode",
+  "default_branch": "master",
+  "stargazers_count": 23186,
+  "topics": [
+    "ai",
+    "ai-agent",
+    "ai-coding-agent",
+    "claude",
+    "cli",
+    "coding-agent",
+    "llm",
+    "mcp",
+    "openai",
+    "rust",
+    "terminal",
+    "tui"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "44bd6a231ef5d9704e4134e536a40b1e05560f16",
+    "committed_at": "2026-12-20T18:31:59Z"
+  },
+  "descriptions": {
+    "de": "Hochleistungs-Coding-Agent-Harness in Rust, entwickelt für anspruchsvolle Multi-Agent-Dev-Workflows.",
+    "en": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows.",
+    "es": "Harness de agentes de programación de alto rendimiento escrito en Rust, creado para flujos de trabajo de desarrollo multiagente intensivos.",
+    "fr": "Harness d'agents de codage haute performance écrit en Rust, conçu pour les workflows de développement multi-agents intensifs.",
+    "ja": "Rust で書かれた高性能なコーディングエージェントハーネス。負荷の高いマルチエージェント開発ワークフロー向けに構築されています。",
+    "ko": "Rust로 작성된 고성능 코딩 에이전트 하네스로, 대규모 멀티 에이전트 개발 워크플로를 위해 구축되었습니다.",
+    "pt": "Harness de agentes de programação de alto desempenho escrito em Rust, criado para fluxos de trabalho de desenvolvimento multiagente intensivos.",
+    "ru": "Высокопроизводительный harness для агентов программирования на Rust, созданный для интенсивных многоагентных рабочих процессов разработки.",
+    "zh": "用 Rust 编写的高性能编码 Agent harness，专为繁重的多 Agent 开发工作流打造。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "44bd6a231ef5d9704e4134e536a40b1e05560f16",
+      "translated_at": "2026-12-21T06:26:18Z"
+    }
+  }
+}
