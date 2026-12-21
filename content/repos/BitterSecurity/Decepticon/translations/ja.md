@@ -138,8 +138,20 @@ decepticon           # Start the core stack and drop into the terminal CLI
 デフォルト起動ではローカルのコアサービス（LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph、サンドボックス）を立ち上げ、ターミナル CLI を起動します。専門ワークロード（BloodHound CE、Sliver C2、REA/Ghidra）はオンデマンドで起動します。
 
 **Windows（PowerShell、ネイティブ）**
+
+インストーラーをダウンロードして内容を確認してから実行してください。
+
 ```powershell
-irm https://decepticon.red/install.ps1 | iex
+$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
+Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
+$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
+$installerSource
+```
+
+表示されたスクリプトを確認した後、同じ PowerShell セッションを開いたまま、確認済みのそのスクリプトテキストを実行し、続けて Decepticon を起動します。
+
+```powershell
+& ([scriptblock]::Create($installerSource))
 decepticon onboard
 decepticon
 ```

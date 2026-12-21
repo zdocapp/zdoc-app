@@ -139,8 +139,20 @@ decepticon           # Start the core stack and drop into the terminal CLI
 기본 시작 시 로컬 핵심 서비스(LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph, 샌드박스)가 실행되며 터미널 CLI가 열립니다. 전문 워크로드(BloodHound CE, Sliver C2, REA/Ghidra)는 필요할 때 온디맨드로 시작됩니다.
 
 **Windows(PowerShell, 네이티브)**
+
+설치 프로그램을 다운로드하고 실행하기 전에 검토하세요:
+
 ```powershell
-irm https://decepticon.red/install.ps1 | iex
+$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
+Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
+$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
+$installerSource
+```
+
+표시된 스크립트를 검토한 후 동일한 PowerShell 세션을 열어 둔 상태에서 검토한 스크립트 텍스트를 실행한 다음 Decepticon을 시작하세요:
+
+```powershell
+& ([scriptblock]::Create($installerSource))
 decepticon onboard
 decepticon
 ```

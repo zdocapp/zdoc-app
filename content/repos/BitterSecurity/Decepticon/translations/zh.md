@@ -138,8 +138,20 @@ decepticon           # Start the core stack and drop into the terminal CLI
 默认启动会拉起本地核心服务（LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph 和沙箱）并启动终端 CLI。专用工作负载（BloodHound CE、Sliver C2、REA/Ghidra）将按需启动。
 
 **Windows（原生 PowerShell）**
+
+运行前请先下载并检查安装脚本：
+
 ```powershell
-irm https://decepticon.red/install.ps1 | iex
+$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
+Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
+$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
+$installerSource
+```
+
+检查完显示的脚本后，保持同一个 PowerShell 会话打开，运行同一份已检查的脚本文本，然后启动 Decepticon：
+
+```powershell
+& ([scriptblock]::Create($installerSource))
 decepticon onboard
 decepticon
 ```

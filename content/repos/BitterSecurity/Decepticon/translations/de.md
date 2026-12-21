@@ -139,8 +139,20 @@ decepticon           # Start the core stack and drop into the terminal CLI
 Der Standardstart fährt die lokalen Kerndienste (LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph und Sandbox) hoch und startet die Terminal-CLI. Spezialisierte Workloads (BloodHound CE, Sliver C2, REA/Ghidra) werden bei Bedarf gestartet.
 
 **Windows (PowerShell, nativ)**
+
+Laden Sie den Installer herunter und prüfen Sie ihn, bevor Sie ihn ausführen:
+
 ```powershell
-irm https://decepticon.red/install.ps1 | iex
+$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
+Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
+$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
+$installerSource
+```
+
+Nachdem Sie das angezeigte Skript geprüft haben, halten Sie dieselbe PowerShell-Sitzung geöffnet und führen Sie genau diesen geprüften Skripttext aus, und starten Sie dann Decepticon:
+
+```powershell
+& ([scriptblock]::Create($installerSource))
 decepticon onboard
 decepticon
 ```
