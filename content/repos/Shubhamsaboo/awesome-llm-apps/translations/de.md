@@ -162,7 +162,7 @@ streamlit run travel_agent.py
 
 ### 🗣️ Sprach-KI-Agenten
 
-*Baue Sprach-KI-Agenten mit Echtzeit-Konversationen, Sprachgenerierung und multimodalen Interaktionen.*
+*Entwickle Voice AI Agents mit Echtzeit-Konversationen, Sprachgenerierung und multimodalen Interaktionen.*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) – Selbstgeführte Audiotouren passend zu Standort, Interessen und Tempo
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) – Sprachantworten, fundiert auf deiner eigenen Dokumentation

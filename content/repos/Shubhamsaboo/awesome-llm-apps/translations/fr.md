@@ -162,7 +162,7 @@ streamlit run travel_agent.py
 
 ### 🗣️ Agents IA vocaux
 
-*Créez des agents IA vocaux avec des conversations en temps réel, la génération de parole et des interactions multimodales.*
+*Créez des Voice AI Agents avec des conversations en temps réel, de la génération vocale et des interactions multimodales.*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - Visites audio autonomes adaptées à votre position, vos intérêts et votre rythme
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - Réponses vocales fondées sur votre propre documentation

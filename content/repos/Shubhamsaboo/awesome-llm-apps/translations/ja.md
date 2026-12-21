@@ -162,7 +162,7 @@ streamlit run travel_agent.py
 
 ### 🗣️ 音声 AI エージェント
 
-*リアルタイムの会話、音声生成、マルチモーダルなインタラクションを備えた音声 AI エージェントを構築します。*
+*リアルタイムの会話、音声生成、マルチモーダルなインタラクションを備えた Voice AI Agents を構築します。*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - 現在地、興味、ペースに合わせたセルフガイド音声ツアー
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - 自社ドキュメントに基づく音声カスタマーサポート

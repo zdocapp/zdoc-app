@@ -162,7 +162,7 @@ streamlit run travel_agent.py
 
 ### 🗣️ 语音 AI Agent
 
-*构建具备实时对话、语音生成与多模态交互能力的语音 AI Agent。*
+*构建支持实时对话、语音生成和多模态交互的 Voice AI Agents。*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - 根据你的位置、兴趣与节奏定制自助语音导览
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - 基于自有文档提供有据可依的语音客服回复

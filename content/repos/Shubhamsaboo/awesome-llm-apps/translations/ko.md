@@ -162,7 +162,7 @@ streamlit run travel_agent.py
 
 ### 🗣️ 음성 AI 에이전트
 
-*실시간 대화, 음성 생성, 멀티모달 상호작용을 지원하는 Voice AI 에이전트를 구축합니다.*
+*실시간 대화, 음성 생성, 멀티모달 상호작용을 지원하는 Voice AI Agents를 구축하세요.*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - 위치, 관심사, 속도에 맞춘 셀프 가이드 오디오 투어
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - 자체 문서에 근거한 음성 고객 지원 응답
