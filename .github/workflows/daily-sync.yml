@@ -6,16 +6,13 @@ name: Daily README Incremental & Trending API Sync
 #   - Defers NEW, INCOMPLETE, and giant (> 50 KB) repos cleanly to local Coding Agent
 #   - Enforces hard USD cost cap (--max-cost-usd) and full strict validation + Astro build gate
 #
+# Triggered daily at 00:00 UTC (08:00 BJT) via Cloudflare Workers Cron Trigger (`web/wrangler.jsonc`
+# -> `web/worker/scheduled.ts`) calling `workflow_dispatch` for deterministic on-time execution,
+# or manually via GitHub Actions UI.
+#
 # Switch provider/model anytime via repository Variables (`LLM_PROVIDER`, `LLM_MODEL`, `TRENDING_MODEL`)
 # or manual `workflow_dispatch` inputs. First-round default: `gemini` (`gemini-3.5-flash-lite`).
 on:
-  schedule:
-    # Primary slot: 08:37 BJT (00:37 UTC) — after UTC midnight rollover & past 00:00–00:30 UTC rush,
-    # still inside DeepSeek's 50% off-peak window (before 09:00 BJT).
-    - cron: "37 0 * * *"
-    # Backup idempotent slot: 12:23 BJT (04:23 UTC) — off-peak noon window (12:00–14:00 BJT, also 50% off on DeepSeek),
-    # 0-token no-op if the morning run succeeded and nothing new arrived; catches any midnight-hour GitHub cron drop.
-    - cron: "23 4 * * *"
   workflow_dispatch:
     inputs:
       repo:
@@ -24,6 +21,11 @@ on:
         default: ""
       skip_trending:
         description: "Skip GitHub Trending sync for this run"
+        type: boolean
+        required: false
+        default: false
+      skip_if_trending_exists:
+        description: "Skip GitHub Trending sync if today's snapshot already exists (set by Cloudflare Cron trigger)"
         type: boolean
         required: false
         default: false
@@ -134,9 +136,9 @@ jobs:
         id: precheck
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          EVENT_NAME: ${{ github.event_name }}
           INPUT_REPO: ${{ inputs.repo }}
           INPUT_SKIP_TRENDING: ${{ inputs.skip_trending }}
+          INPUT_SKIP_IF_TRENDING_EXISTS: ${{ inputs.skip_if_trending_exists }}
         run: |
           ARGS=("content/scripts/check-updates.mjs" "--json")
           if [ -n "$INPUT_REPO" ]; then
@@ -164,7 +166,7 @@ jobs:
           RUN_TRENDING="true"
           if [ "$INPUT_SKIP_TRENDING" = "true" ] || [ -n "$INPUT_REPO" ]; then
             RUN_TRENDING="false"
-          elif [ "$EVENT_NAME" = "schedule" ] && [ -f "$TODAY_TRENDING" ]; then
+          elif [ "$INPUT_SKIP_IF_TRENDING_EXISTS" = "true" ] && [ -f "$TODAY_TRENDING" ]; then
             echo "Today's trending snapshot already exists ($TODAY_TRENDING); skipping."
             RUN_TRENDING="false"
           fi

@@ -14,6 +14,7 @@ import {
   maybeHandleAutoOnboard,
   type OnboardEnv,
 } from "./onboard";
+import { handleDailySyncCron } from "./scheduled";
 
 interface Env extends OnboardEnv {
   ASSETS: Fetcher;
@@ -286,5 +287,9 @@ export default {
     }
 
     return serveNotFound(url.origin, env);
+  },
+
+  async scheduled(controller: ScheduledController, env: Env): Promise<void> {
+    await handleDailySyncCron(controller, env);
   },
 } satisfies ExportedHandler<Env>;
