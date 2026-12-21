@@ -106,7 +106,7 @@ streamlit run travel_agent.py
 
 ### 🌱 Базовые ИИ-агенты
 
-*Однофайловые агенты, которым нужен только API-ключ — отличный способ начать.*
+*Начните с CSV или поста в блоге, а затем переходите к продвинутым ИИ-агентам, которые анализируют отчеты о прибыли или исследуют открытые реестры.*
 
 *   [🎙️ AI Blog to Podcast Agent](starter_ai_agents/ai_blog_to_podcast_agent/) — Превращает любой URL блога в озвученный выпуск подкаста
 *   [❤️‍🩹 AI Breakup Recovery Agent](starter_ai_agents/ai_breakup_recovery_agent/) — Команда агентов, помогающая справиться с переживаниями после расставания
@@ -116,21 +116,12 @@ streamlit run travel_agent.py
 *   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) — Промпт на входе, MP3-трек на выходе
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) — Персонализированные маршруты путешествий по дням
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) — Агент с кошельком, оплачивающий нужные данные за каждый вызов без API-ключей
-*   [✨ Gemini Multimodal Agent](starter_ai_agents/multimodal_ai_agent/) — Анализ видео и веб-поиск в одном агенте
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) — Несколько LLM дают ответы, а один агент объединяет лучший результат
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) — Анализ акций в реальном времени на базе Grok
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) — Мультиагентное исследование тем с помощью OpenAI Agents SDK
-*   [🕸️ Web Scraping AI Agent](starter_ai_agents/web_scraping_ai_agent/) — Опишите, что нужно извлечь, и агент выполнит парсинг
-
-### 🚀 Продвинутые ИИ-агенты
-
-*Агенты производственного уровня с инструментами, памятью и многошаговым рассуждением.*
-
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) — Фотографии помещения на входе, план ремонта и фотореалистичные рендеры на выходе
 *   [🧠 DevPulse AI — Мультиагентная разведка технических сигналов](advanced_ai_agents/multi_agent_apps/devpulse_ai/) — Агрегирует и оценивает технические сигналы в ежедневный аналитический дайджест
-*   [🔍 AI Deep Research Agent](advanced_ai_agents/single_agent_apps/ai_deep_research_agent/) — Глубокое веб-исследование с OpenAI Agents SDK и Firecrawl
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) — Мультиагентный анализ стартапов для венчурных инвестиций на Gemini 3
-*   [🔬 AI Research Planner & Executor (Google Interactions API)](advanced_ai_agents/single_agent_apps/research_agent_gemini_interaction_api) — Многоэтапное исследование с сохранением состояния диалога и автогенерацией инфографики
 *   [🤝 AI Consultant Agent](advanced_ai_agents/single_agent_apps/ai_consultant_agent) — Анализ рынка и стратегические рекомендации на основе актуального веб-поиска
 *   [🏗️ AI System Architect Agent](advanced_ai_agents/single_agent_apps/ai_system_architect_r1/) — Архитектурные ревью с рассуждениями DeepSeek R1 и Claude
 *   [💰 AI Financial Coach Agent](advanced_ai_agents/multi_agent_apps/ai_financial_coach_agent/) — Персонализированный анализ бюджета, долгов и сбережений
@@ -145,9 +136,7 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) — Контекст, отраслевые инсайты и стратегические сводки перед встречей
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) — Агенты, переписывающие собственные рабочие процессы с помощью EvoAgentX
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) — Генерирует конкурентные карточки для отдела продаж в реальном времени
-*   [🎧 AI Social Media News and Podcast Agent](advanced_ai_agents/multi_agent_apps/ai_news_and_podcast_agents/) — Собирает материалы из проверенных источников в сводки и сгенерированные подкасты
 *   [🌐 Openwork — Открытый агент автоматизации браузера](https://github.com/accomplish-ai/coworker) <sub>↗ внешний</sub> — Агент с открытым исходным кодом, управляющий реальным браузером
-*   [🛡️ Trust-Gated Multi-Agent Research Team](advanced_ai_agents/multi_agent_apps/trust_gated_agent_team/) — Каждый агент проверен, каждое действие записано в цепочку аудита с хешированием
 
 ### 🛰️ Постоянно работающие агенты (Always-on)
 

@@ -106,7 +106,7 @@ streamlit run travel_agent.py
 
 ### 🌱 スターター AI エージェント
 
-*API キーだけで動く単一ファイルのエージェント — 最初のステップに最適です。*
+*CSV やブログ記事から始めて、決算説明会の分析や公開記録の調査を行う高度な AI エージェントへと進みましょう。*
 
 *   [🎙️ AI Blog to Podcast Agent](starter_ai_agents/ai_blog_to_podcast_agent/) - あらゆるブログ URL をナレーション付きポッドキャストエピソードに変換
 *   [❤️‍🩹 AI Breakup Recovery Agent](starter_ai_agents/ai_breakup_recovery_agent/) - 失恋後の落ち込みに寄り添って立ち直りを支援するエージェントチーム
@@ -116,21 +116,12 @@ streamlit run travel_agent.py
 *   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) - プロンプトを入力するだけで MP3 トラックを出力
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) - 日ごとのパーソナライズされた旅行プランを作成
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - ウォレットを備え、必要なデータを呼び出しごとに支払うエージェント（API キー不要）
-*   [✨ Gemini Multimodal Agent](starter_ai_agents/multimodal_ai_agent/) - 動画解析と Web 検索を 1 つのエージェントで実行
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 複数の LLM が回答し、1 つのエージェントが最良の回答を統合
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) - Grok によるリアルタイム株式分析
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - OpenAI Agents SDK を用いたマルチエージェント調査
-*   [🕸️ Web Scraping AI Agent](starter_ai_agents/web_scraping_ai_agent/) - 抽出したい内容を記述するだけでエージェントがスクレイピング
-
-### 🚀 高度な AI エージェント
-
-*ツール、メモリ、マルチステップ推論を備えた本番志向のエージェント。*
-
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) - 部屋の写真を入力すると、改装プランとフォトリアルなレンダリング画像を出力
 *   [🧠 DevPulse AI - マルチエージェント・シグナルインテリジェンス](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - 技術シグナルを収集・スコアリングし、日次インテリジェンスダイジェストを作成
-*   [🔍 AI Deep Research Agent](advanced_ai_agents/single_agent_apps/ai_deep_research_agent/) - OpenAI Agents SDK と Firecrawl による包括的な Web リサーチ
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) - Gemini 3 を用いたマルチエージェントのスタートアップ投資分析
-*   [🔬 AI Research Planner & Executor (Google Interactions API)](advanced_ai_agents/single_agent_apps/research_agent_gemini_interaction_api) - ステートフルな対話と自動生成インフォグラフィックによる多段階リサーチ
 *   [🤝 AI Consultant Agent](advanced_ai_agents/single_agent_apps/ai_consultant_agent) - ライブ Web 調査に基づく市場分析と戦略提案
 *   [🏗️ AI System Architect Agent](advanced_ai_agents/single_agent_apps/ai_system_architect_r1/) - DeepSeek R1 の推論と Claude を組み合わせたアーキテクチャレビュー
 *   [💰 AI Financial Coach Agent](advanced_ai_agents/multi_agent_apps/ai_financial_coach_agent/) - 個別の予算・負債・貯蓄分析
@@ -145,9 +136,7 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - 会議前に背景情報、業界動向、戦略ブリーフを準備
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - EvoAgentX を用いて自身のワークフローを書き換えるエージェント
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) - 競合対策のセールスバトルカードをリアルタイム生成
-*   [🎧 AI Social Media News and Podcast Agent](advanced_ai_agents/multi_agent_apps/ai_news_and_podcast_agents/) - 信頼できる情報源をキュレーションして要約とポッドキャストを生成
 *   [🌐 Openwork - オープンブラウザ自動化エージェント](https://github.com/accomplish-ai/coworker) <sub>↗ 外部</sub> - 実際のブラウザを操作するオープンソースエージェント
-*   [🛡️ Trust-Gated Multi-Agent Research Team](advanced_ai_agents/multi_agent_apps/trust_gated_agent_team/) - 全エージェントを検証し、全アクションをハッシュ連鎖監査ログに記録
 
 ### 🛰️ 常駐型エージェント（Always-on）
 

@@ -3,7 +3,7 @@
   "owner": "Shubhamsaboo",
   "repo": "awesome-llm-apps",
   "default_branch": "main",
-  "stargazers_count": 148602,
+  "stargazers_count": 148719,
   "topics": [
     "agents",
     "llms",
@@ -15,8 +15,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-    "committed_at": "2026-12-20T05:29:00Z"
+    "sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+    "committed_at": "2026-12-21T03:27:16Z"
   },
   "descriptions": {
     "de": "Über 100 KI-Agenten, Agent Skills und RAG-Apps – kostenlos und Open Source.",
@@ -31,36 +31,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     },
     "es": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     },
     "fr": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     },
     "ja": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     },
     "ko": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     },
     "pt": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     },
     "ru": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     },
     "zh": {
-      "source_sha": "7ea33bc93760969fee755dcf388a60b1b8f07988",
-      "translated_at": "2026-12-20T05:32:30Z"
+      "source_sha": "02e2833a0a80f27aadc239bb57d43c070cbd6734",
+      "translated_at": "2026-12-21T05:36:10Z"
     }
   }
 }

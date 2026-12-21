@@ -106,7 +106,7 @@ streamlit run travel_agent.py
 
 ### 🌱 Starter-KI-Agenten
 
-*Einzeldatei-Agenten, die nur mit einem API-Key laufen – ideal für den Einstieg.*
+*Beginne mit einer CSV oder einem Blogbeitrag und entdecke dann fortgeschrittene KI-Agenten, die Earnings Calls analysieren oder öffentliche Register untersuchen.*
 
 *   [🎙️ AI Blog to Podcast Agent](starter_ai_agents/ai_blog_to_podcast_agent/) – Verwandle jede Blog-URL in eine vertonte Podcast-Episode
 *   [❤️‍🩹 AI Breakup Recovery Agent](starter_ai_agents/ai_breakup_recovery_agent/) – Ein Agenten-Team, das dich nach einer Trennung durch das emotionale Tief begleitet
@@ -116,21 +116,12 @@ streamlit run travel_agent.py
 *   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) – Prompt rein, MP3-Track raus
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) – Personalisierte Reisepläne Tag für Tag
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) – Ein Agent mit Wallet, der benötigte Daten pro Abruf bezahlt – ganz ohne API-Keys
-*   [✨ Gemini Multimodal Agent](starter_ai_agents/multimodal_ai_agent/) – Videoanalyse plus Websuche in einem Agenten
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) – Mehrere LLMs antworten, ein Aggregator formt die beste Antwort
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) – Aktienanalysen in Echtzeit mit Grok
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) – Multi-Agenten-Themenrecherche mit dem OpenAI Agents SDK
-*   [🕸️ Web Scraping AI Agent](starter_ai_agents/web_scraping_ai_agent/) – Beschreibe, was extrahiert werden soll, und der Agent scrapt es
-
-### 🚀 Fortgeschrittene KI-Agenten
-
-*Produktionsnahe Agenten mit Tools, Gedächtnis und mehrstufigem Reasoning.*
-
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) – Fotos deiner Räume rein, Renovierungsplan und fotorealistische Renderings raus
 *   [🧠 DevPulse AI – Multi-Agent Signal Intelligence](advanced_ai_agents/multi_agent_apps/devpulse_ai/) – Aggregiert und bewertet technische Signale zu einem täglichen Intelligence-Digest
-*   [🔍 AI Deep Research Agent](advanced_ai_agents/single_agent_apps/ai_deep_research_agent/) – Umfassende Webrecherche mit dem OpenAI Agents SDK und Firecrawl
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) – Multi-Agenten-Investmentanalyse für Startups mit Gemini 3
-*   [🔬 AI Research Planner & Executor (Google Interactions API)](advanced_ai_agents/single_agent_apps/research_agent_gemini_interaction_api) – Mehrstufige Recherche mit zustandsbehafteten Konversationen und automatisch generierten Infografiken
 *   [🤝 AI Consultant Agent](advanced_ai_agents/single_agent_apps/ai_consultant_agent) – Marktanalysen und Strategieempfehlungen mit Live-Webrecherche
 *   [🏗️ AI System Architect Agent](advanced_ai_agents/single_agent_apps/ai_system_architect_r1/) – Architektur-Reviews mit DeepSeek-R1-Reasoning plus Claude
 *   [💰 AI Financial Coach Agent](advanced_ai_agents/multi_agent_apps/ai_financial_coach_agent/) – Personalisierte Budget-, Schulden- und Sparanalyse
@@ -145,9 +136,7 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) – Kontext, Brancheneinblicke und Strategiebriefings noch vor dem Termin
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) – Agenten, die ihre eigenen Workflows mit EvoAgentX umschreiben
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) – Erstellt Wettbewerbs-Battle-Cards für den Vertrieb in Echtzeit
-*   [🎧 AI Social Media News and Podcast Agent](advanced_ai_agents/multi_agent_apps/ai_news_and_podcast_agents/) – Kuratiert deine vertrauenswürdigen Quellen zu Briefings und generierten Podcasts
 *   [🌐 Openwork – Offener Browser-Automatisierungs-Agent](https://github.com/accomplish-ai/coworker) <sub>↗ extern</sub> – Open-Source-Agent, der einen echten Browser bedient
-*   [🛡️ Trust-Gated Multi-Agent Research Team](advanced_ai_agents/multi_agent_apps/trust_gated_agent_team/) – Jeder Agent verifiziert, jede Aktion in einem Hash-verketteten Audit-Trail
 
 ### 🛰️ Always-on-Agenten
 

@@ -106,7 +106,7 @@ streamlit run travel_agent.py
 
 ### 🌱 入门级 AI Agent
 
-*仅需一个 API Key 即可运行的单文件 Agent —— 极佳的入门起点。*
+*从一份 CSV 或一篇博客文章开始，再探索能够分析财报电话会或调查公开记录的高级 AI Agent。*
 
 *   [🎙️ AI Blog to Podcast Agent](starter_ai_agents/ai_blog_to_podcast_agent/) - 将任意博客 URL 转换为带旁白的播客单集
 *   [❤️‍🩹 AI Breakup Recovery Agent](starter_ai_agents/ai_breakup_recovery_agent/) - 陪伴你走出分手低谷的 Agent 团队
@@ -116,21 +116,12 @@ streamlit run travel_agent.py
 *   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) - 输入提示词，直接输出 MP3 音轨
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) - 个性化逐日旅行行程规划
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - 自带钱包、按次付费获取所需数据的 Agent — 无需 API Key
-*   [✨ Gemini Multimodal Agent](starter_ai_agents/multimodal_ai_agent/) - 集视频分析与网页搜索于一体的 Agent
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 多个 LLM 分别作答，由一个 Agent 聚合出最佳回答
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) - 由 Grok 驱动的实时股票分析
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - 基于 OpenAI Agents SDK 的多 Agent 主题研究
-*   [🕸️ Web Scraping AI Agent](starter_ai_agents/web_scraping_ai_agent/) - 描述需要提取的信息，Agent 自动完成抓取
-
-### 🚀 进阶 AI Agent
-
-*具备工具调用、记忆能力与多步推理的生产级风格 Agent。*
-
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) - 输入空间照片，输出翻新方案与照片级效果图
 *   [🧠 DevPulse AI - 多 Agent 技术信号情报](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - 聚合技术信号并评分，生成每日情报简报
-*   [🔍 AI Deep Research Agent](advanced_ai_agents/single_agent_apps/ai_deep_research_agent/) - 基于 OpenAI Agents SDK 与 Firecrawl 的深度网页研究
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) - 基于 Gemini 3 的多 Agent 创业投资尽调分析
-*   [🔬 AI Research Planner & Executor (Google Interactions API)](advanced_ai_agents/single_agent_apps/research_agent_gemini_interaction_api) - 支持有状态对话与自动生成信息图的多阶段研究
 *   [🤝 AI Consultant Agent](advanced_ai_agents/single_agent_apps/ai_consultant_agent) - 结合实时网页研究的市场分析与战略建议
 *   [🏗️ AI System Architect Agent](advanced_ai_agents/single_agent_apps/ai_system_architect_r1/) - 结合 DeepSeek R1 推理与 Claude 的系统架构评审
 *   [💰 AI Financial Coach Agent](advanced_ai_agents/multi_agent_apps/ai_financial_coach_agent/) - 个性化预算、债务与储蓄分析
@@ -145,9 +136,7 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - 会前为你准备背景资料、行业洞察与策略简报
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - 借助 EvoAgentX 自我改写工作流的 Agent
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) - 实时生成竞品销售作战卡
-*   [🎧 AI Social Media News and Podcast Agent](advanced_ai_agents/multi_agent_apps/ai_news_and_podcast_agents/) - 从可信来源精选内容，生成简报与播客
 *   [🌐 Openwork - 开源浏览器自动化 Agent](https://github.com/accomplish-ai/coworker) <sub>↗ 外部链接</sub> - 操作真实浏览器的开源 Agent
-*   [🛡️ Trust-Gated Multi-Agent Research Team](advanced_ai_agents/multi_agent_apps/trust_gated_agent_team/) - 每个 Agent 均经验证，每项操作写入哈希链审计日志
 
 ### 🛰️ 常驻型 Agent（Always-on）
 

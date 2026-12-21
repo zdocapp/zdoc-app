@@ -106,7 +106,7 @@ streamlit run travel_agent.py
 
 ### 🌱 스타터 AI 에이전트
 
-*API 키 하나만으로 실행되는 단일 파일 에이전트 — 시작하기에 가장 좋은 모음입니다.*
+*CSV 파일이나 블로그 글로 시작한 뒤, 실적 발표를 분석하거나 공개 기록을 조사하는 고급 AI 에이전트를 살펴보세요.*
 
 *   [🎙️ AI Blog to Podcast Agent](starter_ai_agents/ai_blog_to_podcast_agent/) - 어떤 블로그 URL이든 내레이션이 포함된 팟캐스트 에피소드로 변환
 *   [❤️‍🩹 AI Breakup Recovery Agent](starter_ai_agents/ai_breakup_recovery_agent/) - 이별 후 감정을 추스를 수 있도록 대화를 이끌어 주는 에이전트 팀
@@ -116,21 +116,12 @@ streamlit run travel_agent.py
 *   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) - 프롬프트 입력만으로 MP3 트랙 생성
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) - 맞춤형 일자별 여행 일정 생성
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - API 키 없이 지갑으로 필요한 데이터를 호출당 결제하는 에이전트
-*   [✨ Gemini Multimodal Agent](starter_ai_agents/multimodal_ai_agent/) - 영상 분석과 웹 검색을 하나로 결합한 에이전트
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 여러 LLM이 응답하고 하나의 에이전트가 최상의 답변을 통합
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) - Grok 기반 실시간 주식 분석
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - OpenAI Agents SDK 기반 멀티 에이전트 주제 리서치
-*   [🕸️ Web Scraping AI Agent](starter_ai_agents/web_scraping_ai_agent/) - 추출할 내용을 설명하면 에이전트가 직접 스크래핑
-
-### 🚀 고급 AI 에이전트
-
-*도구, 메모리, 다단계 추론을 갖춘 프로덕션 스타일 에이전트.*
-
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) - 공간 사진을 입력하면 리모델링 계획과 실사급 렌더링을 생성
 *   [🧠 DevPulse AI - 멀티 에이전트 시그널 인텔리전스](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - 기술 시그널을 수집·평가해 일일 인텔리전스 다이제스트로 정리
-*   [🔍 AI Deep Research Agent](advanced_ai_agents/single_agent_apps/ai_deep_research_agent/) - OpenAI Agents SDK와 Firecrawl을 활용한 심층 웹 리서치
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) - Gemini 3 기반 멀티 에이전트 스타트업 투자 실사
-*   [🔬 AI Research Planner & Executor (Google Interactions API)](advanced_ai_agents/single_agent_apps/research_agent_gemini_interaction_api) - 상태 유지 대화와 자동 생성 인포그래픽을 갖춘 다단계 리서치
 *   [🤝 AI Consultant Agent](advanced_ai_agents/single_agent_apps/ai_consultant_agent) - 실시간 웹 조사 기반 시장 분석 및 전략 제언
 *   [🏗️ AI System Architect Agent](advanced_ai_agents/single_agent_apps/ai_system_architect_r1/) - DeepSeek R1 추론과 Claude를 결합한 아키텍처 리뷰
 *   [💰 AI Financial Coach Agent](advanced_ai_agents/multi_agent_apps/ai_financial_coach_agent/) - 개인 맞춤형 예산, 부채, 저축 분석
@@ -145,9 +136,7 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - 회의 전 배경 정보, 업계 인사이트, 전략 브리프 준비
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - EvoAgentX로 자신의 워크플로를 스스로 재작성하는 에이전트
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) - 실시간 경쟁 영업 배틀 카드 생성
-*   [🎧 AI Social Media News and Podcast Agent](advanced_ai_agents/multi_agent_apps/ai_news_and_podcast_agents/) - 신뢰할 수 있는 소스를 큐레이션해 브리프와 팟캐스트를 생성
 *   [🌐 Openwork - 오픈 브라우저 자동화 에이전트](https://github.com/accomplish-ai/coworker) <sub>↗ 외부</sub> - 실제 브라우저를 조작하는 오픈소스 에이전트
-*   [🛡️ Trust-Gated Multi-Agent Research Team](advanced_ai_agents/multi_agent_apps/trust_gated_agent_team/) - 모든 에이전트를 검증하고 모든 작업을 해시 체인 감사 로그에 기록
 
 ### 🛰️ 상시 실행 에이전트 (Always-on)
 
