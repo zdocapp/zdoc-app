@@ -189,6 +189,10 @@
     { "owner": "0x4m4", "repo": "hexstrike-ai", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-19" },
     { "owner": "seemoo-lab", "repo": "openhaystack", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-20" },
     { "owner": "hona1902", "repo": "5400-NoteBook_final", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es"] },
-    { "owner": "ag-ui-protocol", "repo": "ag-ui", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-21" }
+    { "owner": "ag-ui-protocol", "repo": "ag-ui", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-21" },
+    { "owner": "1jehuang", "repo": "jcode", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-21" },
+    { "owner": "google-research", "repo": "harness2", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-21" },
+    { "owner": "SnailSploit", "repo": "Claude-Red", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-21" },
+    { "owner": "openhackai", "repo": "OpenHack", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-21" }
   ]
 }
