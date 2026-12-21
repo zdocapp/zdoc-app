@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "owner": "ag-ui-protocol",
+  "repo": "ag-ui",
+  "default_branch": "main",
+  "stargazers_count": 23490,
+  "topics": [
+    "ag-ui-protocol",
+    "agent-frontend",
+    "agent-ui",
+    "agentic-workflow",
+    "ai-agents"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1d6f8e179c3afac602abdebe34ef1c7b85acfa20",
+    "committed_at": "2026-12-19T02:09:44Z"
+  },
+  "descriptions": {
+    "de": "AG-UI: das Agent-User Interaction Protocol. Bringt Agents in Frontend-Anwendungen.",
+    "en": "AG-UI: the Agent-User Interaction Protocol. Bring Agents into Frontend Applications.",
+    "es": "AG-UI: el Agent-User Interaction Protocol. Lleva Agents a las aplicaciones frontend.",
+    "fr": "AG-UI : l'Agent-User Interaction Protocol. Intègre les Agents dans les applications frontend.",
+    "ja": "AG-UI: Agent-User Interaction Protocol。Agent をフロントエンドアプリケーションに組み込みます。",
+    "ko": "AG-UI: Agent-User Interaction Protocol. Agent를 프런트엔드 애플리케이션에 통합합니다.",
+    "pt": "AG-UI: o Agent-User Interaction Protocol. Leva Agents para aplicações frontend.",
+    "ru": "AG-UI: Agent-User Interaction Protocol. Интегрирует Agents во фронтенд-приложения.",
+    "zh": "AG-UI：Agent-User Interaction Protocol。将 Agent 引入前端应用。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "1d6f8e179c3afac602abdebe34ef1c7b85acfa20",
+      "translated_at": "2026-12-21T06:09:36Z"
+    }
+  }
+}
