@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "owner": "openhackai",
+  "repo": "OpenHack",
+  "default_branch": "main",
+  "stargazers_count": 3209,
+  "topics": [
+    "agents",
+    "ai",
+    "cybersecurity",
+    "hacking",
+    "llm",
+    "pentest",
+    "sast",
+    "security"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f28a45807bf8508aabd9eca37a87c2c4ef5243e6",
+    "committed_at": "2026-12-20T22:42:41Z"
+  },
+  "descriptions": {
+    "de": "Das #1 Open-Source-Pentest-Harness",
+    "en": "The #1 Open Source Pentest Harness",
+    "es": "El harness de pentest de código abierto n.º 1",
+    "fr": "Le harness de pentest open source n° 1",
+    "ja": "No.1 オープンソースのペンテストハーネス",
+    "ko": "1위 오픈 소스 펜테스트 하네스",
+    "pt": "O harness de pentest de código aberto nº 1",
+    "ru": "Открытый pentest-harness №1",
+    "zh": "排名第一的开源渗透测试 harness"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "f28a45807bf8508aabd9eca37a87c2c4ef5243e6",
+      "translated_at": "2026-12-21T06:26:18Z"
+    }
+  }
+}
