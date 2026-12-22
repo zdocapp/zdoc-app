@@ -10,28 +10,52 @@
   "source": {
     "lang": "zh",
     "path": "README.md",
-    "sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e",
-    "committed_at": "2026-05-20T13:03:18Z"
+    "sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+    "committed_at": "2026-12-21T12:32:54Z"
   },
   "descriptions": {
-    "de": "Local-First-Wissensdatenbank für GitHub-Ressourcen für Obsidian",
+    "de": "Local-First-Wissensdatenbank für GitHub-Ressourcen in Obsidian",
     "en": "Local-first GitHub resource knowledge vault for Obsidian",
     "es": "Bóveda de conocimiento local-first de recursos de GitHub para Obsidian",
-    "fr": "Base de connaissances locale-first de ressources GitHub pour Obsidian",
+    "fr": "Base de connaissances local-first de ressources GitHub pour Obsidian",
     "ja": "Obsidian 向けのローカルファーストな GitHub リソースナレッジベース",
     "ko": "Obsidian용 로컬 우선 GitHub 리소스 지식 저장소",
     "pt": "Base de conhecimento local-first de recursos do GitHub para Obsidian",
-    "ru": "Локальная база знаний ресурсов GitHub для Obsidian (local-first)",
-    "zh": "面向 Obsidian 的本地优先 GitHub 资源知识库工具"
+    "ru": "Локальная база знаний по ресурсам GitHub для Obsidian",
+    "zh": "面向 Obsidian 的本地优先 GitHub 资源知识库"
   },
   "translations": {
-    "de": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" },
-    "en": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" },
-    "es": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" },
-    "fr": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" },
-    "ja": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" },
-    "ko": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" },
-    "pt": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" },
-    "ru": { "source_sha": "d2772afae27fcd3aa3e092bf97d232b2cc612a7e", "translated_at": "2026-12-02T03:45:13Z" }
+    "de": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    },
+    "en": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    },
+    "es": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    },
+    "fr": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    },
+    "ja": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    },
+    "ko": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    },
+    "pt": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    },
+    "ru": {
+      "source_sha": "09bc65d13fe5c7eddba1e388af005c2b1bb05030",
+      "translated_at": "2026-12-22T01:35:34Z"
+    }
   }
 }

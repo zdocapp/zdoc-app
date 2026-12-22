@@ -11,35 +11,28 @@
 <a href="https://zdoc.app/ru/densw/github_repovault">Русский</a> |
 <a href="https://zdoc.app/zh/densw/github_repovault">中文</a>
 
-GitHub RepoVault is a local-first GitHub resource knowledge vault tool. It collects GitHub repositories, articles, and video links, automatically fetches metadata, categorizes and organizes them, and syncs repository READMEs into a Markdown knowledge vault that can be opened directly in Obsidian.
+RepoVault is a locally hosted bookmark vault for open-source projects. Paste a GitHub link to save it, or sync your own GitHub Stars. When you forget a repository name, search by purpose, tags, and personal notes. If you worry a project might be deleted, enable source backup to keep a local ZIP copy.
 
-The project is suited for anyone who frequently stars open-source projects and wants to consolidate resources from Star / Watching / Fork into a local knowledge base. All runtime data is stored locally by default, and API keys and GitHub tokens are read only from environment variables or `.env`, never written to the database.
+![RepoVault desktop collection using sample data](docs/images/home.png)
 
-## Interface Preview
+## Daily Workflow
 
-![RepoVault Home Preview](https://github.com/densw/github_repovault/blob/main/docs/images/home.png?raw=true)
+1. **Save** — Paste repository, file, README, or Issue links into the home input box, one per line. Saving by link does not require starring the repo. The same repository collected from different entry points is merged into one entry, while specific page links remain in the details view.
+2. **Organize** — Describe purpose with categories and tags. Pin frequently visited projects and jot down your own use case. You can also manually import repositories from Watching, Fork, or browser history.
+3. **Find** — Try searching for "screen recording GIF". Multiple terms can match across different fields. You can also filter by category, source, or save time, or search inside local READMEs.
+4. **Protect Source** — Enable source backup for important projects and confirm the local file after the first successful download. Pinned status and source backup can be toggled independently.
 
-## Key Features
+## Sync & Updates
 
-- Batch link import: supports manually pasting multiple URLs.
-- GitHub account import: supports importing starred, watched, and forked repositories.
-- Browser history import: extracts visited GitHub repositories from local browser history.
-- README sync: prioritizes saving the original upstream `README.md`.
-- Chinese README: saves native Chinese READMEs as `README_ZH.md` when found, or fetches a synced Chinese version via zdoc.
-- AI-assisted classification: can use DeepSeek or OpenAI to generate categories, summaries, tags, and save reasons; falls back to offline rules when no key is configured.
-- Obsidian-friendly: generates Markdown directories and indexes organized by `Category/Subcategory/ResourceName`.
-- Local Git maintenance: can clone / pull saved GitHub repositories into local `repos/`.
-- Local web UI: FastAPI + Jinja2 templates + vanilla JavaScript, with no frontend build step.
+| Task | Default Frequency | Behavior |
+| --- | --- | --- |
+| Sync my Stars | Off by default; when enabled: check on startup, check new items hourly, full reconciliation daily | Requires a GitHub Token that can read your Stars. Initial sync fetches all items in batches; unstarred flags are only updated after a full check succeeds |
+| Refresh saved metadata | Daily (configurable to weekly) | Checks descriptions and READMEs for all active GitHub bookmarks, including link-only items |
+| Back up important projects | Downloads immediately when enabled, then follows metadata checks | Downloads and verifies a new ZIP when the default branch commit changes; replaces the local file only on success |
 
-## Tech Stack
+Scheduled tasks do not run while the service is stopped; overdue items are caught up after restart. Run only one service process to avoid concurrent background jobs. Unstarring does not remove local bookmarks; moving an item to the trash pauses updates.
 
-- Python 3.10+
-- FastAPI
-- SQLite
-- Jinja2
-- Vanilla JavaScript / CSS
-- pytest
-- Docker / Docker Compose
+**Each important project keeps only the latest successful source backup.** If the upstream repository is unreachable or download verification fails, the existing local file is preserved. Turning off backup only stops future updates. When permanently deleting an item, check whether to delete the ZIP as well. Backups do not include full Git history, other branches, submodules, or Release assets. Do not rely on it for Git LFS large files or external dependencies. For earlier versions or protection against local drive failure, keep separate backups.
 
 ## Quick Start
 
@@ -52,18 +45,14 @@ cd github_repovault
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-py -m pip install -U pip
-py -m pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -r requirements.txt
 
 Copy-Item .env.example .env
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8011
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8011
 ```
 
-Open:
-
-```text
-http://127.0.0.1:8011
-```
+Open [Local Vault](http://127.0.0.1:8011) in your browser.
 
 ### macOS / Linux
 
@@ -78,14 +67,10 @@ python -m pip install -U pip
 python -m pip install -r requirements.txt
 
 cp .env.example .env
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8011
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8011
 ```
 
-Open:
-
-```text
-http://127.0.0.1:8011
-```
+Open [Local Vault](http://127.0.0.1:8011) in your browser.
 
 ## Docker Startup
 
@@ -106,12 +91,12 @@ Docker mounts runtime data to the host:
 
 ```text
 ./.env   本地配置和密钥
-./data   SQLite 数据库
+./data   SQLite 数据库、定期更新的 README、源码 ZIP 和检查状态
 ./vault  Obsidian Markdown 知识库
 ./repos  克隆下来的 GitHub 仓库
 ```
 
-These directories are local runtime artifacts and are not recommended to be committed to public repositories.
+These directories are local runtime artifacts and should not be committed to public repositories.
 
 ## Configuration
 
@@ -127,7 +112,7 @@ GITHUB_API_BASE_URL=https://api.github.com
 DEEPSEEK_MODEL=deepseek-v4-pro
 OPENAI_MODEL=gpt-5.5
 
-TRANSLATION_PROVIDER=zdoc
+TRANSLATION_PROVIDER=disabled
 ```
 
 Common settings:
@@ -140,44 +125,35 @@ Common settings:
 | `GITHUB_API_BASE_URL` | GitHub API base URL, defaults to `https://api.github.com` |
 | `TRANSLATION_PROVIDER` | Source for Chinese READMEs; options: `zdoc`, `api`, `disabled` |
 
-If no AI key is configured, the project still runs, falling back to offline rules for classification and summaries.
+Fresh installations default to local rule-based classification with external translation disabled. No AI key is required to bookmark public projects. Enabling online classification or translation sends the required content to the selected provider. When upgrading an existing instance, review your existing settings and `.env` to avoid unintended external calls. GitHub requests still require internet access, while saved content can be viewed offline.
 
-## Workflow
+## Local Storage
 
-```mermaid
-flowchart LR
-  A["提交链接或导入来源"] --> B["抓取网页 / GitHub 元数据"]
-  B --> C["AI 或离线规则分类"]
-  C --> D["写入 SQLite"]
-  D --> E["生成 Obsidian Markdown"]
-  E --> F["同步原始 README"]
-  F --> G["保存中文 README"]
-  F --> H["可选 clone / pull 仓库"]
-```
+Back up your existing data and keep your `.env` before upgrading. Missing database columns are added automatically on startup. Default paths:
 
-Core directory layout:
-
-```text
-app/                 应用代码
-app/services/        分类、导入、GitHub、README 同步、Vault 写入等服务
-app/templates/       Jinja2 页面模板
-app/static/          前端 JavaScript 和 CSS
-tests/               pytest 测试
-data/                本地数据库，运行时生成，不提交
-vault/               本地 Obsidian 知识库，运行时生成，不提交
-repos/               本地克隆仓库，运行时生成，不提交
-```
+| Path | Contents |
+| --- | --- |
+| `data/knowledge.db` | SQLite bookmark records, categories, tags, personal notes, and settings |
+| `data/backups/<id>.zip` | The single automatic source backup for an important project |
+| `data/backups/<id>.md`, `<id>.json` | Most recently fetched README and check status |
+| `vault/` | Project notes and indexes ready to open in Obsidian |
+| `repos/` | Working directory for manual Git clone/pull operations, independent of scheduled ZIP backups |
 
 ## API Overview
 
 | Method | Path | Description |
 | --- | --- | --- |
 | `POST` | `/api/links` | Submit one or more links |
+| `POST` | `/api/stars` | Full sync of your Stars, merged by source |
+| `POST` | `/api/check` | Immediately check all active GitHub bookmarks |
+| `POST` | `/api/items/{id}/check` | Check a single repository |
+| `GET` | `/api/items/{id}/zip` | Download the saved source archive |
+| `POST` | `/api/categories` | Create or update categories |
 | `GET` | `/api/items` | Query resource list |
 | `PATCH` | `/api/items/{id}` | Edit resource metadata |
 | `DELETE` | `/api/items/{id}` | Move to trash |
 | `POST` | `/api/items/{id}/restore` | Restore from trash |
-| `DELETE` | `/api/items/{id}/permanent` | Permanently delete index record |
+| `DELETE` | `/api/items/{id}/permanent` | Permanently delete a trashed record; pass `?delete_zip=true` explicitly to also delete the source archive |
 | `POST` | `/api/items/{id}/reclassify` | Reclassify |
 | `POST` | `/api/import/browser-history` | Import GitHub repositories from browser history |
 | `POST` | `/api/import/github` | Import from GitHub Star / Watching / Fork |
@@ -189,9 +165,11 @@ repos/               本地克隆仓库，运行时生成，不提交
 | `POST` | `/api/github/token` | Set GitHub token for the current process |
 | `DELETE` | `/api/github/token` | Clear GitHub token from the current process |
 
-Import endpoints support `?wait=1` so scripts can wait for task completion.
+Browser history and GitHub batch import endpoints support `?wait=1`. Send `PATCH /api/items/{id}` with `{"backup_enabled":true}` to enable source backup. Send `PUT /api/settings` with `{"refresh_days":"7","sync_stars":"1"}` to switch to weekly metadata checks and enable Star sync.
 
 ## Development & Testing
+
+The app uses Python 3.10+, FastAPI, SQLite, Jinja2, and vanilla JavaScript/CSS. No frontend build step is required.
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -228,7 +206,7 @@ Least-privilege permissions are recommended for GitHub tokens. Public repository
 
 ## FAQ
 
-### GitHub API 403 or insufficient rate limit
+### GitHub API 403 or rate limit exceeded
 
 Set `GITHUB_TOKEN` in `.env`, or temporarily paste a GitHub Personal Access Token on the settings page and retry.
 
@@ -236,7 +214,7 @@ Set `GITHUB_TOKEN` in `.env`, or temporarily paste a GitHub Personal Access Toke
 
 Check `TRANSLATION_PROVIDER`:
 
-- `zdoc`: attempts to fetch the Chinese README from zdoc.
+- `zdoc`: fetches translations from indexed public repository pages. Go to "Settings → Classification & Translation → README Translation", select `zdoc` and save, then click "Check Now" on the project detail page. Scheduled checks also refresh translations. The Chinese file `README_ZH.md` is stored alongside local project notes and can be viewed or downloaded from the detail page. It is never pushed upstream or written into the source ZIP. Existing files are kept if a repo is not indexed or fetching fails.
 - `api`: uses configured DeepSeek or OpenAI for translation.
 - `disabled`: saves only the original upstream README and any existing Chinese README in the repository.
 

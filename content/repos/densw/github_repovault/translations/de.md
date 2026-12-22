@@ -11,35 +11,28 @@
 <a href="https://zdoc.app/ru/densw/github_repovault">Русский</a> |
 <a href="https://zdoc.app/zh/densw/github_repovault">中文</a>
 
-GitHub RepoVault ist ein Local-First-Wissensdatenbank-Tool für GitHub-Ressourcen. Es sammelt GitHub-Repositories, Artikel und Videolinks, ruft automatisch Metadaten ab, kategorisiert und organisiert sie und synchronisiert Repository-READMEs in eine Markdown-Wissensdatenbank, die direkt in Obsidian geöffnet werden kann.
+RepoVault ist eine lokal betriebene Lesezeichen-Sammlung für Open-Source-Projekte. Füge einfach einen GitHub-Link ein oder synchronisiere deine eigenen GitHub-Stars. Wenn du einen Repository-Namen vergessen hast, suche nach Einsatzzweck, Tags und eigenen Notizen. Falls ein Projekt gelöscht werden könnte, aktiviere das Quellcode-Backup, um lokal eine ZIP-Kopie aufzubewahren.
 
-Dieses Projekt eignet sich für alle, die häufig Open-Source-Projekte mit Sternen markieren und Ressourcen aus Star / Watching / Fork in einer lokalen Wissensbasis konsolidieren möchten. Alle Laufzeitdaten werden standardmäßig lokal gespeichert; API-Keys und GitHub-Tokens werden ausschließlich aus Umgebungsvariablen oder `.env` gelesen und niemals in die Datenbank geschrieben.
+![RepoVault Desktop-Sammlung mit Beispieldaten](docs/images/home.png)
 
-## Oberflächenvorschau
+## Täglicher Einsatz
 
-![RepoVault-Startseitenvorschau](https://github.com/densw/github_repovault/blob/main/docs/images/home.png?raw=true)
+1. **Sammeln** — Füge Repository-, Datei-, README- oder Issue-Links zeilenweise in das Eingabefeld auf der Startseite ein. Für gespeicherte Links ist kein Star nötig. Dasselbe Repository aus verschiedenen Quellen wird zusammengeführt; konkrete Seitenlinks bleiben in der Detailansicht erhalten.
+2. **Ordnen** — Beschreibe den Zweck mit Kategorien und Tags. Markiere häufig genutzte Projekte als Favoriten und notiere dein Einsatzszenario. Projekte aus Watching, Fork oder dem Browserverlauf lassen sich ebenfalls manuell importieren.
+3. **Wiederfinden** — Suche etwa nach „Bildschirmaufnahme GIF“. Mehrere Begriffe können auf verschiedene Felder verteilt sein. Zusätzlich kannst du nach Kategorie, Quelle oder Speicherzeit filtern oder lokale READMEs durchsuchen.
+4. **Quellcode sichern** — Aktiviere für wichtige Projekte das Quellcode-Backup und prüfe die lokale Datei nach dem ersten erfolgreichen Download. Favoriten-Markierung und Quellcode-Backup sind unabhängig voneinander steuerbar.
 
-## Hauptfunktionen
+## Synchronisierung & Updates
 
-- Massenimport von Links: Unterstützt das manuelle Einfügen mehrerer URLs.
-- Import von GitHub-Konten: Unterstützt den Import von Repositories aus Star, Watching und Fork.
-- Import aus dem Browserverlauf: Extrahiert besuchte GitHub-Repositories aus dem lokalen Browserverlauf.
-- README-Synchronisierung: Speichert bevorzugt die ursprüngliche `README.md` des Upstream-Repositories.
-- Chinesische README: Speichert bei Erkennung einer nativen chinesischen README diese als `README_ZH.md` oder bezieht eine synchronisierte chinesische Version über zdoc.
-- KI-gestützte Kategorisierung: Kann DeepSeek oder OpenAI nutzen, um Kategorien, Zusammenfassungen, Tags und Speicherbegründungen zu generieren; ohne Key greift eine Offline-Fallback-Kategorisierung.
-- Obsidian-freundlich: Erzeugt Markdown-Verzeichnisse und -Indizes nach dem Schema `Kategorie/Unterkategorie/Ressourcenname`.
-- Lokale Git-Wartung: Kann gespeicherte GitHub-Repositories lokal nach `repos/` klonen oder pullen (`clone` / `pull`).
-- Lokale Web-Oberfläche: FastAPI + Jinja2-Templates + natives JavaScript, ohne Frontend-Build-Pipeline.
+| Aufgabe | Standardintervall | Verhalten |
+| --- | --- | --- |
+| Meine Stars synchronisieren | Standardmäßig aus; aktiviert: Prüfung beim Start, stündlich neue Einträge, täglich vollständiger Abgleich | Benötigt ein GitHub-Token mit Leserecht für eigene Stars. Der erste Sync lädt stapelweise alle Einträge; das Entfernen eines Stars wird erst nach erfolgreichem Vollabgleich markiert |
+| Gespeicherte Daten aktualisieren | Täglich (umstellbar auf wöchentlich) | Prüft Beschreibung und README aller aktiven GitHub-Einträge, einschließlich reiner Link-Lesezeichen |
+| Wichtige Projekte sichern | Sofortiger Download beim Aktivieren, danach mit den Datenprüfungen | Lädt bei neuen Commits auf dem Standard-Branch ein neues ZIP herunter, prüft es und ersetzt die lokale Datei erst bei Erfolg |
 
-## Tech-Stack
+Während der Dienst gestoppt ist, laufen keine geplanten Aufgaben; überfällige Prüfungen werden nach dem Neustart nachgeholt. Betreibe möglichst nur einen Dienstprozess, um parallele Hintergrundjobs zu vermeiden. Das Entfernen eines Stars löscht keine lokalen Einträge; das Verschieben in den Papierkorb pausiert Updates.
 
-- Python 3.10+
-- FastAPI
-- SQLite
-- Jinja2
-- Natives JavaScript / CSS
-- pytest
-- Docker / Docker Compose
+**Für jedes wichtige Projekt wird nur das letzte erfolgreiche Quellcode-Backup aufbewahrt.** Ist das Upstream-Repository nicht erreichbar oder schlägt die Prüfung fehl, bleibt die lokale Datei erhalten. Das Deaktivieren des Backups stoppt nur künftige Aktualisierungen. Achte beim endgültigen Löschen darauf, ob das ZIP mitgelöscht werden soll. Das Backup enthält weder vollständige Git-Historie noch andere Branches, Submodule oder Release-Anhänge. Verlasse dich nicht darauf für große Git-LFS-Dateien oder externe Abhängigkeiten. Für ältere Stände oder Schutz vor Festplattenausfall lege separate Backups an.
 
 ## Schnellstart
 
@@ -52,18 +45,14 @@ cd github_repovault
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 
-py -m pip install -U pip
-py -m pip install -r requirements.txt
+python -m pip install -U pip
+python -m pip install -r requirements.txt
 
 Copy-Item .env.example .env
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8011
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8011
 ```
 
-Öffnen Sie:
-
-```text
-http://127.0.0.1:8011
-```
+Öffne [Lokale Sammlung](http://127.0.0.1:8011) im Browser.
 
 ### macOS / Linux
 
@@ -78,14 +67,10 @@ python -m pip install -U pip
 python -m pip install -r requirements.txt
 
 cp .env.example .env
-python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8011
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8011
 ```
 
-Öffnen Sie:
-
-```text
-http://127.0.0.1:8011
-```
+Öffne [Lokale Sammlung](http://127.0.0.1:8011) im Browser.
 
 ## Docker-Start
 
@@ -96,26 +81,26 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Standard-Dienstadresse:
+Standard-Serviceadresse:
 
 ```text
 http://127.0.0.1:8011
 ```
 
-Docker bindet Laufzeitdaten in den Host ein:
+Docker bindet Laufzeitdaten auf den Host ein:
 
 ```text
 ./.env   本地配置和密钥
-./data   SQLite 数据库
+./data   SQLite 数据库、定期更新的 README、源码 ZIP 和检查状态
 ./vault  Obsidian Markdown 知识库
 ./repos  克隆下来的 GitHub 仓库
 ```
 
 Diese Verzeichnisse sind lokale Laufzeitartefakte und sollten nicht in öffentliche Repositories committet werden.
 
-## Konfigurationshinweise
+## Konfiguration
 
-Kopieren Sie `.env.example` nach `.env` und füllen Sie die Felder nach Bedarf aus:
+Kopiere `.env.example` nach `.env` und fülle die gewünschten Felder aus:
 
 ```env
 DEEPSEEK_API_KEY=
@@ -127,71 +112,64 @@ GITHUB_API_BASE_URL=https://api.github.com
 DEEPSEEK_MODEL=deepseek-v4-pro
 OPENAI_MODEL=gpt-5.5
 
-TRANSLATION_PROVIDER=zdoc
+TRANSLATION_PROVIDER=disabled
 ```
 
-Häufige Konfigurationsoptionen:
+Häufige Einstellungen:
 
-| Option | Beschreibung |
+| Einstellung | Beschreibung |
 | --- | --- |
-| `DEEPSEEK_API_KEY` | DeepSeek API Key für KI-Kategorisierung oder Übersetzungs-Fallback |
-| `OPENAI_API_KEY` | OpenAI API Key für KI-Kategorisierung oder Übersetzungs-Fallback |
-| `GITHUB_TOKEN` | GitHub Personal Access Token zur Erhöhung des API-Rate-Limits |
-| `GITHUB_API_BASE_URL` | GitHub-API-Adresse, Standard `https://api.github.com` |
-| `TRANSLATION_PROVIDER` | Quelle für chinesische READMEs, wahlweise `zdoc`, `api` oder `disabled` |
+| `DEEPSEEK_API_KEY` | DeepSeek-API-Key für KI-Klassifizierung oder Übersetzungs-Fallback |
+| `OPENAI_API_KEY` | OpenAI-API-Key für KI-Klassifizierung oder Übersetzungs-Fallback |
+| `GITHUB_TOKEN` | GitHub Personal Access Token für höhere API-Limits |
+| `GITHUB_API_BASE_URL` | GitHub-API-Basis-URL, Standard `https://api.github.com` |
+| `TRANSLATION_PROVIDER` | Quelle für chinesische READMEs: `zdoc`, `api`, `disabled` |
 
-Wenn kein KI-Key konfiguriert ist, funktioniert das Projekt dennoch – Kategorisierung und Zusammenfassung nutzen dann Offline-Regeln als Fallback.
+Neuinstallationen nutzen standardmäßig lokale Regelklassifizierung und deaktivierte externe Übersetzung. Zum Sammeln öffentlicher Projekte ist kein KI-Key erforderlich. Bei aktivierter Online-Klassifizierung oder -Übersetzung werden die benötigten Inhalte an den gewählten Dienst gesendet. Prüfe beim Upgrade bestehender Instanzen deine Einstellungen und `.env`, um unbeabsichtigte externe Aufrufe zu vermeiden. GitHub-Abrufe erfordern weiterhin Internetzugang; gespeicherte Inhalte sind offline einsehbar.
 
-## Arbeitsablauf
+## Lokaler Speicher
 
-```mermaid
-flowchart LR
-  A["提交链接或导入来源"] --> B["抓取网页 / GitHub 元数据"]
-  B --> C["AI 或离线规则分类"]
-  C --> D["写入 SQLite"]
-  D --> E["生成 Obsidian Markdown"]
-  E --> F["同步原始 README"]
-  F --> G["保存中文 README"]
-  F --> H["可选 clone / pull 仓库"]
-```
+Sichere vor einem Upgrade vorhandene Daten und behalte deine `.env`. Fehlende Datenbankspalten werden beim Start automatisch ergänzt. Standardpfade:
 
-Aufbau der Kernverzeichnisse:
-
-```text
-app/                 应用代码
-app/services/        分类、导入、GitHub、README 同步、Vault 写入等服务
-app/templates/       Jinja2 页面模板
-app/static/          前端 JavaScript 和 CSS
-tests/               pytest 测试
-data/                本地数据库，运行时生成，不提交
-vault/               本地 Obsidian 知识库，运行时生成，不提交
-repos/               本地克隆仓库，运行时生成，不提交
-```
+| Pfad | Inhalt |
+| --- | --- |
+| `data/knowledge.db` | SQLite-Sammlungsdaten, Kategorien, Tags, persönliche Notizen und Einstellungen |
+| `data/backups/<id>.zip` | Das einzige automatische Quellcode-Backup für ein wichtiges Projekt |
+| `data/backups/<id>.md`, `<id>.json` | Zuletzt abgerufenes README und Prüfstatus |
+| `vault/` | Projektnotizen und Indizes für Obsidian |
+| `repos/` | Arbeitsverzeichnis für manuelles Git-Klonen/Aktualisieren, unabhängig vom ZIP-Backup |
 
 ## API-Übersicht
 
 | Methode | Pfad | Beschreibung |
 | --- | --- | --- |
 | `POST` | `/api/links` | Einen oder mehrere Links einreichen |
+| `POST` | `/api/stars` | Eigene Stars vollständig synchronisieren und nach Quelle zusammenführen |
+| `POST` | `/api/check` | Alle aktiven GitHub-Einträge sofort prüfen |
+| `POST` | `/api/items/{id}/check` | Einzelnes Repository prüfen |
+| `GET` | `/api/items/{id}/zip` | Gespeichertes Quellcode-Archiv herunterladen |
+| `POST` | `/api/categories` | Kategorien anlegen oder anpassen |
 | `GET` | `/api/items` | Ressourcenliste abfragen |
 | `PATCH` | `/api/items/{id}` | Ressourceninformationen bearbeiten |
 | `DELETE` | `/api/items/{id}` | In den Papierkorb verschieben |
 | `POST` | `/api/items/{id}/restore` | Aus dem Papierkorb wiederherstellen |
-| `DELETE` | `/api/items/{id}/permanent` | Indexeintrag dauerhaft löschen |
-| `POST` | `/api/items/{id}/reclassify` | Neu kategorisieren |
+| `DELETE` | `/api/items/{id}/permanent` | Eintrag im Papierkorb endgültig löschen; nur mit explizitem `?delete_zip=true` wird auch das ZIP entfernt |
+| `POST` | `/api/items/{id}/reclassify` | Neu klassifizieren |
 | `POST` | `/api/import/browser-history` | GitHub-Repositories aus dem Browserverlauf importieren |
 | `POST` | `/api/import/github` | Aus GitHub Star / Watching / Fork importieren |
 | `POST` | `/api/git/update/{id}` | Einzelnes Repository aktualisieren und README synchronisieren |
 | `POST` | `/api/git/update-all` | Alle GitHub-Repositories aktualisieren |
-| `POST` | `/api/readme/backfill` | Fehlende READMEs im Batch nachsynchronisieren |
+| `POST` | `/api/readme/backfill` | Fehlende READMEs im Stapel nachsynchronisieren |
 | `GET` | `/api/settings` | Öffentliche Konfiguration anzeigen |
 | `PUT` | `/api/settings` | Lokale Konfiguration aktualisieren |
-| `POST` | `/api/github/token` | GitHub-Token für den aktuellen Prozess setzen |
-| `DELETE` | `/api/github/token` | GitHub-Token aus dem aktuellen Prozess löschen |
+| `POST` | `/api/github/token` | GitHub-Token für den laufenden Prozess setzen |
+| `DELETE` | `/api/github/token` | GitHub-Token aus dem laufenden Prozess entfernen |
 
-Import-Endpunkte unterstützen `?wait=1`, damit Skripte auf den Abschluss der Aufgabe warten können.
+Die Batch-Import-Endpunkte für Browserverlauf und GitHub unterstützen `?wait=1`. Mit `PATCH /api/items/{id}` und `{"backup_enabled":true}` aktivierst du das Quellcode-Backup. Mit `PUT /api/settings` und `{"refresh_days":"7","sync_stars":"1"}` stellst du auf wöchentliche Prüfungen um und aktivierst die Star-Synchronisierung.
 
-## Entwicklung und Tests
+## Entwicklung & Tests
+
+Die Anwendung nutzt Python 3.10+, FastAPI, SQLite, Jinja2 sowie natives JavaScript/CSS – ganz ohne Frontend-Build.
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
@@ -203,15 +181,15 @@ node --check app\static\app.js
 
 Projektkonventionen:
 
-- Das Backend bleibt FastAPI-basiert und setzt auf Local-First-Dateisystemspeicherung.
-- Das Frontend verwendet natives JavaScript ohne Node-Build-Toolchain.
-- Bei neuen Konfigurationsoptionen `.env.example` und README synchron aktualisieren.
-- Bei neuen Endpunkten oder zentralem Verhalten pytest-Tests ergänzen.
-- Keine `.env`, Datenbanken, persönlichen Wissensdatenbanken, geklonten Repositories oder Cache-Verzeichnisse committen.
+- Das Backend bleibt FastAPI-basiert und lokal-dateisystemorientiert.
+- Das Frontend nutzt natives JavaScript ohne Node-Build-Toolchain.
+- Bei neuen Optionen `.env.example` und README synchron aktualisieren.
+- Für neue Endpunkte oder Kernfunktionen pytest-Tests ergänzen.
+- Niemals `.env`, Datenbanken, persönliche Vaults, geklonte Repositories oder Cache-Verzeichnisse committen.
 
 ## Sicherheitshinweise
 
-Bitte committen Sie Folgendes nicht:
+Folgendes nicht committen:
 
 - `.env`
 - `data/`
@@ -220,26 +198,26 @@ Bitte committen Sie Folgendes nicht:
 - `.venv/`
 - `.idea/`
 - `.pytest_cache/`
-- Jegliche API-Keys, GitHub-Tokens, privaten Schlüssel, Cookies oder Browserverlaufsdatenbanken
+- API-Keys, GitHub-Tokens, private Schlüssel, Cookies oder Browserverlauf-Datenbanken
 
-`.env.example` im Repository enthält nur leere Felder; echte Geheimnisse gehören ausschließlich in die lokale `.env` oder Systemumgebungsvariablen.
+`.env.example` im Repository enthält nur leere Felder; echte Geheimnisse gehören ausschließlich in die lokale `.env` oder System-Umgebungsvariablen.
 
-Für GitHub-Tokens wird das Prinzip der minimalen Berechtigungen empfohlen. Für die README-Synchronisierung öffentlicher Repositories reicht in der Regel Lesezugriff auf öffentliche Inhalte; bei privaten Repositories vergeben Sie bitte nur Lesezugriff nach Bedarf.
+Für GitHub-Tokens gilt das Prinzip der minimalen Rechte. Für die README-Synchronisierung öffentlicher Repositories genügt Lesezugriff auf öffentliche Inhalte; für private Repositories vergib nur die nötigen Leserechte.
 
 ## Häufige Fragen
 
 ### GitHub API 403 oder erschöpftes Rate-Limit
 
-Setzen Sie `GITHUB_TOKEN` in `.env` oder fügen Sie vorübergehend ein GitHub Personal Access Token auf der Einstellungsseite ein und versuchen Sie es erneut.
+Setze `GITHUB_TOKEN` in `.env` oder füge auf der Einstellungsseite vorübergehend ein GitHub Personal Access Token ein und versuche es erneut.
 
-### Keine chinesische README generiert
+### Kein chinesisches README erstellt
 
-Prüfen Sie `TRANSLATION_PROVIDER`:
+Prüfe `TRANSLATION_PROVIDER`:
 
-- `zdoc`: Versucht, die chinesische README von zdoc abzurufen.
-- `api`: Verwendet das konfigurierte DeepSeek oder OpenAI zur Übersetzung.
-- `disabled`: Speichert nur die ursprüngliche Upstream-README sowie im Repository bereits vorhandene chinesische READMEs.
+- `zdoc`: Ruft Übersetzungen von indexierten öffentlichen Repository-Seiten ab. Wähle unter „Einstellungen → Klassifizierung & Übersetzung → README-Übersetzung“ `zdoc`, speichere und klicke auf der Projektdetailseite auf „Jetzt prüfen“. Auch geplante Prüfungen aktualisieren die Übersetzung. Die chinesische Datei `README_ZH.md` liegt neben den lokalen Projektnotizen und kann in der Detailansicht geöffnet oder heruntergeladen werden. Sie wird weder ins Upstream-Repository gepusht noch in das Quellcode-ZIP geschrieben. Ist ein Repo nicht indexiert oder schlägt der Abruf fehl, bleibt die vorhandene Datei erhalten.
+- `api`: Nutzt das konfigurierte DeepSeek oder OpenAI zur Übersetzung.
+- `disabled`: Speichert nur das ursprüngliche Upstream-README und im Repository vorhandene chinesische READMEs.
 
 ## Lizenz
 
-Dieses Projekt steht unter der [MIT License](LICENSE). Sie dürfen den Code frei verwenden, kopieren, verändern und verbreiten, müssen jedoch den ursprünglichen Copyright-Hinweis und den Lizenztext beibehalten.
+Dieses Projekt steht unter der [MIT License](LICENSE). Du darfst den Code frei nutzen, kopieren, verändern und weitergeben, sofern der ursprüngliche Urheberrechtsvermerk und Lizenztext erhalten bleiben.
