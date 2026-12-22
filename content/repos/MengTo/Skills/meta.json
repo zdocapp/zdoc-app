@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "MengTo",
+  "repo": "Skills",
+  "default_branch": "main",
+  "stargazers_count": 12466,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "358b054828a56d27577c8f2253c550f77f017f27",
+    "committed_at": "2026-12-21T09:29:35Z"
+  },
+  "descriptions": {
+    "de": "Agent-Skills für Designer und Entwickler, die Codex, Claude, Cursor und andere AI-Coding-Agents nutzen. Bei DesignCode unterrichte ich Kurse zum Erstellen von Apps und Spielen mit AI-Tools.",
+    "en": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+    "es": "Agent skills para diseñadores y creadores que usan Codex, Claude, Cursor y otros agentes de programación con IA. En DesignCode imparto cursos sobre cómo usar herramientas de IA para crear aplicaciones y juegos.",
+    "fr": "Agent skills pour les designers et créateurs utilisant Codex, Claude, Cursor et d'autres agents de codage IA. Chez DesignCode, je donne des cours sur l'utilisation d'outils IA pour créer des applications et des jeux.",
+    "ja": "Codex、Claude、Cursor などの AI コーディングエージェントを使うデザイナーやビルダー向けのエージェントスキル集。DesignCode では AI ツールでアプリやゲームを作る講座を教えています。",
+    "ko": "Codex, Claude, Cursor 등 AI 코딩 에이전트를 사용하는 디자이너와 빌더를 위한 에이전트 스킬입니다. DesignCode에서 AI 도구로 앱과 게임을 만드는 강의를 진행하고 있습니다.",
+    "pt": "Agent skills para designers e criadores que usam Codex, Claude, Cursor e outros agentes de programação com IA. Na DesignCode, ministro cursos sobre o uso de ferramentas de IA para criar aplicativos e jogos.",
+    "ru": "Agent skills для дизайнеров и разработчиков, использующих Codex, Claude, Cursor и других AI-агентов программирования. В DesignCode я веду курсы по созданию приложений и игр с помощью AI-инструментов.",
+    "zh": "专为使用 Codex、Claude、Cursor 等 AI 编码 Agent 的设计师与开发者打造的 Agent Skills。我在 DesignCode 教授如何用 AI 工具构建应用与游戏。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "358b054828a56d27577c8f2253c550f77f017f27",
+      "translated_at": "2026-12-22T01:20:20Z"
+    }
+  }
+}
