@@ -90,7 +90,8 @@ curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 <summary><b>Agent（MCP）</b></summary>
 
 - 内置本地 MCP 服务器，默认关闭（可在 Settings > MCP 中开启）
-- Agent 仅读取你授权的聊天内容并生成回复或表情回应建议；发送操作始终由你亲自确认执行，Agent 绝不会代发
+- 可选择允许 Agent 读取哪些聊天和频道。授予写入权限后，它们还可以发送消息、编辑或删除你的消息，以及添加或移除你的表情回应。
+- 默认情况下每项操作均需经你审核。你也可以[在单个聊天中临时跳过审核](docs/agent-actions.md#message-permissions)。
 - 一键配置接入 Claude Code、Codex CLI、Copilot CLI、VS Code 和 Cursor
 - 可直接从消息工具栏将消息转交给编程 Agent CLI 处理
 
@@ -125,7 +126,7 @@ curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 - 浏览器以独立配置档在无头模式下运行，仅在 Teams 要求登录时才弹出窗口。
 - `--endpoint` 可连接至你自行启动的 Chrome 实例。
 - 在 macOS 上，如果启动 Rusty Teams 后点击 Dock 中的 Chrome 没有打开窗口，请退出这两个应用，然后运行 `open --env TEAMS_CHROME_FIRST=1 -a "Rusty Teams"`。本次启动时，若 Chrome 处于关闭状态，Rusty Teams 会在自身的无头 Chrome 之前先以隐藏方式启动 Google Chrome，这样可恢复个人标签页；两个配置档保持相互独立。
-- 在 macOS 上，点击 Dock 中的 Firefox 图标可能只会激活无头 Teams 会话而不打开窗口。运行 `open -n -a Firefox` 可打开你日常使用的 Firefox 窗口，或在 Settings > General 中选择其他 Teams 会话浏览器。
+- 在 macOS 上，若 Firefox、Zen、LibreWolf 或 Floorp 当前未运行，Rusty Teams 会先在后台启动对应应用，以确保点击 Dock 图标时仍能打开你自己的浏览器窗口。这可能会恢复个人标签页，但两个配置档保持相互独立。
 
 </details>
 
@@ -220,9 +221,21 @@ Google Calendar 刷新令牌按账号 ID 存储在操作系统密钥环中，访
 
 | Crate | 职责 |
 |---|---|
-| `app` | GPUI 桌面端主应用，二进制名称 `teams` |
+| `app` | 二进制程序 `teams`：主窗口、登录、已加载组织、退出逻辑 |
 | `app-state` | 窗口读写的会话状态：聊天列表、消息行、通话操作 |
 | `app-call-model` | 通话窗口状态：画面平铺、参会者列表、主舞台、字幕 |
+| `app-conversation` | 当前打开的聊天或频道：消息、帖子、表情回应、建议草稿 |
+| `app-composer` | 消息编辑器、工具栏、附件 |
+| `app-call` | 通话与会议窗口、入会前预览、通话页面 |
+| `app-calendar` | 日历视图、日程弹窗、会议提议 |
+| `app-sidebar` | 侧边栏导航条、聊天与频道列表、动态面板、状态菜单 |
+| `app-notify` | 通知中心、轻提示与来电卡片 |
+| `app-settings` | 设置弹窗 |
+| `app-agents` | Agent 面板、启动弹窗与相关设置 |
+| `app-people` | 个人资料卡、账号切换器、发起新聊天、聊天与频道菜单 |
+| `app-viewers` | 图片、视频与文本查看器，支持 Mermaid 图表 |
+| `app-cards` | 自适应卡片（Adaptive Cards）与任务弹窗 |
+| `app-widgets` | 读取应用状态的共享视图：头像、标题栏、快捷键 |
 | `app-ui-kit` | 通用 UI 组件：消息文本、布局、设置控件 |
 | `app-base` | 主题、格式化工具、诊断、图片处理、更新器 |
 | `agents` | 本地编程 Agent CLI 集成：配置档、动作、提示词执行 |
