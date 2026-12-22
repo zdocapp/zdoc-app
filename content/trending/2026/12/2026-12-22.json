@@ -1,0 +1,692 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-22",
+  "updated_at": "2026-12-22T00:51:56.771Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "Leonxlnx",
+      "repo": "cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "descriptions": {
+        "de": "Filmreife Launch-Filme und Motion Design aus Code, inszeniert von deinem Coding-Agent.",
+        "en": "Cinematic launch films and motion design from code, directed by your coding agent.",
+        "es": "Películas de lanzamiento cinematográficas y motion design a partir de código, dirigidos por tu agente de programación.",
+        "fr": "Films de lancement cinématographiques et motion design générés à partir de code, dirigés par votre agent de codage.",
+        "ja": "コードからシネマティックなローンチ映像とモーションデザインを生成。コーディングエージェントが演出します。",
+        "ko": "코드로 제작하는 시네마틱 런치 필름과 모션 디자인, 코딩 에이전트가 연출합니다.",
+        "pt": "Filmes de lançamento cinematográficos e motion design a partir de código, dirigidos pelo seu agente de programação.",
+        "ru": "Кинематографичные ролики для запусков и motion design из кода, режиссируемые вашим кодинг-агентом.",
+        "zh": "由代码生成的电影级发布影片与动态设计，由你的编码 Agent 执导。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 8839,
+      "forks": 572,
+      "today_stars": 1926,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Leonxlnx",
+          "profile_url": "https://github.com/Leonxlnx",
+          "avatar": "https://avatars.githubusercontent.com/u/219127460?s=40&v=4"
+        },
+        {
+          "username": "ThomasKirst",
+          "profile_url": "https://github.com/ThomasKirst",
+          "avatar": "https://avatars.githubusercontent.com/u/4458383?s=40&v=4"
+        },
+        {
+          "username": "mogheess",
+          "profile_url": "https://github.com/mogheess",
+          "avatar": "https://avatars.githubusercontent.com/u/49838847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "google",
+      "repo": "GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+      "descriptions": {
+        "de": "Ein offenes Ökosystem aus parametrischen Menschenmodellen und Wahrnehmungs-Stacks, beginnend mit GNM Head.",
+        "en": "An open ecosystem of parametric human models and perception stacks, starting with GNM Head.",
+        "es": "Un ecosistema abierto de modelos humanos paramétricos y stacks de percepción, comenzando con GNM Head.",
+        "fr": "Un écosystème ouvert de modèles humains paramétriques et de stacks de perception, à commencer par GNM Head.",
+        "ja": "GNM Head を起点とする、パラメトリック人体モデルおよび知覚スタックのオープンエコシステム。",
+        "ko": "GNM Head를 시작으로 하는 파라메트릭 인체 모델 및 인식 스택의 오픈 생태계.",
+        "pt": "Um ecossistema aberto de modelos humanos paramétricos e stacks de percepção, começando pelo GNM Head.",
+        "ru": "Открытая экосистема параметрических моделей человека и стеков восприятия, начиная с GNM Head.",
+        "zh": "由参数化人体模型与感知技术栈组成的开放生态，从 GNM Head 起步。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 6645,
+      "forks": 588,
+      "today_stars": 1839,
+      "built_by": [
+        {
+          "username": "gaspardzoss",
+          "profile_url": "https://github.com/gaspardzoss",
+          "avatar": "https://avatars.githubusercontent.com/u/1136795?s=40&v=4"
+        },
+        {
+          "username": "bednarikjan",
+          "profile_url": "https://github.com/bednarikjan",
+          "avatar": "https://avatars.githubusercontent.com/u/5279482?s=40&v=4"
+        },
+        {
+          "username": "mircom-g",
+          "profile_url": "https://github.com/mircom-g",
+          "avatar": "https://avatars.githubusercontent.com/u/296568301?s=40&v=4"
+        },
+        {
+          "username": "alexanderwaldin",
+          "profile_url": "https://github.com/alexanderwaldin",
+          "avatar": "https://avatars.githubusercontent.com/u/3314985?s=40&v=4"
+        },
+        {
+          "username": "winbergs",
+          "profile_url": "https://github.com/winbergs",
+          "avatar": "https://avatars.githubusercontent.com/u/26604270?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "openhackai",
+      "repo": "OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "description": "The #1 Open Source Pentest Harness",
+      "descriptions": {
+        "de": "Das #1 Open-Source-Pentest-Harness",
+        "en": "The #1 Open Source Pentest Harness",
+        "es": "El harness de pentest de código abierto n.º 1",
+        "fr": "Le harness de pentest open source n° 1",
+        "ja": "No.1 オープンソースのペンテストハーネス",
+        "ko": "1위 오픈 소스 펜테스트 하네스",
+        "pt": "O harness de pentest de código aberto nº 1",
+        "ru": "Открытый pentest-harness №1",
+        "zh": "排名第一的开源渗透测试 harness"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 4085,
+      "forks": 667,
+      "today_stars": 1134,
+      "built_by": [
+        {
+          "username": "ananay",
+          "profile_url": "https://github.com/ananay",
+          "avatar": "https://avatars.githubusercontent.com/u/5569219?s=40&v=4"
+        },
+        {
+          "username": "kartikk-k",
+          "profile_url": "https://github.com/kartikk-k",
+          "avatar": "https://avatars.githubusercontent.com/u/88406357?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "debpalash",
+      "repo": "VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+      "descriptions": {
+        "de": "VoiceStudio ist die quelloffene, vollständig lokale ElevenLabs-Alternative – Voice Cloning, Voice Design, Video-Dubbing, Diktat, Transkription und Hörbuch-Erstellung in 646 Sprachen.",
+        "en": "VoiceStudio is the open-source, fully-local ElevenLabs alternative — voice cloning, voice design, video dubbing, dictation, transcription & audiobook creation in 646 languages.",
+        "es": "VoiceStudio es la alternativa open source y totalmente local a ElevenLabs: clonación de voz, diseño de voz, doblaje de video, dictado, transcripción y creación de audiolibros en 646 idiomas.",
+        "fr": "VoiceStudio est l'alternative open source et entièrement locale à ElevenLabs — clonage de voix, conception de voix, doublage vidéo, dictée, transcription et création de livres audio en 646 langues.",
+        "ja": "VoiceStudio はオープンソースで完全ローカルの ElevenLabs 代替ツールです。646 言語での音声クローン、音声デザイン、動画吹き替え、ディクテーション、文字起こし、オーディオブック作成に対応します。",
+        "ko": "VoiceStudio는 오픈 소스이자 완전 로컬 ElevenLabs 대안으로, 646개 언어에서 음성 복제, 음성 디자인, 비디오 더빙, 받아쓰기, 전사 및 오디오북 제작을 지원합니다.",
+        "pt": "VoiceStudio é a alternativa open source e totalmente local ao ElevenLabs — clonagem de voz, design de voz, dublagem de vídeo, ditado, transcrição e criação de audiolivros em 646 idiomas.",
+        "ru": "VoiceStudio — открытая и полностью локальная альтернатива ElevenLabs: клонирование голоса, дизайн голоса, дубляж видео, диктовка, транскрипция и создание аудиокниг на 646 языках.",
+        "zh": "VoiceStudio 是开源且完全本地的 ElevenLabs 替代方案——支持 646 种语言的语音克隆、语音设计、视频配音、听写、转录和有声书制作。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 133153,
+      "forks": 14967,
+      "today_stars": 1640,
+      "built_by": [
+        {
+          "username": "debpalash",
+          "profile_url": "https://github.com/debpalash",
+          "avatar": "https://avatars.githubusercontent.com/u/4178343?s=40&v=4"
+        },
+        {
+          "username": "velixio",
+          "profile_url": "https://github.com/velixio",
+          "avatar": "https://avatars.githubusercontent.com/u/270455167?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "DeryFerd",
+          "profile_url": "https://github.com/DeryFerd",
+          "avatar": "https://avatars.githubusercontent.com/u/114888155?s=40&v=4"
+        },
+        {
+          "username": "kevin9327",
+          "profile_url": "https://github.com/kevin9327",
+          "avatar": "https://avatars.githubusercontent.com/u/5299031?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "fastrepl",
+      "repo": "anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "descriptions": {
+        "de": "Open-Source, Local-First-AI-Notizbuch für private Meetings. Bot-frei, lokales SQLite, BYOK & native Rust/GPUI-Alternative zu Granola.",
+        "en": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+        "es": "Bloc de notas con IA de código abierto y local-first para reuniones privadas. Sin bots, SQLite local, BYOK y alternativa nativa en Rust/GPUI a Granola.",
+        "fr": "Bloc-notes IA open source et local-first pour les réunions privées. Sans bot, SQLite local, BYOK et alternative native Rust/GPUI à Granola.",
+        "ja": "プライベートな会議向けのオープンソース・ローカルファースト AI ノートパッド。ボット不要、ローカル SQLite、BYOK、Rust/GPUI ネイティブによる Granola の代替。",
+        "ko": "비공개 회의를 위한 오픈소스 로컬 우선 AI 노트패드. 봇 없이 로컬 SQLite, BYOK, 네이티브 Rust/GPUI 기반 Granola 대안.",
+        "pt": "Bloco de notas com IA de código aberto e local-first para reuniões privadas. Sem bots, SQLite local, BYOK e alternativa nativa em Rust/GPUI ao Granola.",
+        "ru": "Открытый local-first AI-блокнот для приватных встреч. Без ботов, локальный SQLite, BYOK и нативная альтернатива Granola на Rust/GPUI.",
+        "zh": "面向私密会议的开源、本地优先 AI 记事本。无需机器人，本地 SQLite，BYOK，基于原生 Rust/GPUI 的 Granola 替代方案。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 12540,
+      "forks": 969,
+      "today_stars": 793,
+      "built_by": [
+        {
+          "username": "yujonglee",
+          "profile_url": "https://github.com/yujonglee",
+          "avatar": "https://avatars.githubusercontent.com/u/61503739?s=40&v=4"
+        },
+        {
+          "username": "ComputelessComputer",
+          "profile_url": "https://github.com/ComputelessComputer",
+          "avatar": "https://avatars.githubusercontent.com/u/63365510?s=40&v=4"
+        },
+        {
+          "username": "duckduckhero",
+          "profile_url": "https://github.com/duckduckhero",
+          "avatar": "https://avatars.githubusercontent.com/u/16167972?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "HKUDS",
+      "repo": "Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "description": "\"Vibe-Trading: Your Personal Trading Agent\"",
+      "descriptions": {
+        "de": "„Vibe-Trading: Dein persönlicher Trading-Agent“",
+        "en": "\"Vibe-Trading: Your Personal Trading Agent\"",
+        "es": "«Vibe-Trading: Tu agente personal de trading»",
+        "fr": "« Vibe-Trading : votre agent de trading personnel »",
+        "ja": "「Vibe-Trading：あなた専用のトレーディングエージェント」",
+        "ko": "\"Vibe-Trading: 당신의 개인 트레이딩 에이전트\"",
+        "pt": "\"Vibe-Trading: Seu agente pessoal de trading\"",
+        "ru": "«Vibe-Trading: ваш персональный трейдинг-агент»",
+        "zh": "“Vibe-Trading：你的个人交易 Agent”"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 41700,
+      "forks": 6699,
+      "today_stars": 311,
+      "built_by": [
+        {
+          "username": "warren618",
+          "profile_url": "https://github.com/warren618",
+          "avatar": "https://avatars.githubusercontent.com/u/127300695?s=40&v=4"
+        },
+        {
+          "username": "shadowinlife",
+          "profile_url": "https://github.com/shadowinlife",
+          "avatar": "https://avatars.githubusercontent.com/u/2840631?s=40&v=4"
+        },
+        {
+          "username": "he-yufeng",
+          "profile_url": "https://github.com/he-yufeng",
+          "avatar": "https://avatars.githubusercontent.com/u/40085740?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "NVIDIA",
+      "repo": "garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "description": "the LLM vulnerability scanner",
+      "descriptions": {
+        "de": "Der LLM-Schwachstellenscanner",
+        "en": "the LLM vulnerability scanner",
+        "es": "El escáner de vulnerabilidades para LLM",
+        "fr": "Le scanner de vulnérabilités pour LLM",
+        "ja": "LLM 脆弱性スキャナー",
+        "ko": "LLM 취약점 스캐너",
+        "pt": "O scanner de vulnerabilidades para LLM",
+        "ru": "Сканер уязвимостей для LLM",
+        "zh": "LLM 漏洞扫描器"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 11891,
+      "forks": 1823,
+      "today_stars": 678,
+      "built_by": [
+        {
+          "username": "leondz",
+          "profile_url": "https://github.com/leondz",
+          "avatar": "https://avatars.githubusercontent.com/u/121934?s=40&v=4"
+        },
+        {
+          "username": "jmartin-tech",
+          "profile_url": "https://github.com/jmartin-tech",
+          "avatar": "https://avatars.githubusercontent.com/u/7873740?s=40&v=4"
+        },
+        {
+          "username": "patriciapampanelli",
+          "profile_url": "https://github.com/patriciapampanelli",
+          "avatar": "https://avatars.githubusercontent.com/u/38949950?s=40&v=4"
+        },
+        {
+          "username": "erickgalinkin",
+          "profile_url": "https://github.com/erickgalinkin",
+          "avatar": "https://avatars.githubusercontent.com/u/43585941?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "scenario-labs",
+      "repo": "skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "description": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
+      "descriptions": {
+        "de": "Produktionsreife Bilder, Videos, Audio und 3D aus jedem AI-Agenten: Skills, die das passende Modell wählen, Kosten vorab kalkulieren und Charaktere sowie Marken über Scenario MCP konsistent halten, plus Expertenteams zur Steuerung von Blender, Maya, ZBrush, Unreal und Unity.",
+        "en": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
+        "es": "Obtén imágenes, video, audio y 3D listos para producción desde cualquier agente de IA: skills que eligen el modelo adecuado, calculan el costo antes de gastar y mantienen la consistencia de personajes y marcas mediante Scenario MCP, además de equipos expertos que operan Blender, Maya, ZBrush, Unreal y Unity.",
+        "fr": "Obtenez des images, vidéos, sons et modèles 3D prêts pour la production depuis n'importe quel agent IA : des skills qui choisissent le bon modèle, estiment le coût avant de dépenser et assurent la cohérence des personnages et des marques via Scenario MCP, ainsi que des équipes d'experts pilotant Blender, Maya, ZBrush, Unreal et Unity.",
+        "ja": "あらゆる AI エージェントからプロダクション品質の画像・動画・音声・3D を生成できるスキル集。最適なモデル選定、事前コスト見積もり、Scenario MCP によるキャラクターやブランドの一貫性維持に加え、Blender、Maya、ZBrush、Unreal、Unity を操作する専門チームも備えています。",
+        "ko": "모든 AI 에이전트에서 프로덕션 수준의 이미지, 비디오, 오디오, 3D를 생성할 수 있는 스킬 모음입니다. 적합한 모델 선택, 사전 비용 산정, Scenario MCP를 통한 캐릭터 및 브랜드 일관성 유지와 더불어 Blender, Maya, ZBrush, Unreal, Unity를 제어하는 전문가 팀을 제공합니다.",
+        "pt": "Obtenha imagens, vídeos, áudio e 3D prontos para produção a partir de qualquer agente de IA: skills que escolhem o modelo certo, estimam o custo antes de gastar e mantêm a consistência de personagens e marcas via Scenario MCP, além de equipes especializadas que operam Blender, Maya, ZBrush, Unreal e Unity.",
+        "ru": "Получайте готовые к продакшену изображения, видео, аудио и 3D от любого AI-агента: skills, которые выбирают подходящую модель, рассчитывают стоимость заранее и сохраняют согласованность персонажей и брендов через Scenario MCP, а также экспертные команды для работы с Blender, Maya, ZBrush, Unreal и Unity.",
+        "zh": "让任意 AI Agent 生成可直接用于生产环境的图像、视频、音频与 3D 内容：这些 Skills 可自动挑选合适模型、在消费前预估费用，并通过 Scenario MCP 保持角色与品牌一致性，同时配备驱动 Blender、Maya、ZBrush、Unreal 和 Unity 的专家团队。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 5681,
+      "forks": 542,
+      "today_stars": 115,
+      "built_by": [
+        {
+          "username": "hervenivon",
+          "profile_url": "https://github.com/hervenivon",
+          "avatar": "https://avatars.githubusercontent.com/u/1057302?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "codex",
+          "profile_url": "https://github.com/codex",
+          "avatar": "https://avatars.githubusercontent.com/u/267193182?s=40&v=4"
+        },
+        {
+          "username": "joanbanbury",
+          "profile_url": "https://github.com/joanbanbury",
+          "avatar": "https://avatars.githubusercontent.com/u/354409316?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "affaan-m",
+      "repo": "ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "descriptions": {
+        "de": "Das System zur Leistungsoptimierung von Agent-Harnesses. Skills, Instinkte, Memory, Sicherheit und Research-First-Entwicklung für Claude Code, Codex, Opencode, Cursor und mehr.",
+        "en": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+        "es": "El sistema de optimización de rendimiento para agent harnesses. Skills, instintos, memoria, seguridad y desarrollo centrado en la investigación para Claude Code, Codex, Opencode, Cursor y más.",
+        "fr": "Le système d'optimisation des performances pour agent harnesses. Skills, instincts, mémoire, sécurité et développement axé sur la recherche pour Claude Code, Codex, Opencode, Cursor et plus encore.",
+        "ja": "エージェントハーネスのパフォーマンス最適化システム。Claude Code、Codex、Opencode、Cursor などに向けて、スキル、直感（instincts）、メモリ、セキュリティ、リサーチファーストな開発を提供します。",
+        "ko": "에이전트 하네스 성능 최적화 시스템입니다. Claude Code, Codex, Opencode, Cursor 등을 위한 스킬, 직관(instincts), 메모리, 보안 및 리서치 우선 개발을 지원합니다.",
+        "pt": "O sistema de otimização de desempenho para agent harnesses. Skills, instintos, memória, segurança e desenvolvimento orientado a pesquisa para Claude Code, Codex, Opencode, Cursor e muito mais.",
+        "ru": "Система оптимизации производительности agent harness. Skills, инстинкты, память, безопасность и разработка с приоритетом исследований для Claude Code, Codex, Opencode, Cursor и других инструментов.",
+        "zh": "面向 Agent harness 的性能优化系统，为 Claude Code、Codex、Opencode、Cursor 等提供 Skills、直觉（instincts）、记忆、安全与研究优先的开发工作流。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 326315,
+      "forks": 47659,
+      "today_stars": 616,
+      "built_by": [
+        {
+          "username": "affaan-m",
+          "profile_url": "https://github.com/affaan-m",
+          "avatar": "https://avatars.githubusercontent.com/u/124439313?s=40&v=4"
+        },
+        {
+          "username": "haelyra",
+          "profile_url": "https://github.com/haelyra",
+          "avatar": "https://avatars.githubusercontent.com/u/49814733?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "montjeffrey",
+          "profile_url": "https://github.com/montjeffrey",
+          "avatar": "https://avatars.githubusercontent.com/u/24193489?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "1jehuang",
+      "repo": "jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "description": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows",
+      "descriptions": {
+        "de": "Hochleistungs-Coding-Agent-Harness in Rust, entwickelt für anspruchsvolle Multi-Agent-Dev-Workflows.",
+        "en": "High performance coding agent harness written in Rust, built for heavy multi-agent dev workflows.",
+        "es": "Harness de agentes de programación de alto rendimiento escrito en Rust, creado para flujos de trabajo de desarrollo multiagente intensivos.",
+        "fr": "Harness d'agents de codage haute performance écrit en Rust, conçu pour les workflows de développement multi-agents intensifs.",
+        "ja": "Rust で書かれた高性能なコーディングエージェントハーネス。負荷の高いマルチエージェント開発ワークフロー向けに構築されています。",
+        "ko": "Rust로 작성된 고성능 코딩 에이전트 하네스로, 대규모 멀티 에이전트 개발 워크플로를 위해 구축되었습니다.",
+        "pt": "Harness de agentes de programação de alto desempenho escrito em Rust, criado para fluxos de trabalho de desenvolvimento multiagente intensivos.",
+        "ru": "Высокопроизводительный harness для агентов программирования на Rust, созданный для интенсивных многoагентных рабочих процессов разработки.",
+        "zh": "用 Rust 编写的高性能编码 Agent harness，专为繁重的多 Agent 开发工作流打造。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 23436,
+      "forks": 2759,
+      "today_stars": 442,
+      "built_by": [
+        {
+          "username": "1jehuang",
+          "profile_url": "https://github.com/1jehuang",
+          "avatar": "https://avatars.githubusercontent.com/u/94247773?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "SiavZ",
+          "profile_url": "https://github.com/SiavZ",
+          "avatar": "https://avatars.githubusercontent.com/u/98006245?s=40&v=4"
+        },
+        {
+          "username": "gdamprint-cmyk",
+          "profile_url": "https://github.com/gdamprint-cmyk",
+          "avatar": "https://avatars.githubusercontent.com/u/276261816?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "HuskerMinion",
+      "repo": "techo5",
+      "url": "https://github.com/HuskerMinion/techo5",
+      "description": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
+      "descriptions": {
+        "de": "Offene Firmware für den Echo Show 5 (1. und 2. Generation): Alpine Linux statt Android, ohne Alexa. Ein lokaler Home-Assistant-Sprachsatellit mit eigenem Touchscreen, lokalem Wake-Word, SSH und A/B-Over-the-Air-Updates.",
+        "en": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
+        "es": "Firmware abierto para Echo Show 5 de 1.ª y 2.ª generación: Alpine Linux en lugar de Android, sin Alexa. Un satélite de voz local para Home Assistant con pantalla táctil propia, palabra de activación en el dispositivo, SSH y actualizaciones OTA A/B.",
+        "fr": "Firmware ouvert pour l'Echo Show 5 (1re et 2e génération) : Alpine Linux à la place d'Android, sans Alexa. Un satellite vocal local pour Home Assistant doté de son propre écran tactile, d'un mot d'activation sur l'appareil, de SSH et de mises à jour OTA A/B.",
+        "ja": "Echo Show 5（第 1・第 2 世代）向けのオープンファームウェア。Android の代わりに Alpine Linux を採用し、Alexa を排除。タッチスクリーン、オンデバイスでのウェイクワード検出、SSH、A/B OTA アップデートを備えたローカル Home Assistant 音声サテライトです。",
+        "ko": "Echo Show 5 1세대 및 2세대용 오픈 펌웨어로, Android 대신 Alpine Linux를 사용하며 Alexa를 제거했습니다. 자체 터치스크린, 온디바이스 웨이크 워드, SSH 및 A/B OTA 업데이트를 지원하는 로컬 Home Assistant 음성 새틀라이트입니다.",
+        "pt": "Firmware aberto para Echo Show 5 de 1ª e 2ª geração: Alpine Linux em vez de Android, sem Alexa. Um satélite de voz local para Home Assistant com tela sensível ao toque própria, palavra de ativação no dispositivo, SSH e atualizações OTA A/B.",
+        "ru": "Открытая прошивка для Echo Show 5 1-го и 2-го поколений: Alpine Linux вместо Android, без Alexa. Локальный голосовой сателлит Home Assistant с собственным сенсорным экраном, локальным словом активации, SSH и A/B OTA-обновлениями.",
+        "zh": "面向第 1 代与第 2 代 Echo Show 5 的开源固件：以 Alpine Linux 替代 Android，彻底移除 Alexa。可作为带触控屏、端侧唤醒词、SSH 与 A/B OTA 升级的本地 Home Assistant 语音卫星节点。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 1722,
+      "forks": 226,
+      "today_stars": 159,
+      "built_by": [
+        {
+          "username": "HuskerMinion",
+          "profile_url": "https://github.com/HuskerMinion",
+          "avatar": "https://avatars.githubusercontent.com/u/28571744?s=40&v=4"
+        },
+        {
+          "username": "nuno407",
+          "profile_url": "https://github.com/nuno407",
+          "avatar": "https://avatars.githubusercontent.com/u/11352538?s=40&v=4"
+        },
+        {
+          "username": "Uthrom",
+          "profile_url": "https://github.com/Uthrom",
+          "avatar": "https://avatars.githubusercontent.com/u/54080913?s=40&v=4"
+        },
+        {
+          "username": "tioan",
+          "profile_url": "https://github.com/tioan",
+          "avatar": "https://avatars.githubusercontent.com/u/259990?s=40&v=4"
+        },
+        {
+          "username": "miraassist",
+          "profile_url": "https://github.com/miraassist",
+          "avatar": "https://avatars.githubusercontent.com/u/343333049?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "HiveForensics-AI",
+      "repo": "knolo-core",
+      "url": "https://github.com/HiveForensics-AI/knolo-core",
+      "description": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+      "descriptions": {
+        "de": "Das offene Framework, mit dem AI-Agents Wissen untereinander teilen. Verpacke Wissen in ein portables, verifizierbares Knowledge Image, fixiere es per Digest, binde es lokal über MCP ein und weise nach, was genutzt wurde. Local-first, deterministisch, ohne Vektordatenbank.",
+        "en": "The open framework AI agents use to share knowledge with one another. Pack knowledge into a portable, verifiable Knowledge Image, pin it by digest, mount it locally over MCP, and prove what was used. Local-first, deterministic, no vector DB required.",
+        "es": "El framework abierto que los agentes de IA utilizan para compartir conocimiento entre sí. Empaqueta el conocimiento en una Knowledge Image portátil y verificable, fíjala por digest, móntala localmente vía MCP y demuestra qué se utilizó. Local-first, determinista y sin necesidad de base de datos vectorial.",
+        "fr": "Le framework ouvert utilisé par les agents IA pour partager leurs connaissances. Empaquetez les connaissances dans une Knowledge Image portable et vérifiable, figez-la par digest, montez-la localement via MCP et prouvez ce qui a été utilisé. Local-first, déterministe, sans base de données vectorielle.",
+        "ja": "AI エージェント同士が知識を共有するためのオープンフレームワーク。知識をポータブルで検証可能な Knowledge Image にパッケージ化し、ダイジェストで固定、MCP 経由でローカルにマウントして利用履歴を証明可能。ローカルファースト、決定論的、ベクトル DB 不要。",
+        "ko": "AI 에이전트 간 지식 공유를 위한 오픈 프레임워크. 지식을 이식 가능하고 검증 가능한 Knowledge Image로 패키징하고, 다이제스트로 고정하며, MCP로 로컬에 마운트해 사용 내역을 증명할 수 있습니다. 로컬 우선, 결정론적, 벡터 DB 불필요.",
+        "pt": "O framework aberto usado por agentes de IA para compartilhar conhecimento entre si. Empacote conhecimento em uma Knowledge Image portável e verificável, fixe-a por digest, monte-a localmente via MCP e comprove o que foi usado. Local-first, determinístico e sem necessidade de banco de dados vetorial.",
+        "ru": "Открытый фреймворк для обмена знаниями между AI-агентами. Упаковывайте знания в переносимый и проверяемый Knowledge Image, фиксируйте по дайджесту, монтируйте локально через MCP и подтверждайте, что именно было использовано. Local-first, детерминированный, без векторной БД.",
+        "zh": "供 AI Agent 相互共享知识的开放框架。将知识打包为可移植、可验证的 Knowledge Image，通过摘要固定版本、经由 MCP 本地挂载，并可证明所引用的内容。本地优先、确定性执行，无需向量数据库。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 1198,
+      "forks": 364,
+      "today_stars": 471,
+      "built_by": [
+        {
+          "username": "The3seus",
+          "profile_url": "https://github.com/The3seus",
+          "avatar": "https://avatars.githubusercontent.com/u/48400442?s=40&v=4"
+        },
+        {
+          "username": "HiveForensicsAI",
+          "profile_url": "https://github.com/HiveForensicsAI",
+          "avatar": "https://avatars.githubusercontent.com/u/55617089?s=40&v=4"
+        },
+        {
+          "username": "newgodev",
+          "profile_url": "https://github.com/newgodev",
+          "avatar": "https://avatars.githubusercontent.com/u/229359664?s=40&v=4"
+        },
+        {
+          "username": "mahdikarray",
+          "profile_url": "https://github.com/mahdikarray",
+          "avatar": "https://avatars.githubusercontent.com/u/80113774?s=40&v=4"
+        },
+        {
+          "username": "Bxsi-ai",
+          "profile_url": "https://github.com/Bxsi-ai",
+          "avatar": "https://avatars.githubusercontent.com/u/363481377?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "deepseek-ai",
+      "repo": "3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "description": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+      "descriptions": {
+        "de": "Ein leistungsstarkes verteiltes Dateisystem, das speziell für die Herausforderungen von AI-Trainings- und Inferenz-Workloads entwickelt wurde.",
+        "en": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+        "es": "Un sistema de archivos distribuido de alto rendimiento diseñado para abordar los desafíos de las cargas de trabajo de entrenamiento e inferencia de IA.",
+        "fr": "Un système de fichiers distribué haute performance conçu pour répondre aux défis des charges de travail d'entraînement et d'inférence IA.",
+        "ja": "AI の学習および推論ワークロードの課題を解決するために設計された高性能分散ファイルシステム。",
+        "ko": "AI 학습 및 추론 워크로드의 과제를 해결하기 위해 설계된 고성능 분산 파일 시스템입니다.",
+        "pt": "Um sistema de arquivos distribuído de alto desempenho projetado para enfrentar os desafios das cargas de trabalho de treinamento e inferência de IA.",
+        "ru": "Высокопроизводительная распределённая файловая система, созданная для решения задач обучения и инференса AI.",
+        "zh": "专为应对 AI 训练与推理工作负载挑战而设计的高性能分布式文件系统。"
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 11599,
+      "forks": 1265,
+      "today_stars": 396,
+      "built_by": [
+        {
+          "username": "mrin9",
+          "profile_url": "https://github.com/mrin9",
+          "avatar": "https://avatars.githubusercontent.com/u/5056899?s=40&v=4"
+        },
+        {
+          "username": "nautaa",
+          "profile_url": "https://github.com/nautaa",
+          "avatar": "https://avatars.githubusercontent.com/u/25190284?s=40&v=4"
+        },
+        {
+          "username": "yigitkucuk",
+          "profile_url": "https://github.com/yigitkucuk",
+          "avatar": "https://avatars.githubusercontent.com/u/91060732?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "ZhuLinsen",
+      "repo": "daily_stock_analysis",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "description": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。 LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+      "descriptions": {
+        "de": "LLM-gestütztes Multi-Markt-Aktienanalysesystem mit Marktdaten aus mehreren Quellen, Echtzeit-Nachrichten, Entscheidungs-Dashboard, automatischen Benachrichtigungen und kostenlosen zeitgesteuerten Läufen.",
+        "en": "LLM-powered multi-market stock analysis system with multi-source market data, real-time news, decision dashboard, automated notifications, and cost-free scheduled runs.",
+        "es": "Sistema inteligente de análisis bursátil multimercado impulsado por LLM con datos de mercado de múltiples fuentes, noticias en tiempo real, panel de decisiones, notificaciones automáticas y ejecuciones programadas sin costo.",
+        "fr": "Système d'analyse boursière multimarché propulsé par LLM, avec données de marché multi-sources, actualités en temps réel, tableau de bord décisionnel, notifications automatisées et exécutions planifiées sans coût.",
+        "ja": "LLM 駆動のマルチマーケット株式分析システム。マルチソースの相場データ、リアルタイムニュース、意思決定ダッシュボード、自動通知を備え、ゼロコストでの定期実行に対応します。",
+        "ko": "LLM 기반 멀티마켓 주식 분석 시스템으로, 다중 소스 시세 데이터, 실시간 뉴스, 의사결정 대시보드, 자동 알림 및 무료 예약 실행을 지원합니다.",
+        "pt": "Sistema inteligente de análise de ações multimercado impulsionado por LLM, com dados de mercado de múltiplas fontes, notícias em tempo real, painel de decisões, notificações automáticas e execuções agendadas sem custo.",
+        "ru": "Интеллектуальная мультирыночная система анализа акций на базе LLM с рыночными данными из нескольких источников, новостями в реальном времени, дашбордом для принятия решений, автоматическими уведомлениями и бесплатными запусками по расписанию.",
+        "zh": "LLM 驱动的多市场股票智能分析系统：多源行情、实时新闻、决策看板与自动推送，支持零成本定时运行。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 78140,
+      "forks": 60260,
+      "today_stars": 137,
+      "built_by": [
+        {
+          "username": "ZhuLinsen",
+          "profile_url": "https://github.com/ZhuLinsen",
+          "avatar": "https://avatars.githubusercontent.com/u/42829555?s=40&v=4"
+        },
+        {
+          "username": "massif-01",
+          "profile_url": "https://github.com/massif-01",
+          "avatar": "https://avatars.githubusercontent.com/u/176381099?s=40&v=4"
+        },
+        {
+          "username": "freesme",
+          "profile_url": "https://github.com/freesme",
+          "avatar": "https://avatars.githubusercontent.com/u/56824280?s=40&v=4"
+        },
+        {
+          "username": "Activer007",
+          "profile_url": "https://github.com/Activer007",
+          "avatar": "https://avatars.githubusercontent.com/u/30621586?s=40&v=4"
+        },
+        {
+          "username": "birdxs",
+          "profile_url": "https://github.com/birdxs",
+          "avatar": "https://avatars.githubusercontent.com/u/36181736?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "owner": "MengTo",
+      "repo": "Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "description": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+      "descriptions": {
+        "de": "Agent-Skills für Designer und Entwickler, die Codex, Claude, Cursor und andere AI-Coding-Agents nutzen. Bei DesignCode unterrichte ich Kurse zum Erstellen von Apps und Spielen mit AI-Tools.",
+        "en": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games.",
+        "es": "Agent skills para diseñadores y creadores que usan Codex, Claude, Cursor y otros agentes de programación con IA. En DesignCode imparto cursos sobre cómo usar herramientas de IA para crear aplicaciones y juegos.",
+        "fr": "Agent skills pour les designers et créateurs utilisant Codex, Claude, Cursor et d'autres agents de codage IA. Chez DesignCode, je donne des cours sur l'utilisation d'outils IA pour créer des applications et des jeux.",
+        "ja": "Codex、Claude、Cursor などの AI コーディングエージェントを使うデザイナーやビルダー向けのエージェントスキル集。DesignCode では AI ツールでアプリやゲームを作る講座を教えています。",
+        "ko": "Codex, Claude, Cursor 등 AI 코딩 에이전트를 사용하는 디자이너와 빌더를 위한 에이전트 스킬입니다. DesignCode에서 AI 도구로 앱과 게임을 만드는 강의를 진행하고 있습니다.",
+        "pt": "Agent skills para designers e criadores que usam Codex, Claude, Cursor e outros agentes de programação com IA. Na DesignCode, ministro cursos sobre o uso de ferramentas de IA para criar aplicativos e jogos.",
+        "ru": "Agent skills для дизайнеров и разработчиков, использующих Codex, Claude, Cursor и других AI-агентов программирования. В DesignCode я веду курсы по созданию приложений и игр с помощью AI-инструментов.",
+        "zh": "面向使用 Codex、Claude、Cursor 等 AI 编码 Agent 的设计师与开发者的 Agent Skills。我在 DesignCode 教授如何用 AI 工具构建应用与游戏。"
+      },
+      "language": "HTML",
+      "language_color": "#e34c26",
+      "stars": 12448,
+      "forks": 1356,
+      "today_stars": 505,
+      "built_by": [
+        {
+          "username": "MengTo",
+          "profile_url": "https://github.com/MengTo",
+          "avatar": "https://avatars.githubusercontent.com/u/1065452?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "codex",
+          "profile_url": "https://github.com/codex",
+          "avatar": "https://avatars.githubusercontent.com/u/267193182?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
