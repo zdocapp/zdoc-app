@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "scenario-labs",
+  "repo": "skills",
+  "default_branch": "main",
+  "stargazers_count": 5700,
+  "topics": [
+    "3d-models",
+    "agent-skills",
+    "ai-agents",
+    "ai-art",
+    "blender",
+    "claude-code",
+    "claude-skills",
+    "codex",
+    "game-assets",
+    "game-development",
+    "generative-ai",
+    "image-generation",
+    "maya",
+    "mcp",
+    "model-context-protocol",
+    "skills-sh",
+    "unity",
+    "unreal-engine",
+    "video-generation",
+    "zbrush"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "2fd06e569b48a2aa81412c52f9de1c3a85d89837",
+    "committed_at": "2026-12-20T17:58:25Z"
+  },
+  "descriptions": {
+    "de": "Produktionsreife Bilder, Videos, Audio und 3D aus jedem AI-Agenten: Skills, die das passende Modell wählen, Kosten vorab kalkulieren und Charaktere sowie Marken über Scenario MCP konsistent halten, plus Expertenteams zur Steuerung von Blender, Maya, ZBrush, Unreal und Unity.",
+    "en": "Get production-ready images, video, audio, and 3D from any AI agent: skills that pick the right model, price before spending, and keep characters and brands consistent through the Scenario MCP, plus expert teams that drive Blender, Maya, ZBrush, Unreal, and Unity.",
+    "es": "Obtén imágenes, video, audio y 3D listos para producción desde cualquier agente de IA: skills que eligen el modelo adecuado, calculan el costo antes de gastar y mantienen la consistencia de personajes y marcas mediante Scenario MCP, además de equipos expertos que operan Blender, Maya, ZBrush, Unreal y Unity.",
+    "fr": "Obtenez des images, vidéos, sons et modèles 3D prêts pour la production depuis n'importe quel agent IA : des skills qui choisissent le bon modèle, estiment le coût avant de dépenser et assurent la cohérence des personnages et des marques via Scenario MCP, ainsi que des équipes d'experts pilotant Blender, Maya, ZBrush, Unreal et Unity.",
+    "ja": "あらゆる AI エージェントからプロダクション品質の画像・動画・音声・3D を生成できるスキル集。最適なモデル選定、事前コスト見積もり、Scenario MCP によるキャラクターやブランドの一貫性維持に加え、Blender、Maya、ZBrush、Unreal、Unity を操作する専門チームも備えています。",
+    "ko": "모든 AI 에이전트에서 프로덕션 수준의 이미지, 비디오, 오디오, 3D를 생성할 수 있는 스킬 모음입니다. 적합한 모델 선택, 사전 비용 산정, Scenario MCP를 통한 캐릭터 및 브랜드 일관성 유지와 더불어 Blender, Maya, ZBrush, Unreal, Unity를 제어하는 전문가 팀을 제공합니다.",
+    "pt": "Obtenha imagens, vídeos, áudio e 3D prontos para produção a partir de qualquer agente de IA: skills que escolhem o modelo certo, estimam o custo antes de gastar e mantêm a consistência de personagens e marcas via Scenario MCP, além de equipes especializadas que operam Blender, Maya, ZBrush, Unreal e Unity.",
+    "ru": "Получайте готовые к продакшену изображения, видео, аудио и 3D от любого AI-агента: skills, которые выбирают подходящую модель, рассчитывают стоимость заранее и сохраняют согласованность персонажей и брендов через Scenario MCP, а также экспертные команды для работы с Blender, Maya, ZBrush, Unreal и Unity.",
+    "zh": "让任意 AI Agent 生成可直接用于生产环境的图像、视频、音频与 3D 内容：这些 Skills 可自动挑选合适模型、在消费前预估费用，并通过 Scenario MCP 保持角色与品牌一致性，同时配备驱动 Blender、Maya、ZBrush、Unreal 和 Unity 的专家团队。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "2fd06e569b48a2aa81412c52f9de1c3a85d89837",
+      "translated_at": "2026-12-22T01:27:18Z"
+    }
+  }
+}
