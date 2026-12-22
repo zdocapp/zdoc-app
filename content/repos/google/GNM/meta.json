@@ -3,7 +3,7 @@
   "owner": "google",
   "repo": "GNM",
   "default_branch": "main",
-  "stargazers_count": 2557,
+  "stargazers_count": 6708,
   "topics": [
     "3dmm",
     "digital-human",
@@ -15,8 +15,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "03b2c62f858ac9bbce3a1575070ce699d0b9289a",
-    "committed_at": "2026-12-17T21:36:18Z"
+    "sha": "3ca96db0b31f819d49d0e70bddfb53f72d02b50c",
+    "committed_at": "2026-12-21T22:17:48Z"
   },
   "descriptions": {
     "de": "Ein offenes Ökosystem aus parametrischen Menschenmodellen und Wahrnehmungs-Stacks, beginnend mit GNM Head.",
@@ -31,8 +31,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "03b2c62f858ac9bbce3a1575070ce699d0b9289a",
-      "translated_at": "2026-12-19T15:43:53Z"
+      "source_sha": "3ca96db0b31f819d49d0e70bddfb53f72d02b50c",
+      "translated_at": "2026-12-22T01:29:47Z"
     }
   }
 }

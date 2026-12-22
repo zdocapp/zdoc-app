@@ -10,12 +10,13 @@
 
 3D 可变形模型（3D Morphable Models，3DMM）广泛应用于计算机视觉、计算机图形学和生成式 AI 领域，用于表征人体几何结构与外观。GNM 推出了一套前沿的参数化统计人体模型家族及其配套的感知技术栈。
 
-我们的路线图涵盖一系列完整的统计模型，并辅以相应的感知与分析技术。当前开源版本包含 **GNM Head**（高保真 3D 统计人头模型）以及 **GNM Prediction**（单目推理与拟合套件）。
+我们的路线图涵盖一系列完整的统计模型，并辅以相应的感知与分析技术。当前开源版本包含 **GNM Shape**（涵盖高保真 3D 统计人头模型 **GNM Head**，以及统一涵盖全身、头部与手部的 3D 模型预览版 **GNM Body**）和 **GNM Head Prediction**（单目推理与拟合套件）。
 
 本生态系统基于宽松的 Apache 2.0 许可证发布，适用于非商业及商业用途。
 
 ## 最新动态
 
+  - [2026-12-21]：🧍🏃🧘 我们很高兴发布人体模型预览版！欢迎前往[项目页面](https://google.github.io/GNM/body/index.html)了解详情，并通过 [GNM Body 指南](gnm/shape/README_BODY.md)立即开始构建！
   - [2026-12-17]：❄️🎄 恰逢佳节，GNM 生态系统持续壮大！欢迎了解我们感知技术栈的首个发布组件 [GNM Prediction](gnm/prediction/README.md)——前往[项目主页](https://google.github.io/GNM/)探索更多内容！
   - [2026-07-28]：GNM Head 官方[技术报告](https://arxiv.org/abs/2607.23687)正式发布！🚀🚀🚀
 
@@ -25,15 +26,15 @@
 
 | 组件包 | 简介 | 状态 | 预览 |
 | :---: | :--- | :---: | :---: |
-| **[GNM Head](gnm/shape/README.md)** | 参数化 3D 统计人头与面部几何模型，支持对身份特征、表情和头部姿态进行细粒度解耦控制。该模型内置可控的内部解剖结构，包括眼球、牙齿与舌头；支持 **NumPy**、**JAX**、**PyTorch** 和 **TensorFlow** 多框架后端，并提供语义参数采样功能。<br><br>*技术报告*：[GNM Head: A Generative aNthropometric Model of the human head](https://arxiv.org/abs/2607.23687) | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Head 预览图](gnm/shape/assets/readme/teaser_heads_cropped.gif) ![GNM Head 演示预览](gnm/shape/assets/readme/gnm_head_demo.gif) |
-| **[GNM Prediction](gnm/prediction/README.md)** | 面向 GNM 生态系统的推理与优化套件，可将无约束 RGB 图像和单目视频转换为富有表现力的 3D GNM Head 网格模型。 | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Prediction 预览：从输入视频到 2D 关键点、拟合 3D GNM Head 与 OpenXR 角色](gnm/prediction/assets/teaser.png) |
+| **[GNM Shape](gnm/shape/README.md)** | 参数化 3D 统计人体形态模型，涵盖 **[GNM Head](gnm/shape/README_HEAD.md)**（头部与面部几何模型，支持可控的皮肤、眼球、牙齿与舌头建模，以及语义参数采样）和 **[GNM Body（预览版）](gnm/shape/README_BODY.md)**（统一涵盖全身、头部与手部的几何模型，支持解耦的骨骼与软组织身份特征、面部表情及关节姿态控制）。支持 **NumPy**、**JAX**、**PyTorch** 和 **TensorFlow** 多框架后端。<br><br>*技术报告（GNM Head）*：[GNM Head: A Generative aNthropometric Model of the human head](https://arxiv.org/abs/2607.23687) | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-shape-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Head 预览](gnm/shape/assets/readme/gnm_head_teaser.gif)<br>![GNM Body 预览](gnm/shape/assets/readme/gnm_body_demo.gif) |
+| **[GNM Head Prediction](gnm/prediction/README.md)** | 面向 GNM 生态系统的推理与优化套件，可将无约束 RGB 图像和单目视频转换为富有表现力的 3D GNM Head 网格模型。 | [![CI Linux](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-linux.yml)<br>[![CI macOS](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-macos.yml)<br>[![CI Windows](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/ci-prediction-windows.yml)<br>[![Lint](https://github.com/google/gnm/actions/workflows/lint.yml/badge.svg)](https://github.com/google/gnm/actions/workflows/lint.yml) | ![GNM Prediction 预览：从输入视频到 2D 关键点、拟合 3D GNM Head 与 OpenXR 角色](gnm/prediction/assets/teaser.png) |
 
 ## 仓库结构
 
 ```text
 gnm/
 ├── gnm/
-│   ├── prediction/         # GNM Prediction inference and optimization suite
+│   ├── prediction/         # GNM Head Prediction inference and optimization suite
 │   └── shape/              # GNM Shape parametric 3D human model library
 ├── assets/readme/          # Ecosystem documentation assets
 ├── docs/                   # Project website (GitHub Pages)
