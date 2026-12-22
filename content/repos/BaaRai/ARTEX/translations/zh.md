@@ -321,6 +321,8 @@ docker compose -f docker-compose.ghcr.yml up -d
 
 在升级镜像之前，请先将目标发行版 `docker-compose.ghcr.yml` 中的变更合并到你的本地副本，并保留你的 `.env` 与本地覆盖配置。对于 Landlock，`artex-runner` 的环境需要包含 `ARTEX_LANDLOCK: ${ARTEX_LANDLOCK:-enforce}`。仅拉取镜像不会改动旧的 Compose 文件。runner 的启动日志会显示当前配置的模式；当 worker 报告 Landlock 强制执行降级时，[交互式结果](docs/LANDLOCK.md#interactive-sessions)中会包含 `landlock_warning`。如果要求 worker 在没有 Landlock 时必须拒绝运行，请设置 `ARTEX_LANDLOCK=required`。
 
+更改模式会在每个任务的下一条命令执行时替换现有 worker。如需立即生效，请在升级过程中停止并移除受影响的 worker；否则其后台进程和交互式会话仍会沿用旧策略。详见 [Landlock 升级步骤](docs/LANDLOCK.md#upgrading)。
+
 ```bash
 docker compose -f docker-compose.ghcr.yml --profile build-only pull
 # --profile build-only also updates artex-worker and artex-egress-proxy, which the
@@ -578,6 +580,8 @@ server {
 对于该列表中的对端，ARTEX 会从右向左解析 `X-Forwarded-For` 并取第一个不属于受信任代理的地址；来自其他对端的该请求头会被忽略。请只信任你自行运营的代理，因为受信任的对端可以声明任意客户端地址。
 
 **安全响应头**：每个响应均携带 `X-Content-Type-Options: nosniff`、同源 Referrer 策略与 `frame-ancestors 'self'` CSP；控制台文档还会额外附带 `Permissions-Policy` 与 COOP/CORP。仅当请求明确为 HTTPS（直接通过 TLS 或来自受信任代理的 `X-Forwarded-Proto: https`）时才会发送 `Strict-Transport-Security`。上述同一列表会启用该行为，因此在前置 nginx 且配置 `ARTEX_TRUSTED_PROXIES` 后，443 服务会自动返回 HSTS。
+
+**嵌入控制台**：将 `ARTEX_FRAME_ANCESTORS` 设为逗号分隔的 HTTPS 父级源列表（例如 `https://console.example.com`），即可允许控制平面在 iframe 中展示控制台。当该列表非空时，CSP 的 `frame-ancestors` 会携带这些源并省略 `X-Frame-Options`；留空（默认值）则保持 `frame-ancestors 'self'` 与 `X-Frame-Options: SAMEORIGIN`。请仅列出你控制的源：其中任意源上的页面都可以在已登录操作员的会话下嵌入控制台。不接受明文 HTTP（CSP 也会匹配升级为 HTTPS 后的源）。
 
 > 仅当 SSE 需要使用与页面不同的源（例如独立子域名）时，才需要在**构建期**设置 `NEXT_PUBLIC_SSE_BASE`（它会在 `next build` 阶段写入静态产物，在容器运行时设置无效）。
 
