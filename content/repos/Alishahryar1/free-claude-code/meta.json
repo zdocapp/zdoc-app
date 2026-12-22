@@ -3,15 +3,15 @@
   "owner": "Alishahryar1",
   "repo": "free-claude-code",
   "default_branch": "main",
-  "stargazers_count": 79625,
+  "stargazers_count": 81470,
   "topics": [],
   "featured": false,
   "has_zdoc_link": false,
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "a5c69dc46a4a9bb5891c741ad4e7db64405859a1",
-    "committed_at": "2026-12-14T05:39:16Z"
+    "sha": "27ad7ac787049b3b4c6a85a8cf945ac7df9d61ef",
+    "committed_at": "2026-12-22T00:07:06Z"
   },
   "descriptions": {
     "de": "Nutzen Sie Claude Code, Codex, Antigravity, VSCode, Pi und OpenCode (sowie 6 weitere Harnesses) kostenlos (über 1,3 Mrd. kostenlose Tokens) im Terminal, in der App, in der IDE, auf dem Smartphone und jetzt auch im Browser mit nativen Browser-Sitzungen (Multi-Harness + Multi-Modell) wie OpenClaw (mit Sprachunterstützung und ToS-konform)",
@@ -26,8 +26,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "a5c69dc46a4a9bb5891c741ad4e7db64405859a1",
-      "translated_at": "2026-12-14T12:41:32Z"
+      "source_sha": "27ad7ac787049b3b4c6a85a8cf945ac7df9d61ef",
+      "translated_at": "2026-12-22T01:29:04Z"
     }
   }
 }

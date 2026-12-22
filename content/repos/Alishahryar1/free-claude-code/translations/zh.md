@@ -61,6 +61,9 @@
 
 ### 1. 安装
 
+> [!WARNING]
+> [github.com/Alishahryar1/free-claude-code](https://github.com/Alishahryar1/free-claude-code) 是 FCC 唯一的官方仓库。请勿从仿冒仓库安装 FCC，也不要运行 Issue 评论中发布的命令。仅使用本 README 中的命令。
+
 macOS/Linux：
 
 ```bash
@@ -102,7 +105,7 @@ FCC 启动后会自动打开管理界面（Admin UI）。在 Windows 和 macOS �
 1. 前往 [build.nvidia.com/settings/api-keys](https://build.nvidia.com/settings/api-keys) 创建一个 API 密钥。
 2. 打开服务日志中显示的管理界面 URL。
 3. 在 **Providers** 中打开 NVIDIA NIM，点击 **Add key**，粘贴密钥并点击 **Save**。
-4. 将 `MODEL` 保持为默认的 `nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b`，或在模型下拉框中搜索并选择其他模型。
+4. 将 `MODEL` 保持为默认的 `nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b`，或在模型下拉框中搜索并选择其他模型。
 5. 点击 **Apply** 保存你的模型选择。
 
 如需使用 Bearer Token 保护本地代理，请在管理界面中启用 **Proxy Authentication**。
@@ -206,7 +209,7 @@ fcc-agy
 
 | 提供商 | 管理界面设置项 | `MODEL` 示例 |
 | --- | --- | --- |
-| [NVIDIA NIM](https://build.nvidia.com/settings/api-keys) | `NVIDIA_NIM_API_KEY` | `nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b` |
+| [NVIDIA NIM](https://build.nvidia.com/settings/api-keys) | `NVIDIA_NIM_API_KEY` | `nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b` |
 | [OpenRouter](https://openrouter.ai/keys) | `OPENROUTER_API_KEY` | `open_router/openrouter/free` |
 | [Groq](https://console.groq.com/keys) | `GROQ_API_KEY` | `groq/llama-3.3-70b-versatile` |
 | [ClinePass](https://docs.cline.bot/getting-started/clinepass) | `CLINE_API_KEY` | `cline_pass/cline-pass/kimi-k3` |
@@ -378,7 +381,7 @@ FCC 启动器会自动启动服务器。
 curl http://127.0.0.1:8082/v1/messages \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b",
+    "model": "nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
     "max_tokens": 1024,
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
@@ -390,7 +393,7 @@ curl http://127.0.0.1:8082/v1/messages \
 curl http://127.0.0.1:8082/v1/chat/completions \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b",
+    "model": "nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
     "messages": [{"role": "user", "content": "Hello!"}]
   }'
 ```
@@ -401,7 +404,7 @@ curl http://127.0.0.1:8082/v1/chat/completions \
 curl http://127.0.0.1:8082/v1/responses \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b",
+    "model": "nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b",
     "input": "Hello!"
   }'
 ```
@@ -409,7 +412,7 @@ curl http://127.0.0.1:8082/v1/responses \
 [`POST /v1/models/{model}:generateContent`](https://ai.google.dev/api/generate-content)：
 
 ```bash
-curl http://127.0.0.1:8082/v1/models/nvidia_nim/nvidia/nemotron-3-ultra-550b-a55b:generateContent \
+curl http://127.0.0.1:8082/v1/models/nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b:generateContent \
   -H "Content-Type: application/json" \
   -d '{"contents": [{"role": "user", "parts": [{"text": "Hello!"}]}]}'
 ```
@@ -514,6 +517,14 @@ fcc-update
 
 如需保留本地语音支持，请附带 `--voice-local`（macOS/Linux）或 `-VoiceLocal`（Windows），如曾指定后端，也请一并附带 `--torch-backend` 或 `-TorchBackend` 选项。
 
+### 故障排查
+
+如果安装后遇到问题，请运行以下命令并将输出结果粘贴到你的 [Issue](https://github.com/Alishahryar1/free-claude-code/issues) 中。
+
+```sh
+fcc-doctor
+```
+
 ### 原生 Windows 上的 Muse Code
 
 仅安装或更新 Muse Code：
@@ -557,12 +568,6 @@ Windows PowerShell：
 ```
 
 ## 项目链接
-
-如果安装后遇到问题，请运行以下命令并将输出结果粘贴到你的问题反馈（bug report）中。
-
-```bash
-fcc-doctor
-```
 
 - [反馈问题或提出功能建议](https://github.com/Alishahryar1/free-claude-code/issues)
 - [贡献指南](CONTRIBUTING.md)
