@@ -10,7 +10,7 @@
  <a href="https://github.com/stars/Malaikalolz/HISOL/">
 <img src="https://img.shields.io/github/stars/Malaikalolz/HISOL?color=lightblue" alt="GitHub 스타">
 </a>
-<a href="https://github.com/shiyu-coder/Kronos/network/members">
+<a href="https://github.com/Malaikalolz/HISOL/network/members">
 <img src="https://img.shields.io/github/forks/Malaikalolz/HISOL?color=yellow" alt="GitHub 포크">
 </a>
 <a href="./LICENSE">
