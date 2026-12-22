@@ -3,7 +3,7 @@
   "owner": "HiveForensics-AI",
   "repo": "knolo-core",
   "default_branch": "main",
-  "stargazers_count": 345,
+  "stargazers_count": 1200,
   "topics": [
     "agent-skills",
     "ai-agents",
@@ -28,8 +28,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "8e9bdff148210523056ac60bb9c84564a453c48a",
-    "committed_at": "2026-12-14T10:57:18Z"
+    "sha": "5d483336212d7c1c23d50cdc443950d394c4dee2",
+    "committed_at": "2026-12-21T09:13:52Z"
   },
   "descriptions": {
     "de": "Das offene Framework, mit dem AI-Agents Wissen untereinander teilen. Verpacke Wissen in ein portables, verifizierbares Knowledge Image, fixiere es per Digest, binde es lokal über MCP ein und weise nach, was genutzt wurde. Local-first, deterministisch, ohne Vektordatenbank.",
@@ -44,8 +44,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "8e9bdff148210523056ac60bb9c84564a453c48a",
-      "translated_at": "2026-12-19T15:50:36Z"
+      "source_sha": "5d483336212d7c1c23d50cdc443950d394c4dee2",
+      "translated_at": "2026-12-22T01:29:47Z"
     }
   }
 }

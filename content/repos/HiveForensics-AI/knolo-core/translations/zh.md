@@ -27,7 +27,7 @@ import {
 
 根入口 `@knolo/core` 不会加载 KAR。`@knolo/core/experimental/kar` 在本周期内仍保留为兼容入口。`SATISFIED` 表示已满足声明的证据要求，并不意味着某项主张已被证实；`UNSATISFIED_EVIDENCE_REQUIREMENTS` 表示未满足这些要求，也不意味着该主张为假。
 
-已发布的 `@knolo/core` 版本为 `6.2.6`，当前代码树中的核心包文件版本为 `6.2.6`。`6.2.1` 新增了可选的 `textQuery` 计划：保留的词项按整词匹配；不含 `textQuery` 的 EQL `SEARCH` 计划仍要求每个词项作为子串匹配，并按对象 ID 顺序返回。`@knolo/langchain`、`@knolo/llamaindex`、`@knolo/semantic-ollama` 和 `create-knolo-app` 保持为 `6.2.1`，依赖 `@knolo/core` `^6.0.0`。当前代码树中的 `@knolo/cli` 包文件版本为 `6.2.12`，依赖 `@knolo/core` `^6.2.3` 和 `@knolo/exchange` `^0.1.1`。CLI 在 npm 上的 `latest` 版本为 `6.2.12`。`6.2.10` 包含 `knolo persona`、`knolo ask` 和 `knolo compose`。`6.2.11` 新增了 `knolo receipt export`、`knolo receipt verify`、`knolo receipt cite` 和 `knolo outdated`。`@knolo/cli@6.2.8` 不包含 `ask.mjs` 和 `--category`，但包含 `knolo kite`、`knolo research verify` 和 `knolo exchange relay`。`@knolo/cli@6.2.7` 包含 `knolo kite`，不包含 `research verify` 或 relay。`@knolo/cli@6.2.5` 不包含 `knolo kite`。`@knolo/exchange` 在 npm 上的 `latest` 版本为 `0.1.2`，`@knolo/exchange@0.1.0` 不包含 relay。`@knolo/tools` 版本为 `0.2.4`，依赖 `@knolo/core` `^6.2.3`；`@knolo/tools@0.2.1` 不包含 KITE 评估或验证工具。当前代码树中的 `@knolo/mcp` 版本为 `0.2.5`，依赖 `@knolo/core` `^6.2.1` 和 `@knolo/tools` `^0.2.2`；MCP 在 npm 上的 `latest` 版本为 `0.2.5`；`@knolo/mcp@0.2.3` 不包含 KITE 工具。`@knolo/ai-sdk` 版本为 `0.1.2`，依赖 `@knolo/core` `^6.2.3` 和 `@knolo/tools` `^0.2.2`；`@knolo/ai-sdk@0.1.0` 不包含 KITE 宿主工具。`@knolo/box` 在 npm 上的 `latest` 版本为 `0.1.3` 并包含 `export`；`@knolo/box@0.1.1` 包含 `ensure-fresh` 但没有 `export` 命令。`@knolo/code` 版本为 `0.1.2`。`@knolo/reflex` 保持为 `0.2.1`。`@knolo/evidence-gate` 保持为 `0.1.1`。Rust 与 ICP canister 保持为 `5.5.1`。Rust 支持评估公开的 KAR V5 并重放 KITE 证书，但不实现 Cortex 或组合功能。当前代码树中的 Python 包版本为 `5.6.0`，支持评估与验证公开的 KAR V5 并重放 KITE 证书，但不实现包构建器、Cortex 或组合功能。ICP canister 不实现 KAR、Cortex 或组合功能。内置的合同、策略与运维 Domain Pack 均标记为 `review-required`。本地标签 `v6.0.0` 保留在 6.0.0 提交上，本地标签 `v6.1.0` 保留在 6.1.0 提交上。请勿重新发布这些版本。
+已发布的 `@knolo/core` 版本为 `6.2.7`，当前代码树中的核心包文件版本为 `6.2.7`。`6.2.1` 新增了可选的 `textQuery` 计划：保留的词项按整词匹配；不含 `textQuery` 的 EQL `SEARCH` 计划仍要求每个词项作为子串匹配，并按对象 ID 顺序返回。`@knolo/langchain`、`@knolo/llamaindex` 和 `create-knolo-app` 保持为 `6.2.1`。`@knolo/semantic-ollama` 版本为 `6.2.2`，依赖 `@knolo/core` `^6.0.0`。当前代码树中的 `@knolo/cli` 包文件版本为 `6.2.13`，依赖 `@knolo/core` `^6.2.3` 和 `@knolo/exchange` `^0.1.1`。CLI 在 npm 上的 `latest` 版本为 `6.2.13`。`6.2.10` 包含 `knolo persona`、`knolo ask` 和 `knolo compose`。`6.2.11` 新增了 `knolo receipt export`、`knolo receipt verify`、`knolo receipt cite` 和 `knolo outdated`。`@knolo/cli@6.2.8` 不包含 `ask.mjs` 和 `--category`，但包含 `knolo kite`、`knolo research verify` 和 `knolo exchange relay`。`@knolo/cli@6.2.7` 包含 `knolo kite`，不包含 `research verify` 或 relay。`@knolo/cli@6.2.5` 不包含 `knolo kite`。`@knolo/exchange` 在 npm 上的 `latest` 版本为 `0.1.3`，`@knolo/exchange@0.1.0` 不包含 relay。`@knolo/tools` 版本为 `0.2.5`，依赖 `@knolo/core` `^6.2.3`；`@knolo/tools@0.2.1` 不包含 KITE 评估或验证工具。当前代码树中的 `@knolo/mcp` 版本为 `0.2.6`，依赖 `@knolo/core` `^6.2.1` 和 `@knolo/tools` `^0.2.2`；MCP 在 npm 上的 `latest` 版本为 `0.2.6`；`@knolo/mcp@0.2.3` 不包含 KITE 工具。`@knolo/ai-sdk` 版本为 `0.1.3`，依赖 `@knolo/core` `^6.2.3` 和 `@knolo/tools` `^0.2.2`；`@knolo/ai-sdk@0.1.0` 不包含 KITE 宿主工具。`@knolo/box` 在 npm 上的 `latest` 版本为 `0.1.4` 并包含 `export`；`@knolo/box@0.1.1` 包含 `ensure-fresh` 但没有 `export` 命令。`@knolo/code` 版本为 `0.1.3`。`@knolo/reflex` 保持为 `0.2.2`。`@knolo/evidence-gate` 保持为 `0.1.2`。Rust 与 ICP canister 保持为 `5.5.1`。Rust 支持评估公开的 KAR V5 并重放 KITE 证书，但不实现 Cortex 或组合功能。当前代码树中的 Python 包版本为 `5.6.0`，支持评估与验证公开的 KAR V5 并重放 KITE 证书，但不实现包构建器、Cortex 或组合功能。ICP canister 不实现 KAR、Cortex 或组合功能。内置的合同、策略与运维 Domain Pack 均标记为 `review-required`。本地标签 `v6.0.0` 保留在 6.0.0 提交上，本地标签 `v6.1.0` 保留在 6.1.0 提交上。请勿重新发布这些版本。
 
 当前代码树中的 `description` 字段已采用上述知识共享定位；在后续新版本发布前，npm 上仍会显示旧版简介。
 
@@ -233,7 +233,7 @@ curl -sS -H "Authorization: Bearer kno_…" \
 [`@knolo/mcp`](packages/mcp/README.md) 是面向已固定 V5 Knowledge Image 的只读 stdio MCP 服务器。按 [llms-install.md](packages/mcp/llms-install.md) 中的步骤固定镜像并编写 `knolo-mcp.json`，然后将其注册到 Claude Code：
 
 ```bash
-claude mcp add knolo -- npx -y @knolo/mcp@0.2.5 --config /absolute/knolo-mcp.json
+claude mcp add knolo -- npx -y @knolo/mcp@0.2.6 --config /absolute/knolo-mcp.json
 ```
 
 运行 `claude mcp list` 即可查看该服务器。Claude Desktop、Cursor、VS Code 及其他客户端的配置方法请参阅 [MCP 包指南](packages/mcp/README.md#clients)。
@@ -394,8 +394,8 @@ packages/core-rust/  Native Rust V5 kernel and verifier (5.5.1), including publi
 packages/cli/        Knolo command-line interface, including `knolo kar`, `knolo compose`, and `knolo cortex`
 packages/core-python/ Python V5 verifier/query package (5.6.0), including public KAR V5 evaluate/verify and KITE certificate replay. No pack builder, Cortex, or composition
 packages/icp-canister/ Internet Computer compatibility package (5.5.1, no KAR or Cortex)
-packages/mcp/        `@knolo/mcp` read-only stdio MCP server for a pinned Knowledge Image (0.2.5)
-packages/reflex/     `@knolo/reflex` verifiable behavior packs (0.2.1)
+packages/mcp/        `@knolo/mcp` read-only stdio MCP server for a pinned Knowledge Image (0.2.6)
+packages/reflex/     `@knolo/reflex` verifiable behavior packs (0.2.2)
 domains/             Review-required Domain Packs
 examples/kar-v6/     Redistributable KAR demos
 examples/cortex-v1/  Cortex find / abstain / verify demo
