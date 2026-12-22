@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "owner": "deepseek-ai",
+  "repo": "3FS",
+  "default_branch": "vnext",
+  "stargazers_count": 11606,
+  "topics": [
+    "ai-infra",
+    "distributed-file-system",
+    "erasure-coding",
+    "kvcache",
+    "rdma"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "2fa56366a65d1389e9c7d3207a6f093d10926342",
+    "committed_at": "2026-12-21T10:01:44Z"
+  },
+  "descriptions": {
+    "de": "Ein leistungsstarkes verteiltes Dateisystem, das speziell für die Herausforderungen von AI-Trainings- und Inferenz-Workloads entwickelt wurde.",
+    "en": "A high-performance distributed file system designed to address the challenges of AI training and inference workloads.",
+    "es": "Un sistema de archivos distribuido de alto rendimiento diseñado para abordar los desafíos de las cargas de trabajo de entrenamiento e inferencia de IA.",
+    "fr": "Un système de fichiers distribué haute performance conçu pour répondre aux défis des charges de travail d'entraînement et d'inférence IA.",
+    "ja": "AI の学習および推論ワークロードの課題を解決するために設計された高性能分散ファイルシステム。",
+    "ko": "AI 학습 및 추론 워크로드의 과제를 해결하기 위해 설계된 고성능 분산 파일 시스템입니다.",
+    "pt": "Um sistema de arquivos distribuído de alto desempenho projetado para enfrentar os desafios das cargas de trabalho de treinamento e inferência de IA.",
+    "ru": "Высокопроизводительная распределённая файловая система, созданная для решения задач обучения и инференса AI.",
+    "zh": "专为应对 AI 训练与推理工作负载挑战而设计的高性能分布式文件系统。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "2fa56366a65d1389e9c7d3207a6f093d10926342",
+      "translated_at": "2026-12-22T01:07:21Z"
+    }
+  }
+}
