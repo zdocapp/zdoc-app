@@ -1,51 +1,54 @@
+<a name="top"></a>
+<h1 align="center">
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps：AI Agent、Skills 与 RAG 应用。150K GitHub Stars。"></a>
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps：AI Agent、Skills 与 RAG 应用。150K GitHub Stars。"></a>
+</h1>
+
 <div align="center">
 
-# Awesome LLM Apps
+基于 Gemini、OpenAI GPT、Claude 及开源模型构建的 AI Agent、Skills 与 RAG 应用。
 
-**100+ 开源 AI Agent、Agent Skills 与 RAG 应用。手工打造、端到端实测、采用 Apache-2.0 协议。**
+**100% 免费开源。** 克隆、发布、商用均可。
 
-克隆、发布、商用均可 — 100% 免费开源
-
-支持 Claude、Gemini、GPT、DeepSeek、Llama、Qwen 及其他开源模型。
-
-**[Unwind AI 分步教程](https://www.theunwindai.com)** · **[快速开始](#-run-one-now)** · **[浏览全部模板](#-browse-all-templates)**
-
-
-<a href="https://trendshift.io/repositories/9876" target="_blank">
-  <img src="https://trendshift.io/api/badge/repositories/9876" width="220" alt="入选 Trendshift 每日榜首仓库">
-</a>
-
-<br>
+[🚀 快速开始](#-run-one-now) · [📂 全部项目](#-browse-all-templates) · [📖 教程](https://www.theunwindai.com)
 
 </div>
 
+## 精选项目
+
 <table>
   <tr>
-    <td width="33.3%" align="center">
-      <a href="agent_skills/project-graveyard/"><img src="docs/gallery/project-graveyard.png" alt="Project Graveyard：帮你复盘烂尾副业项目的 Agent"></a>
-      <sub><b>Project Graveyard</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="绘制系统草图并动态演示数据流转过程"></a>
+      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="绘制系统草图并动态演示数据流转过程"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/insurance-claim-live-team.png" alt="Insurance Claim Live Agent Team：实时处理语音保险理赔"></a>
-      <sub><b>Insurance Claim Live Agent Team</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="收集理赔信息供理赔审核员评估"></a>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="收集理赔信息供理赔审核员评估"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent/"><img src="docs/gallery/ai-fraud-investigation.png" alt="AI Fraud Investigation Agent：交叉核验公开记录"></a>
-      <sub><b>AI Fraud Investigation Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="为 Pull Request 录制界面变更过程"></a>
+      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="为 Pull Request 录制界面变更过程"></a><br>
+      <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills：根据评测结果自我改写的 Skills"></a>
-      <sub><b>Self-Improving Agent Skills</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="对比 Skill 修改前后的版本差异"></a>
+      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="对比 Skill 修改前后的版本差异"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
-    <td align="center">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/openbot-pr-review-team.png" alt="OpenBot Proactive AI Agent：自动测试每一个新拉取请求"></a>
-      <sub><b>OpenBot Proactive AI Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="测试 Pull Request 并标记需要审核的 PR"></a>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="测试 Pull Request 并标记需要审核的 PR"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
-    <td align="center">
-      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/always-on-hn-briefing.png" alt="Always-on HN Briefing Agent：在你睡觉时帮你浏览 Hacker News"></a>
-      <sub><b>Always-on HN Briefing Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="为晨间简报对资讯进行排序"></a>
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="为晨间简报对资讯进行排序"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
 </table>
@@ -170,106 +173,57 @@ streamlit run travel_agent.py
 
 ### 🖼️ 生成式 UI 与 Agent 前端
 
-*不仅输出文本，还能渲染表单、卡片、图表、可编辑计划等交互式 UI 组件的 Agent。*
+*构建能够生成交互式界面的 AI Agent，涵盖实时仪表盘、知识图谱、可编辑组件以及 MCP 应用。*
 
-*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - 由对话驱动、供你与 Agent 协同使用的看板
-*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 以交互式卡片呈现预算、储蓄与债务计划
-*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - 在对话中描述仪表盘需求，图表将在实时画布上自动拼装
-*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - 描述一个 MCP 应用，立即获得可交互的沙箱实例
-*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - 渲染真实交互式 UI 的 MCP 应用示例，包含航班搜索
+*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - 描述一个 MCP 应用，即可获得实时沙箱实例
+*   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - 将文档或代码转化为知识图谱，双击任意节点即可深入探索
 *   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - 通过对话生成可直接用于生产的 shadcn 组件
-*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - 每次工具调用都渲染为实时工作区卡片的深度研究应用
+*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - 在对话中描述仪表盘，图表即在实时画布上自动组装
+*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - 在对话中体验模拟机票和酒店预订，或管理看板
+*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - 每一次工具调用都渲染为实时工作区卡片的深度研究工具
+*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 将预算、储蓄与债务规划渲染为交互式卡片
+*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - 由对话驱动、你与 Agent 协同操作的看板应用
 
 ### 🎮 自主游戏 Agent
 
-*端到端玩游戏的 Agent：涵盖推理、策略与执行。*
+*观看 AI Agent 使用不同的大语言模型、策略与实时走法校验，在经典游戏中展开对弈。*
 
-*   [🎮 AI 3D Pygame Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_3dpygame_r1/) - DeepSeek R1 编写 PyGame 代码，浏览器 Agent 实时运行
-*   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 带走法校验的白方 Agent 对战黑方 Agent
-*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - 两个不同的 LLM 逐回合对弈
+*   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 白方 Agent 对战黑方 Agent，每步落子均经合法性校验
+*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - 两个不同的 LLM 逐回合展开对决
 
 ### ♾️ MCP AI Agent
 
-*通过 Model Context Protocol 连接外部工具与数据的 Agent。*
+*构建通过 Model Context Protocol（MCP）连接工具、API 与数据源的 AI Agent。*
 
-*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - 通过 MCP 用自然语言操控真实浏览器
-*   [🐙 GitHub MCP Agent](mcp_ai_agents/github_mcp_agent/) - 用自然语言探索并分析任意仓库
-*   [📑 Notion MCP Agent](mcp_ai_agents/notion_mcp_agent) - 在终端中直接与你的 Notion 页面对话
-*   [🌍 AI Travel Planner MCP Agent](mcp_ai_agents/ai_travel_planner_mcp_agent_team) - 基于 Airbnb 与 Google Maps 实时数据生成行程
-*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 各自接入独立 MCP 服务器的专家 Agent 集群
-*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - 将 OpenAI Function Calling 直接桥接到远程 MCP 服务器
-*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 通过 MCP 读取库文档与 GitHub 仓库，评估依赖升级可能引发的破坏性变更
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - 直接在任何支持 MCP Apps 的客户端（Claude、ChatGPT、Antigravity、VS Code 等）内渲染交互式手绘动画架构图
+*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - 直接在 AI 助手内绘制并动画演示架构图。
+*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 在升级依赖前发现破坏性变更。
+*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 将任务路由至连接不同 MCP 服务器的专用 Agent。
+*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - 将 OpenAI 函数调用连接到远程 MCP 服务器。
+*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - 用自然语言操控真实浏览器。
 
 ### 📀 RAG（检索增强生成）
 
-*从基础检索链到 Agentic RAG 与多源检索的完整流水线。*
+*构建包含 Agentic 检索、混合搜索、知识图谱、多模态嵌入与可验证引用的 RAG 流水线。*
 
-*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma) - 基于 EmbeddingGemma 与 Llama 3.2 的全本地 Agentic RAG
-*   [🧐 Agentic RAG with Reasoning](rag_tutorials/agentic_rag_with_reasoning/) - 直观查看 Agent 在检索过程中的逐步推理
-*   [📰 AI Blog Search (RAG)](rag_tutorials/ai_blog_search/) - 基于 LangGraph 构建的博客内容 Agentic 搜索
-*   [🔍 Autonomous RAG](rag_tutorials/autonomous_rag/) - GPT-4o 基于你的 PDF 作答，必要时回退到网页搜索
-*   [🔄 Contextual AI RAG Agent](rag_tutorials/contextualai_rag_agent/) - 托管式 RAG：几分钟内从数据存储搭建出有据可依的问答聊天
-*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 会自我评估检索结果并在作答前重试的 RAG
-*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 输出带精确引用的校验答案，证据不足时主动拒答
-*   [🐋 Deepseek Local RAG Agent](rag_tutorials/deepseek_local_rag_agent/) - 使用本地 DeepSeek 对自有文档进行推理
-*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - 使用 Gemini Helium 实现查询改写与网页回退
-*   [👀 Hybrid Search RAG (Cloud)](rag_tutorials/hybrid_search_rag/) - 结合关键词检索与向量检索，为 Claude 提供上下文
-*   [🔄 Llama 3.1 Local RAG](rag_tutorials/llama3.1_local_rag/) - 完全离线与任意网页对话
-*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - 全部组件均在本地运行的混合检索
-*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - 支持文本、PDF、图片、音频和视频，并附带引用作答
-*   [🦙 Local RAG Agent](rag_tutorials/local_rag_agent/) - 基于 Llama 3.2 与 Qdrant，无需任何 API Key
-*   [🧩 RAG-as-a-Service](rag_tutorials/rag-as-a-service/) - 不足 50 行代码构建生产级 RAG 服务
-*   [✨ RAG Agent with Cohere](rag_tutorials/rag_agent_cohere/) - 带网页搜索回退的 Command R7B 检索
-*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 应用于医药研究的极简检索流水线
-*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 自动将每个问题路由到最合适的数据库
-*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - 使用 Embed-4 对图片与 PDF 页面提问
-*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 基于 PDF 单元格重新计算 LLM 的回答，揪出年份错误的引用与缺乏依据的输入
-*   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - 系统化定位 RAG 流水线出错的根因
-*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 带可验证来源归因的多跳问答
-
-### 💾 带记忆功能的 LLM 应用
-
-*能够跨会话记住对话内容与用户状态的 Agent 和聊天机器人。*
-
-*   [💾 AI ArXiv Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_arxiv_agent_memory/) - 能记住你研究兴趣的论文搜索 Agent
-*   [🛩️ AI Travel Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_travel_agent_memory/) - 能记住你偏好的旅行助手
-*   [💬 Llama3 Stateful Chat](advanced_llm_apps/llm_apps_with_memory_tutorials/llama3_stateful_chat/) - 基于 Llama 3 的跨会话持久化聊天
-*   [📝 LLM App with Personalized Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/llm_app_personalized_memory/) - 在多轮对话之间保持上下文的聊天机器人
-*   [🗄️ Local ChatGPT Clone with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/local_chatgpt_with_memory/) - 完全本地部署，为每位用户提供独立个人记忆
-*   [🧠 Multi-LLM Application with Shared Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/multi_llm_memory/) - 多个模型共享同一份对话记忆
-
-### 💬 与任意数据源对话（Chat with X）
-
-*将任意数据源转化为聊天界面。*
-
-*   [💬 Chat with GitHub (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_github/) - 30 行 RAG 代码问答任意仓库
-*   [📨 Chat with Gmail](advanced_llm_apps/chat_with_X_tutorials/chat_with_gmail/) - 直接向你的收件箱提问
-*   [📄 Chat with PDF (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_pdf/) - 30 行 Python 实现的经典 PDF 问答
-*   [📚 Chat with Research Papers (ArXiv) (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_research_papers/) - 用 GPT-4o 以对话方式探索 arXiv 论文
-*   [📝 Chat with Substack](advanced_llm_apps/chat_with_X_tutorials/chat_with_substack/) - 与任意 Newsletter 归档内容对话
-*   [📽️ Chat with YouTube Videos](advanced_llm_apps/chat_with_X_tutorials/chat_with_youtube_videos/) - 基于字幕转录文本向视频提问
-
-### 🎯 LLM 优化工具
-
-*在不损失质量的前提下，降低 Token 消耗、上下文体积与 API 成本。*
-
-*   [🎯 Toonify Token Optimization](advanced_llm_apps/llm_optimization_tools/toonify_token_optimization/) - 使用 TOON 格式将 LLM API 成本降低 30–60%
-*   [🧠 Headroom Context Optimization](advanced_llm_apps/llm_optimization_tools/headroom_context_optimization/) - 将 LLM API 成本降低 50–90%
-
-### 🔧 LLM 微调
-
-*面向开源模型的端到端微调方案。*
-
-*   [🦥 Gemma 3 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/gemma3_finetuning/) - 使用 Unsloth 进行 4-bit LoRA 微调，精简易读
-*   [🦙 Llama 3.2 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/llama3.2_finetuning/) - 30 行代码即可在 Colab 免费微调
+*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - 跨文本、PDF、图像、音频与视频进行检索。
+*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 借助 GraphRAG 追踪跨文档关联关系。
+*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 逐条校验引用来源，证据不足时拒绝作答。
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 捕捉财报分析中的幻觉数字。
+*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 评估检索到的文档质量并纠正薄弱结果。
+*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - 针对图表、图像与 PDF 页面直接提问。
+*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 为每个问题自动选择最合适的数据库。
+*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - 在本地结合关键词检索、向量检索与重排序。
+*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma/) - 通过 Ollama 在本地运行嵌入与生成。
+*   [🐋 Qwen 3 Local RAG Reasoning Agent](rag_tutorials/qwen_local_rag/) - 使用 Qwen、Gemma 或 DeepSeek 与文档对话。
+*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - 当文档信息不足时自动改写查询并联网搜索。
+*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 从零构建你的第一条检索流水线。
 
 ### 🧑‍🏫 AI Agent 框架速成课程
 
-*主流 Agent 框架的深度实战教程。*
+*通过动手实践的 Python 教程从零学习构建 AI Agent，从第一个 Agent 一路进阶到多 Agent 系统。*
 
-*   [Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/) - 入门 Agent、结构化输出、工具（内置、函数、第三方、MCP）、记忆、回调、插件与多 Agent 模式，模型无关。
-*   [OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/) - 入门 Agent、Function Calling、结构化输出、工具、记忆、评测、交接（Handoffs）、群体编排与路由逻辑。
+*   🔵 **[Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/)** · 9 个模块，涵盖工具、MCP、记忆、回调、插件与多 Agent 工作流。
+*   🟢 **[OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/)** · 11 个模块，涵盖函数调用、护栏（Guardrails）、交接（Handoffs）、运行追踪与实时语音 Agent。
 
 ---
 

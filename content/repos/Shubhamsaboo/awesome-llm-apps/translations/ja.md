@@ -1,51 +1,54 @@
+<a name="top"></a>
+<h1 align="center">
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps：AI エージェント、Skills、RAG アプリ。GitHub スター 150K。"></a>
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps：AI エージェント、Skills、RAG アプリ。GitHub スター 150K。"></a>
+</h1>
+
 <div align="center">
 
-# Awesome LLM Apps
+Gemini、OpenAI GPT、Claude、オープンソースモデルで構築された AI エージェント、スキル、RAG アプリ。
 
-**100 以上のオープンソース AI エージェント、Agent Skills、RAG アプリ。手作りでエンドツーエンドにテスト済み、Apache-2.0。**
+**100% 無料かつオープンソース。** クローン、公開、販売まで自由に行えます。
 
-クローンして、公開して、販売まで可能 — 100% 無料かつオープンソース
-
-Claude、Gemini、GPT、DeepSeek、Llama、Qwen などのオープンソースモデルに対応しています。
-
-**[Unwind AI のステップバイステップチュートリアル](https://www.theunwindai.com)** · **[クイックスタート](#-run-one-now)** · **[すべてのテンプレートを見る](#-browse-all-templates)**
-
-
-<a href="https://trendshift.io/repositories/9876" target="_blank">
-  <img src="https://trendshift.io/api/badge/repositories/9876" width="220" alt="Trendshift で本日の人気リポジトリ 1 位として紹介">
-</a>
-
-<br>
+[🚀 クイックスタート](#-run-one-now) · [📂 全プロジェクト](#-browse-all-templates) · [📖 チュートリアル](https://www.theunwindai.com)
 
 </div>
 
+## 注目プロジェクト
+
 <table>
   <tr>
-    <td width="33.3%" align="center">
-      <a href="agent_skills/project-graveyard/"><img src="docs/gallery/project-graveyard.png" alt="Project Graveyard：放置した個人プロジェクトを解剖するエージェント"></a>
-      <sub><b>Project Graveyard</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="システム構成を描画しデータの流れをアニメーション化"></a>
+      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="システム構成を描画しデータの流れをアニメーション化"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/insurance-claim-live-team.png" alt="Insurance Claim Live Agent Team：音声での保険金請求をリアルタイム処理"></a>
-      <sub><b>Insurance Claim Live Agent Team</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="査定担当者向けに保険金請求情報を収集"></a>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="査定担当者向けに保険金請求情報を収集"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent/"><img src="docs/gallery/ai-fraud-investigation.png" alt="AI Fraud Investigation Agent：公開記録を照合して徹底検証"></a>
-      <sub><b>AI Fraud Investigation Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="プルリクエスト用に UI 変更を録画"></a>
+      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="プルリクエスト用に UI 変更を録画"></a><br>
+      <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills：評価結果に基づいて自ら書き換えるスキル"></a>
-      <sub><b>Self-Improving Agent Skills</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="スキルと改訂版を比較"></a>
+      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="スキルと改訂版を比較"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
-    <td align="center">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/openbot-pr-review-team.png" alt="OpenBot Proactive AI Agent：新しいプルリクエストを自らテスト"></a>
-      <sub><b>OpenBot Proactive AI Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="プルリクエストをテストしレビュー対象を抽出"></a>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="プルリクエストをテストしレビュー対象を抽出"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
-    <td align="center">
-      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/always-on-hn-briefing.png" alt="Always-on HN Briefing Agent：寝ている間に Hacker News をチェック"></a>
-      <sub><b>Always-on HN Briefing Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="朝のダイジェスト向けに記事をランク付け"></a>
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="朝のダイジェスト向けに記事をランク付け"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
 </table>
@@ -170,106 +173,57 @@ streamlit run travel_agent.py
 
 ### 🖼️ Generative UI とエージェントフロントエンド
 
-*テキストだけでなく、フォーム、カード、グラフ、編集可能な計画など対話型 UI コンポーネントを描画するエージェント。*
+*ライブダッシュボードやナレッジグラフ、編集可能なコンポーネント、MCP アプリまで、インタラクティブな UI を生成する AI エージェントを構築します。*
 
-*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - チャット駆動でエージェントと共同操作できるカンバンボード
-*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 予算・貯蓄・負債プランを対話型カードとして描画
-*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - チャットでダッシュボードを指示すると、ライブキャンバス上にグラフを自動構築
-*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - MCP アプリを説明するだけで、サンドボックス内のライブインスタンスを生成
-*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - フライト検索を含む本格的な対話型 UI を描画する MCP アプリ集
-*   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - チャットで本番品質の shadcn コンポーネントを生成
-*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - すべてのツール呼び出しがライブワークスペースカードとして表示されるリサーチ
+*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - MCP アプリを説明するだけでライブのサンドボックス環境を取得
+*   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - ドキュメントやコードをナレッジグラフに変換し、任意のノードをダブルクリックして深掘り
+*   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - チャットで本番対応の shadcn コンポーネントを生成
+*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - チャットでダッシュボードを指示するとライブキャンバス上にチャートを構築
+*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - チャット内でフライト・ホテル予約シミュレーションやカンバンボード管理を体験
+*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - すべてのツール呼び出しがライブのワークスペースカードとして描画されるリサーチエージェント
+*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 予算・貯蓄・負債返済計画をインタラクティブなカードで表示
+*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - ユーザーとエージェントが協働するチャット駆動のカンバンボード
 
 ### 🎮 自律ゲームプレイエージェント
 
-*推論・戦略・アクションまでゲームをエンドツーエンドでプレイするエージェント。*
+*異なる LLM・戦略・リアルタイムの合法手検証を用いて、AI エージェント同士が定番ゲームで対戦する様子を確認できます。*
 
-*   [🎮 AI 3D Pygame Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_3dpygame_r1/) - DeepSeek R1 が PyGame コードを書き、ブラウザエージェントがライブ実行
-*   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 検証済みの指し手で対戦する白エージェント対黒エージェント
-*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - 異なる 2 つの LLM が 1 手ずつ対決
+*   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 合法手を検証しながら白番エージェントと黒番エージェントが対局
+*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - 異なる 2 つの LLM が一手ずつ対決
 
 ### ♾️ MCP AI エージェント
 
-*Model Context Protocol を介して外部ツールやデータと連携するエージェント。*
+*Model Context Protocol（MCP）を使ってツール、API、データソースと連携する AI エージェントを構築します。*
 
-*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - MCP 経由で自然な言葉から実際のブラウザを操作
-*   [🐙 GitHub MCP Agent](mcp_ai_agents/github_mcp_agent/) - 任意のリポジトリを自然な言葉で探索・分析
-*   [📑 Notion MCP Agent](mcp_ai_agents/notion_mcp_agent) - ターミナルから Notion ページと対話
-*   [🌍 AI Travel Planner MCP Agent](mcp_ai_agents/ai_travel_planner_mcp_agent_team) - Airbnb と Google Maps の最新データに基づく旅行プラン作成
-*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 各自専用の MCP サーバーに接続された専門エージェント群
-*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - OpenAI Function Calling をリモート MCP サーバーへ直接接続
-*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - MCP 経由でライブラリドキュメントと GitHub リポジトリからアップグレードの影響を確認
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - MCP Apps 対応クライアント（Claude、ChatGPT、Antigravity、VS Code など）内で直接描画される手描きアニメーション構成図
+*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - AI アシスタント内でアーキテクチャ図を直接描画・アニメーション化。
+*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 依存関係をアップグレードする前に破壊的変更を特定。
+*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 異なる MCP サーバーに接続された専門エージェントへタスクをルーティング。
+*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - OpenAI の関数呼び出しをリモート MCP サーバーへ接続。
+*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - 自然言語で実際のブラウザを操作。
 
 ### 📀 RAG（検索拡張生成）
 
-*シンプルなチェーンからエージェント型・マルチソース型までの検索パイプライン。*
+*エージェント型検索、ハイブリッド検索、ナレッジグラフ、マルチモーダル埋め込み、検証可能な引用を備えた RAG パイプラインを構築します。*
 
-*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma) - EmbeddingGemma と Llama 3.2 による完全ローカルのエージェント型 RAG
-*   [🧐 Agentic RAG with Reasoning](rag_tutorials/agentic_rag_with_reasoning/) - 検索時のエージェントの段階的推論を可視化
-*   [📰 AI Blog Search (RAG)](rag_tutorials/ai_blog_search/) - LangGraph で構築したブログ記事向けエージェント検索
-*   [🔍 Autonomous RAG](rag_tutorials/autonomous_rag/) - GPT-4o が PDF から回答し、必要に応じて Web 検索へフォールバック
-*   [🔄 Contextual AI RAG Agent](rag_tutorials/contextualai_rag_agent/) - マネージド RAG：データストアから根拠付きチャットまで数分で構築
-*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 検索結果を自己評価し、回答前に再検索を行う RAG
-*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 正確な引用付きの検証済み回答、根拠が弱い場合は回答拒否
-*   [🐋 Deepseek Local RAG Agent](rag_tutorials/deepseek_local_rag_agent/) - ローカル DeepSeek による手元ドキュメント推論
-*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - Gemini Helium によるクエリ書き換えと Web フォールバック
-*   [👀 Hybrid Search RAG (Cloud)](rag_tutorials/hybrid_search_rag/) - キーワード検索とベクトル検索を組み合わせて Claude へ供給
-*   [🔄 Llama 3.1 Local RAG](rag_tutorials/llama3.1_local_rag/) - 完全オフラインで任意の Web ページとチャット
-*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - すべてをローカルマシン上で実行するハイブリッド検索
-*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - テキスト、PDF、画像、音声、動画に対して引用付きで回答
-*   [🦙 Local RAG Agent](rag_tutorials/local_rag_agent/) - Llama 3.2 と Qdrant を使用、API キー不要
-*   [🧩 RAG-as-a-Service](rag_tutorials/rag-as-a-service/) - 50 行未満で構築する本番向け RAG サービス
-*   [✨ RAG Agent with Cohere](rag_tutorials/rag_agent_cohere/) - Web 検索フォールバック付き Command R7B 検索
-*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 製薬研究に適用した最小構成の検索パイプライン
-*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 各質問を適切なデータベースへ自動ルーティング
-*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Embed-4 を使って画像や PDF ページに質問
-*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - PDF のセルから LLM の回答を再計算し、年号の誤った引用や根拠のない入力を検出
-*   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - RAG パイプラインが誤る原因を体系的に診断
-*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 検証可能な出典付きのマルチホップ回答
-
-### 💾 メモリ付き LLM アプリ
-
-*セッションをまたいで会話やユーザー状態を記憶するエージェントとチャットボット。*
-
-*   [💾 AI ArXiv Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_arxiv_agent_memory/) - 研究関心分野を記憶する論文検索エージェント
-*   [🛩️ AI Travel Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_travel_agent_memory/) - 好みを記憶する旅行アシスタント
-*   [💬 Llama3 Stateful Chat](advanced_llm_apps/llm_apps_with_memory_tutorials/llama3_stateful_chat/) - Llama 3 によるセッション永続チャット
-*   [📝 LLM App with Personalized Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/llm_app_personalized_memory/) - 会話をまたいで文脈を保持するチャットボット
-*   [🗄️ Local ChatGPT Clone with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/local_chatgpt_with_memory/) - ユーザーごとの個人メモリを備えた完全ローカル構成
-*   [🧠 Multi-LLM Application with Shared Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/multi_llm_memory/) - 異なるモデル間で 1 つの会話メモリを共有
-
-### 💬 Chat with X
-
-*あらゆるデータソースをチャットインターフェースに変換します。*
-
-*   [💬 Chat with GitHub (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_github/) - 30 行の RAG で任意のリポジトリに質問
-*   [📨 Chat with Gmail](advanced_llm_apps/chat_with_X_tutorials/chat_with_gmail/) - 受信トレイに質問可能
-*   [📄 Chat with PDF (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_pdf/) - 30 行の Python で作る定番アプリ
-*   [📚 Chat with Research Papers (ArXiv) (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_research_papers/) - GPT-4o と対話しながら arXiv 論文を探索
-*   [📝 Chat with Substack](advanced_llm_apps/chat_with_X_tutorials/chat_with_substack/) - 任意のニュースレターのアーカイブとチャット
-*   [📽️ Chat with YouTube Videos](advanced_llm_apps/chat_with_X_tutorials/chat_with_youtube_videos/) - 字幕・文字起こしを使って動画に質問
-
-### 🎯 LLM 最適化ツール
-
-*品質を落とさずにトークン使用量、コンテキストサイズ、API コストを削減します。*
-
-*   [🎯 Toonify Token Optimization](advanced_llm_apps/llm_optimization_tools/toonify_token_optimization/) - TOON 形式を使って LLM API コストを 30〜60% 削減
-*   [🧠 Headroom Context Optimization](advanced_llm_apps/llm_optimization_tools/headroom_context_optimization/) - LLM API コストを 50〜90% 削減
-
-### 🔧 LLM ファインチューニング
-
-*オープンソースモデル向けのエンドツーエンドなファインチューニングレシピ。*
-
-*   [🦥 Gemma 3 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/gemma3_finetuning/) - Unsloth による 4-bit LoRA、コンパクトで読みやすい実装
-*   [🦙 Llama 3.2 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/llama3.2_finetuning/) - Colab で無料、30 行でファインチューニング
+*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - テキスト、PDF、画像、音声、動画を横断検索。
+*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - GraphRAG でドキュメント間の関係性を追跡。
+*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - すべての引用を検証し、根拠が不足する場合は回答を拒否。
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 財務報告書におけるハルシネーション数値を検出。
+*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 検索されたドキュメントを評価し、精度の低い結果を補正。
+*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - チャート、画像、PDF ページに対して質問。
+*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 質問ごとに最適なデータベースを自動選択。
+*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - キーワード検索・ベクトル検索・リランキングをローカルで統合。
+*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma/) - Ollama を使って埋め込みと生成をローカル実行。
+*   [🐋 Qwen 3 Local RAG Reasoning Agent](rag_tutorials/qwen_local_rag/) - Qwen、Gemma、または DeepSeek でドキュメントと対話。
+*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - ドキュメントで不足する場合はクエリを書き換えて Web 検索。
+*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 最初の検索パイプラインをゼロから構築。
 
 ### 🧑‍🏫 AI エージェントフレームワーク集中講座
 
-*主要エージェントフレームワークの詳細チュートリアル。*
+*実践的な Python チュートリアルで、最初のエージェントからマルチエージェントシステムまでゼロから構築する方法を学びます。*
 
-*   [Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/) - スターターエージェント、構造化出力、ツール（組み込み、関数、サードパーティ、MCP）、メモリ、コールバック、プラグイン、マルチエージェントパターン。モデル非依存。
-*   [OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/) - スターターエージェント、Function Calling、構造化出力、ツール、メモリ、評価、ハンドオフ、スウォームオーケストレーション、ルーティングロジック。
+*   🔵 **[Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/)** · ツール、MCP、メモリ、コールバック、プラグイン、マルチエージェントワークフローを扱う全 9 モジュール。
+*   🟢 **[OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/)** · 関数呼び出し、ガードレール、ハンドオフ、トレース、リアルタイム音声エージェントを扱う全 11 モジュール。
 
 ---
 

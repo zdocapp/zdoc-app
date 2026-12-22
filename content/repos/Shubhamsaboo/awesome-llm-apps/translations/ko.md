@@ -1,51 +1,54 @@
+<a name="top"></a>
+<h1 align="center">
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps. AI 에이전트, 스킬 및 RAG 앱. GitHub 스타 150K."></a>
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. AI 에이전트, 스킬 및 RAG 앱. GitHub 스타 150K."></a>
+</h1>
+
 <div align="center">
 
-# Awesome LLM Apps
+Gemini, OpenAI GPT, Claude 및 오픈소스 모델로 구축한 AI 에이전트, 스킬, RAG 앱.
 
-**100개 이상의 오픈소스 AI 에이전트, Agent Skills 및 RAG 앱. 직접 제작하고 엔드투엔드 테스트를 완료했으며 Apache-2.0 라이선스로 제공됩니다.**
+**100% 무료 오픈소스.** 복제,&nbsp;배포,&nbsp;판매까지 자유롭게.
 
-복제하고, 배포하고, 판매하세요 — 100% 무료 오픈소스
-
-Claude, Gemini, GPT, DeepSeek, Llama, Qwen 및 기타 오픈소스 모델과 함께 동작합니다.
-
-**[Unwind AI 단계별 튜토리얼](https://www.theunwindai.com)** · **[빠른 시작](#-run-one-now)** · **[모든 템플릿 둘러보기](#-browse-all-templates)**
-
-
-<a href="https://trendshift.io/repositories/9876" target="_blank">
-  <img src="https://trendshift.io/api/badge/repositories/9876" width="220" alt="Trendshift 오늘의 1위 리포지토리로 선정">
-</a>
-
-<br>
+[🚀 빠른 시작](#-run-one-now) · [📂 모든 프로젝트](#-browse-all-templates) · [📖 튜토리얼](https://www.theunwindai.com)
 
 </div>
 
+## 주요 프로젝트
+
 <table>
   <tr>
-    <td width="33.3%" align="center">
-      <a href="agent_skills/project-graveyard/"><img src="docs/gallery/project-graveyard.png" alt="Project Graveyard: 중단된 사이드 프로젝트를 분석하는 에이전트"></a>
-      <sub><b>Project Graveyard</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="시스템을 스케치하고 데이터 흐름을 애니메이션으로 시각화"></a>
+      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="시스템을 스케치하고 데이터 흐름을 애니메이션으로 시각화"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/insurance-claim-live-team.png" alt="Insurance Claim Live Agent Team: 음성 보험 청구를 실시간으로 처리"></a>
-      <sub><b>Insurance Claim Live Agent Team</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="손해사정사 검토를 위한 보험 청구 정보 수집"></a>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="손해사정사 검토를 위한 보험 청구 정보 수집"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent/"><img src="docs/gallery/ai-fraud-investigation.png" alt="AI Fraud Investigation Agent: 공개 기록을 교차 검증"></a>
-      <sub><b>AI Fraud Investigation Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="풀 리퀘스트용 UI 변경 사항 녹화"></a>
+      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="풀 리퀘스트용 UI 변경 사항 녹화"></a><br>
+      <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: 평가 결과에 따라 스스로 코드를 개선하는 스킬"></a>
-      <sub><b>Self-Improving Agent Skills</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="스킬과 수정 버전을 비교"></a>
+      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="스킬과 수정 버전을 비교"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
-    <td align="center">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/openbot-pr-review-team.png" alt="OpenBot Proactive AI Agent: 모든 새 풀 리퀘스트를 스스로 테스트"></a>
-      <sub><b>OpenBot Proactive AI Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="풀 리퀘스트를 테스트하고 검토가 필요한 항목 표시"></a>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="풀 리퀘스트를 테스트하고 검토가 필요한 항목 표시"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
-    <td align="center">
-      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/always-on-hn-briefing.png" alt="Always-on HN Briefing Agent: 잠든 사이에 Hacker News를 읽어주는 에이전트"></a>
-      <sub><b>Always-on HN Briefing Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="아침 브리핑을 위해 주요 기사를 선별 및 정렬"></a>
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="아침 브리핑을 위해 주요 기사를 선별 및 정렬"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
 </table>
@@ -170,106 +173,57 @@ streamlit run travel_agent.py
 
 ### 🖼️ 생성형 UI 및 에이전트 프론트엔드
 
-*텍스트만이 아니라 폼, 카드, 차트, 편집 가능한 계획 등 대화형 UI 컴포넌트를 렌더링하는 에이전트.*
+*실시간 대시보드와 지식 그래프부터 편집 가능한 컴포넌트와 MCP 앱까지, 인터랙티브 UI를 생성하는 AI 에이전트를 구축합니다.*
 
-*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - 에이전트와 함께 작업하는 채팅 기반 칸반 보드
-*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 예산, 저축, 부채 계획을 대화형 카드로 렌더링
-*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - 채팅으로 대시보드를 설명하면 라이브 캔버스에 차트를 자동 조립
-*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - MCP 앱을 설명하면 실행 중인 샌드박스 인스턴스를 반환
-*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - 항공편 검색을 포함해 실제 대화형 UI를 렌더링하는 MCP 앱 모음
+*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - MCP 앱을 설명하면 즉시 실행되는 샌드박스 인스턴스를 제공
+*   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - 문서나 코드를 지식 그래프로 변환하고 노드를 더블 클릭해 깊이 탐색
 *   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - 채팅으로 프로덕션 수준의 shadcn 컴포넌트 생성
-*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - 모든 도구 호출이 라이브 워크스페이스 카드로 표시되는 리서치
+*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - 채팅으로 대시보드를 설명하면 실시간 캔버스에 차트가 자동 구성
+*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - 채팅 안에서 항공편·호텔 예약 시뮬레이션이나 칸반 보드 관리 체험
+*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - 모든 도구 호출이 실시간 워크스페이스 카드로 렌더링되는 심층 리서치
+*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 예산·저축·부채 계획을 인터랙티브 카드로 시각화
+*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - 에이전트와 함께 작업하는 채팅 기반 칸반 보드
 
 ### 🎮 자율 게임 플레이 에이전트
 
-*추론, 전략, 실행까지 게임을 처음부터 끝까지 플레이하는 에이전트.*
+*서로 다른 LLM, 전략, 실시간 수 검증을 활용해 AI 에이전트들이 클래식 게임에서 대결하는 모습을 확인하세요.*
 
-*   [🎮 AI 3D Pygame Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_3dpygame_r1/) - DeepSeek R1이 PyGame 코드를 작성하고 브라우저 에이전트가 실시간 실행
-*   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 검증된 수로 대결하는 백 에이전트 대 흑 에이전트
+*   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 유효한 수 검증이 적용된 백 에이전트 대 흑 에이전트 대국
 *   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - 서로 다른 두 LLM이 한 수씩 대결
 
 ### ♾️ MCP AI 에이전트
 
-*Model Context Protocol을 통해 외부 도구 및 데이터와 연결되는 에이전트.*
+*Model Context Protocol(MCP)을 통해 도구, API, 데이터 소스에 연결하는 AI 에이전트를 구축합니다.*
 
-*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - MCP를 통해 자연어로 실제 브라우저 제어
-*   [🐙 GitHub MCP Agent](mcp_ai_agents/github_mcp_agent/) - 모든 리포지토리를 자연어로 탐색하고 분석
-*   [📑 Notion MCP Agent](mcp_ai_agents/notion_mcp_agent) - 터미널에서 Notion 페이지와 대화
-*   [🌍 AI Travel Planner MCP Agent](mcp_ai_agents/ai_travel_planner_mcp_agent_team) - 실시간 Airbnb 및 Google Maps 데이터를 바탕으로 한 여행 일정 생성
-*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 각자 전용 MCP 서버에 연결된 전문 에이전트 구성
-*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - OpenAI Function Calling을 원격 MCP 서버에 직접 연결
-*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - MCP를 통해 라이브러리 문서와 GitHub 리포지토리를 확인해 업그레이드 시 깨지는 부분을 파악
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - MCP Apps 호환 클라이언트(Claude, ChatGPT, Antigravity, VS Code 등) 내부에서 바로 렌더링되는 손그림 애니메이션 아키텍처 다이어그램
+*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - AI 어시스턴트 안에서 직접 아키텍처 다이어그램을 그리고 애니메이션화합니다.
+*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 의존성 업그레이드 전에 호환성 깨짐(breaking changes)을 미리 탐지합니다.
+*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 서로 다른 MCP 서버에 연결된 전문 에이전트로 작업을 라우팅합니다.
+*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - OpenAI 함수 호출을 원격 MCP 서버에 연결합니다.
+*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - 자연어로 실제 브라우저를 제어합니다.
 
 ### 📀 RAG (Retrieval Augmented Generation)
 
-*단순 체인부터 에이전트형 및 멀티 소스까지 아우르는 검색 파이프라인.*
+*에이전트형 검색, 하이브리드 검색, 지식 그래프, 멀티모달 임베딩, 검증 가능한 인용을 갖춘 RAG 파이프라인을 구축합니다.*
 
-*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma) - EmbeddingGemma와 Llama 3.2 기반 완전 로컬 에이전트형 RAG
-*   [🧐 Agentic RAG with Reasoning](rag_tutorials/agentic_rag_with_reasoning/) - 검색 과정에서 에이전트의 단계별 추론 과정을 확인
-*   [📰 AI Blog Search (RAG)](rag_tutorials/ai_blog_search/) - LangGraph 기반 블로그 콘텐츠 에이전트 검색
-*   [🔍 Autonomous RAG](rag_tutorials/autonomous_rag/) - GPT-4o가 PDF에서 답변하고 필요 시 웹 검색으로 폴백
-*   [🔄 Contextual AI RAG Agent](rag_tutorials/contextualai_rag_agent/) - 관리형 RAG: 데이터스토어에서 근거 기반 채팅까지 몇 분 만에 구축
-*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 검색 결과를 스스로 평가하고 답변 전에 재시도하는 RAG
-*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 정확한 인용이 포함된 검증 답변 제공, 근거가 부족하면 거부
-*   [🐋 Deepseek Local RAG Agent](rag_tutorials/deepseek_local_rag_agent/) - 보유 문서에 대한 로컬 DeepSeek 추론
-*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - Gemini Helium 기반 쿼리 재작성 및 웹 폴백
-*   [👀 Hybrid Search RAG (Cloud)](rag_tutorials/hybrid_search_rag/) - 키워드 검색과 벡터 검색을 결합해 Claude에 제공
-*   [🔄 Llama 3.1 Local RAG](rag_tutorials/llama3.1_local_rag/) - 완전 오프라인으로 모든 웹페이지와 대화
-*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - 모든 구성 요소가 로컬 머신에서 실행되는 하이브리드 검색
-*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - 텍스트, PDF, 이미지, 오디오, 비디오에 대해 출처와 함께 답변
-*   [🦙 Local RAG Agent](rag_tutorials/local_rag_agent/) - API 키 없이 사용하는 Llama 3.2 및 Qdrant 기반 RAG
-*   [🧩 RAG-as-a-Service](rag_tutorials/rag-as-a-service/) - 50줄 미만으로 구현하는 프로덕션 RAG 서비스
-*   [✨ RAG Agent with Cohere](rag_tutorials/rag_agent_cohere/) - 웹 검색 폴백을 갖춘 Command R7B 검색
-*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 제약 연구에 적용한 최소 검색 파이프라인
-*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 각 질문을 적절한 데이터베이스로 자동 라우팅
-*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Embed-4로 이미지와 PDF 페이지에 질문
-*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - PDF 셀에서 LLM 답변을 다시 계산해 연도가 잘못된 인용과 근거 없는 입력을 검출
-*   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - RAG 파이프라인이 오답을 내는 원인을 체계적으로 진단
-*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 검증 가능한 출처 표기를 포함한 멀티홉 답변
-
-### 💾 메모리가 있는 LLM 앱
-
-*세션을 넘어 대화 내용과 사용자 상태를 기억하는 에이전트와 챗봇.*
-
-*   [💾 AI ArXiv Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_arxiv_agent_memory/) - 연구 관심 분야를 기억하는 논문 검색 에이전트
-*   [🛩️ AI Travel Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_travel_agent_memory/) - 선호도를 기억하는 여행 어시스턴트
-*   [💬 Llama3 Stateful Chat](advanced_llm_apps/llm_apps_with_memory_tutorials/llama3_stateful_chat/) - Llama 3 기반 세션 지속 채팅
-*   [📝 LLM App with Personalized Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/llm_app_personalized_memory/) - 대화를 거듭해도 문맥을 유지하는 챗봇
-*   [🗄️ Local ChatGPT Clone with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/local_chatgpt_with_memory/) - 사용자별 개인 메모리를 갖춘 완전 로컬 클론
-*   [🧠 Multi-LLM Application with Shared Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/multi_llm_memory/) - 서로 다른 모델이 하나의 대화 메모리를 공유
-
-### 💬 Chat with X
-
-*모든 데이터 소스를 채팅 인터페이스로 전환합니다.*
-
-*   [💬 Chat with GitHub (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_github/) - 30줄의 RAG로 어떤 리포지토리든 질의응답
-*   [📨 Chat with Gmail](advanced_llm_apps/chat_with_X_tutorials/chat_with_gmail/) - 받은편지함에 질문하기
-*   [📄 Chat with PDF (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_pdf/) - 30줄의 Python으로 만든 클래식 PDF 챗봇
-*   [📚 Chat with Research Papers (ArXiv) (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_research_papers/) - GPT-4o와 대화하며 arXiv 논문 탐색
-*   [📝 Chat with Substack](advanced_llm_apps/chat_with_X_tutorials/chat_with_substack/) - 모든 뉴스레터 아카이브와 대화
-*   [📽️ Chat with YouTube Videos](advanced_llm_apps/chat_with_X_tutorials/chat_with_youtube_videos/) - 자막을 활용해 영상 내용에 질문
-
-### 🎯 LLM 최적화 도구
-
-*품질을 유지하면서 토큰 사용량, 컨텍스트 크기, API 비용을 줄입니다.*
-
-*   [🎯 Toonify Token Optimization](advanced_llm_apps/llm_optimization_tools/toonify_token_optimization/) - TOON 형식을 사용해 LLM API 비용을 30~60% 절감
-*   [🧠 Headroom Context Optimization](advanced_llm_apps/llm_optimization_tools/headroom_context_optimization/) - LLM API 비용을 50~90% 절감
-
-### 🔧 LLM 파인튜닝
-
-*오픈소스 모델을 위한 엔드투엔드 파인튜닝 레시피.*
-
-*   [🦥 Gemma 3 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/gemma3_finetuning/) - Unsloth 기반 4-bit LoRA, 간결하고 읽기 쉬운 구성
-*   [🦙 Llama 3.2 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/llama3.2_finetuning/) - Colab에서 무료로 30줄 만에 파인튜닝
+*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - 텍스트, PDF, 이미지, 오디오, 비디오를 넘나들며 검색합니다.
+*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - GraphRAG로 문서 간 관계를 추적합니다.
+*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 모든 인용을 검증하고 근거가 부족하면 답변을 거부합니다.
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 재무 보고서에서 환각된 수치를 잡아냅니다.
+*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 검색된 문서를 평가하고 품질이 낮은 결과를 보정합니다.
+*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - 차트, 이미지, PDF 페이지에 대해 질문합니다.
+*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 질문마다 적합한 데이터베이스를 자동으로 선택합니다.
+*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - 키워드 검색, 벡터 검색, 리랭킹을 로컬에서 결합합니다.
+*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma/) - Ollama로 임베딩과 생성을 로컬에서 실행합니다.
+*   [🐋 Qwen 3 Local RAG Reasoning Agent](rag_tutorials/qwen_local_rag/) - Qwen, Gemma 또는 DeepSeek으로 문서와 대화합니다.
+*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - 문서 내용이 부족할 때 쿼리를 재작성하고 웹을 검색합니다.
+*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 첫 번째 검색 파이프라인을 처음부터 구축합니다.
 
 ### 🧑‍🏫 AI 에이전트 프레임워크 속성 과정
 
-*주요 에이전트 프레임워크 심화 튜토리얼.*
+*실습 중심의 Python 튜토리얼로 첫 번째 에이전트부터 멀티 에이전트 시스템까지 AI 에이전트 구축을 처음부터 배웁니다.*
 
-*   [Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/) - 스타터 에이전트, 구조화 출력, 도구(내장, 함수, 서드파티, MCP), 메모리, 콜백, 플러그인 및 멀티 에이전트 패턴. 모델 비종속적.
-*   [OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/) - 스타터 에이전트, Function Calling, 구조화 출력, 도구, 메모리, 평가, 핸드오프, 스웜 오케스트레이션 및 라우팅 로직.
+*   🔵 **[Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/)** · 도구, MCP, 메모리, 콜백, 플러그인, 멀티 에이전트 워크플로를 다루는 9개 모듈.
+*   🟢 **[OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/)** · 함수 호출, 가드레일, 핸드오프, 트레이싱, 실시간 음성 에이전트를 다루는 11개 모듈.
 
 ---
 

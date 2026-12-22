@@ -1,51 +1,54 @@
+<a name="top"></a>
+<h1 align="center">
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps. Agentes de IA, Skills y aplicaciones RAG. 150K estrellas en GitHub."></a>
+  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. Agentes de IA, Skills y aplicaciones RAG. 150K estrellas en GitHub."></a>
+</h1>
+
 <div align="center">
 
-# Awesome LLM Apps
+Agentes de IA, skills y aplicaciones RAG construidas con Gemini, OpenAI GPT, Claude y modelos de código abierto.
 
-**Más de 100 agentes de IA, habilidades de agente (Agent Skills) y aplicaciones RAG de código abierto. Construidos a mano, probados de extremo a extremo, Apache-2.0.**
+**100 % gratuito y de código abierto.** Clónalo,&nbsp;publícalo,&nbsp;véndelo.
 
-Clónalo, impleméntalo, véndelo: 100 % gratuito y de código abierto
-
-Funciona con Claude, Gemini, GPT, DeepSeek, Llama, Qwen y otros modelos de código abierto.
-
-**[Tutoriales paso a paso en Unwind AI](https://www.theunwindai.com)** · **[Inicio rápido](#-run-one-now)** · **[Explorar todas las plantillas](#-browse-all-templates)**
-
-
-<a href="https://trendshift.io/repositories/9876" target="_blank">
-  <img src="https://trendshift.io/api/badge/repositories/9876" width="220" alt="Destacado en Trendshift como el repositorio n.º 1 del día">
-</a>
-
-<br>
+[🚀 Inicio rápido](#-run-one-now) · [📂 Todos los proyectos](#-browse-all-templates) · [📖 Tutoriales](https://www.theunwindai.com)
 
 </div>
 
+## Proyectos destacados
+
 <table>
   <tr>
-    <td width="33.3%" align="center">
-      <a href="agent_skills/project-graveyard/"><img src="docs/gallery/project-graveyard.png" alt="Project Graveyard: un agente que analiza tus proyectos paralelos abandonados"></a>
-      <sub><b>Project Graveyard</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="Boceta un sistema y anima cómo fluyen los datos a través de él"></a>
+      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="Boceta un sistema y anima cómo fluyen los datos a través de él"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/insurance-claim-live-team.png" alt="Insurance Claim Live Agent Team: reclamaciones por voz gestionadas en tiempo real"></a>
-      <sub><b>Insurance Claim Live Agent Team</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="Recopila una reclamación para que la revise un perito"></a>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="Recopila una reclamación para que la revise un perito"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
-    <td width="33.3%" align="center">
-      <a href="advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent/"><img src="docs/gallery/ai-fraud-investigation.png" alt="AI Fraud Investigation Agent: registros públicos contrastados al detalle"></a>
-      <sub><b>AI Fraud Investigation Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="Graba un cambio de interfaz para un pull request"></a>
+      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="Graba un cambio de interfaz para un pull request"></a><br>
+      <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
-    <td align="center">
-      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/self-improving-agent-skills.png" alt="Self-Improving Agent Skills: habilidades que se reescriben a sí mismas frente a evaluaciones"></a>
-      <sub><b>Self-Improving Agent Skills</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="Compara una skill con una versión revisada"></a>
+      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="Compara una skill con una versión revisada"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
-    <td align="center">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/openbot-pr-review-team.png" alt="OpenBot Proactive AI Agent: prueba cada nueva pull request por su cuenta"></a>
-      <sub><b>OpenBot Proactive AI Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="Prueba pull requests y señala los que requieren revisión"></a>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="Prueba pull requests y señala los que requieren revisión"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
-    <td align="center">
-      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/always-on-hn-briefing.png" alt="Always-on HN Briefing Agent: lee Hacker News mientras duermes"></a>
-      <sub><b>Always-on HN Briefing Agent</b></sub>
+    <td align="center" width="33%" valign="top">
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="Clasifica noticias para un resumen matutino"></a>
+      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="Clasifica noticias para un resumen matutino"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
 </table>
@@ -170,106 +173,57 @@ streamlit run travel_agent.py
 
 ### 🖼️ UI generativa y frontends agénticos
 
-*Agentes que renderizan componentes interactivos de interfaz, no solo texto: formularios, tarjetas, gráficos y planes editables.*
+*Crea agentes de IA que generan interfaces interactivas, desde paneles en vivo y grafos de conocimiento hasta componentes editables y aplicaciones MCP.*
 
-*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - Un tablero kanban impulsado por chat en el que trabajas junto al agente
-*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - Planes de presupuesto, ahorro y deuda mostrados como tarjetas interactivas
+*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - Describe una app MCP y obtén una instancia en vivo dentro de un sandbox
+*   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - Convierte documentos o código en un grafo de conocimiento y haz doble clic en cualquier nodo para explorarlo más a fondo
+*   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - Genera componentes shadcn listos para producción mediante chat
 *   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - Describe un panel en el chat y los gráficos se ensamblan en un lienzo en vivo
-*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - Describe una MCP app y obtén una instancia en vivo en un entorno aislado
-*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - MCP apps que renderizan interfaces interactivas reales, incluida la búsqueda de vuelos
-*   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - Chatea hasta obtener componentes shadcn listos para producción
-*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - Investigación en la que cada llamada a herramienta se muestra como una tarjeta en vivo
+*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - Prueba reservas simuladas de vuelos y hoteles o gestiona un tablero kanban dentro del chat
+*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - Investigación donde cada llamada a herramienta se muestra como una tarjeta en vivo
+*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - Planes de presupuesto, ahorro y deudas presentados como tarjetas interactivas
+*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - Un tablero kanban impulsado por chat en el que colaboras con el agente
 
 ### 🎮 Agentes autónomos de videojuegos
 
-*Agentes que juegan partidas de principio a fin: razonamiento, estrategia y acción.*
+*Observa a agentes de IA competir entre sí en juegos clásicos usando distintos LLM, estrategias y validación de movimientos en tiempo real.*
 
-*   [🎮 AI 3D Pygame Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_3dpygame_r1/) - DeepSeek R1 escribe código PyGame y los agentes de navegador lo ejecutan en vivo
 *   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - Agente Blancas contra Agente Negras con jugadas validadas
-*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - Dos LLM diferentes se enfrentan movimiento a movimiento
+*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - Dos LLM distintos se enfrentan jugada a jugada
 
 ### ♾️ Agentes de IA con MCP
 
-*Agentes que se conectan a herramientas y datos externos mediante el Model Context Protocol.*
+*Crea agentes de IA que se conectan a herramientas, API y fuentes de datos mediante el Model Context Protocol (MCP).*
 
-*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - Controla un navegador real con lenguaje natural a través de MCP
-*   [🐙 GitHub MCP Agent](mcp_ai_agents/github_mcp_agent/) - Explora y analiza cualquier repositorio en lenguaje natural
-*   [📑 Notion MCP Agent](mcp_ai_agents/notion_mcp_agent) - Habla con tus páginas de Notion desde la terminal
-*   [🌍 AI Travel Planner MCP Agent](mcp_ai_agents/ai_travel_planner_mcp_agent_team) - Itinerarios creados con datos en vivo de Airbnb y Google Maps
-*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - Agentes especialistas, cada uno conectado a su propio servidor MCP
-*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - Conecta el function calling de OpenAI directamente a un servidor MCP remoto
-*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - Descubre qué rompe una actualización a partir de la documentación de librerías y repositorios de GitHub mediante MCP
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - Diagramas de arquitectura animados dibujados a mano que se muestran directamente dentro de cualquier cliente compatible con MCP Apps (Claude, ChatGPT, Antigravity, VS Code, etc.)
+*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - Dibuja y anima diagramas de arquitectura directamente dentro de tu asistente de IA.
+*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - Detecta cambios incompatibles antes de actualizar tus dependencias.
+*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - Dirige tareas a agentes especializados conectados a diferentes servidores MCP.
+*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - Conecta el function calling de OpenAI con servidores MCP remotos.
+*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - Controla un navegador real con lenguaje natural.
 
 ### 📀 RAG (Retrieval Augmented Generation)
 
-*Pipelines de recuperación, desde cadenas simples hasta arquitecturas agénticas y multifuente.*
+*Construye pipelines RAG con recuperación agéntica, búsqueda híbrida, grafos de conocimiento, embeddings multimodales y citas verificables.*
 
-*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma) - RAG agéntico totalmente local con EmbeddingGemma y Llama 3.2
-*   [🧐 Agentic RAG with Reasoning](rag_tutorials/agentic_rag_with_reasoning/) - Observa el razonamiento paso a paso del agente mientras recupera información
-*   [📰 AI Blog Search (RAG)](rag_tutorials/ai_blog_search/) - Búsqueda agéntica sobre contenido de blogs, construida con LangGraph
-*   [🔍 Autonomous RAG](rag_tutorials/autonomous_rag/) - GPT-4o responde a partir de tus PDF y recurre a búsqueda web si hace falta
-*   [🔄 Contextual AI RAG Agent](rag_tutorials/contextualai_rag_agent/) - RAG gestionado: del almacén de datos al chat fundamentado en minutos
-*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - Recuperación que se autoevalúa y reintenta antes de responder
-*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - Respuestas validadas con citas exactas o rechazo cuando la evidencia es débil
-*   [🐋 Deepseek Local RAG Agent](rag_tutorials/deepseek_local_rag_agent/) - Razonamiento local de DeepSeek sobre tus propios documentos
-*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - Reescritura de consultas y respaldo web con Gemini Helium
-*   [👀 Hybrid Search RAG (Cloud)](rag_tutorials/hybrid_search_rag/) - Búsqueda por palabras clave más búsqueda vectorial alimentando a Claude
-*   [🔄 Llama 3.1 Local RAG](rag_tutorials/llama3.1_local_rag/) - Chatea con cualquier página web, completamente sin conexión
-*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - Búsqueda híbrida ejecutándose por completo en tu equipo
-*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - Texto, PDF, imágenes, audio y vídeo respondidos con citas
-*   [🦙 Local RAG Agent](rag_tutorials/local_rag_agent/) - Llama 3.2 y Qdrant, sin necesidad de claves de API
-*   [🧩 RAG-as-a-Service](rag_tutorials/rag-as-a-service/) - Un servicio RAG de producción en menos de 50 líneas
-*   [✨ RAG Agent with Cohere](rag_tutorials/rag_agent_cohere/) - Recuperación con Command R7B y respaldo de búsqueda web
-*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - El pipeline mínimo de recuperación, aplicado a investigación farmacéutica
-*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - Enruta automáticamente cada pregunta a la base de datos adecuada
-*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Haz preguntas sobre imágenes y páginas PDF con Embed-4
-*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - Detecta citas con años incorrectos y entradas sin respaldo recalculando las respuestas del LLM a partir de las celdas del PDF
-*   [🩺 RAG Failure Diagnostics Clinic](rag_tutorials/rag_failure_diagnostics_clinic/) - Descubre sistemáticamente por qué falla tu pipeline RAG
-*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - Respuestas multisalto con atribución verificable de fuentes
-
-### 💾 Aplicaciones LLM con memoria
-
-*Agentes y chatbots que recuerdan conversaciones y el estado del usuario entre sesiones.*
-
-*   [💾 AI ArXiv Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_arxiv_agent_memory/) - Búsqueda de artículos que recuerda tus intereses de investigación
-*   [🛩️ AI Travel Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_travel_agent_memory/) - Un asistente de viajes que recuerda tus preferencias
-*   [💬 Llama3 Stateful Chat](advanced_llm_apps/llm_apps_with_memory_tutorials/llama3_stateful_chat/) - Chat persistente entre sesiones con Llama 3
-*   [📝 LLM App with Personalized Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/llm_app_personalized_memory/) - Un chatbot que mantiene el contexto entre conversaciones
-*   [🗄️ Local ChatGPT Clone with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/local_chatgpt_with_memory/) - Totalmente local, con memoria personal por usuario
-*   [🧠 Multi-LLM Application with Shared Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/multi_llm_memory/) - Diferentes modelos compartiendo una misma memoria conversacional
-
-### 💬 Chatea con X
-
-*Convierte cualquier fuente de datos en una interfaz de chat.*
-
-*   [💬 Chat with GitHub (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_github/) - Cualquier repositorio respondido en 30 líneas de RAG
-*   [📨 Chat with Gmail](advanced_llm_apps/chat_with_X_tutorials/chat_with_gmail/) - Haz preguntas a tu bandeja de entrada
-*   [📄 Chat with PDF (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_pdf/) - El clásico, en 30 líneas de Python
-*   [📚 Chat with Research Papers (ArXiv) (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_research_papers/) - Explora arXiv de forma conversacional con GPT-4o
-*   [📝 Chat with Substack](advanced_llm_apps/chat_with_X_tutorials/chat_with_substack/) - Chatea con el archivo de cualquier boletín
-*   [📽️ Chat with YouTube Videos](advanced_llm_apps/chat_with_X_tutorials/chat_with_youtube_videos/) - Haz preguntas a vídeos mediante sus transcripciones
-
-### 🎯 Herramientas de optimización de LLM
-
-*Reduce el consumo de tokens, el tamaño del contexto y el coste de la API sin perder calidad.*
-
-*   [🎯 Toonify Token Optimization](advanced_llm_apps/llm_optimization_tools/toonify_token_optimization/) - Reduce los costes de API de LLM entre un 30 y un 60 % usando el formato TOON
-*   [🧠 Headroom Context Optimization](advanced_llm_apps/llm_optimization_tools/headroom_context_optimization/) - Reduce los costes de API de LLM entre un 50 y un 90 %
-
-### 🔧 Ajuste fino (Fine-tuning) de LLM
-
-*Recetas de ajuste fino de extremo a extremo para modelos de código abierto.*
-
-*   [🦥 Gemma 3 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/gemma3_finetuning/) - LoRA de 4 bits con Unsloth, compacto y legible
-*   [🦙 Llama 3.2 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/llama3.2_finetuning/) - Ajuste fino en 30 líneas, gratis en Colab
+*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - Busca entre texto, PDF, imágenes, audio y vídeo.
+*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - Sigue relaciones entre documentos con GraphRAG.
+*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - Valida cada cita o rechaza responder.
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - Detecta cifras alucinadas en informes financieros.
+*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - Evalúa los documentos recuperados y corrige resultados débiles.
+*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - Haz preguntas sobre gráficos, imágenes y páginas de PDF.
+*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - Selecciona automáticamente la base de datos adecuada para cada pregunta.
+*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - Combina búsqueda por palabras clave, búsqueda vectorial y reordenamiento en local.
+*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma/) - Ejecuta embeddings y generación en local con Ollama.
+*   [🐋 Qwen 3 Local RAG Reasoning Agent](rag_tutorials/qwen_local_rag/) - Chatea con documentos usando Qwen, Gemma o DeepSeek.
+*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - Reescribe consultas y busca en la web cuando los documentos no bastan.
+*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - Construye tu primer pipeline de recuperación desde cero.
 
 ### 🧑‍🏫 Cursos intensivos de frameworks de agentes de IA
 
-*Tutoriales en profundidad sobre los principales frameworks de agentes.*
+*Aprende a crear agentes de IA desde cero con tutoriales prácticos en Python, desde tu primer agente hasta sistemas multiagente.*
 
-*   [Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/) - Agente inicial, salidas estructuradas, herramientas (integradas, funciones, de terceros, MCP), memoria, callbacks, plugins y patrones multiagente. Agnóstico al modelo.
-*   [OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/) - Agente inicial, function calling, salidas estructuradas, herramientas, memoria, evaluación, handoffs, orquestación en enjambre y lógica de enrutamiento.
+*   🔵 **[Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/)** · 9 módulos sobre herramientas, MCP, memoria, callbacks, plugins y flujos multiagente.
+*   🟢 **[OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/)** · 11 módulos sobre function calling, guardrails, handoffs, trazado y agentes de voz en tiempo real.
 
 ---
 
