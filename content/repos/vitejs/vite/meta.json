@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "owner": "vitejs",
+  "repo": "vite",
+  "default_branch": "main",
+  "stargazers_count": 84791,
+  "topics": [
+    "build-tool",
+    "dev-server",
+    "frontend",
+    "hmr",
+    "vite"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "069c468a98123f873f4626f6fb5a666389cdfb45",
+    "committed_at": "2026-07-28T11:28:21Z"
+  },
+  "descriptions": {
+    "de": "Frontend-Tooling der nächsten Generation. Es ist schnell!",
+    "en": "Next generation frontend tooling. It's fast!",
+    "es": "Herramientas de frontend de nueva generación. ¡Es rápido!",
+    "fr": "Outillage frontend de nouvelle génération. C'est rapide !",
+    "ja": "次世代のフロントエンドツール。高速です！",
+    "ko": "차세대 프론트엔드 툴링. 빠릅니다!",
+    "pt": "Ferramentas de frontend de nova geração. É rápido!",
+    "ru": "Инструментарий для фронтенда нового поколения. Это быстро!",
+    "zh": "下一代前端工具链。快！"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "069c468a98123f873f4626f6fb5a666389cdfb45",
+      "translated_at": "2026-12-23T01:26:42Z"
+    }
+  }
+}
