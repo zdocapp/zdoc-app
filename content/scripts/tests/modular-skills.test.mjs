@@ -6,7 +6,14 @@ import test from "node:test";
 import { analyzeReadmeDiff } from "../diff-summary.mjs";
 import { createBlindMapping, evaluateCandidates, parseCandidateSpec } from "../eval-metrics.mjs";
 import { detectNativeLangReadmes, hasNativeChineseReadme } from "../lib/readme-utils.mjs";
-import { buildRecommendedOutreachLangs, upsertOutreachLog } from "../outreach-pr.mjs";
+import {
+  DEFAULT_OUTREACH_LOG_PATH,
+  buildRecommendedOutreachLangs,
+  readOutreachLog,
+  resolveOutreachLogPath,
+  upsertOutreachLog,
+  writeOutreachLog,
+} from "../outreach-pr.mjs";
 import { parseTargetLangsOption, upsertRegistryEntry } from "../register-repo.mjs";
 import { applyMetaUpdates } from "../update-meta.mjs";
 import { evaluateTranslationContent, parseArgs as parseValidateArgs, validateRepo } from "../validate.mjs";
@@ -286,6 +293,29 @@ test("outreach-pr helpers exclude native langs and upsert outreach log idempoten
   assert.equal(second.action, "updated");
   assert.equal(log.entries.length, 1);
   assert.equal(log.entries[0].status, "merged");
+
+  // Default outreach log path stays in gitignored .local/, never inside tracked content/
+  assert.ok(DEFAULT_OUTREACH_LOG_PATH.endsWith(path.join(".local", "outreach-log.json")));
+  assert.equal(resolveOutreachLogPath("", {}), DEFAULT_OUTREACH_LOG_PATH);
+  assert.equal(
+    resolveOutreachLogPath("", { ZDOC_OUTREACH_LOG: "/tmp/custom-outreach.json" }),
+    path.resolve("/tmp/custom-outreach.json")
+  );
+  assert.equal(
+    resolveOutreachLogPath("/tmp/explicit-outreach.json", { ZDOC_OUTREACH_LOG: "/tmp/ignored.json" }),
+    path.resolve("/tmp/explicit-outreach.json")
+  );
+
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "zdoc-outreach-log-test-"));
+  try {
+    const nestedLogPath = path.join(tmpDir, "private", "outreach-log.json");
+    writeOutreachLog(log, nestedLogPath);
+    const reloaded = readOutreachLog(nestedLogPath);
+    assert.equal(reloaded.entries.length, 1);
+    assert.equal(reloaded.entries[0].status, "merged");
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 test("evaluateTranslationContent & eval-metrics compute hard metrics and deterministic blind mappings", () => {

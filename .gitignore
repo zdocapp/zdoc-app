@@ -6,6 +6,10 @@ dist/
 .tmp/
 .DS_Store
 
+# Local private operational state (never commit to public repo)
+.local/
+content/outreach-log.json
+
 # Environment variables (never commit secrets)
 .env
 .env.*

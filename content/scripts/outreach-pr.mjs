@@ -6,12 +6,14 @@
  *   - Read-only upstream inspection (`--check`) uses `lib/github-client.mjs` (or unauthenticated public API).
  *   - External fork / push / PR creation (`--prepare`, `--submit`) strictly uses local `gh` CLI
  *     (never reuses a repo-scoped `content/.env` GITHUB_TOKEN) and displays the exact `@actor` login.
+ *   - Local outreach log is stored in a gitignored private file (`.local/outreach-log.json` by default,
+ *     overridable via `ZDOC_OUTREACH_LOG` or `--log-file`) and must never be committed to the public repo.
  *
  * Usage:
- *   node content/scripts/outreach-pr.mjs --check --repo owner/repo [--target-langs all|zh|zh,ja] [--json]
+ *   node content/scripts/outreach-pr.mjs --check --repo owner/repo [--target-langs all|zh|zh,ja] [--log-file <path>] [--json]
  *   node content/scripts/outreach-pr.mjs --prepare --repo owner/repo [--workdir /tmp/zdoc-outreach/...] [--branch docs/add-zdoc-translations] [--json]
- *   node content/scripts/outreach-pr.mjs --submit --repo owner/repo --workdir <dir> --title "..." --body-file <path> [--langs ...] [--confirm] [--json]
- *   node content/scripts/outreach-pr.mjs --record --repo owner/repo --pr-url <url> [--status open|merged|closed] [--langs ...]
+ *   node content/scripts/outreach-pr.mjs --submit --repo owner/repo --workdir <dir> --title "..." --body-file <path> [--langs ...] [--log-file <path>] [--confirm] [--json]
+ *   node content/scripts/outreach-pr.mjs --record --repo owner/repo --pr-url <url> [--status open|merged|closed] [--langs ...] [--log-file <path>]
  */
 
 import { spawnSync } from "node:child_process";
@@ -31,7 +33,21 @@ import {
 } from "./lib/readme-utils.mjs";
 import { CONTENT_ROOT, findRegistryEntry, readRegistry } from "./lib/registry.mjs";
 
-export const OUTREACH_LOG_PATH = path.join(CONTENT_ROOT, "outreach-log.json");
+const REPO_ROOT = path.resolve(CONTENT_ROOT, "..");
+export const DEFAULT_OUTREACH_LOG_PATH = path.join(REPO_ROOT, ".local", "outreach-log.json");
+
+export function resolveOutreachLogPath(explicitPath = "", env = process.env) {
+  if (explicitPath && String(explicitPath).trim()) {
+    return path.resolve(String(explicitPath).trim());
+  }
+  const envPath = env?.ZDOC_OUTREACH_LOG ? String(env.ZDOC_OUTREACH_LOG).trim() : "";
+  if (envPath) {
+    return path.resolve(envPath);
+  }
+  return DEFAULT_OUTREACH_LOG_PATH;
+}
+
+export const OUTREACH_LOG_PATH = resolveOutreachLogPath();
 const DEFAULT_BRANCH_NAME = "docs/add-zdoc-translations";
 const DEFAULT_MAX_BYTES = 102400;
 
@@ -48,6 +64,7 @@ export function parseArgs(argv) {
     prUrl: "",
     status: "open",
     notes: "",
+    logFile: "",
     confirm: false,
     skipLiveCheck: false,
     json: false,
@@ -73,6 +90,7 @@ export function parseArgs(argv) {
     } else if (a === "--pr-url" && argv[i + 1]) args.prUrl = argv[++i].trim();
     else if (a === "--status" && argv[i + 1]) args.status = argv[++i].trim().toLowerCase();
     else if (a === "--notes" && argv[i + 1]) args.notes = argv[++i].trim();
+    else if (a === "--log-file" && argv[i + 1]) args.logFile = argv[++i].trim();
     else if (a === "--confirm") args.confirm = true;
     else if (a === "--skip-live-check") args.skipLiveCheck = true;
     else if (a === "--json") args.json = true;
@@ -94,7 +112,7 @@ function runCmd(bin, cmdArgs, options = {}) {
   return res;
 }
 
-export function readOutreachLog(logPath = OUTREACH_LOG_PATH) {
+export function readOutreachLog(logPath = resolveOutreachLogPath()) {
   if (!fs.existsSync(logPath)) {
     return { schema_version: 1, entries: [] };
   }
@@ -103,6 +121,17 @@ export function readOutreachLog(logPath = OUTREACH_LOG_PATH) {
     schema_version: parsed.schema_version ?? 1,
     entries: Array.isArray(parsed.entries) ? parsed.entries : [],
   };
+}
+
+export function writeOutreachLog(log, logPath = resolveOutreachLogPath()) {
+  fs.mkdirSync(path.dirname(logPath), { recursive: true });
+  fs.writeFileSync(logPath, formatOutreachLog(log), "utf8");
+  return logPath;
+}
+
+function formatLogPathForDisplay(logPath) {
+  const rel = path.relative(process.cwd(), logPath);
+  return rel && !rel.startsWith("..") && !path.isAbsolute(rel) ? rel : logPath;
 }
 
 export function formatOutreachLog(log) {
@@ -292,7 +321,8 @@ async function cmdCheck(args) {
     blockers.push(`existing_zdoc_pr_found (${existingPrs.map((p) => `#${p.number}:${p.state}`).join(", ")})`);
   }
 
-  const outreachLog = readOutreachLog();
+  const logPath = resolveOutreachLogPath(args.logFile);
+  const outreachLog = readOutreachLog(logPath);
   const logEntry =
     outreachLog.entries.find((e) => String(e.repo || "").toLowerCase() === canonicalSlug.toLowerCase()) || null;
   if (logEntry) {
@@ -580,7 +610,8 @@ async function cmdSubmit(args) {
   }
 
   const prUrl = prRes.stdout.trim().split(/\r?\n/).pop() || "";
-  const log = readOutreachLog();
+  const logPath = resolveOutreachLogPath(args.logFile);
+  const log = readOutreachLog(logPath);
   upsertOutreachLog(log, {
     repo: canonicalSlug,
     pr_url: prUrl,
@@ -589,7 +620,8 @@ async function cmdSubmit(args) {
     actor,
     notes: args.notes,
   });
-  fs.writeFileSync(OUTREACH_LOG_PATH, formatOutreachLog(log), "utf8");
+  writeOutreachLog(log, logPath);
+  const displayLogPath = formatLogPathForDisplay(logPath);
 
   const payload = {
     dry_run: false,
@@ -597,7 +629,7 @@ async function cmdSubmit(args) {
     actor,
     pr_url: prUrl,
     langs: args.langs,
-    logged_to: path.relative(process.cwd(), OUTREACH_LOG_PATH),
+    logged_to: displayLogPath,
   };
 
   if (args.json) {
@@ -606,12 +638,13 @@ async function cmdSubmit(args) {
   }
 
   console.log(`[outreach-pr] Created PR as @${actor}: ${prUrl}`);
-  console.log(`[outreach-pr] Recorded in content/outreach-log.json.`);
+  console.log(`[outreach-pr] Recorded in local private log (${displayLogPath}, gitignored).`);
 }
 
 function cmdRecord(args) {
   if (!isValidSlug(args.repo)) throw new Error(`Invalid --repo slug: "${args.repo}"`);
-  const log = readOutreachLog();
+  const logPath = resolveOutreachLogPath(args.logFile);
+  const log = readOutreachLog(logPath);
   const outcome = upsertOutreachLog(log, {
     repo: args.repo,
     pr_url: args.prUrl,
@@ -619,13 +652,14 @@ function cmdRecord(args) {
     target_langs: args.langs,
     notes: args.notes,
   });
-  fs.writeFileSync(OUTREACH_LOG_PATH, formatOutreachLog(log), "utf8");
+  writeOutreachLog(log, logPath);
+  const displayLogPath = formatLogPathForDisplay(logPath);
 
   if (args.json) {
-    console.log(JSON.stringify({ ...outcome, path: OUTREACH_LOG_PATH }, null, 2));
+    console.log(JSON.stringify({ ...outcome, path: logPath }, null, 2));
     return;
   }
-  console.log(`[outreach-pr] ${outcome.action === "created" ? "Added" : "Updated"} ${args.repo} in content/outreach-log.json (status=${outcome.entry.status}).`);
+  console.log(`[outreach-pr] ${outcome.action === "created" ? "Added" : "Updated"} ${args.repo} in local private log (${displayLogPath}, status=${outcome.entry.status}).`);
 }
 
 async function main() {

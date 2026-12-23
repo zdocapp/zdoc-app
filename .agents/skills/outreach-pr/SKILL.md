@@ -1,25 +1,26 @@
 ---
 name: outreach-pr
 description: >-
-  主动向目标开源仓库推广 zdoc.app 的两段式技能：Stage 1 完成资格/防重/原生多语言检查并调用 sync-repo 预收录（默认全 8 语种）；Stage 2 验证线上 zdoc.app 页面返回 HTTP 200 后，在隔离临时目录适配目标仓库 README 风格起草最小化 PR，并在强制人工确认后通过 gh CLI 提交与记录台账。
+  主动向目标开源仓库推广 zdoc.app 的两段式技能：Stage 1 完成资格/防重/原生多语言检查并调用 sync-repo 预收录（默认全 8 语种）；Stage 2 验证线上 zdoc.app 页面返回 HTTP 200 后，在隔离临时目录适配目标仓库 README 风格起草最小化 PR，并在强制人工确认后通过 gh CLI 提交与记录本地私有台账（不入 Git）。
 ---
 
 # 主动预收录与上游提 PR 技能（`outreach-pr`）
 
 > **执行角色**：主会话独立任务（高敏感外部写操作，**强制两段式 + 人工确认红线**）。
-> **默认策略**：预收录默认覆盖除源语言外的全 **8 种语言**（也支持按需指定 `--target-langs zh`），外联台账记录在 `content/outreach-log.json`。
+> **默认策略**：预收录默认覆盖除源语言外的全 **8 种语言**（也支持按需指定 `--target-langs zh`），外联台账仅保存在本地 gitignored 私有路径 `.local/outreach-log.json`（可通过环境变量 `ZDOC_OUTREACH_LOG` 覆盖），**严禁提交到公开仓库**。
 
 ---
 
 ## 一、红线约束（必须全部满足）
 
 1. **先上线 200，再提 PR**：严禁在 `https://zdoc.app/{lang}/{owner}/{repo}` 返回 HTTP 200 前向上游创建 PR（避免维护者点开 404 当垃圾 PR 关闭）。
-2. **绝不重复骚扰**：若脚本检测到目标仓已挂 zdoc 链、上游存在历史 open/closed zdoc PR 或 `content/outreach-log.json` 已有记录，立即停止，严禁二次打扰。
+2. **绝不重复骚扰**：若脚本检测到目标仓已挂 zdoc 链、上游存在历史 open/closed zdoc PR（通过 GitHub API 实时检索）或本地私有台账 `.local/outreach-log.json` 已有记录，立即停止，严禁二次打扰。
 3. **尊重原生翻译与贡献规范**：
    * 绝不替换或删除目标仓已人工维护的原生 `README_xx.md`，仅补充上游缺失语种；
    * 若目标仓 `CONTRIBUTING.md` 明确禁止自动/外部翻译 PR，立即放弃。
 4. **强制人工审批门槛**：在执行带 `--confirm` 的 `--submit` 前，必须先运行 `--submit` 干跑预览，把**提 PR 的 GitHub 账号 `@actor`、完整 README diff、PR 标题与正文**展示给维护者并获得明确同意后，才可提交。
 5. **鉴权隔离与工作区隔离**：外部 fork/clone/PR 严格走本地 `gh` CLI（不碰 `.env`），临时克隆目录放在系统临时目录（`/tmp/zdoc-outreach/`），严禁在 `zdoc-app` 仓库内嵌套 clone。
+6. **外联台账永不入库**：`zdoc-app` 是公开仓库，PR 推广记录与状态追踪仅存于本地未追踪的 `.local/outreach-log.json`（或 `ZDOC_OUTREACH_LOG` 指定路径），**严禁 `git add` 或提交任何外联台账文件**。
 
 ---
 
@@ -75,7 +76,7 @@ node content/scripts/outreach-pr.mjs --prepare --repo {owner}/{repo} --json
      --langs <recommended_zdoc_langs 逗号分隔>
    ```
 2. 向维护者完整展示 `@actor`、目标仓、README diff、PR 标题与正文，**等待维护者明确确认**。
-3. **获得确认后**追加 `--confirm` 执行推送、创建 PR 并自动写入 `content/outreach-log.json`：
+3. **获得确认后**追加 `--confirm` 执行推送、创建 PR 并自动写入本地私有台账 `.local/outreach-log.json`（已 gitignore，无需也严禁提交到仓库）：
    ```bash
    node content/scripts/outreach-pr.mjs --submit \
      --repo {owner}/{repo} \
@@ -84,9 +85,4 @@ node content/scripts/outreach-pr.mjs --prepare --repo {owner}/{repo} --json
      --body-file <body-file> \
      --langs <recommended_zdoc_langs 逗号分隔> \
      --confirm
-   ```
-4. 如 `content/outreach-log.json` 有变动，可单独本地提交：
-   ```bash
-   git add content/outreach-log.json
-   git commit -m "chore(outreach): record PR for {owner}/{repo}"
    ```
