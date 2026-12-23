@@ -108,7 +108,7 @@ FCC 启动后会自动打开管理界面（Admin UI）。在 Windows 和 macOS �
 4. 将 `MODEL` 保持为默认的 `nvidia_nim/nvidia/nemotron-3.5-super-vl-120b-a12b`，或在模型下拉框中搜索并选择其他模型。
 5. 点击 **Apply** 保存你的模型选择。
 
-如需使用 Bearer Token 保护本地代理，请在管理界面中启用 **Proxy Authentication**。
+FCC 仅接受来自本机的连接。如需从其他设备使用，请参阅[允许其他设备](#allow-other-devices)。
 
 <div align="center">
   <img src="assets/admin-page.png" alt="Free Claude Code 管理界面" width="700">
@@ -368,6 +368,25 @@ FCC 启动器会自动启动服务器。
 如需单独完成 Claude Code 引导流程（onboarding），请打开 **Admin UI → Integrations → Claude Code onboarding** 并点击 **Complete onboarding**。在 VS Code 中连接 Claude Code 也会同时完成该引导。
 
 请确保 FCC 与待配置的客户端运行在同一台计算机及同一用户环境中。
+
+<a id="allow-other-devices"></a>
+
+## 允许其他设备
+
+FCC 仅接受来自其运行所在计算机的连接。如需从其他设备、虚拟机或容器中使用，请在该计算机上打开 **Admin UI → Providers → Runtime**：
+
+1. 开启 **Require API Authentication**，并设置你自己的 **API/CLI Auth Token**。
+2. 将 **Server Host** 设置为 `0.0.0.0`，然后点击 **Apply**。
+
+如果该计算机上没有浏览器，请先启动一次 `fcc-server` 再将其停止。将以下内容添加到 `~/.fcc/.env`（替换其中已有的对应行），然后再次启动 `fcc-server`：
+
+```dotenv
+HOST=0.0.0.0
+PROXY_AUTH_ENABLED=true
+ANTHROPIC_AUTH_TOKEN=<your own token>
+```
+
+任何能够访问该端口并持有该 Token 的人都可以使用你的提供商密钥。管理界面仍仅可在运行 FCC 的计算机上访问。
 
 <a id="use-the-api-directly"></a>
 
