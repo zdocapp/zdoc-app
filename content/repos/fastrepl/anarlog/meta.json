@@ -3,7 +3,7 @@
   "owner": "fastrepl",
   "repo": "anarlog",
   "default_branch": "main",
-  "stargazers_count": 11129,
+  "stargazers_count": 13250,
   "topics": [
     "ai-notetaker",
     "byok",
@@ -24,8 +24,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "82f7a3610cbd298cad58e6a8d36ce787cf403d98",
-    "committed_at": "2026-12-20T00:52:51Z"
+    "sha": "be917acd3efd7e64d15cda8007b1eb2eb9e8f9a0",
+    "committed_at": "2026-12-22T02:27:42Z"
   },
   "descriptions": {
     "de": "Open-Source- und Local-First-AI-Notizbuch für private Meetings. Bot-frei, lokales SQLite, BYOK & native Rust/GPUI-Alternative zu Granola.",
@@ -40,8 +40,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "82f7a3610cbd298cad58e6a8d36ce787cf403d98",
-      "translated_at": "2026-12-20T02:34:42Z"
+      "source_sha": "be917acd3efd7e64d15cda8007b1eb2eb9e8f9a0",
+      "translated_at": "2026-12-23T00:02:44Z"
     }
   }
 }

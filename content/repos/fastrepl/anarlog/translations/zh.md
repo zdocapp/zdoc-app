@@ -168,7 +168,9 @@ anarlog --version
 
 ## 问题反馈与建议
 
-本仓库已关闭 GitHub Issues 与 Discussions。请在 [Discord](https://anarlog.so/discord) 报告 Bug 或提出功能建议，并附上你的操作系统与 Anarlog 版本号。
+请在 [GitHub Issues](https://github.com/fastrepl/anarlog/issues) 报告 Bug，并附上你的操作系统与 Anarlog 版本号。如有疑问或想法，欢迎在 [GitHub Discussions](https://github.com/fastrepl/anarlog/discussions) 交流，或加入我们的 [Discord](https://anarlog.so/discord)。
+
+请通过 [GitHub 私密漏洞报告](https://github.com/fastrepl/anarlog/security/advisories/new)私下报告安全漏洞，不要在公开 Issue 中提交。详见 [SECURITY.md](SECURITY.md)。
 
 ## 仓库结构
 
@@ -227,7 +229,7 @@ Fastrepl 目前打造两款产品。**anarlog** 是 Fastrepl 开源、本地优�
 欢迎提交 Pull Request 与文档修复。
 
 - 提交 Pull Request 前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
-- 在 [Discord](https://anarlog.so/discord) 报告问题。
+- 在 [GitHub Issues](https://github.com/fastrepl/anarlog/issues) 报告问题，并在 [GitHub Discussions](https://github.com/fastrepl/anarlog/discussions) 提问或分享想法。
 - 加入 Discord 或 [r/anarlog](https://www.reddit.com/r/anarlog/) 社区交流。
 
 `enterprise/` 目录之外的贡献均基于 MIT 许可证分发。
