@@ -3,7 +3,7 @@
   "owner": "BaaRai",
   "repo": "ARTEX",
   "default_branch": "main",
-  "stargazers_count": 48807,
+  "stargazers_count": 49829,
   "topics": [
     "ai",
     "ai-agents",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "0771b3bc5ae5fc42e2ef6f4383b89d83dd4d6a63",
-    "committed_at": "2026-12-21T20:32:26Z"
+    "sha": "2dadce339b073bcc367d56a2f4f65ccd4af3f462",
+    "committed_at": "2026-12-22T04:56:37Z"
   },
   "descriptions": {
     "de": "ARTEX: autonomes KI-System für Penetrationstests. Selbstgehostet, modellunabhängig, Befunde mit nachweisbarer Evidenz. Community-Weiterführung von Autumn-27/ARTEX, AGPL-3.0.",
@@ -47,8 +47,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "0771b3bc5ae5fc42e2ef6f4383b89d83dd4d6a63",
-      "translated_at": "2026-12-22T01:29:04Z"
+      "source_sha": "2dadce339b073bcc367d56a2f4f65ccd4af3f462",
+      "translated_at": "2026-12-23T01:08:42Z"
     }
   }
 }

@@ -330,7 +330,7 @@ docker compose -f docker-compose.ghcr.yml --profile build-only pull
 docker compose -f docker-compose.ghcr.yml up -d
 ```
 
-`docker-compose.ghcr.yml` 中 `ARTEX_IMAGE_TAG` 默认为 `0.7.1`；可将其设为更新的标签（例如 `ARTEX_IMAGE_TAG=v0.7.2`）以显式锁定版本，或设为 `latest` 以持续跟踪最新版。如需使用自定义技能，请将其复制到宿主机目录，并在 `artex` 的 `volumes` 中添加 `- ./skills:/app/skills` 以覆盖内置的 `/app/skills`。
+`docker-compose.ghcr.yml` 中 `ARTEX_IMAGE_TAG` 默认为 `0.7.1`；可将其设为更新的标签（例如 `ARTEX_IMAGE_TAG=v0.7.2`）以显式锁定版本，或设为 `latest` 以持续跟踪最新版。如需使用自定义技能，请将其复制到宿主机目录，在 `artex` 的 `volumes` 中添加 `- ./skills:/app/skills` 以覆盖内置的 `/app/skills`，并在 `artex-runner` 的 `volumes` 中添加 `- ./skills:/app/skills:ro`，使沙箱命令读取相同的技能。
 
 #### Windows 与 macOS 上的 Docker Desktop
 
