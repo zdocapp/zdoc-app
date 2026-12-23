@@ -25,7 +25,7 @@
 <a href="https://go.copilotkit.ai/openbot-iphone#gh-dark-mode-only"><img src="docs/assets/readme/platform-iphone-dark.svg" alt="在 App Store 获取 iOS 版 OpenBot Mobile" height="48"></a>
 <a href="https://go.copilotkit.ai/openbot-android#gh-dark-mode-only"><img src="docs/assets/readme/platform-android-dark.svg" alt="在 Google Play 获取 Android 版 OpenBot Mobile" height="48"></a>
 
-[官网](https://go.open.bot/openbot-website) · [文档](docs/README.md) · [**OpenBot for Business →**](https://go.open.bot/openbot-business) · [Kubernetes](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
+[官网](https://go.open.bot/openbot-website) · [文档](docs/README.md) · [**OpenBot for Business →**](https://go.open.bot/openbot-business) · [**自托管指南 →**](https://open.bot/resources/enterprise-agent-guide) · [Kubernetes](#deploy-on-kubernetes) · [从源码运行](#run-from-source)
 
 <a href="https://github.com/CopilotKit/OpenBot/releases/latest"><img src="https://img.shields.io/github/v/release/CopilotKit/OpenBot?style=flat-square&amp;label=latest&amp;labelColor=18181B&amp;color=3F3F46" alt="最新版本"></a>
 
@@ -50,6 +50,8 @@ https://github.com/user-attachments/assets/6a82c300-4be5-4866-99d1-4671ca165231
 ### 面向团队部署
 
 **OpenBot for Business** 将团队的各类智能体汇聚到统一工作空间中，提供企业单点登录、工具权限管理、审批流与审计日志。既可部署在你自己的基础设施上，也可与我们的工程师合作完成托管与深度定制。
+
+**打算自行托管？** 请先参阅[**自托管安装指南 →**](https://open.bot/resources/enterprise-agent-guide)。将其交给你的编程智能体，它即可在你自己的 AWS、Google Cloud 或 Azure 账号下的 Kubernetes 集群中安装 OpenBot 并配置企业单点登录。你需要一份 CopilotKit 许可，指南中说明了获取方式。
 
 [**申请 OpenBot for Business 抢先体验 →**](https://dashboard.operations.copilotkit.ai/early-access/openbot?platform=business&ref=github&utm_source=github&utm_medium=readme&utm_campaign=openbot-early-access) · [**联系工程师**](https://open.bot/business) · [**Kubernetes 部署指南**](#deploy-on-kubernetes)
 
@@ -130,7 +132,7 @@ OpenBot 在其 API 层强制执行登录认证、工具权限、操作策略与�
 
 首次评估需要一个具备**默认 StorageClass** 的集群、`kubectl`、Helm、**试用或生产许可**以及模型 API 密钥。运行时大约请求 3.15 vCPU，安装 Job 运行期间额外需要约 0.4 vCPU；在 EKS 上需要 3 台 t3.large 节点（2 台不足）。下方命令以 OpenAI 密钥为例。如需使用 Anthropic、模型路由、自有数据库，或让 OpenBot 对接已有的 Intelligence 实例，请参阅随 Chart 发布的 Helm 指南（对 Chart 执行 `helm show readme`）。
 
-> **使用 AI 助手协助部署？** 请将本 README 与 Helm 指南（对下方 Chart 执行 `helm show readme`）一并提供给它。该指南涵盖各云厂商专用配置、存储、机密管理、登录认证、网络、升级与排障。下文评估配置仅限通过本地 port-forward 访问；在向他人开放前请务必配置登录认证与 TLS。
+> **使用 AI 助手协助部署？** 请先将[**自托管安装指南**](https://open.bot/resources/enterprise-agent-guide)提供给它。它会引导你的助手向你询问必要信息，然后完成带登录认证与 HTTPS 的 OpenBot 安装。如需了解更多细节，可再附上本 README 与 Helm 指南（对下方 Chart 执行 `helm show readme`）。该 Helm 指南涵盖各云厂商专用配置、存储、机密管理、登录认证、网络、升级与排障。下文评估配置仅限通过本地 port-forward 访问；在向他人开放前请务必配置登录认证与 TLS。
 
 1. **在本地创建 `openbot-values.yaml`。** 将占位符替换为你的许可令牌与模型密钥，切勿将该文件提交至代码仓库。
 
