@@ -222,12 +222,14 @@ Google Calendar 刷新令牌按账号 ID 存储在操作系统密钥环中，访
 | Crate | 职责 |
 |---|---|
 | `app` | 二进制程序 `teams`：主窗口、登录、已加载组织、退出逻辑 |
+| `app-agents-state` | Agent 运行、MCP 服务器状态、建议草稿、活动中心 |
 | `app-state` | 窗口读写的会话状态：聊天列表、消息行、通话操作 |
 | `app-call-model` | 通话窗口状态：画面平铺、参会者列表、主舞台、字幕 |
 | `app-conversation` | 当前打开的聊天或频道：消息、帖子、表情回应、建议草稿 |
 | `app-composer` | 消息编辑器、工具栏、附件 |
 | `app-call` | 通话与会议窗口、入会前预览、通话页面 |
 | `app-calendar` | 日历视图、日程弹窗、会议提议 |
+| `app-calendar-state` | 日历网格、偏好设置、账号、日程变更 |
 | `app-sidebar` | 侧边栏导航条、聊天与频道列表、动态面板、状态菜单 |
 | `app-notify` | 通知中心、轻提示与来电卡片 |
 | `app-settings` | 设置弹窗 |
@@ -236,8 +238,10 @@ Google Calendar 刷新令牌按账号 ID 存储在操作系统密钥环中，访
 | `app-viewers` | 图片、视频与文本查看器，支持 Mermaid 图表 |
 | `app-cards` | 自适应卡片（Adaptive Cards）与任务弹窗 |
 | `app-widgets` | 读取应用状态的共享视图：头像、标题栏、快捷键 |
-| `app-ui-kit` | 通用 UI 组件：消息文本、布局、设置控件 |
-| `app-base` | 主题、格式化工具、诊断、图片处理、更新器 |
+| `app-ui-kit` | 主题、表情、消息文本、布局、通用组件 |
+| `app-desktop` | 系统托盘、角标、轻提示、音效、单实例运行 |
+| `app-demo` | 演示模式的示例内容 |
+| `app-base` | 语言、格式化工具、诊断、下载、更新器 |
 | `agents` | 本地编程 Agent CLI 集成：配置档、动作、提示词执行 |
 | `core` | 同步引擎、草稿模型、联系人排序、卡片模型 |
 | `store` | SQLite 缓存、数据库迁移、全文搜索、图片文件缓存 |
