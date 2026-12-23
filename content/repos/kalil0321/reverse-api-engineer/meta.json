@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "kalil0321",
+  "repo": "reverse-api-engineer",
+  "default_branch": "main",
+  "stargazers_count": 7872,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "44c72d2a5bdb074cd647cdab28358bfa9329d85e",
+    "committed_at": "2026-12-23T00:39:48Z"
+  },
+  "descriptions": {
+    "de": "Jede Website in einen typisierten API-Client reverse engineeren. Funktioniert mit Claude Code, Codex, Cursor und OpenCode.",
+    "en": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+    "es": "Ingeniería inversa de cualquier sitio web para convertirlo en un cliente API tipado. Funciona con Claude Code, Codex, Cursor y OpenCode.",
+    "fr": "Rétro-ingénierie de n'importe quel site web en un client API typé. Compatible avec Claude Code, Codex, Cursor et OpenCode.",
+    "ja": "任意のウェブサイトを型付き API クライアントにリバースエンジニアリング。Claude Code、Codex、Cursor、OpenCode に対応。",
+    "ko": "모든 웹사이트를 타입이 지정된 API 클라이언트로 리버스 엔지니어링합니다. Claude Code, Codex, Cursor, OpenCode와 호환됩니다.",
+    "pt": "Faça engenharia reversa de qualquer site em um cliente de API tipado. Funciona com Claude Code, Codex, Cursor e OpenCode.",
+    "ru": "Реверс-инжиниринг любого веб-сайта в типизированный API-клиент. Работает с Claude Code, Codex, Cursor и OpenCode.",
+    "zh": "将任意网站逆向工程为类型化 API 客户端。支持 Claude Code、Codex、Cursor 和 OpenCode。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "44c72d2a5bdb074cd647cdab28358bfa9329d85e",
+      "translated_at": "2026-12-23T01:26:57Z"
+    }
+  }
+}
