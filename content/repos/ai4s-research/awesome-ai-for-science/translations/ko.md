@@ -534,6 +534,7 @@
 ### 🧬 생물학과 의학
 
 #### 단백질 및 신약 발견
+- [AtomWorks (RosettaCommons, bioRxiv 2025)](https://github.com/RosettaCommons/atomworks) - RosettaCommons가 제공하는 오픈 소스 "생체분자 모델링용 Torchvision": atomworks.io는 생체분자 구조 및 서열(mmCIF, PDB, FASTA, SMILES, MOL)을 파싱, 정제 및 변환하여 biotite 기반의 일관된 AtomArray 표현으로 통합하며, atomworks.ml은 딥러닝 파이프라인의 데이터셋 피처화 및 샘플링을 위한 조합 가능한 사전 구축 Transforms를 제공합니다. RosettaCommons Foundry 모델(RF3, RFD3, ProteinMPNN)의 학습 및 추론을 위한 공통 구조 백본입니다(DOI 10.1101/2025.08.14.670328, 479+ 스타, BSD-3-Clause, 활발히 유지보수 중)
 - [CryoDRGN](https://github.com/ml-struct-bio/cryodrgn) - 신경망 기반 극저온 전자현미경 이질성 재구성으로, 단일 입자 이미지로부터 연속적인 3D 구조 분포를 모델링하며 CryoDRGN-ET는 세포 내 극저온 전자 단층촬영으로 확장됩니다 (MIT CSAIL, Nature Methods 2021/2024)
 - [ModelAngelo](https://github.com/3dem/model-angelo) - 딥러닝을 이용해 극저온 전자현미경 밀도맵에서 원자 모델을 자동으로 구축하는 프로그램으로, 전자 밀도로부터 단백질 구조를 빠르고 정확하게 de novo로 규명할 수 있습니다 (3DEM/EMBL, 169+ stars)
 - [Topaz (Nature Communications 2019)](https://github.com/tbepler/topaz) - 극저온 전자현미경을 위한 딥러닝 입자 선별 프레임워크로, positive-unlabeled 합성곱 신경망을 사용해 현미경 이미지에서 단백질 입자를 경쟁력 있는 정밀도로 검출하며 완전 지도학습 기준선보다 훨씬 적은 라벨 예시로 학습합니다. 극저온 전자현미경 구조 규명 파이프라인의 자동화 프런트엔드 역할을 하며 CryoSPARC/RELION 워크플로와 함께 사용되고, 사전 학습된 범용 모델, 현미경 이미지 노이즈 제거, CPU/GPU 추론을 제공합니다 (Bepler Lab, MIT, 222+ stars, GPL-3.0, 2019-2026 지속 유지보수)
@@ -611,6 +612,7 @@
 - [Chemprop](https://github.com/chemprop/chemprop) - 분자 성질 예측, ADMET 모델링, 반응 예측을 위한 메시지 패싱 신경망으로, MoleculeNet에서 SOTA를 달성하고 제약 신약 발견에서 널리 사용됩니다 (MIT, 2.3K+ stars)
 - [KERMT (NVIDIA BioNeMo, arXiv 2025/2026)](https://github.com/NVIDIA-BioNeMo/KERMT) - 저분자 약물 물성 예측(ADMET 및 동역학)을 위한 사전 학습된 Graph-Transformer 모델로, 멀티 GPU 분산 사전 학습, 작업 친화도 기반 그룹화 멀티태스크 파인튜닝, cuik-molmaker 기반 GPU 가속 피처화로 GROVER를 확장; HuggingFace에 대조 사전 학습된 NV-KERMT-70M v2.1 가중치를 공개해 KERMT 베이스라인 대비 Biogen 7.6%, ExpansionRX 9.9%, ChEMBL-MT 9.5% 성능을 향상했으며 두 가지 멀티태스크 ADMET 벤치마크 분할과 에이전트 스킬을 함께 제공 (109+ stars, Apache 2.0 코드 / NVIDIA Open Model Agreement 가중치)
 - [RDKit](https://github.com/rdkit/rdkit) - 케모인포매틱스 툴킷
+- [ParetoMol (Digital Discovery 2026)](https://github.com/IlkhamFY/paretomol) - 동료 심사를 거친(DOI 10.1039/D6DD00366D) 브라우저 기반 워크벤치로, 서버 업로드 없이 RDKit.js를 통해 전적으로 클라이언트 측에서 약물 유사 분자의 다목적 파레토 프런티어 분석을 수행하며, CLI 패키지와 MCP/에이전트 벤치마킹 하니스를 함께 제공합니다. 내장된 ParetoADMET 모델은 22개 TDC ADMET 엔드포인트에서 벤치마크 평가되었습니다(10+ 스타, MIT License, 2026)
 - [nvMolKit (NVIDIA BioNeMo, 2025)](https://github.com/NVIDIA-BioNeMo/nvMolKit) - 분자 유사도, 컨포머 생성, 기하 완화 등 계산 화학의 핵심 작업을 위한 고성능 GPU 가속 라이브러리로, 신약 발견과 분자 모델링 워크플로를 가속하도록 설계되었습니다 (264+ stars, Apache 2.0)
 - [Open Targets](https://www.opentargets.org/) - 약물 표적을 체계적으로 식별하고 우선순위를 정하기 위한 오픈소스 데이터 통합 플랫폼으로, EMBL-EBI, Wellcome Sanger Institute, 제약 파트너의 유전학, 유전체학, 화학, 약리학 데이터를 결합해 치료제 발견을 가속합니다
 - [ESM3](https://github.com/evolutionaryscale/esm) - 단백질 서열, 구조, 기능을 함께 추론하는 980억 파라미터 프런티어 생성 모델로, 27억 8000만 개 단백질로 학습되었습니다. 알려진 GFP와 서열 동일성이 58%에 불과한 신규 형광 단백질(esmGFP)을 생성했습니다 (EvolutionaryScale, 2024)
@@ -894,6 +896,7 @@
 - [TorchGeo](https://github.com/microsoft/torchgeo) - 지리공간 딥러닝을 위한 PyTorch 도메인 라이브러리로, 원격탐사, 토지 피복 매핑, 환경 모니터링을 위한 표준 데이터셋, 샘플러, 변환, 사전 학습 모델을 제공합니다 (Microsoft, 4K+ stars)
 - [Prithvi-EO-2.0 (IBM & NASA, 2024)](https://github.com/NASA-IMPACT/Prithvi-EO-2.0) - 지구 관측을 위한 다목적 다중 시점 지리공간 기반 모델로, ViT 기반 마스크 오토인코더에 3D 시공간 패치 임베딩과 지리위치/시간 메타데이터 인코딩을 갖추고 있습니다. NASA의 조화 Landsat 및 Sentinel-2 아카이브의 30m 해상도 전지구 시계열 샘플 420만 개로 사전 학습되었으며, 300M/600M 매개변수 변형과 홍수 탐지, 산불 흔적, 산사태 탐지, 작물 분할, 토지 피복, 바이오매스 추정을 위한 미세 조정 구성을 제공합니다 (258+ stars, MIT License)
 - [Clay Foundation Model](https://github.com/Clay-foundation/model) - 비영리 Clay Foundation의 지구 관측용 오픈소스 자기 지도 시각 기반 모델로, 다중 모달 위성 이미지(Sentinel-1/2, Landsat 8-9, NAIP, MODIS, LINZ DEM)로 사전 학습된 마스크 오토인코더 ViT이며 위치/시간 임베딩을 갖추고 분류, 분할, 변화 탐지, 유사도 검색, 퓨샷 하위 지리공간 작업을 지원합니다 (Apache 2.0, v1.5 2024-2025)
+- [Complementarity of Remote Sensing Foundation Models (GIScience & Remote Sensing 2026)](https://github.com/DavidePiccinini98/Complementarity_of_Remote_Sensing_Foundation_Models) - 상보적 원격 탐사 파운데이션 모델에 관한 Politecnico di Torino 연구(DOI 10.1080/15481603.2026.2775164)의 공식 코드 및 체크포인트. 6개 Pangaea-bench 벤치마크의 분류, 분할 및 변화 탐지 작업에서 개별 동결 인코더(DOFA, Prithvi, RemoteCLIP, TerraMind, BaseMixer)와 채널 연결/게이팅 및 선형 믹서 융합 쌍·삼중 조합을 비교합니다(MIT License, 2026)
 - [Satlas](https://github.com/allenai/satlas) - Allen Institute for AI의 위성 이미지 분석용 전지구 지리공간 기반 모델로, Sentinel-2 데이터에서 건물, 풍력 터빈, 수목, 토지 피복을 대규모로 매핑할 수 있으며 오픈소스 가중치와 추론 도구를 제공합니다 (2024)
 - [SkySensePlusPlus](https://github.com/kang-wu/SkySensePlusPlus) - 지구 관측을 위한 의미 강화 다중 모달 원격탐사 기반 모델로(Nature Machine Intelligence 2025), 다양한 위성 이미지 모달리티 전반의 범용 해석을 가능하게 하며 가중치와 벤치마크를 공개합니다
 - [TESSERA (CVPR 2026)](https://github.com/ucam-eo/tessera) - 케임브리지 대학의 시계열 위성 이미지용 기반 모델로, 지구 관측에서 시간 패턴을 효율적으로 추출하여 토지 분류, 수관 높이 예측 및 기타 원격탐사 작업에 활용합니다

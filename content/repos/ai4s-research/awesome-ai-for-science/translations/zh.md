@@ -535,6 +535,7 @@
 ### 🧬 生物与医学
 
 #### 蛋白质与药物发现
+- [AtomWorks (RosettaCommons, bioRxiv 2025)](https://github.com/RosettaCommons/atomworks) - 来自 RosettaCommons 的开源“生物分子建模版 Torchvision”：atomworks.io 解析、清洗并转换生物分子结构与序列（mmCIF、PDB、FASTA、SMILES、MOL），将其统一为基于 biotite 构建的 AtomArray 表示；atomworks.ml 为深度学习流水线中的数据集特征化与采样提供可组合的预构建 Transforms。它是 RosettaCommons Foundry 模型（RF3、RFD3、ProteinMPNN）训练与推理的共享结构骨干（DOI 10.1101/2025.08.14.670328，479+ stars，BSD-3-Clause，活跃维护中）
 - [CryoDRGN](https://github.com/ml-struct-bio/cryodrgn) - 基于神经网络的冷冻电镜异质性重构，可从单颗粒图像建模连续的三维结构分布，其 CryoDRGN-ET 版本进一步扩展到细胞内冷冻电子断层扫描（MIT CSAIL，Nature Methods 2021/2024）
 - [ModelAngelo](https://github.com/3dem/model-angelo) - 用深度学习从冷冻电镜密度图自动构建原子模型的程序，可依据电子密度快速、高精度地完成蛋白质结构的从头解析（3DEM/EMBL，169+ stars）
 - [Topaz (Nature Communications 2019)](https://github.com/tbepler/topaz) - 面向冷冻电子显微镜的深度学习颗粒挑选框架，采用正样本-无标签卷积神经网络，在显微图像中以有竞争力的精度检测蛋白颗粒，且所需标注样本远少于全监督基线；它充当冷冻电镜结构解析流水线的自动化前端，可与 CryoSPARC/RELION 工作流配合使用，并提供预训练通用模型、显微图像去噪与 CPU/GPU 推断（Bepler Lab，MIT，222+ stars，GPL-3.0，2019-2026 持续维护）
@@ -612,6 +613,7 @@
 - [Chemprop](https://github.com/chemprop/chemprop) - 用于分子性质预测、ADMET 建模与反应预测的消息传递神经网络，在 MoleculeNet 上达到 SOTA，广泛用于制药药物发现（MIT，2.3K+ stars）
 - [KERMT (NVIDIA BioNeMo, arXiv 2025/2026)](https://github.com/NVIDIA-BioNeMo/KERMT) - 面向小分子药物性质预测（ADMET 与动力学）的预训练图 Transformer 模型，基于 GROVER 扩展了多 GPU 分布式预训练、按任务亲和度分组的多任务微调以及 cuik-molmaker GPU 加速特征化；在 HuggingFace 开源 NV-KERMT-70M v2.1 对比预训练权重，相比 KERMT 基线在 Biogen、ExpansionRX 和 ChEMBL-MT 上分别提升 7.6%、9.9% 和 9.5%，并提供两组多任务 ADMET 基准划分与 Agent Skills（109+ stars，代码采用 Apache 2.0 / 权重采用 NVIDIA Open Model Agreement）
 - [RDKit](https://github.com/rdkit/rdkit) - 化学信息学工具包
+- [ParetoMol (Digital Discovery 2026)](https://github.com/IlkhamFY/paretomol) - 经同行评审（DOI 10.1039/D6DD00366D）的浏览器端工作台，用于类药分子的多目标帕累托前沿分析；完全通过 RDKit.js 在客户端运行，无需上传至服务器，并提供 CLI 包及 MCP/智能体基准测试框架；其 ParetoADMET 模型已在 22 项 TDC ADMET 终点上完成基准评测（10+ stars，MIT License，2026）
 - [nvMolKit (NVIDIA BioNeMo, 2025)](https://github.com/NVIDIA-BioNeMo/nvMolKit) - 高性能 GPU 加速库，覆盖分子相似性、构象生成与几何弛豫等关键计算化学任务，旨在加速药物发现与分子建模工作流（264+ stars，Apache 2.0）
 - [Open Targets](https://www.opentargets.org/) - 开源数据整合平台，用于系统性地识别与排序药物靶标，整合 EMBL-EBI、Wellcome Sanger Institute 与制药伙伴的遗传学、基因组学、化学与药理学数据，以加速疗法发现
 - [ESM3](https://github.com/evolutionaryscale/esm) - 980 亿参数的前沿生成模型，可对蛋白序列、结构与功能联合推理，在 27.8 亿个蛋白上训练；生成了与已知 GFP 序列同一性仅 58% 的新型荧光蛋白 esmGFP（EvolutionaryScale，2024）
@@ -895,6 +897,7 @@
 - [TorchGeo](https://github.com/microsoft/torchgeo) - 面向地理空间深度学习的 PyTorch 领域库，为遥感、土地覆盖制图与环境监测提供标准化数据集、采样器、变换与预训练模型（Microsoft，4K+ stars）
 - [Prithvi-EO-2.0 (IBM & NASA, 2024)](https://github.com/NASA-IMPACT/Prithvi-EO-2.0) - 面向地球观测的多时相地理空间基础模型，基于 ViT 掩码自编码器构建，采用三维时空块嵌入与地理位置/时间元数据编码；在 NASA 协调化 Landsat 与 Sentinel-2 归档的 420 万条全球时间序列样本（30m 分辨率）上预训练，提供 300M/600M 参数变体以及洪水检测、火烧迹地、滑坡检测、作物分割、土地覆盖与生物量估计的微调配置（258+ stars，MIT License）
 - [Clay Foundation Model](https://github.com/Clay-foundation/model) - 由非营利机构 Clay Foundation 开源的面向地球观测的自监督视觉基础模型，是在多模态卫星影像（Sentinel-1/2、Landsat 8-9、NAIP、MODIS、LINZ DEM）上预训练的掩码自编码器 ViT，带位置/时间嵌入，支持分类、分割、变化检测、相似检索与少样本下游地理空间任务（Apache 2.0，v1.5 2024-2025）
+- [Complementarity of Remote Sensing Foundation Models (GIScience & Remote Sensing 2026)](https://github.com/DavidePiccinini98/Complementarity_of_Remote_Sensing_Foundation_Models) - Politecnico di Torino 关于遥感基础模型互补性研究（DOI 10.1080/15481603.2026.2775164）的官方代码与模型权重，在六个 Pangaea-bench 基准上跨越分类、分割与变化检测任务，对比了单个冻结编码器（DOFA、Prithvi、RemoteCLIP、TerraMind、BaseMixer）与通道拼接/门控及线性混合器融合的双模型、三模型组合（MIT License，2026）
 - [Satlas](https://github.com/allenai/satlas) - 艾伦人工智能研究所面向卫星影像分析的全球地理空间基础模型，可从 Sentinel-2 数据大规模制图建筑物、风力发电机、树木与土地覆盖，权重与推理工具开源（2024）
 - [SkySensePlusPlus](https://github.com/kang-wu/SkySensePlusPlus) - 面向地球观测的语义增强多模态遥感基础模型（Nature Machine Intelligence 2025），可对多种卫星影像模态实现通用解译，开放权重与基准
 - [TESSERA (CVPR 2026)](https://github.com/ucam-eo/tessera) - 剑桥大学面向时序卫星影像的基础模型，可高效提取地球观测中的时间模式，用于土地分类、冠层高度预测等遥感任务

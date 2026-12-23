@@ -534,6 +534,7 @@
 ### 🧬 生物学と医学
 
 #### タンパク質・創薬
+- [AtomWorks (RosettaCommons, bioRxiv 2025)](https://github.com/RosettaCommons/atomworks) - RosettaCommons によるオープンソースの「生体分子モデリング版 Torchvision」：atomworks.io は生体分子の構造と配列（mmCIF、PDB、FASTA、SMILES、MOL）を解析・クリーニング・変換し、biotite 上に構築された一貫した AtomArray 表現に統合します。atomworks.ml は深層学習パイプラインにおけるデータセットの特徴量変換およびサンプリング用に、組み合わせ可能な事前構築済み Transforms を提供します。RosettaCommons Foundry モデル（RF3、RFD3、ProteinMPNN）の学習・推論に共通する構造基盤です（DOI 10.1101/2025.08.14.670328、479+ スター、BSD-3-Clause、活発にメンテナンス中）
 - [CryoDRGN](https://github.com/ml-struct-bio/cryodrgn) - ニューラルネットワークに基づくクライオ電子顕微鏡の不均一構造再構成で、単粒子像から連続的な3次元構造分布をモデル化します。CryoDRGN-ET は細胞内クライオ電子線トモグラフィーへと拡張されています（MIT CSAIL、Nature Methods 2021/2024）
 - [ModelAngelo](https://github.com/3dem/model-angelo) - 深層学習を用いてクライオ電顕マップから原子モデルを自動構築するプログラムで、電子密度から高精度にタンパク質構造を迅速に de novo 決定できます（3DEM/EMBL、169+ stars）
 - [Topaz (Nature Communications 2019)](https://github.com/tbepler/topaz) - クライオ電子顕微鏡向けの深層学習による粒子選択フレームワークで、positive-unlabeled 畳み込みニューラルネットワークを用いてマイクログラフ中のタンパク質粒子を競争力のある精度で検出し、完全教師ありのベースラインよりはるかに少ないラベル付き事例で学習できます。クライオ電顕構造決定パイプラインの自動化フロントエンドとして機能し、CryoSPARC/RELION のワークフローと併用され、事前学習済み汎用モデル、マイクログラフのノイズ除去、CPU/GPU 推論を備えています（Bepler Lab、MIT、222+ stars、GPL-3.0、2019-2026 継続的にメンテナンス）
@@ -611,6 +612,7 @@
 - [Chemprop](https://github.com/chemprop/chemprop) - 分子性質予測、ADMET モデリング、反応予測のためのメッセージパッシングニューラルネットワークで、MoleculeNet で SOTA を達成し、製薬の創薬で広く使われています（MIT、2.3K+ stars）
 - [KERMT (NVIDIA BioNeMo, arXiv 2025/2026)](https://github.com/NVIDIA-BioNeMo/KERMT) - 低分子医薬品の物性予測（ADMET および速度論）向けの事前学習済み Graph-Transformer モデル。GROVER をマルチ GPU 分散事前学習、タスク親和性グループ化マルチタスクファインチューニング、および cuik-molmaker による GPU 高速化特徴量化で拡張。HuggingFace で対照学習済み重み NV-KERMT-70M v2.1 を公開し、KERMT ベースライン比で Biogen 7.6%、ExpansionRX 9.9%、ChEMBL-MT 9.5% の精度向上を達成。さらに 2 種類のマルチタスク ADMET ベンチマーク分割とエージェントスキルを提供（109+ stars、コードは Apache 2.0 / 重みは NVIDIA Open Model Agreement）
 - [RDKit](https://github.com/rdkit/rdkit) - ケモインフォマティクスツールキット
+- [ParetoMol (Digital Discovery 2026)](https://github.com/IlkhamFY/paretomol) - 査読付き（DOI 10.1039/D6DD00366D）のブラウザベース・ワークベンチ。医薬品様分子の多目的パレートフロンティア解析を、サーバーへのアップロードなしで RDKit.js により完全にクライアントサイドで実行でき、CLI パッケージと MCP／エージェント用ベンチマーク環境を備えます。内蔵の ParetoADMET モデルは 22 の TDC ADMET エンドポイントでベンチマーク評価されています（10+ スター、MIT License、2026）
 - [nvMolKit (NVIDIA BioNeMo, 2025)](https://github.com/NVIDIA-BioNeMo/nvMolKit) - 分子類似性、コンホマー生成、幾何緩和などの計算化学の主要タスク向けの高性能 GPU 加速ライブラリで、創薬や分子モデリングのワークフローを加速するために設計されています（264+ stars、Apache 2.0）
 - [Open Targets](https://www.opentargets.org/) - 創薬標的の体系的同定と優先順位付けのためのオープンソースデータ統合プラットフォームで、EMBL-EBI、Wellcome Sanger Institute、製薬パートナーの遺伝学、ゲノミクス、化学、薬理学のデータを組み合わせ、治療薬の発見を加速します
 - [ESM3](https://github.com/evolutionaryscale/esm) - タンパク質の配列・構造・機能を同時に推論する 980 億パラメータのフロンティア生成モデルで、27 億 8000 万のタンパク質で学習されています。既知の GFP との配列同一性がわずか 58% の新規蛍光タンパク質（esmGFP）を生成しました（EvolutionaryScale、2024）
@@ -894,6 +896,7 @@
 - [TorchGeo](https://github.com/microsoft/torchgeo) - 地理空間深層学習のための PyTorch ドメインライブラリで、リモートセンシング、土地被覆マッピング、環境モニタリング向けの標準データセット、サンプラー、変換、学習済みモデルを提供します（Microsoft、4K+ stars）
 - [Prithvi-EO-2.0 (IBM & NASA, 2024)](https://github.com/NASA-IMPACT/Prithvi-EO-2.0) - 地球観測向けの多用途なマルチテンポラル地理空間基盤モデルです。ViT ベースのマスク付きオートエンコーダに 3D 時空間パッチ埋め込みと地理位置／時間メタデータのエンコーディングを組み合わせています。NASA の調和済み Landsat・Sentinel-2 アーカイブの 30m 解像度の全球時系列サンプル 420 万件で事前学習され、300M/600M パラメータ変種と、洪水検出、山火事跡、地滑り検出、作物セグメンテーション、土地被覆、バイオマス推定の微調整設定を提供します（258+ stars、MIT License）
 - [Clay Foundation Model](https://github.com/Clay-foundation/model) - 非営利の Clay Foundation による地球観測向けオープンソース自己教師あり視覚基盤モデルです。マルチモーダル衛星画像（Sentinel-1/2、Landsat 8-9、NAIP、MODIS、LINZ DEM）で事前学習されたマスク付きオートエンコーダ ViT で、位置／時間埋め込みを備え、分類、セグメンテーション、変化検出、類似検索、少数ショットの下流地理空間タスクをサポートします（Apache 2.0、v1.5 2024-2025）
+- [Complementarity of Remote Sensing Foundation Models (GIScience & Remote Sensing 2026)](https://github.com/DavidePiccinini98/Complementarity_of_Remote_Sensing_Foundation_Models) - Politecnico di Torino による相補的リモートセンシング基盤モデルの研究（DOI 10.1080/15481603.2026.2775164）の公式コードおよびチェックポイント。6 つの Pangaea-bench ベンチマークにおける分類・セグメンテーション・変化検出を対象に、個別の凍結エンコーダー（DOFA、Prithvi、RemoteCLIP、TerraMind、BaseMixer）と、チャネル連結／ゲーティングおよび線形ミキサーによるペア・トリプレット融合を比較しています（MIT License、2026）
 - [Satlas](https://github.com/allenai/satlas) - Allen Institute for AI の衛星画像解析向け全球地理空間基盤モデルで、Sentinel-2 データから建物、風力タービン、樹木、土地被覆を大規模にマッピングできます。オープンソースの重みと推論ツールを提供します（2024）
 - [SkySensePlusPlus](https://github.com/kang-wu/SkySensePlusPlus) - 地球観測向けの意味強化型マルチモーダルリモートセンシング基盤モデルです（Nature Machine Intelligence 2025）。多様な衛星画像モダリティにわたる汎用解釈を可能にし、重みとベンチマークを公開しています
 - [TESSERA (CVPR 2026)](https://github.com/ucam-eo/tessera) - ケンブリッジ大学の時系列衛星画像向け基盤モデルで、地球観測から時間パターンを効率的に抽出し、土地分類、林冠高予測などのリモートセンシングタスクに活用できます
