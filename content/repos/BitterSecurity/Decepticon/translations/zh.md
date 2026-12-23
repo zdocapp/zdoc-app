@@ -99,7 +99,7 @@
 按优先级排列的产品规划。后一项不会先于前一项发布。状态反映的是公开源码的现状，而非发布日期。
 
 1. **将 Decepticon 移植到 Rust。** 进行中。可安装的版本仍是 Python CLI 与 Compose 技术栈。Rust 运行时为可选的源码预览版。
-2. **将 Agent 运行时迁移到 Quantum Agent。** 与 Rust 移植是同一次切换，而非第二次重写。跟踪项为 [v3.0.0 对等性门槛](https://github.com/BitterSecurity/Decepticon/issues/1254)。默认 Compose 仍使用 Python LangGraph。
+2. **将 Agent 运行时迁移到 Quantum Agent。** 与 Rust 移植是同一次切换，而非第二次重写。跟踪项为 [v3.0.0 对等性门槛](https://github.com/BitterSecurity/Decepticon/issues/1254)。默认 Compose 仍使用 Python LangGraph。[公开记分板](docs/v3-parity.md)会保持开放，直到所有门槛均达成。
 3. **发布桌面端应用。** `clients/desktop` 中的 Tauri 工作外壳连接到 Rust 的 `work_server`。它不在安装包中。当前开源运行时尚未能响应接入轮次，也无法从该外壳授权一次运行。
 4. **发布移动端应用。** 公开代码树中尚未开始。没有 `clients/mobile` 目录，也没有移动端仓库。
 5. **整合 Decepticon 与 AutoBot。** 一个非人类、AI 原生的安全系统。其机制是持续的攻防交互，而非一次性报告。[AutoBot](https://github.com/BitterSecurity/AutoBot) 是一个独立的预发布项目。Rust Quantum 服务器尚未注册 `autobot`（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
@@ -129,11 +129,18 @@
 **前置要求**：[Docker](https://docs.docker.com/get-docker/) 和 Docker Compose v2。支持 macOS（Apple Silicon + Intel）、Linux（amd64 + arm64）以及 Windows（amd64 + arm64）——支持原生 PowerShell 或 WSL2（Ubuntu / Kali）。
 
 **macOS / Linux / WSL2**
+
+下载并阅读安装脚本，然后运行已检查的文件：
+
 ```bash
-curl -fsSL https://decepticon.red/install | bash
+curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
+less /tmp/decepticon-install.sh
+bash /tmp/decepticon-install.sh
 decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
 decepticon           # Start the core stack and drop into the terminal CLI
 ```
+
+快捷方式 `curl -fsSL https://decepticon.red/install | bash` 会在没有检查步骤的情况下运行远程脚本。仅在你信任该端点时才使用它。
 
 默认启动会拉起本地核心服务（LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph 和沙箱）并启动终端 CLI。专用工作负载（BloodHound CE、Sliver C2、REA/Ghidra）将按需启动。
 

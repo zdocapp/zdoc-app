@@ -99,7 +99,7 @@
 Приоритеты продукта по порядку. Более поздний пункт не выпускается раньше более раннего. Статус отражает публичное состояние исходного кода, а не дату релиза.
 
 1. **Портировать Decepticon на Rust.** В работе. Устанавливаемый релиз по-прежнему представляет собой Python CLI и стек Compose. Среда выполнения Rust доступна как опциональное превью из исходников.
-2. **Перевести среду выполнения агентов на Quantum Agent.** Тот же переход, что и при портировании на Rust, а не вторая переработка. Отслеживается как [v3.0.0 parity gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Compose по умолчанию по-прежнему использует Python LangGraph.
+2. **Перевести среду выполнения агентов на Quantum Agent.** Тот же переход, что и при портировании на Rust, а не вторая переработка. Отслеживается как [v3.0.0 parity gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Compose по умолчанию по-прежнему использует Python LangGraph. [Публичная таблица результатов](docs/v3-parity.md) остаётся открытой, пока не будут выполнены все условия.
 3. **Выпустить десктоп-приложение.** Оболочка Tauri в `clients/desktop` подключается к Rust `work_server`. Она не входит в установщик. Текущая OSS-среда выполнения пока не обрабатывает входящие ходы и не авторизует запуск из этой оболочки.
 4. **Выпустить мобильное приложение.** В публичном дереве не начато. Каталога `clients/mobile` и мобильного репозитория нет.
 5. **Интегрировать Decepticon и AutoBot.** Нечеловеческая, AI-native система безопасности. Механизм — непрерывное наступательное и оборонительное взаимодействие, а не разовый отчёт. [AutoBot](https://github.com/BitterSecurity/AutoBot) — отдельный предрелизный проект. Rust-сервер Quantum пока не регистрирует `autobot` ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
@@ -130,11 +130,18 @@
 Поддерживаются macOS (Apple Silicon + Intel), Linux (amd64 + arm64) и Windows (amd64 + arm64) — нативно через PowerShell или через WSL2 (Ubuntu / Kali).
 
 **macOS / Linux / WSL2**
+
+Скачайте установщик и прочитайте его, затем запустите проверенный файл:
+
 ```bash
-curl -fsSL https://decepticon.red/install | bash
+curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
+less /tmp/decepticon-install.sh
+bash /tmp/decepticon-install.sh
 decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
 decepticon           # Start the core stack and drop into the terminal CLI
 ```
+
+Сокращённая команда `curl -fsSL https://decepticon.red/install | bash` запускает удалённый скрипт без этапа проверки. Используйте её только после того, как убедитесь в доверии к этой конечной точке.
 
 Запуск по умолчанию поднимает локальные основные сервисы (LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph и песочницу) и открывает терминальную CLI. Специализированные рабочие нагрузки (BloodHound CE, Sliver C2, REA/Ghidra) запускаются по требованию.
 

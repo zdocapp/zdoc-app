@@ -99,7 +99,7 @@
 Prioridad de producto, en orden. Un elemento posterior no se publica antes que uno anterior. El estado es el estado público del código fuente, no una fecha de publicación.
 
 1. **Portar Decepticon a Rust.** En curso. La versión instalable sigue siendo la CLI de Python y la pila de Compose. El entorno de ejecución en Rust es una vista previa opcional desde el código fuente.
-2. **Migrar el entorno de ejecución de agentes a Quantum Agent.** El mismo cambio que el port a Rust, no una segunda reescritura. Seguido como la [puerta de paridad v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). El Compose predeterminado sigue usando Python LangGraph.
+2. **Migrar el entorno de ejecución de agentes a Quantum Agent.** El mismo cambio que el port a Rust, no una segunda reescritura. Seguido como la [puerta de paridad v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). El Compose predeterminado sigue usando Python LangGraph. El [marcador público](docs/v3-parity.md) permanece abierto hasta que se cumplan todas las puertas.
 3. **Publicar la aplicación de escritorio.** El shell de trabajo Tauri en `clients/desktop` se conecta al `work_server` de Rust. No está en el instalador. El entorno de ejecución OSS actual aún no responde a los turnos de admisión ni autoriza una ejecución desde ese shell.
 4. **Publicar la aplicación móvil.** No iniciada en el árbol público. No existe el directorio `clients/mobile` ni un repositorio móvil.
 5. **Integrar Decepticon y AutoBot.** Un sistema de seguridad nativo de IA y no humano. El mecanismo es la interacción ofensiva y defensiva continua, no un informe único. [AutoBot](https://github.com/BitterSecurity/AutoBot) es un proyecto separado en prelanzamiento. El servidor Quantum de Rust aún no registra `autobot` ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
@@ -130,11 +130,18 @@ Estos comandos instalan la versión OSS actual. El lanzador inicia los servicios
 Compatible con macOS (Apple Silicon + Intel), Linux (amd64 + arm64) y Windows (amd64 + arm64), de forma nativa mediante PowerShell o mediante WSL2 (Ubuntu / Kali).
 
 **macOS / Linux / WSL2**
+
+Descarga y lee el instalador, luego ejecuta el archivo revisado:
+
 ```bash
-curl -fsSL https://decepticon.red/install | bash
+curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
+less /tmp/decepticon-install.sh
+bash /tmp/decepticon-install.sh
 decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
 decepticon           # Start the core stack and drop into the terminal CLI
 ```
+
+El atajo `curl -fsSL https://decepticon.red/install | bash` ejecuta el script remoto sin un paso de revisión. Úsalo solo después de confiar en ese punto de conexión.
 
 El inicio predeterminado levanta los servicios principales locales (LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph y el entorno de aislamiento) y abre la CLI de terminal. Las cargas de trabajo especializadas (BloodHound CE, Sliver C2, REA/Ghidra) se inician bajo demanda.
 

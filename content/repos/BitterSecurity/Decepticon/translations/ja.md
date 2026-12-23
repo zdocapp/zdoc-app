@@ -99,7 +99,7 @@
 プロダクトの優先順位を順に示します。後順の項目が前順の項目より先にリリースされることはありません。ステータスは公開ソースの状態を示すものであり、リリース日ではありません。
 
 1. **Decepticon を Rust に移植する。** 進行中です。インストール可能なリリースは引き続き Python CLI と Compose スタックです。Rust ランタイムはオプトインのソースプレビューです。
-2. **エージェントランタイムを Quantum Agent に移行する。** Rust 移植と同じ切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。デフォルトの Compose は引き続き Python LangGraph を使用します。
+2. **エージェントランタイムを Quantum Agent に移行する。** Rust 移植と同じ切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。デフォルトの Compose は引き続き Python LangGraph を使用します。[公開スコアボード](docs/v3-parity.md)は、すべてのゲートが満たされるまで公開されたままです。
 3. **デスクトップアプリをリリースする。** `clients/desktop` の Tauri ワークシェルは Rust の `work_server` に接続します。インストーラーには含まれていません。現在の OSS ランタイムは、まだそのシェルからの受付ターンに応答したり、実行を承認したりしません。
 4. **モバイルアプリをリリースする。** 公開ツリーでは未着手です。`clients/mobile` ディレクトリもモバイルリポジトリも存在しません。
 5. **Decepticon と AutoBot を統合する。** 非人間の AI ネイティブなセキュリティシステムです。その仕組みは、一度きりのレポートではなく、継続的な攻撃と防御の相互作用です。[AutoBot](https://github.com/BitterSecurity/AutoBot) は別のプレリリースプロジェクトです。Rust の Quantum サーバーはまだ `autobot` を登録していません（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
@@ -129,11 +129,18 @@
 **前提条件**: [Docker](https://docs.docker.com/get-docker/) および Docker Compose v2。macOS（Apple Silicon + Intel）、Linux（amd64 + arm64）、Windows（amd64 + arm64 — PowerShell ネイティブまたは WSL2 Ubuntu / Kali）に対応しています。
 
 **macOS / Linux / WSL2**
+
+インストーラーをダウンロードして内容を確認してから、確認済みのファイルを実行してください。
+
 ```bash
-curl -fsSL https://decepticon.red/install | bash
+curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
+less /tmp/decepticon-install.sh
+bash /tmp/decepticon-install.sh
 decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
 decepticon           # Start the core stack and drop into the terminal CLI
 ```
+
+ショートカット `curl -fsSL https://decepticon.red/install | bash` は確認手順なしでリモートスクリプトを実行します。そのエンドポイントを信頼している場合にのみ使用してください。
 
 デフォルト起動ではローカルのコアサービス（LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph、サンドボックス）を立ち上げ、ターミナル CLI を起動します。専門ワークロード（BloodHound CE、Sliver C2、REA/Ghidra）はオンデマンドで起動します。
 

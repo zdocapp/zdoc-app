@@ -99,7 +99,7 @@
 제품 우선순위를 순서대로 정리했습니다. 뒤의 항목이 앞의 항목보다 먼저 출시되지는 않습니다. 상태는 공개 소스의 현재 상태를 나타내며, 출시일을 의미하지 않습니다.
 
 1. **Decepticon을 Rust로 포팅.** 진행 중입니다. 설치 가능한 릴리스는 여전히 Python CLI와 Compose 스택입니다. Rust 런타임은 선택적으로 사용할 수 있는 소스 미리보기입니다.
-2. **에이전트 런타임을 Quantum Agent로 마이그레이션.** Rust 포팅과 동일한 전환 작업이며, 별도의 재작성이 아닙니다. [v3.0.0 패리티 게이트](https://github.com/BitterSecurity/Decepticon/issues/1254)로 추적됩니다. 기본 Compose는 여전히 Python LangGraph를 사용합니다.
+2. **에이전트 런타임을 Quantum Agent로 마이그레이션.** Rust 포팅과 동일한 전환 작업이며, 별도의 재작성이 아닙니다. [v3.0.0 패리티 게이트](https://github.com/BitterSecurity/Decepticon/issues/1254)로 추적됩니다. 기본 Compose는 여전히 Python LangGraph를 사용합니다. [공개 스코어보드](docs/v3-parity.md)는 모든 게이트가 충족될 때까지 열려 있습니다.
 3. **데스크톱 앱 출시.** `clients/desktop`의 Tauri 워크 셸은 Rust `work_server`에 연결됩니다. 설치 프로그램에는 포함되어 있지 않습니다. 현재 OSS 런타임은 아직 해당 셸에서 인테이크 턴에 응답하거나 실행을 승인하지 못합니다.
 4. **모바일 앱 출시.** 공개 트리에서는 시작되지 않았습니다. `clients/mobile` 디렉터리도, 모바일 저장소도 없습니다.
 5. **Decepticon과 AutoBot 통합.** 비인간, AI 네이티브 보안 시스템입니다. 메커니즘은 일회성 보고서가 아니라 지속적인 공격과 방어의 상호작용입니다. [AutoBot](https://github.com/BitterSecurity/AutoBot)은 별도의 프리릴리스 프로젝트입니다. Rust Quantum 서버는 아직 `autobot`을 등록하지 않습니다([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
@@ -130,11 +130,18 @@
 macOS(Apple Silicon + Intel), Linux(amd64 + arm64), Windows(amd64 + arm64 — 네이티브 PowerShell 또는 WSL2 Ubuntu / Kali)를 지원합니다.
 
 **macOS / Linux / WSL2**
+
+설치 프로그램을 다운로드하고 검토한 뒤 검토한 파일을 실행하세요:
+
 ```bash
-curl -fsSL https://decepticon.red/install | bash
+curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
+less /tmp/decepticon-install.sh
+bash /tmp/decepticon-install.sh
 decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
 decepticon           # Start the core stack and drop into the terminal CLI
 ```
+
+단축 명령 `curl -fsSL https://decepticon.red/install | bash`는 검토 단계 없이 원격 스크립트를 실행합니다. 해당 엔드포인트를 신뢰하는 경우에만 사용하세요.
 
 기본 시작 시 로컬 핵심 서비스(LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph, 샌드박스)가 실행되며 터미널 CLI가 열립니다. 전문 워크로드(BloodHound CE, Sliver C2, REA/Ghidra)는 필요할 때 온디맨드로 시작됩니다.
 
