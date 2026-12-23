@@ -6,13 +6,13 @@
 
 [![npm downloads](https://img.shields.io/npm/dt/context-mode?label=npm%20downloads)](https://www.npmjs.com/package/context-mode) [![GitHub stars](https://img.shields.io/github/stars/mksglu/context-mode?style=flat&color=yellow)](https://github.com/mksglu/context-mode) [![Discord](https://img.shields.io/discord/1478479412700909750?label=Discord&logo=discord&color=5865f2)](https://discord.gg/DCN9jUgN5v) [![License: ELv2](https://img.shields.io/badge/License-ELv2-blue.svg)](LICENSE)
 
-**43K GitHub Stars · 130 万次 npm 下载**（统计于 2026-12-21，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
+**44K GitHub Stars · 130 万次 npm 下载**（统计于 2026-12-22，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
 
 > Context Mode 插件免费且本地运行，源码公开于 GitHub。**Context Mode Gateway** 则是独立的托管服务，需要单独的账号与订阅。它将同样的理念从工具输出延伸至整个对话：Gateway Recall 让长会话保持可检索，Gateway Memory 则可在不同会话与工具之间共享 Agent 学到的知识。[了解 Gateway 的工作原理](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=quote)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/readme/hero-dark.png">
-  <img src="docs/assets/readme/hero-light.png" alt="Context Mode 插件：免费本地运行，零遥测，数据保留在本机。2026-11-01 基准测试：节省 99.4% 输出字节（36 项原始输出不少于 10 KB 用例的中位数）。一次完整调试会话（用例 g-session-total）：原始输出 281,261 B 压缩至上下文 3,266 B，约从 70K Token 降至 817 Token（按 4 B/Token 估算）。上下文压缩后恢复（用例 e-long-session）：442,893 B 会话记录压缩为 2,019 B 状态块，约从 111K Token 降至 505 Token（估算值）。支持 10 款编程 Agent，提供 9 个 MCP 工具。">
+  <img src="docs/assets/readme/hero-light.png" alt="Context Mode 插件：免费本地运行，零遥测，数据保留在本机。2026-11-01 基准测试：节省 99.4% 输出字节（36 项原始输出不少于 10 KB 用例的中位数）。一次完整调试会话（用例 g-session-total）：原始输出 281,261 B 压缩至上下文 3,266 B，约从 70K Token 降至 817 Token（按 4 B/Token 估算）。上下文压缩后恢复（用例 e-long-session）：442,893 B 会话记录压缩为 2,019 B 状态块，约从 111K Token 降至 505 Token（估算值）。支持 11 款编程 Agent，提供 9 个 MCP 工具。">
 </picture>
 
 **目录：** [为什么使用](#why) · [采用情况](#adoption-stars-and-npm-downloads) · [安装](#install) · [快速体验](#try-it) · [使用场景](#use-cases) · [基准测试](#benchmarks) · [工作原理](#how-it-works) · [工具列表](#tools) · [安全与隐私](#security-and-privacy) · [Context Mode Gateway](#context-mode-gateway) · [许可证](#license) · [社区](#community)
