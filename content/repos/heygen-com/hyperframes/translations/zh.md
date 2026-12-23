@@ -329,6 +329,7 @@ HyperFrames 既是开源渲染引擎，也是围绕 HTML 原生视频创作持�
 - [组件目录](https://hyperframes.heygen.com/catalog/blocks/data-chart?utm_source=github&utm_medium=readme)
 - [示例](https://hyperframes.heygen.com/examples?utm_source=github&utm_medium=readme)
 - [AWS Lambda 渲染](https://hyperframes.heygen.com/deploy/aws-lambda?utm_source=github&utm_medium=readme)
+- [隐私与遥测](https://hyperframes.heygen.com/privacy?utm_source=github&utm_medium=readme)
 
 ## 社区
 
