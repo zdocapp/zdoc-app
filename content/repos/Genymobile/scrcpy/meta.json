@@ -3,7 +3,7 @@
   "owner": "Genymobile",
   "repo": "scrcpy",
   "default_branch": "master",
-  "stargazers_count": 157480,
+  "stargazers_count": 158875,
   "topics": [
     "android",
     "c",
@@ -21,8 +21,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "f3d9e1de8ee185aba6adaba4ea5d5f57c0d3399c",
-    "committed_at": "2026-12-11T23:49:25Z"
+    "sha": "ac987c80a6fd0771aec6817c2a676c35bdeba038",
+    "committed_at": "2026-12-22T14:16:10Z"
   },
   "descriptions": {
     "de": "Zeigen Sie Ihr Android-Gerät an und steuern Sie es",
@@ -37,8 +37,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "f3d9e1de8ee185aba6adaba4ea5d5f57c0d3399c",
-      "translated_at": "2026-12-14T12:30:45.630Z"
+      "source_sha": "ac987c80a6fd0771aec6817c2a676c35bdeba038",
+      "translated_at": "2026-12-23T00:02:16Z"
     }
   }
 }

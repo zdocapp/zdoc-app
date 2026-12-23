@@ -1,7 +1,7 @@
 > [!WARNING]
 > **此 GitHub 仓库 (<https://github.com/Genymobile/scrcpy>) 是本项目的唯一官方来源。请勿从任意网站下载发行版，即使其名称包含 `scrcpy`。**
 
-# scrcpy (v5.1)
+# scrcpy (v5.2)
 
 <img src="app/data/scrcpy.svg" width="128" height="128" alt="scrcpy" align="right" />
 
