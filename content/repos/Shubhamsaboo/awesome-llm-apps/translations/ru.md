@@ -1,7 +1,6 @@
 <a name="top"></a>
 <h1 align="center">
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps. ИИ-агенты, навыки и RAG-приложения. 150K звёзд на GitHub."></a>
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. ИИ-агенты, навыки и RAG-приложения. 150K звёзд на GitHub."></a>
+  <a href="docs/gallery/adaptive/awesome-llm-apps-150k.svg"><img src="docs/gallery/adaptive/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. ИИ-агенты, навыки и RAG-приложения. 150K звёзд на GitHub."></a>
 </h1>
 
 <div align="center">
@@ -19,35 +18,29 @@
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="Набросайте архитектуру системы и анимируйте движение данных"></a>
-      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="Набросайте архитектуру системы и анимируйте движение данных"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="Набросайте архитектуру системы и анимируйте движение данных"></a><br>
       <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="Соберите страховое заявление для проверки оценщиком"></a>
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="Соберите страховое заявление для проверки оценщиком"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="Соберите страховое заявление для проверки оценщиком"></a><br>
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="Запишите изменение интерфейса для pull request"></a>
-      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="Запишите изменение интерфейса для pull request"></a><br>
+      <a href="plugins/open-capture/"><img src="docs/gallery/adaptive/open-capture.svg" alt="Запишите изменение интерфейса для pull request"></a><br>
       <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="Сравните навык с обновлённой версией"></a>
-      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="Сравните навык с обновлённой версией"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/adaptive/self-improving-agent-skills.svg" alt="Сравните навык с обновлённой версией"></a><br>
       <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="Тестируйте pull request и отмечайте требующие ревью"></a>
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="Тестируйте pull request и отмечайте требующие ревью"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/adaptive/openbot-pr-review-team.svg" alt="Тестируйте pull request и отмечайте требующие ревью"></a><br>
       <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="Ранжируйте материалы для утреннего дайджеста"></a>
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="Ранжируйте материалы для утреннего дайджеста"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/adaptive/always-on-hn-briefing.svg" alt="Ранжируйте материалы для утреннего дайджеста"></a><br>
       <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
@@ -55,7 +48,7 @@
 
 ## 🚀 Запустите прямо сейчас
 
-Добавьте новый навык своему ИИ-агенту для разработки за 10 секунд:
+Установите Project Graveyard для своего ИИ-агента для разработки:
 
 ```bash
 npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard
@@ -63,7 +56,7 @@ npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_
 
 А затем спросите его: *«почему я никогда не довожу до конца свои пет-проекты?»*
 
-Или клонируйте и запустите любого агента за 30 секунд:
+Или запустите AI Travel Agent. Введите свои ключи OpenAI и SerpAPI в приложении. Использование API может стоить денег.
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
@@ -122,6 +115,7 @@ streamlit run travel_agent.py
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) — Несколько LLM дают ответы, а один агент объединяет лучший результат
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) — Анализ акций в реальном времени на базе Grok
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) — Мультиагентное исследование тем с помощью OpenAI Agents SDK
+*   [🛡️ AI Agent Governance](advanced_ai_agents/single_agent_apps/ai_agent_governance/) — Задавайте правила, разрешающие, блокирующие или требующие одобрения человеком действий агента
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) — Фотографии помещения на входе, план ремонта и фотореалистичные рендеры на выходе
 *   [🧠 DevPulse AI — Мультиагентная разведка технических сигналов](advanced_ai_agents/multi_agent_apps/devpulse_ai/) — Агрегирует и оценивает технические сигналы в ежедневный аналитический дайджест
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) — Мультиагентный анализ стартапов для венчурных инвестиций на Gemini 3
@@ -139,7 +133,6 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) — Контекст, отраслевые инсайты и стратегические сводки перед встречей
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) — Агенты, переписывающие собственные рабочие процессы с помощью EvoAgentX
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) — Генерирует конкурентные карточки для отдела продаж в реальном времени
-*   [🌐 Openwork — Открытый агент автоматизации браузера](https://github.com/accomplish-ai/coworker) <sub>↗ внешний</sub> — Агент с открытым исходным кодом, управляющий реальным браузером
 
 ### 🛰️ Постоянно работающие агенты (Always-on)
 
@@ -177,6 +170,7 @@ streamlit run travel_agent.py
 
 *   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - Опишите MCP-приложение и получите работающий экземпляр в песочнице
 *   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - Превращайте документы или код в граф знаний и дважды кликайте по любому узлу для углубления
+*   [🎮 AI Negotiation Battle Simulator](advanced_ai_agents/multi_agent_apps/ai_negotiation_battle_simulator/) - Наблюдайте, как два ИИ-агента договариваются о сделке в реальном времени, предложение за предложением
 *   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - Создавайте готовые к продакшену компоненты shadcn в чате
 *   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - Опишите дашборд в чате, и графики соберутся на живом холсте
 *   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - Попробуйте симуляцию бронирования авиабилетов и отелей или управление канбан-доской прямо в чате
@@ -206,6 +200,7 @@ streamlit run travel_agent.py
 *Создавайте RAG-пайплайны с агентным поиском, гибридным поиском, графами знаний, мультимодальными эмбеддингами и проверяемыми ссылками на источники.*
 
 *   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - Ищите по текстам, PDF, изображениям, аудио и видео.
+*   [🎬 Multimodal Video Moment Finder](advanced_llm_apps/multimodal_video_moment_finder/) - Опишите сцену или загрузите скриншот, чтобы перейти к соответствующему моменту в видео.
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - Прослеживайте связи между документами с помощью GraphRAG.
 *   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - Проверяйте каждую цитату или отказывайтесь от ответа.
 *   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - Выявляйте галлюцинированные числа в финансовых отчётах.

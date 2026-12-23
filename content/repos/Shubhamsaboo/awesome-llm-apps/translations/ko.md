@@ -1,7 +1,6 @@
 <a name="top"></a>
 <h1 align="center">
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps. AI 에이전트, 스킬 및 RAG 앱. GitHub 스타 150K."></a>
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. AI 에이전트, 스킬 및 RAG 앱. GitHub 스타 150K."></a>
+  <a href="docs/gallery/adaptive/awesome-llm-apps-150k.svg"><img src="docs/gallery/adaptive/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. AI 에이전트, 스킬 및 RAG 앱. GitHub 스타 150K."></a>
 </h1>
 
 <div align="center">
@@ -19,35 +18,29 @@ Gemini, OpenAI GPT, Claude 및 오픈소스 모델로 구축한 AI 에이전트,
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="시스템을 스케치하고 데이터 흐름을 애니메이션으로 시각화"></a>
-      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="시스템을 스케치하고 데이터 흐름을 애니메이션으로 시각화"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="시스템을 스케치하고 데이터 흐름을 애니메이션으로 시각화"></a><br>
       <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="손해사정사 검토를 위한 보험 청구 정보 수집"></a>
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="손해사정사 검토를 위한 보험 청구 정보 수집"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="손해사정사 검토를 위한 보험 청구 정보 수집"></a><br>
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="풀 리퀘스트용 UI 변경 사항 녹화"></a>
-      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="풀 리퀘스트용 UI 변경 사항 녹화"></a><br>
+      <a href="plugins/open-capture/"><img src="docs/gallery/adaptive/open-capture.svg" alt="풀 리퀘스트용 UI 변경 사항 녹화"></a><br>
       <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="스킬과 수정 버전을 비교"></a>
-      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="스킬과 수정 버전을 비교"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/adaptive/self-improving-agent-skills.svg" alt="스킬과 수정 버전을 비교"></a><br>
       <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="풀 리퀘스트를 테스트하고 검토가 필요한 항목 표시"></a>
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="풀 리퀘스트를 테스트하고 검토가 필요한 항목 표시"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/adaptive/openbot-pr-review-team.svg" alt="풀 리퀘스트를 테스트하고 검토가 필요한 항목 표시"></a><br>
       <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="아침 브리핑을 위해 주요 기사를 선별 및 정렬"></a>
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="아침 브리핑을 위해 주요 기사를 선별 및 정렬"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/adaptive/always-on-hn-briefing.svg" alt="아침 브리핑을 위해 주요 기사를 선별 및 정렬"></a><br>
       <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
@@ -55,7 +48,7 @@ Gemini, OpenAI GPT, Claude 및 오픈소스 모델로 구축한 AI 에이전트,
 
 ## 🚀 지금 바로 실행하기
 
-코딩 에이전트에 10초 만에 새 스킬을 추가하세요:
+코딩 에이전트에 Project Graveyard를 설치하세요:
 
 ```bash
 npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard
@@ -63,7 +56,7 @@ npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_
 
 그런 다음 이렇게 물어보세요: *"왜 나는 사이드 프로젝트를 끝까지 마무리하지 못할까?"*
 
-또는 30초 만에 원하는 에이전트를 클론하여 실행할 수 있습니다:
+또는 AI Travel Agent를 실행해 보세요. 앱에 OpenAI 및 SerpAPI 키를 입력하세요. API 사용에는 비용이 발생할 수 있습니다.
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
@@ -122,6 +115,7 @@ streamlit run travel_agent.py
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 여러 LLM이 응답하고 하나의 에이전트가 최상의 답변을 통합
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) - Grok 기반 실시간 주식 분석
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - OpenAI Agents SDK 기반 멀티 에이전트 주제 리서치
+*   [🛡️ AI Agent Governance](advanced_ai_agents/single_agent_apps/ai_agent_governance/) - 에이전트 작업에 대해 허용, 차단 또는 사람의 승인을 요구하는 규칙 설정
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) - 공간 사진을 입력하면 리모델링 계획과 실사급 렌더링을 생성
 *   [🧠 DevPulse AI - 멀티 에이전트 시그널 인텔리전스](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - 기술 시그널을 수집·평가해 일일 인텔리전스 다이제스트로 정리
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) - Gemini 3 기반 멀티 에이전트 스타트업 투자 실사
@@ -139,7 +133,6 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - 회의 전 배경 정보, 업계 인사이트, 전략 브리프 준비
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - EvoAgentX로 자신의 워크플로를 스스로 재작성하는 에이전트
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) - 실시간 경쟁 영업 배틀 카드 생성
-*   [🌐 Openwork - 오픈 브라우저 자동화 에이전트](https://github.com/accomplish-ai/coworker) <sub>↗ 외부</sub> - 실제 브라우저를 조작하는 오픈소스 에이전트
 
 ### 🛰️ 상시 실행 에이전트 (Always-on)
 
@@ -177,6 +170,7 @@ streamlit run travel_agent.py
 
 *   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - MCP 앱을 설명하면 즉시 실행되는 샌드박스 인스턴스를 제공
 *   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - 문서나 코드를 지식 그래프로 변환하고 노드를 더블 클릭해 깊이 탐색
+*   [🎮 AI Negotiation Battle Simulator](advanced_ai_agents/multi_agent_apps/ai_negotiation_battle_simulator/) - 두 AI 에이전트가 실시간으로 제안을 주고받으며 거래를 협상하는 모습을 지켜보세요
 *   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - 채팅으로 프로덕션 수준의 shadcn 컴포넌트 생성
 *   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - 채팅으로 대시보드를 설명하면 실시간 캔버스에 차트가 자동 구성
 *   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - 채팅 안에서 항공편·호텔 예약 시뮬레이션이나 칸반 보드 관리 체험
@@ -206,6 +200,7 @@ streamlit run travel_agent.py
 *에이전트형 검색, 하이브리드 검색, 지식 그래프, 멀티모달 임베딩, 검증 가능한 인용을 갖춘 RAG 파이프라인을 구축합니다.*
 
 *   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - 텍스트, PDF, 이미지, 오디오, 비디오를 넘나들며 검색합니다.
+*   [🎬 Multimodal Video Moment Finder](advanced_llm_apps/multimodal_video_moment_finder/) - 장면을 설명하거나 스크린샷을 업로드하면 영상에서 일치하는 순간으로 이동합니다.
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - GraphRAG로 문서 간 관계를 추적합니다.
 *   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 모든 인용을 검증하고 근거가 부족하면 답변을 거부합니다.
 *   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 재무 보고서에서 환각된 수치를 잡아냅니다.

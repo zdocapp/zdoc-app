@@ -1,7 +1,6 @@
 <a name="top"></a>
 <h1 align="center">
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps. Agentes de IA, Skills e aplicativos RAG. 150K estrelas no GitHub."></a>
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. Agentes de IA, Skills e aplicativos RAG. 150K estrelas no GitHub."></a>
+  <a href="docs/gallery/adaptive/awesome-llm-apps-150k.svg"><img src="docs/gallery/adaptive/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps. Agentes de IA, Skills e aplicativos RAG. 150K estrelas no GitHub."></a>
 </h1>
 
 <div align="center">
@@ -19,35 +18,29 @@ Agentes de IA, skills e aplicativos RAG construídos com Gemini, OpenAI GPT, Cla
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="Esboce um sistema e anime como os dados fluem por ele"></a>
-      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="Esboce um sistema e anime como os dados fluem por ele"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="Esboce um sistema e anime como os dados fluem por ele"></a><br>
       <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="Colete um sinistro para revisão por um avaliador"></a>
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="Colete um sinistro para revisão por um avaliador"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="Colete um sinistro para revisão por um avaliador"></a><br>
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="Grave uma alteração de interface para um pull request"></a>
-      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="Grave uma alteração de interface para um pull request"></a><br>
+      <a href="plugins/open-capture/"><img src="docs/gallery/adaptive/open-capture.svg" alt="Grave uma alteração de interface para um pull request"></a><br>
       <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="Compare uma skill com uma versão revisada"></a>
-      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="Compare uma skill com uma versão revisada"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/adaptive/self-improving-agent-skills.svg" alt="Compare uma skill com uma versão revisada"></a><br>
       <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="Teste pull requests e sinalize os que precisam de revisão"></a>
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="Teste pull requests e sinalize os que precisam de revisão"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/adaptive/openbot-pr-review-team.svg" alt="Teste pull requests e sinalize os que precisam de revisão"></a><br>
       <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="Classifique notícias para um resumo matinal"></a>
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="Classifique notícias para um resumo matinal"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/adaptive/always-on-hn-briefing.svg" alt="Classifique notícias para um resumo matinal"></a><br>
       <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
@@ -55,7 +48,7 @@ Agentes de IA, skills e aplicativos RAG construídos com Gemini, OpenAI GPT, Cla
 
 ## 🚀 Execute um agora
 
-Dê uma nova skill ao seu agente de programação em 10 segundos:
+Instale o Project Graveyard para o seu agente de programação:
 
 ```bash
 npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard
@@ -63,7 +56,7 @@ npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_
 
 Depois pergunte a ele: *"por que eu nunca termino meus projetos paralelos?"*
 
-Ou clone e execute qualquer agente em 30 segundos:
+Ou execute o AI Travel Agent. Insira suas chaves da OpenAI e do SerpAPI no aplicativo. O uso da API pode gerar custos.
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
@@ -122,6 +115,7 @@ streamlit run travel_agent.py
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - Vários LLMs respondem e um agrega a melhor resposta
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) - Análise de ações em tempo real com tecnologia Grok
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - Pesquisa de temas multiagente com o OpenAI Agents SDK
+*   [🛡️ AI Agent Governance](advanced_ai_agents/single_agent_apps/ai_agent_governance/) - Defina regras para permitir, bloquear ou exigir aprovação humana para ações do agente
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) - Fotos do seu espaço na entrada, plano de reforma e renderizações fotorrealistas na saída
 *   [🧠 DevPulse AI - Inteligência de sinais multiagente](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - Agrega e pontua sinais técnicos em um resumo diário de inteligência
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) - Análise multiagente de investimento em startups com Gemini 3
@@ -139,7 +133,6 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - Contexto, insights do setor e briefings estratégicos antes de entrar na reunião
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - Agentes que reescrevem seus próprios fluxos de trabalho com EvoAgentX
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) - Gera battle cards competitivos de vendas em tempo real
-*   [🌐 Openwork - Agente aberto de automação de navegador](https://github.com/accomplish-ai/coworker) <sub>↗ externo</sub> - Agente de código aberto que opera um navegador real
 
 ### 🛰️ Agentes sempre ativos (Always-on)
 
@@ -177,6 +170,7 @@ streamlit run travel_agent.py
 
 *   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - Descreva um aplicativo MCP e receba uma instância ativa em sandbox
 *   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - Transforme documentos ou código em um grafo de conhecimento e clique duas vezes em qualquer nó para explorá-lo melhor
+*   [🎮 AI Negotiation Battle Simulator](advanced_ai_agents/multi_agent_apps/ai_negotiation_battle_simulator/) - Assista dois agentes de IA negociarem um acordo em tempo real, oferta por oferta
 *   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - Crie componentes shadcn prontos para produção conversando no chat
 *   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - Descreva um painel no chat e os gráficos são montados em uma tela ao vivo
 *   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - Experimente reservas simuladas de voos e hotéis ou gerencie um quadro kanban no chat
@@ -206,6 +200,7 @@ streamlit run travel_agent.py
 *Crie pipelines RAG com recuperação agêntica, busca híbrida, grafos de conhecimento, embeddings multimodais e citações verificáveis.*
 
 *   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - Pesquise em texto, PDFs, imagens, áudio e vídeo.
+*   [🎬 Multimodal Video Moment Finder](advanced_llm_apps/multimodal_video_moment_finder/) - Descreva uma cena ou envie uma captura de tela para ir direto ao momento correspondente em um vídeo.
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - Acompanhe relações entre documentos com GraphRAG.
 *   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - Valide cada citação ou recuse responder.
 *   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - Detecte números alucinados em relatórios financeiros.

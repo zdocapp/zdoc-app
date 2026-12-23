@@ -1,7 +1,6 @@
 <a name="top"></a>
 <h1 align="center">
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg#gh-light-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-light-150k.svg" width="100%" alt="Awesome LLM Apps：AI エージェント、Skills、RAG アプリ。GitHub スター 150K。"></a>
-  <a href="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps：AI エージェント、Skills、RAG アプリ。GitHub スター 150K。"></a>
+  <a href="docs/gallery/adaptive/awesome-llm-apps-150k.svg"><img src="docs/gallery/adaptive/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps：AI エージェント、Skills、RAG アプリ。GitHub スター 150K。"></a>
 </h1>
 
 <div align="center">
@@ -19,35 +18,29 @@ Gemini、OpenAI GPT、Claude、オープンソースモデルで構築された 
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/excaliflow.svg" alt="システム構成を描画しデータの流れをアニメーション化"></a>
-      <a href="advanced_llm_apps/excaliflow/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/excaliflow.svg" alt="システム構成を描画しデータの流れをアニメーション化"></a><br>
+      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="システム構成を描画しデータの流れをアニメーション化"></a><br>
       <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/insurance-claim-live-team.svg" alt="査定担当者向けに保険金請求情報を収集"></a>
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/insurance-claim-live-team.svg" alt="査定担当者向けに保険金請求情報を収集"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="査定担当者向けに保険金請求情報を収集"></a><br>
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="plugins/open-capture/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/open-capture.svg" alt="プルリクエスト用に UI 変更を録画"></a>
-      <a href="plugins/open-capture/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/open-capture.svg" alt="プルリクエスト用に UI 変更を録画"></a><br>
+      <a href="plugins/open-capture/"><img src="docs/gallery/adaptive/open-capture.svg" alt="プルリクエスト用に UI 変更を録画"></a><br>
       <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="agent_skills/self-improving-agent-skills/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/self-improving-agent-skills.svg" alt="スキルと改訂版を比較"></a>
-      <a href="agent_skills/self-improving-agent-skills/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/self-improving-agent-skills.svg" alt="スキルと改訂版を比較"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/adaptive/self-improving-agent-skills.svg" alt="スキルと改訂版を比較"></a><br>
       <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/openbot-pr-review-team.svg" alt="プルリクエストをテストしレビュー対象を抽出"></a>
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/openbot-pr-review-team.svg" alt="プルリクエストをテストしレビュー対象を抽出"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/adaptive/openbot-pr-review-team.svg" alt="プルリクエストをテストしレビュー対象を抽出"></a><br>
       <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-light-mode-only"><img src="docs/gallery/editorial-1610/editorial-light/always-on-hn-briefing.svg" alt="朝のダイジェスト向けに記事をランク付け"></a>
-      <a href="always_on_agents/always_on_hn_briefing_agent/#gh-dark-mode-only"><img src="docs/gallery/editorial-1610/editorial/always-on-hn-briefing.svg" alt="朝のダイジェスト向けに記事をランク付け"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/adaptive/always-on-hn-briefing.svg" alt="朝のダイジェスト向けに記事をランク付け"></a><br>
       <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
@@ -55,7 +48,7 @@ Gemini、OpenAI GPT、Claude、オープンソースモデルで構築された 
 
 ## 🚀 今すぐ試す
 
-コーディングエージェントに 10 秒で新しいスキルを追加：
+コーディングエージェントに Project Graveyard をインストール：
 
 ```bash
 npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard
@@ -63,7 +56,7 @@ npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_
 
 追加後にこう尋ねてみてください：*「どうしていつも個人プロジェクトを最後まで完成させられないの？」*
 
-または、30 秒で任意のエージェントをクローンして実行：
+または、AI Travel Agent を実行します。アプリに OpenAI と SerpAPI のキーを入力してください。API の利用には料金が発生する場合があります。
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
@@ -122,6 +115,7 @@ streamlit run travel_agent.py
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 複数の LLM が回答し、1 つのエージェントが最良の回答を統合
 *   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) - Grok によるリアルタイム株式分析
 *   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - OpenAI Agents SDK を用いたマルチエージェント調査
+*   [🛡️ AI Agent Governance](advanced_ai_agents/single_agent_apps/ai_agent_governance/) - エージェントのアクションを許可・ブロック・人間の承認必須に設定するルールを定義
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) - 部屋の写真を入力すると、改装プランとフォトリアルなレンダリング画像を出力
 *   [🧠 DevPulse AI - マルチエージェント・シグナルインテリジェンス](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - 技術シグナルを収集・スコアリングし、日次インテリジェンスダイジェストを作成
 *   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) - Gemini 3 を用いたマルチエージェントのスタートアップ投資分析
@@ -139,7 +133,6 @@ streamlit run travel_agent.py
 *   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - 会議前に背景情報、業界動向、戦略ブリーフを準備
 *   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - EvoAgentX を用いて自身のワークフローを書き換えるエージェント
 *   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) - 競合対策のセールスバトルカードをリアルタイム生成
-*   [🌐 Openwork - オープンブラウザ自動化エージェント](https://github.com/accomplish-ai/coworker) <sub>↗ 外部</sub> - 実際のブラウザを操作するオープンソースエージェント
 
 ### 🛰️ 常駐型エージェント（Always-on）
 
@@ -177,6 +170,7 @@ streamlit run travel_agent.py
 
 *   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - MCP アプリを説明するだけでライブのサンドボックス環境を取得
 *   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - ドキュメントやコードをナレッジグラフに変換し、任意のノードをダブルクリックして深掘り
+*   [🎮 AI Negotiation Battle Simulator](advanced_ai_agents/multi_agent_apps/ai_negotiation_battle_simulator/) - 2 つの AI エージェントがオファーを重ねながらリアルタイムに取引交渉する様子を観察
 *   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - チャットで本番対応の shadcn コンポーネントを生成
 *   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - チャットでダッシュボードを指示するとライブキャンバス上にチャートを構築
 *   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - チャット内でフライト・ホテル予約シミュレーションやカンバンボード管理を体験
@@ -206,6 +200,7 @@ streamlit run travel_agent.py
 *エージェント型検索、ハイブリッド検索、ナレッジグラフ、マルチモーダル埋め込み、検証可能な引用を備えた RAG パイプラインを構築します。*
 
 *   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - テキスト、PDF、画像、音声、動画を横断検索。
+*   [🎬 Multimodal Video Moment Finder](advanced_llm_apps/multimodal_video_moment_finder/) - シーンを説明するかスクリーンショットをアップロードすると、動画内の該当シーンへジャンプ。
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - GraphRAG でドキュメント間の関係性を追跡。
 *   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - すべての引用を検証し、根拠が不足する場合は回答を拒否。
 *   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 財務報告書におけるハルシネーション数値を検出。
