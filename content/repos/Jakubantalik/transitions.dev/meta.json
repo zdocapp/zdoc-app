@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "owner": "Jakubantalik",
+  "repo": "transitions.dev",
+  "default_branch": "main",
+  "stargazers_count": 7473,
+  "topics": [
+    "design",
+    "motion",
+    "motionskill",
+    "product",
+    "skill",
+    "ui-design",
+    "ux",
+    "ux-design"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "fcff0470781bd34591c46ff24a5245244367aa2e",
+    "committed_at": "2026-12-03T06:43:10Z"
+  },
+  "descriptions": {
+    "de": "UI-Motion-Agent, eine Bibliothek mit 43+ ausgearbeiteten Transitions und ein Skill, der zu Ihrem Workflow passt.",
+    "en": "UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",
+    "es": "Agente de movimiento de UI, una biblioteca de más de 43 transiciones elaboradas y un skill que se adapta a tu flujo de trabajo.",
+    "fr": "Agent de motion UI, une bibliothèque de plus de 43 transitions soignées et un skill adapté à votre workflow.",
+    "ja": "UI モーションエージェント、43 種類以上の作り込まれたトランジションのライブラリ、ワークフローに合うスキル。",
+    "ko": "UI 모션 에이전트, 43개 이상의 정교한 트랜지션 라이브러리, 워크플로에 맞는 스킬.",
+    "pt": "Agente de movimento de UI, uma biblioteca de mais de 43 transições elaboradas e um skill que se adapta ao seu fluxo de trabalho.",
+    "ru": "Агент UI-анимации, библиотека из 43+ проработанных переходов и навык, подходящий вашему рабочему процессу.",
+    "zh": "UI 动效智能体、包含 43+ 个精心打造的过渡效果的库，以及契合你工作流的技能。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "fcff0470781bd34591c46ff24a5245244367aa2e",
+      "translated_at": "2026-12-23T01:26:43Z"
+    }
+  }
+}
