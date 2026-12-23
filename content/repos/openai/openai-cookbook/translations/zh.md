@@ -11,6 +11,12 @@
 
 如需了解更多实用的工具、指南和课程，请查看这些[来自全网的相关资源](https://cookbook.openai.com/related_resources)。
 
+## 已归档的示例
+
+浏览 [Cookbook 归档](https://developers.openai.com/cookbook/archive) 以查看历史示例。它们可能使用了过时的模型、API 或依赖项。
+
+如需获取原始代码和数据，请打开[仓库快照](https://github.com/openai/openai-cookbook/tree/c57984af4a98bdca7fc46ac461f32e184ee98ad9)，或在其[注册表](https://github.com/openai/openai-cookbook/blob/c57984af4a98bdca7fc46ac461f32e184ee98ad9/registry.yaml)中按标题查找示例。如需修复旧的 GitHub 链接，请将 URL 中的 `main` 替换为 `c57984af4a98bdca7fc46ac461f32e184ee98ad9`。
+
 ## 许可证
 
 MIT License
