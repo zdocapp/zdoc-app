@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "google",
+  "repo": "skills",
+  "default_branch": "main",
+  "stargazers_count": 26745,
+  "topics": [
+    "google",
+    "googlecloud",
+    "skills"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "6087c940ba5b3b5b903c5a83a37cdcc2eb762e9b",
+    "committed_at": "2026-12-22T11:21:09Z"
+  },
+  "descriptions": {
+    "de": "Agent Skills für Google-Produkte und -Technologien",
+    "en": "Agent Skills for Google products and technologies",
+    "es": "Agent Skills para productos y tecnologías de Google",
+    "fr": "Agent Skills pour les produits et technologies Google",
+    "ja": "Google の製品とテクノロジー向け Agent Skills",
+    "ko": "Google 제품 및 기술을 위한 Agent Skills",
+    "pt": "Agent Skills para produtos e tecnologias do Google",
+    "ru": "Agent Skills для продуктов и технологий Google",
+    "zh": "适用于 Google 产品与技术的 Agent Skills"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "6087c940ba5b3b5b903c5a83a37cdcc2eb762e9b",
+      "translated_at": "2026-12-23T01:26:57Z"
+    }
+  }
+}
