@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "owner": "hacksider",
+  "repo": "Deep-Live-Cam",
+  "default_branch": "main",
+  "stargazers_count": 100676,
+  "topics": [
+    "ai",
+    "ai-deep-fake",
+    "ai-face",
+    "ai-webcam",
+    "artificial-intelligence",
+    "deep-fake",
+    "deepfake",
+    "deepfake-webcam",
+    "faceswap",
+    "fake-webcam",
+    "gan",
+    "real-time-deepfake",
+    "realtime",
+    "realtime-deepfake",
+    "realtime-face-changer",
+    "video-deepfake",
+    "webcam",
+    "webcamera"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "92892c01fa751f06106a81b0e01ac41a3e52e240",
+    "committed_at": "2026-12-14T07:07:27Z"
+  },
+  "descriptions": {
+    "de": "Echtzeit-Face-Swap und Ein-Klick-Video-Deepfake mit nur einem einzigen Bild",
+    "en": "real time face swap and one-click video deepfake with only a single image",
+    "es": "face swap en tiempo real y deepfake de video con un solo clic usando una única imagen",
+    "fr": "face swap en temps réel et deepfake vidéo en un clic avec une seule image",
+    "ja": "1 枚の画像だけでリアルタイムの顔交換とワンクリックの動画ディープフェイク",
+    "ko": "단 한 장의 이미지로 실시간 얼굴 교체 및 원클릭 영상 딥페이크",
+    "pt": "face swap em tempo real e deepfake de vídeo com um clique usando apenas uma única imagem",
+    "ru": "замена лиц в реальном времени и создание видео-дипфейков в один клик по одному изображению",
+    "zh": "仅需一张图片即可实现实时换脸和一键视频深度伪造"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "92892c01fa751f06106a81b0e01ac41a3e52e240",
+      "translated_at": "2026-12-23T01:26:43Z"
+    }
+  }
+}
