@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "NVIDIA",
+  "repo": "NOCA",
+  "default_branch": "main",
+  "stargazers_count": 8787,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "f6356a4eb498487c78a91bd8b96bd8d78aa1f36a",
+    "committed_at": "2026-12-21T20:54:14Z"
+  },
+  "descriptions": {
+    "de": "NVIDIA Open Computer Agent (NOCA): ein Computer-Use-Agent und CLI für Desktop-, Browser- und Terminal-Workflows auf isolierten Zielmaschinen.",
+    "en": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+    "es": "NVIDIA Open Computer Agent (NOCA): un agente de uso de computadora y CLI para flujos de trabajo de escritorio, navegador y terminal en máquinas objetivo aisladas.",
+    "fr": "NVIDIA Open Computer Agent (NOCA) : un agent d'utilisation d'ordinateur et une CLI pour les workflows desktop, navigateur et terminal sur des machines cibles isolées.",
+    "ja": "NVIDIA Open Computer Agent (NOCA)：隔離されたターゲットマシン上でデスクトップ、ブラウザ、ターミナルのワークフローを実行するコンピュータ操作エージェントと CLI。",
+    "ko": "NVIDIA Open Computer Agent (NOCA): 격리된 대상 머신에서 데스크톱, 브라우저, 터미널 워크플로를 위한 컴퓨터 사용 에이전트 및 CLI.",
+    "pt": "NVIDIA Open Computer Agent (NOCA): um agente de uso de computador e CLI para fluxos de trabalho de desktop, navegador e terminal em máquinas-alvo isoladas.",
+    "ru": "NVIDIA Open Computer Agent (NOCA): агент для работы с компьютером и CLI для рабочих процессов на рабочем столе, в браузере и терминале на изолированных целевых машинах.",
+    "zh": "NVIDIA Open Computer Agent (NOCA)：面向隔离目标机器上桌面、浏览器和终端工作流的计算机操作智能体与 CLI。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "f6356a4eb498487c78a91bd8b96bd8d78aa1f36a",
+      "translated_at": "2026-12-23T01:04:37Z"
+    }
+  }
+}

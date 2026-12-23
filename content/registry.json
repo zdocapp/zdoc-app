@@ -198,6 +198,7 @@
     { "owner": "deepseek-ai", "repo": "3FS", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-22" },
     { "owner": "HuskerMinion", "repo": "techo5", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-22" },
     { "owner": "MengTo", "repo": "Skills", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-22" },
-    { "owner": "scenario-labs", "repo": "skills", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-22" }
+    { "owner": "scenario-labs", "repo": "skills", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-22" },
+    { "owner": "NVIDIA", "repo": "NOCA", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-23" }
   ]
 }
