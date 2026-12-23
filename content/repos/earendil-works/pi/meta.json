@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "owner": "earendil-works",
+  "repo": "pi",
+  "default_branch": "main",
+  "stargazers_count": 128550,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "54775a545d36a74e390d47b82904cac83835ad70",
+    "committed_at": "2026-12-09T19:47:58Z"
+  },
+  "descriptions": {
+    "de": "AI-Agent-Toolkit: einheitliche LLM-API, Agent-Loop, TUI, Coding-Agent-CLI",
+    "en": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+    "es": "Toolkit de agentes de IA: API LLM unificada, bucle de agente, TUI, CLI de agente de programación",
+    "fr": "Toolkit d'agents IA : API LLM unifiée, boucle d'agent, TUI, CLI d'agent de codage",
+    "ja": "AI エージェントツールキット：統合 LLM API、エージェントループ、TUI、コーディングエージェント CLI",
+    "ko": "AI 에이전트 툴킷: 통합 LLM API, 에이전트 루프, TUI, 코딩 에이전트 CLI",
+    "pt": "Toolkit de agentes de IA: API LLM unificada, loop de agente, TUI, CLI de agente de programação",
+    "ru": "Набор инструментов для AI-агентов: унифицированный LLM API, цикл агента, TUI, CLI для агента-программиста",
+    "zh": "AI 智能体工具包：统一 LLM API、智能体循环、TUI、编码智能体 CLI"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "54775a545d36a74e390d47b82904cac83835ad70",
+      "translated_at": "2026-12-23T01:26:43Z"
+    }
+  }
+}
