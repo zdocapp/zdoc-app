@@ -95,7 +95,7 @@ Avalonia アプリをデバッグすると、Live Visual Tree に現在のコン
 
 WPF プロジェクトでは、すべての OS でデザイン時データコンテキストに対するバインディングパス検証を含む同様の XAML 支援が受けられます。Windows では XAML Preview が WPF ファイルを描画し、デバッグ中の WPF アプリの Live Visual Tree が値の由来やスタイル・トリガー、Break When Value Changes、失敗したバインディングを表示します。他の OS では、コード支援のために WPF または Windows Forms プロジェクトをビルドし、実行は Windows のみである旨を表示します。
 
-Windows では、Windows Forms フォームのデザインがコードの横に表示され、入力に合わせて Windows Forms 自身によって描画されます。Toolbox からコントロールをドラッグして配置・アンカー・ドックし、プロパティやイベントを編集すると、すべての変更が Windows Forms デザイナーと同様に `.Designer.cs` へ 1 回の Undo 単位で書き込まれます。WinUI の XAML は入力に合わせて補完・検証（コードに対する `{x:Bind}` を含む）され、パッケージ済み・未パッケージの両アプリが Hot Reload 付きで実行・デバッグできます。.NET MAUI のページはすべての OS でスマートフォン・タブレット・デスクトップとしてプレビューでき、Android デバイス／エミュレーター、iOS シミュレーター、Mac 上で実行中のアプリへ XAML Hot Reload が反映されます。詳細はウェブサイトの [デザイナーページ](https://passenger-ide.net/designers) をご覧ください。
+Windows では、Windows Forms フォームのデザインがコードの横に表示され、入力に合わせて Windows Forms 自身によって描画されます。Toolbox からコントロールをドラッグして配置・アンカー・ドックし、プロパティやイベントを編集すると、すべての変更が Windows Forms デザイナーと同様に `.Designer.cs` へ 1 回の Undo 単位で書き込まれます。WinUI の XAML は入力に合わせて補完・検証（コードに対する `{x:Bind}` を含む）され、パッケージ済み・未パッケージの両アプリが Hot Reload 付きで実行・デバッグできます。.NET MAUI のページはすべての OS でスマートフォン・タブレット・デスクトップとしてプレビューでき、含まれるビューを編集すると再描画され、Android デバイス／エミュレーター、iOS シミュレーター、Mac 上で実行中のアプリへ XAML Hot Reload が反映されます。詳細はウェブサイトの [デザイナーページ](https://passenger-ide.net/designers) をご覧ください。
 
 ### コンテナーと Aspire
 
@@ -145,30 +145,30 @@ C# または GDScript 単体の Godot 4 ゲームを、Settings | Languages and 
 
 ### エディターと C#
 
-イミュータブルな rope 上に構築された独自のテキストコントロールを採用し、マルチキャレット、折りたたみ、ソフトラップ、Extend Selection、ライブ／ポストフィックス／サラウンドテンプレート、インレイヒント、別ウィンドウへの分割とタブ移動に対応しています。1 回のキー入力のコストはファイルサイズではなく変更量に比例します。C# の機能は Roslyn により提供され、診断、補完、電球アイコンからのクイックフィックス、リファクタリング（Change Signature、Extract Interface、Move、Pull Members Up、Safe Delete など）、Go to Declaration / Implementation / Base Symbols、Find Usages、コール階層・型階層、逆コンパイルされたライブラリソースに対応し、Problems はビルドなしでソリューション全体の問題を一覧表示します。ファイルベースプログラム（`dotnet run app.cs`）は独立したプロジェクトとして開き、ソリューションフィルター（`.slnf`）は指定されたプロジェクトだけを読み込みます。
+イミュータブルな rope 上に構築された独自のテキストコントロールを採用し、マルチキャレット、折りたたみ、ソフトラップ、Extend Selection、ライブ／ポストフィックス／サラウンドテンプレート、インレイヒント、別ウィンドウへの分割とタブ移動に対応しています。1 回のキー入力のコストはファイルサイズではなく変更量に比例します。C# の機能は Roslyn により提供され、診断、補完、電球アイコンからのクイックフィックス、リファクタリング（Change Signature、Extract Interface、Move、Pull Members Up、Safe Delete など）、Go to Declaration / Implementation / Base Symbols、Find Usages、コール階層・型階層、逆コンパイルされたライブラリソースに対応し、Problems はビルドなしでソリューション全体の問題を一覧表示します。C#、XAML、CSS の色の前にあるスウォッチをクリックすると別の色を選べます。ファイルベースプログラム（`dotnet run app.cs`）は独立したプロジェクトとして開き、ソリューションフィルター（`.slnf`）は指定されたプロジェクトだけを読み込みます。Vim モードは設定ひとつで切り替えられます。
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="site/images/editor-light.webp">
   <img src="site/images/editor-dark.webp" alt="Passenger の C# エディター：ドットの後ろで開いた補完、インレイヒント、未コミット行の変更バー">
 </picture>
 
-Razor と Blazor ファイルでは C# と HTML の両方の支援が受けられ、`class` 属性はページが使用するすべてのスタイルシートから補完されます。プロジェクトファイルではプロパティ、項目、パッケージバージョンが各プロパティの評価済み値とともに補完され、Reformat Code が `.editorconfig` に従ってプロジェクトファイルや `NuGet.config` などの XML を整形します。JavaScript、TypeScript、HTML、CSS、JSON、Dockerfile、YAML は Node.js または Bun 上の言語サーバー経由で処理され、プロジェクトの ESLint、Prettier、Oxlint、Oxfmt、Biome による検査・修正・整形が行われます。ダーク／ライト双方を備えた 12 種類の独自テーマが用意され、各ファイルのアイコンもテーマの配色に合わせられます。
+Razor と Blazor ファイルでは C# と HTML の両方の支援が受けられ、`class` 属性はページが使用するすべてのスタイルシートから補完されます。プロジェクトファイルではプロパティ、項目、パッケージバージョンが各プロパティの評価済み値とともに補完され、Reformat Code が `.editorconfig` に従ってプロジェクトファイルや `NuGet.config` などの XML を整形します。JavaScript、TypeScript、HTML、CSS、JSON、Dockerfile、YAML は Node.js または Bun 上の言語サーバー経由で処理され、プロジェクトの ESLint、Prettier、Oxlint、Oxfmt、Biome による検査・修正・整形が行われます。Passenger には 13 種類の独自テーマがあり、3 種類を除いてダーク／ライト双方を備え、各ファイルのアイコンもテーマの配色に合わせられます。
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="site/images/themes-light.webp">
-  <img src="site/images/themes-dark.webp" alt="2 秒ごとに全 12 テーマへ切り替わる Passenger のウィンドウ。タイトルバーと Solution ビューに各テーマ名（Passenger、Harbour、Sorbet、Nocturne、Saffron、Bonbon、Ledger、Slate、Orbit、Nightjar、Moss、Phosphor）が表示されている様子">
+  <img src="site/images/themes-dark.webp" alt="2 秒ごとにテーマが切り替わる Passenger のウィンドウ。タイトルバーに各テーマ名（Passenger、Cubicle、Harbour、Sorbet、Nocturne、Saffron、Bonbon、Ledger、Slate、Orbit、Nightjar、Moss、Phosphor）が表示され、ライトページはダーク専用の Nocturne、Slate、Nightjar を通過する様子">
 </picture>
 
 ### 対応言語
 
-Passenger は英語のほか、ドイツ語、フランス語、スペイン語、イタリア語、ブラジルポルトガル語、トルコ語、簡体字中国語、日本語、ヒンディー語、パンジャブ語に対応しています。システム言語または Settings | General | Language の設定に従い、再起動なしで即座に切り替わります。数値、日付、並べ替え、検索も言語に合わせられ、よくある .NET のエラーもその言語で表示されます。各翻訳は機械翻訳でありその旨が明記されています。ネイティブスピーカーによる改善方法は [docs/translating](docs/translating/README.md) を参照してください。
+Passenger は英語のほか、ドイツ語、フランス語、スペイン語、イタリア語、ブラジルポルトガル語、トルコ語、簡体字中国語、日本語、ヒンディー語、パンジャブ語に対応しています。システム言語または Settings | General | Language の設定に従い、再起動なしで即座に切り替わります。数値、日付、並べ替え、検索も言語に合わせられ、よくある .NET のエラーもその言語で表示されます。翻訳は機械翻訳で、その言語を話す人が確認するまでその旨が明記されます（現在ドイツ語で確認が進んでいます）。改善方法は [docs/translating](docs/translating/README.md) を参照してください。
 
 ### その他の機能
 
 - **Git：** Commit ウィンドウ、ブランチグラフ付きログ、変更単語が強調表示される並列差分、blame、変更を元に戻せるチェンジバー、ファイル／フォルダー／選択範囲の履歴、stash、3 ウェイマージによる競合解決、SSH・GPG・X.509 署名付きコミット（ログに各署名を表示）。
 - **検索：** Search Everywhere、Go to File、Go to Symbol、Find Action、Find and Replace in Files、Find Usages / Show Usages、Recent Files / Recent Locations、ブックマーク、File Structure。修飾キー付きクリックや専用マウスボタンに任意のアクションを割り当て可能。
 - **ビルド・実行・公開：** MSBuild の評価どおりの Solution ビュー、Problems へのビルドエラー表示、起動プロファイルからの実行構成、スタックフレームが該当行にリンクするコンソール、フォルダー／コンテナーイメージ／Aspire AppHost 独自のパブリッシャーおよびデプロイステップへの Publish。
-- **単体テスト：** VSTest または Microsoft.Testing.Platform 経由の xUnit、NUnit、MSTest、TUnit、および Godot ゲームの GdUnit4、GUT、GoDotTest をビルド前にコードから検出し、どのテストもデバッグ可能で前回結果を再起動後も保持。Run with Coverage は到達行をマークし、継続的テストは保存時に影響を受けるテストを再実行。
+- **単体テスト：** VSTest または Microsoft.Testing.Platform 経由の xUnit、NUnit、MSTest、TUnit、および Godot ゲームの GdUnit4、GUT、GoDotTest をビルド前にコードから検出し（`.razor` ファイル内の bUnit も含む）、どのテストもデバッグ可能で前回結果を再起動後も保持。Run with Coverage は到達行をマークし、継続的テストは保存時に影響を受けるテストを再実行。
 - **NuGet：** `nuget.config` のフィード、パッケージのインストール・更新・削除、セントラルパッケージ管理、修正可能な最小バージョン付きの脆弱性警告。
 - **ローカル履歴、ターミナル、テーブル、プレビュー：** Passenger が記録したファイルの全バージョン、内蔵ターミナルエミュレーター、CSV・TSV・Excel・`.resx`・XLIFF のテーブル表示、画像・フォント・SVG・HTML のプレビュー。
 - **自動アップデート：** Windows、macOS、Linux 上で自動インストールされ、その後新機能を表示。
@@ -206,12 +206,16 @@ Passenger は英語のほか、ドイツ語、フランス語、スペイン語�
   <img src="site/images/agent-dark.webp" alt="Passenger のターミナル内のエージェントが MCP 経由で開発中の Avalonia アプリを操作している様子：デバッガーでアプリを起動し、Water ボタンを見つけてクリックし、植物の水分量を読み取っており、Live Visual Tree にはクリックされてフォーカスされたボタンが表示されている">
 </picture>
 
-Claude Code、Codex、GitHub Copilot、Antigravity などの AI コーディングエージェントを Passenger に接続すると、エージェントはファイルだけでなく IDE を通じて作業できます。宣言や参照箇所の検索、警告の読み取り、リネーム・修正・フォーマットを IDE と同じように行い、ビルド・実行・テスト、ブレークポイント設定、ステップ実行、変数の読み取り・変更、Hot Reload の適用、プロファイリングを実行します。Compose サービスや Aspire リソースの起動・デバッグ・停止とログ・トレース・メトリクスの取得、Web アプリのルートとライブリクエストの確認、EF Core マイグレーション実行、コミット、競合解決、パッケージ追加も行えます。対象が Avalonia アプリ、Godot ゲーム、または Windows 上の WPF アプリの場合は、ユーザーのフォーカスやポインターを奪うことなく人間のテスターと同じように画面を見て操作でき、Passenger アドオン経由で Godot エディター上のシーンを変更することもできます（各変更は Godot の Undo 1 ステップとして記録されます）。
+Claude Code、Codex、GitHub Copilot、Antigravity などの AI コーディングエージェントを Passenger に接続すると、エージェントはファイルだけでなく IDE を通じて作業できます。宣言や参照箇所の検索、警告の読み取り、リネーム・修正・フォーマットを IDE と同じように行い、ビルド・実行・テスト、ブレークポイント設定、ステップ実行、変数の読み取り・変更、Hot Reload の適用、プロファイリングを実行します。Compose サービスや Aspire リソースの起動・デバッグ・停止とログ・トレース・メトリクスの取得、Web アプリのルートとライブリクエストの確認、EF Core マイグレーション実行、コミット、競合解決、パッケージ追加も行えます。対象が Avalonia アプリ、Godot ゲーム、または Windows 上の WPF アプリの場合は、ユーザーのフォーカスやポインターを奪うことなく人間のテスターと同じように画面を見て操作でき、Passenger アドオン経由で Godot エディター上のシーンを変更することもできます（各変更は Godot の Undo 1 ステップとして記録されます）。接続時に Passenger がどのツールが何をするかを伝えるため、説明する必要はありません。
 
 接続方法は 2 通りあり、どちらも Passenger の実行ファイルに対するフラグで指定します。
 
-- **`--mcp-attach`** は、エージェントが作業中のフォルダーを開いているウィンドウに接続します（`--mcp-attach PID` で特定ウィンドウを選択）。ブレークポイントや停止位置はエディターに、実行結果は Run ウィンドウに表示されます。初回呼び出しで対象フォルダーを Passenger で開き（必要なら起動）、別フォルダーのウィンドウには接続しません。Settings | Agents | Enable MCP Server を有効にしていない限り、エージェント接続前に許可を確認し（Allow、Don't allow、Always for this folder）、変更を伴うツール呼び出しの前にも毎回確認します（Allow Once または切断まで有効な Allow for This Session）。複数の変更を行うエージェントは全ツールに対してまとめて 1 度だけ許可を求めることもでき、Allow for This Session なら切断まで再確認せず、Deny ならツールごとに確認します。2 分以内に応答がない質問は未応答としてエージェントに返されます。
+- **`--mcp-attach`** は、エージェントが作業中のフォルダー、またはその中のフォルダーを開いているウィンドウに接続します（`--mcp-attach PID` で特定ウィンドウを選択）。ブレークポイントや停止位置はエディターに、実行結果は Run ウィンドウに表示されます。ウィンドウを前面に出すことはありません。初回呼び出しで対象フォルダーを Passenger で開き（必要なら起動）、無関係なフォルダーのウィンドウには接続しません。
+
+  Settings | Agents | Enable MCP Server を有効にしていない限り、エージェント接続前に許可を確認します（Allow、Don't allow、Always for this folder）。変更を伴うツール呼び出しの前にも、ユーザーの言語で毎回確認します（その呼び出しのみの Allow Once、ウィンドウを閉じるか別フォルダーを開くまでの Allow until Close、このフォルダーでそのツールを常に許可する Allow Always。Allow Always は Settings | Agents で取り消せます）。複数の変更を行うエージェントは全ツールに対してまとめて 1 度だけ許可を求めることもでき、Allow Once なら切断まで有効になり、Deny ならツールごとに確認します。2 分以内に応答がない質問は未応答としてエージェントに返されます。
 - **`--mcp FOLDER`** はウィンドウなしの専用 Passenger をフォルダーまたはソリューション上で起動し、エージェントが単独で作業するためのモードです。確認プロンプトを出さないため、離席中に自律作業を任せるエージェントに適しています。
+
+同じ接続を共有する 1 つのエージェントのヘルパーは、それぞれ独自の Git worktree で作業できます。リポジトリの別 worktree にあるファイルやフォルダーを名指しする質問には、その worktree のコードについて答えます。応答するのは、しばらく誰も問い合わせなくなると終了するウィンドウなしの Passenger、またはそこにウィンドウを開いている場合はユーザー自身のウィンドウです。ユーザーの横で動作する場合は読み取り専用で、その worktree への変更には、確認を求めるためのユーザーのウィンドウが必要です。ビルドやテスト実行は常に開いているフォルダーに対して行われ、その旨が表示されます。
 
 Passenger はコンピューターにインストール済みの AI エージェントを検出し、プロジェクト向けまたは全体向けにワンクリック接続を一度提案します。Settings | Agents では各エージェントの Connect / Disconnect と変更内容を事前に確認できます。手動設定する場合は、同じページで実行パス入力済みの設定と Copy ボタンを確認でき、ウェブサイトの [エージェントページ](https://passenger-ide.net/agents#setup) でも Claude Code、Claude Desktop、Codex、GitHub Copilot、Antigravity、Grok Build、OpenCode、Pi、T3 Code 向けの設定を掲載しています。Passenger のパスは Mac では `/Applications/Passenger.app/Contents/MacOS/Passenger`、Windows では `%LOCALAPPDATA%\PassengerIDE\current\Passenger.exe`、Linux では `~/.local/bin/passenger-ide`（システム全体インストール時は `/usr/local/bin/passenger-ide`）です。リポジトリの `.mcp.json` に次のように記述すれば、Claude Code や GitHub Copilot を使う全員に共有できます。
 

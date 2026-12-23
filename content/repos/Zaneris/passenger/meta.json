@@ -3,7 +3,7 @@
   "owner": "Zaneris",
   "repo": "passenger",
   "default_branch": "main",
-  "stargazers_count": 2393,
+  "stargazers_count": 2485,
   "topics": [
     "avalonia",
     "csharp",
@@ -19,8 +19,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-    "committed_at": "2026-12-20T18:36:27Z"
+    "sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+    "committed_at": "2026-12-22T16:19:58Z"
   },
   "descriptions": {
     "de": "Eine kostenlose Open-Source-IDE für C# und .NET unter Windows, macOS und Linux: Step-back-Debugging, Hot Reload, ein CPU- und Speicher-Profiler, Datenbanktools, Live-XAML-Vorschauen, Godot-Spiele, Aspire und Container sowie Tools, die dein KI-Coding-Agent nutzen kann.",
@@ -35,36 +35,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     },
     "es": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     },
     "fr": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     },
     "ja": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     },
     "ko": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     },
     "pt": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     },
     "ru": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     },
     "zh": {
-      "source_sha": "c6e3bffcdadbd48e2c7e2b6fd2569a61d36f5302",
-      "translated_at": "2026-12-21T05:37:42Z"
+      "source_sha": "8be14433343da4fe4ac644c80d00ae07d8d88774",
+      "translated_at": "2026-12-23T00:02:41Z"
     }
   }
 }

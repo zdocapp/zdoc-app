@@ -95,7 +95,7 @@ Blazor Web App 的 WebAssembly 组件可在浏览器中调试，方式与其服�
 
 WPF 项目在所有系统上获得相同的 XAML 辅助，绑定路径会对照设计时数据上下文检查。在 Windows 上，XAML Preview 绘制 WPF 文件；被调试 WPF 应用的 Live Visual Tree 显示每个值的来源、由哪些样式和触发器设置，并支持 Break When Value Changes 及其失败绑定。在其他系统上，WPF 或 Windows Forms 项目可构建以获得代码辅助，但会提示仅能在 Windows 上运行。
 
-在 Windows 上，Windows Forms 窗体的设计视图显示在代码旁，由 Windows Forms 自身边输入边绘制：从 Toolbox 拖入控件、放置、锚定和停靠，编辑其属性和事件；每处更改都按 Windows Forms 自带设计器的写法写入 `.Designer.cs`，且可一步 Undo。WinUI 的 XAML 边输入边补全和检查，`{x:Bind}` 对照页面代码检查；其打包和未打包应用均可运行、调试并使用 Hot Reload。.NET MAUI 页面在所有系统上均可预览为手机、平板或桌面形态；XAML Hot Reload 可到达运行于 Android 设备或模拟器、iOS 模拟器或 Mac 上的应用。其余内容见官网的 [designers 页面](https://passenger-ide.net/designers)。
+在 Windows 上，Windows Forms 窗体的设计视图显示在代码旁，由 Windows Forms 自身边输入边绘制：从 Toolbox 拖入控件、放置、锚定和停靠，编辑其属性和事件；每处更改都按 Windows Forms 自带设计器的写法写入 `.Designer.cs`，且可一步 Undo。WinUI 的 XAML 边输入边补全和检查，`{x:Bind}` 对照页面代码检查；其打包和未打包应用均可运行、调试并使用 Hot Reload。.NET MAUI 页面在所有系统上均可预览为手机、平板或桌面形态，编辑其包含的视图时会重新绘制；XAML Hot Reload 可到达运行于 Android 设备或模拟器、iOS 模拟器或 Mac 上的应用。其余内容见官网的 [designers 页面](https://passenger-ide.net/designers)。
 
 ### 容器与 Aspire
 
@@ -145,30 +145,30 @@ Godot 4 游戏（C# 或纯 GDScript）可在 Godot Settings | Languages and Fram
 
 ### 编辑器与 C#
 
-基于不可变 rope 的自研文本控件：多光标、折叠、软换行、Extend Selection、实时模板、postfix 模板和 surround 模板、内嵌提示，以及独立窗口中的分屏和标签页；击键开销取决于所更改的内容，而非文件大小。C# 能力来自 Roslyn：诊断、补全、灯泡提示的快速修复、重构（Change Signature、Extract Interface、Move、Pull Members Up、Safe Delete 等）、Go to Declaration、Implementation 和 Base Symbols、Find Usages、调用层次和类型层次、反编译后的库源码；Problems 无需构建即可列出整个解决方案的问题。基于文件的程序（`dotnet run app.cs`）作为独立项目打开；解决方案筛选器（`.slnf`）仅加载其指定的项目。
+基于不可变 rope 的自研文本控件：多光标、折叠、软换行、Extend Selection、实时模板、postfix 模板和 surround 模板、内嵌提示，以及独立窗口中的分屏和标签页；击键开销取决于所更改的内容，而非文件大小。C# 能力来自 Roslyn：诊断、补全、灯泡提示的快速修复、重构（Change Signature、Extract Interface、Move、Pull Members Up、Safe Delete 等）、Go to Declaration、Implementation 和 Base Symbols、Find Usages、调用层次和类型层次、反编译后的库源码；Problems 无需构建即可列出整个解决方案的问题。点击 C#、XAML 或 CSS 中颜色前的色块即可另选颜色。基于文件的程序（`dotnet run app.cs`）作为独立项目打开；解决方案筛选器（`.slnf`）仅加载其指定的项目。Vim 模式只需在设置中开启。
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="site/images/editor-light.webp">
   <img src="site/images/editor-dark.webp" alt="Passenger 的 C# 编辑器：点号后打开补全，显示内嵌提示以及未提交行的更改条">
 </picture>
 
-Razor 和 Blazor 文件同时获得 C# 和 HTML 辅助；类名可从页面使用的每个样式表补全。项目文件可补全其属性、项和包版本，并显示每个属性的求值结果；Reformat Code 按你的 `.editorconfig` 排列项目文件，以及 `NuGet.config` 和其他 XML 文件。JavaScript、TypeScript、HTML、CSS、JSON、Dockerfile 和 YAML 通过 Node.js 或 Bun 上的对应语言服务器处理；项目自带的 ESLint、Prettier、Oxlint、Oxfmt 和 Biome 可按需检查、修复和格式化。自带十二套外观（每套含深色和浅色），每种外观下每个文件都有对应配色的图标。
+Razor 和 Blazor 文件同时获得 C# 和 HTML 辅助；类名可从页面使用的每个样式表补全。项目文件可补全其属性、项和包版本，并显示每个属性的求值结果；Reformat Code 按你的 `.editorconfig` 排列项目文件，以及 `NuGet.config` 和其他 XML 文件。JavaScript、TypeScript、HTML、CSS、JSON、Dockerfile 和 YAML 通过 Node.js 或 Bun 上的对应语言服务器处理；项目自带的 ESLint、Prettier、Oxlint、Oxfmt 和 Biome 可按需检查、修复和格式化。Passenger 自带十三套主题，除三套外均含深色和浅色，每种主题下每个文件都有对应配色的图标。
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="site/images/themes-light.webp">
-  <img src="site/images/themes-dark.webp" alt="Passenger 窗口每两秒切换一套外观，共十二套；标题栏和 Solution 视图中标注每套名称：Passenger、Harbour、Sorbet、Nocturne、Saffron、Bonbon、Ledger、Slate、Orbit、Nightjar、Moss 和 Phosphor">
+  <img src="site/images/themes-dark.webp" alt="Passenger 窗口每两秒切换一套主题，标题栏中标注每套名称：Passenger、Cubicle、Harbour、Sorbet、Nocturne、Saffron、Bonbon、Ledger、Slate、Orbit、Nightjar、Moss 和 Phosphor；浅色页面依次经过 Nocturne、Slate 和 Nightjar，这三套仅有深色">
 </picture>
 
 ### In your language
 
-Passenger 除英语外还支持德语、法语、西班牙语、意大利语、巴西葡萄牙语、土耳其语、简体中文、日语、印地语和旁遮普语，跟随系统语言，或采用 Settings | General | Language 指定的语言，切换即时生效、无需重启。数字、日期、排序和搜索也跟随该语言；.NET 的常见错误信息以该语言显示。所有译文均为机器翻译并已据此标注；[docs/translating](docs/translating/README.md) 说明了母语者如何改进译文。
+Passenger 除英语外还支持德语、法语、西班牙语、意大利语、巴西葡萄牙语、土耳其语、简体中文、日语、印地语和旁遮普语，跟随系统语言，或采用 Settings | General | Language 指定的语言，切换即时生效、无需重启。数字、日期、排序和搜索也跟随该语言；.NET 的常见错误信息以该语言显示。译文由机器翻译生成，在懂该语言的人审阅之前会一直如此标注，德语目前正在审阅；[docs/translating](docs/translating/README.md) 说明了如何改进译文。
 
 ### 其他功能
 
 - **Git：** Commit 窗口、带分支图的日志、并排 diff（标记出变更的单词）、blame、可回滚更改的更改条、文件/文件夹/选区的历史、stash、三方合并解决冲突，以及使用 SSH、GPG 或 X.509 签名的提交，每种签名都显示在日志中。
 - **搜索：** Search Everywhere、Go to File、Go to Symbol 和 Find Action、Find and Replace in Files、Find Usages 和 Show Usages、Recent Files 和 Recent Locations、书签以及 File Structure；按住修饰键点击，或使用鼠标专属按键，即可运行你绑定到它的任意操作。
 - **构建、运行与发布：** 按 MSBuild 求值结果呈现的 Solution 视图，构建及其错误显示在 Problems 中，基于启动配置文件的运行配置，堆栈帧可链接到对应行的控制台，以及发布到文件夹、容器镜像，或通过 Aspire AppHost 自带的发布器和部署步骤发布。
-- **单元测试：** xUnit、NUnit、MSTest 和 TUnit（经由 VSTest 或 Microsoft.Testing.Platform），以及 Godot 游戏的 GdUnit4、GUT 和 GoDotTest 测试；无需构建即可从代码发现，任意测试均可调试，每个测试的上次结果跨重启保留；Run with Coverage 标记一次运行覆盖到的行；持续测试会在保存时重跑修改所触及的测试。
+- **单元测试：** xUnit、NUnit、MSTest 和 TUnit（经由 VSTest 或 Microsoft.Testing.Platform），以及 Godot 游戏的 GdUnit4、GUT 和 GoDotTest 测试；无需构建即可从代码发现，`.razor` 文件中的 bUnit 测试同样如此，任意测试均可调试，每个测试的上次结果跨重启保留；Run with Coverage 标记一次运行覆盖到的行；持续测试会在保存时重跑修改所触及的测试。
 - **NuGet：** 你 `nuget.config` 中的源、已安装、更新和移除的包、中央包管理，以及带最低修复版本标记的易受攻击版本。
 - **本地历史、终端、表格与预览：** Passenger 见过的每个文件版本；自带的终端模拟器；CSV、TSV、Excel、`.resx` 和 XLIFF 文件以表格呈现；图片、字体、SVG 和 HTML 文件可预览。
 - **更新：** 在 Windows、macOS 和 Linux 上自动安装更新，随后展示新特性。
@@ -206,12 +206,16 @@ Passenger 除英语外还支持德语、法语、西班牙语、意大利语、�
   <img src="site/images/agent-dark.webp" alt="Passenger 终端中的智能体经由 MCP 驱动正在构建的 Avalonia 应用：它在调试器下启动应用，找到 Water 按钮并点击，然后读回植物的湿度；Live Visual Tree 显示它点击的按钮当前处于聚焦状态">
 </picture>
 
-将 Claude Code、Codex、GitHub Copilot 或 Antigravity 等 AI 编码智能体连接到 Passenger 后，它通过 IDE 工作，而不仅仅是操作你的文件。它查找声明和使用位置、读取警告，并像 IDE 一样重命名、修复和格式化代码。它构建、运行和测试，设置断点、单步、读取和修改变量，应用 Hot Reload，并对一次运行做性能分析。它启动、调试和停止 compose 服务或 Aspire 资源，读取其日志、跟踪和指标；读取 Web 应用的路由和实时请求；运行 EF Core 迁移；提交、解决冲突和添加包。当程序是 Avalonia 应用、Godot 游戏，或 Windows 上的 WPF 应用时，它会像人工测试者一样查看并驱动应用，且不占用你的焦点或指针；通过 Passenger 的插件，它还会在你的 Godot 编辑器中更改场景，每次更改都是 Godot Undo 的一步。
+将 Claude Code、Codex、GitHub Copilot 或 Antigravity 等 AI 编码智能体连接到 Passenger 后，它通过 IDE 工作，而不仅仅是操作你的文件。它查找声明和使用位置、读取警告，并像 IDE 一样重命名、修复和格式化代码。它构建、运行和测试，设置断点、单步、读取和修改变量，应用 Hot Reload，并对一次运行做性能分析。它启动、调试和停止 compose 服务或 Aspire 资源，读取其日志、跟踪和指标；读取 Web 应用的路由和实时请求；运行 EF Core 迁移；提交、解决冲突和添加包。当程序是 Avalonia 应用、Godot 游戏，或 Windows 上的 WPF 应用时，它会像人工测试者一样查看并驱动应用，且不占用你的焦点或指针；通过 Passenger 的插件，它还会在你的 Godot 编辑器中更改场景，每次更改都是 Godot Undo 的一步。连接时，Passenger 会告知它哪个工具做什么，因此你无需解释。
 
 接入方式有两种，都是 Passenger 自身可执行文件上的标志：
 
-- **`--mcp-attach`** 加入你在智能体工作文件夹上打开的窗口（`--mcp-attach PID` 指定 Passenger 的某个窗口），这样它的断点和停止显示在你的编辑器中，它的运行显示在你的 Run 窗口；它的首次调用会在 Passenger 中打开该文件夹，必要时启动 Passenger；它永远不会加入另一个文件夹上的窗口。窗口在允许智能体进入前会先询问你（Allow、Don't allow，或对该文件夹选择 Always），除非你已开启 Settings | Agents | Enable MCP Server；对于每个会更改内容的工具调用，会再次询问：Allow Once 仅允许本次调用，Allow for This Session 允许该工具在智能体断开前的所有调用。即将进行多项更改的智能体可以一次性为所有工具请求授权，Allow for This Session 允许其在断开前无需再询问即使用这些工具；Deny 则让每个工具都继续询问。两分钟内未回答的问题，会作为无人回答返回给智能体。
+- **`--mcp-attach`** 加入你在智能体工作文件夹上打开的窗口，或该文件夹内某个文件夹上的窗口（`--mcp-attach PID` 指定 Passenger 的某个窗口），这样它的断点和停止显示在你的编辑器中，它的运行显示在你的 Run 窗口；它永远不会把窗口带到前台。它的首次调用会在 Passenger 中打开该文件夹，必要时启动 Passenger；它永远不会加入无关文件夹上的窗口。
+
+  窗口在允许智能体进入前会先询问你（Allow、Don't allow，或对该文件夹选择 Always），除非你已开启 Settings | Agents | Enable MCP Server。对于每个会更改内容的工具调用，会以你的语言再次询问：Allow Once 仅允许本次调用，Allow until Close 允许该工具直到你关闭窗口或在其中打开另一个文件夹，Allow Always 允许该工具在此文件夹中一直使用，可在 Settings | Agents 中撤销。即将进行多项更改的智能体可以一次性为所有工具请求授权：此时 Allow Once 持续到它断开，Deny 则让每个工具都继续询问。两分钟内未回答的问题，会作为无人回答返回给智能体。
 - **`--mcp FOLDER`** 为智能体启动一个无窗口的独立 Passenger，作用于某个文件夹或解决方案，供其独自完成工作。它不会询问，适合你离开时放手让智能体工作。
+
+共享同一连接的一个智能体的多个辅助者可以各自在独立的 Git worktree 中工作：若问题涉及该仓库另一个 worktree 中的文件或文件夹，则由一个无窗口的 Passenger 针对该 worktree 的代码作答，它会在无人询问一段时间后结束；若你在那里有自己的窗口，则由你的窗口作答。在你身边时，它只读：在那里做更改需要你在该 worktree 上打开窗口以便询问你。构建或测试运行始终针对当前打开的文件夹，并会说明这一点。
 
 Passenger 会发现你电脑上安装的 AI 智能体，并提供一次性一键连接选项，可仅用于本项目或全局；Settings | Agents 列出每个智能体及其 Connect 和 Disconnect，并先准确展示它会更改什么。手动配置时，同一页面给出每个智能体的配置方式并填好本副本的路径，每项配有 Copy 按钮；官网的 [agents 页面](https://passenger-ide.net/agents#setup)提供相同配置：Claude Code、Claude Desktop、Codex、GitHub Copilot、Antigravity、Grok Build、OpenCode、Pi 和 T3 Code。Mac 上 Passenger 路径为 `/Applications/Passenger.app/Contents/MacOS/Passenger`，Windows 上为 `%LOCALAPPDATA%\PassengerIDE\current\Passenger.exe`，Linux 上为 `~/.local/bin/passenger-ide`（为所有用户安装时为 `/usr/local/bin/passenger-ide`）。仓库的 `.mcp.json` 会把它提供给所有使用 Claude Code 或 GitHub Copilot 在该处工作的人：
 
