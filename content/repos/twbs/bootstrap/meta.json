@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "owner": "twbs",
+  "repo": "bootstrap",
+  "default_branch": "main",
+  "stargazers_count": 175400,
+  "topics": [
+    "bootstrap",
+    "css",
+    "css-framework",
+    "html",
+    "javascript",
+    "sass",
+    "scss"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "c769c342eea56159325d22ec068e49ab71fc08c5",
+    "committed_at": "2026-11-23T21:57:19Z"
+  },
+  "descriptions": {
+    "de": "Das beliebteste HTML-, CSS- und JavaScript-Framework für die Entwicklung responsiver, mobile-first Webprojekte.",
+    "en": "The most popular HTML, CSS, and JavaScript framework for developing responsive, mobile first projects on the web.",
+    "es": "El framework HTML, CSS y JavaScript más popular para desarrollar proyectos web responsivos y mobile-first.",
+    "fr": "Le framework HTML, CSS et JavaScript le plus populaire pour développer des projets web responsives et mobile-first.",
+    "ja": "レスポンシブでモバイルファーストなウェブプロジェクト開発のための、最も人気のある HTML、CSS、JavaScript フレームワーク。",
+    "ko": "반응형 모바일 우선 웹 프로젝트 개발을 위한 가장 인기 있는 HTML, CSS, JavaScript 프레임워크.",
+    "pt": "O framework HTML, CSS e JavaScript mais popular para desenvolver projetos web responsivos e mobile-first.",
+    "ru": "Самый популярный фреймворк HTML, CSS и JavaScript для разработки адаптивных веб-проектов по принципу mobile-first.",
+    "zh": "用于开发响应式、移动优先 Web 项目的最流行的 HTML、CSS 和 JavaScript 框架。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "c769c342eea56159325d22ec068e49ab71fc08c5",
+      "translated_at": "2026-12-23T01:26:43Z"
+    }
+  }
+}
