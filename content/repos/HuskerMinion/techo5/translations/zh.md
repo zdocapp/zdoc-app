@@ -10,8 +10,14 @@
   <img src="https://img.shields.io/badge/Android-none-3a2c22" alt="No Android">
   <img src="https://img.shields.io/badge/Alexa-none-3a2c22" alt="No Alexa">
   <img src="https://img.shields.io/badge/Home%20Assistant-ESPHome%20API-41BDF5?logo=homeassistant&logoColor=white" alt="Home Assistant">
+  <a href="https://awesome.alexgaoth.com/#q=techo5"><img src="https://img.shields.io/badge/listed%20in-awesome--reverse--engineered-ffb000?labelColor=0e0f0d" alt="Listed in Awesome Reverse-Engineered"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
   <a href="https://buymeacoffee.com/huskerminion"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+</p>
+
+<p align="center">
+  <a href="https://trendshift.io/repositories/241911"><img src="https://trendshift.io/api/badge/repositories/241911" alt="TECHO5 on GitHub Trending: Repository of the Day" width="250" height="55"></a>
+  <a href="https://trendshift.io/repositories/241911"><img src="https://trendshift.io/api/badge/trendshift/repositories/241911/daily?language=Go" alt="TECHO5 on Trendshift: Go Repository of the Day" width="250" height="55"></a>
 </p>
 
 <p align="center">
@@ -70,10 +76,12 @@
 | <img src="docs/images/badges/donut.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 3 代**（2018，`donut`） | D9N29T | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-3rd-gen) | 两台设备正常运行 |
 | <img src="docs/images/badges/cupcake.png" alt="" width="36" align="absmiddle"> **Echo Input**（2018，`cupcake`） | C1125P | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-input) | 一台设备正常运行 |
 | <img src="docs/images/badges/brownie.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 4 代**（2020，`brownie`） | B7W64E | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-4th-gen) | 一台设备正常运行 |
+| <img src="docs/images/badges/brownie.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 4 代带时钟**（2020，`ganache`） | B7W644 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-4th-gen-with-clock) | 三台设备正常运行 |
 | **Echo，第 4 代**（2020，`laser`） | L4S3RE | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-4th-gen) | 一台设备正常运行 |
 | <img src="docs/images/badges/cannoli.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 5 代**（2022，`cannoli`） | C2N6L4 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-5th-gen) | 多台设备日常主力使用 |
 | <img src="docs/images/badges/churro.png" alt="" width="36" align="absmiddle"> **Echo Pop，第 1 代**（2023，`churro`） | C2H4R9 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-pop) | 一台设备正常运行 |
 | **Lenovo ThinkSmart View** | CD-18781Y | [install-thinksmart.md](docs/install-thinksmart.md) | 两台设备正常运行（由 [@tfitts](https://github.com/tfitts) 移植） |
+| **Lenovo Smart Clock，第 1 代**（`sparrow`） | CD-24501F | [install-sparrow.md](docs/install-sparrow.md) | 两台设备正常运行；安装程序会在你的电脑上构建镜像（由 [@jegoforth](https://github.com/jegoforth) 移植） |
 | **Skylight Calendar 15**，无需解锁 | 150-CAL | [install-skylight.md](docs/install-skylight.md) | 一台设备正常运行；支持屏幕与扬声器，无麦克风 |
 | **Meta Portal**，无需解锁 | Portal（第 2 代） | [TECHO5 Panel](https://github.com/HuskerMinion/techo5-panel) | 已在一台设备上测试 |
 | **Android 平板**，无需解锁 | Android 7.1 及以上，ARM | [TECHO5 Panel](https://github.com/HuskerMinion/techo5-panel) | 已在 Fire HD 8、Galaxy Tab S6 Lite 与墙面控制面板上测试 |
@@ -94,13 +102,13 @@
 
 ## 更新日志
 
-**v1.6.85**（同步发布 spot-v1.4.85 与 dot-v1.0.112）：
+**v1.6.86**（同步发布 spot-v1.4.86 与 dot-v1.0.113）：
 
-- Echo Show 5 第 2 代现可切换至 TECHO5 自行维护的 Linux 6.18 内核，支持 GPU 屏幕渲染与硬件视频解码。一条命令即可升级，一条命令即可回退至 4.9。（[指南](docs/install.md#the-2nd-gen-show-5-on-linux-618)）
-- 插件（Add-ons）现可读取设备当前显示的天气信息。
-- 时钟同步优先查询路由器提供的时间服务器。
-- Echo Dot 第 4 代与第 5 代更新时仅下载发生变更的文件。
-- Echo Spot 的摄像头帧率从约 16 fps 提升至约 29 fps。
+- 新增两款设备：Echo 第 4 代（[指南](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-laser.md)）与 Echo Dot 第 4 代带时钟（[指南](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-ganache.md)）。
+- Lenovo Smart Clock 第 1 代现已提供安装程序，已在两台时钟上运行验证。（[指南](docs/install-sparrow.md)）
+- 你授权的插件（Add-ons）可以播放你上传的声音。
+- 正在播放界面的星标可显示并更改你的 Music Assistant 收藏。
+- 使用你自己的文本转语音服务器时，回复会更快开始播放。
 
 历史更新记录见 [docs/whats-new.md](docs/whats-new.md)，每个[发行版页面](https://github.com/HuskerMinion/techo5/releases) 均包含完整变更列表。
 
@@ -142,6 +150,7 @@
 | Echo Dot 第 3 代与第 4 代、Echo Input | 4 |
 | Echo Dot 第 5 代 | 3 |
 | Lenovo ThinkSmart View | 2 |
+| Lenovo Smart Clock，第 1 代 | 2 |
 
 唤醒词检测在设备本地运行；唤醒之后，你说的话会发送到你的 Home Assistant 语音流水线，因此识别误差通常取决于你的语音转文本（STT）引擎，而非麦克风本身。回声消除功能可让设备在播放自身音乐时依然听清你的指令。
 
@@ -165,7 +174,7 @@
 
 ## 基于 EchoLocal 构建
 
-TECHO5 起源于 Yuri Gelfand 开源的 **[EchoLocal](https://github.com/ygelfand/echolocal)**（MIT 协议），该项目通过单个 Go 程序将 Echo Dot 2 改造为 ESPHome Home Assistant 语音卫星节点。TECHO5 的 `echod` 正是在此基础上移植到 Echo Show 并不断演进而来，其中仍有大量核心代码沿用自 EchoLocal，包括唤醒词引擎、音频客户端与服务框架。完整署名请见 [NOTICE](NOTICE)。
+TECHO5 起源于 Yuri Gelfand 开源的 **[EchoLocal](https://github.com/ygelfand/echolocal)**（MIT 协议），该项目首次通过单个 Go 程序将 Echo Dot 2 改造为 ESPHome Home Assistant 语音卫星节点。TECHO5 的 `echod` 正是由该程序移植到 Echo Show 而来，并在此后有了长足发展。其中仍保留着 EchoLocal 的大部分原始代码，包括唤醒词引擎、音频客户端与服务框架。完整署名请见 [NOTICE](NOTICE)。
 
 ## 姊妹项目
 

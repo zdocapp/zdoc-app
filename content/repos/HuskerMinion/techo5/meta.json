@@ -3,7 +3,7 @@
   "owner": "HuskerMinion",
   "repo": "techo5",
   "default_branch": "main",
-  "stargazers_count": 1730,
+  "stargazers_count": 1901,
   "topics": [
     "alexa-alternative",
     "alpine-linux",
@@ -11,9 +11,12 @@
     "cronos",
     "echo-show",
     "echo-show-5",
+    "echo-show-8",
+    "echo-spot",
     "esphome",
     "firmware",
     "home-assistant",
+    "lenovo-smart-clock",
     "linux",
     "local-first",
     "microwakeword",
@@ -28,24 +31,24 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "5f6e7148e1417a9d1f814f6883a6f7f34701f437",
-    "committed_at": "2026-12-21T19:13:13Z"
+    "sha": "448873fd9aa12b158875b1139c2cc1a713be518e",
+    "committed_at": "2026-12-22T20:04:42Z"
   },
   "descriptions": {
-    "de": "Offene Firmware für den Echo Show 5 (1. und 2. Generation): Alpine Linux statt Android, ohne Alexa. Ein lokaler Home-Assistant-Sprachsatellit mit eigenem Touchscreen, lokalem Wake-Word, SSH und A/B-Over-the-Air-Updates.",
-    "en": "Open firmware for the Echo Show 5, 1st and 2nd gen: Alpine Linux instead of Android, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word, SSH and A/B over-the-air updates.",
-    "es": "Firmware abierto para Echo Show 5 de 1.ª y 2.ª generación: Alpine Linux en lugar de Android, sin Alexa. Un satélite de voz local para Home Assistant con pantalla táctil propia, palabra de activación en el dispositivo, SSH y actualizaciones OTA A/B.",
-    "fr": "Firmware ouvert pour l'Echo Show 5 (1re et 2e génération) : Alpine Linux à la place d'Android, sans Alexa. Un satellite vocal local pour Home Assistant doté de son propre écran tactile, d'un mot d'activation sur l'appareil, de SSH et de mises à jour OTA A/B.",
-    "ja": "Echo Show 5（第 1・第 2 世代）向けのオープンファームウェア。Android の代わりに Alpine Linux を採用し、Alexa を排除。タッチスクリーン、オンデバイスでのウェイクワード検出、SSH、A/B OTA アップデートを備えたローカル Home Assistant 音声サテライトです。",
-    "ko": "Echo Show 5 1세대 및 2세대용 오픈 펌웨어로, Android 대신 Alpine Linux를 사용하며 Alexa를 제거했습니다. 자체 터치스크린, 온디바이스 웨이크 워드, SSH 및 A/B OTA 업데이트를 지원하는 로컬 Home Assistant 음성 새틀라이트입니다.",
-    "pt": "Firmware aberto para Echo Show 5 de 1ª e 2ª geração: Alpine Linux em vez de Android, sem Alexa. Um satélite de voz local para Home Assistant com tela sensível ao toque própria, palavra de ativação no dispositivo, SSH e atualizações OTA A/B.",
-    "ru": "Открытая прошивка для Echo Show 5 1-го и 2-го поколений: Alpine Linux вместо Android, без Alexa. Локальный голосовой сателлит Home Assistant с собственным сенсорным экраном, локальным словом активации, SSH и A/B OTA-обновлениями.",
-    "zh": "面向第 1 代与第 2 代 Echo Show 5 的开源固件：以 Alpine Linux 替代 Android，彻底移除 Alexa。可作为带触控屏、端侧唤醒词、SSH 与 A/B OTA 升级的本地 Home Assistant 语音卫星节点。"
+    "de": "Offene Firmware für Amazon Echo Shows, den Echo Spot und andere Smart Displays: Alpine Linux statt Fire OS, kein Alexa. Ein lokaler Home-Assistant-Voice-Satellit mit eigenem Touchscreen, On-Device-Wake-Word und signierten A/B-Updates.",
+    "en": "Open firmware for Amazon Echo Shows, the Echo Spot and other smart displays: Alpine Linux instead of Fire OS, no Alexa. A local Home Assistant voice satellite with its own touch screen, on-device wake word and signed A/B updates.",
+    "es": "Firmware abierto para Amazon Echo Shows, el Echo Spot y otras pantallas inteligentes: Alpine Linux en lugar de Fire OS, sin Alexa. Un satélite de voz local de Home Assistant con su propia pantalla táctil, palabra de activación en el dispositivo y actualizaciones A/B firmadas.",
+    "fr": "Firmware open source pour les Amazon Echo Shows, l'Echo Spot et d'autres écrans intelligents : Alpine Linux au lieu de Fire OS, sans Alexa. Un satellite vocal local Home Assistant avec son propre écran tactile, un mot de réveil embarqué et des mises à jour A/B signées.",
+    "ja": "Amazon Echo Show、Echo Spot、その他のスマートディスプレイ向けのオープンファームウェア：Fire OSの代わりにAlpine Linux、Alexaなし。独自のタッチスクリーン、オンデバイスのウェイクワード、署名付きA/Bアップデートを備えたローカルHome Assistant音声サテライト。",
+    "ko": "Amazon Echo Show, Echo Spot 및 기타 스마트 디스플레이용 오픈 펌웨어: Fire OS 대신 Alpine Linux, Alexa 없음. 자체 터치스크린, 온디바이스 웨이크 워드, 서명된 A/B 업데이트를 갖춘 로컬 Home Assistant 음성 위성.",
+    "pt": "Firmware aberto para Amazon Echo Shows, o Echo Spot e outros smart displays: Alpine Linux em vez do Fire OS, sem Alexa. Um satélite de voz local do Home Assistant com sua própria tela sensível ao toque, palavra de ativação no dispositivo e atualizações A/B assinadas.",
+    "ru": "Открытая прошивка для Amazon Echo Shows, Echo Spot и других умных дисплеев: Alpine Linux вместо Fire OS, без Alexa. Локальный голосовой спутник Home Assistant с собственным сенсорным экраном, активационным словом на устройстве и подписанными A/B-обновлениями.",
+    "zh": "适用于 Amazon Echo Show、Echo Spot 及其他智能显示屏的开源固件：用 Alpine Linux 替代 Fire OS，不含 Alexa。一个本地 Home Assistant 语音卫星设备，配备独立触摸屏、设备端唤醒词和签名 A/B 更新。"
   },
   "translations": {
     "zh": {
-      "source_sha": "5f6e7148e1417a9d1f814f6883a6f7f34701f437",
-      "translated_at": "2026-12-22T01:14:14Z"
+      "source_sha": "448873fd9aa12b158875b1139c2cc1a713be518e",
+      "translated_at": "2026-12-23T00:02:51Z"
     }
   }
 }
