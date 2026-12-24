@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "owner": "golang",
+  "repo": "go",
+  "default_branch": "master",
+  "stargazers_count": 138413,
+  "topics": [
+    "go",
+    "golang",
+    "language",
+    "programming-language"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "71c9d1dc2993880f38d227085d1b48c4070d1e85",
+    "committed_at": "2024-07-22T17:45:27Z"
+  },
+  "descriptions": {
+    "de": "Die Programmiersprache Go",
+    "en": "The Go programming language",
+    "es": "El lenguaje de programación Go",
+    "fr": "Le langage de programmation Go",
+    "ja": "Go プログラミング言語",
+    "ko": "Go 프로그래밍 언어",
+    "pt": "A linguagem de programação Go",
+    "ru": "Язык программирования Go",
+    "zh": "Go 编程语言"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "71c9d1dc2993880f38d227085d1b48c4070d1e85",
+      "translated_at": "2026-12-24T02:26:34Z"
+    }
+  }
+}
