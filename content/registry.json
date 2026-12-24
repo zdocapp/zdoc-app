@@ -217,6 +217,7 @@
     { "owner": "n8n-io", "repo": "n8n", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" },
     { "owner": "keycloak", "repo": "keycloak", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" },
     { "owner": "electron", "repo": "electron", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" },
-    { "owner": "dmlc", "repo": "xgboost", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" }
+    { "owner": "dmlc", "repo": "xgboost", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" },
+    { "owner": "vllm-project", "repo": "vllm", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" }
   ]
 }

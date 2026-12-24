@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "vllm-project",
+  "repo": "vllm",
+  "default_branch": "main",
+  "stargazers_count": 99456,
+  "topics": [
+    "amd",
+    "blackwell",
+    "cuda",
+    "deepseek",
+    "deepseek-v3",
+    "gpt",
+    "gpt-oss",
+    "inference",
+    "kimi",
+    "llama",
+    "llm",
+    "llm-serving",
+    "model-serving",
+    "moe",
+    "openai",
+    "pytorch",
+    "qwen",
+    "qwen3",
+    "tpu",
+    "transformer"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4",
+    "committed_at": "2026-11-06T11:52:24Z"
+  },
+  "descriptions": {
+    "de": "Eine hochdurchsatzfähige und speichereffiziente Inferenz- und Serving-Engine für LLMs",
+    "en": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+    "es": "Un motor de inferencia y servicio de alto rendimiento y eficiente en memoria para LLMs",
+    "fr": "Un moteur d'inférence et de service à haut débit et économe en mémoire pour les LLMs",
+    "ja": "LLM 向けの高スループットかつメモリ効率の高い推論・サービングエンジン",
+    "ko": "LLM을 위한 고처리량 및 메모리 효율적인 추론 및 서빙 엔진",
+    "pt": "Um mecanismo de inferência e serving de alto throughput e eficiente em memória para LLMs",
+    "ru": "Высокопроизводительный и экономный по памяти движок инференса и обслуживания для LLM",
+    "zh": "面向 LLM 的高吞吐量、内存高效的推理与服务引擎"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "d01261427d0535d9e8f2494f1fc6704e6488bbf4",
+      "translated_at": "2026-12-24T05:52:54Z"
+    }
+  }
+}
