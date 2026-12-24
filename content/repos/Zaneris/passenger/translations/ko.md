@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://passenger-ide.net">웹사이트</a> •
   <a href="https://passenger-ide.net/#download">다운로드</a> •
-  <a href="docs/release-notes/0.5.8.md">0.5.8 새 기능</a> •
+  <a href="docs/release-notes/0.5.9.md">0.5.9 새 기능</a> •
   <a href="#what-it-does">주요 기능</a> •
   <a href="#installing">설치</a> •
   <a href="#your-coding-agent-using-the-ide-as-you-do">코딩 에이전트</a> •

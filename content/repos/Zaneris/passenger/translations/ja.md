@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://passenger-ide.net">ウェブサイト</a> •
   <a href="https://passenger-ide.net/#download">ダウンロード</a> •
-  <a href="docs/release-notes/0.5.8.md">0.5.8 の新機能</a> •
+  <a href="docs/release-notes/0.5.9.md">0.5.9 の新機能</a> •
   <a href="#what-it-does">主な機能</a> •
   <a href="#installing">インストール</a> •
   <a href="#your-coding-agent-using-the-ide-as-you-do">コーディングエージェント連携</a> •

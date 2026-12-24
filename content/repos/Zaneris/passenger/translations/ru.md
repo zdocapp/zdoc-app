@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://passenger-ide.net">Сайт</a> •
   <a href="https://passenger-ide.net/#download">Скачать</a> •
-  <a href="docs/release-notes/0.5.8.md">Что нового в 0.5.8</a> •
+  <a href="docs/release-notes/0.5.9.md">Что нового в 0.5.9</a> •
   <a href="#what-it-does">Возможности</a> •
   <a href="#installing">Установка</a> •
   <a href="#your-coding-agent-using-the-ide-as-you-do">Ваш ИИ-агент</a> •

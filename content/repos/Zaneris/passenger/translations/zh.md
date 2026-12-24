@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://passenger-ide.net">官网</a> •
   <a href="https://passenger-ide.net/#download">下载</a> •
-  <a href="docs/release-notes/0.5.8.md">0.5.8 新特性</a> •
+  <a href="docs/release-notes/0.5.9.md">0.5.9 新特性</a> •
   <a href="#what-it-does">功能一览</a> •
   <a href="#installing">安装</a> •
   <a href="#your-coding-agent-using-the-ide-as-you-do">你的编码智能体</a> •
