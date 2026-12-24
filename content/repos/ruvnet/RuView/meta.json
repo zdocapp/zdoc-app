@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "owner": "ruvnet",
+  "repo": "RuView",
+  "default_branch": "main",
+  "stargazers_count": 110199,
+  "topics": [
+    "claude",
+    "claude-code",
+    "esp32",
+    "firmware",
+    "home-assistant",
+    "home-automation",
+    "iot",
+    "mcp",
+    "monitoring",
+    "networking",
+    "pose-estimation",
+    "react",
+    "rf",
+    "self-learning",
+    "spatial-intelligence",
+    "typescript",
+    "webassembly",
+    "wifi",
+    "wifi-security"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "98c12d7458694f70bfc68634638ca88429026f7f",
+    "committed_at": "2026-10-26T15:08:10Z"
+  },
+  "descriptions": {
+    "de": "π RuView verwandelt handelsübliche WiFi-Signale in Echtzeit-Raumintelligenz, Vitalzeichenüberwachung und Anwesenheitserkennung – ganz ohne ein einziges Videopixel.",
+    "en": "π RuView turns commodity WiFi signals into real-time spatial intelligence, vital sign monitoring, and presence detection — all without a single pixel of video.",
+    "es": "π RuView convierte señales WiFi estándar en inteligencia espacial en tiempo real, monitoreo de signos vitales y detección de presencia, todo sin un solo píxel de video.",
+    "fr": "π RuView transforme les signaux WiFi standards en intelligence spatiale en temps réel, surveillance des signes vitaux et détection de présence — sans un seul pixel de vidéo.",
+    "ja": "π RuView は、一般的な WiFi 信号をリアルタイムの空間インテリジェンス、バイタルサイン監視、在室検知に変換します。映像の 1 ピクセルも使用しません。",
+    "ko": "π RuView는 일반 WiFi 신호를 실시간 공간 인텔리전스, 생체 신호 모니터링 및 재실 감지로 변환합니다. 영상 픽셀은 단 하나도 사용하지 않습니다.",
+    "pt": "π RuView transforma sinais WiFi comuns em inteligência espacial em tempo real, monitoramento de sinais vitais e detecção de presença — tudo sem um único pixel de vídeo.",
+    "ru": "π RuView превращает обычные WiFi-сигналы в пространственный интеллект в реальном времени, мониторинг жизненных показателей и обнаружение присутствия — без единого пикселя видео.",
+    "zh": "π RuView 将普通 WiFi 信号转化为实时空间智能、生命体征监测和存在检测——全程无需任何视频像素。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "98c12d7458694f70bfc68634638ca88429026f7f",
+      "translated_at": "2026-12-24T06:28:18Z"
+    }
+  }
+}
