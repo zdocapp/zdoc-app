@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "owner": "apache",
+  "repo": "kafka",
+  "default_branch": "trunk",
+  "stargazers_count": 34493,
+  "topics": [
+    "java",
+    "kafka",
+    "scala",
+    "streaming"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "6f2466768d5cb3d61b57fda44dabbaab8f1c8154",
+    "committed_at": "2026-08-03T09:51:31Z"
+  },
+  "descriptions": {
+    "de": "Apache Kafka – eine verteilte Event-Streaming-Plattform",
+    "en": "Apache Kafka - A distributed event streaming platform",
+    "es": "Apache Kafka: una plataforma distribuida de streaming de eventos",
+    "fr": "Apache Kafka - Une plateforme distribuée de streaming d'événements",
+    "ja": "Apache Kafka - 分散型イベントストリーミングプラットフォーム",
+    "ko": "Apache Kafka - 분산 이벤트 스트리밍 플랫폼",
+    "pt": "Apache Kafka - Uma plataforma distribuída de streaming de eventos",
+    "ru": "Apache Kafka — распределённая платформа потоковой обработки событий",
+    "zh": "Apache Kafka - 分布式事件流平台"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "6f2466768d5cb3d61b57fda44dabbaab8f1c8154",
+      "translated_at": "2026-12-24T06:03:14Z"
+    }
+  }
+}
