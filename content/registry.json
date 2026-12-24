@@ -208,6 +208,7 @@
     { "owner": "kalil0321", "repo": "reverse-api-engineer", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-23" },
     { "owner": "google", "repo": "skills", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-23" },
     { "owner": "golang", "repo": "go", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" },
-    { "owner": "lxfts00", "repo": "inferecon", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
+    { "owner": "lxfts00", "repo": "inferecon", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "sveltejs", "repo": "svelte", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24" }
   ]
 }
