@@ -45,18 +45,32 @@ anarlog 是 Granola 的开源替代方案。它无需派机器人加入通话即
 brew install --cask anarlog
 ```
 
+在 Windows 10 或 11（x64，Beta）上，请在 PowerShell 中运行：
+
+```powershell
+winget install --id Microsoft.VCRedist.2015+.x64 --exact --source winget
+winget install --id XPDLN196NKSW10 --source msstore
+```
+
+第一条命令会安装 anarlog 所需的 Microsoft Visual C++ 运行时。第二条命令会从 Microsoft Store 安装 anarlog。
+
+在 Linux（Beta）上，请复制 [Debian 与 Ubuntu](#apt-repository-debian-and-ubuntu)、[Arch Linux](#arch-linux) 或[其他发行版](#other-linux-distributions)对应的命令。
+
 Windows 与 Linux 构建版（Beta）以及 macOS DMG 安装包可在 [anarlog.so/download](https://anarlog.so/download) 获取。完整安装方式请参阅[安装](#install)。
 
 <a id="get-started"></a>
 
 ## 安装
 
-| 平台                                         | 安装方式                                                                                                                             | 状态 |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | ------ |
-| macOS 15 或更高版本（Apple Silicon 或 Intel） | `brew install --cask anarlog`，或从 [anarlog.so/download](https://anarlog.so/download) 下载 DMG                                       |        |
-| Linux：Debian、Ubuntu                        | 已签名的 APT 软件源，见[下方命令](#apt-repository-debian-and-ubuntu)                                                                 | Beta   |
-| Linux：AppImage、`.deb`、Arch Linux PKGBUILD | [anarlog.so/download](https://anarlog.so/download) 与[桌面端安装指南](https://docs.anarlog.so/desktop-installation)                   | Beta   |
-| Windows x64                                  | 从 [anarlog.so/download](https://anarlog.so/download) 获取安装程序或通过 Microsoft Store 安装                                         | Beta   |
+| 平台                                                | 安装方式                                                                                                                                    | 状态 |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| macOS 15 或更高版本（Apple Silicon 或 Intel）          | `brew install --cask anarlog`，或从 [anarlog.so/download](https://anarlog.so/download) 下载 DMG                                                 |        |
+| Windows 10 或 11（x64）                              | 上方 WinGet 命令，或从 [anarlog.so/download](https://anarlog.so/download) 获取安装程序或通过 Microsoft Store 安装                                | Beta   |
+| Debian 13、Ubuntu 24.04 或更高版本（x64 或 ARM64）    | 已签名的 APT 软件源，见[下方命令](#apt-repository-debian-and-ubuntu)，或从 [anarlog.so/download](https://anarlog.so/download) 下载 `.deb` | Beta   |
+| Arch Linux（x64 或 ARM64）                           | PKGBUILD，见[下方命令](#arch-linux)                                                                                                           | Beta   |
+| 其他使用 glibc 2.39 或更高版本的 Linux（x64 或 ARM64） | [Homebrew](#other-linux-distributions)，或从 [anarlog.so/download](https://anarlog.so/download) 下载 AppImage                                   | Beta   |
+
+[桌面端安装指南](https://docs.anarlog.so/desktop-installation)对每种方式都有更详细的说明。
 
 每个发行版本及其构建产物的 SHA-256 校验和均发布于 [GitHub Releases](https://github.com/fastrepl/anarlog/releases/latest)。
 
@@ -64,7 +78,11 @@ Windows 与 Linux 构建版（Beta）以及 macOS DMG 安装包可在 [anarlog.s
 
 ### APT 软件源（Debian 与 Ubuntu）
 
+适用于 Debian 13、Ubuntu 24.04 或更高版本。在更早的发行版上，软件包可以安装，但 anarlog 无法启动。
+
 ```bash
+sudo apt update && sudo apt install -y curl ca-certificates
+
 sudo install -d -m 0755 /etc/apt/keyrings
 curl -fsSL https://anarlog.so/apt/anarlog-archive-keyring.asc \
   | sudo tee /etc/apt/keyrings/anarlog.asc > /dev/null
@@ -81,7 +99,29 @@ EOF
 sudo apt update && sudo apt install anarlog
 ```
 
-之后新版本可通过 `apt upgrade` 自动获取。接下来，[录制你的第一场会议](https://docs.anarlog.so/quickstart)。
+之后新版本可通过 `apt upgrade` 自动获取。
+
+### Arch Linux
+
+安装 `base-devel` 后，使用本仓库的 PKGBUILD 构建软件包：
+
+```bash
+mkdir -p anarlog-bin && cd anarlog-bin
+curl -fsSLO https://raw.githubusercontent.com/fastrepl/anarlog/main/packaging/aur/anarlog-bin/PKGBUILD
+makepkg -si
+```
+
+再次运行相同命令即可更新。
+
+### 其他 Linux 发行版
+
+使用 [Homebrew](https://brew.sh) 时，与 macOS 相同的命令会安装 AppImage 并将其添加到应用菜单：
+
+```bash
+brew install --cask anarlog
+```
+
+接下来，[录制你的第一场会议](https://docs.anarlog.so/quickstart)。
 
 ## 为什么选择 anarlog
 
