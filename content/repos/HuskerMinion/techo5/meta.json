@@ -3,7 +3,7 @@
   "owner": "HuskerMinion",
   "repo": "techo5",
   "default_branch": "main",
-  "stargazers_count": 1901,
+  "stargazers_count": 1977,
   "topics": [
     "alexa-alternative",
     "alpine-linux",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "448873fd9aa12b158875b1139c2cc1a713be518e",
-    "committed_at": "2026-12-22T20:04:42Z"
+    "sha": "a4c07481cd5d140109e8f45eb43d9e2344176660",
+    "committed_at": "2026-12-23T22:26:52Z"
   },
   "descriptions": {
     "de": "Offene Firmware für Amazon Echo Shows, den Echo Spot und andere Smart Displays: Alpine Linux statt Fire OS, kein Alexa. Ein lokaler Home-Assistant-Voice-Satellit mit eigenem Touchscreen, On-Device-Wake-Word und signierten A/B-Updates.",
@@ -47,8 +47,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "448873fd9aa12b158875b1139c2cc1a713be518e",
-      "translated_at": "2026-12-23T00:02:51Z"
+      "source_sha": "a4c07481cd5d140109e8f45eb43d9e2344176660",
+      "translated_at": "2026-12-24T00:02:29Z"
     }
   }
 }

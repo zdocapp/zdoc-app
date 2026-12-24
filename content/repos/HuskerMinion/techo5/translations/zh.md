@@ -38,7 +38,7 @@
 
 **无需解锁：**[TECHO5 Panel](https://github.com/HuskerMinion/techo5-panel) 是一款内置相同核心软件的 Android 应用，适用于 Meta Portal 和 Android 平板。
 
-这是一个个人兴趣项目，而非商业产品。请做好备份，并接受它偶尔会有不完善的地方。:-)
+我计划长期支持这个项目。请做好备份，并接受它偶尔会有不完善的地方。:-)
 
 <p align="center">
   <img src="docs/screenshots/sunrise-show.gif" alt="闹钟响起前二十分钟屏幕逐渐亮起模拟日出：深红天空渐变为橙色再转为淡金，太阳缓缓升起，期间时间始终清晰可读" width="560">
@@ -70,16 +70,17 @@
 | <img src="docs/images/badges/checkers.png" alt="" width="36" align="absmiddle"> **Echo Show 5，第 1 代**（2019，`checkers`） | H23K37 | [快速开始](docs/show-quick-start.md) | 日常主力使用 |
 | <img src="docs/images/badges/crown.png" alt="" width="36" align="absmiddle"> **Echo Show 8，第 1 代**（2019，`crown`） | C7H6N3 | [快速开始](docs/show-quick-start.md) | 日常主力使用 |
 | <img src="docs/images/badges/athena.png" alt="" width="36" align="absmiddle"> **Echo Show 8，第 2 代**（2021，`athena`） | A8H3N2 | [install-athena.md](docs/install-athena.md) | 两台设备日常主力使用 |
-| <img src="docs/images/badges/rook.png" alt="" width="36" align="absmiddle"> **Echo Spot，第 1 代**（2017，`rook`） | VN94DQ | [TECHO5 Spot](https://github.com/HuskerMinion/techo5-spot) | 日常主力使用 |
-| <img src="docs/images/badges/biscuit.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 2 代**（2016，`biscuit`） | RS03QR | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot) | 日常主力使用 |
-| <img src="docs/images/badges/radar.png" alt="" width="36" align="absmiddle"> **Echo，第 2 代**（2017，`radar`） | XC56PY | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-2nd-gen) | 一台设备正常运行 |
-| <img src="docs/images/badges/donut.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 3 代**（2018，`donut`） | D9N29T | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-3rd-gen) | 两台设备正常运行 |
-| <img src="docs/images/badges/cupcake.png" alt="" width="36" align="absmiddle"> **Echo Input**（2018，`cupcake`） | C1125P | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-input) | 一台设备正常运行 |
-| <img src="docs/images/badges/brownie.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 4 代**（2020，`brownie`） | B7W64E | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-4th-gen) | 一台设备正常运行 |
-| <img src="docs/images/badges/brownie.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 4 代带时钟**（2020，`ganache`） | B7W644 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-4th-gen-with-clock) | 三台设备正常运行 |
-| **Echo，第 4 代**（2020，`laser`） | L4S3RE | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-4th-gen) | 一台设备正常运行 |
-| <img src="docs/images/badges/cannoli.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 5 代**（2022，`cannoli`） | C2N6L4 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-dot-5th-gen) | 多台设备日常主力使用 |
-| <img src="docs/images/badges/churro.png" alt="" width="36" align="absmiddle"> **Echo Pop，第 1 代**（2023，`churro`） | C2H4R9 | [TECHO5 Dot](https://github.com/HuskerMinion/techo5-dot#echo-pop) | 一台设备正常运行 |
+| <img src="docs/images/badges/rook.png" alt="" width="36" align="absmiddle"> **Echo Spot，第 1 代**（2017，`rook`） | VN94DQ | [install-rook.md](https://github.com/HuskerMinion/techo5-spot/blob/main/docs/install-rook.md) | 日常主力使用；可选 Linux 6.18（[指南](docs/spot-618.md)） |
+| <img src="docs/images/badges/biscuit.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 2 代**（2016，`biscuit`） | RS03QR | [install-biscuit.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-biscuit.md) | 日常主力使用 |
+| <img src="docs/images/badges/radar.png" alt="" width="36" align="absmiddle"> **Echo，第 2 代**（2017，`radar`） | XC56PY | [install-radar.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-radar.md) | 一台设备正常运行 |
+| <img src="docs/images/badges/donut.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 3 代**（2018，`donut`） | D9N29T | [install-donut.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-donut.md) | 两台设备正常运行 |
+| **Echo Dot，第 3 代，2019 款**（`crumpet`） | C78MP8 | [install-crumpet.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-crumpet.md) | 四台设备正常运行（由 [@Jer0](https://github.com/Jer0) 移植） |
+| <img src="docs/images/badges/cupcake.png" alt="" width="36" align="absmiddle"> **Echo Input**（2018，`cupcake`） | C1125P | [install-cupcake.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-cupcake.md) | 一台设备正常运行 |
+| <img src="docs/images/badges/brownie.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 4 代**（2020，`brownie`） | B7W64E | [install-brownie.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-brownie.md) | 两台设备正常运行；可选 Linux 6.18（[指南](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-brownie.md#dot-4-on-linux-618)） |
+| <img src="docs/images/badges/brownie.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 4 代带时钟**（2020，`ganache`） | B7W644 | [install-ganache.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-ganache.md) | 四台设备正常运行 |
+| **Echo，第 4 代**（2020，`laser`） | L4S3RE | [install-laser.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-laser.md) | 一台设备正常运行 |
+| <img src="docs/images/badges/cannoli.png" alt="" width="36" align="absmiddle"> **Echo Dot，第 5 代**（2022，`cannoli`） | C2N6L4 | [install-cannoli.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-cannoli.md) | 多台设备日常主力使用 |
+| <img src="docs/images/badges/churro.png" alt="" width="36" align="absmiddle"> **Echo Pop，第 1 代**（2023，`churro`） | C2H4R9 | [install-churro.md](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-churro.md) | 一台设备正常运行 |
 | **Lenovo ThinkSmart View** | CD-18781Y | [install-thinksmart.md](docs/install-thinksmart.md) | 两台设备正常运行（由 [@tfitts](https://github.com/tfitts) 移植） |
 | **Lenovo Smart Clock，第 1 代**（`sparrow`） | CD-24501F | [install-sparrow.md](docs/install-sparrow.md) | 两台设备正常运行；安装程序会在你的电脑上构建镜像（由 [@jegoforth](https://github.com/jegoforth) 移植） |
 | **Skylight Calendar 15**，无需解锁 | 150-CAL | [install-skylight.md](docs/install-skylight.md) | 一台设备正常运行；支持屏幕与扬声器，无麦克风 |
@@ -94,21 +95,21 @@
 
 每台 Echo 设备都需要先完成解锁。解锁工具来自社区其他开发者，具体链接均列在对应指南中。
 
-- **初次接触？**建议从[新手入门](docs/getting-started.md)开始，它按顺序覆盖了所有设备，并说明每一步完成后需要核验的内容。
-- **Echo Show 5 或 Show 8 第 1 代？**[在 Echo Show 上安装 TECHO5](docs/show-quick-start.md) 是精简版流程：只需四步即可从解锁走到接入 Home Assistant。
-- **Echo Dot、Spot 及其他设备：**请跟随[支持设备表格](#supported-devices)中的“入门入口”链接操作。
+- **初次接触？**建议从[新手入门](docs/getting-started.md)开始，它可以帮助你找到对应设备的指南、配置好电脑，并将设备接入 Home Assistant。
+- **已经知道自己的设备型号？**直接前往[支持设备表格](#supported-devices)中“入门入口”下的对应指南即可。
 
-接入 Home Assistant 后，[配置指南](docs/setup.md) 涵盖相册、天气、摄像头、音乐与夜间设置。手动分步操作及常见问题排查见 [docs/install.md](docs/install.md)。
+接入 Home Assistant 后，[配置指南](docs/setup.md) 涵盖相册、天气、摄像头、音乐与夜间设置。
 
 ## 更新日志
 
-**v1.6.86**（同步发布 spot-v1.4.86 与 dot-v1.0.113）：
+**v1.6.87**（同步发布 spot-v1.4.87 与 dot-v1.0.114）：
 
-- 新增两款设备：Echo 第 4 代（[指南](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-laser.md)）与 Echo Dot 第 4 代带时钟（[指南](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-ganache.md)）。
-- Lenovo Smart Clock 第 1 代现已提供安装程序，已在两台时钟上运行验证。（[指南](docs/install-sparrow.md)）
-- 你授权的插件（Add-ons）可以播放你上传的声音。
-- 正在播放界面的星标可显示并更改你的 Music Assistant 收藏。
-- 使用你自己的文本转语音服务器时，回复会更快开始播放。
+- Echo Spot 与不带时钟的 Echo Dot 第 4 代可以迁移到 TECHO5 自行维护的 Linux 6.18。这是可选项，并且可以回退。（[Spot 指南](docs/spot-618.md)、[Dot 4 指南](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-brownie.md#dot-4-on-linux-618)）
+- Echo Dot 第 4 代（无论是否带时钟）现已支持蓝牙与 3.5 mm 音频接口。
+- TECHO5 现已支持 2019 款 Echo Dot 第 3 代。（[指南](https://github.com/HuskerMinion/techo5-dot/blob/main/docs/install-crumpet.md)）
+- 运行中的计时器会显示在仪表盘之上，并且可以滑动回看较长的回答。
+- 你授权的插件（Add-ons）可以读取你日历上的标题与时间。
+- 你可以自行选择计时器与闹钟的灯环颜色。
 
 历史更新记录见 [docs/whats-new.md](docs/whats-new.md)，每个[发行版页面](https://github.com/HuskerMinion/techo5/releases) 均包含完整变更列表。
 
