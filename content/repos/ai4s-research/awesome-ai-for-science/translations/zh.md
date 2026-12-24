@@ -80,6 +80,7 @@
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 基于自然语言的对话式数据分析
 - [DeepAnalyze](https://github.com/ruc-datalab/DeepAnalyze) - 首个面向自主数据科学的智能体式大模型，提供从数据到分析师级报告的端到端流水线
 - [AutoViz](https://github.com/AutoViML/AutoViz) - 以最少代码实现自动化数据可视化
+- [Origin MCP](https://github.com/Ge-Shun/origin-mcp) - 本地 MCP 服务器，让 AI 助手通过 COM 自动化控制 Windows 上的正版 Origin/OriginPro 安装环境：支持带测量不确定度列的加权曲线拟合、期刊宽度图表导出，并保留可编辑的 Origin 项目文件以便可复现地迭代修改图表（192+ stars，MIT License，积极维护，2026）
 - [Chat2Plot](https://github.com/nyanp/chat2plot) - 通过标准化图表规格实现安全的文本到可视化转换
 
 ### 数据标注与注释
@@ -325,6 +326,7 @@
 - [EvoSCM (arXiv 2026)](https://github.com/evoscm/EvoSCM) - 闭环科学发现框架，将智能体的科学信念表示为相互竞争的结构因果模型（SCM）假设群体：智能体以可证伪预测溯因地设计判别性实验，把预测与观测的偏差蒸馏为修正规则，并累积演化因果依赖、潜因子、机制与参数；在物理、化学与材料、生物基准上稳定优于基线智能体与既有进化方法，实验预算利用更高效，且演化出的 SCM 可跨基座 LLM 迁移（197+ stars，MIT License，2026）
 - [FOREST](https://github.com/mikamikasuki/forest) - 面向长周期科学研究的端到端科研 Agent，将整个项目保存在可审查、可编辑的研究图谱而非聊天记录中：想法、假设、可执行实验、结果、决策与论文章节相互关联，研究者可随时对任意节点分支、转向或修订，同时保持论断与图表可溯源至实验证据；可在自有算力上编写并运行真实实验代码，支持有界执行轮次间的持久化检查点、显式预算控制与可自托管的 Web 工作台（359+ stars，Apache 2.0，2026）
 - [AION (arXiv 2026)](https://github.com/ztxtech/aion) - 面向 AI Agent 的时间序列研究 harness，将确定性预测审计（匹配样本重评分、覆盖率检查与数据可用性泄漏检查）与 Magpie 项目 hooks、Orca worker/独立审查者编排相结合，实现可复现的时序数据调研；附带 `@ztxtech/aion` npm CLI 与免配置的 forecast-audit skill（[arXiv 2605.25045](https://arxiv.org/abs/2605.25045)，14+ stars，MIT License）
+- [Scientify (ICML 2026)](https://github.com/tsingyuai/scientify) - 端到端自主研究系统，其编排器在多轮文献调研、假设生成、代码实现、评审与实验之间持续保留假设与积累的知识（“持续知识代谢”——知识跨研究轮次持久化并不断精炼，而非一次性批处理）；在 50 个研究课题和 892 个生成假设上的评估显示，假设命中率达基线的 1.9×，每个课题的有效假设数 +26%，token 成本降低 92%，并自主产出了 KV2 长上下文推理算法和 Bardeen-AdS 黑洞相变研究等成果（[arXiv 2604.12243](https://arxiv.org/abs/2604.12243)，2.2K+ stars，MIT License，2026）
 
 ### 评测与基准
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 长周期编码智能体基准：智能体有 8 小时预算，在保持输出一致的前提下加速科学计算应用；32 个 CPU 任务改编自 GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM 与 ICON 气候模型，覆盖 8 个领域（分子模拟、大气／海洋建模、生物信息学、量子电路），环境以 Harbor 打包并提供公开测试，另设隐藏验证器对端到端加速比打分，共评测 16 个智能体（Apache-2.0，2026）
@@ -801,6 +803,7 @@
 - [ORB](https://github.com/orbital-materials/orb-models) - 覆盖元素周期表的通用机器学习原子间势，用于材料、分子与生物分子的原子尺度模拟，并提供开源预训练模型与推断工具（Orbital Materials，2024-2025）
 - [SevenNet (JCTC 2024)](https://github.com/MDIL-SNU/SevenNet) - 图神经网络原子间势软件包，支持高效的多 GPU 并行分子动力学模拟，可用机器学习势进行大规模原子尺度建模（MDIL-SNU，MIT License）
 - [TorchMD-NET (ICLR 2022)](https://github.com/torchmd/torchmd-net) - 用于训练神经网络原子间势的 PyTorch 框架，采用等变 Transformer（ET）架构及其高效的 TensorNet 继任者，以张量阶数线性的复杂度提供等变消息传递；支撑 MACE-OFF 与 SPICE 模型，在分子动力学与材料模拟工作流中被广泛采用（Amsterdam Machine Learning Lab / De Fabritiis Group，483+ stars，MIT License，持续维护）
+- [TMol (RosettaCommons)](https://github.com/RosettaCommons/tmol) - 可微 Rosetta：在 PyTorch 和 JAX 中重新实现全原子 Rosetta 评分栈（全原子评分、侧链堆积、能量最小化与 FastRelax），支持对坐标评分反向传播梯度，可在 CPU 或 CUDA（以及 Apple silicon 上的 Metal 卸载）上批处理蛋白质、核酸、配体及复合物；赋能与 Rosetta 基础模型配合的梯度驱动蛋白质设计与精修流程（RosettaCommons，248+ stars，BSD-3-Clause，PyPI `tmol`，积极维护）
 - [LLaMat (Nature Machine Intelligence 2026)](https://github.com/M3RG-IITD/llamat) - 通过在约 300 亿材料科学 token 上继续预训练 LLaMA-2/3 得到的材料研究大语言模型家族，在材料科学任务上优于商用 LLM，并揭示出过训练模型中的"适应刚性"；包含 MatNLP 基准与 CIF 晶体生成能力（IIT Delhi M3RG，MIT License）
 - [Crystal Graph CNNs](https://github.com/txie-93/cgcnn) - 晶体性质预测
 - [MatBench](https://github.com/materialsproject/matbench) - 材料信息学基准

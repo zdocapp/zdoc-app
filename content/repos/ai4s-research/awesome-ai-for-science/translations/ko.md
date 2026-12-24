@@ -80,6 +80,7 @@
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 자연어를 활용한 대화형 데이터 분석
 - [DeepAnalyze](https://github.com/ruc-datalab/DeepAnalyze) - 자율 데이터 과학을 위한 최초의 에이전틱 LLM으로, 데이터에서 분석가 수준의 보고서까지 엔드투엔드 파이프라인을 제공합니다
 - [AutoViz](https://github.com/AutoViML/AutoViz) - 최소한의 코드로 수행하는 자동 데이터 시각화
+- [Origin MCP](https://github.com/Ge-Shun/origin-mcp) - COM 자동화를 통해 AI 어시스턴트가 Windows의 라이선스 Origin/OriginPro 설치 환경을 제어할 수 있도록 하는 로컬 MCP 서버: 측정 불확도 열을 활용한 가중 곡선 피팅, 학술지 너비의 플롯 내보내기, 재현 가능한 그림 반복 작업을 위한 편집 가능한 Origin 프로젝트 보존 기능 제공 (192+ 스타, MIT License, 활발히 유지보수 중, 2026)
 - [Chat2Plot](https://github.com/nyanp/chat2plot) - 표준화된 차트 명세를 통한 안전한 텍스트-시각화 변환
 
 ### 데이터 라벨링 및 주석
@@ -325,6 +326,7 @@
 - [EvoSCM (arXiv 2026)](https://github.com/evoscm/EvoSCM) - 에이전트의 과학적 신념을 경쟁하는 구조적 인과 모델(SCM) 가설 집단으로 표현하는 폐루프 과학 발견 프레임워크입니다. 에이전트는 반증 가능한 예측을 지닌 판별적 실험을 귀추적으로 설계하고, 예측과 관측의 괴리를 수정 규칙으로 증류하며, 인과 의존성, 잠재 요인, 메커니즘, 매개변수를 누적적으로 진화시킵니다. 물리, 화학·재료, 생물 벤치마크에서 베이스라인 에이전트와 기존 진화 기법을 일관되게 능가하며 실험 예산을 더 효과적으로 활용하고, 진화된 SCM은 기반 LLM 간에 전이됩니다 (197+ 스타, MIT License, 2026)
 - [FOREST](https://github.com/mikamikasuki/forest) - 장기 과학 연구를 위한 엔드투엔드 연구 에이전트로, 대화 기록 대신 검사·편집 가능한 연구 그래프에 전체 프로젝트를 유지합니다. 아이디어, 가설, 실행 가능한 실험, 결과, 의사결정 및 논문 섹션이 서로 연결되어 연구자가 주장과 그림의 근거 추적성을 유지한 채 어떤 노드든 분기·방향 전환·수정할 수 있으며, 제한된 실행 라운드 간 영구 체크포인트, 명시적 비용 예산, 셀프 호스팅 가능한 웹 워크스페이스와 함께 자체 컴퓨팅 환경에서 실제 실험 코드를 작성하고 실행합니다 (359+ 스타, Apache 2.0, 2026)
 - [AION (arXiv 2026)](https://github.com/ztxtech/aion) - AI 에이전트를 위한 시계열 연구 하네스로, 결정론적 예측 감사(매칭 샘플 재채점, 커버리지 검사, 데이터 가용성 누출 검사)를 Magpie 프로젝트 훅 및 Orca 워커/독립 검토자 오케스트레이션과 결합하여 재현 가능한 시계열 데이터 조사를 지원합니다. `@ztxtech/aion` npm CLI와 설정 불필요한 forecast-audit skill을 제공합니다 ([arXiv 2605.25045](https://arxiv.org/abs/2605.25045), 14+ 스타, MIT License)
+- [Scientify (ICML 2026)](https://github.com/tsingyuai/scientify) - 문헌 조사, 가설 생성, 구현, 검토, 실험의 여러 라운드에 걸쳐 오케스트레이터가 가설과 축적된 지식을 유지하는 엔드투엔드 자율 연구 시스템("지속적 지식 대사" — 일회성 배치 처리 대신 연구 라운드를 거치며 지식이 유지되고 정제됨); 50개 연구 주제와 892개 생성 가설로 평가되어 기준선 대비 가설 적중률 1.9×, 주제당 유용한 가설 +26%, 토큰 비용 92% 절감을 달성했으며, KV2 장문맥 추론 알고리즘과 Bardeen-AdS 블랙홀 상전이 연구 같은 결과를 자율적으로 도출 ([arXiv 2604.12243](https://arxiv.org/abs/2604.12243), 2.2K+ 스타, MIT License, 2026)
 ### 평가와 벤치마킹
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 장시간 작업하는 코딩 에이전트를 위한 벤치마크로, 에이전트는 8시간의 예산 안에서 출력을 유지하면서 과학 계산 애플리케이션을 더 빠르게 만들어야 합니다. GROMACS, LAMMPS, Quantum ESPRESSO, OpenFOAM, ICON 기후 모델에서 8개 영역(분자 시뮬레이션, 대기·해양 모델링, 바이오인포매틱스, 양자 회로)으로 각색한 32개 CPU 과제, 공개 테스트와 엔드투엔드 가속도를 채점하는 비공개 검증기를 갖춘 Harbor 패키지 환경으로 16개 에이전트를 평가합니다 (Apache-2.0, 2026)
 - [ScienceAgentBench (ICLR 2025)](https://github.com/OSU-NLP-Group/ScienceAgentBench) - 4개 분야의 동료 심사 논문 44편에서 추출한 102개 실행 가능 과제와 컨테이너화된 평가
@@ -800,6 +802,7 @@
 - [ORB](https://github.com/orbital-materials/orb-models) - 주기율표 전반의 재료·분자·생체분자 원자론 시뮬레이션을 위한 범용 머신러닝 원자간 포텐셜로, 오픈 사전 학습 모델과 추론 도구를 제공합니다 (Orbital Materials, 2024-2025)
 - [SevenNet (JCTC 2024)](https://github.com/MDIL-SNU/SevenNet) - 그래프 신경망 원자간 포텐셜 패키지로, 효율적인 멀티 GPU 병렬 분자동역학 시뮬레이션을 지원하여 ML 포텐셜 기반 대규모 원자론 모델링을 가능하게 합니다 (MDIL-SNU, MIT License)
 - [TorchMD-NET (ICLR 2022)](https://github.com/torchmd/torchmd-net) - Equivariant Transformer(ET) 아키텍처와 그 효율적 후속인 TensorNet으로 신경망 원자간 포텐셜을 학습하는 PyTorch 프레임워크입니다. 텐서 차수에 대해 선형 복잡도로 등변 메시지 패싱을 제공하며, MACE-OFF와 SPICE 모델을 뒷받침하고 분자동역학·재료 시뮬레이션 워크플로에서 널리 채택됩니다 (Amsterdam Machine Learning Lab / De Fabritiis Group, 483+ stars, MIT License, 활발히 유지 관리)
+- [TMol (RosettaCommons)](https://github.com/RosettaCommons/tmol) - 미분 가능한 Rosetta: 전체 원자 Rosetta 스코어링 스택(전체 원자 스코어링, 곁사슬 패킹, 최소화 및 FastRelax)을 PyTorch 및 JAX로 재구현하고 좌표 스코어링 전반에 걸쳐 그래디언트를 지원; CPU 또는 CUDA(Apple silicon의 Metal 오프로드 포함)에서 배치 처리된 단백질, 핵산, 리간드 및 복합체를 다루며, Rosetta 파운데이션 모델과 결합하는 그래디언트 기반 단백질 설계 및 정제 파이프라인을 가능하게 함 (RosettaCommons, 248+ 스타, BSD-3-Clause, PyPI `tmol`, 활발히 유지보수 중)
 - [LLaMat (Nature Machine Intelligence 2026)](https://github.com/M3RG-IITD/llamat) - 약 300억 개의 재료 과학 토큰으로 LLaMA-2/3를 지속 사전 학습하여 재료 연구를 위한 대규모 언어 모델 패밀리로, 재료 과제에서 상용 LLM을 능가하고 과도하게 학습된 모델의 "적응 경직성"을 보여줍니다. MatNLP 벤치마크와 CIF 결정 생성을 포함합니다 (IIT Delhi M3RG, MIT License)
 - [Crystal Graph CNNs](https://github.com/txie-93/cgcnn) - 결정 물성 예측
 - [MatBench](https://github.com/materialsproject/matbench) - 재료 정보학 벤치마크

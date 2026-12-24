@@ -80,6 +80,7 @@
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 自然言語による対話型データ分析
 - [DeepAnalyze](https://github.com/ruc-datalab/DeepAnalyze) - 自律的なデータサイエンスのための初のエージェント型 LLM で、データからアナリスト水準のレポートまでをエンドツーエンドで処理します
 - [AutoViz](https://github.com/AutoViML/AutoViz) - 最小限のコードで行う自動データ可視化
+- [Origin MCP](https://github.com/Ge-Shun/origin-mcp) - COM 自動化を介して Windows 上のライセンス版 Origin/OriginPro を AI アシスタントから操作できるローカル MCP サーバー：測定不確かさ列を用いた重み付きカーブフィッティング、論文誌幅でのプロット書き出し、再現可能な図表反復のための編集可能な Origin プロジェクト保持に対応（192+ スター、MIT License、活発にメンテナンス中、2026）
 - [Chat2Plot](https://github.com/nyanp/chat2plot) - 標準化されたチャート仕様を通じた安全なテキスト可視化
 
 ### データラベリングとアノテーション
@@ -325,6 +326,7 @@
 - [EvoSCM (arXiv 2026)](https://github.com/evoscm/EvoSCM) - エージェントの科学的信念を、競合する構造的因果モデル（SCM）仮説の集団として表現する閉ループの科学的発見フレームワークです。エージェントは反証可能な予測を伴う判別的実験をアブダクション的に設計し、予測と観測の乖離を修正ルールに蒸留し、因果依存関係、潜在因子、メカニズム、パラメータを累積的に進化させます。物理、化学・材料、生物のベンチマークでベースラインエージェントや既存の進化手法を一貫して上回り、実験予算をより効果的に活用し、進化した SCM は基盤 LLM をまたいで転移します（197+ スター、MIT License、2026）
 - [FOREST](https://github.com/mikamikasuki/forest) - 長期的な科学研究のためのエンドツーエンド研究エージェント。チャット履歴ではなく検証・編集可能な研究グラフ上にプロジェクト全体を保持し、アイデア・仮説・実行可能な実験・結果・意思決定・論文セクションを相互にリンク。主張や図表を根拠へ追跡可能に保ったまま任意のノードを分岐・方針転換・修正でき、自身の計算環境上で実際の実験コードを作成・実行可能。有界な実行ラウンド間の永続チェックポイント、明示的な予算上限、セルフホスト可能な Web ワークスペースを備える（359+ スター、Apache 2.0、2026年）
 - [AION (arXiv 2026)](https://github.com/ztxtech/aion) - AI エージェント向けの時系列研究ハーネスで、決定論的な予測監査（マッチドサンプルの再スコアリング、カバレッジチェック、データ可用性リークチェック）を Magpie プロジェクトフックおよび Orca ワーカー/独立査読者のオーケストレーションと組み合わせ、再現可能な時系列データ調査を実現します。`@ztxtech/aion` npm CLI と設定不要の forecast-audit skill を同梱（[arXiv 2605.25045](https://arxiv.org/abs/2605.25045)、14+ stars、MIT License）
+- [Scientify (ICML 2026)](https://github.com/tsingyuai/scientify) - 文献調査、仮説生成、実装、レビュー、実験の各ラウンドを通じてオーケストレーターが仮説と蓄積された知識を保持するエンドツーエンド自律研究システム（「継続的知識代謝」— 1 回限りのバッチ処理ではなく、研究ラウンドをまたいで知識が持続・洗練される）；50 件の研究トピックと 892 件の生成仮説で評価され、ベースライン比で仮説的中率 1.9×、トピックあたり有用な仮説 +26%、トークンコスト 92% 削減を達成し、KV2 長文脈推論アルゴリズムや Bardeen-AdS ブラックホール相転移研究などの成果を自律的に創出（[arXiv 2604.12243](https://arxiv.org/abs/2604.12243)、2.2K+ スター、MIT License、2026）
 ### 評価とベンチマーク
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 長時間稼働するコーディングエージェント向けのベンチマークです。エージェントには 8 時間の予算が与えられ、出力を保ったまま科学計算アプリケーションを高速化します。GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM、ICON 気候モデルから 8 領域（分子シミュレーション、大気・海洋モデリング、バイオインフォマティクス、量子回路）に適応させた 32 の CPU タスク、公開テストとエンドツーエンドの高速化を採点する非公開の検証器を備えた Harbor パッケージ環境で、16 のエージェントを評価しています（Apache-2.0、2026）
 - [ScienceAgentBench (ICLR 2025)](https://github.com/OSU-NLP-Group/ScienceAgentBench) - 4 つの分野にわたる 44 本の査読論文から得た 102 の実行可能タスクと、コンテナ化された評価環境
@@ -800,6 +802,7 @@
 - [ORB](https://github.com/orbital-materials/orb-models) - 元素周期表全体にわたる材料・分子・生体分子の原子論シミュレーション向けの汎用機械学習原子間ポテンシャルです。オープンな事前学習済みモデルと推論ツールを提供します（Orbital Materials、2024-2025）
 - [SevenNet (JCTC 2024)](https://github.com/MDIL-SNU/SevenNet) - グラフニューラルネットワーク原子間ポテンシャルのパッケージです。効率的なマルチ GPU 並列分子動力学シミュレーションに対応し、ML ポテンシャルによる大規模原子論モデリングを可能にします（MDIL-SNU、MIT License）
 - [TorchMD-NET (ICLR 2022)](https://github.com/torchmd/torchmd-net) - Equivariant Transformer（ET）アーキテクチャとその効率的な後継である TensorNet を用いてニューラル原子間ポテンシャルを学習する PyTorch フレームワークです。テンソル次数に対して線形の計算量で同変メッセージパッシングを実現します。MACE-OFF や SPICE モデルを支え、分子動力学や材料シミュレーションのワークフローで広く採用されています（Amsterdam Machine Learning Lab / De Fabritiis Group、483+ stars、MIT License、活発にメンテナンス中）
+- [TMol (RosettaCommons)](https://github.com/RosettaCommons/tmol) - 微分可能な Rosetta：全原子 Rosetta スコアリングスタック（全原子スコアリング、側鎖パッキング、最小化、FastRelax）を PyTorch と JAX で再実装し、座標スコアリングを通じた勾配計算に対応。CPU または CUDA（Apple silicon 上での Metal オフロードを含む）上でバッチ化されたタンパク質・核酸・リガンド・複合体を処理でき、Rosetta 基盤モデルと組み合わせた勾配ベースのタンパク質設計・精密化パイプラインを実現（RosettaCommons、248+ スター、BSD-3-Clause、PyPI `tmol`、活発にメンテナンス中）
 - [LLaMat (Nature Machine Intelligence 2026)](https://github.com/M3RG-IITD/llamat) - 材料科学研究向けの大規模言語モデルファミリーです。約 300 億の材料科学トークンで LLaMA-2/3 を継続事前学習することで、材料タスクで商用 LLM を上回り、過学習モデルにおける「適応の硬直性」を明らかにします。MatNLP ベンチマークと CIF 結晶生成を含みます（IIT Delhi M3RG、MIT License）
 - [Crystal Graph CNNs](https://github.com/txie-93/cgcnn) - 結晶物性予測
 - [MatBench](https://github.com/materialsproject/matbench) - マテリアルズインフォマティクスのベンチマーク
