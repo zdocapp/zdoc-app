@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "owner": "dmlc",
+  "repo": "xgboost",
+  "default_branch": "master",
+  "stargazers_count": 29200,
+  "topics": [
+    "distributed-systems",
+    "gbdt",
+    "gbm",
+    "gbrt",
+    "machine-learning",
+    "xgboost"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "7a0de4c5438f57c998ed3373e4b86524f07ff9f8",
+    "committed_at": "2026-08-26T10:50:46Z"
+  },
+  "descriptions": {
+    "de": "Skalierbare, portable und verteilte Gradient-Boosting-Bibliothek (GBDT, GBRT oder GBM) für Python, R, Java, Scala, C und mehr. Läuft auf einem einzelnen Rechner, Hadoop, Spark, Dask, Flink und DataFlow",
+    "en": "Scalable, Portable and Distributed Gradient Boosting (GBDT, GBRT or GBM) Library, for Python, R, Java, Scala, C and more. Runs on single machine, Hadoop, Spark, Dask, Flink and DataFlow",
+    "es": "Biblioteca escalable, portable y distribuida de Gradient Boosting (GBDT, GBRT o GBM) para Python, R, Java, Scala, C y más. Se ejecuta en una sola máquina, Hadoop, Spark, Dask, Flink y DataFlow",
+    "fr": "Bibliothèque de Gradient Boosting (GBDT, GBRT ou GBM) évolutive, portable et distribuée, pour Python, R, Java, Scala, C et plus. Fonctionne sur une seule machine, Hadoop, Spark, Dask, Flink et DataFlow",
+    "ja": "Python、R、Java、Scala、C など向けのスケーラブルでポータブルかつ分散型の Gradient Boosting（GBDT、GBRT、GBM）ライブラリ。単一マシン、Hadoop、Spark、Dask、Flink、DataFlow で動作します。",
+    "ko": "Python, R, Java, Scala, C 등을 위한 확장 가능하고 이식성 있으며 분산형인 Gradient Boosting(GBDT, GBRT 또는 GBM) 라이브러리입니다. 단일 머신, Hadoop, Spark, Dask, Flink 및 DataFlow에서 실행됩니다.",
+    "pt": "Biblioteca escalável, portável e distribuída de Gradient Boosting (GBDT, GBRT ou GBM) para Python, R, Java, Scala, C e mais. Executa em uma única máquina, Hadoop, Spark, Dask, Flink e DataFlow",
+    "ru": "Масштабируемая, переносимая и распределённая библиотека Gradient Boosting (GBDT, GBRT или GBM) для Python, R, Java, Scala, C и других. Работает на одной машине, Hadoop, Spark, Dask, Flink и DataFlow",
+    "zh": "可扩展、可移植且分布式的 Gradient Boosting（GBDT、GBRT 或 GBM）库，支持 Python、R、Java、Scala、C 等。可在单机、Hadoop、Spark、Dask、Flink 和 DataFlow 上运行"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "7a0de4c5438f57c998ed3373e4b86524f07ff9f8",
+      "translated_at": "2026-12-24T05:49:41Z"
+    }
+  }
+}
