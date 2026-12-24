@@ -18,8 +18,8 @@ Gemini, OpenAI GPT, Claude 및 오픈소스 모델로 구축한 AI 에이전트,
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="시스템을 스케치하고 데이터 흐름을 애니메이션으로 시각화"></a><br>
-      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
+      <a href="voice_ai_agents/excaliflow_live/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="ExcaliFlow Live는 음성으로 편집 가능한 다이어그램을 만듭니다"></a><br>
+      <a href="voice_ai_agents/excaliflow_live/"><sub><b>ExcaliFlow Live</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="손해사정사 검토를 위한 보험 청구 정보 수집"></a><br>
@@ -95,7 +95,7 @@ streamlit run travel_agent.py
 
 *일상 워크플로를 위한 독립형 웹 앱, 크리에이티브 도구, 브라우저 확장 프로그램 및 에이전트 플레이북.*
 
-*   [✏️ ExcaliFlow - 실시간 애니메이션 플로를 지원하는 손그림 다이어그램 & MCP App](advanced_llm_apps/excaliflow/) - 시스템 아키텍처와 AI 에이전트 워크플로를 독립 스튜디오 또는 MCP Apps 호환 클라이언트용 대화형 MCP App으로 스케치
+*   [🎨 ExcaliFlow Live](voice_ai_agents/excaliflow_live/) - 시스템을 말로 설명하면 Gemini Live가 그려줍니다. 직접 편집하거나 MCP로 AI 에이전트를 연결하세요.
 *   [🪡 Needle - 새로운 검색 방식](advanced_llm_apps/needle/) - TypeSafe Jev 기반 Chrome 확장 프로그램으로 웹페이지를 의미 기반으로 검색하고 가장 근거가 강한 원문 문장을 강조 표시
 *   [🌀 Ripple - 하나를 바꾸면 함께 바꿔야 할 곳을 탐색](advanced_llm_apps/ripple/) - TypeSafe Jev와 Gemini를 사용해 Google 문서를 편집하는 동안 연관된 불일치 항목과 수정 제안을 탐색
 *   [📺 Take Back Your TV](advanced_llm_apps/take-back-your-tv/) - 코딩 에이전트에 파일 하나만 전달하면 광고로 가득한 스마트 TV 홈 화면을 내 사진으로 교체
@@ -189,7 +189,6 @@ streamlit run travel_agent.py
 
 *Model Context Protocol(MCP)을 통해 도구, API, 데이터 소스에 연결하는 AI 에이전트를 구축합니다.*
 
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - AI 어시스턴트 안에서 직접 아키텍처 다이어그램을 그리고 애니메이션화합니다.
 *   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 의존성 업그레이드 전에 호환성 깨짐(breaking changes)을 미리 탐지합니다.
 *   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 서로 다른 MCP 서버에 연결된 전문 에이전트로 작업을 라우팅합니다.
 *   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - OpenAI 함수 호출을 원격 MCP 서버에 연결합니다.

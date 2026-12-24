@@ -18,8 +18,8 @@ Gemini、OpenAI GPT、Claude、オープンソースモデルで構築された 
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="システム構成を描画しデータの流れをアニメーション化"></a><br>
-      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
+      <a href="voice_ai_agents/excaliflow_live/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="ExcaliFlow Live は音声から編集可能な図を生成します"></a><br>
+      <a href="voice_ai_agents/excaliflow_live/"><sub><b>ExcaliFlow Live</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="査定担当者向けに保険金請求情報を収集"></a><br>
@@ -95,7 +95,7 @@ streamlit run travel_agent.py
 
 *日常のワークフロー向けスタンドアロン Web アプリ、クリエイティブツール、ブラウザ拡張機能、エージェントプレイブック。*
 
-*   [✏️ ExcaliFlow - ライブアニメーションフロー付き手描き図＆MCP App](advanced_llm_apps/excaliflow/) - システム構成図や AI エージェントワークフローをスタンドアロンスタジオまたは MCP Apps 対応クライアント向けの対話型 MCP App として作成
+*   [🎨 ExcaliFlow Live](voice_ai_agents/excaliflow_live/) - システムについて話すと Gemini Live が図を描きます。手動で編集したり、MCP 経由で AI エージェントを接続したりできます。
 *   [🪡 Needle - 新しい検索体験](advanced_llm_apps/needle/) - TypeSafe Jev 搭載の Chrome 拡張機能で、意味に基づいて Web ページを検索し、最も根拠の強い一文をハイライト表示
 *   [🌀 Ripple - 1 か所変えたら、他に必要な変更も発見](advanced_llm_apps/ripple/) - TypeSafe Jev と Gemini を使い、Google ドキュメント編集時に関連する不整合と修正案を検出
 *   [📺 Take Back Your TV](advanced_llm_apps/take-back-your-tv/) - コーディングエージェントに 1 ファイルを渡すだけで、広告だらけのスマート TV ホーム画面を自分の写真に置き換えます
@@ -189,7 +189,6 @@ streamlit run travel_agent.py
 
 *Model Context Protocol（MCP）を使ってツール、API、データソースと連携する AI エージェントを構築します。*
 
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - AI アシスタント内でアーキテクチャ図を直接描画・アニメーション化。
 *   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 依存関係をアップグレードする前に破壊的変更を特定。
 *   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 異なる MCP サーバーに接続された専門エージェントへタスクをルーティング。
 *   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - OpenAI の関数呼び出しをリモート MCP サーバーへ接続。

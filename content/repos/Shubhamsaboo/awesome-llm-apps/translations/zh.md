@@ -18,8 +18,8 @@
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="绘制系统草图并动态演示数据流转过程"></a><br>
-      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
+      <a href="voice_ai_agents/excaliflow_live/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="ExcaliFlow Live 将你的语音转化为可编辑的图表"></a><br>
+      <a href="voice_ai_agents/excaliflow_live/"><sub><b>ExcaliFlow Live</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="收集理赔信息供理赔审核员评估"></a><br>
@@ -95,7 +95,7 @@ streamlit run travel_agent.py
 
 *面向日常工作流的独立 Web 应用、创意工具、浏览器扩展与 Agent 操作手册。*
 
-*   [✏️ ExcaliFlow - 支持实时动画流的手绘图表与 MCP App](advanced_llm_apps/excaliflow/) - 作为独立工作室或交互式 MCP App，在支持 MCP Apps 的客户端中绘制系统架构与 AI Agent 工作流
+*   [🎨 ExcaliFlow Live](voice_ai_agents/excaliflow_live/) - 口述一个系统，Gemini Live 即可将其绘制出来。可手动编辑，也可通过 MCP 连接 AI Agent。
 *   [🪡 Needle - 全新的查找方式](advanced_llm_apps/needle/) - 由 TypeSafe Jev 驱动的 Chrome 扩展，按语义搜索网页并高亮最具说服力的原文句子
 *   [🌀 Ripple - 改动一处，找出其余需要同步修改之处](advanced_llm_apps/ripple/) - 使用 TypeSafe Jev 与 Gemini，在编辑 Google 文档时发现关联的不一致之处与修改建议
 *   [📺 Take Back Your TV](advanced_llm_apps/take-back-your-tv/) - 只需给编程 Agent 提供一个文件，即可把智能电视满是广告的主屏幕替换成你自己的照片
@@ -189,7 +189,6 @@ streamlit run travel_agent.py
 
 *构建通过 Model Context Protocol（MCP）连接工具、API 与数据源的 AI Agent。*
 
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - 直接在 AI 助手内绘制并动画演示架构图。
 *   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 在升级依赖前发现破坏性变更。
 *   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 将任务路由至连接不同 MCP 服务器的专用 Agent。
 *   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - 将 OpenAI 函数调用连接到远程 MCP 服务器。

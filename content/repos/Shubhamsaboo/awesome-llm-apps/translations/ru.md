@@ -18,8 +18,8 @@
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_llm_apps/excaliflow/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="Набросайте архитектуру системы и анимируйте движение данных"></a><br>
-      <a href="advanced_llm_apps/excaliflow/"><sub><b>ExcaliFlow</b></sub></a>
+      <a href="voice_ai_agents/excaliflow_live/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="ExcaliFlow Live превращает ваш голос в редактируемую диаграмму"></a><br>
+      <a href="voice_ai_agents/excaliflow_live/"><sub><b>ExcaliFlow Live</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="Соберите страховое заявление для проверки оценщиком"></a><br>
@@ -95,7 +95,7 @@ streamlit run travel_agent.py
 
 *Автономные веб-приложения, творческие инструменты, расширения браузера и плейбуки агентов для повседневных задач.*
 
-*   [✏️ ExcaliFlow — Рукописные диаграммы с живой анимацией потоков и MCP App](advanced_llm_apps/excaliflow/) — Создавайте схемы системных архитектур и рабочих процессов ИИ-агентов в автономной студии или в интерактивном MCP App для совместимых с MCP Apps клиентов
+*   [🎨 ExcaliFlow Live](voice_ai_agents/excaliflow_live/) — Расскажите о системе, и Gemini Live нарисует её. Редактируйте вручную или подключайте ИИ-агентов через MCP.
 *   [🪡 Needle — Новый способ поиска](advanced_llm_apps/needle/) — Ищите по веб-страницам по смыслу и выделяйте наиболее точное исходное предложение с помощью расширения Chrome на базе TypeSafe Jev
 *   [🌀 Ripple — Измените одно, найдите всё остальное, что нужно обновить](advanced_llm_apps/ripple/) — Находит связанные несоответствия и предлагает исправления прямо во время редактирования Google Docs с помощью TypeSafe Jev и Gemini
 *   [📺 Take Back Your TV](advanced_llm_apps/take-back-your-tv/) — Передайте агенту разработки один файл, и он заменит перегруженный рекламой главный экран вашего Smart TV на ваши фотографии
@@ -189,7 +189,6 @@ streamlit run travel_agent.py
 
 *Создавайте ИИ-агентов, подключающихся к инструментам, API и источникам данных через Model Context Protocol (MCP).*
 
-*   [✏️ ExcaliFlow MCP App](advanced_llm_apps/excaliflow/) - Рисуйте и анимируйте архитектурные диаграммы прямо внутри ИИ-ассистента.
 *   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - Находите критические изменения до обновления зависимостей.
 *   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - Маршрутизируйте задачи к специализированным агентам, подключённым к разным MCP-серверам.
 *   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - Подключайте function calling OpenAI к удалённым MCP-серверам.
