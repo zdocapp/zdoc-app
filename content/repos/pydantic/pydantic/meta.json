@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "owner": "pydantic",
+  "repo": "pydantic",
+  "default_branch": "main",
+  "stargazers_count": 30265,
+  "topics": [
+    "hints",
+    "json-schema",
+    "parsing",
+    "pydantic",
+    "python",
+    "python310",
+    "python311",
+    "python312",
+    "python313",
+    "python314",
+    "validation"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "2c2b16fccef379fbb5b186dc977bc11d2feac02d",
+    "committed_at": "2026-12-13T18:28:04Z"
+  },
+  "descriptions": {
+    "de": "Datenvalidierung mit Python-Typ-Hinweisen",
+    "en": "Data validation using Python type hints",
+    "es": "Validación de datos mediante type hints de Python",
+    "fr": "Validation de données à l'aide des annotations de type Python",
+    "ja": "Python の型ヒントを使用したデータ検証",
+    "ko": "Python 타입 힌트를 사용한 데이터 검증",
+    "pt": "Validação de dados usando type hints do Python",
+    "ru": "Валидация данных с использованием аннотаций типов Python",
+    "zh": "使用 Python 类型提示进行数据验证"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "2c2b16fccef379fbb5b186dc977bc11d2feac02d",
+      "translated_at": "2026-12-24T05:34:15Z"
+    }
+  }
+}
