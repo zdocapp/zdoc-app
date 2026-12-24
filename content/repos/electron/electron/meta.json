@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "owner": "electron",
+  "repo": "electron",
+  "default_branch": "main",
+  "stargazers_count": 124560,
+  "topics": [
+    "c-plus-plus",
+    "chrome",
+    "css",
+    "electron",
+    "html",
+    "javascript",
+    "nodejs",
+    "v8",
+    "works-with-codespaces"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "7d33299fe56c920773450231df41427edee69852",
+    "committed_at": "2026-09-19T23:24:18Z"
+  },
+  "descriptions": {
+    "de": "Plattformübergreifende Desktop-Apps mit JavaScript, HTML und CSS erstellen",
+    "en": "Build cross-platform desktop apps with JavaScript, HTML, and CSS",
+    "es": "Crea aplicaciones de escritorio multiplataforma con JavaScript, HTML y CSS",
+    "fr": "Créez des applications de bureau multiplateformes avec JavaScript, HTML et CSS",
+    "ja": "JavaScript、HTML、CSS でクロスプラットフォームのデスクトップアプリを構築",
+    "ko": "JavaScript, HTML, CSS로 크로스 플랫폼 데스크톱 앱 구축",
+    "pt": "Crie aplicativos de desktop multiplataforma com JavaScript, HTML e CSS",
+    "ru": "Создавайте кроссплатформенные настольные приложения с помощью JavaScript, HTML и CSS",
+    "zh": "使用 JavaScript、HTML 和 CSS 构建跨平台桌面应用"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "7d33299fe56c920773450231df41427edee69852",
+      "translated_at": "2026-12-24T05:46:19Z"
+    }
+  }
+}
