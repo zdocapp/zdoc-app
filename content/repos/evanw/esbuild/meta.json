@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "owner": "evanw",
+  "repo": "esbuild",
+  "default_branch": "main",
+  "stargazers_count": 40340,
+  "topics": [
+    "bundler",
+    "commonjs",
+    "compiler",
+    "css",
+    "esm",
+    "javascript",
+    "jsx",
+    "minifier",
+    "react",
+    "tsx",
+    "typescript"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "08272e6b3db3f5068e876e2c2b13b4e138d5694d",
+    "committed_at": "2023-08-08T04:16:58Z"
+  },
+  "descriptions": {
+    "de": "Ein extrem schneller Bundler für das Web",
+    "en": "An extremely fast bundler for the web",
+    "es": "Un bundler extremadamente rápido para la web",
+    "fr": "Un bundler extrêmement rapide pour le web",
+    "ja": "Web 向けの極めて高速なバンドラー",
+    "ko": "웹을 위한 매우 빠른 번들러",
+    "pt": "Um bundler extremamente rápido para a web",
+    "ru": "Чрезвычайно быстрый бандлер для веба",
+    "zh": "面向 Web 的极速打包工具"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "08272e6b3db3f5068e876e2c2b13b4e138d5694d",
+      "translated_at": "2026-12-24T04:18:22Z"
+    }
+  }
+}
