@@ -3,7 +3,7 @@
   "owner": "shanraisshan",
   "repo": "claude-code-best-practice",
   "default_branch": "main",
-  "stargazers_count": 75183,
+  "stargazers_count": 75467,
   "topics": [
     "agentic-ai",
     "agentic-coding",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "1feb2d96db9b8ed4e7ed27d692f93b86574cc1d7",
-    "committed_at": "2026-12-22T04:41:28Z"
+    "sha": "18fb6a0ebfe9c6cdbcc60b63dfc9989a7f4725fd",
+    "committed_at": "2026-12-23T04:40:10Z"
   },
   "descriptions": {
     "de": "Von Vibe Coding zu Agentic Engineering – Übung macht Claude perfekt",
@@ -47,8 +47,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "1feb2d96db9b8ed4e7ed27d692f93b86574cc1d7",
-      "translated_at": "2026-12-23T01:09:17Z"
+      "source_sha": "18fb6a0ebfe9c6cdbcc60b63dfc9989a7f4725fd",
+      "translated_at": "2026-12-24T03:32:11Z"
     }
   }
 }
