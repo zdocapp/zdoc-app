@@ -3,7 +3,7 @@
   "owner": "openhackai",
   "repo": "OpenHack",
   "default_branch": "main",
-  "stargazers_count": 3209,
+  "stargazers_count": 5754,
   "topics": [
     "agents",
     "ai",
@@ -19,8 +19,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "f28a45807bf8508aabd9eca37a87c2c4ef5243e6",
-    "committed_at": "2026-12-20T22:42:41Z"
+    "sha": "16f3432e74bd95aed9c0ff5a0dac576c263beba4",
+    "committed_at": "2026-12-23T19:24:24Z"
   },
   "descriptions": {
     "de": "Das #1 Open-Source-Pentest-Harness",
@@ -35,8 +35,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "f28a45807bf8508aabd9eca37a87c2c4ef5243e6",
-      "translated_at": "2026-12-21T06:26:18Z"
+      "source_sha": "16f3432e74bd95aed9c0ff5a0dac576c263beba4",
+      "translated_at": "2026-12-24T00:02:21Z"
     }
   }
 }

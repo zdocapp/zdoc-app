@@ -63,7 +63,7 @@ openhack
 
 OpenHack 会在 **http://127.0.0.1:6969** 打开仪表盘。内联设置引导分为四个步骤：
 
-1. **连接提供商。** 使用现有的 Codex 或 Claude Code 登录状态，保存 API 密钥（OpenAI、Anthropic、Morph，或 OpenRouter、Together AI、Fireworks AI、Groq、DeepSeek、Mistral AI、xAI、Cerebras 等托管服务），或者添加其他兼容 OpenAI 的端点。
+1. **连接提供商。** 使用现有的 Codex 或 Claude Code 登录状态，保存 API 密钥（OpenAI、Anthropic、Morph，或 OpenRouter、Together AI、Fireworks AI、Groq、DeepSeek、Mistral AI、xAI、Cerebras 或 AI/ML API 等托管服务），或者添加其他兼容 OpenAI 的端点。
 2. **选择模型。** 从提供商列出的模型中选择，或手动输入模型 ID。
 3. **选择项目。** 使用原生文件夹选择器浏览，或输入目录路径。在没有原生选择器的系统上，可使用内置的文件夹浏览器。你也可以跳过此步，稍后再扫描。
 4. **开始扫描。** 检查设置并跟踪扫描进度。
@@ -79,7 +79,7 @@ OpenHack 会在 **http://127.0.0.1:6969** 打开仪表盘。内联设置引导�
 | OpenAI API | OpenAI API key | 你的 API 账户 |
 | Anthropic API | Anthropic API key | 你的 API 账户 |
 | Morph | Morph API key | 你的 Morph 账户 |
-| 托管的 OpenAI 兼容服务 | OpenRouter、Together AI、Fireworks AI、Groq、DeepSeek、Mistral AI、xAI 或 Cerebras 的 API 密钥 | 对应服务的账户 |
+| 托管的 OpenAI 兼容服务 | OpenRouter、Together AI、Fireworks AI、Groq、DeepSeek、Mistral AI、xAI、Cerebras 或 AI/ML API 的 API 密钥 | 对应服务的账户 |
 | 自定义端点 | 其他任何兼容 OpenAI 的 API（Chat Completions 或 Responses），支持 Bearer 密钥、其他请求头中的密钥或无密钥 | 由该端点计费 |
 | Codex | 官方 Codex CLI 登录 | 取决于登录方式，计入 ChatGPT 套餐额度或 API 账单 |
 | Claude Code | 官方 Claude Code CLI 登录 | 计入你的 Claude 套餐使用额度 |
