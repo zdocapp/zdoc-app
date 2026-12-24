@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "owner": "keycloak",
+  "repo": "keycloak",
+  "default_branch": "main",
+  "stargazers_count": 38650,
+  "topics": [
+    "keycloak",
+    "oidc",
+    "saml"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "7fb6e8054e969370aec2e0518be50d2cf06c3947",
+    "committed_at": "2026-12-24T05:27:59Z"
+  },
+  "descriptions": {
+    "de": "Open-Source-Identitäts- und Zugriffsverwaltung für moderne Anwendungen und Dienste",
+    "en": "Open Source Identity and Access Management For Modern Applications and Services",
+    "es": "Gestión de identidades y accesos de código abierto para aplicaciones y servicios modernos",
+    "fr": "Gestion des identités et des accès open source pour les applications et services modernes",
+    "ja": "モダンなアプリケーションとサービスのためのオープンソース ID・アクセス管理",
+    "ko": "최신 애플리케이션 및 서비스를 위한 오픈 소스 ID 및 액세스 관리",
+    "pt": "Gerenciamento de identidade e acesso open source para aplicações e serviços modernos",
+    "ru": "Открытое управление идентификацией и доступом для современных приложений и сервисов",
+    "zh": "面向现代应用和服务的开源身份与访问管理"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "7fb6e8054e969370aec2e0518be50d2cf06c3947",
+      "translated_at": "2026-12-24T05:43:38Z"
+    }
+  }
+}
