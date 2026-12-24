@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "owner": "eslint",
+  "repo": "eslint",
+  "default_branch": "main",
+  "stargazers_count": 27794,
+  "topics": [
+    "ecmascript",
+    "eslint",
+    "javascript",
+    "linter",
+    "static-code-analysis"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "7d3f335d52e0a593f51310fddd25843054e1c017",
+    "committed_at": "2026-12-23T08:13:24Z"
+  },
+  "descriptions": {
+    "de": "Probleme in Ihrem JavaScript-Code finden und beheben.",
+    "en": "Find and fix problems in your JavaScript code.",
+    "es": "Encuentra y corrige problemas en tu código JavaScript.",
+    "fr": "Trouvez et corrigez les problèmes dans votre code JavaScript.",
+    "ja": "JavaScript コードの問題を見つけて修正します。",
+    "ko": "JavaScript 코드의 문제를 찾아 수정합니다.",
+    "pt": "Encontre e corrija problemas no seu código JavaScript.",
+    "ru": "Находите и исправляйте проблемы в вашем коде JavaScript.",
+    "zh": "查找并修复 JavaScript 代码中的问题。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "7d3f335d52e0a593f51310fddd25843054e1c017",
+      "translated_at": "2026-12-24T06:07:56Z"
+    }
+  }
+}
