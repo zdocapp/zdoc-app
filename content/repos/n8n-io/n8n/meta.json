@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "n8n-io",
+  "repo": "n8n",
+  "default_branch": "master",
+  "stargazers_count": 215225,
+  "topics": [
+    "ai",
+    "apis",
+    "automation",
+    "cli",
+    "data-flow",
+    "development",
+    "integration-framework",
+    "integrations",
+    "ipaas",
+    "low-code",
+    "low-code-platform",
+    "mcp",
+    "mcp-client",
+    "mcp-server",
+    "n8n",
+    "no-code",
+    "self-hosted",
+    "typescript",
+    "workflow",
+    "workflow-automation"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "2d2053d58750e70ca43f946ab75a6ec5d532f87c",
+    "committed_at": "2026-11-12T09:37:56Z"
+  },
+  "descriptions": {
+    "de": "Fair-Code-Workflow-Automatisierungsplattform mit nativen AI-Funktionen. Kombiniert visuelles Erstellen mit eigenem Code, selbst gehostet oder in der Cloud, über 400 Integrationen.",
+    "en": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
+    "es": "Plataforma de automatización de workflows fair-code con capacidades nativas de AI. Combina construcción visual con código personalizado, autoalojado o en la nube, más de 400 integraciones.",
+    "fr": "Plateforme d'automatisation de workflows fair-code avec des capacités AI natives. Combinez la construction visuelle avec du code personnalisé, auto-hébergé ou cloud, plus de 400 intégrations.",
+    "ja": "ネイティブ AI 機能を備えた fair-code ワークフロー自動化プラットフォーム。ビジュアル構築とカスタムコードを組み合わせ、セルフホストまたはクラウドで利用可能、400 以上の統合を提供します。",
+    "ko": "네이티브 AI 기능을 갖춘 fair-code 워크플로 자동화 플랫폼입니다. 비주얼 빌딩과 사용자 지정 코드를 결합하며, 셀프 호스팅 또는 클라우드, 400개 이상의 통합을 제공합니다.",
+    "pt": "Plataforma de automação de workflows fair-code com recursos nativos de AI. Combina construção visual com código personalizado, auto-hospedado ou na nuvem, mais de 400 integrações.",
+    "ru": "Платформа автоматизации рабочих процессов в модели fair-code с нативными возможностями AI. Сочетает визуальное построение с пользовательским кодом, развёртывание у себя или в облаке, более 400 интеграций.",
+    "zh": "具备原生 AI 能力的 fair-code 工作流自动化平台。将可视化构建与自定义代码相结合，支持自托管或云端部署，提供 400+ 集成。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "2d2053d58750e70ca43f946ab75a6ec5d532f87c",
+      "translated_at": "2026-12-24T05:38:34Z"
+    }
+  }
+}
