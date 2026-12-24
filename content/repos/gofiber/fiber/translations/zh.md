@@ -834,6 +834,20 @@ func main() {
 
 更多文章、中间件、示例或工具，请查看我们的 [awesome 列表](https://github.com/gofiber/awesome-fiber)。
 
+## 🧩 Agent Skills
+
+[gofiber/skills](https://github.com/gofiber/skills) 插件可帮助编码代理编写 Fiber v3 代码，并将应用从 v2 迁移。
+
+```bash
+# Claude Code
+claude plugin marketplace add gofiber/skills
+claude plugin install fiber@fiber
+
+# Codex
+codex plugin marketplace add gofiber/skills
+codex plugin add fiber@fiber
+```
+
 ## 👍 贡献
 
 如果你想表达**感谢**，和/或支持 `Fiber` 的持续开发：
