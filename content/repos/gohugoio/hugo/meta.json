@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "owner": "gohugoio",
+  "repo": "hugo",
+  "default_branch": "master",
+  "stargazers_count": 90950,
+  "topics": [
+    "blog-engine",
+    "cms",
+    "content-management-system",
+    "documentation-tool",
+    "go",
+    "hugo",
+    "static-site-generator"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "1de0dbc3cbbcad15c8e7e37a94e1c1671fdef1d9",
+    "committed_at": "2026-12-17T08:52:54Z"
+  },
+  "descriptions": {
+    "de": "Das weltweit schnellste Framework zum Erstellen von Websites.",
+    "en": "The world’s fastest framework for building websites.",
+    "es": "El framework más rápido del mundo para crear sitios web.",
+    "fr": "Le framework le plus rapide au monde pour créer des sites web.",
+    "ja": "Web サイト構築のための世界最速フレームワーク。",
+    "ko": "웹사이트 구축을 위한 세계에서 가장 빠른 프레임워크입니다.",
+    "pt": "O framework mais rápido do mundo para criar sites.",
+    "ru": "Самый быстрый в мире фреймворк для создания веб-сайтов.",
+    "zh": "全球最快的网站构建框架。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "1de0dbc3cbbcad15c8e7e37a94e1c1671fdef1d9",
+      "translated_at": "2026-12-24T05:55:53Z"
+    }
+  }
+}
