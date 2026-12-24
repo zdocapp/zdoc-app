@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "owner": "mongodb",
+  "repo": "mongo",
+  "default_branch": "master",
+  "stargazers_count": 28809,
+  "topics": [
+    "c-plus-plus",
+    "database",
+    "mongodb",
+    "nosql"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "c2728e8d826161aa0d8557717a57c603e3b85cda",
+    "committed_at": "2026-04-21T19:20:11Z"
+  },
+  "descriptions": {
+    "de": "Die MongoDB-Datenbank",
+    "en": "The MongoDB Database",
+    "es": "La base de datos MongoDB",
+    "fr": "La base de données MongoDB",
+    "ja": "MongoDB データベース",
+    "ko": "MongoDB 데이터베이스",
+    "pt": "O banco de dados MongoDB",
+    "ru": "База данных MongoDB",
+    "zh": "MongoDB 数据库"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "c2728e8d826161aa0d8557717a57c603e3b85cda",
+      "translated_at": "2026-12-24T04:59:37Z"
+    }
+  }
+}
