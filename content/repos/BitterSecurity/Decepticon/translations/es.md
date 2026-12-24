@@ -10,6 +10,48 @@
     <img src="https://img.shields.io/badge/Language-한국어-red?style=for-the-badge" alt="한국어"/>
   </picture>
 </a>
+<a href="https://zdoc.app/de/BitterSecurity/Decepticon" title="Deutsch — external automatic translation">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Deutsch-B8860B?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-Deutsch-B8860B?style=for-the-badge" alt="Deutsch"/>
+  </picture>
+</a>
+<a href="https://zdoc.app/es/BitterSecurity/Decepticon" title="Español — external automatic translation">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Español-D97706?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-Español-D97706?style=for-the-badge" alt="Español"/>
+  </picture>
+</a>
+<a href="https://zdoc.app/fr/BitterSecurity/Decepticon" title="Français — external automatic translation">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Français-0055A4?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-Français-0055A4?style=for-the-badge" alt="Français"/>
+  </picture>
+</a>
+<a href="https://zdoc.app/ja/BitterSecurity/Decepticon" title="日本語 — external automatic translation">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-日本語-BC002D?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-日本語-BC002D?style=for-the-badge" alt="日本語"/>
+  </picture>
+</a>
+<a href="https://zdoc.app/pt/BitterSecurity/Decepticon" title="Português — external automatic translation">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Português-00843D?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-Português-00843D?style=for-the-badge" alt="Português"/>
+  </picture>
+</a>
+<a href="https://zdoc.app/ru/BitterSecurity/Decepticon" title="Русский — external automatic translation">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Русский-3B6EA5?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-Русский-3B6EA5?style=for-the-badge" alt="Русский"/>
+  </picture>
+</a>
+<a href="https://zdoc.app/zh/BitterSecurity/Decepticon" title="简体中文 — external automatic translation">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-简体中文-C8102E?style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/Language-简体中文-C8102E?style=for-the-badge" alt="简体中文"/>
+  </picture>
+</a>
 
 <div align="center">
   <img src="assets/logo_banner.png" alt="Logotipo de Decepticon">
@@ -18,6 +60,14 @@
 <h1 align="center">Decepticon — Agente autónomo de Red Team</h1>
 
 > **Qué puedes instalar:** La [última versión final de código abierto](https://github.com/BitterSecurity/Decepticon/releases/latest) proporciona la CLI de terminal y su pila de Docker Compose. El entorno de ejecución en Rust es una vista previa opcional desde el código fuente. La aplicación de escritorio no está publicada y no existe una aplicación móvil. Ninguna de las dos forma parte del instalador OSS actual.
+
+## Decepticon Desktop — Acceso anticipado
+
+Próximamente para **macOS, Windows y Linux**. Únete a la lista de espera para ser de los primeros en recibir una notificación cuando se abra el acceso anticipado.
+
+**[Únete a la lista de espera de Desktop →](https://tally.so/r/6DxRLJ?utm_source=github)**
+
+---
 
 <p align="center"><i>"¿Otro hacker de IA? Adivinemos: ejecuta nmap y escribe un informe."</i></p>
 
@@ -67,8 +117,8 @@
 
 <a href="https://discord.gg/TZUYsZgrRG">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Discord-Join%20Us-7289DA?logo=discord&amp;logoColor=white&amp;style=for-the-badge" alt="Únete a nuestro Discord"/>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FTZUYsZgrRG%3Fwith_counts%3Dtrue&amp;query=%24.approximate_member_count&amp;label=Discord&amp;suffix=%20members&amp;color=7289DA&amp;logo=discord&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
+    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FTZUYsZgrRG%3Fwith_counts%3Dtrue&amp;query=%24.approximate_member_count&amp;label=Discord&amp;suffix=%20members&amp;color=7289DA&amp;logo=discord&amp;logoColor=white&amp;style=for-the-badge" alt="Únete a nuestro Discord — número de miembros de la comunidad"/>
   </picture>
 </a>
 <a href="https://decepticon.red">
