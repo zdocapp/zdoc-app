@@ -3,7 +3,7 @@
   "owner": "CopilotKit",
   "repo": "OpenBot",
   "default_branch": "main",
-  "stargazers_count": 16700,
+  "stargazers_count": 16741,
   "topics": [
     "ag-ui",
     "agent-governance",
@@ -18,8 +18,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "69e478e2888fca651096ddcc6474cc32402575fa",
-    "committed_at": "2026-12-22T20:09:52Z"
+    "sha": "a7d62ddc5f716b010bb53fc244fbed161085265b",
+    "committed_at": "2026-12-23T01:39:03Z"
   },
   "descriptions": {
     "de": "Die offene, selbst hostbare Alternative zu geschlossenen KI-Bots. Produktionsreif, vollständig anpassbar und lässt sich in jeden Stack einbinden: beliebiger Agent, beliebiges Modell, beliebiges Tool.",
@@ -34,8 +34,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "69e478e2888fca651096ddcc6474cc32402575fa",
-      "translated_at": "2026-12-23T01:07:44Z"
+      "source_sha": "a7d62ddc5f716b010bb53fc244fbed161085265b",
+      "translated_at": "2026-12-24T03:33:10Z"
     }
   }
 }

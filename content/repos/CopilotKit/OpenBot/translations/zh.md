@@ -332,7 +332,7 @@ docker run -p 3001:3001 --env-file .env \
 
 ## 主要功能界面
 
-每个 Bot 都有八大核心模块，始终按此顺序排列：Conversations（对话）、Routines（例行任务）、Memory（记忆）、Skills（技能）、Apps（应用）、Computer（计算机）、Approvals（审批）与 Activity（活动）。各模块详解见 [OpenBot 工作原理](docs/how-openbot-works.md)。每项最多可在三处配置：单个 Bot 的专属页面、面向所有 Bot 的主菜单（Routines、Memory、Skills、Apps）或 Settings（其余四项），以及团队版中面向全员的 Admin 后台。
+每个 Bot 都有八大核心模块，始终按此顺序排列：Conversations（对话）、Routines（例行任务）、Memory（记忆）、Skills（技能）、Connectors（连接器）、Computer（计算机）、Approvals（审批）与 Activity（活动）。各模块详解见 [OpenBot 工作原理](docs/how-openbot-works.md)。每项最多可在三处配置：单个 Bot 的专属页面、面向所有 Bot 的主菜单（Routines、Memory、Skills、Connectors）或 Settings（其余四项），以及团队版中面向全员的 Admin 后台。
 
 | | 单个 Bot | 所有 Bot | 全员（Admin） |
 | --- | --- | --- | --- |
@@ -340,7 +340,7 @@ docker run -p 3001:3001 --env-file .env \
 | Routines | `/bots/:id/routines` | `/routines` | `/admin/proactive` (Proactivity) |
 | Memory | `/bots/:id/memory` | `/memory` | |
 | Skills | `/bots/:id/skills` | `/skills` | `/admin/skills`, `/admin/learning` |
-| Apps | `/bots/:id/apps` | `/connections` | `/admin/plugins`, `/admin/components`, `/admin/playground` |
+| Connectors | `/bots/:id/apps` | `/connections` | `/admin/plugins`, `/admin/components`, `/admin/playground` |
 | Computer | `/bots/:id/computer` | `/settings/computer` | `/admin/computers` |
 | Approvals | `/bots/:id/approvals` | `/settings/approvals` | `/admin/approvals`, `/admin/boundaries`, `/admin/what-if` |
 | Activity | `/bots/:id/activity` | `/settings/activity`（个人版） | `/admin/audit` |
