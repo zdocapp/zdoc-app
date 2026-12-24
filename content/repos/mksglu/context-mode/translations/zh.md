@@ -6,7 +6,7 @@
 
 [![npm downloads](https://img.shields.io/npm/dt/context-mode?label=npm%20downloads)](https://www.npmjs.com/package/context-mode) [![GitHub stars](https://img.shields.io/github/stars/mksglu/context-mode?style=flat&color=yellow)](https://github.com/mksglu/context-mode) [![Discord](https://img.shields.io/discord/1478479412700909750?label=Discord&logo=discord&color=5865f2)](https://discord.gg/DCN9jUgN5v) [![License: ELv2](https://img.shields.io/badge/License-ELv2-blue.svg)](LICENSE)
 
-**44K GitHub Stars · 130 万次 npm 下载**（统计于 2026-12-22，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
+**44K GitHub Stars · 130 万次 npm 下载**（统计于 2026-12-23，见 [stats.json](stats.json)）· 曾登上 Hacker News 首页与 GitHub Trending：[图表与数据来源](#adoption-stars-and-npm-downloads)
 
 > Context Mode 插件免费且本地运行，源码公开于 GitHub。**Context Mode Gateway** 则是独立的托管服务，需要单独的账号与订阅。它将同样的理念从工具输出延伸至整个对话：Gateway Recall 让长会话保持可检索，Gateway Memory 则可在不同会话与工具之间共享 Agent 学到的知识。[了解 Gateway 的工作原理](https://contextmode.ai/docs/how-saving-works?utm_source=github&utm_medium=readme&utm_content=quote)
 
@@ -582,7 +582,7 @@ Agent 内置命令：`/ctx-stats` 显示 `ctx_stats` 结果，`/ctx-doctor` 运�
 | 调用 | 触发时机 | 源码文件 |
 |---|---|---|
 | 为 `ctx_index` 抓取 URL | 你的 Agent 请求读取某个页面。抓取逻辑会拦截私有及链路本地地址，校验主机名解析出的每个地址，仅连接已校验地址，并在每次重定向时重新校验。 | [fetch.ts](src/core/sandbox/fetch.ts) |
-| 读取一次 npm dist-tags，并以 `git ls-remote` 获取发布标签作为回退 | 你运行 `context-mode doctor` 检查新版本时 | [doctor-env.ts](src/core/ops/doctor-env.ts) |
+| 从 npm 所用的镜像源（你的 `.npmrc` 镜像，否则为 registry.npmjs.org）读取一次 npm dist-tags，并以 `git ls-remote` 获取发布标签作为回退 | 你运行 `context-mode doctor` 检查新版本时 | [doctor-env.ts](src/core/ops/doctor-env.ts) |
 | `npm i -g context-mode` 或 `gh issue create` | 你运行 `context-mode upgrade`，或按键发送调试报告时 | [commands.ts](src/cli/commands.ts) |
 | Agent 自身的安装命令（npm 或 git） | 你执行安装或更新时 | 你的 Agent |
 
