@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "owner": "mrdoob",
+  "repo": "three.js",
+  "default_branch": "dev",
+  "stargazers_count": 122374,
+  "topics": [
+    "3d",
+    "augmented-reality",
+    "canvas",
+    "html5",
+    "javascript",
+    "svg",
+    "virtual-reality",
+    "webaudio",
+    "webgl",
+    "webgl2",
+    "webgpu",
+    "webxr"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "7237aa514f305d2e3011a984673c07921076e2b6",
+    "committed_at": "2025-11-01T00:39:23Z"
+  },
+  "descriptions": {
+    "de": "JavaScript-3D-Bibliothek.",
+    "en": "JavaScript 3D Library.",
+    "es": "Biblioteca 3D de JavaScript.",
+    "fr": "Bibliothèque 3D JavaScript.",
+    "ja": "JavaScript 3D ライブラリ。",
+    "ko": "JavaScript 3D 라이브러리입니다.",
+    "pt": "Biblioteca 3D em JavaScript.",
+    "ru": "Библиотека 3D на JavaScript.",
+    "zh": "JavaScript 3D 库。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "7237aa514f305d2e3011a984673c07921076e2b6",
+      "translated_at": "2026-12-24T05:31:01Z"
+    }
+  }
+}
