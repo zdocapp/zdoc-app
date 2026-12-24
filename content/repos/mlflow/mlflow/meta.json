@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "owner": "mlflow",
+  "repo": "mlflow",
+  "default_branch": "master",
+  "stargazers_count": 29718,
+  "topics": [
+    "agentops",
+    "agents",
+    "ai",
+    "ai-governance",
+    "apache-spark",
+    "evaluation",
+    "langchain",
+    "llm-evaluation",
+    "llm-observability",
+    "llmops",
+    "machine-learning",
+    "mlflow",
+    "mlops",
+    "model-management",
+    "observability",
+    "open-source",
+    "openai",
+    "prompt-engineering",
+    "self-hosted",
+    "tracing"
+  ],
+  "featured": false,
+  "has_zdoc_link": false,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "af43ac46e58bb5f59eebce8360d33985009d0ba9",
+    "committed_at": "2026-12-14T12:58:54Z"
+  },
+  "descriptions": {
+    "de": "Die Open-Source-Plattform für AI-Engineering für Agents, LLMs und ML-Modelle. MLflow ermöglicht Teams jeder Größe, produktionsreife AI-Anwendungen zu debuggen, zu evaluieren, zu überwachen und zu optimieren, während Kosten kontrolliert und der Zugriff auf Modelle und Daten verwaltet werden.",
+    "en": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+    "es": "La plataforma de código abierto de ingeniería de AI para agents, LLMs y modelos de ML. MLflow permite a equipos de todos los tamaños depurar, evaluar, monitorear y optimizar aplicaciones de AI de calidad de producción mientras controlan costos y gestionan el acceso a modelos y datos.",
+    "fr": "La plateforme open source d'ingénierie AI pour les agents, les LLMs et les modèles ML. MLflow permet aux équipes de toutes tailles de déboguer, évaluer, surveiller et optimiser des applications AI de qualité production tout en maîtrisant les coûts et en gérant l'accès aux modèles et aux données.",
+    "ja": "Agents、LLM、ML モデル向けのオープンソース AI エンジニアリングプラットフォーム。MLflow により、あらゆる規模のチームがコストを抑えつつモデルとデータへのアクセスを管理しながら、本番品質の AI アプリケーションをデバッグ、評価、監視、最適化できます。",
+    "ko": "Agents, LLM 및 ML 모델을 위한 오픈 소스 AI 엔지니어링 플랫폼입니다. MLflow를 통해 모든 규모의 팀이 비용을 제어하고 모델과 데이터에 대한 접근을 관리하면서 프로덕션 품질의 AI 애플리케이션을 디버그, 평가, 모니터링 및 최적화할 수 있습니다.",
+    "pt": "A plataforma open source de engenharia de AI para agents, LLMs e modelos de ML. O MLflow permite que equipes de todos os tamanhos depurem, avaliem, monitorem e otimizem aplicações de AI com qualidade de produção, controlando custos e gerenciando o acesso a modelos e dados.",
+    "ru": "Открытая платформа для AI-инженерии для agents, LLM и ML-моделей. MLflow позволяет командам любого размера отлаживать, оценивать, мониторить и оптимизировать AI-приложения производственного качества, контролируя затраты и управляя доступом к моделям и данным.",
+    "zh": "面向 agents、LLM 和 ML 模型的开源 AI 工程平台。MLflow 让各种规模的团队都能调试、评估、监控和优化生产级 AI 应用，同时控制成本并管理对模型和数据的访问。"
+  },
+  "translations": {
+    "zh": {
+      "source_sha": "af43ac46e58bb5f59eebce8360d33985009d0ba9",
+      "translated_at": "2026-12-24T06:11:26Z"
+    }
+  }
+}
