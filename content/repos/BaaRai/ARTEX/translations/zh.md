@@ -467,6 +467,10 @@ ARTEX_ANTIPOLL_MUTATE_TOOLS=mcp__foo__custom_action
 **噪声配置档（默认关闭）**：`ARTEX_NOISE_PROFILE` 用于控制 ARTEX 发往目标的请求速率（WebFetch、HTTP 自定义工具、信息增强探测）。未设置或设为 `off` 时保持默认行为：不限速、不缓存。`quiet` = 每主机 2 次/秒（突发 4，并发在途 1），`balanced` = 5 次/秒（突发 10，并发在途 2），`aggressive` = 20 次/秒（突发 40，并发在途 4）。启用配置档后会加入随机抖动、遇到 429/503 自动退避（遵守 `Retry-After`、有界重试、仅限 GET/HEAD/OPTIONS）、对相同的在途 GET 请求去重并做短时缓存（60/30/10 秒；绝不缓存 POST/PUT/PATCH/DELETE），且每分钟记录一条按主机统计的噪声日志。`ARTEX_TARGET_USER_AGENT` 可为未携带 User-Agent 的目标请求设置默认值。开启流量捕获时，经代理运行的 Bash 命令（如 curl、wget、python-requests）也会按同一主机速率与抖动进行节流，并计入相同的按主机统计行。并发在途上限、重试与缓存仅适用于 ARTEX 自身发出的请求。该机制属于尽力而为的限速，而非安全边界。nmap 等原始扫描器不会被节流，绕过代理的命令（如 `--noproxy` 或清除代理环境变量）亦然。关闭流量捕获时，从 Bash 启动的任何命令均不节流。不过低速慢扫提示词块在所有情况下都会提供限速参数。
 System settings 中的 **Target noise** 卡片可在运行时切换配置档（无需重启）并展示按主机统计的计数器；一旦保存，该设置优先级高于 `ARTEX_NOISE_PROFILE`。
 
+**目标退避与无效扫描检测（开启流量捕获时默认启用）**：无论噪声配置如何，只要某主机对经代理发送的请求返回限流响应（429、带 `Retry-After` 的 503 或人机验证），系统就会暂停向其发包（等待时间取 `Retry-After`，最长 30 秒），随后改为一次仅发送一个请求，并在目标恢复正常响应后重新全速运行。设置 `ARTEX_TARGET_BACKOFF=off` 可关闭此功能。当 Worker 在某主机的不同路径上连续收到 400 次“not found”响应且未发现任何新路由时，其 Bash 输出结果会给出提示；达到 1600 次时，该命令会被终止。一旦发现新路由，计数将重新开始。若某主机对所有未知路径均返回同一页面，其响应同样计为“not found”。可通过 `ARTEX_NOT_FOUND_STORM` 调整上述 400 次的阈值，设为 `off` 则关闭该检测。
+
+**工具提示（开启流量捕获时默认启用）**：当 Worker 在 Bash 中手动执行某项可由预编译工具精确完成的操作时，命令输出结果会直接给出对应工具的名称。在同一端点上出现 3 个被 WAF 拒绝（403/406）的不同请求时，会提示使用 RawHTTP `waf_differential`；对同一状态变更请求并发发送多个副本，或向 `/redeem`、`/transfer` 等路由发送 3 个状态变更请求时，会提示使用 RaceHTTP；在单个请求中手动构造冲突的报文成帧头（同时包含 `Transfer-Encoding` 与 `Content-Length`，或其中任一标头重复出现）时，会提示使用 RawHTTP `desync_probe`。每类意图仅提示一次（WAF 类按端点计次），且绝不会终止命令。设置 `ARTEX_BASH_PREEMPT_REPEAT=off` 会将此提示与循环检测一并关闭。
+
 **DNS 信息增强出站（独立边界）**：异步信息增强引擎会直接查询 DNS，而不经过录制代理，因此已配置的 HTTP 代理既不会承载也不会隐藏这些解析请求。`ARTEX_DNS_RESOLVERS` 用于选择解析器：未设置时使用部署环境的 `/etc/resolv.conf`，`off` 禁用 DNS 信息增强，逗号分隔的 `IP`、`IP:port` 或 `host:port` 列表则将其限制在指定解析器内。若无可用解析器，信息增强会保持禁用，而不会回退到公共解析器。
 
 **扫描器 User-Agent（按任务可选）** 会为受支持的目标请求附加稳定的 ARTEX User-Agent，方便防守方将其与已批准的评估关联起来。详见 [配置与 WAF 排查指南](docs/scanner-user-agent.md)。
