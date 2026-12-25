@@ -39,9 +39,11 @@ function sanitizeFoundZdocUrls(urls) {
     .slice(0, 3);
 }
 
-export function isValidSlug(s) {
+export function isValidSlug(s, { allowSelf = true } = {}) {
   const lower = String(s || "").toLowerCase();
-  return SLUG_RE.test(s) && lower !== "owner/repo" && lower !== `${GITHUB_OWNER}/${GITHUB_REPO}`.toLowerCase();
+  if (!SLUG_RE.test(s) || lower === "owner/repo") return false;
+  if (!allowSelf && lower === `${GITHUB_OWNER}/${GITHUB_REPO}`.toLowerCase()) return false;
+  return true;
 }
 
 export function extractSlugFromIssue(titleRaw, bodyRaw) {
@@ -54,16 +56,24 @@ export function extractSlugFromIssue(titleRaw, bodyRaw) {
   const text = `${title}\n${body}`;
   const urlRe =
     /https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app|readme-i18n\.com)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/gi;
+  let selfUrlFallback = "";
   for (const m of text.matchAll(urlRe)) {
     const candidate = `${m[1]}/${m[2].replace(/\.git$/, "")}`;
-    if (isValidSlug(candidate)) return candidate;
+    if (isValidSlug(candidate, { allowSelf: false })) return candidate;
+    if (!selfUrlFallback && isValidSlug(candidate)) {
+      selfUrlFallback = candidate;
+    }
   }
 
+  let selfLineFallback = "";
   for (const line of text.split(/\r?\n/).map((l) => l.trim())) {
     const cleaned = line.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
-    if (isValidSlug(cleaned)) return cleaned;
+    if (isValidSlug(cleaned, { allowSelf: false })) return cleaned;
+    if (!selfLineFallback && isValidSlug(cleaned)) {
+      selfLineFallback = cleaned;
+    }
   }
-  return "";
+  return selfUrlFallback || selfLineFallback || "";
 }
 
 export function extractIssueNotes(bodyRaw) {

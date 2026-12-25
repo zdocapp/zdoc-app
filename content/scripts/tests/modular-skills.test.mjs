@@ -5,6 +5,7 @@ import path from "node:path";
 import test from "node:test";
 import { analyzeReadmeDiff } from "../diff-summary.mjs";
 import { createBlindMapping, evaluateCandidates, parseCandidateSpec } from "../eval-metrics.mjs";
+import { extractSlugFromIssue, isValidSlug } from "../lib/issue-templates.mjs";
 import { detectNativeLangReadmes, hasNativeChineseReadme } from "../lib/readme-utils.mjs";
 import {
   DEFAULT_OUTREACH_LOG_PATH,
@@ -394,4 +395,26 @@ test("evaluateTranslationContent & eval-metrics compute hard metrics and determi
   } finally {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   }
+});
+
+test("extractSlugFromIssue supports self-repo zdocapp/zdoc-app without hijacking other repo requests", () => {
+  assert.equal(isValidSlug("zdocapp/zdoc-app"), true);
+  assert.equal(isValidSlug("zdocapp/zdoc-app", { allowSelf: false }), false);
+  assert.equal(isValidSlug("owner/repo"), false);
+
+  assert.equal(
+    extractSlugFromIssue("[Add Repo] zdocapp/zdoc-app", "https://github.com/zdocapp/zdoc-app"),
+    "zdocapp/zdoc-app"
+  );
+  assert.equal(
+    extractSlugFromIssue("Add self repo", "Please index https://github.com/zdocapp/zdoc-app"),
+    "zdocapp/zdoc-app"
+  );
+  assert.equal(
+    extractSlugFromIssue(
+      "Please add my project",
+      "Submitted via https://github.com/zdocapp/zdoc-app/issues/new for https://github.com/acme/demo"
+    ),
+    "acme/demo"
+  );
 });

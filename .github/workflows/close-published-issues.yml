@@ -74,9 +74,11 @@ jobs:
             const SLUG_RE = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
 
             const repoFullName = `${context.repo.owner}/${context.repo.repo}`.toLowerCase();
-            const isValidSlug = (s) => {
+            const isValidSlug = (s, allowSelf = false) => {
               const lower = String(s || "").toLowerCase();
-              return SLUG_RE.test(s) && lower !== "owner/repo" && lower !== repoFullName;
+              if (!SLUG_RE.test(s) || lower === "owner/repo") return false;
+              if (!allowSelf && lower === repoFullName) return false;
+              return true;
             };
 
             const extractSlugFromIssue = (titleRaw, bodyRaw) => {
@@ -84,21 +86,25 @@ jobs:
               const body = bodyRaw || "";
 
               const cleanedTitle = title.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
-              if (isValidSlug(cleanedTitle)) return cleanedTitle;
+              if (isValidSlug(cleanedTitle, true)) return cleanedTitle;
 
               const text = `${title}\n${body}`;
               const urlRe =
                 /https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app|readme-i18n\.com)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/gi;
+              let selfUrlFallback = "";
               for (const m of text.matchAll(urlRe)) {
                 const candidate = `${m[1]}/${m[2].replace(/\.git$/, "")}`;
                 if (isValidSlug(candidate)) return candidate;
+                if (!selfUrlFallback && isValidSlug(candidate, true)) selfUrlFallback = candidate;
               }
 
+              let selfLineFallback = "";
               for (const line of text.split(/\r?\n/).map((l) => l.trim())) {
                 const cleaned = line.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
                 if (isValidSlug(cleaned)) return cleaned;
+                if (!selfLineFallback && isValidSlug(cleaned, true)) selfLineFallback = cleaned;
               }
-              return "";
+              return selfUrlFallback || selfLineFallback || "";
             };
 
             // 1. Load open Issues labeled `approved`

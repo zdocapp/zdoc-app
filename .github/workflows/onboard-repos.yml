@@ -81,33 +81,40 @@ jobs:
             fs.mkdirSync(".tmp", { recursive: true });
 
             const slugRe = /^([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})$/;
-            const isValidSlug = (s) => {
+            const selfRepoFullName = `${context.repo.owner}/${context.repo.repo}`.toLowerCase();
+            const isValidSlug = (s, allowSelf = false) => {
               const lower = s.toLowerCase();
-              return slugRe.test(s) && lower !== "owner/repo" && lower !== "zdocapp/zdoc-app";
+              if (!slugRe.test(s) || lower === "owner/repo") return false;
+              if (!allowSelf && lower === selfRepoFullName) return false;
+              return true;
             };
 
             const extractSlugFromIssue = (titleRaw, bodyRaw) => {
               const title = (titleRaw || "").trim();
               const body = bodyRaw || "";
 
-              // 1. Prefer explicit [Add Repo] or [Onboard Failed] owner/repo in title
+              // 1. Prefer explicit [Add Repo] or [Onboard Failed] owner/repo in title (allows self-repo)
               const cleanedTitle = title.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
-              if (isValidSlug(cleanedTitle)) return cleanedTitle;
+              if (isValidSlug(cleanedTitle, true)) return cleanedTitle;
 
-              // 2. Match GitHub or zdoc URLs in title/body (excluding zdocapp/zdoc-app)
+              // 2. Match GitHub or zdoc URLs in title/body (prefer non-self repos first; allow self-repo fallback)
               const text = `${title}\n${body}`;
               const urlRe = /https?:\/\/(?:www\.)?(?:github\.com|zdoc\.app|readme-i18n\.com)\/(?:(?:de|en|es|fr|ja|ko|pt|ru|zh)\/)?([A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?)\/([A-Za-z0-9._-]{1,100})/gi;
+              let selfUrlFallback = "";
               for (const m of text.matchAll(urlRe)) {
                 const candidate = `${m[1]}/${m[2].replace(/\.git$/, "")}`;
                 if (isValidSlug(candidate)) return candidate;
+                if (!selfUrlFallback && isValidSlug(candidate, true)) selfUrlFallback = candidate;
               }
 
               // 3. Fallback to standalone owner/repo lines
+              let selfLineFallback = "";
               for (const line of text.split(/\r?\n/).map((l) => l.trim())) {
                 const cleaned = line.replace(/^\[(?:Add Repo|Onboard Failed)\]\s*/i, "").trim().replace(/\.git$/, "");
                 if (isValidSlug(cleaned)) return cleaned;
+                if (!selfLineFallback && isValidSlug(cleaned, true)) selfLineFallback = cleaned;
               }
-              return "";
+              return selfUrlFallback || selfLineFallback || "";
             };
 
             const eventName = process.env.EVENT_NAME || "";
