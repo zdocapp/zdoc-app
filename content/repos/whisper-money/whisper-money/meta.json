@@ -3,7 +3,7 @@
   "owner": "whisper-money",
   "repo": "whisper-money",
   "default_branch": "main",
-  "stargazers_count": 1160,
+  "stargazers_count": 1163,
   "topics": [
     "budgeting",
     "money-management",
@@ -18,8 +18,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "94d06d0809299858067ba86afc8844a376a47117",
-    "committed_at": "2026-12-07T08:59:28Z"
+    "sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+    "committed_at": "2026-12-24T17:16:48Z"
   },
   "descriptions": {
     "de": "Verstehe deine persönlichen Finanzen. Vergiss Excel, probiere Whisper Money.",
@@ -34,36 +34,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     },
     "es": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     },
     "fr": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     },
     "ja": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     },
     "ko": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     },
     "pt": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     },
     "ru": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     },
     "zh": {
-      "source_sha": "94d06d0809299858067ba86afc8844a376a47117",
-      "translated_at": "2026-12-08T01:18:00Z"
+      "source_sha": "7fb9aefa30d9016bb1e32159d43690474c981388",
+      "translated_at": "2026-12-25T00:01:36Z"
     }
   }
 }

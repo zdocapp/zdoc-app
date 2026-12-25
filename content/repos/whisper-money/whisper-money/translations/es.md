@@ -175,6 +175,8 @@ La plantilla incluye:
 | `STRIPE_WEBHOOK_SECRET` | -                    | Secreto de firma de webhook de Stripe                                                                                                    |
 | `AI_PROVIDER`           | `gemini`             | Proveedor de IA para todas las funciones de IA (`gemini`, `ollama`, `openai`, ...)                                                       |
 | `ENABLEBANKING_APP_ID`  | -                    | Activa las [conexiones bancarias](#bank-connections-open-banking); en blanco las deja desactivadas                                       |
+| `RUN_SCHEDULER`         | `true`               | Establécelo en `false` para mantener el programador detenido en este contenedor (los trabajadores de cola siguen ejecutándose). Solo `true` o `false` |
+| `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY` | - | Claves de firma de OAuth. En blanco: el contenedor conserva un par generado en `storage/keys/oauth-*.key` y lo reutiliza en cada despliegue. Para rotarlo, elimina `storage/keys/oauth-*.key` y `storage/oauth-*.key`, y luego reinicia |
 
 ## Conexiones bancarias (Banca abierta)
 

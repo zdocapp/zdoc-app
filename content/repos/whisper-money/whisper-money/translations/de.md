@@ -175,6 +175,8 @@ Die Vorlage enthält:
 | `STRIPE_WEBHOOK_SECRET` | -        | Stripe-Webhook-Signierschlüssel                                                                                                      |
 | `AI_PROVIDER`           | `gemini` | KI-Anbieter für jede KI-Funktion (`gemini`, `ollama`, `openai`, ...)                                                                |
 | `ENABLEBANKING_APP_ID`  | -        | Aktiviert [Bankverbindungen](#bank-connections-open-banking); leer lässt sie ausgeschaltet                                         |
+| `RUN_SCHEDULER`         | `true`   | Auf `false` setzen, um den Scheduler in diesem Container gestoppt zu halten (die Queue-Worker laufen weiterhin). Nur `true` oder `false` |
+| `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY` | - | OAuth-Signierschlüssel. Leer: Der Container behält ein generiertes Paar in `storage/keys/oauth-*.key` und verwendet es bei jedem Deployment erneut. Zum Rotieren `storage/keys/oauth-*.key` und `storage/oauth-*.key` löschen und anschließend neu starten |
 
 ## Bankverbindungen (Open Banking)
 

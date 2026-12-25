@@ -175,6 +175,8 @@ Whisper Money 可以使用我们的 Docker Compose 模板轻松部署到 [Coolif
 | `STRIPE_WEBHOOK_SECRET` | -       | Stripe Webhook 签名密钥                                                                                                           |
 | `AI_PROVIDER`           | `gemini`| 所有 AI 功能的 AI 提供商（`gemini`、`ollama`、`openai`、...）                                                                    |
 | `ENABLEBANKING_APP_ID`  | -       | 启用[银行连接](#bank-connections-open-banking)；留空则保持关闭                                                                     |
+| `RUN_SCHEDULER`         | `true`  | 设为 `false` 可在此容器中保持调度器停止（队列工作进程仍会运行）。仅接受 `true` 或 `false` |
+| `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY` | - | OAuth 签名密钥。留空时：容器会在 `storage/keys/oauth-*.key` 中保留一对生成的密钥，并在每次部署时复用。若要轮换，请删除 `storage/keys/oauth-*.key` 和 `storage/oauth-*.key`，然后重启 |
 
 ## 银行连接（开放银行）
 

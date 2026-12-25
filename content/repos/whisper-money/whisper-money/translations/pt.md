@@ -175,6 +175,8 @@ O modelo inclui:
 | `STRIPE_WEBHOOK_SECRET` | -       | Segredo de assinatura de webhook do Stripe                                                                                            |
 | `AI_PROVIDER`           | `gemini`| Provedor de IA para todos os recursos de IA (`gemini`, `ollama`, `openai`, ...)                                                        |
 | `ENABLEBANKING_APP_ID`  | -       | Ativa as [conexões bancárias](#bank-connections-open-banking); em branco as mantém desativadas                                       |
+| `RUN_SCHEDULER`         | `true`  | Defina como `false` para manter o agendador parado neste contêiner (os workers de fila continuam em execução). Apenas `true` ou `false` |
+| `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY` | - | Chaves de assinatura OAuth. Em branco: o contêiner mantém um par gerado em `storage/keys/oauth-*.key` e o reutiliza em cada implantação. Para rotacioná-lo, exclua `storage/keys/oauth-*.key` e `storage/oauth-*.key` e reinicie |
 
 ## Conexões bancárias (Open Banking)
 

@@ -175,6 +175,8 @@ Whisper Money можно легко развернуть на [Coolify](https://
 | `STRIPE_WEBHOOK_SECRET` | -            | Секрет подписи вебхука Stripe                                                                                                         |
 | `AI_PROVIDER`           | `gemini`     | Провайдер ИИ для всех функций ИИ (`gemini`, `ollama`, `openai`, ...)                                                                  |
 | `ENABLEBANKING_APP_ID`  | -            | Включает [банковские подключения](#bank-connections-open-banking); пустое значение оставляет их выключенными                          |
+| `RUN_SCHEDULER`         | `true`       | Установите `false`, чтобы планировщик оставался остановленным в этом контейнере (воркеры очереди при этом продолжают работать). Только `true` или `false` |
+| `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY` | - | Ключи подписи OAuth. Пусто: контейнер хранит сгенерированную пару в `storage/keys/oauth-*.key` и переиспользует её при каждом развёртывании. Для ротации удалите `storage/keys/oauth-*.key` и `storage/oauth-*.key`, затем перезапустите |
 
 ## Банковские подключения (Open Banking)
 

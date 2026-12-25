@@ -175,6 +175,8 @@ Whisper Money は、Docker Compose テンプレートを使用して [Coolify](h
 | `STRIPE_WEBHOOK_SECRET` | -          | Stripe Webhook 署名シークレット                                                                                                   |
 | `AI_PROVIDER`           | `gemini`   | すべての AI 機能の AI プロバイダ（`gemini`、`ollama`、`openai`、...）                                                            |
 | `ENABLEBANKING_APP_ID` | -          | [銀行接続](#bank-connections-open-banking)を有効化；空欄ではオフのまま                                                             |
+| `RUN_SCHEDULER`         | `true`     | このコンテナでスケジューラを停止したままにするには `false` に設定します（キューワーカーは引き続き動作します）。`true` または `false` のみ指定可能 |
+| `PASSPORT_PRIVATE_KEY` / `PASSPORT_PUBLIC_KEY` | - | OAuth 署名鍵。空欄の場合、コンテナは生成した鍵ペアを `storage/keys/oauth-*.key` に保持し、デプロイのたびに再利用します。ローテーションするには `storage/keys/oauth-*.key` と `storage/oauth-*.key` を削除してから再起動してください |
 
 ## 銀行接続（オープンバンキング）
 
