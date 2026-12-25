@@ -47,7 +47,7 @@ uv tool install reverse-api-engineer   # or: pip install reverse-api-engineer
 
 安全版 `cryptography` 依赖已不再支持 Intel macOS 或 32 位 Windows。请使用 Linux（包括 Intel 硬件）、Apple Silicon macOS 或 64 位 Windows。在已淘汰平台上安装可能会尝试不受支持的源码构建（需要 Rust 与 OpenSSL 开发工具），该安装路径不受支持。请勿降级 `cryptography` 以恢复旧版 wheel。详见[上游平台变更说明](https://cryptography.io/en/latest/changelog/#v49-0-0)。
 
-智能体模式（默认）通过 Node.js 浏览器工具链进行抓包：包括浏览器 MCP 服务器（Playwright 或 Chrome DevTools，rae 会按锁定版本在 `~/.reverse-api/node` 下安装一次）或 Vercel `agent-browser` CLI，无需额外安装 Python 包。**手动模式（Manual mode）** 会驱动本地 Playwright 浏览器，包含在可选的 `[manual]` 扩展依赖中：
+智能体模式（默认）通过 Node.js 浏览器工具链进行抓包：包括浏览器 MCP 服务器（Playwright 或 Chrome DevTools，rae 会按锁定版本在 `~/.reverse-api/node` 下安装一次）或 Vercel `agent-browser` CLI，无需额外安装 Python 包。**手动模式（Manual mode）** 会打开你已安装的 Google Chrome。若机器上没有 Chrome，可选的 `[manual]` 扩展依赖会提供 Playwright 的浏览器：
 
 ```bash
 uv tool install "reverse-api-engineer[manual]"   # or: pip install "reverse-api-engineer[manual]"
@@ -82,6 +82,12 @@ reverse-api-engineer
 | `agent` | 由 AI 智能体自主驱动抓包（Playwright 或 Chrome MCP，或 Vercel agent-browser CLI）。 |
 | `engineer` | 基于先前的抓包记录重新生成代码（`engineer <run_id>`）。在会话中默认作用于输入框上方显示的最近一次含 HAR 的运行；使用 `/engineer` 可选择其他运行。该模式依赖 HAR 文件，因此仅适用于 `auto`、`agent-browser` 和手动模式，不适用于 chrome-mcp 运行。 |
 
+手动模式会记录其窗口中的每个标签页和弹出窗口，浏览器在首次使用时选择（配置中的 `manual_browser`，或 `/settings`）：
+- **rae**：使用独立配置文件的单独 Chrome，位于 `~/.reverse-api/chrome`。你登录过的站点在下次抓包时仍保持登录状态。
+- **mine**：打开你自己 Chrome 的新窗口，已处于登录状态。rae 会附着到该窗口的标签页及其打开的弹出窗口，而不会附着到你的其他窗口。请在 `chrome://inspect/#remote-debugging` 中开启一次远程调试，并在 Chrome 询问时点击允许。通过链接在该窗口中打开的标签页可能在 rae 跟随之前就已加载：rae 会提示这一点，重新加载该标签页即可完整记录。
+
+录制内容包含你在该窗口中访问站点的 Cookie 和令牌。
+
 智能体模式提供方：
 - **chrome-mcp**（新配置的默认项；已有 `config.json` 将保留原提供方）：直接驱动你本机的 Chrome，从而保留现有登录会话与 Cookie。需要 Node.js 20.19+；有头模式（headed）还需要打开 Chrome 146+ 并在 `chrome://inspect/#remote-debugging` 中启用自动连接，且运行启动时需有人在电脑前同意 Chrome 的连接提示。对于有头模式，rae 会在启动前检查 Chrome 远程调试端口是否可达（不检查 Chrome 或 Node 版本），若不可达则停止并给出配置步骤；`agent --dry-run` 也会显示相同检查。无头模式（headless）会跳过该检查。`--headless` 会启动一个不带个人会话的独立无头 Chrome。如需连接另一台机器或容器中的 Chrome，请将 `chrome_browser_url`（或 `RAE_CHROME_BROWSER_URL`，或在 `/settings` 中）设为其 DevTools 地址（如 `http://172.17.0.1:9222`），rae 将直接附着到该地址而非自动连接。该模式不保存 HAR 文件，因此无法用 `engineer <run_id>` 重新生成，请改为重新运行 `agent`。
 - **auto**：Playwright MCP，自动录制 HAR，无需额外配置 Chrome。
@@ -105,8 +111,9 @@ agent-browser skills list >/dev/null
   "agent_browser_notes": "",
   "antigravity_model": "gemini-4-hydrogen",
   "antigravity_thinking_level": null,
-  "claude_code_model": "claude-sonnet-4-6",
+  "claude_code_model": "claude-sonnet-5-6",
   "claude_setting_sources": [],
+  "manual_browser": null,
   "ollama_auto_start": true,
   "ollama_base_url": "http://127.0.0.1:11434",
   "opencode_auto_start": true,
@@ -130,11 +137,12 @@ agent-browser skills list >/dev/null
   "real_time_sync": true,
   "generate_cli": false,
   "generate_mcp": false,
+  "sandbox": false,
   "sdk": "claude"
 }
 ```
 
-- **模型（Models）**：支持 Sonnet 5.5、Opus 5.5（能力最强）、Opus 4.6 与 Haiku 5.5（速度最快）。在你选择其他模型前，默认仍为 Sonnet 4.6；配置文件和 `--model` 仍接受 Sonnet 4.6 与 Haiku 4.5。OpenCode 模型列表请参阅 [models.dev](https://models.dev)。
+- **模型（Models）**：支持 Sonnet 5.6（默认）、Sonnet 5.5、Opus 5.6（能力最强）、Opus 5.5、Opus 4.6 与 Haiku 5.5（速度最快）。配置文件和 `--model` 仍接受 Sonnet 4.6 与 Haiku 4.5。OpenCode 模型列表请参阅 [models.dev](https://models.dev)。
 - **SDK**：可选 `claude`（默认）、`opencode`、`codex`（OpenAI Codex）、`cursor`、`copilot`（GitHub Copilot）、`hermes`、`agy`（Antigravity CLI，使用你的 agy 登录态）或 `antigravity`（Antigravity SDK，需配置 Gemini API 密钥）。
 - **Copilot**：只要 Copilot 持续发送事件，会话就会保持运行。`copilot_silence_limit`（单位：秒，或环境变量 `RAE_COPILOT_SILENCE_LIMIT`）用于设置无事件超时停止时长；为 `null` 时默认为 600 秒。
 - **Hermes**：通过 [`hermes` CLI](https://hermes-agent.nousresearch.com/docs)（而非 SDK）对已保存的抓包记录进行逆向工程。需要通过官方安装脚本安装的 Hermes Agent v2026.9.21 或更高版本（PyPI 上的版本较旧）：macOS、Linux 与 WSL2 上运行 `curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash`，Windows PowerShell 中运行 `iex (irm https://hermes-agent.nousresearch.com/install.ps1)`。在 rae 中无需配置 API 密钥：模型、提供方和认证均使用你自己的 Hermes 配置。`hermes_model` 与 `hermes_provider` 可覆盖该配置使用的模型，保持 `null` 则沿用 Hermes 当前选择；`hermes_max_turns` 可覆盖 Hermes 配置中的最大轮次限制。运行时会启用 `--ignore-rules`，因此工作区内的 `AGENTS.md` 或 `CLAUDE.md` 不会干扰执行。费用根据 CLI 上报的 token 数估算，若模型无已知定价则显示为 0。该后端仅支持 `engineer` 模式：当 `sdk` 为 `hermes` 时，`agent` 命令会在打开浏览器前停止；请先使用 `claude`、`opencode`、`copilot` 或 `cursor` 抓包，再将 `sdk` 切回 `hermes` 对该次运行进行工程化生成。`agent --dry-run` 会给出同样提示。
@@ -197,6 +205,27 @@ reverse-api-engineer run <run_id> --file api_client.py \
   --no-interactive --auto-install -- --org acme
 ```
 
+一次处理多个站点，每个站点使用独立进程和独立浏览器：
+
+```bash
+reverse-api-engineer batch sites.txt -p "list every open job of {url}: title, town, link" \
+  --parallel 4 --max-cost 0.50 --max-total-cost 10 > results.ndjson
+```
+
+`sites.txt` 每行一个 URL，或一个 JSON 对象，包含 `url`、可选的独立 `prompt`，以及你希望在其结果中作为 `input` 返回的其他内容。每个完成的运行输出一行 NDJSON：包含下表中的字段，以及 `outcome`（`ok`、`partial`、`unverified`（没有任何信息表明列表完整）、`empty`、`not_found`、`blocked`、`budget`、`error`）、`reason`、`cost_usd`、`duration_s`、`model`、`rae_version` 和 `output_dir`。最后一行是汇总信息。`--resume results.ndjson` 会跳过此前批次中已成功的站点。
+
+`--effort high` 设置该命令中模型的思考力度，适用于 `agent`、`engineer` 和 `batch`；模型不支持的档位会被拒绝。
+
+`--sandbox` 会限制智能体，适用于 `agent`、`engineer` 和 `batch`；配置中的 `"sandbox": true` 会对每次运行生效。其命令和文件编辑只能写入本次运行的文件夹（以及系统临时文件夹），除所需工具外不读取你主目录中的其他内容，看不到你的 API 密钥，只能访问公开站点，以及当 `--url` 是你网络中的主机名时访问该主机。无法被限制的运行会在启动前被拒绝。
+- 支持 `claude` 和 `opencode` SDK；在 macOS 上开箱即用，在 Linux 或 WSL 上需安装 `bubblewrap` 和 `socat`（`opencode` 还需要 `ripgrep`）。Windows 上不可用。
+- 客户端可以是 Python、JavaScript（Node 24 或更高版本）、PHP、Ruby 或 C：智能体无法在沙盒中测试其他语言。
+- Claude 使用 `ANTHROPIC_API_KEY` 或你的 Claude Code 登录态登录：不会加载 `claude_setting_sources`，因为这些设置可能让命令逃逸。
+- OpenCode 会为本次运行启动独立服务器，使用你的 OpenCode 登录态且不加载其他设置，并需要 Node.js 22.12 或更高版本。其命令由 Anthropic 的 [Sandbox Runtime](https://github.com/anthropic-experimental/sandbox-runtime) 限制，rae 会在首次使用时将其安装到 `~/.reverse-api/node` 下。
+- 浏览器在沙盒外运行，并使用空配置文件：rae 会阻止智能体通过浏览器打开本地文件和私有地址，但页面自身的脚本仅由浏览器限制。有头模式的 `chrome-mcp`（驱动你自己的 Chrome）和 `agent-browser` 会被拒绝。
+- 生成的客户端仅在智能体测试时受到限制，你自己运行它时不受限制，包括 `reverse-api-engineer run`。
+
+`--max-cost` 会在运行花费达到指定美元金额后停止（`claude` 和 `opencode` SDK；由于正在进行的调用，运行可能略微超出）。结果会保留其费用，以及目前已写出的客户端（如有）。
+
 传入 `--no-interactive`（和/或 `--json`）可跳过交互提示。使用 `--json` 时，stdout 仅输出单个 JSON 文档，日志全部输出至 stderr。
 
 ### `agent --json` 输出 Schema
@@ -211,8 +240,27 @@ reverse-api-engineer run <run_id> --file api_client.py \
 | `mode`           | `string` \| `null`  | `"auto"`、`"chrome-mcp"` 或 `"agent-browser"`。                        |
 | `har_path`       | `string` \| `null`  | 捕获的 HAR 文件路径。                                                  |
 | `script_path`    | `string` \| `null`  | 生成的客户端路径；只要 `status` 为 `"ok"` 即存在。                     |
+| `report`         | `object` \| `null`  | 智能体发现的内容：见下文。未写出时为 `null`；参见 `warnings`。 |
+| `browser`        | `object` \| `null`  | `{status, calls, error}`，`status` 为 `"ok"`、`"failed"`（没有任何调用成功）或 `"unused"`。使用 `agent-browser` 时为 `null`。 |
+| `warnings`       | `array`             | 每项为 `{code, message}`：`browser_failed`、`report_missing`、`report_unreadable`、`secret_in_report`、`html_in_values`、`no_items`、`incomplete_items`、`completeness_unverified`、`sample_missing`、`wrong_values`、`mostly_empty_fields`。运行可能为 `"ok"` 但带有警告。 |
 | `usage`          | `object`            | `{input_tokens, output_tokens, cache_read_tokens, cache_write_tokens, total_cost_usd}`，各字段仅在 SDK 上报时出现，并在 `raw` 下保留 SDK 原始用量信息。 |
 | `error`          | `string` \| `null`  | 当 `status == "error"` 时的错误信息。                                  |
+
+`report` 始终具有相同的键；不适用（不返回列表的任务没有 `items`）或智能体无法回答的键为 `null` 或空：
+
+| 字段 | 内容 |
+|---|---|
+| `outcome`, `reason` | `ok`、`partial`、`empty`、`not_found`（站点没有所请求的内容）或 `blocked`，以及原因 |
+| `endpoints` | 客户端发起的每个调用的 `{method, url, body, purpose}`，作为可用的示例 |
+| `platform` | `{vendor, tenant, url}`：站点背后的产品及其在该产品上的站点 ID |
+| `auth`, `access` | 客户端所需内容；`access.needs` 为 `http`、`browser_tls`、`session` 或 `browser` |
+| `pagination` | `{type, param, page_size}` |
+| `items` | `{count, repeated, limited, site_total, total_source, complete, check}`：客户端返回的内容与站点实际内容的对比；当检查有意只获取部分内容时 `limited` 为真。当站点的总数或 `check`（`{method, source, count}`：最后一页之后的页面、站点自身的结束标记、单页最后一项之后的文本，或第二个来源）表明完整时 `complete` 为 `true`，客户端无法返回所有项时为 `false`，无法确定时为 `null` |
+| `item`, `detail` | 项的 `{id_field, url_template}`，以及其完整内容的 `{source, request}` |
+| `fields`, `sample` | 每个字段有多少项有值（`filled`），其中有多少项的值与字段名不符（`wrong`）；以及返回的前 3 项 |
+| `other_sources` | 包含相同数据的其他位置的 `{type, url}`：sitemap、JSON-LD、RSS |
+| `robots` | `{status, crawl_delay, disallowed, blocked_agents, terms_url}`；`status` 为 `read`、`none`、`unreadable`，未请求时为 `null` |
+| `notes` | 限制与注意事项 |
 
 ### 退出码
 
@@ -231,7 +279,7 @@ reverse-api-engineer run <run_id> --file api_client.py \
 ## 输出目录
 
 - `~/.reverse-api/runs/scripts/{run_id}/`：永久存储目录
-- `./scripts/{descriptive_name}/`：带有可读名称的本地副本
+- `./scripts/{descriptive_name}/`：带有可读名称的本地副本，除非指定了 `--json`、`--json-stream` 或 `--output-dir`
 
 ## 注意事项
 
@@ -247,7 +295,7 @@ uv sync
 uv run reverse-api-engineer
 ```
 
-构建命令：`./scripts/clean_build.sh`。需要 Python 3.11+ 以及智能体模式所需的 API 密钥。手动模式还需安装 `[manual]` 扩展依赖并执行 `playwright install chromium`。
+构建命令：`./scripts/clean_build.sh`。需要 Python 3.11+ 以及智能体模式所需的 API 密钥。手动模式需要 Google Chrome，或安装 `[manual]` 扩展依赖并执行 `playwright install chromium`。
 
 ## 许可证
 

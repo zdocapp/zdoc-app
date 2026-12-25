@@ -3,15 +3,15 @@
   "owner": "kalil0321",
   "repo": "reverse-api-engineer",
   "default_branch": "main",
-  "stargazers_count": 8560,
+  "stargazers_count": 9954,
   "topics": [],
   "featured": false,
   "has_zdoc_link": false,
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "c39db3c6906b75e424c424cae016a9c5af5a5064",
-    "committed_at": "2026-12-23T03:51:03Z"
+    "sha": "7cefe5ed9c1a8c667abe35ea086fe274fde5f6f9",
+    "committed_at": "2026-12-24T21:03:43Z"
   },
   "descriptions": {
     "de": "Jede Website in einen typisierten API-Client reverse engineeren. Funktioniert mit Claude Code, Codex, Cursor und OpenCode.",
@@ -26,8 +26,8 @@
   },
   "translations": {
     "zh": {
-      "source_sha": "c39db3c6906b75e424c424cae016a9c5af5a5064",
-      "translated_at": "2026-12-24T00:02:32Z"
+      "source_sha": "7cefe5ed9c1a8c667abe35ea086fe274fde5f6f9",
+      "translated_at": "2026-12-25T00:02:04Z"
     }
   }
 }
