@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | **每天做一次全量例行维护**（审 Issue + 同步 Trending + 新仓上架 + 已有仓增量同步 + 构建验收） | [`daily-maintenance`](../.agents/skills/daily-maintenance/SKILL.md) | “跑一遍 `daily-maintenance` 每日维护” |
 | **只处理开放的提交申请 Issues**（审核/打标/回复，不翻译） | [`triage-issues`](../.agents/skills/triage-issues/SKILL.md) | “用 `triage-issues` 审查一下当前开放的 repo-request Issues” |
-| **只同步今日 GitHub Trending**（抓榜、简介翻译、英文仓中文预收录） | [`sync-trending`](../.agents/skills/sync-trending/SKILL.md) | “运行 `sync-trending`”（或“只同步榜单，先不做预收录”） |
+| **只同步今日 GitHub Trending 榜单**（抓榜、9 语种简介翻译审校；预收录默认停用） | [`sync-trending`](../.agents/skills/sync-trending/SKILL.md) | “运行 `sync-trending`”（如需手动加跑预收录再明确说明） |
 | **单独上架 / 预收录 / 增量同步某一个仓库**（完整闭环并提交） | [`sync-repo`](../.agents/skills/sync-repo/SKILL.md) | “用 `sync-repo` 正式上架 `owner/repo`” / “用 `sync-repo` 同步 `owner/repo` 的 README 更新” |
 | **单独翻译或调试某一个仓库的 1~8 种语言**（不提交 Git，适合调优/重翻） | [`translate-readme`](../.agents/skills/translate-readme/SKILL.md) | “用 `translate-readme` 把 `owner/repo` 重新翻译为 `zh` 和 `ja`” |
 | **单独审校润色某一个仓库的译文质量**（直接修改译文并严格校验） | [`review-translation`](../.agents/skills/review-translation/SKILL.md) | “用 `review-translation` 审校修复 `owner/repo` 的全部译文” |
@@ -40,7 +40,7 @@
 日常编排与业务任务（主会话执行，负责注册与单仓原子 commit）
   ├── daily-maintenance     ← 每日一键全量编排（串联下方技能）
   ├── triage-issues         ← Issue 审查分流
-  ├── sync-trending         ← Trending 榜单 + 英文仓 zh 预收录
+  ├── sync-trending         ← Trending 榜单快照与 9 语种简介（预收录默认停用）
   ├── sync-repo             ← 单仓闭环（注册/拉源 → 翻译 → 审校 → 原子提交）
   └── outreach-pr           ← 主动预收录 + 线上 200 校验 + 上游提 PR（需人工确认）
 

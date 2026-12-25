@@ -1,7 +1,7 @@
 ---
 name: daily-maintenance
 description: >-
-  zdoc.app 每日例行维护顶层编排技能：按序串联 Issue 审查（triage-issues）、GitHub Trending 同步与预收录（sync-trending）、已批准新仓上架与已有仓增量同步（sync-repo）、Registry 校准与全量静态构建验收。当用户要求执行“每日维护”或“全量日常同步”时使用。
+  zdoc.app 每日例行维护顶层编排技能：按序串联 Issue 审查（triage-issues）、GitHub Trending 榜单同步（sync-trending 仅 Part A）、已批准新仓上架与已有仓增量同步（sync-repo）、Registry 校准与全量静态构建验收。当用户要求执行“每日维护”或“全量日常同步”时使用。
 ---
 
 # zdoc.app 每日例行维护编排技能（`daily-maintenance`）
@@ -27,8 +27,8 @@ description: >-
 ### Step 2：审查 `repo-request` Issues
 按 [triage-issues](../triage-issues/SKILL.md) 完整执行待审 Issue 分流，记下新批准单中声明的 `preserve_terms`。
 
-### Step 3：同步今日 GitHub Trending（含英文仓 `zh` 预收录）
-按 [sync-trending](../sync-trending/SKILL.md) 完整执行 Part A（榜单快照与 9 语种简介）与 Part B（英文仓 `en -> zh` 预收录）。
+### Step 3：同步今日 GitHub Trending 榜单（仅 Part A，不做自动预收录）
+按 [sync-trending](../sync-trending/SKILL.md) 默认流程执行 **Part A（榜单快照与 9 语种简介）**；**不再自动执行 Part B（英文仓 `en -> zh` 预收录）**，除非维护者本轮明确指令开启。
 
 ### Step 4：上架已 `approved` 的新仓 Issues
 1. 获取待上架清单：`node content/scripts/local-onboard-issues.mjs --json`

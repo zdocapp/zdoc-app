@@ -23,9 +23,9 @@
 
 | 技能 | 角色 | 职责与适用时机 |
 | :--- | :--- | :--- |
-| [daily-maintenance](./.agents/skills/daily-maintenance/SKILL.md) | 顶层编排（主会话） | 每日例行全量维护：串联 Issue 审查、Trending、新仓上架、增量同步、Registry 校准与全量构建 |
+| [daily-maintenance](./.agents/skills/daily-maintenance/SKILL.md) | 顶层编排（主会话） | 每日例行全量维护：串联 Issue 审查、Trending 榜单同步、新仓上架、增量同步、Registry 校准与全量构建 |
 | [triage-issues](./.agents/skills/triage-issues/SKILL.md) | 独立任务（主会话） | 独立审查开放的 `repo-request` Issues 并通过模板脚本打标/回复 |
-| [sync-trending](./.agents/skills/sync-trending/SKILL.md) | 独立任务（主会话） | 同步每日 GitHub Trending 榜单、9 语种简介翻译审校与英文仓 `en -> zh` 预收录 |
+| [sync-trending](./.agents/skills/sync-trending/SKILL.md) | 独立任务（主会话） | 同步每日 GitHub Trending 榜单与 9 语种简介审校（Part B 英文仓预收录默认停用，按需手动触发） |
 | [sync-repo](./.agents/skills/sync-repo/SKILL.md) | 单仓引擎（主会话） | 对单个仓库执行完整闭环（`onboard` / `preview` / `update` / `expand` / `rename` + 单仓原子提交） |
 | [outreach-pr](./.agents/skills/outreach-pr/SKILL.md) | 主动扩张（主会话） | 两段式外联：预收录 → 确认线上 200 → 隔离工作区起草最小化 PR → 人工确认后走 `gh` CLI 提交 |
 | [translate-readme](./.agents/skills/translate-readme/SKILL.md) | Worker 子会话 | **翻译规范唯一真源**：单仓 1~8 语种全量/增量/补全翻译、格式红线与严格自检 |
