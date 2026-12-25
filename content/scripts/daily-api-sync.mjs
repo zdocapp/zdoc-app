@@ -4,15 +4,17 @@
  *
  * Design principles:
  *   1. Cloud handles ONLY pure `OUTDATED` incremental updates (plus 0-token pure `RENAMED`).
- *      `NEW`, `INCOMPLETE`, and giant repos (> --max-bytes or diff > --max-diff-bytes)
+ *      `NEW`, `INCOMPLETE`, and giant diffs (> --max-diff-bytes) or oversized repos (> --max-bytes)
  *      are deferred cleanly to local Coding Agent workflows.
  *   2. Zero headless Coding Agent CLI overhead: uses single-turn REST API calls via
  *      `lib/llm-client.mjs` (switchable across Gemini / DeepSeek / OpenAI / Anthropic / OpenRouter).
  *   3. Surgical patch-first incremental updates (`old_text -> new_text` JSON edits) cut output
- *      tokens by 70-90% and keep untouched paragraphs byte-identical, with automatic fallback
- *      to full-file rewrite if a patch anchor does not match uniquely.
+ *      tokens by 70-90% and keep untouched paragraphs byte-identical. For large READMEs
+ *      (> --full-rewrite-max-bytes, default 50 KB, up to 600 KB), deterministic hunk-localized
+ *      windowed snippets keep input tokens under ~10-20 KB per language (95%+ savings) and
+ *      hard-disable full-file rewrite/repair fallback to prevent truncation waste.
  *   4. Strict contract gate (`validate.mjs --strict --json`) + 1-round targeted single-language
- *      repair + hard daily USD cost circuit breaker (`--max-cost-usd`).
+ *      repair (normal repos <= 50 KB) + hard daily USD cost circuit breaker (`--max-cost-usd`).
  *
  * Usage:
  *   node content/scripts/daily-api-sync.mjs --dry-run
@@ -63,9 +65,13 @@ export function parseArgs(argv) {
     thinkingLevel: process.env.LLM_THINKING_LEVEL?.trim() || "MINIMAL",
     thinkingBudget: null,
     maxRepos: 15,
-    maxBytes: 51200, // 50 KB source cap (covers ~94% of repos; giant repos deferred to local)
+    maxBytes: 614400, // 600 KB source cap (large repos > 50 KB use hunk-localized windowed patch only)
+    fullRewriteMaxBytes: 51200, // 50 KB cap for full-file patch input / full-file rewrite fallback
     maxDiffBytes: 16384, // 16 KB incremental diff cap
-    patchDiffThreshold: 8192, // <= 8 KB diff uses surgical JSON patch mode first
+    patchDiffThreshold: 8192, // <= 8 KB diff uses surgical JSON patch mode first (required for > 50 KB repos)
+    windowPadLines: 12, // max +/- lines around each located hunk in large-file windowed patch mode
+    windowPadBytes: 2560, // max +/- bytes per side (always includes at least 3 context lines)
+    maxWindowBytes: 65536, // 64 KB cap for merged windowed snippets per language (accommodates 2-byte Cyrillic/CJK)
     maxCostUsd: 1.0, // Hard USD circuit breaker per run
     timeBudgetMs: 25 * 60 * 1000, // 25 min soft time budget
     langConcurrency: 4,
@@ -87,8 +93,10 @@ export function parseArgs(argv) {
       const n = Number(argv[++i]);
       if (Number.isFinite(n) && n >= 0) args.thinkingBudget = Math.round(n);
     } else if (a === "--max-repos" && argv[i + 1]) args.maxRepos = Math.max(1, Number(argv[++i]) || 15);
-    else if (a === "--max-bytes" && argv[i + 1]) args.maxBytes = Math.max(1024, Number(argv[++i]) || 51200);
-    else if (a === "--max-diff-bytes" && argv[i + 1]) args.maxDiffBytes = Math.max(512, Number(argv[++i]) || 16384);
+    else if (a === "--max-bytes" && argv[i + 1]) args.maxBytes = Math.max(1024, Number(argv[++i]) || 614400);
+    else if (a === "--full-rewrite-max-bytes" && argv[i + 1]) {
+      args.fullRewriteMaxBytes = Math.max(1024, Number(argv[++i]) || 51200);
+    } else if (a === "--max-diff-bytes" && argv[i + 1]) args.maxDiffBytes = Math.max(512, Number(argv[++i]) || 16384);
     else if (a === "--patch-diff-threshold" && argv[i + 1]) {
       const n = Number(argv[++i]);
       if (Number.isFinite(n) && n >= 0) args.patchDiffThreshold = Math.round(n);
@@ -239,7 +247,14 @@ export function measureDiffContent(unifiedDiffText, sourceText = "") {
   return { diffBytes, addedLines, removedLines, sourceLines, changedRatio };
 }
 
-export function evaluateIncrementalGuard({ sourceBytes, diffInfo, maxBytes, maxDiffBytes }) {
+export function evaluateIncrementalGuard({
+  sourceBytes,
+  diffInfo,
+  maxBytes,
+  maxDiffBytes,
+  fullRewriteMaxBytes = maxBytes,
+  patchDiffThreshold = maxDiffBytes,
+}) {
   if (sourceBytes > maxBytes) {
     return {
       allowed: false,
@@ -258,7 +273,298 @@ export function evaluateIncrementalGuard({ sourceBytes, diffInfo, maxBytes, maxD
       reason: `Incremental diff ${(diffInfo.diffBytes / 1024).toFixed(1)} KB (+${diffInfo.addedLines}/-${diffInfo.removedLines} lines) exceeds cloud API diff limit (${(maxDiffBytes / 1024).toFixed(0)} KB); deferred to local Coding Agent`,
     };
   }
+  if (sourceBytes > fullRewriteMaxBytes && diffInfo.diffBytes > patchDiffThreshold) {
+    return {
+      allowed: false,
+      reason: `Large README (${(sourceBytes / 1024).toFixed(1)} KB) diff ${(diffInfo.diffBytes / 1024).toFixed(1)} KB exceeds windowed patch limit (${(patchDiffThreshold / 1024).toFixed(0)} KB); deferred to local Coding Agent`,
+    };
+  }
   return { allowed: true, reason: "" };
+}
+
+const ANCHOR_URL_RE = /https?:\/\/[^\s)\]"'<>`\\]+/gi;
+const ANCHOR_INLINE_CODE_RE = /`([^`\r\n]{6,80})`/g;
+const ANCHOR_SLUG_LINK_RE = /\[([A-Za-z0-9._-]{2,40}\/[A-Za-z0-9._-]{2,60})\]/g;
+
+export function parseUnifiedDiffHunks(unifiedDiffText) {
+  const hunks = [];
+  let current = null;
+  for (const line of String(unifiedDiffText || "").split(/\r?\n/)) {
+    const m = line.match(/^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@(.*)$/);
+    if (m) {
+      if (current) hunks.push(current);
+      current = {
+        oldStart: Number(m[1]),
+        oldCount: m[2] !== undefined ? Number(m[2]) : 1,
+        newStart: Number(m[3]),
+        newCount: m[4] !== undefined ? Number(m[4]) : 1,
+        headerContext: (m[5] || "").trim(),
+        contextLines: [],
+        removedLines: [],
+        addedLines: [],
+      };
+      continue;
+    }
+    if (!current) continue;
+    if (line.startsWith("+++") || line.startsWith("---") || line.startsWith("\\ No newline")) continue;
+    if (line.startsWith(" ")) {
+      current.contextLines.push(line.slice(1));
+    } else if (line.startsWith("-")) {
+      current.removedLines.push(line.slice(1));
+    } else if (line.startsWith("+")) {
+      current.addedLines.push(line.slice(1));
+    }
+  }
+  if (current) hunks.push(current);
+  return hunks;
+}
+
+function normalizeAnchorUrl(raw) {
+  return String(raw || "").replace(/[.,;:!?]+$/, "");
+}
+
+function extractLineAnchorTokens(line) {
+  const tokens = [];
+  const text = String(line || "");
+  for (const m of text.matchAll(ANCHOR_URL_RE)) {
+    const url = normalizeAnchorUrl(m[0]);
+    if (url.length >= 16) tokens.push({ token: url, priority: 3 });
+  }
+  for (const m of text.matchAll(ANCHOR_SLUG_LINK_RE)) {
+    tokens.push({ token: m[1], priority: 2 });
+  }
+  for (const m of text.matchAll(ANCHOR_INLINE_CODE_RE)) {
+    const code = m[1].trim();
+    if (code.length >= 6 && /[A-Za-z0-9_./:-]{4,}/.test(code)) {
+      tokens.push({ token: `\`${code}\``, priority: 1 });
+    }
+  }
+  const trimmed = text.trim();
+  if (trimmed.length >= 12 && (/^#{1,6}\s+/.test(trimmed) || /^<(?:img|a|source|details|summary)\b/i.test(trimmed))) {
+    tokens.push({ token: trimmed, priority: 1 });
+  }
+  return tokens;
+}
+
+function findMatchingLinesInTranslation(transLines, token) {
+  const hits = [];
+  for (let i = 0; i < transLines.length; i++) {
+    if (transLines[i].includes(token)) hits.push(i);
+  }
+  return hits;
+}
+
+function expandSpanByBudget(transLines, startIdx, endIdx, { minPadLines = 3, maxPadLines = 12, maxPadBytes = 2560 }) {
+  let start = Math.max(0, startIdx);
+  let upLines = 0;
+  let upBytes = 0;
+  while (start > 0 && upLines < maxPadLines) {
+    const nextBytes = Buffer.byteLength(transLines[start - 1], "utf8") + 1;
+    if (upLines >= minPadLines && upBytes + nextBytes > maxPadBytes) break;
+    start--;
+    upLines++;
+    upBytes += nextBytes;
+  }
+
+  let end = Math.min(transLines.length, endIdx + 1);
+  let downLines = 0;
+  let downBytes = 0;
+  while (end < transLines.length && downLines < maxPadLines) {
+    const nextBytes = Buffer.byteLength(transLines[end], "utf8") + 1;
+    if (downLines >= minPadLines && downBytes + nextBytes > maxPadBytes) break;
+    end++;
+    downLines++;
+    downBytes += nextBytes;
+  }
+
+  return { startLine: start, endLine: end };
+}
+
+function locateHunkInTranslation({ hunk, sourceLines, transLines, padLines, padBytes }) {
+  const expectedLine = Math.round(
+    (Math.max(0, hunk.newStart - 1) / Math.max(1, sourceLines.length)) * transLines.length
+  );
+
+  // Build ordered candidate pools: (1) direct hunk context/removed lines, (2) nearby source lines (+/- 35 lines)
+  const directLines = [...hunk.contextLines, ...hunk.removedLines];
+  if (hunk.headerContext) directLines.push(hunk.headerContext);
+
+  const nearbyLines = [];
+  const srcCenter = Math.max(0, Math.min(sourceLines.length - 1, hunk.newStart - 1));
+  for (let delta = 1; delta <= 35; delta++) {
+    if (srcCenter - delta >= 0) nearbyLines.push(sourceLines[srcCenter - delta]);
+    if (srcCenter + delta < sourceLines.length) nearbyLines.push(sourceLines[srcCenter + delta]);
+  }
+
+  const pickBestAnchor = (linesPool) => {
+    const seen = new Set();
+    let best = null;
+    for (const line of linesPool) {
+      for (const { token, priority } of extractLineAnchorTokens(line)) {
+        if (seen.has(token)) continue;
+        seen.add(token);
+        const hits = findMatchingLinesInTranslation(transLines, token);
+        if (hits.length === 0 || hits.length > 5) continue;
+
+        // Prefer unique matches (hits.length === 1) and higher priority, tie-breaking by proximity to expectedLine
+        let closestHit = hits[0];
+        let minDist = Math.abs(hits[0] - expectedLine);
+        for (const h of hits.slice(1)) {
+          const d = Math.abs(h - expectedLine);
+          if (d < minDist) {
+            minDist = d;
+            closestHit = h;
+          }
+        }
+        const score = priority * 100 + (hits.length === 1 ? 50 : Math.max(0, 25 - hits.length * 5)) - Math.min(40, minDist / 50);
+        if (!best || score > best.score) {
+          best = { lineIdx: closestHit, score, unique: hits.length === 1, token };
+        }
+      }
+    }
+    return best;
+  };
+
+  // Collect all direct anchor line hits so multi-line hunks cover their full span
+  const directHits = [];
+  const seenDirect = new Set();
+  for (const line of directLines) {
+    for (const { token, priority } of extractLineAnchorTokens(line)) {
+      if (seenDirect.has(token)) continue;
+      seenDirect.add(token);
+      const hits = findMatchingLinesInTranslation(transLines, token);
+      if (hits.length === 1) {
+        directHits.push(hits[0]);
+      } else if (hits.length > 1 && hits.length <= 5 && priority >= 2) {
+        let closest = hits[0];
+        let bestDist = Math.abs(hits[0] - expectedLine);
+        for (const h of hits.slice(1)) {
+          const d = Math.abs(h - expectedLine);
+          if (d < bestDist) {
+            bestDist = d;
+            closest = h;
+          }
+        }
+        directHits.push(closest);
+      }
+    }
+  }
+
+  if (directHits.length > 0) {
+    const minHit = Math.min(...directHits);
+    const maxHit = Math.max(...directHits);
+    const span = maxHit - minHit;
+    // Guard against accidental scattered hits across huge file
+    if (span <= Math.max(80, hunk.oldCount * 4 + 40)) {
+      const expanded = expandSpanByBudget(transLines, minHit, maxHit, {
+        minPadLines: 3,
+        maxPadLines: padLines,
+        maxPadBytes: padBytes,
+      });
+      return {
+        ok: true,
+        ...expanded,
+        method: "direct_anchor",
+      };
+    }
+  }
+
+  const bestDirect = pickBestAnchor(directLines);
+  if (bestDirect) {
+    const expanded = expandSpanByBudget(
+      transLines,
+      bestDirect.lineIdx,
+      Math.min(transLines.length - 1, bestDirect.lineIdx + Math.max(0, hunk.oldCount - 1)),
+      {
+        minPadLines: 3,
+        maxPadLines: Math.max(padLines, hunk.oldCount + 6),
+        maxPadBytes: padBytes,
+      }
+    );
+    return {
+      ok: true,
+      ...expanded,
+      method: "direct_best",
+    };
+  }
+
+  const bestNearby = pickBestAnchor(nearbyLines);
+  if (bestNearby) {
+    const expanded = expandSpanByBudget(transLines, bestNearby.lineIdx, bestNearby.lineIdx, {
+      minPadLines: 8,
+      maxPadLines: Math.max(padLines * 3, 35),
+      maxPadBytes: Math.max(padBytes * 2, 6144),
+    });
+    return {
+      ok: true,
+      ...expanded,
+      method: "nearby_anchor",
+    };
+  }
+
+  return { ok: false, reason: `no verifiable anchor found for hunk @@ -${hunk.oldStart},${hunk.oldCount} +${hunk.newStart},${hunk.newCount} @@` };
+}
+
+export function buildWindowedTranslationSnippets({
+  unifiedDiff,
+  sourceMd,
+  existingTranslation,
+  padLines = 12,
+  padBytes = 2560,
+  maxWindowBytes = 65536,
+}) {
+  const hunks = parseUnifiedDiffHunks(unifiedDiff);
+  if (hunks.length === 0) {
+    return { ok: false, reason: "no unified diff hunks found" };
+  }
+
+  const sourceLines = String(sourceMd || "").replace(/\r\n/g, "\n").split("\n");
+  const transLines = String(existingTranslation || "").replace(/\r\n/g, "\n").split("\n");
+  const rawWindows = [];
+
+  for (let i = 0; i < hunks.length; i++) {
+    const loc = locateHunkInTranslation({ hunk: hunks[i], sourceLines, transLines, padLines, padBytes });
+    if (!loc.ok) {
+      return { ok: false, reason: `hunk #${i + 1}: ${loc.reason}` };
+    }
+    rawWindows.push({ startLine: loc.startLine, endLine: loc.endLine, method: loc.method });
+  }
+
+  rawWindows.sort((a, b) => a.startLine - b.startLine || a.endLine - b.endLine);
+  const merged = [];
+  for (const w of rawWindows) {
+    const prev = merged[merged.length - 1];
+    if (prev && w.startLine <= prev.endLine + 3) {
+      prev.endLine = Math.max(prev.endLine, w.endLine);
+    } else {
+      merged.push({ startLine: w.startLine, endLine: w.endLine });
+    }
+  }
+
+  const snippetBlocks = merged.map((w, idx) => {
+    const slice = transLines.slice(w.startLine, w.endLine).join("\n");
+    return `<!-- SNIPPET ${idx + 1} (lines ${w.startLine + 1}-${w.endLine} of ${transLines.length}) -->\n${slice}`;
+  });
+  const combinedText = snippetBlocks.join("\n\n");
+  const windowBytes = Buffer.byteLength(combinedText, "utf8");
+
+  if (windowBytes > maxWindowBytes) {
+    return {
+      ok: false,
+      reason: `windowed snippets ${(windowBytes / 1024).toFixed(1)} KB exceed cap (${(maxWindowBytes / 1024).toFixed(0)} KB)`,
+      windowBytes,
+      windowCount: merged.length,
+    };
+  }
+
+  return {
+    ok: true,
+    text: combinedText,
+    windowBytes,
+    windowCount: merged.length,
+    hunkCount: hunks.length,
+    windows: merged,
+  };
 }
 
 export function applySurgicalEdits(originalText, edits) {
@@ -475,11 +781,22 @@ const SHARED_FORMAT_REDLINES = [
   "7. For `zh` and `ja`, unwrap hard ~80-column prose line breaks inside a paragraph into a single continuous line (except inside lists, headings, code blocks, explicit `<br>`/`\\`, or HTML blocks).",
 ].join("\n");
 
-function buildPatchSystemPrompt({ slug, sourceLang, preserveTerms, unifiedDiff }) {
+function buildPatchSystemPrompt({ slug, sourceLang, preserveTerms, unifiedDiff, windowed = false }) {
   const preserveLine =
     preserveTerms.length > 0
       ? `Keep these preserve_terms verbatim: ${preserveTerms.join(", ")} (plus brand/project/API/CLI names).`
       : "Keep product, brand, open-source project, license, CLI, and API names verbatim.";
+
+  const windowedNote = windowed
+    ? [
+        "- You are given ONLY local snippets extracted around the affected sections of a large translation file.",
+        "- NEVER include `<!-- SNIPPET ... -->` separator comments inside `old_text` or `new_text`.",
+        "- Include 1-2 surrounding unchanged lines (preferably containing a URL or unique identifier) in `old_text` so it matches uniquely across the full translation file.",
+        '- Do NOT return `{"mode":"full"}` unless an affected hunk is completely missing from the provided snippets.',
+      ]
+    : [
+        '- If the diff is too entangled or >40% of the file changed, return `{"mode":"full","edits":[]}` so the caller falls back to full-file update.',
+      ];
 
   return [
     `You are a surgical incremental technical README translator for zdoc.app (repository: "${slug}", source language: ${sourceLang}).`,
@@ -492,7 +809,7 @@ function buildPatchSystemPrompt({ slug, sourceLang, preserveTerms, unifiedDiff }
     "- Every `old_text` MUST be an exact, verbatim, uniquely matching substring copied from the existing translation (include 1-2 surrounding unchanged lines when needed to guarantee uniqueness).",
     "- Keep untouched paragraphs byte-identical. Do NOT rewrite unchanged sections.",
     '- If the upstream diff only modified whitespace/formatting that requires zero changes to the translation, return `{"mode":"noop","edits":[]}`.',
-    '- If the diff is too entangled or >40% of the file changed, return `{"mode":"full","edits":[]}` so the caller falls back to full-file update.',
+    ...windowedNote,
     "- Reply ONLY with a single valid JSON object (no markdown fences, no commentary):",
     '  {"mode":"patch","edits":[{"old_text":"...","new_text":"..."}]}',
     "",
@@ -503,8 +820,17 @@ function buildPatchSystemPrompt({ slug, sourceLang, preserveTerms, unifiedDiff }
   ].join("\n");
 }
 
-function buildPatchUserPrompt({ targetLang, existingTranslation }) {
+function buildPatchUserPrompt({ targetLang, existingTranslation, windowed = false }) {
   const langGuide = LANG_GUIDES[targetLang] || targetLang;
+  if (windowed) {
+    return [
+      `Target language: ${targetLang} (${langGuide}).`,
+      "Apply the upstream diff using these local snippets from the existing translation and return surgical JSON edits (do NOT include `<!-- SNIPPET ... -->` lines in `old_text`/`new_text`):",
+      "<<<EXISTING_TRANSLATION_SNIPPETS",
+      existingTranslation,
+      "EXISTING_TRANSLATION_SNIPPETS",
+    ].join("\n");
+  }
   return [
     `Target language: ${targetLang} (${langGuide}).`,
     "Apply the upstream diff to this existing translation by returning surgical JSON edits:",
@@ -699,21 +1025,86 @@ async function runIncrementalRepoPipeline({
     return { ok: false, mode: "desc", reason: descRes.reason };
   }
 
+  const sourceBytes = Buffer.byteLength(sourceMd, "utf8");
+  const isLargeFile = sourceBytes > args.fullRewriteMaxBytes;
   const whitespaceOnly = isWhitespaceOnlyDiff(diffInfo.unifiedDiff);
   const preferPatchRepo = !whitespaceOnly && diffInfo.diffBytes <= args.patchDiffThreshold && diffInfo.changedRatio < 0.4;
+
+  // For large files (> fullRewriteMaxBytes), pre-verify windowed localization across ALL target languages
+  // BEFORE spending any LLM tokens. If any language cannot be localized cleanly, defer to local with $0 spent.
+  const windowedSnippetsByLang = new Map();
+  if (isLargeFile && !whitespaceOnly) {
+    if (!preferPatchRepo) {
+      return {
+        ok: false,
+        deferLocal: true,
+        mode: "windowed-skip",
+        reason: `Large README (${(sourceBytes / 1024).toFixed(1)} KB) requires windowed patch mode (diff=${(diffInfo.diffBytes / 1024).toFixed(1)} KB, ratio=${(diffInfo.changedRatio * 100).toFixed(0)}%); deferred to local Coding Agent`,
+      };
+    }
+    for (const lang of targetLangs) {
+      const targetPath = path.join(REPO_ROOT, relDir, "translations", `${lang}.md`);
+      if (!fs.existsSync(targetPath)) {
+        return {
+          ok: false,
+          deferLocal: true,
+          mode: "windowed-skip",
+          reason: `missing existing translation file translations/${lang}.md; deferred to local Coding Agent`,
+        };
+      }
+      const existingMd = fs.readFileSync(targetPath, "utf8");
+      const wasUpToDateBeforeSync =
+        !prevMeta?.source?.sha || prevMeta?.translations?.[lang]?.source_sha === prevMeta.source.sha;
+      if (!wasUpToDateBeforeSync) {
+        return {
+          ok: false,
+          deferLocal: true,
+          mode: "windowed-skip",
+          reason: `Large README (${(sourceBytes / 1024).toFixed(1)} KB) has stale language [${lang}] prior to sync; deferred to local Coding Agent`,
+        };
+      }
+      const win = buildWindowedTranslationSnippets({
+        unifiedDiff: diffInfo.unifiedDiff,
+        sourceMd,
+        existingTranslation: existingMd,
+        padLines: args.windowPadLines,
+        padBytes: args.windowPadBytes,
+        maxWindowBytes: args.maxWindowBytes,
+      });
+      if (!win.ok) {
+        return {
+          ok: false,
+          deferLocal: true,
+          mode: "windowed-skip",
+          reason: `Large README (${(sourceBytes / 1024).toFixed(1)} KB) windowed anchor failed on [${lang}] (${win.reason}); deferred to local Coding Agent`,
+        };
+      }
+      windowedSnippetsByLang.set(lang, win);
+    }
+  }
+
   const sharedPatchSystemPrompt = preferPatchRepo
     ? buildPatchSystemPrompt({
         slug: newSlug,
         sourceLang,
         preserveTerms,
         unifiedDiff: diffInfo.unifiedDiff,
+        windowed: isLargeFile,
       })
     : "";
 
   const modesUsed = new Set();
+  const avgWinKb =
+    isLargeFile && windowedSnippetsByLang.size > 0
+      ? (
+          [...windowedSnippetsByLang.values()].reduce((acc, w) => acc + w.windowBytes, 0) /
+          windowedSnippetsByLang.size /
+          1024
+        ).toFixed(1)
+      : null;
 
   console.log(
-    `[api-sync] [${newSlug}] Syncing ${targetLangs.length} lang(s) [${targetLangs.join(", ")}] via ${llmCfg.provider}/${llmCfg.model} (diff=${(diffInfo.diffBytes / 1024).toFixed(1)} KB, ratio=${(diffInfo.changedRatio * 100).toFixed(0)}%, mode=${whitespaceOnly ? "whitespace-noop" : preferPatchRepo ? "patch-first" : "full"})...`
+    `[api-sync] [${newSlug}] Syncing ${targetLangs.length} lang(s) [${targetLangs.join(", ")}] via ${llmCfg.provider}/${llmCfg.model} (src=${(sourceBytes / 1024).toFixed(1)} KB, diff=${(diffInfo.diffBytes / 1024).toFixed(1)} KB, ratio=${(diffInfo.changedRatio * 100).toFixed(0)}%, mode=${whitespaceOnly ? "whitespace-noop" : isLargeFile ? `windowed-patch(~${avgWinKb} KB/lang)` : preferPatchRepo ? "patch-first" : "full"})...`
   );
 
   const workerResults = await runWithConcurrency(
@@ -738,8 +1129,10 @@ async function runIncrementalRepoPipeline({
       const usePatchForLang = preferPatchRepo && wasUpToDateBeforeSync;
       let finalContent = null;
       let usedMode = "full";
+      let patchFailReason = "";
 
       if (usePatchForLang) {
+        const win = isLargeFile ? windowedSnippetsByLang.get(lang) : null;
         try {
           const patchRes = await callLLM({
             provider: llmCfg.provider,
@@ -747,49 +1140,71 @@ async function runIncrementalRepoPipeline({
             baseUrl: llmCfg.baseUrl,
             apiKey: llmCfg.apiKey,
             systemPrompt: sharedPatchSystemPrompt,
-            userPrompt: buildPatchUserPrompt({ targetLang: lang, existingTranslation: existingMd }),
+            userPrompt: buildPatchUserPrompt({
+              targetLang: lang,
+              existingTranslation: win ? win.text : existingMd,
+              windowed: Boolean(win),
+            }),
             jsonMode: true,
             maxTokens: 8192,
             temperature: 0.1,
             thinkingLevel: args.thinkingLevel,
             thinkingBudget: args.thinkingBudget,
             timeoutMs: args.timeoutMs,
-            label: `${newSlug}:${lang}:patch`,
+            label: `${newSlug}:${lang}:${win ? "windowed-patch" : "patch"}`,
             costTracker,
             costGroup: newSlug,
           });
 
           const parsed = extractJsonPayload(patchRes.text);
-          if (parsed && parsed.mode === "patch" && Array.isArray(parsed.edits)) {
+          if (parsed && parsed.mode === "noop") {
+            patchFailReason = "patch returned noop on non-whitespace diff";
+            console.warn(
+              `[api-sync] [${newSlug}:${lang}] ${patchFailReason}${isLargeFile ? " (large file: full-file fallback disabled)" : "; falling back to full-file update"}.`
+            );
+          } else if (parsed && parsed.mode === "patch" && Array.isArray(parsed.edits)) {
             const applied = applySurgicalEdits(existingMd, parsed.edits);
             if (applied.ok && applied.applied > 0) {
               finalContent = applied.content;
-              usedMode = "patch";
+              usedMode = win ? "windowed-patch" : "patch";
             } else if (applied.ok && applied.applied === 0) {
+              patchFailReason = "patch returned 0 applied edits on non-whitespace diff";
               console.warn(
-                `[api-sync] [${newSlug}:${lang}] Patch returned 0 applied edits on non-whitespace diff; falling back to full-file update.`
+                `[api-sync] [${newSlug}:${lang}] ${patchFailReason}${isLargeFile ? " (large file: full-file fallback disabled)" : "; falling back to full-file update"}.`
               );
             } else {
+              patchFailReason = `patch apply failed (${applied.reason})`;
               console.warn(
-                `[api-sync] [${newSlug}:${lang}] Patch apply failed (${applied.reason}); falling back to full-file update.`
+                `[api-sync] [${newSlug}:${lang}] ${patchFailReason}${isLargeFile ? " (large file: full-file fallback disabled)" : "; falling back to full-file update"}.`
               );
             }
           } else {
+            patchFailReason = `patch response returned mode=${parsed?.mode || "invalid"}`;
             console.warn(
-              `[api-sync] [${newSlug}:${lang}] Patch response returned mode=${parsed?.mode || "invalid"}; falling back to full-file update.`
+              `[api-sync] [${newSlug}:${lang}] ${patchFailReason}${isLargeFile ? " (large file: full-file fallback disabled)" : "; falling back to full-file update"}.`
             );
           }
         } catch (err) {
           if (err.isPolicy) {
             return { lang, ok: false, reason: err.message };
           }
+          patchFailReason = `patch API call failed (${err.message.slice(0, 140)})`;
           console.warn(
-            `[api-sync] [${newSlug}:${lang}] Patch API call failed (${err.message.slice(0, 140)}); falling back to full-file update.`
+            `[api-sync] [${newSlug}:${lang}] ${patchFailReason}${isLargeFile ? " (large file: full-file fallback disabled)" : "; falling back to full-file update"}.`
           );
         }
       }
 
       if (finalContent === null) {
+        // Hard safety fuse: never run full-file rewrite on large READMEs (> 50 KB), as maxTokens would truncate
+        if (isLargeFile) {
+          return {
+            lang,
+            ok: false,
+            deferLocal: true,
+            reason: `${patchFailReason || "windowed patch unavailable"} (full-file fallback disabled for >${(args.fullRewriteMaxBytes / 1024).toFixed(0)} KB README)`,
+          };
+        }
         try {
           const { systemPrompt, userPrompt } = buildFullUpdatePrompts({
             slug: newSlug,
@@ -839,6 +1254,7 @@ async function runIncrementalRepoPipeline({
     const summary = failedWorkers.map((f) => `${f.lang}: ${f.reason}`).join(" | ");
     return {
       ok: false,
+      deferLocal: isLargeFile && failedWorkers.every((f) => f.deferLocal),
       mode: [...modesUsed].join("+") || "failed",
       reason: `${failedWorkers.length}/${targetLangs.length} language(s) failed: ${summary.slice(0, 380)}`,
     };
@@ -864,9 +1280,9 @@ async function runIncrementalRepoPipeline({
   );
   fs.writeFileSync(metaPath, `${JSON.stringify(freshMeta, null, 2)}\n`, "utf8");
 
-  // Strict validation + 1-round targeted single-language API repair
+  // Strict validation + 1-round targeted single-language API repair (disabled for large files to prevent full-file truncation)
   let val = runValidateJson(newSlug);
-  if (!val.ok) {
+  if (!val.ok && !isLargeFile) {
     const { byLang, repoLevel } = groupValidationIssuesByLang(newSlug, val.errors, val.warnings);
     if (byLang.size > 0 && repoLevel.length === 0 && !costTracker.isBudgetExceeded()) {
       const repairLangs = [...byLang.keys()].sort();
@@ -927,6 +1343,7 @@ async function runIncrementalRepoPipeline({
     const details = [...val.errors, ...val.warnings].join("; ").slice(0, 320);
     return {
       ok: false,
+      deferLocal: isLargeFile,
       mode: [...modesUsed].join("+") || "failed",
       reason: `validate --strict failed (${val.errors.length} errors, ${val.warnings.length} warnings): ${details}`,
     };
@@ -1238,6 +1655,8 @@ async function main() {
       diffInfo,
       maxBytes: args.maxBytes,
       maxDiffBytes: args.maxDiffBytes,
+      fullRewriteMaxBytes: args.fullRewriteMaxBytes,
+      patchDiffThreshold: args.patchDiffThreshold,
     });
     if (!guard.allowed) {
       console.log(`[api-sync] Deferring ${newSlug} to local: ${guard.reason}`);
@@ -1262,11 +1681,20 @@ async function main() {
 
     if (!pipeRes.ok) {
       rollbackRepo(oldSlug, newSlug, isRenamed);
-      report.failed.push({
-        repo: newSlug,
-        reason: pipeRes.reason,
-        cost_usd: Number((groupStats?.costUsd || 0).toFixed(6)),
-      });
+      if (pipeRes.deferLocal) {
+        console.log(`[api-sync] Deferring ${newSlug} to local: ${pipeRes.reason}`);
+        report.deferred_local.push({
+          repo: newSlug,
+          reason: pipeRes.reason,
+          cost_usd: Number((groupStats?.costUsd || 0).toFixed(6)),
+        });
+      } else {
+        report.failed.push({
+          repo: newSlug,
+          reason: pipeRes.reason,
+          cost_usd: Number((groupStats?.costUsd || 0).toFixed(6)),
+        });
+      }
       continue;
     }
 

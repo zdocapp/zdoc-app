@@ -2,8 +2,9 @@ name: Daily README Incremental & Trending API Sync
 
 # Direct multi-provider LLM API workflow (zero headless Coding Agent CLI):
 #   - Translates daily GitHub Trending (9 languages) via single-turn JSON API
-#   - Incrementally syncs pure OUTDATED READMEs (<= 50 KB, diff <= 16 KB) via surgical patch API
-#   - Defers NEW, INCOMPLETE, and giant (> 50 KB) repos cleanly to local Coding Agent
+#   - Incrementally syncs pure OUTDATED READMEs (<= 50 KB via surgical patch / full fallback;
+#     50-600 KB large READMEs via hunk-localized windowed surgical patch only, diff <= 8 KB)
+#   - Defers NEW, INCOMPLETE, and unanchorable / giant-diff repos cleanly to local Coding Agent
 #   - Enforces hard USD cost cap (--max-cost-usd) and full strict validation + Astro build gate
 #
 # Triggered daily at 00:00 UTC (08:00 BJT) via Cloudflare Workers Cron Trigger (`web/wrangler.jsonc`
@@ -69,9 +70,9 @@ on:
         required: false
         default: "15"
       max_bytes:
-        description: "Max source README size in bytes for cloud API sync (default 51200 = 50 KB)"
+        description: "Max source README size in bytes for cloud API sync (default 614400 = 600 KB; >50 KB uses windowed patch)"
         required: false
-        default: "51200"
+        default: "614400"
       max_diff_bytes:
         description: "Max incremental diff size in bytes (default 16384 = 16 KB)"
         required: false

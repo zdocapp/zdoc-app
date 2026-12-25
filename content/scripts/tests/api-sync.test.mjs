@@ -17,11 +17,13 @@ import {
 import { applyTrendingTranslations } from "../sync-trending.mjs";
 import {
   applySurgicalEdits,
+  buildWindowedTranslationSnippets,
   classifyRepoForApiSync,
   evaluateIncrementalGuard,
   extractDescriptionTranslations,
   isWhitespaceOnlyDiff,
   measureDiffContent,
+  parseUnifiedDiffHunks,
   stripAccidentalOuterFence,
 } from "../daily-api-sync.mjs";
 
@@ -446,4 +448,102 @@ test("extractDescriptionTranslations unwraps nested wrappers and rejects incompl
   const missing = extractDescriptionTranslations({ descriptions: { en: "only en" } });
   assert.equal(missing.ok, false);
   assert.match(missing.reason, /missing required language/);
+});
+
+test("evaluateIncrementalGuard & buildWindowedTranslationSnippets localize large-repo hunks safely", () => {
+  const smallDiff = measureDiffContent("--- a\n+++ b\n@@ -1,2 +1,3 @@\n-old\n+new\n+added\n", "a\nb\nc\n");
+  const bigDiff = { ...smallDiff, diffBytes: 12_000 };
+
+  // Large repo (>50 KB, <=600 KB) allowed when diff <= 8 KB, deferred when diff > 8 KB
+  assert.equal(
+    evaluateIncrementalGuard({
+      sourceBytes: 420_000,
+      diffInfo: smallDiff,
+      maxBytes: 614_400,
+      maxDiffBytes: 16_384,
+      fullRewriteMaxBytes: 51_200,
+      patchDiffThreshold: 8_192,
+    }).allowed,
+    true
+  );
+  const largeDiffGuard = evaluateIncrementalGuard({
+    sourceBytes: 420_000,
+    diffInfo: bigDiff,
+    maxBytes: 614_400,
+    maxDiffBytes: 16_384,
+    fullRewriteMaxBytes: 51_200,
+    patchDiffThreshold: 8_192,
+  });
+  assert.equal(largeDiffGuard.allowed, false);
+  assert.match(largeDiffGuard.reason, /windowed patch limit/);
+
+  // Build synthetic 120-line source & translated awesome-list with unique URL anchors
+  const srcLines = ["# Awesome Demo", ""];
+  const zhLines = ["# 精选演示项目", ""];
+  for (let i = 1; i <= 120; i++) {
+    srcLines.push(`- [Tool ${i}](https://github.com/org/tool-${i}) - English description for tool ${i}.`);
+    zhLines.push(`- [Tool ${i}](https://github.com/org/tool-${i}) - 工具 ${i} 的中文简介。`);
+  }
+  const sourceMd = srcLines.join("\n") + "\n";
+  const existingZh = zhLines.join("\n") + "\n";
+
+  const unifiedDiff = [
+    "--- a/README.md",
+    "+++ b/README.md",
+    "@@ -20,3 +20,4 @@",
+    " - [Tool 19](https://github.com/org/tool-19) - English description for tool 19.",
+    " - [Tool 20](https://github.com/org/tool-20) - English description for tool 20.",
+    "+- [Tool 20b](https://github.com/org/tool-20b) - Brand new tool.",
+    " - [Tool 21](https://github.com/org/tool-21) - English description for tool 21.",
+    "@@ -95,3 +96,4 @@",
+    " - [Tool 94](https://github.com/org/tool-94) - English description for tool 94.",
+    " - [Tool 95](https://github.com/org/tool-95) - English description for tool 95.",
+    "+- [Tool 95b](https://github.com/org/tool-95b) - Another new tool.",
+    " - [Tool 96](https://github.com/org/tool-96) - English description for tool 96.",
+  ].join("\n");
+
+  const hunks = parseUnifiedDiffHunks(unifiedDiff);
+  assert.equal(hunks.length, 2);
+
+  const win = buildWindowedTranslationSnippets({
+    unifiedDiff,
+    sourceMd,
+    existingTranslation: existingZh,
+    padLines: 5,
+    padBytes: 1024,
+    maxWindowBytes: 8192,
+  });
+  assert.equal(win.ok, true);
+  assert.equal(win.windowCount, 2);
+  assert.ok(win.text.includes("https://github.com/org/tool-20"));
+  assert.ok(win.text.includes("https://github.com/org/tool-95"));
+  assert.ok(!win.text.includes("https://github.com/org/tool-60"));
+  assert.ok(win.windowBytes < Buffer.byteLength(existingZh, "utf8") / 2);
+
+  // Unanchorable hunk fails safely (0 wasted LLM tokens)
+  const unanchorableDiff = [
+    "--- a/README.md",
+    "+++ b/README.md",
+    "@@ -50,2 +50,3 @@",
+    " plain prose without anchors",
+    "+new line",
+  ].join("\n");
+  const miss = buildWindowedTranslationSnippets({
+    unifiedDiff: unanchorableDiff,
+    sourceMd: "plain prose without anchors\n".repeat(100),
+    existingTranslation: "完全没有锚点的中文纯文本\n".repeat(100),
+  });
+  assert.equal(miss.ok, false);
+
+  // Exceeding maxWindowBytes fails safely
+  const capped = buildWindowedTranslationSnippets({
+    unifiedDiff,
+    sourceMd,
+    existingTranslation: existingZh,
+    padLines: 5,
+    padBytes: 1024,
+    maxWindowBytes: 200,
+  });
+  assert.equal(capped.ok, false);
+  assert.match(capped.reason, /exceed cap/);
 });
