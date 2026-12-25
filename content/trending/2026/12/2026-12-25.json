@@ -1,0 +1,867 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-25",
+  "updated_at": "2026-12-25T00:01:02.881Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "nextlevelbuilder",
+      "repo": "ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "descriptions": {
+        "de": "Ein AI Skill, der Design-Intelligenz für den Aufbau professioneller UI/UX auf mehreren Plattformen bereitstellt.",
+        "en": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "es": "Un skill de AI que proporciona inteligencia de diseño para construir UI/UX profesional en múltiples plataformas.",
+        "fr": "Un skill AI qui fournit une intelligence de design pour créer des UI/UX professionnelles sur plusieurs plateformes.",
+        "ja": "複数のプラットフォームでプロフェッショナルな UI/UX を構築するためのデザインインテリジェンスを提供する AI スキル。",
+        "ko": "여러 플랫폼에서 전문적인 UI/UX를 구축하기 위한 디자인 인텔리전스를 제공하는 AI 스킬.",
+        "pt": "Um skill de AI que fornece inteligência de design para construir UI/UX profissional em múltiplas plataformas.",
+        "ru": "AI-навык, обеспечивающий дизайн-интеллект для создания профессионального UI/UX на множестве платформ.",
+        "zh": "为跨多个平台构建专业 UI/UX 提供设计智能的 AI 技能。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 169980,
+      "forks": 17713,
+      "today_stars": 1251,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "viettranx",
+          "profile_url": "https://github.com/viettranx",
+          "avatar": "https://avatars.githubusercontent.com/u/3197896?s=40&v=4"
+        },
+        {
+          "username": "mrgoonie",
+          "profile_url": "https://github.com/mrgoonie",
+          "avatar": "https://avatars.githubusercontent.com/u/6857382?s=40&v=4"
+        },
+        {
+          "username": "clark-cant",
+          "profile_url": "https://github.com/clark-cant",
+          "avatar": "https://avatars.githubusercontent.com/u/127024890?s=40&v=4"
+        },
+        {
+          "username": "fivvvvvv",
+          "profile_url": "https://github.com/fivvvvvv",
+          "avatar": "https://avatars.githubusercontent.com/u/45848842?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "google-gemini",
+      "repo": "demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "descriptions": {
+        "de": "Skills, Prompts und Skripte zum Erstellen und Reproduzieren von Gemini-Modell-Demos",
+        "en": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+        "es": "Skills, prompts y scripts utilizados para crear y reproducir demos de modelos Gemini",
+        "fr": "Skills, prompts et scripts utilisés pour créer et reproduire des démos de modèles Gemini",
+        "ja": "Gemini モデルのデモを構築・再現するためのスキル、プロンプト、スクリプト",
+        "ko": "Gemini 모델 데모를 구축하고 재현하는 데 사용되는 스킬, 프롬프트 및 스크립트",
+        "pt": "Skills, prompts e scripts usados para criar e reproduzir demos de modelos Gemini",
+        "ru": "Навыки, промпты и скрипты для создания и воспроизведения демо моделей Gemini",
+        "zh": "用于构建和复现 Gemini 模型演示的 Skills、提示词和脚本"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 9365,
+      "forks": 587,
+      "today_stars": 560,
+      "built_by": [
+        {
+          "username": "genevieve-h",
+          "profile_url": "https://github.com/genevieve-h",
+          "avatar": "https://avatars.githubusercontent.com/u/352363009?s=40&v=4"
+        },
+        {
+          "username": "philschmid",
+          "profile_url": "https://github.com/philschmid",
+          "avatar": "https://avatars.githubusercontent.com/u/32632186?s=40&v=4"
+        },
+        {
+          "username": "bebechien",
+          "profile_url": "https://github.com/bebechien",
+          "avatar": "https://avatars.githubusercontent.com/u/19182598?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "google",
+      "repo": "skills",
+      "url": "https://github.com/google/skills",
+      "description": "Agent Skills for Google products and technologies",
+      "descriptions": {
+        "de": "Agent Skills für Google-Produkte und -Technologien",
+        "en": "Agent Skills for Google products and technologies",
+        "es": "Agent Skills para productos y tecnologías de Google",
+        "fr": "Agent Skills pour les produits et technologies Google",
+        "ja": "Google の製品とテクノロジー向け Agent Skills",
+        "ko": "Google 제품 및 기술을 위한 Agent Skills",
+        "pt": "Agent Skills para produtos e tecnologias do Google",
+        "ru": "Agent Skills для продуктов и технологий Google",
+        "zh": "适用于 Google 产品与技术的 Agent Skills"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 27432,
+      "forks": 2271,
+      "today_stars": 267,
+      "built_by": [
+        {
+          "username": "cloud-ix-copybara",
+          "profile_url": "https://github.com/cloud-ix-copybara",
+          "avatar": "https://avatars.githubusercontent.com/u/277152880?s=40&v=4"
+        },
+        {
+          "username": "holtskinner",
+          "profile_url": "https://github.com/holtskinner",
+          "avatar": "https://avatars.githubusercontent.com/u/13262395?s=40&v=4"
+        },
+        {
+          "username": "rsamborski",
+          "profile_url": "https://github.com/rsamborski",
+          "avatar": "https://avatars.githubusercontent.com/u/1068280?s=40&v=4"
+        },
+        {
+          "username": "martinvarelaj",
+          "profile_url": "https://github.com/martinvarelaj",
+          "avatar": "https://avatars.githubusercontent.com/u/52255361?s=40&v=4"
+        },
+        {
+          "username": "helloeve",
+          "profile_url": "https://github.com/helloeve",
+          "avatar": "https://avatars.githubusercontent.com/u/2510012?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "NVIDIA",
+      "repo": "NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+      "descriptions": {
+        "de": "NVIDIA Open Computer Agent (NOCA): ein Computer-Use-Agent und CLI für Desktop-, Browser- und Terminal-Workflows auf isolierten Zielmaschinen.",
+        "en": "NVIDIA Open Computer Agent (NOCA): a computer-use agent and CLI for desktop, browser, and terminal workflows on isolated target machines.",
+        "es": "NVIDIA Open Computer Agent (NOCA): un agente de uso de computadora y CLI para flujos de trabajo de escritorio, navegador y terminal en máquinas objetivo aisladas.",
+        "fr": "NVIDIA Open Computer Agent (NOCA) : un agent d'utilisation d'ordinateur et une CLI pour les workflows desktop, navigateur et terminal sur des machines cibles isolées.",
+        "ja": "NVIDIA Open Computer Agent (NOCA)：隔離されたターゲットマシン上でデスクトップ、ブラウザ、ターミナルのワークフローを実行するコンピュータ操作エージェントと CLI。",
+        "ko": "NVIDIA Open Computer Agent (NOCA): 격리된 대상 머신에서 데스크톱, 브라우저, 터미널 워크플로를 위한 컴퓨터 사용 에이전트 및 CLI.",
+        "pt": "NVIDIA Open Computer Agent (NOCA): um agente de uso de computador e CLI para fluxos de trabalho de desktop, navegador e terminal em máquinas-alvo isoladas.",
+        "ru": "NVIDIA Open Computer Agent (NOCA): агент для работы с компьютером и CLI для рабочих процессов на рабочем столе, в браузере и терминале на изолированных целевых машинах.",
+        "zh": "NVIDIA Open Computer Agent (NOCA)：面向隔离目标机器上桌面、浏览器和终端工作流的计算机使用智能体与 CLI。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 12274,
+      "forks": 1035,
+      "today_stars": 1669,
+      "built_by": [
+        {
+          "username": "samsat701",
+          "profile_url": "https://github.com/samsat701",
+          "avatar": "https://avatars.githubusercontent.com/u/145064993?s=40&v=4"
+        },
+        {
+          "username": "abhipi",
+          "profile_url": "https://github.com/abhipi",
+          "avatar": "https://avatars.githubusercontent.com/u/75244191?s=40&v=4"
+        },
+        {
+          "username": "ljoenvidia",
+          "profile_url": "https://github.com/ljoenvidia",
+          "avatar": "https://avatars.githubusercontent.com/u/185442770?s=40&v=4"
+        },
+        {
+          "username": "samirn-dev",
+          "profile_url": "https://github.com/samirn-dev",
+          "avatar": "https://avatars.githubusercontent.com/u/266802867?s=40&v=4"
+        },
+        {
+          "username": "sanjsomayajula",
+          "profile_url": "https://github.com/sanjsomayajula",
+          "avatar": "https://avatars.githubusercontent.com/u/173739430?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "earendil-works",
+      "repo": "pi",
+      "url": "https://github.com/earendil-works/pi",
+      "description": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+      "descriptions": {
+        "de": "AI-Agent-Toolkit: einheitliche LLM-API, Agent-Loop, TUI, Coding-Agent-CLI",
+        "en": "AI agent toolkit: unified LLM API, agent loop, TUI, coding agent CLI",
+        "es": "Toolkit de agentes de AI: API LLM unificada, bucle de agente, TUI, CLI de agente de programación",
+        "fr": "Toolkit d'agents AI : API LLM unifiée, boucle d'agent, TUI, CLI d'agent de codage",
+        "ja": "AI エージェントツールキット：統合 LLM API、エージェントループ、TUI、コーディングエージェント CLI",
+        "ko": "AI 에이전트 툴킷: 통합 LLM API, 에이전트 루프, TUI, 코딩 에이전트 CLI",
+        "pt": "Toolkit de agentes de AI: API LLM unificada, loop de agente, TUI, CLI de agente de programação",
+        "ru": "Набор инструментов для AI-агентов: унифицированный LLM API, цикл агента, TUI, CLI для агента-программиста",
+        "zh": "AI 智能体工具包：统一 LLM API、智能体循环、TUI、编码智能体 CLI"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 129383,
+      "forks": 16812,
+      "today_stars": 422,
+      "built_by": [
+        {
+          "username": "badlogic",
+          "profile_url": "https://github.com/badlogic",
+          "avatar": "https://avatars.githubusercontent.com/u/514052?s=40&v=4"
+        },
+        {
+          "username": "mitsuhiko",
+          "profile_url": "https://github.com/mitsuhiko",
+          "avatar": "https://avatars.githubusercontent.com/u/7396?s=40&v=4"
+        },
+        {
+          "username": "christianklotz",
+          "profile_url": "https://github.com/christianklotz",
+          "avatar": "https://avatars.githubusercontent.com/u/69443?s=40&v=4"
+        },
+        {
+          "username": "davidbrai",
+          "profile_url": "https://github.com/davidbrai",
+          "avatar": "https://avatars.githubusercontent.com/u/351026?s=40&v=4"
+        },
+        {
+          "username": "cristinaponcela",
+          "profile_url": "https://github.com/cristinaponcela",
+          "avatar": "https://avatars.githubusercontent.com/u/140309543?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "stablyai",
+      "repo": "orca",
+      "url": "https://github.com/stablyai/orca",
+      "description": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+      "descriptions": {
+        "de": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "en": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime.",
+        "es": "Orca te permite ejecutar una flota de bots con tu propia suscripción (p. ej. Claude Code, Grok, Agy, Codex). Disponible en escritorio, móvil y entorno de ejecución remoto.",
+        "fr": "Orca vous permet d'exécuter une flotte de bots avec votre propre abonnement (par ex. Claude Code, Grok, Agy, Codex). Disponible sur ordinateur, mobile et runtime distant.",
+        "ja": "Orca を使えば、自分のサブスクリプション（Claude Code、Grok、Agy、Codex など）でボットの群れを実行できます。デスクトップ、モバイル、リモートランタイムで利用可能。",
+        "ko": "Orca를 사용하면 자신의 구독(예: Claude Code, Grok, Agy, Codex)으로 봇 무리를 실행할 수 있습니다. 데스크톱, 모바일 및 원격 런타임에서 사용 가능합니다.",
+        "pt": "Orca permite executar uma frota de bots com sua própria assinatura (ex.: Claude Code, Grok, Agy, Codex). Disponível em desktop, mobile e runtime remoto.",
+        "ru": "Orca позволяет запускать парк ботов по собственной подписке (например, Claude Code, Grok, Agy, Codex). Доступно на десктопе, мобильных устройствах и в удалённой среде выполнения.",
+        "zh": "Orca 让你用自己的订阅（如 Claude Code、Grok、Agy、Codex）运行一组机器人。支持桌面端、移动端和远程运行时。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 210715,
+      "forks": 13675,
+      "today_stars": 3035,
+      "built_by": [
+        {
+          "username": "nwparker",
+          "profile_url": "https://github.com/nwparker",
+          "avatar": "https://avatars.githubusercontent.com/u/4138956?s=40&v=4"
+        },
+        {
+          "username": "brennanb2025",
+          "profile_url": "https://github.com/brennanb2025",
+          "avatar": "https://avatars.githubusercontent.com/u/79079362?s=40&v=4"
+        },
+        {
+          "username": "AmethystLiang",
+          "profile_url": "https://github.com/AmethystLiang",
+          "avatar": "https://avatars.githubusercontent.com/u/6427696?s=40&v=4"
+        },
+        {
+          "username": "Jinwoo-H",
+          "profile_url": "https://github.com/Jinwoo-H",
+          "avatar": "https://avatars.githubusercontent.com/u/73622457?s=40&v=4"
+        },
+        {
+          "username": "OrcaWin",
+          "profile_url": "https://github.com/OrcaWin",
+          "avatar": "https://avatars.githubusercontent.com/u/293788423?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "kalil0321",
+      "repo": "reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "descriptions": {
+        "de": "Jede Website in einen typisierten API-Client reverse engineeren. Funktioniert mit Claude Code, Codex, Cursor und OpenCode.",
+        "en": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+        "es": "Ingeniería inversa de cualquier sitio web para convertirlo en un cliente API tipado. Funciona con Claude Code, Codex, Cursor y OpenCode.",
+        "fr": "Rétro-ingénierie de n'importe quel site web en un client API typé. Compatible avec Claude Code, Codex, Cursor et OpenCode.",
+        "ja": "任意のウェブサイトを型付き API クライアントにリバースエンジニアリング。Claude Code、Codex、Cursor、OpenCode に対応。",
+        "ko": "모든 웹사이트를 타입이 지정된 API 클라이언트로 리버스 엔지니어링합니다. Claude Code, Codex, Cursor, OpenCode와 호환됩니다.",
+        "pt": "Faça engenharia reversa de qualquer site em um cliente de API tipado. Funciona com Claude Code, Codex, Cursor e OpenCode.",
+        "ru": "Реверс-инжиниринг любого веб-сайта в типизированный API-клиент. Работает с Claude Code, Codex, Cursor и OpenCode.",
+        "zh": "将任意网站逆向工程为类型化 API 客户端。支持 Claude Code、Codex、Cursor 和 OpenCode。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 9954,
+      "forks": 935,
+      "today_stars": 986,
+      "built_by": [
+        {
+          "username": "kalil0321",
+          "profile_url": "https://github.com/kalil0321",
+          "avatar": "https://avatars.githubusercontent.com/u/92564081?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "johnson020202",
+          "profile_url": "https://github.com/johnson020202",
+          "avatar": "https://avatars.githubusercontent.com/u/38157959?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "itzzdev09",
+          "profile_url": "https://github.com/itzzdev09",
+          "avatar": "https://avatars.githubusercontent.com/u/101206178?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "f",
+      "repo": "prompts.chat",
+      "url": "https://github.com/f/prompts.chat",
+      "description": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+      "descriptions": {
+        "de": "f.k.a. Awesome ChatGPT Prompts. Prompts aus der Community teilen, entdecken und sammeln. Kostenlos und Open Source — selbst hosten für Ihre Organisation mit vollständiger Privatsphäre.",
+        "en": "f.k.a. Awesome ChatGPT Prompts. Share, discover, and collect prompts from the community. Free and open source — self-host for your organization with complete privacy.",
+        "es": "antes conocido como Awesome ChatGPT Prompts. Comparte, descubre y recopila prompts de la comunidad. Gratis y de código abierto: alójalo tú mismo para tu organización con total privacidad.",
+        "fr": "anciennement Awesome ChatGPT Prompts. Partagez, découvrez et collectionnez des prompts de la communauté. Gratuit et open source — hébergez-le vous-même pour votre organisation en toute confidentialité.",
+        "ja": "旧称 Awesome ChatGPT Prompts。コミュニティのプロンプトを共有、発見、収集できます。無料のオープンソースで、組織向けにセルフホストすれば完全なプライバシーを確保できます。",
+        "ko": "이전 이름 Awesome ChatGPT Prompts. 커뮤니티의 프롬프트를 공유, 발견, 수집하세요. 무료 오픈 소스이며, 조직에 셀프 호스팅하여 완전한 프라이버시를 누릴 수 있습니다.",
+        "pt": "anteriormente Awesome ChatGPT Prompts. Compartilhe, descubra e colecione prompts da comunidade. Gratuito e open source — hospede você mesmo para sua organização com total privacidade.",
+        "ru": "ранее Awesome ChatGPT Prompts. Делитесь, находите и собирайте промпты сообщества. Бесплатно и с открытым исходным кодом — разверните у себя для своей организации с полной конфиденциальностью.",
+        "zh": "原名 Awesome ChatGPT Prompts。分享、发现并收集社区提示词。免费开源——可为你的组织自托管，完全保障隐私。"
+      },
+      "language": "MDX",
+      "language_color": "#fcb32c",
+      "stars": 181095,
+      "forks": 22926,
+      "today_stars": 127,
+      "built_by": [
+        {
+          "username": "f",
+          "profile_url": "https://github.com/f",
+          "avatar": "https://avatars.githubusercontent.com/u/196477?s=40&v=4"
+        },
+        {
+          "username": "devisasari",
+          "profile_url": "https://github.com/devisasari",
+          "avatar": "https://avatars.githubusercontent.com/u/99514353?s=40&v=4"
+        },
+        {
+          "username": "giorgiop",
+          "profile_url": "https://github.com/giorgiop",
+          "avatar": "https://avatars.githubusercontent.com/u/2871319?s=40&v=4"
+        },
+        {
+          "username": "sinansonmez",
+          "profile_url": "https://github.com/sinansonmez",
+          "avatar": "https://avatars.githubusercontent.com/u/37421564?s=40&v=4"
+        },
+        {
+          "username": "ersinkoc",
+          "profile_url": "https://github.com/ersinkoc",
+          "avatar": "https://avatars.githubusercontent.com/u/408479?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "hacksider",
+      "repo": "Deep-Live-Cam",
+      "url": "https://github.com/hacksider/Deep-Live-Cam",
+      "description": "real time face swap and one-click video deepfake with only a single image",
+      "descriptions": {
+        "de": "Echtzeit-Face-Swap und Ein-Klick-Video-Deepfake mit nur einem einzigen Bild",
+        "en": "real time face swap and one-click video deepfake with only a single image",
+        "es": "face swap en tiempo real y deepfake de video con un solo clic usando una única imagen",
+        "fr": "face swap en temps réel et deepfake vidéo en un clic avec une seule image",
+        "ja": "1 枚の画像だけでリアルタイムの顔交換とワンクリックの動画ディープフェイク",
+        "ko": "단 한 장의 이미지로 실시간 얼굴 교체 및 원클릭 영상 딥페이크",
+        "pt": "face swap em tempo real e deepfake de vídeo com um clique usando apenas uma única imagem",
+        "ru": "замена лиц в реальном времени и создание видео-дипфейков в один клик по одному изображению",
+        "zh": "仅需一张图片即可实现实时换脸和一键视频深度伪造"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 101882,
+      "forks": 14835,
+      "today_stars": 450,
+      "built_by": [
+        {
+          "username": "hacksider",
+          "profile_url": "https://github.com/hacksider",
+          "avatar": "https://avatars.githubusercontent.com/u/1267200?s=40&v=4"
+        },
+        {
+          "username": "KRSHH",
+          "profile_url": "https://github.com/KRSHH",
+          "avatar": "https://avatars.githubusercontent.com/u/136873090?s=40&v=4"
+        },
+        {
+          "username": "kier007",
+          "profile_url": "https://github.com/kier007",
+          "avatar": "https://avatars.githubusercontent.com/u/8604601?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "maxwbuckley",
+          "profile_url": "https://github.com/maxwbuckley",
+          "avatar": "https://avatars.githubusercontent.com/u/4339561?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "alibaba",
+      "repo": "open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "descriptions": {
+        "de": "Sicher, schnell, effizient, praxiserprobt im Maßstab von Alibaba. Code-Review-Tool mit Hybridarchitektur: deterministische Pipelines + LLM Agent, präzise Kommentare auf Zeilenebene, integriertes mehrsprachiges Regelset (NPE, Thread-Safety, XSS, SQL-Injection), kompatibel mit OpenAI & Anthropic.",
+        "en": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+        "es": "Seguro, rápido, eficiente y probado a escala de Alibaba. Herramienta de revisión de código con arquitectura híbrida: pipelines deterministas + LLM Agent, comentarios precisos a nivel de línea, conjunto de reglas multilenguaje integrado (NPE, thread-safety, XSS, inyección SQL), compatible con OpenAI y Anthropic.",
+        "fr": "Sécurisé, rapide, efficace et éprouvé à l'échelle d'Alibaba. Outil de revue de code à architecture hybride : pipelines déterministes + LLM Agent, commentaires précis au niveau des lignes, ensemble de règles multilingues intégré (NPE, thread-safety, XSS, injection SQL), compatible OpenAI et Anthropic.",
+        "ja": "安全、高速、効率的で、Alibaba の規模で実証済み。ハイブリッドアーキテクチャのコードレビューツール：決定論的パイプライン + LLM Agent、行単位の精密なコメント、多言語ルールセット内蔵（NPE、スレッドセーフティ、XSS、SQL インジェクション）、OpenAI と Anthropic に互換。",
+        "ko": "안전하고 빠르며 효율적이고 Alibaba 규모에서 검증됨. 하이브리드 아키텍처 코드 리뷰 도구: 결정론적 파이프라인 + LLM Agent, 정밀한 라인 단위 코멘트, 다국어 규칙 세트 내장(NPE, 스레드 안전성, XSS, SQL 인젝션), OpenAI 및 Anthropic 호환.",
+        "pt": "Seguro, rápido, eficiente e testado na escala da Alibaba. Ferramenta de revisão de código com arquitetura híbrida: pipelines determinísticos + LLM Agent, comentários precisos no nível de linha, conjunto de regras multilíngue integrado (NPE, thread-safety, XSS, injeção SQL), compatível com OpenAI e Anthropic.",
+        "ru": "Безопасный, быстрый, эффективный, проверенный в масштабах Alibaba. Инструмент код-ревью с гибридной архитектурой: детерминированные пайплайны + LLM Agent, точные построчные комментарии, встроенный мультиязычный набор правил (NPE, потокобезопасность, XSS, SQL-инъекции), совместимость с OpenAI и Anthropic.",
+        "zh": "安全、快速、高效，经 Alibaba 规模实战验证。混合架构代码审查工具：确定性流水线 + LLM Agent，精确到行级评论，内置多语言规则集（NPE、线程安全、XSS、SQL 注入），兼容 OpenAI 与 Anthropic。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 60836,
+      "forks": 4705,
+      "today_stars": 444,
+      "built_by": [
+        {
+          "username": "lizhengfeng101",
+          "profile_url": "https://github.com/lizhengfeng101",
+          "avatar": "https://avatars.githubusercontent.com/u/254839944?s=40&v=4"
+        },
+        {
+          "username": "wu21-web",
+          "profile_url": "https://github.com/wu21-web",
+          "avatar": "https://avatars.githubusercontent.com/u/149216116?s=40&v=4"
+        },
+        {
+          "username": "chethanuk",
+          "profile_url": "https://github.com/chethanuk",
+          "avatar": "https://avatars.githubusercontent.com/u/16241795?s=40&v=4"
+        },
+        {
+          "username": "Qiyuanqiii",
+          "profile_url": "https://github.com/Qiyuanqiii",
+          "avatar": "https://avatars.githubusercontent.com/u/267806965?s=40&v=4"
+        },
+        {
+          "username": "stay-foolish-forever",
+          "profile_url": "https://github.com/stay-foolish-forever",
+          "avatar": "https://avatars.githubusercontent.com/u/61303077?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "BerriAI",
+      "repo": "litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+      "descriptions": {
+        "de": "Das schnellste, leichteste AI Gateway. Rust-Kern mit Python SDK. Rufe 100+ LLM-APIs im OpenAI- (oder nativen) Format auf mit Kostenverfolgung, Guardrails, Load Balancing und Logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "en": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "es": "El AI Gateway más rápido y ligero. Núcleo en Rust con SDK de Python. Llama a más de 100 API de LLM en formato OpenAI (o nativo) con seguimiento de costos, guardrails, balanceo de carga y registro [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "fr": "Le AI Gateway le plus rapide et le plus léger. Cœur en Rust avec SDK Python. Appelez plus de 100 API LLM au format OpenAI (ou natif) avec suivi des coûts, guardrails, équilibrage de charge et journalisation [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "ja": "最速かつ最軽量の AI Gateway。Rust コアと Python SDK。100 以上の LLM API を OpenAI（またはネイティブ）形式で呼び出し、コスト追跡、ガードレール、ロードバランシング、ログ記録に対応 [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "ko": "가장 빠르고 가벼운 AI Gateway. Rust 코어와 Python SDK. 비용 추적, 가드레일, 로드 밸런싱, 로깅을 갖춘 OpenAI(또는 네이티브) 형식으로 100개 이상의 LLM API 호출 [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "pt": "O AI Gateway mais rápido e leve. Núcleo em Rust com SDK Python. Chame mais de 100 APIs de LLM no formato OpenAI (ou nativo) com rastreamento de custos, guardrails, balanceamento de carga e logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "ru": "Самый быстрый и лёгкий AI Gateway. Ядро на Rust с Python SDK. Вызывайте 100+ API LLM в формате OpenAI (или нативном) с учётом затрат, guardrails, балансировкой нагрузки и логированием [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "zh": "最快、最轻量的 AI Gateway。Rust 核心搭配 Python SDK。以 OpenAI（或原生）格式调用 100+ LLM API，支持成本追踪、guardrails、负载均衡和日志记录 [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 65772,
+      "forks": 14380,
+      "today_stars": 75,
+      "built_by": [
+        {
+          "username": "ishaan-jaff",
+          "profile_url": "https://github.com/ishaan-jaff",
+          "avatar": "https://avatars.githubusercontent.com/u/29436595?s=40&v=4"
+        },
+        {
+          "username": "mateo-berri",
+          "profile_url": "https://github.com/mateo-berri",
+          "avatar": "https://avatars.githubusercontent.com/u/277851410?s=40&v=4"
+        },
+        {
+          "username": "yuneng-berri",
+          "profile_url": "https://github.com/yuneng-berri",
+          "avatar": "https://avatars.githubusercontent.com/u/264297931?s=40&v=4"
+        },
+        {
+          "username": "Sameerlite",
+          "profile_url": "https://github.com/Sameerlite",
+          "avatar": "https://avatars.githubusercontent.com/u/231518212?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "fastrepl",
+      "repo": "anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "description": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+      "descriptions": {
+        "de": "Open-Source, Local-First-AI-Notizbuch für private Meetings. Bot-frei, lokales SQLite, BYOK & native Rust/GPUI-Alternative zu Granola.",
+        "en": "Open-source, local-first AI notepad for private meetings. Bot-free, local SQLite, BYOK & native Rust/GPUI alternative to Granola.",
+        "es": "Bloc de notas con IA de código abierto y local-first para reuniones privadas. Sin bots, SQLite local, BYOK y alternativa nativa en Rust/GPUI a Granola.",
+        "fr": "Bloc-notes IA open source et local-first pour les réunions privées. Sans bot, SQLite local, BYOK et alternative native Rust/GPUI à Granola.",
+        "ja": "プライベートな会議向けのオープンソース・ローカルファースト AI ノートパッド。ボット不要、ローカル SQLite、BYOK、Rust/GPUI ネイティブによる Granola の代替。",
+        "ko": "비공개 회의를 위한 오픈소스 로컬 우선 AI 노트패드. 봇 없이 로컬 SQLite, BYOK, 네이티브 Rust/GPUI 기반 Granola 대안.",
+        "pt": "Bloco de notas com IA de código aberto e local-first para reuniões privadas. Sem bots, SQLite local, BYOK e alternativa nativa em Rust/GPUI ao Granola.",
+        "ru": "Открытый local-first AI-блокнот для приватных встреч. Без ботов, локальный SQLite, BYOK и нативная альтернатива Granola на Rust/GPUI.",
+        "zh": "面向私密会议的开源、本地优先 AI 记事本。无需机器人，本地 SQLite，BYOK，基于原生 Rust/GPUI 的 Granola 替代方案。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 14157,
+      "forks": 1052,
+      "today_stars": 373,
+      "built_by": [
+        {
+          "username": "yujonglee",
+          "profile_url": "https://github.com/yujonglee",
+          "avatar": "https://avatars.githubusercontent.com/u/61503739?s=40&v=4"
+        },
+        {
+          "username": "ComputelessComputer",
+          "profile_url": "https://github.com/ComputelessComputer",
+          "avatar": "https://avatars.githubusercontent.com/u/63365510?s=40&v=4"
+        },
+        {
+          "username": "duckduckhero",
+          "profile_url": "https://github.com/duckduckhero",
+          "avatar": "https://avatars.githubusercontent.com/u/16167972?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "anthropics",
+      "repo": "skills",
+      "url": "https://github.com/anthropics/skills",
+      "description": "Public repository for Agent Skills",
+      "descriptions": {
+        "de": "Öffentliches Repository für Agent Skills",
+        "en": "Public repository for Agent Skills",
+        "es": "Repositorio público de Agent Skills",
+        "fr": "Dépôt public pour Agent Skills",
+        "ja": "Agent Skills の公開リポジトリ",
+        "ko": "Agent Skills 공개 저장소",
+        "pt": "Repositório público de Agent Skills",
+        "ru": "Публичный репозиторий для Agent Skills",
+        "zh": "Agent Skills 的公开仓库"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 211868,
+      "forks": 24701,
+      "today_stars": 414,
+      "built_by": [
+        {
+          "username": "rlancemartin",
+          "profile_url": "https://github.com/rlancemartin",
+          "avatar": "https://avatars.githubusercontent.com/u/122662504?s=40&v=4"
+        },
+        {
+          "username": "klazuka",
+          "profile_url": "https://github.com/klazuka",
+          "avatar": "https://avatars.githubusercontent.com/u/84525?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "cj-ant",
+          "profile_url": "https://github.com/cj-ant",
+          "avatar": "https://avatars.githubusercontent.com/u/286490957?s=40&v=4"
+        },
+        {
+          "username": "ericharmeling",
+          "profile_url": "https://github.com/ericharmeling",
+          "avatar": "https://avatars.githubusercontent.com/u/27286675?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "pingdotgg",
+      "repo": "t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "descriptions": {
+        "de": "Der beste Weg, Claude Code, Codex und mehr von jedem Computer oder Telefon aus zu steuern",
+        "en": "The best way to control Claude Code, Codex and more from any computer or phone",
+        "es": "La mejor forma de controlar Claude Code, Codex y más desde cualquier ordenador o teléfono",
+        "fr": "Le meilleur moyen de contrôler Claude Code, Codex et plus encore depuis n'importe quel ordinateur ou téléphone",
+        "ja": "あらゆるコンピューターやスマートフォンから Claude Code、Codex などを操作する最良の方法",
+        "ko": "어떤 컴퓨터나 휴대폰에서든 Claude Code, Codex 등을 제어하는 최고의 방법",
+        "pt": "A melhor forma de controlar Claude Code, Codex e mais de qualquer computador ou celular",
+        "ru": "Лучший способ управлять Claude Code, Codex и другими инструментами с любого компьютера или телефона",
+        "zh": "从任何电脑或手机控制 Claude Code、Codex 等工具的最佳方式"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 110972,
+      "forks": 18348,
+      "today_stars": 1051,
+      "built_by": [
+        {
+          "username": "juliusmarminge",
+          "profile_url": "https://github.com/juliusmarminge",
+          "avatar": "https://avatars.githubusercontent.com/u/51714798?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "maria-rcks",
+          "profile_url": "https://github.com/maria-rcks",
+          "avatar": "https://avatars.githubusercontent.com/u/254055478?s=40&v=4"
+        },
+        {
+          "username": "t3dotgg",
+          "profile_url": "https://github.com/t3dotgg",
+          "avatar": "https://avatars.githubusercontent.com/u/6751787?s=40&v=4"
+        },
+        {
+          "username": "only21mil",
+          "profile_url": "https://github.com/only21mil",
+          "avatar": "https://avatars.githubusercontent.com/u/263261067?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "owner": "anthropics",
+      "repo": "sandbox-runtime",
+      "url": "https://github.com/anthropics/sandbox-runtime",
+      "description": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.",
+      "descriptions": {
+        "de": "Ein leichtgewichtiges Sandboxing-Tool, das Dateisystem- und Netzwerkbeschränkungen für beliebige Prozesse auf Betriebssystemebene durchsetzt, ohne einen Container zu benötigen.",
+        "en": "A lightweight sandboxing tool for enforcing filesystem and network restrictions on arbitrary processes at the OS level, without requiring a container.",
+        "es": "Una herramienta ligera de sandboxing para aplicar restricciones de sistema de archivos y red a procesos arbitrarios a nivel de sistema operativo, sin necesidad de un contenedor.",
+        "fr": "Un outil léger de sandboxing pour appliquer des restrictions de système de fichiers et de réseau à des processus arbitraires au niveau du système d'exploitation, sans nécessiter de conteneur.",
+        "ja": "コンテナを必要とせず、OS レベルで任意のプロセスにファイルシステムとネットワークの制限を適用する軽量サンドボックスツール。",
+        "ko": "컨테이너 없이 OS 수준에서 임의의 프로세스에 파일 시스템 및 네트워크 제한을 적용하는 경량 샌드박싱 도구입니다.",
+        "pt": "Uma ferramenta leve de sandboxing para aplicar restrições de sistema de arquivos e rede a processos arbitrários no nível do sistema operacional, sem exigir um contêiner.",
+        "ru": "Лёгкий инструмент песочницы для применения ограничений файловой системы и сети к произвольным процессам на уровне ОС без необходимости в контейнере.",
+        "zh": "一款轻量级沙箱工具，可在操作系统层面为任意进程施加文件系统和网络限制，无需容器。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 8350,
+      "forks": 754,
+      "today_stars": 435,
+      "built_by": [
+        {
+          "username": "ig-ant",
+          "profile_url": "https://github.com/ig-ant",
+          "avatar": "https://avatars.githubusercontent.com/u/278458262?s=40&v=4"
+        },
+        {
+          "username": "elhajjj",
+          "profile_url": "https://github.com/elhajjj",
+          "avatar": "https://avatars.githubusercontent.com/u/19651160?s=40&v=4"
+        },
+        {
+          "username": "ronleizrowice-ant",
+          "profile_url": "https://github.com/ronleizrowice-ant",
+          "avatar": "https://avatars.githubusercontent.com/u/272939801?s=40&v=4"
+        },
+        {
+          "username": "shawnm-anthropic",
+          "profile_url": "https://github.com/shawnm-anthropic",
+          "avatar": "https://avatars.githubusercontent.com/u/227474143?s=40&v=4"
+        },
+        {
+          "username": "ollie-anthropic",
+          "profile_url": "https://github.com/ollie-anthropic",
+          "avatar": "https://avatars.githubusercontent.com/u/159198875?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 16,
+      "owner": "pydantic",
+      "repo": "monty",
+      "url": "https://github.com/pydantic/monty",
+      "description": "A secure Python sandbox, written in Rust, for code written by AI.",
+      "descriptions": {
+        "de": "Eine sichere Python-Sandbox, geschrieben in Rust, für von KI geschriebenen Code.",
+        "en": "A secure Python sandbox, written in Rust, for code written by AI.",
+        "es": "Un sandbox seguro de Python, escrito en Rust, para código escrito por IA.",
+        "fr": "Un sandbox Python sécurisé, écrit en Rust, pour du code écrit par IA.",
+        "ja": "AI が書いたコードのための、Rust で書かれた安全な Python サンドボックス。",
+        "ko": "AI가 작성한 코드를 위한 Rust로 작성된 안전한 Python 샌드박스입니다.",
+        "pt": "Um sandbox Python seguro, escrito em Rust, para código escrito por IA.",
+        "ru": "Безопасная песочница Python, написанная на Rust, для кода, созданного ИИ.",
+        "zh": "用 Rust 编写的安全 Python 沙箱，专为 AI 生成的代码而设计。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 9852,
+      "forks": 582,
+      "today_stars": 118,
+      "built_by": [
+        {
+          "username": "samuelcolvin",
+          "profile_url": "https://github.com/samuelcolvin",
+          "avatar": "https://avatars.githubusercontent.com/u/4039449?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "davidhewitt",
+          "profile_url": "https://github.com/davidhewitt",
+          "avatar": "https://avatars.githubusercontent.com/u/1939362?s=40&v=4"
+        },
+        {
+          "username": "rewitt94",
+          "profile_url": "https://github.com/rewitt94",
+          "avatar": "https://avatars.githubusercontent.com/u/33395399?s=40&v=4"
+        },
+        {
+          "username": "jaheba",
+          "profile_url": "https://github.com/jaheba",
+          "avatar": "https://avatars.githubusercontent.com/u/133732?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 17,
+      "owner": "Thysrael",
+      "repo": "Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "descriptions": {
+        "de": "📡 Dein eigener KI-gestützter News-Radar. Erstellt tägliche Briefings auf Englisch und Chinesisch. | 用 AI 构建你专属的新闻雷达",
+        "en": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+        "es": "📡 Tu propio radar de noticias impulsado por IA. Genera informes diarios en inglés y chino. | 用 AI 构建你专属的新闻雷达",
+        "fr": "📡 Votre propre radar d'actualités propulsé par l'IA. Génère des briefings quotidiens en anglais et en chinois. | 用 AI 构建你专属的新闻雷达",
+        "ja": "📡 AI を活用した自分専用のニュースレーダー。英語と中国語で毎日のブリーフィングを生成。 | 用 AI 构建你专属的新闻雷达",
+        "ko": "📡 AI 기반의 나만의 뉴스 레이더. 영어와 중국어로 매일 브리핑을 생성합니다. | 用 AI 构建你专属的新闻雷达",
+        "pt": "📡 Seu próprio radar de notícias com IA. Gera briefings diários em inglês e chinês. | 用 AI 构建你专属的新闻雷达",
+        "ru": "📡 Ваш собственный новостной радар на базе ИИ. Создаёт ежедневные сводки на английском и китайском языках. | 用 AI 构建你专属的新闻雷达",
+        "zh": "📡 用 AI 构建你专属的新闻雷达，每日生成中英文简报。| 用 AI 构建你专属的新闻雷达"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 16911,
+      "forks": 2456,
+      "today_stars": 361,
+      "built_by": [
+        {
+          "username": "Thysrael",
+          "profile_url": "https://github.com/Thysrael",
+          "avatar": "https://avatars.githubusercontent.com/u/72613958?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "SanderYaz",
+          "profile_url": "https://github.com/SanderYaz",
+          "avatar": "https://avatars.githubusercontent.com/u/23101420?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 18,
+      "owner": "x119",
+      "repo": "OpenIHU",
+      "url": "https://github.com/x119/OpenIHU",
+      "description": "Take control of your Volvo.",
+      "descriptions": {
+        "de": "Übernimm die Kontrolle über deinen Volvo.",
+        "en": "Take control of your Volvo.",
+        "es": "Toma el control de tu Volvo.",
+        "fr": "Prenez le contrôle de votre Volvo.",
+        "ja": "あなたの Volvo を自在にコントロール。",
+        "ko": "당신의 Volvo를 제어하세요.",
+        "pt": "Assuma o controle do seu Volvo.",
+        "ru": "Возьмите управление своим Volvo в свои руки.",
+        "zh": "掌控你的 Volvo。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 226,
+      "forks": 52,
+      "today_stars": 37,
+      "built_by": [
+        {
+          "username": "x119",
+          "profile_url": "https://github.com/x119",
+          "avatar": "https://avatars.githubusercontent.com/u/102171370?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
