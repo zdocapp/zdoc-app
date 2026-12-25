@@ -226,6 +226,7 @@
     { "owner": "mlflow", "repo": "mlflow", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24", "auto_sync": false },
     { "owner": "ruvnet", "repo": "RuView", "enabled": true, "featured": false, "has_zdoc_link": false, "preserve_terms": [], "target_langs": ["zh"], "origin": "trending", "preview_since": "2026-12-24", "auto_sync": false },
     { "owner": "zdocapp", "repo": "zdoc-app", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": ["zdoc.app"] },
-    { "owner": "lusor-ai", "repo": "lusor", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es","fr","ja","pt","ru","zh"] }
+    { "owner": "lusor-ai", "repo": "lusor", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es","fr","ja","pt","ru","zh"] },
+    { "owner": "ozuijoy", "repo": "cloudharbor", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
   ]
 }

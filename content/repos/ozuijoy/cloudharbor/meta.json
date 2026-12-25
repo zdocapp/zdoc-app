@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "owner": "ozuijoy",
+  "repo": "cloudharbor",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [
+    "cloud-storage",
+    "cloud-sync",
+    "cloudflare",
+    "cloudflare-d1",
+    "cloudflare-pages",
+    "cloudflare-workers"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+    "committed_at": "2026-11-07T16:09:18Z"
+  },
+  "descriptions": {
+    "de": "Serverloses Dateiverwaltungs- und Markdown-Sharing-Tool mit Multi-Storage-Aggregation, Online-Vorschau für über 30 Dateiformate und WebDAV-Einbindung",
+    "en": "Serverless file management and Markdown sharing tool, supports multiple storage aggregation, online preview of 30+ file formats, and WebDAV mounting",
+    "es": "Herramienta serverless de gestión de archivos y uso compartido de Markdown, con agregación de múltiples almacenamientos, vista previa en línea de más de 30 formatos y montaje WebDAV",
+    "fr": "Outil serverless de gestion de fichiers et de partage Markdown, avec agrégation multi-stockage, aperçu en ligne de plus de 30 formats et montage WebDAV",
+    "ja": "マルチストレージ集約、30 種類以上のファイル形式のオンラインプレビュー、WebDAV マウントに対応したサーバーレスなファイル管理・Markdown 共有ツール",
+    "ko": "다중 스토리지 통합, 30개 이상 파일 형식 온라인 미리보기 및 WebDAV 마운트를 지원하는 서버리스 파일 관리 및 Markdown 공유 도구",
+    "pt": "Ferramenta serverless de gerenciamento de arquivos e compartilhamento de Markdown, com agregação de múltiplos armazenamentos, pré-visualização online de mais de 30 formatos e montagem WebDAV",
+    "ru": "Бессерверный инструмент для управления файлами и публикации Markdown с агрегацией нескольких хранилищ, онлайн-предпросмотром более 30 форматов и монтированием WebDAV",
+    "zh": "无服务器文件管理与 Markdown 分享工具，支持多存储聚合、30+ 种文件格式在线预览及 WebDAV 挂载"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    },
+    "es": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    },
+    "fr": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    },
+    "ja": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    },
+    "ko": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    },
+    "pt": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    },
+    "ru": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    },
+    "zh": {
+      "source_sha": "9c03823902f18c6a02fe78e518128271832a0b7b",
+      "translated_at": "2026-12-25T08:55:03Z"
+    }
+  }
+}
