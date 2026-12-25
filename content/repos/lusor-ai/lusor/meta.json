@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "owner": "lusor-ai",
+  "repo": "lusor",
+  "default_branch": "main",
+  "stargazers_count": 908,
+  "topics": [
+    "android",
+    "android-automation",
+    "blood",
+    "herdr-layout",
+    "herdr-mod",
+    "ios-automation",
+    "iphone",
+    "mobile-automation",
+    "phone-agent",
+    "phone-use"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+    "committed_at": "2026-12-25T07:59:12Z"
+  },
+  "descriptions": {
+    "de": "Bringt KI-Agenten auf Smartphones. Scrapt, crawlt, kartiert und interagiert mit jedem Bildschirm – auf dem eigenen Handy oder auf echten iPhones und Androids in der Cloud.",
+    "en": "Bring agents to mobile. Scrape, crawl, map and interact with every screen. Use with your phone or get a real iPhones and Androids in the cloud.",
+    "es": "Lleva agentes al móvil. Extrae, rastrea, mapea e interactúa con cada pantalla. Úsalo con tu teléfono o con iPhones y Androids reales en la nube.",
+    "fr": "Apportez les agents sur mobile. Extrayez, explorez, cartographiez et interagissez avec chaque écran, sur votre téléphone ou sur de vrais iPhone et Android dans le cloud.",
+    "ja": "エージェントをモバイルへ。あらゆる画面をスクレイプ・クロール・マップ・操作。自分のスマホでもクラウド上の実機 iPhone・Android でも利用可能。",
+    "ko": "에이전트를 모바일로 확장합니다. 모든 화면을 스크랩·크롤·맵·상호작용하며, 본인 휴대폰이나 클라우드의 실제 iPhone·Android에서 사용할 수 있습니다.",
+    "pt": "Leve agentes para o celular. Faça scraping, crawling, mapeamento e interaja com cada tela no seu aparelho ou em iPhones e Androids reais na nuvem.",
+    "ru": "Приведите агентов на мобильные устройства. Собирайте данные, обходите, картируйте и взаимодействуйте с любым экраном на своём телефоне или на реальных iPhone и Android в облаке.",
+    "zh": "将 AI Agent 引入移动端，对任意应用屏幕进行抓取、爬取、测绘与交互；支持自有手机或云端真实 iPhone 与 Android 设备。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+      "translated_at": "2026-12-25T08:42:47Z"
+    },
+    "es": {
+      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+      "translated_at": "2026-12-25T08:42:47Z"
+    },
+    "fr": {
+      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+      "translated_at": "2026-12-25T08:42:47Z"
+    },
+    "ja": {
+      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+      "translated_at": "2026-12-25T08:42:47Z"
+    },
+    "pt": {
+      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+      "translated_at": "2026-12-25T08:42:47Z"
+    },
+    "ru": {
+      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+      "translated_at": "2026-12-25T08:42:47Z"
+    },
+    "zh": {
+      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
+      "translated_at": "2026-12-25T08:42:47Z"
+    }
+  }
+}
