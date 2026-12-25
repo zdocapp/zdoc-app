@@ -352,40 +352,46 @@ const config = {
       bar.classList.add("flex");
     };
 
-    // 1. Report initial view on page load (include desktop >= 1024px flag for sidebar inventory)
-    fetch("/api/uv", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        repo: config.repo,
-        locale: config.locale,
-        mode: "view",
-        desktop: window.innerWidth >= 1024,
-      }),
-    })
-      .then((res) => (res.ok ? (res.json() as Promise<UvResponse>) : null))
-      .then((data) => {
-        if (!data) return;
-        applyBarState(data);
+    // 1. Report initial view on page load (skip fallback redirects from missing_lang to prevent crawler UV inflation)
+    const isMissingLangFallback =
+      Boolean(document.documentElement.dataset.zdocMissingLang) ||
+      new URLSearchParams(window.location.search).has("missing_lang");
 
-        // Optional single keepalive ping at 4 min if tab is still visible (does not bump PV)
-        window.setTimeout(() => {
-          if (document.visibilityState !== "visible") return;
-          fetch("/api/uv", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ repo: config.repo, locale: config.locale, mode: "ping" }),
-          })
-            .then((r) => (r.ok ? (r.json() as Promise<UvResponse>) : null))
-            .then((pingData) => {
-              if (pingData) applyBarState(pingData);
-            })
-            .catch(() => {});
-        }, 4 * 60 * 1000);
+    if (!isMissingLangFallback) {
+      fetch("/api/uv", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          repo: config.repo,
+          locale: config.locale,
+          mode: "view",
+          desktop: window.innerWidth >= 1024,
+        }),
       })
-      .catch(() => {
-        // Silent fallback: hide widget when API/D1 is unavailable (e.g., local astro dev)
-      });
+        .then((res) => (res.ok ? (res.json() as Promise<UvResponse>) : null))
+        .then((data) => {
+          if (!data) return;
+          applyBarState(data);
+
+          // Optional single keepalive ping at 4 min if tab is still visible (does not bump PV)
+          window.setTimeout(() => {
+            if (document.visibilityState !== "visible") return;
+            fetch("/api/uv", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ repo: config.repo, locale: config.locale, mode: "ping" }),
+            })
+              .then((r) => (r.ok ? (r.json() as Promise<UvResponse>) : null))
+              .then((pingData) => {
+                if (pingData) applyBarState(pingData);
+              })
+              .catch(() => {});
+          }, 4 * 60 * 1000);
+        })
+        .catch(() => {
+          // Silent fallback: hide widget when API/D1 is unavailable (e.g., local astro dev)
+        });
+    }
 
     // 2. Render modal view from cached 30-day dataset
     const updateRangeButtons = () => {

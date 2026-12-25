@@ -492,6 +492,8 @@ const [footerMid, footerAfterZdoc = ""] = footerAfterRepo.split("<readmei18nlink
             const currentLocale = (banner.getAttribute("data-current-locale") || "").trim().toLowerCase();
             if (!missingLang) return;
 
+            document.documentElement.dataset.zdocMissingLang = missingLang;
+
             // Clean query parameter from address bar while keeping other params & hash
             params.delete("missing_lang");
             const nextQuery = params.toString();

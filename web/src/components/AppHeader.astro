@@ -142,24 +142,30 @@ const resolvedFallback = fallbackLocale || "en";
           {
             LANGUAGES.map((l) => {
               const isAvailable = !availableSet || availableSet.has(l.code);
-              const href = isAvailable
-                ? `/${l.code}${pathSuffix}`
-                : `/${resolvedFallback}${pathSuffix}?missing_lang=${l.code}`;
+              if (isAvailable) {
+                return (
+                  <a
+                    href={`/${l.code}${pathSuffix}`}
+                    class:list={[
+                      "hover:bg-component text-text-main flex items-center justify-between rounded-[4px] px-2.5 py-1.5 text-xs transition-colors md:text-sm",
+                      l.code === locale && "bg-component font-medium",
+                    ]}
+                  >
+                    <span>{l.localName}</span>
+                    {l.code === locale && (
+                      <span class="bg-accent inline-block h-1.5 w-1.5 rounded-full" aria-hidden="true" />
+                    )}
+                  </a>
+                );
+              }
               return (
-                <a
-                  href={href}
-                  rel={!isAvailable ? "nofollow" : undefined}
-                  class:list={[
-                    "hover:bg-component text-text-main flex items-center justify-between rounded-[4px] px-2.5 py-1.5 text-xs transition-colors md:text-sm",
-                    l.code === locale && "bg-component font-medium",
-                    !isAvailable && "opacity-55 hover:opacity-100",
-                  ]}
+                <button
+                  type="button"
+                  data-missing-lang-href={`/${resolvedFallback}${pathSuffix}?missing_lang=${l.code}`}
+                  class="hover:bg-component text-text-main flex w-full cursor-pointer items-center justify-between rounded-[4px] px-2.5 py-1.5 text-left text-xs opacity-55 transition-colors hover:opacity-100 md:text-sm"
                 >
                   <span>{l.localName}</span>
-                  {l.code === locale && (
-                    <span class="bg-accent inline-block h-1.5 w-1.5 rounded-full" aria-hidden="true" />
-                  )}
-                </a>
+                </button>
               );
             })
           }
@@ -224,6 +230,14 @@ const resolvedFallback = fallbackLocale || "en";
         const isOpen = !langMenu.hidden;
         langMenu.hidden = isOpen;
         langBtn.setAttribute("aria-expanded", String(!isOpen));
+      });
+      langMenu.addEventListener("click", (e) => {
+        const btn = e.target instanceof Element ? e.target.closest("[data-missing-lang-href]") : null;
+        if (!btn) return;
+        const target = btn.getAttribute("data-missing-lang-href");
+        if (target) {
+          window.location.assign(target);
+        }
       });
       document.addEventListener("click", (e) => {
         if (!switcher.contains(e.target)) {
