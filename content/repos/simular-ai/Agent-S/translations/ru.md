@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg">
     <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Скачать Agent S для macOS">
   </a>
   &nbsp;
@@ -87,7 +87,7 @@
 
 ## 🚀 Быстрый старт
 
-- **[Настольные приложения Agent S](./app/README.md)** запускают агентов для работы с компьютером на вашей собственной машине или на облачном компьютере. Установите подписанное настольное приложение из [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg) для Apple Silicon (macOS 14 или новее) или [установщик `.exe` для Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe) — либо [соберите приложение для Mac из исходников](./app/macos/README.md).
+- **[Настольные приложения Agent S](./app/README.md)** запускают агентов для работы с компьютером на вашей собственной машине или на облачном компьютере. Установите подписанное настольное приложение из [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg) для Apple Silicon (macOS 14 или новее) или [установщик `.exe` для Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe) — либо [соберите приложение для Mac из исходников](./app/macos/README.md).
   - **Песочница на этом Mac** запускает инструменты в виртуальной машине Linux. Выберите Ollama для вывода на устройстве с локальной моделью или OpenRouter для хостингового вывода.
   - **Этот Mac** работает в ваших приложениях, Терминале и файлах с подтверждением действий. Выберите Claude Code или DeepSeek с локальной моделью Ollama для вывода на устройстве.
   - **Облачный компьютер** работает на компьютере Sai или Simular Box.

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg">
     <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="下载 macOS 版 Agent S">
   </a>
   &nbsp;
@@ -87,7 +87,7 @@
 
 ## 🚀 快速开始
 
-- **[Agent S 桌面应用](./app/README.md)** 可在你自己的机器或云计算机上运行计算机操作智能体。从 [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) 安装已签名的桌面应用——适用于 Apple Silicon（macOS 14 或更高版本）的 [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg) 或 [Windows x64 安装程序 `.exe`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe)——或[从源码构建 Mac 应用](./app/macos/README.md)。
+- **[Agent S 桌面应用](./app/README.md)** 可在你自己的机器或云计算机上运行计算机操作智能体。从 [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) 安装已签名的桌面应用——适用于 Apple Silicon（macOS 14 或更高版本）的 [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg) 或 [Windows x64 安装程序 `.exe`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe)——或[从源码构建 Mac 应用](./app/macos/README.md)。
   - **在此 Mac 上使用沙盒（Sandbox on This Mac）** 在 Linux 虚拟机中运行工具。可选择 Ollama 配合本地模型进行设备端推理，或选择 OpenRouter 进行托管推理。
   - **此 Mac（This Mac）** 可在你的应用、终端和文件中工作，并对操作进行审批。可选择 Claude Code 或 DeepSeek 配合本地 Ollama 模型进行设备端推理。
   - **云计算机（Cloud Computer）** 可在 Sai 计算机或 Simular Box 上运行。

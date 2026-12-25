@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg">
     <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Descargar Agent S para macOS">
   </a>
   &nbsp;
@@ -87,7 +87,7 @@
 
 ## 🚀 Inicio rápido
 
-- **[Aplicaciones de escritorio de Agent S](./app/README.md)** ejecutan agentes de uso de computadora en tu propia máquina o en una computadora en la nube. Instala la aplicación de escritorio firmada desde [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg) para Apple Silicon (macOS 14 o posterior) o el [instalador `.exe` de Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe) — o [compila la aplicación para Mac desde el código fuente](./app/macos/README.md).
+- **[Aplicaciones de escritorio de Agent S](./app/README.md)** ejecutan agentes de uso de computadora en tu propia máquina o en una computadora en la nube. Instala la aplicación de escritorio firmada desde [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg) para Apple Silicon (macOS 14 o posterior) o el [instalador `.exe` de Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe) — o [compila la aplicación para Mac desde el código fuente](./app/macos/README.md).
   - **Sandbox en esta Mac** ejecuta herramientas en una VM de Linux. Elige Ollama para inferencia en el dispositivo con un modelo local u OpenRouter para inferencia alojada.
   - **Esta Mac** funciona en tus aplicaciones, Terminal y archivos con aprobaciones para las acciones. Elige Claude Code o DeepSeek con un modelo local de Ollama para inferencia en el dispositivo.
   - **Computadora en la nube** funciona en una computadora Sai o un Simular Box.

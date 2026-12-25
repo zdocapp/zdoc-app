@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg">
+  <a href="https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg">
     <img src="https://img.shields.io/badge/Download%20for%20macOS-0969da?style=for-the-badge&amp;logo=apple&amp;logoColor=white" alt="Baixar Agent S para macOS">
   </a>
   &nbsp;
@@ -87,7 +87,7 @@ O **Agent S** é um framework de agentes de uso de computador open source da [Si
 
 ## 🚀 Início rápido
 
-- **[Aplicativos de desktop do Agent S](./app/README.md)** executam agentes de uso de computador na sua própria máquina ou em um computador na nuvem. Instale o aplicativo de desktop assinado pelos [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/Agent-S-macOS-0.3.21-arm64.dmg) para Apple Silicon (macOS 14 ou posterior) ou o [instalador `.exe` para Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe) — ou [compile o aplicativo para Mac a partir do código-fonte](./app/macos/README.md).
+- **[Aplicativos de desktop do Agent S](./app/README.md)** executam agentes de uso de computador na sua própria máquina ou em um computador na nuvem. Instale o aplicativo de desktop assinado pelos [GitHub Releases](https://github.com/simular-ai/Agent-S/releases/latest) — [macOS `.dmg`](https://github.com/simular-ai/Agent-S/releases/download/v0.3.22/Agent-S-macOS-0.3.22-arm64.dmg) para Apple Silicon (macOS 14 ou posterior) ou o [instalador `.exe` para Windows x64](https://github.com/simular-ai/Agent-S/releases/download/v0.3.21/AgentS-Windows-x64-Setup-v0.3.21.exe) — ou [compile o aplicativo para Mac a partir do código-fonte](./app/macos/README.md).
   - **Sandbox neste Mac** executa ferramentas em uma VM Linux. Escolha o Ollama para inferência no dispositivo com um modelo local ou o OpenRouter para inferência hospedada.
   - **Este Mac** funciona nos seus aplicativos, Terminal e arquivos com aprovações para as ações. Escolha Claude Code ou DeepSeek com um modelo local do Ollama para inferência no dispositivo.
   - **Computador na nuvem** funciona em um computador Sai ou Simular Box.
