@@ -380,6 +380,7 @@
 - [BioAgents](https://github.com/bio-xyz/BioAgents) - 面向生物科学自主深度研究的 AI 科学家框架，将文献分析智能体与数据科学家智能体结合，通过融入用户反馈实现迭代式科学发现；在 BixBench 基准上取得最先进性能（开放问答 48.78%、多选 64.39%），优于 Kepler 与 GPT-5（bio-xyz，arXiv 2601.12542，160+ stars，2025-2026）
 - [SRAgent](https://github.com/ArcInstitute/SRAgent) - 用于操作 SRA（Sequence Read Archive）及相关生物信息学数据库的 LLM 智能体，可用自然语言查询跨基因组仓储的高通量测序数据与元数据（Arc Institute，169+ stars，2024-2026）
 - [STAgent](https://github.com/LiuLab-Bioelectronics-Harvard/STAgent) - 基于多模态大模型的 AI 智能体，可在空间转录组学中开展深度研究，自动化分析与解读空间基因表达数据（Harvard LiuLab，bioRxiv 2025）
+- [CellVoyager (Stanford, Nature Methods 2026)](https://github.com/zou-group/CellVoyager) - 面向单细胞数据的自主 LLM 计算生物学智能体，能够迭代式地规划、编写并运行分析代码、评估结果并动态调整方向，在原研究之外提出并检验新的科学问题——例如重新分析已发表论文的数据集，发现意料之外的 COVID-19 免疫模式并提出脑衰老新假设；在 CellBench 基准上预测研究者后续分析步骤的表现超越主流 LLM，提供基于实时 Jupyter Notebook 的 Streamlit GUI 与终端界面，并支持交互式人机协同（human-in-the-loop）反馈（Stanford Zou Lab，DOI 10.1038/s41592-026-03029-6，286+ stars，MIT 协议，2026）
 - [Camyla](https://github.com/yifangao112/Camyla) - 完全自主的医学图像分割研究系统，可在零人工干预下从数据集端到端生成完整稿件，在 31 个数据集中的 24 个上优于最强基线，并在双盲评审中达到 T1-T2 档稿件质量（USTC & Shanghai AI Lab，2026）
 - [MOOSE](https://github.com/ZonglinY/MOOSE) - 用于自动化开放域科学假设发现的大模型方法（ACL 2024，ICML Best Poster）
 - [ChemCrow](https://arxiv.org/abs/2304.05376) - 集成工具的化学研究 LLM 智能体
@@ -614,6 +615,7 @@
 - [DeepMol](https://github.com/BioSystemsUM/DeepMol) - 面向药物发现工作流的统一 ML/DL 框架，整合 RDKit、DeepChem 与 scikit-learn，并提供 SHAP 可解释性
 - [Chemprop](https://github.com/chemprop/chemprop) - 用于分子性质预测、ADMET 建模与反应预测的消息传递神经网络，在 MoleculeNet 上达到 SOTA，广泛用于制药药物发现（MIT，2.3K+ stars）
 - [KERMT (NVIDIA BioNeMo, arXiv 2025/2026)](https://github.com/NVIDIA-BioNeMo/KERMT) - 面向小分子药物性质预测（ADMET 与动力学）的预训练图 Transformer 模型，基于 GROVER 扩展了多 GPU 分布式预训练、按任务亲和度分组的多任务微调以及 cuik-molmaker GPU 加速特征化；在 HuggingFace 开源 NV-KERMT-70M v2.1 对比预训练权重，相比 KERMT 基线在 Biogen、ExpansionRX 和 ChEMBL-MT 上分别提升 7.6%、9.9% 和 9.5%，并提供两组多任务 ADMET 基准划分与 Agent Skills（109+ stars，代码采用 Apache 2.0 / 权重采用 NVIDIA Open Model Agreement）
+- [Madrigal (Harvard Zitnik Lab, arXiv 2025)](https://github.com/mims-harvard/Madrigal) - 基于临床前数据预测联合用药临床结局的统一多模态模型：将 21,842 种化合物的分子结构、知识图谱、细胞活力与转录组模态对齐至共享潜空间，即使药物仅在部分模态中有观测数据也能预测联合结局；在 158 项专家标注和 795 项患者报告的联合用药结局上训练（[arXiv 2503.02781](https://arxiv.org/abs/2503.02781)），在 28 组临床试验臂头对头比较中通过 25 组验证（中性粒细胞减少、贫血、脱发、低血糖发生率），并在纵向患者队列、独立肿瘤学队列及 AML 患者来源异种移植模型中完成验证；提供预计算的 DrugBank/TWOSIDES 归一化排名预测分数、通过 Harvard Dataverse 发布的模态预训练与微调检查点以及快速上手 Notebook（45+ stars，MIT 协议，持续维护）
 - [RDKit](https://github.com/rdkit/rdkit) - 化学信息学工具包
 - [ParetoMol (Digital Discovery 2026)](https://github.com/IlkhamFY/paretomol) - 经同行评审（DOI 10.1039/D6DD00366D）的浏览器端工作台，用于类药分子的多目标帕累托前沿分析；完全通过 RDKit.js 在客户端运行，无需上传至服务器，并提供 CLI 包及 MCP/智能体基准测试框架；其 ParetoADMET 模型已在 22 项 TDC ADMET 终点上完成基准评测（10+ stars，MIT License，2026）
 - [nvMolKit (NVIDIA BioNeMo, 2025)](https://github.com/NVIDIA-BioNeMo/nvMolKit) - 高性能 GPU 加速库，覆盖分子相似性、构象生成与几何弛豫等关键计算化学任务，旨在加速药物发现与分子建模工作流（264+ stars，Apache 2.0）
