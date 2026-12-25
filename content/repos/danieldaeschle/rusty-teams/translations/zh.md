@@ -90,7 +90,7 @@ curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 <summary><b>Agent（MCP）</b></summary>
 
 - 内置本地 MCP 服务器，默认关闭（可在 Settings > MCP 中开启）
-- 可选择允许 Agent 读取哪些聊天和频道。授予写入权限后，它们还可以发送消息、编辑或删除你的消息，以及添加或移除你的表情回应。
+- 可选择允许 Agent 读取哪些聊天和频道，包括其中的图片和附件文件。授予写入权限后，它们还可以发送消息、编辑或删除你的消息，以及添加或移除你的表情回应。
 - 默认情况下每项操作均需经你审核。你也可以[在单个聊天中临时跳过审核](docs/agent-actions.md#message-permissions)。
 - 一键配置接入 Claude Code、Codex CLI、Copilot CLI、VS Code 和 Cursor
 - 可直接从消息工具栏将消息转交给编程 Agent CLI 处理
@@ -112,7 +112,7 @@ curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 
 | | Windows | Linux | macOS |
 |---|---|---|---|
-| 支持范围 | x64 和 ARM64 | Wayland 下的 x86_64 | 仅限 Apple Silicon 的 macOS 14+（不提供 Intel 构建版） |
+| 支持范围 | x64 和 ARM64 | Wayland 下的 x86_64 和 ARM64 | 仅限 Apple Silicon 的 macOS 14+（不提供 Intel 构建版） |
 | 下载包格式 | `.exe` | `.tar.gz`、AppImage、deb、rpm、Arch 软件包、Flatpak | `.app` |
 | 登录方式 | 内嵌 WebView2 | 使用你的浏览器（无头模式） | 使用你的浏览器（无头模式） |
 | 系统托盘 | 支持 | StatusNotifierItem | 菜单栏图标 |
@@ -121,7 +121,7 @@ curl -fsSL https://rusty-teams.app/install.sh | sh -s -- --nightly
 <details>
 <summary><b>Linux 与 macOS 登录说明</b></summary>
 
-- 若默认浏览器基于 Chromium 或 Firefox，则直接使用默认浏览器；否则依次选用已安装的浏览器：Chrome、Chromium、Edge、Brave、Helium、Vivaldi、Firefox、Zen、LibreWolf、Floorp。
+- 若默认浏览器基于 Chromium 或 Firefox，则直接使用默认浏览器；否则依次选用已安装的浏览器：Chrome、Chromium、Edge、Brave、Brave Origin、Helium、Vivaldi、Firefox、Zen、LibreWolf、Floorp。
 - 可在 Settings > General > Teams session browser 中指定其他浏览器。
 - 浏览器以独立配置档在无头模式下运行，仅在 Teams 要求登录时才弹出窗口。
 - `--endpoint` 可连接至你自行启动的 Chrome 实例。
@@ -213,6 +213,8 @@ Google Calendar 刷新令牌按账号 ID 存储在操作系统密钥环中，访
 | 实时 | `chatsvc` 保持 Trouter 连接常开；事件仅通知“有变更”，随后按需拉取最新内容 |
 | 写入 | 发送、编辑与表情回应通过 Graph 或聊天服务发出，随后更新本地缓存 |
 | 搜索 | 基于本地缓存消息构建 FTS5 全文索引 |
+
+SQLite 缓存仅支持向前迁移。较新的构建版本可能会提升其 schema 版本（例如 schema 44 新增了分区图标），此后较旧的构建版本会以 schema 过新错误拒绝打开该数据库。若要回退到较旧的构建版本，请继续使用较新版本访问该数据文件夹，或恢复在较新版本启动之前备份的 `cache.sqlite3` 副本（如存在，请一并恢复其 `-wal` 和 `-shm` 文件）；删除数据库也会导致退出登录状态并丢失仅存于本地的缓存状态。
 
 </details>
 
