@@ -63,7 +63,7 @@ openhack
 
 OpenHack 会在 **http://127.0.0.1:6969** 打开仪表盘。内联设置引导分为四个步骤：
 
-1. **连接提供商。** 使用现有的 Codex 或 Claude Code 登录状态，保存 API 密钥（OpenAI、Anthropic、Morph，或 OpenRouter、Together AI、Fireworks AI、Groq、DeepSeek、Mistral AI、xAI、Cerebras 或 AI/ML API 等托管服务），或者添加其他兼容 OpenAI 的端点。
+1. **连接提供商。** 使用现有的 Codex 或 Claude Code 登录状态，保存 API 密钥（OpenAI、Anthropic、Morph、Silk Compute，或 OpenRouter、Together AI、Fireworks AI、Groq、DeepSeek、Mistral AI、xAI、Cerebras 或 AI/ML API 等托管服务），或者添加其他兼容 OpenAI 的端点。
 2. **选择模型。** 从提供商列出的模型中选择，或手动输入模型 ID。
 3. **选择项目。** 使用原生文件夹选择器浏览，或输入目录路径。在没有原生选择器的系统上，可使用内置的文件夹浏览器。你也可以跳过此步，稍后再扫描。
 4. **开始扫描。** 检查设置并跟踪扫描进度。
@@ -79,6 +79,7 @@ OpenHack 会在 **http://127.0.0.1:6969** 打开仪表盘。内联设置引导�
 | OpenAI API | OpenAI API key | 你的 API 账户 |
 | Anthropic API | Anthropic API key | 你的 API 账户 |
 | Morph | Morph API key | 你的 Morph 账户 |
+| Silk Compute | Silk Compute API key | 你的 Silk Compute 账户 |
 | 托管的 OpenAI 兼容服务 | OpenRouter、Together AI、Fireworks AI、Groq、DeepSeek、Mistral AI、xAI、Cerebras 或 AI/ML API 的 API 密钥 | 对应服务的账户 |
 | 自定义端点 | 其他任何兼容 OpenAI 的 API（Chat Completions 或 Responses），支持 Bearer 密钥、其他请求头中的密钥或无密钥 | 由该端点计费 |
 | Codex | 官方 Codex CLI 登录 | 取决于登录方式，计入 ChatGPT 套餐额度或 API 账单 |
@@ -95,11 +96,14 @@ openhack scan /path/to/project --anthropic
 
 export MORPH_API_KEY='your-api-key'
 openhack scan /path/to/project --provider morph
+
+export SILK_API_KEY='your-api-key'
+openhack scan /path/to/project --provider silkcompute
 ```
 
 自定义端点可在 **Settings · Provider** 中设置：包括名称、基础 URL（通常以 `/v1` 结尾）、API 类型（大多数网关和模型服务器使用 Chat Completions，OpenAI 和 Azure OpenAI 使用 Responses）以及密钥传递方式。它适用于 OpenRouter 或 LiteLLM 等网关，以及你本地运行的 vLLM、Ollama 或 LM Studio 等模型服务器。当端点无法列出其模型时，请在 Settings 中输入模型 ID；若端点未配置模型，扫描和助手会拒绝使用并给出提示。扫描需要支持工具调用（tool calling）的模型。
 
-源码扫描支持上述所有提供商。渗透测试需要 OpenAI、Morph 或兼容 OpenAI 的端点（托管或自定义）；Codex 或 Claude Code 订阅目前还不能运行渗透测试。
+源码扫描支持上述所有提供商。渗透测试需要 OpenAI、Morph、Silk Compute 或兼容 OpenAI 的端点（托管或自定义）；Codex 或 Claude Code 订阅目前还不能运行渗透测试。
 
 对于现有订阅：
 
@@ -152,7 +156,7 @@ openhack config set reasoning high
 渗透测试需要：
 
 - **Docker**，处于运行状态（Docker Desktop、OrbStack 或 Colima）。如果已安装但未启动，Pentests 页面会将其启动。如果未安装，页面会提供 [Docker 安装页面](https://docs.docker.com/get-started/get-docker/) 的链接；OpenHack 不会为你下载或安装 Docker。
-- **模型**，来自 OpenAI、Morph 或自定义 OpenAI 兼容端点。若默认提供商支持渗透测试，则优先使用它，否则使用已连接的第一个符合条件的提供商。
+- **模型**，来自 OpenAI、Morph、Silk Compute 或自定义 OpenAI 兼容端点。若默认提供商支持渗透测试，则优先使用它，否则使用已连接的第一个符合条件的提供商。
 
 无需手动安装其他任何东西。渗透测试引擎运行在自己的容器中，因此不需要 Python。它的三个镜像（引擎、带浏览器和测试工具的智能体沙箱，以及出口代理）会在首次渗透测试前下载并在之后复用；尚未发布的构建则会改为在本地构建它们。
 
@@ -164,7 +168,7 @@ openhack config set reasoning high
 
 登录是可选的，OpenHack 的其他功能都不需要它。不登录时，渗透测试照常运行，只是会跳过需要邮箱的流程。登录后，发送给 OpenHack 的唯一数据是对邮箱地址的请求（需要几个，以及由目标主机名生成的标签）以及检查新邮件的请求。发送到这些地址的邮件由 OpenHack 接收，并在七天后删除。你的源代码、发现的问题、报告和模型密钥都会留在本地设备上。你可以在同一位置退出登录；登录信息保存在工作区的 `account.json` 中，仅对你本人可读。
 
-每个渗透测试任务都会设置时间上限和花费上限；达到其中任一上限时运行就会停止。花费上限需要模型价格：Morph 会公布其价格，OpenAI 的价格位于 `src/harnesses/pentest/engine/prices.json`。对于其他模型，仅适用时间上限，Pentests 页面也会明确说明。测试账户密码保留在任务文件中，永远不会由仪表盘 API 返回，并且一旦交给引擎容器就会立即从宿主机磁盘上移除。
+每个渗透测试任务都会设置时间上限和花费上限；达到其中任一上限时运行就会停止。花费上限需要模型价格：Morph 和 Silk Compute 会公布其价格，OpenAI 的价格位于 `src/harnesses/pentest/engine/prices.json`。对于其他模型，仅适用时间上限，Pentests 页面也会明确说明。测试账户密码保留在任务文件中，永远不会由仪表盘 API 返回，并且一旦交给引擎容器就会立即从宿主机磁盘上移除。
 
 ## 终端命令
 
