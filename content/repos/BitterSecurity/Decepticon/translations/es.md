@@ -235,7 +235,7 @@ Enter envía; Shift+Enter, Alt+Enter o Ctrl+J agrega una línea. Arriba/Abajo re
 
 `/new` conserva las conversaciones guardadas y el historial de desplazamiento de la terminal; no crea otro compromiso ni cambia la autorización del objetivo. `/plan` y `/new` no aceptan argumentos.
 
-Los nuevos atajos y comandos con barra diagonal descritos anteriormente corresponden al estado actual de `main`, incluidos cambios no publicados. Una fusión en el código fuente no actualiza las imágenes instaladas. Consulta el [historial de versiones](CHAGELOG.md), la [referencia completa de la CLI](docs/cli-reference.md#slash-commands) y el [comportamiento de actualización](docs/cli-experience.md#upgrade-behavior).
+Los nuevos atajos y comandos con barra diagonal descritos anteriormente corresponden al estado actual de `main`, incluidos cambios no publicados. Una fusión en el código fuente no actualiza las imágenes instaladas. Consulta el [historial de versiones](CHANGELOG.md), la [referencia completa de la CLI](docs/cli-reference.md#slash-commands) y el [comportamiento de actualización](docs/cli-experience.md#upgrade-behavior).
 
 ### Uso desde Claude Code o Codex
 
@@ -365,7 +365,7 @@ Configura mediante `decepticon onboard`. → **[Referencia completa de modelos y
 | Grafo de conocimiento Neo4j | [Grafo de conocimiento](docs/knowledge-graph.md) |
 | Flujo de compromiso de extremo a extremo | [Flujo de compromiso](docs/engagement-workflow.md) |
 | Bucle Offensive Vaccine | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| Historial de versiones | [Registro de cambios](CHAGELOG.md) |
+| Historial de versiones | [Registro de cambios](CHANGELOG.md) |
 | Cómo contribuir a Decepticon | [Contribuir](docs/contributing.md) |
 
 ---
@@ -387,7 +387,7 @@ make dev      # Backend hot-reload (compose watch) — daily dev loop
 
 ## Comunidad
 
-Únete al [Discord](https://discord.gg/TZUYsZgrRG) — haz preguntas, comparte registros de operaciones y debate técnicas.
+Únete al [Discord](https://discord.gg/TZUYsZgrRG) para hacer preguntas y debatir técnicas. Mantén en privado los registros sin procesar, las credenciales, los objetivos y los hallazgos: usa ejemplos sintéticos y comparte solo los campos revisados de `decepticon doctor --share` ([detalles](docs/cli-reference.md#read-only-diagnosis-and-export)). Reporta vulnerabilidades [en privado](SECURITY.md).
 
 ---
 

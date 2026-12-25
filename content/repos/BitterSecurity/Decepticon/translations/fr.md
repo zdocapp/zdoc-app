@@ -235,7 +235,7 @@ Entrée envoie ; Maj+Entrée, Alt+Entrée ou Ctrl+J ajoute une ligne. Haut/Bas r
 
 `/new` conserve les conversations enregistrées et l'historique de défilement du terminal ; il ne crée pas d'autre engagement et ne modifie pas l'autorisation cible. `/plan` et `/new` ne prennent aucun argument.
 
-Les nouveaux raccourcis et commandes slash décrits ci-dessus concernent la branche `main` actuelle, y compris des modifications non publiées. Une fusion dans le code source ne met pas à jour les images installées. Consultez l'[historique des versions](CHAGELOG.md), la [référence complète de la CLI](docs/cli-reference.md#slash-commands) et le [comportement de mise à jour](docs/cli-experience.md#upgrade-behavior).
+Les nouveaux raccourcis et commandes slash décrits ci-dessus concernent la branche `main` actuelle, y compris des modifications non publiées. Une fusion dans le code source ne met pas à jour les images installées. Consultez l'[historique des versions](CHANGELOG.md), la [référence complète de la CLI](docs/cli-reference.md#slash-commands) et le [comportement de mise à jour](docs/cli-experience.md#upgrade-behavior).
 
 ### Utilisation depuis Claude Code ou Codex
 
@@ -365,7 +365,7 @@ Configuration via `decepticon onboard`. → **[Référence complète des modèle
 | Graphe de connaissances Neo4j | [Graphe de connaissances](docs/knowledge-graph.md) |
 | Workflow d'engagement de bout en bout | [Workflow d'engagement](docs/engagement-workflow.md) |
 | Boucle Offensive Vaccine | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| Historique des versions | [Journal des modifications](CHAGELOG.md) |
+| Historique des versions | [Journal des modifications](CHANGELOG.md) |
 | Contribuer à Decepticon | [Contribuer](docs/contributing.md) |
 
 ---
@@ -387,7 +387,7 @@ make dev      # Backend hot-reload (compose watch) — daily dev loop
 
 ## Communauté
 
-Rejoignez le [Discord](https://discord.gg/TZUYsZgrRG) — posez des questions, partagez vos journaux d'engagement et échangez sur les techniques.
+Rejoignez le [Discord](https://discord.gg/TZUYsZgrRG) pour poser des questions et échanger sur les techniques. Gardez les journaux bruts, les identifiants, les cibles et les résultats confidentiels : utilisez des exemples synthétiques et ne partagez que les champs vérifiés issus de `decepticon doctor --share` ([détails](docs/cli-reference.md#read-only-diagnosis-and-export)). Signalez les vulnérabilités [en privé](SECURITY.md).
 
 ---
 

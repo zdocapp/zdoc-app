@@ -234,7 +234,7 @@ decepticon
 
 `/new` 会保留已保存的对话和终端滚屏记录，不会创建新的演练或更改目标授权范围。`/plan` 和 `/new` 不接受任何参数。
 
-上述新增快捷键和斜杠命令便利功能对应当前 `main` 分支，包含尚未发布的改动。源码合并不会自动更新已安装的镜像。请参阅[版本历史](CHAGELOG.md)、[完整 CLI 参考](docs/cli-reference.md#slash-commands)与[升级行为说明](docs/cli-experience.md#upgrade-behavior)。
+上述新增快捷键和斜杠命令便利功能对应当前 `main` 分支，包含尚未发布的改动。源码合并不会自动更新已安装的镜像。请参阅[版本历史](CHANGELOG.md)、[完整 CLI 参考](docs/cli-reference.md#slash-commands)与[升级行为说明](docs/cli-experience.md#upgrade-behavior)。
 
 ### 在 Claude Code 或 Codex 中使用
 
@@ -364,7 +364,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 | Neo4j 知识图谱 | [知识图谱](docs/knowledge-graph.md) |
 | 端到端演练工作流 | [演练工作流](docs/engagement-workflow.md) |
 | 攻击性疫苗闭环 | [攻击性疫苗](docs/offensive-vaccine.md) |
-| 发布历史 | [更新日志](CHAGELOG.md) |
+| 发布历史 | [更新日志](CHANGELOG.md) |
 | 为 Decepticon 做出贡献 | [贡献指南](docs/contributing.md) |
 
 ---
@@ -386,7 +386,7 @@ make dev      # Backend hot-reload (compose watch) — daily dev loop
 
 ## 社区
 
-加入 [Discord](https://discord.gg/TZUYsZgrRG)——提出问题、分享演练日志、探讨攻防技术。
+加入 [Discord](https://discord.gg/TZUYsZgrRG) 提问和交流技术。请妥善保密原始日志、凭据、目标信息与发现结果：使用模拟示例，仅分享 `decepticon doctor --share` 中已审查的字段（[详情](docs/cli-reference.md#read-only-diagnosis-and-export)）。请[私下报告](SECURITY.md)安全漏洞。
 
 ---
 

@@ -235,7 +235,7 @@ Enter로 전송하고, Shift+Enter, Alt+Enter 또는 Ctrl+J로 줄을 바꿉니�
 
 `/new`는 저장된 대화와 터미널 스크롤백을 유지합니다. 새로운 인게이지먼트를 생성하거나 대상 승인을 변경하지 않습니다. `/plan`과 `/new`는 인수를 받지 않습니다.
 
-위의 새 단축키와 슬래시 명령어 편의 기능은 미출시 변경 사항을 포함한 현재 `main` 브랜치를 기준으로 설명합니다. 소스 병합만으로 설치된 이미지가 업데이트되지는 않습니다. [버전 기록](CHAGELOG.md), [전체 CLI 레퍼런스](docs/cli-reference.md#slash-commands), [업그레이드 동작](docs/cli-experience.md#upgrade-behavior)을 참고하세요.
+위의 새 단축키와 슬래시 명령어 편의 기능은 미출시 변경 사항을 포함한 현재 `main` 브랜치를 기준으로 설명합니다. 소스 병합만으로 설치된 이미지가 업데이트되지는 않습니다. [버전 기록](CHANGELOG.md), [전체 CLI 레퍼런스](docs/cli-reference.md#slash-commands), [업그레이드 동작](docs/cli-experience.md#upgrade-behavior)을 참고하세요.
 
 ### Claude Code 또는 Codex에서 사용하기
 
@@ -365,7 +365,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 | Neo4j 지식 그래프 | [지식 그래프](docs/knowledge-graph.md) |
 | 엔드투엔드 인게이지먼트 워크플로 | [인게이지먼트 워크플로](docs/engagement-workflow.md) |
 | Offensive Vaccine 루프 | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| 릴리스 기록 | [변경 로그](CHAGELOG.md) |
+| 릴리스 기록 | [변경 로그](CHANGELOG.md) |
 | Decepticon 기여 방법 | [기여하기](docs/contributing.md) |
 
 ---
@@ -387,7 +387,7 @@ make dev      # Backend hot-reload (compose watch) — daily dev loop
 
 ## 커뮤니티
 
-[Discord](https://discord.gg/TZUYsZgrRG)에 참여하여 질문하고, 인게이지먼트 로그를 공유하며 기법을 논의하세요.
+[Discord](https://discord.gg/TZUYsZgrRG)에 참여하여 질문하고 기법을 논의하세요. 원본 로그, 자격 증명, 대상, 탐지 결과는 비공개로 유지하고, 가상의 예시를 사용하며 `decepticon doctor --share`에서 검토된 필드만 공유하세요([자세히 보기](docs/cli-reference.md#read-only-diagnosis-and-export)). 취약점은 [비공개로 제보](SECURITY.md)해 주세요.
 
 ---
 

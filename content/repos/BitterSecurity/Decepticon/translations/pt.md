@@ -235,7 +235,7 @@ Enter envia; Shift+Enter, Alt+Enter ou Ctrl+J adiciona uma quebra de linha. Seta
 
 `/new` preserva conversas salvas e o histórico de rolagem do terminal; ele não cria outro engajamento nem altera a autorização do alvo. `/plan` e `/new` não aceitam argumentos.
 
-Os novos atalhos e conveniências de comandos com barra acima descrevem o estado atual da branch `main`, incluindo alterações ainda não lançadas. Um merge no código-fonte não atualiza imagens instaladas. Consulte o [histórico de versões](CHAGELOG.md), a [referência completa da CLI](docs/cli-reference.md#slash-commands) e o [comportamento de atualização](docs/cli-experience.md#upgrade-behavior).
+Os novos atalhos e conveniências de comandos com barra acima descrevem o estado atual da branch `main`, incluindo alterações ainda não lançadas. Um merge no código-fonte não atualiza imagens instaladas. Consulte o [histórico de versões](CHANGELOG.md), a [referência completa da CLI](docs/cli-reference.md#slash-commands) e o [comportamento de atualização](docs/cli-experience.md#upgrade-behavior).
 
 ### Uso a partir do Claude Code ou Codex
 
@@ -365,7 +365,7 @@ Configure via `decepticon onboard`. → **[Referência completa de modelos e exe
 | Grafo de conhecimento Neo4j | [Grafo de conhecimento](docs/knowledge-graph.md) |
 | Fluxo de engajamento ponta a ponta | [Fluxo de engajamento](docs/engagement-workflow.md) |
 | Loop Offensive Vaccine | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| Histórico de versões | [Changelog](CHAGELOG.md) |
+| Histórico de versões | [Changelog](CHANGELOG.md) |
 | Contribuindo para o Decepticon | [Contribuir](docs/contributing.md) |
 
 ---
@@ -387,7 +387,7 @@ make dev      # Backend hot-reload (compose watch) — daily dev loop
 
 ## Comunidade
 
-Entre no [Discord](https://discord.gg/TZUYsZgrRG) — faça perguntas, compartilhe logs de engajamento e discuta técnicas.
+Entre no [Discord](https://discord.gg/TZUYsZgrRG) para fazer perguntas e discutir técnicas. Mantenha logs brutos, credenciais, alvos e descobertas em sigilo: use exemplos sintéticos e compartilhe apenas campos revisados de `decepticon doctor --share` ([detalhes](docs/cli-reference.md#read-only-diagnosis-and-export)). Relate vulnerabilidades [de forma privada](SECURITY.md).
 
 ---
 
