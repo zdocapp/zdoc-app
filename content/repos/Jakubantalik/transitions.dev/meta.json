@@ -3,7 +3,7 @@
   "owner": "Jakubantalik",
   "repo": "transitions.dev",
   "default_branch": "main",
-  "stargazers_count": 7473,
+  "stargazers_count": 7956,
   "topics": [
     "design",
     "motion",
@@ -19,24 +19,24 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "fcff0470781bd34591c46ff24a5245244367aa2e",
-    "committed_at": "2026-12-03T06:43:10Z"
+    "sha": "c6e736f2e162b2d34a4805174c30347d4fa9ab83",
+    "committed_at": "2026-12-24T16:23:33Z"
   },
   "descriptions": {
-    "de": "UI-Motion-Agent, eine Bibliothek mit 43+ ausgearbeiteten Transitions und ein Skill, der zu Ihrem Workflow passt.",
-    "en": "UI motion agent, a library of 43+ crafted transitions, a skill that fits your workflow.",
-    "es": "Agente de movimiento de UI, una biblioteca de más de 43 transiciones elaboradas y un skill que se adapta a tu flujo de trabajo.",
-    "fr": "Agent de motion UI, une bibliothèque de plus de 43 transitions soignées et un skill adapté à votre workflow.",
-    "ja": "UI モーションエージェント、43 種類以上の作り込まれたトランジションのライブラリ、ワークフローに合うスキル。",
-    "ko": "UI 모션 에이전트, 43개 이상의 정교한 트랜지션 라이브러리, 워크플로에 맞는 스킬.",
-    "pt": "Agente de movimento de UI, uma biblioteca de mais de 43 transições elaboradas e um skill que se adapta ao seu fluxo de trabalho.",
-    "ru": "Агент UI-анимации, библиотека из 43+ проработанных переходов и навык, подходящий вашему рабочему процессу.",
-    "zh": "UI 动效智能体、包含 43+ 个精心打造的过渡效果的库，以及契合你工作流的技能。"
+    "de": "UI-Motion-Agent, eine Bibliothek mit 66+ ausgearbeiteten Übergängen und Skills, die zu deinem Workflow passen.",
+    "en": "UI motion agent, a library of 66+ crafted transitions, skills that fits your workflow.",
+    "es": "Agente de movimiento de UI, una biblioteca de más de 66 transiciones elaboradas y skills que se adaptan a tu flujo de trabajo.",
+    "fr": "Agent de mouvement UI, une bibliothèque de plus de 66 transitions soignées et des skills adaptés à votre workflow.",
+    "ja": "UIモーションエージェント。66種類以上の作り込まれたトランジションと、ワークフローに合うスキルを備えたライブラリ。",
+    "ko": "UI 모션 에이전트, 66개 이상의 정교한 트랜지션과 워크플로에 맞는 스킬을 담은 라이브러리.",
+    "pt": "Agente de movimento de UI, uma biblioteca com mais de 66 transições elaboradas e skills que se adaptam ao seu fluxo de trabalho.",
+    "ru": "UI-агент движения: библиотека из 66+ проработанных переходов и навыков, подходящих под ваш рабочий процесс.",
+    "zh": "UI 动效智能体，包含 66+ 个精心打造的过渡效果，以及契合你工作流的技能。"
   },
   "translations": {
     "zh": {
-      "source_sha": "fcff0470781bd34591c46ff24a5245244367aa2e",
-      "translated_at": "2026-12-23T01:26:43Z"
+      "source_sha": "c6e736f2e162b2d34a4805174c30347d4fa9ab83",
+      "translated_at": "2026-12-25T00:01:55Z"
     }
   }
 }

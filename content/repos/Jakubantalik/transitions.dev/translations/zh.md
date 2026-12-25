@@ -2,24 +2,26 @@
 
 Transitions.dev 是一个可复用 CSS 过渡动效的交互式合集。首页上的每张卡片都演示了一种不同的交互模式，并附带可直接复制、可移植的 CSS 代码片段。
 
-在线站点：https://transitions.dev/
+[在线动效库](https://transitions.dev/library.html) · [面向编程智能体的参考文档](https://transitions.dev/llms.txt) · [Agent Skill](https://transitions.dev/skill.html) · [Motion Agent](https://transitions.dev/agent.html) · [报告问题](https://github.com/Jakubantalik/transitions.dev/issues)
 
 ## 过渡动效列表
 
 | # | 名称 | 展示效果 |
 |---|------|----------|
-| 1 | **Card resize** | 平滑的卡片尺寸缩放过渡。 |
-| 2 | **Number pop-in** | 带模糊与错峰效果的数字翻转弹出。 |
-| 3 | **Notification badge** | 对角线滑入并伴随弹性弹出。 |
-| 4 | **Text states swap** | 带模糊效果的文本状态切换过渡。 |
-| 5 | **Menu dropdown** | 感知展开原点的下拉菜单开合过渡。 |
-| 6 | **Modal open / close** | 带缩放效果的弹窗打开/关闭过渡。 |
-| 7 | **Panel reveal** | 面板展开/收起过渡。 |
-| 8 | **Page side-by-side** | 页面前进/后退的并排切换过渡。 |
-| 9 | **Icon swap** | 带缩放与模糊效果的图标切换。 |
-| 10 | **Success check** | 融合淡入、旋转、模糊、纵向轻弹与 SVG 路径绘制的确认图标。 |
-| 11 | **Avatar group hover** | 悬停的头像弹性上浮，相邻头像按衰减幅度顺次跟随。 |
-| 12 | **Error state shake** | 校验出错时输入框抖动，随后自动恢复至中性状态。 |
+| 1 | **[Card resize](https://transitions.dev/transitions/card-resize/)** | 平滑的卡片尺寸缩放过渡。 |
+| 2 | **[Number pop-in](https://transitions.dev/transitions/number-pop-in/)** | 带模糊与错峰效果的数字翻转弹出。 |
+| 3 | **[Notification badge](https://transitions.dev/transitions/notification-badge/)** | 对角线滑入并伴随弹性弹出。 |
+| 4 | **[Text states swap](https://transitions.dev/transitions/text-states-swap/)** | 带模糊效果的文本状态切换过渡。 |
+| 5 | **[Menu dropdown](https://transitions.dev/transitions/menu-dropdown/)** | 感知展开原点的下拉菜单开合过渡。 |
+| 6 | **[Modal open / close](https://transitions.dev/transitions/modal-open-close/)** | 带缩放效果的弹窗打开/关闭过渡。 |
+| 7 | **[Panel reveal](https://transitions.dev/transitions/panel-reveal/)** | 面板展开/收起过渡。 |
+| 8 | **[Page side-by-side](https://transitions.dev/transitions/page-side-by-side/)** | 页面前进/后退的并排切换过渡。 |
+| 9 | **[Icon swap](https://transitions.dev/transitions/icon-swap/)** | 带缩放与模糊效果的图标切换。 |
+| 10 | **[Success check](https://transitions.dev/transitions/success-check/)** | 融合淡入、旋转、模糊、纵向轻弹与 SVG 路径绘制的确认图标。 |
+| 11 | **[Avatar group hover](https://transitions.dev/transitions/avatar-group-hover/)** | 悬停的头像弹性上浮，相邻头像按衰减幅度顺次跟随。 |
+| 12 | **[Error state shake](https://transitions.dev/transitions/error-state-shake/)** | 校验出错时输入框抖动，随后自动恢复至中性状态。 |
+
+以上是前 12 个。动效库共有 66 个过渡动效（51 个免费，15 个 Pro）：[查看全部](https://transitions.dev/transitions/)。
 
 每张卡片都配有复制按钮，可输出自包含的 CSS 片段：包含挂载在 `:root` 上的语义化 CSS 自定义属性、统一置于 `t-*` 类命名空间下的过渡规则，以及 `@media (prefers-reduced-motion: reduce)` 降级保护——你可以直接将片段粘贴到任意项目中并应用到任意组件，而无需引入演示专用的标记结构或尺寸样式。
 
@@ -50,7 +52,7 @@ CLI 源码位于 [`cli/`](./cli)（作为公开包 `transitions-dev` 发布；`t
 npx skills add Jakubantalik/transitions.dev
 ```
 
-Skill 源码位于 [`skills/transitions-dev/`](./skills/transitions-dev)——包含 `SKILL.md`、18 份逐项过渡参考文件（`01-card-resize.md` … `18-texts-reveal.md`）以及 `_root.css`（独立的通用安装样式块）。
+Skill 源码位于 [`skills/transitions-dev/`](./skills/transitions-dev)——包含 `SKILL.md`、54 份逐项过渡参考文件（`01-card-resize.md` … `54-table-sort-reorder.md`）以及 `_root.css`（独立的通用安装样式块）。
 
 同一条命令还会安装 [`skills/transitions-ui-generation/`](./skills/transitions-ui-generation)：它能让任意 UI 呈现出如同正由智能体实时生成般的视觉效果。系统会先依据元素自身结构绘制点状线框，再逐步显现真实 UI。它提供 `skeleton` 与 `skeleton-texts` 两种模式（后者附带智能体日志、正在编写的动效 CSS 与步骤行），以及一套零依赖、适配任意框架的运行时。可通过 [`demo.html`](./skills/transitions-ui-generation/demo.html) 预览。
 
