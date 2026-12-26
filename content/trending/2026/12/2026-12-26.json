@@ -1,0 +1,712 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-26",
+  "updated_at": "2026-12-26T00:01:21.539Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "Thysrael",
+      "repo": "Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "descriptions": {
+        "de": "📡 Dein eigener KI-gestützter News-Radar. Erstellt tägliche Briefings auf Englisch und Chinesisch. | 用 AI 构建你专属的新闻雷达",
+        "en": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+        "es": "📡 Tu propio radar de noticias impulsado por IA. Genera informes diarios en inglés y chino. | 用 AI 构建你专属的新闻雷达",
+        "fr": "📡 Votre propre radar d'actualités propulsé par l'IA. Génère des briefings quotidiens en anglais et en chinois. | 用 AI 构建你专属的新闻雷达",
+        "ja": "📡 AI を活用した自分専用のニュースレーダー。英語と中国語で毎日のブリーフィングを生成。 | 用 AI 构建你专属的新闻雷达",
+        "ko": "📡 AI 기반의 나만의 뉴스 레이더. 영어와 중국어로 매일 브리핑을 생성합니다. | 用 AI 构建你专属的新闻雷达",
+        "pt": "📡 Seu próprio radar de notícias com IA. Gera briefings diários em inglês e chinês. | 用 AI 构建你专属的新闻雷达",
+        "ru": "📡 Ваш собственный новостной радар на базе ИИ. Создаёт ежедневные сводки на английском и китайском языках. | 用 AI 构建你专属的新闻雷达",
+        "zh": "📡 用 AI 构建你专属的新闻雷达，每日生成中英文简报。| 用 AI 构建你专属的新闻雷达"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 18014,
+      "forks": 2558,
+      "today_stars": 950,
+      "built_by": [
+        {
+          "username": "Thysrael",
+          "profile_url": "https://github.com/Thysrael",
+          "avatar": "https://avatars.githubusercontent.com/u/72613958?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "SanderYaz",
+          "profile_url": "https://github.com/SanderYaz",
+          "avatar": "https://avatars.githubusercontent.com/u/23101420?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "ccch1mneyyy",
+      "repo": "dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "description": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。",
+      "descriptions": {
+        "de": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity und weitere Agents in die Hosentasche: läuft lokal auf dem Smartphone und kann auch deinen Computer fernsteuern.",
+        "en": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity and other agents in your pocket: runs locally on your phone and can also remotely control your computer.",
+        "es": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity y otros agentes en tu bolsillo: se ejecuta localmente en el móvil y también puede controlar tu ordenador de forma remota.",
+        "fr": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity et d'autres agents dans votre poche : s'exécute localement sur votre téléphone et peut aussi contrôler votre ordinateur à distance.",
+        "ja": "dsh-go — DeepSeek Harness、Claude Code、Codex、Antigravity などの Agent をポケットに：スマートフォン上でローカル実行でき、PC のリモート操作も可能。",
+        "ko": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity 등 Agent를 주머니에: 휴대폰에서 로컬로 실행되며 컴퓨터를 원격 제어할 수도 있습니다.",
+        "pt": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity e outros agents no seu bolso: roda localmente no celular e também pode controlar seu computador remotamente.",
+        "ru": "dsh-go — DeepSeek Harness, Claude Code, Codex, Antigravity и другие агенты в кармане: работает локально на смартфоне и позволяет удалённо управлять компьютером.",
+        "zh": "dsh-go — 将 DeepSeek Harness、Claude Code、Codex、Antigravity 等 Agent 装进口袋：可在手机上本机运行，也能远程控制你的电脑。"
+      },
+      "language": "Dart",
+      "language_color": "#00B4AB",
+      "stars": 77592,
+      "forks": 3221,
+      "today_stars": 2375,
+      "built_by": [
+        {
+          "username": "ccch1mneyyy",
+          "profile_url": "https://github.com/ccch1mneyyy",
+          "avatar": "https://avatars.githubusercontent.com/u/268149062?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "zasx77771",
+          "profile_url": "https://github.com/zasx77771",
+          "avatar": "https://avatars.githubusercontent.com/u/58619976?s=40&v=4"
+        },
+        {
+          "username": "HuanLinOTO",
+          "profile_url": "https://github.com/HuanLinOTO",
+          "avatar": "https://avatars.githubusercontent.com/u/94176676?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "google-gemini",
+      "repo": "demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "descriptions": {
+        "de": "Skills, Prompts und Skripte zum Erstellen und Reproduzieren von Gemini-Modell-Demos",
+        "en": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+        "es": "Skills, prompts y scripts utilizados para crear y reproducir demos de modelos Gemini",
+        "fr": "Skills, prompts et scripts utilisés pour créer et reproduire des démos de modèles Gemini",
+        "ja": "Gemini モデルのデモを構築・再現するためのスキル、プロンプト、スクリプト",
+        "ko": "Gemini 모델 데모를 구축하고 재현하는 데 사용되는 스킬, 프롬프트 및 스크립트",
+        "pt": "Skills, prompts e scripts usados para criar e reproduzir demos de modelos Gemini",
+        "ru": "Навыки, промпты и скрипты для создания и воспроизведения демо моделей Gemini",
+        "zh": "用于构建和复现 Gemini 模型演示的 Skills、提示词和脚本"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 10175,
+      "forks": 637,
+      "today_stars": 870,
+      "built_by": [
+        {
+          "username": "philschmid",
+          "profile_url": "https://github.com/philschmid",
+          "avatar": "https://avatars.githubusercontent.com/u/32632186?s=40&v=4"
+        },
+        {
+          "username": "genevieve-h",
+          "profile_url": "https://github.com/genevieve-h",
+          "avatar": "https://avatars.githubusercontent.com/u/352363009?s=40&v=4"
+        },
+        {
+          "username": "bebechien",
+          "profile_url": "https://github.com/bebechien",
+          "avatar": "https://avatars.githubusercontent.com/u/19182598?s=40&v=4"
+        },
+        {
+          "username": "ASCCJR",
+          "profile_url": "https://github.com/ASCCJR",
+          "avatar": "https://avatars.githubusercontent.com/u/191003133?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "alibaba",
+      "repo": "open-code-review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+      "descriptions": {
+        "de": "Sicher, schnell, effizient, praxiserprobt im Maßstab von Alibaba. Code-Review-Tool mit Hybridarchitektur: deterministische Pipelines + LLM Agent, präzise Kommentare auf Zeilenebene, integriertes mehrsprachiges Regelset (NPE, Thread-Safety, XSS, SQL-Injection), kompatibel mit OpenAI & Anthropic.",
+        "en": "Secure, fast, efficient, battle-tested at Alibaba's scale. Hybrid architecture code review tool: deterministic pipelines + LLM Agent, precise line-level comments, built-in multi-language ruleset (NPE, thread-safety, XSS, SQL injection), OpenAI & Anthropic compatible.",
+        "es": "Seguro, rápido, eficiente y probado a escala de Alibaba. Herramienta de revisión de código con arquitectura híbrida: pipelines deterministas + LLM Agent, comentarios precisos a nivel de línea, conjunto de reglas multilenguaje integrado (NPE, thread-safety, XSS, inyección SQL), compatible con OpenAI y Anthropic.",
+        "fr": "Sécurisé, rapide, efficace et éprouvé à l'échelle d'Alibaba. Outil de revue de code à architecture hybride : pipelines déterministes + LLM Agent, commentaires précis au niveau des lignes, ensemble de règles multilingues intégré (NPE, thread-safety, XSS, injection SQL), compatible OpenAI et Anthropic.",
+        "ja": "安全、高速、効率的で、Alibaba の規模で実証済み。ハイブリッドアーキテクチャのコードレビューツール：決定論的パイプライン + LLM Agent、行単位の精密なコメント、多言語ルールセット内蔵（NPE、スレッドセーフティ、XSS、SQL インジェクション）、OpenAI と Anthropic に互換。",
+        "ko": "안전하고 빠르며 효율적이고 Alibaba 규모에서 검증됨. 하이브리드 아키텍처 코드 리뷰 도구: 결정론적 파이프라인 + LLM Agent, 정밀한 라인 단위 코멘트, 다국어 규칙 세트 내장(NPE, 스레드 안전성, XSS, SQL 인젝션), OpenAI 및 Anthropic 호환.",
+        "pt": "Seguro, rápido, eficiente e testado na escala da Alibaba. Ferramenta de revisão de código com arquitetura híbrida: pipelines determinísticos + LLM Agent, comentários precisos no nível de linha, conjunto de regras multilíngue integrado (NPE, thread-safety, XSS, injeção SQL), compatível com OpenAI e Anthropic.",
+        "ru": "Безопасный, быстрый, эффективный, проверенный в масштабах Alibaba. Инструмент код-ревью с гибридной архитектурой: детерминированные пайплайны + LLM Agent, точные построчные комментарии, встроенный мультиязычный набор правил (NPE, потокобезопасность, XSS, SQL-инъекции), совместимость с OpenAI и Anthropic.",
+        "zh": "安全、快速、高效，经 Alibaba 规模实战验证。混合架构代码审查工具：确定性流水线 + LLM Agent，精确到行级评论，内置多语言规则集（NPE、线程安全、XSS、SQL 注入），兼容 OpenAI 与 Anthropic。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 61263,
+      "forks": 4735,
+      "today_stars": 469,
+      "built_by": [
+        {
+          "username": "lizhengfeng101",
+          "profile_url": "https://github.com/lizhengfeng101",
+          "avatar": "https://avatars.githubusercontent.com/u/254839944?s=40&v=4"
+        },
+        {
+          "username": "wu21-web",
+          "profile_url": "https://github.com/wu21-web",
+          "avatar": "https://avatars.githubusercontent.com/u/149216116?s=40&v=4"
+        },
+        {
+          "username": "chethanuk",
+          "profile_url": "https://github.com/chethanuk",
+          "avatar": "https://avatars.githubusercontent.com/u/16241795?s=40&v=4"
+        },
+        {
+          "username": "Qiyuanqiii",
+          "profile_url": "https://github.com/Qiyuanqiii",
+          "avatar": "https://avatars.githubusercontent.com/u/267806965?s=40&v=4"
+        },
+        {
+          "username": "stay-foolish-forever",
+          "profile_url": "https://github.com/stay-foolish-forever",
+          "avatar": "https://avatars.githubusercontent.com/u/61303077?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "mlflow",
+      "repo": "mlflow",
+      "url": "https://github.com/mlflow/mlflow",
+      "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "descriptions": {
+        "de": "Die Open-Source-Plattform für AI-Engineering für Agents, LLMs und ML-Modelle. MLflow ermöglicht Teams jeder Größe, produktionsreife AI-Anwendungen zu debuggen, zu evaluieren, zu überwachen und zu optimieren, während Kosten kontrolliert und der Zugriff auf Modelle und Daten verwaltet werden.",
+        "en": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+        "es": "La plataforma de código abierto de ingeniería de AI para agents, LLMs y modelos de ML. MLflow permite a equipos de todos los tamaños depurar, evaluar, monitorear y optimizar aplicaciones de AI de calidad de producción mientras controlan costos y gestionan el acceso a modelos y datos.",
+        "fr": "La plateforme open source d'ingénierie AI pour les agents, les LLMs et les modèles ML. MLflow permet aux équipes de toutes tailles de déboguer, évaluer, surveiller et optimiser des applications AI de qualité production tout en maîtrisant les coûts et en gérant l'accès aux modèles et aux données.",
+        "ja": "Agents、LLM、ML モデル向けのオープンソース AI エンジニアリングプラットフォーム。MLflow により、あらゆる規模のチームがコストを抑えつつモデルとデータへのアクセスを管理しながら、本番品質の AI アプリケーションをデバッグ、評価、監視、最適化できます。",
+        "ko": "Agents, LLM 및 ML 모델을 위한 오픈 소스 AI 엔지니어링 플랫폼입니다. MLflow를 통해 모든 규모의 팀이 비용을 제어하고 모델과 데이터에 대한 접근을 관리하면서 프로덕션 품질의 AI 애플리케이션을 디버그, 평가, 모니터링 및 최적화할 수 있습니다.",
+        "pt": "A plataforma open source de engenharia de AI para agents, LLMs e modelos de ML. O MLflow permite que equipes de todos os tamanhos depurem, avaliem, monitorem e otimizem aplicações de AI com qualidade de produção, controlando custos e gerenciando o acesso a modelos e dados.",
+        "ru": "Открытая платформа для AI-инженерии для agents, LLM и ML-моделей. MLflow позволяет командам любого размера отлаживать, оценивать, мониторить и оптимизировать AI-приложения производственного качества, контролируя затраты и управляя доступом к моделям и данным.",
+        "zh": "面向 agents、LLM 和 ML 模型的开源 AI 工程平台。MLflow 让各种规模的团队都能调试、评估、监控和优化生产级 AI 应用，同时控制成本并管理对模型和数据的访问。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 30303,
+      "forks": 6845,
+      "today_stars": 69,
+      "built_by": [
+        {
+          "username": "harupy",
+          "profile_url": "https://github.com/harupy",
+          "avatar": "https://avatars.githubusercontent.com/u/17039389?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "B-Step62",
+          "profile_url": "https://github.com/B-Step62",
+          "avatar": "https://avatars.githubusercontent.com/u/31463517?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "nextlevelbuilder",
+      "repo": "ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+      "description": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "descriptions": {
+        "de": "Ein AI Skill, der Design-Intelligenz für den Aufbau professioneller UI/UX auf mehreren Plattformen bereitstellt.",
+        "en": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+        "es": "Un skill de AI que proporciona inteligencia de diseño para construir UI/UX profesional en múltiples plataformas.",
+        "fr": "Un skill AI qui fournit une intelligence de design pour créer des UI/UX professionnelles sur plusieurs plateformes.",
+        "ja": "複数のプラットフォームでプロフェッショナルな UI/UX を構築するためのデザインインテリジェンスを提供する AI スキル。",
+        "ko": "여러 플랫폼에서 전문적인 UI/UX를 구축하기 위한 디자인 인텔리전스를 제공하는 AI 스킬.",
+        "pt": "Um skill de AI que fornece inteligência de design para construir UI/UX profissional em múltiplas plataformas.",
+        "ru": "AI-навык, обеспечивающий дизайн-интеллект для создания профессионального UI/UX на множестве платформ.",
+        "zh": "为跨多个平台构建专业 UI/UX 提供设计智能的 AI 技能。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 171737,
+      "forks": 17865,
+      "today_stars": 1962,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "viettranx",
+          "profile_url": "https://github.com/viettranx",
+          "avatar": "https://avatars.githubusercontent.com/u/3197896?s=40&v=4"
+        },
+        {
+          "username": "mrgoonie",
+          "profile_url": "https://github.com/mrgoonie",
+          "avatar": "https://avatars.githubusercontent.com/u/6857382?s=40&v=4"
+        },
+        {
+          "username": "clark-cant",
+          "profile_url": "https://github.com/clark-cant",
+          "avatar": "https://avatars.githubusercontent.com/u/127024890?s=40&v=4"
+        },
+        {
+          "username": "fivvvvvv",
+          "profile_url": "https://github.com/fivvvvvv",
+          "avatar": "https://avatars.githubusercontent.com/u/45848842?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "kalil0321",
+      "repo": "reverse-api-engineer",
+      "url": "https://github.com/kalil0321/reverse-api-engineer",
+      "description": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+      "descriptions": {
+        "de": "Jede Website in einen typisierten API-Client reverse engineeren. Funktioniert mit Claude Code, Codex, Cursor und OpenCode.",
+        "en": "Reverse engineer any website into a typed API client. Works with Claude Code, Codex, Cursor and OpenCode.",
+        "es": "Ingeniería inversa de cualquier sitio web para convertirlo en un cliente API tipado. Funciona con Claude Code, Codex, Cursor y OpenCode.",
+        "fr": "Rétro-ingénierie de n'importe quel site web en un client API typé. Compatible avec Claude Code, Codex, Cursor et OpenCode.",
+        "ja": "任意のウェブサイトを型付き API クライアントにリバースエンジニアリング。Claude Code、Codex、Cursor、OpenCode に対応。",
+        "ko": "모든 웹사이트를 타입이 지정된 API 클라이언트로 리버스 엔지니어링합니다. Claude Code, Codex, Cursor, OpenCode와 호환됩니다.",
+        "pt": "Faça engenharia reversa de qualquer site em um cliente de API tipado. Funciona com Claude Code, Codex, Cursor e OpenCode.",
+        "ru": "Реверс-инжиниринг любого веб-сайта в типизированный API-клиент. Работает с Claude Code, Codex, Cursor и OpenCode.",
+        "zh": "将任意网站逆向工程为类型化 API 客户端。支持 Claude Code、Codex、Cursor 和 OpenCode。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 11492,
+      "forks": 1067,
+      "today_stars": 1504,
+      "built_by": [
+        {
+          "username": "kalil0321",
+          "profile_url": "https://github.com/kalil0321",
+          "avatar": "https://avatars.githubusercontent.com/u/92564081?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "johnson020202",
+          "profile_url": "https://github.com/johnson020202",
+          "avatar": "https://avatars.githubusercontent.com/u/38157959?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        },
+        {
+          "username": "itzzdev09",
+          "profile_url": "https://github.com/itzzdev09",
+          "avatar": "https://avatars.githubusercontent.com/u/101206178?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "Gamer92000",
+      "repo": "echo-dot-assist",
+      "url": "https://github.com/Gamer92000/echo-dot-assist",
+      "description": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.",
+      "descriptions": {
+        "de": "Verwandelt Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) in lokale Home Assistant Voice-Satelliten. Behält Amazons Mikrofonverarbeitung und Wake-Word-Engine bei und ersetzt Alexa durch einen kleinen C-Daemon, der ESPHome oder Wyoming spricht. Multiroom-Musik über Music Assistant, Bluetooth-Lautsprecher und -Proxy, ohne Cloud.",
+        "en": "Turn Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) into local Home Assistant voice satellites. Keeps Amazon's mic processing and wake word engine, replaces Alexa with a small C daemon speaking ESPHome or Wyoming. Multiroom music via Music Assistant, Bluetooth speaker and proxy, no cloud.",
+        "es": "Convierte los Amazon Echo (Echo Dot 3, Echo Dot 2, Echo 2) en satélites de voz locales de Home Assistant. Conserva el procesamiento de micrófono y el motor de palabra de activación de Amazon, y sustituye a Alexa por un pequeño daemon en C que habla ESPHome o Wyoming. Música multihabitación mediante Music Assistant, altavoz y proxy Bluetooth, sin nube.",
+        "fr": "Transforme les Amazon Echo (Echo Dot 3, Echo Dot 2, Echo 2) en satellites vocaux locaux Home Assistant. Conserve le traitement du micro et le moteur de mot d'activation d'Amazon, et remplace Alexa par un petit daemon en C parlant ESPHome ou Wyoming. Musique multiroom via Music Assistant, haut-parleur et proxy Bluetooth, sans cloud.",
+        "ja": "Amazon Echo（Echo Dot 3、Echo Dot 2、Echo 2）をローカルな Home Assistant 音声サテライトに変える。Amazon のマイク処理とウェイクワードエンジンはそのままに、Alexa を ESPHome または Wyoming を話す小さな C デーモンに置き換える。Music Assistant によるマルチルーム音楽、Bluetooth スピーカーとプロキシに対応し、クラウド不要。",
+        "ko": "Amazon Echo(Echo Dot 3, Echo Dot 2, Echo 2)를 로컬 Home Assistant 음성 위성으로 전환합니다. Amazon의 마이크 처리와 웨이크 워드 엔진은 유지하고, Alexa를 ESPHome 또는 Wyoming을 사용하는 작은 C 데몬으로 대체합니다. Music Assistant를 통한 멀티룸 음악, Bluetooth 스피커 및 프록시를 지원하며 클라우드는 필요 없습니다.",
+        "pt": "Transforma Amazon Echos (Echo Dot 3, Echo Dot 2, Echo 2) em satélites de voz locais do Home Assistant. Mantém o processamento de microfone e o mecanismo de palavra de ativação da Amazon, substituindo a Alexa por um pequeno daemon em C que fala ESPHome ou Wyoming. Música multiambiente via Music Assistant, alto-falante e proxy Bluetooth, sem nuvem.",
+        "ru": "Превращает Amazon Echo (Echo Dot 3, Echo Dot 2, Echo 2) в локальные голосовые спутники Home Assistant. Сохраняет обработку микрофона и движок активационного слова Amazon, заменяя Alexa небольшим демоном на C, поддерживающим ESPHome или Wyoming. Мультирум-музыка через Music Assistant, Bluetooth-колонка и прокси, без облака.",
+        "zh": "将 Amazon Echo（Echo Dot 3、Echo Dot 2、Echo 2）变成本地 Home Assistant 语音卫星设备。保留 Amazon 的麦克风处理和唤醒词引擎，用支持 ESPHome 或 Wyoming 的小型 C 守护进程替代 Alexa。通过 Music Assistant 实现多房间音乐，支持蓝牙音箱和代理，无需云端。"
+      },
+      "language": "C",
+      "language_color": "#555555",
+      "stars": 3753,
+      "forks": 342,
+      "today_stars": 281,
+      "built_by": [
+        {
+          "username": "Gamer92000",
+          "profile_url": "https://github.com/Gamer92000",
+          "avatar": "https://avatars.githubusercontent.com/u/42619277?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "baudneo",
+          "profile_url": "https://github.com/baudneo",
+          "avatar": "https://avatars.githubusercontent.com/u/86508179?s=40&v=4"
+        },
+        {
+          "username": "Nt-f",
+          "profile_url": "https://github.com/Nt-f",
+          "avatar": "https://avatars.githubusercontent.com/u/122494589?s=40&v=4"
+        },
+        {
+          "username": "Mongey",
+          "profile_url": "https://github.com/Mongey",
+          "avatar": "https://avatars.githubusercontent.com/u/625787?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "ccch1mneyyy",
+      "repo": "dsh-TUI",
+      "url": "https://github.com/ccch1mneyyy/dsh-TUI",
+      "description": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm. / DSH 官方首推的 TUI 插件，高性能低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装",
+      "descriptions": {
+        "de": "DSH's offiziell am besten empfohlenes TUI-Plugin — hohe Leistung, geringer Overhead, süßer Pixel-Wal, flüssige Mausinteraktion. Ein-Befehl-Installation über npm.",
+        "en": "DSH's officially top-recommended TUI plugin — high performance, low overhead, cute pixel whale, smooth mouse interaction. One-command install via npm.",
+        "es": "El plugin TUI oficialmente más recomendado de DSH: alto rendimiento, bajo consumo, adorable ballena pixelada e interacción fluida con el ratón. Instalación con un solo comando mediante npm.",
+        "fr": "Le plugin TUI officiellement le plus recommandé de DSH — hautes performances, faible surcharge, mignonne baleine en pixels, interaction fluide à la souris. Installation en une commande via npm.",
+        "ja": "DSH 公式のトップ推奨 TUI プラグイン — 高性能・低オーバーヘッド、かわいいピクセルクジラ、スムーズなマウス操作。npm でワンコマンドインストール。",
+        "ko": "DSH 공식 최우선 추천 TUI 플러그인 — 고성능, 낮은 오버헤드, 귀여운 픽셀 고래, 부드러운 마우스 상호작용. npm으로 한 명령어 설치.",
+        "pt": "O plugin TUI oficialmente mais recomendado do DSH — alto desempenho, baixo consumo, baleia em pixels fofa e interação suave com o mouse. Instalação com um comando via npm.",
+        "ru": "Официально наиболее рекомендуемый TUI-плагин DSH — высокая производительность, низкие накладные расходы, милый пиксельный кит, плавное управление мышью. Установка одной командой через npm.",
+        "zh": "DSH 官方首推的 TUI 插件 — 高性能、低占用，可爱像素鲸鱼，流畅鼠标交互，npm 一键安装。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 9657,
+      "forks": 466,
+      "today_stars": 83,
+      "built_by": [
+        {
+          "username": "ccch1mneyyy",
+          "profile_url": "https://github.com/ccch1mneyyy",
+          "avatar": "https://avatars.githubusercontent.com/u/268149062?s=40&v=4"
+        },
+        {
+          "username": "CikeSeven",
+          "profile_url": "https://github.com/CikeSeven",
+          "avatar": "https://avatars.githubusercontent.com/u/78466962?s=40&v=4"
+        },
+        {
+          "username": "T-Auto",
+          "profile_url": "https://github.com/T-Auto",
+          "avatar": "https://avatars.githubusercontent.com/u/183904010?s=40&v=4"
+        },
+        {
+          "username": "Nagi-ovo",
+          "profile_url": "https://github.com/Nagi-ovo",
+          "avatar": "https://avatars.githubusercontent.com/u/101612750?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "pydantic",
+      "repo": "monty",
+      "url": "https://github.com/pydantic/monty",
+      "description": "A secure Python sandbox, written in Rust, for code written by AI.",
+      "descriptions": {
+        "de": "Eine sichere Python-Sandbox, geschrieben in Rust, für von KI geschriebenen Code.",
+        "en": "A secure Python sandbox, written in Rust, for code written by AI.",
+        "es": "Un sandbox seguro de Python, escrito en Rust, para código escrito por IA.",
+        "fr": "Un sandbox Python sécurisé, écrit en Rust, pour du code écrit par IA.",
+        "ja": "AI が書いたコードのための、Rust で書かれた安全な Python サンドボックス。",
+        "ko": "AI가 작성한 코드를 위한 Rust로 작성된 안전한 Python 샌드박스입니다.",
+        "pt": "Um sandbox Python seguro, escrito em Rust, para código escrito por IA.",
+        "ru": "Безопасная песочница Python, написанная на Rust, для кода, созданного ИИ.",
+        "zh": "用 Rust 编写的安全 Python 沙箱，专为 AI 生成的代码而设计。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 10203,
+      "forks": 604,
+      "today_stars": 294,
+      "built_by": [
+        {
+          "username": "samuelcolvin",
+          "profile_url": "https://github.com/samuelcolvin",
+          "avatar": "https://avatars.githubusercontent.com/u/4039449?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "davidhewitt",
+          "profile_url": "https://github.com/davidhewitt",
+          "avatar": "https://avatars.githubusercontent.com/u/1939362?s=40&v=4"
+        },
+        {
+          "username": "rewitt94",
+          "profile_url": "https://github.com/rewitt94",
+          "avatar": "https://avatars.githubusercontent.com/u/33395399?s=40&v=4"
+        },
+        {
+          "username": "jaheba",
+          "profile_url": "https://github.com/jaheba",
+          "avatar": "https://avatars.githubusercontent.com/u/133732?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "armanlife",
+      "repo": "arman-vpn-client",
+      "url": "https://github.com/armanlife/arman-vpn-client",
+      "description": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.",
+      "descriptions": {
+        "de": "Inoffizieller Firefox-VPN-Client für Android, Windows, macOS und Linux. Funktioniert mit deinem Mozilla-Konto.",
+        "en": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.",
+        "es": "Cliente VPN no oficial de Firefox para Android, Windows, macOS y Linux. Funciona con tu cuenta de Mozilla.",
+        "fr": "Client VPN Firefox non officiel pour Android, Windows, macOS et Linux. Fonctionne avec votre compte Mozilla.",
+        "ja": "Android、Windows、macOS、Linux 向けの非公式 Firefox VPN クライアント。Mozilla アカウントで利用可能。",
+        "ko": "Android, Windows, macOS, Linux용 비공식 Firefox VPN 클라이언트. Mozilla 계정으로 사용할 수 있습니다.",
+        "pt": "Cliente VPN não oficial do Firefox para Android, Windows, macOS e Linux. Funciona com sua conta Mozilla.",
+        "ru": "Неофициальный VPN-клиент Firefox для Android, Windows, macOS и Linux. Работает с вашей учётной записью Mozilla.",
+        "zh": "适用于 Android、Windows、macOS 和 Linux 的非官方 Firefox VPN 客户端。可使用你的 Mozilla 账户。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 2472,
+      "forks": 156,
+      "today_stars": 340,
+      "built_by": [
+        {
+          "username": "armanlife",
+          "profile_url": "https://github.com/armanlife",
+          "avatar": "https://avatars.githubusercontent.com/u/33343170?s=40&v=4"
+        },
+        {
+          "username": "EVOL-ution",
+          "profile_url": "https://github.com/EVOL-ution",
+          "avatar": "https://avatars.githubusercontent.com/u/81646149?s=40&v=4"
+        },
+        {
+          "username": "hosni",
+          "profile_url": "https://github.com/hosni",
+          "avatar": "https://avatars.githubusercontent.com/u/47793698?s=40&v=4"
+        },
+        {
+          "username": "mehdichamani",
+          "profile_url": "https://github.com/mehdichamani",
+          "avatar": "https://avatars.githubusercontent.com/u/213623030?s=40&v=4"
+        },
+        {
+          "username": "EbiDevSharp",
+          "profile_url": "https://github.com/EbiDevSharp",
+          "avatar": "https://avatars.githubusercontent.com/u/230074674?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "thesysdev",
+      "repo": "openui",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "The Open Standard for Generative UI",
+      "descriptions": {
+        "de": "Der offene Standard für Generative UI",
+        "en": "The Open Standard for Generative UI",
+        "es": "El estándar abierto para Generative UI",
+        "fr": "Le standard ouvert pour la Generative UI",
+        "ja": "Generative UI のためのオープンスタンダード",
+        "ko": "Generative UI를 위한 오픈 표준",
+        "pt": "O padrão aberto para Generative UI",
+        "ru": "Открытый стандарт для Generative UI",
+        "zh": "Generative UI 的开放标准"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 25984,
+      "forks": 1704,
+      "today_stars": 354,
+      "built_by": [
+        {
+          "username": "AbhinRustagi",
+          "profile_url": "https://github.com/AbhinRustagi",
+          "avatar": "https://avatars.githubusercontent.com/u/55152006?s=40&v=4"
+        },
+        {
+          "username": "i-subham23",
+          "profile_url": "https://github.com/i-subham23",
+          "avatar": "https://avatars.githubusercontent.com/u/173032156?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "ankit-thesys",
+          "profile_url": "https://github.com/ankit-thesys",
+          "avatar": "https://avatars.githubusercontent.com/u/173031316?s=40&v=4"
+        },
+        {
+          "username": "zahlekhan",
+          "profile_url": "https://github.com/zahlekhan",
+          "avatar": "https://avatars.githubusercontent.com/u/27266434?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "BerriAI",
+      "repo": "litellm",
+      "url": "https://github.com/BerriAI/litellm",
+      "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+      "descriptions": {
+        "de": "Das schnellste, leichteste AI Gateway. Rust-Kern mit Python SDK. Rufe 100+ LLM-APIs im OpenAI- (oder nativen) Format auf mit Kostenverfolgung, Guardrails, Load Balancing und Logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "en": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "es": "El AI Gateway más rápido y ligero. Núcleo en Rust con SDK de Python. Llama a más de 100 API de LLM en formato OpenAI (o nativo) con seguimiento de costos, guardrails, balanceo de carga y registro [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "fr": "Le AI Gateway le plus rapide et le plus léger. Cœur en Rust avec SDK Python. Appelez plus de 100 API LLM au format OpenAI (ou natif) avec suivi des coûts, guardrails, équilibrage de charge et journalisation [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "ja": "最速かつ最軽量の AI Gateway。Rust コアと Python SDK。100 以上の LLM API を OpenAI（またはネイティブ）形式で呼び出し、コスト追跡、ガードレール、ロードバランシング、ログ記録に対応 [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "ko": "가장 빠르고 가벼운 AI Gateway. Rust 코어와 Python SDK. 비용 추적, 가드레일, 로드 밸런싱, 로깅을 갖춘 OpenAI(또는 네이티브) 형식으로 100개 이상의 LLM API 호출 [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "pt": "O AI Gateway mais rápido e leve. Núcleo em Rust com SDK Python. Chame mais de 100 APIs de LLM no formato OpenAI (ou nativo) com rastreamento de custos, guardrails, balanceamento de carga e logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "ru": "Самый быстрый и лёгкий AI Gateway. Ядро на Rust с Python SDK. Вызывайте 100+ API LLM в формате OpenAI (или нативном) с учётом затрат, guardrails, балансировкой нагрузки и логированием [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
+        "zh": "最快、最轻量的 AI Gateway。Rust 核心搭配 Python SDK。以 OpenAI（或原生）格式调用 100+ LLM API，支持成本追踪、guardrails、负载均衡和日志记录 [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 66045,
+      "forks": 14421,
+      "today_stars": 271,
+      "built_by": [
+        {
+          "username": "ishaan-jaff",
+          "profile_url": "https://github.com/ishaan-jaff",
+          "avatar": "https://avatars.githubusercontent.com/u/29436595?s=40&v=4"
+        },
+        {
+          "username": "mateo-berri",
+          "profile_url": "https://github.com/mateo-berri",
+          "avatar": "https://avatars.githubusercontent.com/u/277851410?s=40&v=4"
+        },
+        {
+          "username": "yuneng-berri",
+          "profile_url": "https://github.com/yuneng-berri",
+          "avatar": "https://avatars.githubusercontent.com/u/264297931?s=40&v=4"
+        },
+        {
+          "username": "Sameerlite",
+          "profile_url": "https://github.com/Sameerlite",
+          "avatar": "https://avatars.githubusercontent.com/u/231518212?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "0x0funky",
+      "repo": "agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "descriptions": {
+        "de": "Agent-Skills, die eine Anfrage in 2D-Spielgrafik verwandeln: Charaktere, Bewegungen, Karten und inzwischen ganze Spiele, die du im Browser spielen kannst.",
+        "en": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+        "es": "Skills de agentes que convierten una petición en arte de juego 2D: personajes, movimientos, mapas y ahora juegos completos que puedes jugar en el navegador.",
+        "fr": "Des skills d'agents qui transforment une demande en art de jeu 2D : personnages, mouvements, cartes et désormais des jeux complets jouables dans le navigateur.",
+        "ja": "リクエストを 2D ゲームアートに変える Agent スキル：キャラクター、モーション、マップ、そして今ではブラウザで遊べるゲーム全体まで。",
+        "ko": "요청을 2D 게임 아트로 바꿔 주는 Agent 스킬: 캐릭터, 동작, 맵, 그리고 이제는 브라우저에서 플레이할 수 있는 완성된 게임까지.",
+        "pt": "Skills de agentes que transformam um pedido em arte de jogo 2D: personagens, movimentos, mapas e agora jogos completos que você pode jogar no navegador.",
+        "ru": "Навыки агентов, превращающие запрос в 2D-игровую графику: персонажи, движения, карты и теперь целые игры, в которые можно играть в браузере.",
+        "zh": "将请求转化为 2D 游戏美术的 Agent 技能：角色、动作、地图，如今还能生成可在浏览器中游玩的完整游戏。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 7396,
+      "forks": 729,
+      "today_stars": 142,
+      "built_by": [
+        {
+          "username": "0x0funky",
+          "profile_url": "https://github.com/0x0funky",
+          "avatar": "https://avatars.githubusercontent.com/u/148287731?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "owner": "pingdotgg",
+      "repo": "t3code",
+      "url": "https://github.com/pingdotgg/t3code",
+      "description": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "descriptions": {
+        "de": "Der beste Weg, Claude Code, Codex und mehr von jedem Computer oder Telefon aus zu steuern",
+        "en": "The best way to control Claude Code, Codex and more from any computer or phone",
+        "es": "La mejor forma de controlar Claude Code, Codex y más desde cualquier ordenador o teléfono",
+        "fr": "Le meilleur moyen de contrôler Claude Code, Codex et plus encore depuis n'importe quel ordinateur ou téléphone",
+        "ja": "あらゆるコンピューターやスマートフォンから Claude Code、Codex などを操作する最良の方法",
+        "ko": "어떤 컴퓨터나 휴대폰에서든 Claude Code, Codex 등을 제어하는 최고의 방법",
+        "pt": "A melhor forma de controlar Claude Code, Codex e mais de qualquer computador ou celular",
+        "ru": "Лучший способ управлять Claude Code, Codex и другими инструментами с любого компьютера или телефона",
+        "zh": "从任何电脑或手机控制 Claude Code、Codex 等工具的最佳方式"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 112230,
+      "forks": 18494,
+      "today_stars": 1281,
+      "built_by": [
+        {
+          "username": "juliusmarminge",
+          "profile_url": "https://github.com/juliusmarminge",
+          "avatar": "https://avatars.githubusercontent.com/u/51714798?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "maria-rcks",
+          "profile_url": "https://github.com/maria-rcks",
+          "avatar": "https://avatars.githubusercontent.com/u/254055478?s=40&v=4"
+        },
+        {
+          "username": "t3dotgg",
+          "profile_url": "https://github.com/t3dotgg",
+          "avatar": "https://avatars.githubusercontent.com/u/6751787?s=40&v=4"
+        },
+        {
+          "username": "only21mil",
+          "profile_url": "https://github.com/only21mil",
+          "avatar": "https://avatars.githubusercontent.com/u/263261067?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
