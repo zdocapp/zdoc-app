@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "owner": "noorsy",
+  "repo": "side-quests",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [
+    "agent-skills",
+    "ai-agents",
+    "claude-code",
+    "claude-code-plugin",
+    "claude-skills",
+    "clueso-alternative",
+    "launch-video",
+    "product-tutorials",
+    "product-walkthrough"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+    "committed_at": "2026-12-25T15:25:15Z"
+  },
+  "descriptions": {
+    "de": "Side Quests: Übergib deinem Agent die Aufgaben, die du lieber nicht selbst erledigst. Skills für Claude Code: Launch-Videos, Produkt-Walkthroughs und Prognosen.",
+    "en": "Side Quests: hand your agent the jobs you'd rather not do. Skills for Claude Code: launch videos, product walkthroughs, prediction.",
+    "es": "Side Quests: delega en tu agente las tareas que prefieres no hacer. Skills para Claude Code: videos de lanzamiento, recorridos de producto y predicción.",
+    "fr": "Side Quests : confiez à votre agent les tâches que vous préférez ne pas faire. Skills pour Claude Code : vidéos de lancement, démonstrations produit et prédiction.",
+    "ja": "Side Quests：できれば自分でやりたくない作業をエージェントに任せよう。Claude Code 向けスキル集：ローンチ動画、プロダクト解説、予測。",
+    "ko": "Side Quests: 직접 하기 싫은 일은 에이전트에게 맡기세요. Claude Code용 스킬 모음: 런칭 영상, 제품 워크스루, 예측.",
+    "pt": "Side Quests: entregue ao seu agente as tarefas que você prefere não fazer. Skills para Claude Code: vídeos de lançamento, demonstrações de produto e previsão.",
+    "ru": "Side Quests: передайте агенту задачи, которые не хочется делать вручную. Навыки для Claude Code: видео для запуска, обзоры продуктов и прогнозирование.",
+    "zh": "Side Quests：把你不愿亲自处理的工作交给 Agent。面向 Claude Code 的实用技能合集：发布视频、产品演示与预测模型。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    },
+    "es": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    },
+    "fr": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    },
+    "ja": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    },
+    "ko": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    },
+    "pt": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    },
+    "ru": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    },
+    "zh": {
+      "source_sha": "334e834a2acdc8953ad25aa06747a2847199955e",
+      "translated_at": "2026-12-26T01:45:04Z"
+    }
+  }
+}
