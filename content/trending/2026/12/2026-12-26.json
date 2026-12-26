@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T00:01:21.539Z",
+  "updated_at": "2026-12-26T01:37:04.309Z",
   "repos": [
     {
       "rank": 1,
@@ -22,8 +22,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 18014,
-      "forks": 2558,
+      "stars": 18111,
+      "forks": 2569,
       "today_stars": 950,
       "built_by": [
         {
@@ -67,8 +67,8 @@
       },
       "language": "Dart",
       "language_color": "#00B4AB",
-      "stars": 77592,
-      "forks": 3221,
+      "stars": 77710,
+      "forks": 3225,
       "today_stars": 2375,
       "built_by": [
         {
@@ -112,7 +112,7 @@
       },
       "language": "JavaScript",
       "language_color": "#f1e05a",
-      "stars": 10175,
+      "stars": 10216,
       "forks": 637,
       "today_stars": 870,
       "built_by": [
@@ -157,8 +157,8 @@
       },
       "language": "Go",
       "language_color": "#00ADD8",
-      "stars": 61263,
-      "forks": 4735,
+      "stars": 61283,
+      "forks": 4738,
       "today_stars": 469,
       "built_by": [
         {
@@ -207,7 +207,7 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 30303,
+      "stars": 30321,
       "forks": 6845,
       "today_stars": 69,
       "built_by": [
@@ -247,8 +247,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 171737,
-      "forks": 17865,
+      "stars": 171808,
+      "forks": 17868,
       "today_stars": 1962,
       "built_by": [
         {
@@ -297,8 +297,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 11492,
-      "forks": 1067,
+      "stars": 11576,
+      "forks": 1071,
       "today_stars": 1504,
       "built_by": [
         {
@@ -347,8 +347,8 @@
       },
       "language": "C",
       "language_color": "#555555",
-      "stars": 3753,
-      "forks": 342,
+      "stars": 3778,
+      "forks": 343,
       "today_stars": 281,
       "built_by": [
         {
@@ -397,8 +397,8 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 9657,
-      "forks": 466,
+      "stars": 9673,
+      "forks": 468,
       "today_stars": 83,
       "built_by": [
         {
@@ -447,7 +447,7 @@
       },
       "language": "Rust",
       "language_color": "#dea584",
-      "stars": 10203,
+      "stars": 10231,
       "forks": 604,
       "today_stars": 294,
       "built_by": [
@@ -497,7 +497,7 @@
       },
       "language": "Go",
       "language_color": "#00ADD8",
-      "stars": 2472,
+      "stars": 2500,
       "forks": 156,
       "today_stars": 340,
       "built_by": [
@@ -547,8 +547,8 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 25984,
-      "forks": 1704,
+      "stars": 26037,
+      "forks": 1709,
       "today_stars": 354,
       "built_by": [
         {
@@ -597,8 +597,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 66045,
-      "forks": 14421,
+      "stars": 66062,
+      "forks": 14422,
       "today_stars": 271,
       "built_by": [
         {
@@ -642,8 +642,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 7396,
-      "forks": 729,
+      "stars": 7428,
+      "forks": 732,
       "today_stars": 142,
       "built_by": [
         {
@@ -677,8 +677,8 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 112230,
-      "forks": 18494,
+      "stars": 112299,
+      "forks": 18501,
       "today_stars": 1281,
       "built_by": [
         {
