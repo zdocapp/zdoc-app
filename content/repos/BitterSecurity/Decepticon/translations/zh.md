@@ -158,7 +158,7 @@
 2. **将 Agent 运行时迁移到 Quantum Agent。** 与 Rust 移植是同一次切换，而非第二次重写。跟踪项为 [v3.0.0 对等性门槛](https://github.com/BitterSecurity/Decepticon/issues/1254)。默认 Compose 仍使用 Python LangGraph。[公开记分板](docs/v3-parity.md)会保持开放，直到所有门槛均达成。
 3. **发布桌面端应用。** `clients/desktop` 中的 Tauri 工作外壳连接到 Rust 的 `work_server`。它不在安装包中。当前开源运行时尚未能响应接入轮次，也无法从该外壳授权一次运行。
 4. **发布移动端应用。** 公开代码树中尚未开始。没有 `clients/mobile` 目录，也没有移动端仓库。
-5. **整合 Decepticon 与 AutoBot。** 一个非人类、AI 原生的安全系统。其机制是持续的攻防交互，而非一次性报告。[AutoBot](https://github.com/BitterSecurity/AutoBot) 是一个独立的预发布项目。Rust Quantum 服务器尚未注册 `autobot`（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
+5. **整合 Decepticon 与 AutoBot。** 一个非人类、AI 原生的安全系统。其机制是持续的攻防交互，而非一次性报告。[AutoBot](https://github.com/BitterSecurity/AutoBot) 是一个独立的预发布项目。可选的 Rust Quantum 预览版仅在设置 `DECEPTICON_ENABLE_BLUE=1` 且指定了 Blue 模型名称时才会注册图 `autobot`。默认 Compose 仍会在 Python 路径上安装 `bs-autobot==0.1.1`。一次经过实测的 Blue 模型轮次仍待完成（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
 
 下方的交互式预览是站点预览。它不是开源安装包，也不是先于桌面端应用发布的版本。
 

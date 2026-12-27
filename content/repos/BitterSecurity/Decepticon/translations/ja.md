@@ -158,7 +158,7 @@
 2. **エージェントランタイムを Quantum Agent に移行する。** Rust 移植と同じ切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。デフォルトの Compose は引き続き Python LangGraph を使用します。[公開スコアボード](docs/v3-parity.md)は、すべてのゲートが満たされるまで公開されたままです。
 3. **デスクトップアプリをリリースする。** `clients/desktop` の Tauri ワークシェルは Rust の `work_server` に接続します。インストーラーには含まれていません。現在の OSS ランタイムは、まだそのシェルからの受付ターンに応答したり、実行を承認したりしません。
 4. **モバイルアプリをリリースする。** 公開ツリーでは未着手です。`clients/mobile` ディレクトリもモバイルリポジトリも存在しません。
-5. **Decepticon と AutoBot を統合する。** 非人間の AI ネイティブなセキュリティシステムです。その仕組みは、一度きりのレポートではなく、継続的な攻撃と防御の相互作用です。[AutoBot](https://github.com/BitterSecurity/AutoBot) は別のプレリリースプロジェクトです。Rust の Quantum サーバーはまだ `autobot` を登録していません（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
+5. **Decepticon と AutoBot を統合する。** 非人間の AI ネイティブなセキュリティシステムです。その仕組みは、一度きりのレポートではなく、継続的な攻撃と防御の相互作用です。[AutoBot](https://github.com/BitterSecurity/AutoBot) は別のプレリリースプロジェクトです。オプトインの Rust Quantum プレビューは、`DECEPTICON_ENABLE_BLUE=1` が設定され、Blue モデル名が指定されている場合にのみグラフ `autobot` を登録します。デフォルトの Compose は引き続き Python パス上に `bs-autobot==0.1.1` をインストールします。計測された Blue モデルのターンは未解決のままです（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
 
 下記のインタラクティブプレビューはサイトのプレビューです。OSS インストーラーではなく、デスクトップアプリより先にリリースされるものでもありません。
 
