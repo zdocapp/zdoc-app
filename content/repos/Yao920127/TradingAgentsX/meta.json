@@ -31,8 +31,8 @@
   "source": {
     "lang": "zh",
     "path": "README.md",
-    "sha": "93b0d4f9a2b20356b47000695680345980cde2e9",
-    "committed_at": "2026-12-17T16:08:49Z"
+    "sha": "56d3e863e50a9de4dbe4bfbc6d2681d62a87d4d6",
+    "committed_at": "2026-12-26T15:52:48Z"
   },
   "descriptions": {
     "de": "",
@@ -47,16 +47,16 @@
   },
   "translations": {
     "en": {
-      "source_sha": "93b0d4f9a2b20356b47000695680345980cde2e9",
-      "translated_at": "2026-12-18T05:05:43Z"
+      "source_sha": "56d3e863e50a9de4dbe4bfbc6d2681d62a87d4d6",
+      "translated_at": "2026-12-27T00:02:22Z"
     },
     "ja": {
-      "source_sha": "93b0d4f9a2b20356b47000695680345980cde2e9",
-      "translated_at": "2026-12-18T05:05:43Z"
+      "source_sha": "56d3e863e50a9de4dbe4bfbc6d2681d62a87d4d6",
+      "translated_at": "2026-12-27T00:02:22Z"
     },
     "ko": {
-      "source_sha": "93b0d4f9a2b20356b47000695680345980cde2e9",
-      "translated_at": "2026-12-18T05:05:43Z"
+      "source_sha": "56d3e863e50a9de4dbe4bfbc6d2681d62a87d4d6",
+      "translated_at": "2026-12-27T00:02:22Z"
     }
   }
 }

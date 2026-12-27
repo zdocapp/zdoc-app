@@ -351,22 +351,15 @@ cd TradingAgentsX
 #### 2️⃣ バックエンドのセットアップ
 
 ```bash
-# 第一次使用：用 uv 建立 tradingagentsx 虛擬環境（~/tradingagentsx）並安裝依賴，之後不需重複
-uv venv ~/tradingagentsx --prompt tradingagentsx
-uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt
-
-# 啟用虛擬環境
-source ~/tradingagentsx/bin/activate
-
-# 之後新增或更新套件一律用 uv，例如：
-# uv pip install -e . -r backend/requirements.txt
+uv venv tradingagentsx
+uv pip install --python tradingagentsx -r requirements.txt -r backend/requirements.txt -e .
 
 # 配置環境變數
 cp .env.example .env
 # 編輯 .env 填入 API 金鑰
 
 # 啟動後端
-python -m backend
+./tradingagentsx/bin/python -m backend
 ```
 
 バックエンドサービス：
@@ -388,14 +381,11 @@ bun run --cwd frontend dev
 
 #### 4️⃣ ターミナル UI（TUI、任意）
 
-Web インターフェースに加えて、ターミナルから直接分析を実行することもできます。TUI は [Textual](https://github.com/Textualize/textual) で構築されており、`uv pip install -e .` の実行時に一緒にインストールされます。
+Web インターフェースに加えて、ターミナルから直接分析を実行することもできます。TUI は [Textual](https://github.com/Textualize/textual) で構築されています
 
 ```bash
-# 確保已完成後端設置並啟用虛擬環境
-source ~/tradingagentsx/bin/activate
-
 # 啟動 TUI
-python -m tui.main
+./tradingagentsx/bin/python -m tui.main
 ```
 
 - 設定画面で市場、銘柄コード、アナリストチーム、LLM、埋め込みモデルを選択します（API キーを空欄にした場合は `.env` の設定が使用されます）

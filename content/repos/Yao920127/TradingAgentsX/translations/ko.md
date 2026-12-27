@@ -351,22 +351,15 @@ cd TradingAgentsX
 #### 2️⃣ 백엔드 설정
 
 ```bash
-# 第一次使用：用 uv 建立 tradingagentsx 虛擬環境（~/tradingagentsx）並安裝依賴，之後不需重複
-uv venv ~/tradingagentsx --prompt tradingagentsx
-uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt
-
-# 啟用虛擬環境
-source ~/tradingagentsx/bin/activate
-
-# 之後新增或更新套件一律用 uv，例如：
-# uv pip install -e . -r backend/requirements.txt
+uv venv tradingagentsx
+uv pip install --python tradingagentsx -r requirements.txt -r backend/requirements.txt -e .
 
 # 配置環境變數
 cp .env.example .env
 # 編輯 .env 填入 API 金鑰
 
 # 啟動後端
-python -m backend
+./tradingagentsx/bin/python -m backend
 ```
 
 백엔드 서비스:
@@ -388,14 +381,11 @@ bun run --cwd frontend dev
 
 #### 4️⃣ 터미널 인터페이스 (TUI, 선택 사항)
 
-웹 인터페이스 외에도 터미널에서 직접 분석을 실행할 수 있습니다. TUI는 [Textual](https://github.com/Textualize/textual)로 구축되었으며 `uv pip install -e .` 실행 시 함께 설치됩니다.
+웹 인터페이스 외에도 터미널에서 직접 분석을 실행할 수 있습니다. TUI는 [Textual](https://github.com/Textualize/textual)로 구축되었습니다
 
 ```bash
-# 確保已完成後端設置並啟用虛擬環境
-source ~/tradingagentsx/bin/activate
-
 # 啟動 TUI
-python -m tui.main
+./tradingagentsx/bin/python -m tui.main
 ```
 
 - 설정 화면에서 시장, 종목 코드, 애널리스트 팀, LLM 및 임베딩 모델을 선택합니다. API 키를 비워 두면 `.env`의 설정을 사용합니다.

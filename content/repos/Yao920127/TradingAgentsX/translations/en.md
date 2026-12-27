@@ -351,22 +351,15 @@ cd TradingAgentsX
 #### 2️⃣ Backend Setup
 
 ```bash
-# First time only: create the tradingagentsx virtual environment (~/tradingagentsx) with uv and install dependencies; no need to repeat afterward
-uv venv ~/tradingagentsx --prompt tradingagentsx
-uv pip install --python ~/tradingagentsx/bin/python -e . -r backend/requirements.txt
-
-# Activate the virtual environment
-source ~/tradingagentsx/bin/activate
-
-# 之後新增或更新套件一律用 uv，例如：
-# uv pip install -e . -r backend/requirements.txt
+uv venv tradingagentsx
+uv pip install --python tradingagentsx -r requirements.txt -r backend/requirements.txt -e .
 
 # 配置環境變數
 cp .env.example .env
 # 編輯 .env 填入 API 金鑰
 
 # 啟動後端
-python -m backend
+./tradingagentsx/bin/python -m backend
 ```
 
 Backend services:
@@ -388,14 +381,11 @@ Frontend app: http://localhost:3000
 
 #### 4️⃣ Terminal UI (TUI, Optional)
 
-In addition to the web interface, you can run analyses directly in your terminal. The TUI is built with [Textual](https://github.com/Textualize/textual) and is installed automatically with `uv pip install -e .`.
+In addition to the web interface, you can run analyses directly in your terminal. The TUI is built with [Textual](https://github.com/Textualize/textual)
 
 ```bash
-# 確保已完成後端設置並啟用虛擬環境
-source ~/tradingagentsx/bin/activate
-
 # 啟動 TUI
-python -m tui.main
+./tradingagentsx/bin/python -m tui.main
 ```
 
 - On the configuration screen, choose the market, ticker symbol, analyst team, LLM, and embedding model; leave API keys blank to use values from `.env`
