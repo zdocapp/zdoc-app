@@ -24,7 +24,7 @@
 [Русский](https://zdoc.app/ru/lusor-ai/lusor) | 
 [中文](https://zdoc.app/zh/lusor-ai/lusor)
 
-**通过 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi，或使用 `@lusor/sdk` 与 `npx lusor-ai` 编写代码，直接驱动真实的 iPhone 和 Android 应用。**模拟器用于测试你自己构建的应用，而 Lusor 运行人们日常生活中真正使用的真实应用。iOS 模拟器只能运行你自行编译的应用，无法从 App Store 安装应用，也不具备已登录的消费者状态；Lusor 则能在你自己的手机或云端 Lusor Phone 上对真实 iOS 和 Android 应用进行抓取（scrape）、爬取（crawl）和交互。当流程已知时，可以运行确定性的类 Playwright `page.*` 脚本；当界面发生变化时，可自动回退给 AI Agent 处理；你甚至可以直接通过 CDP 将 Playwright 连接到 Android 上的 Chrome。
+**通过 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi，或使用 `@lusor/sdk` 与 `npx lusor-ai` 编写代码，直接驱动真实的 iPhone 和 Android 应用。**模拟器用于测试你自己构建的应用，而 Lusor 运行人们日常生活中真正使用的真实应用。iOS 模拟器只能运行你自行编译的应用，无法从 App Store 安装应用，也不具备已登录的消费者状态；Lusor 则能在你自己的手机或云端 Lusor Phone 上对真实 iOS 和 Android 应用进行抓取（scrape）、爬取（crawl）和交互。当流程已知时，可以运行确定性的 `phone.*` 脚本；当界面发生变化时，可自动回退给 AI Agent 处理；你还可以通过 CDP 将 Playwright 连接到 Android 上的 Chrome。
 
 | 起步方式 | 命令或 URL |
 | --- | --- |
@@ -39,7 +39,7 @@
 - **按需本地录屏。**仅当你传入 `--record` 时，本地 CLI 才会录制视频，并将 `recording.mp4` 和 `steps.json` 保存在你的本机上。
 - **AndroidWorld 基准测试。**2026 年 11 月 9 日的 Lusor 生产构建版本在 AndroidWorld 上获得 Mobilerun 评分器 116/116、Google 原始评分器 114/116 的成绩，单任务中位耗时 48.2 秒，全部任务模型总成本 $2.95。详见 [AndroidWorld 测试结果](https://lusor.ai/benchmarks/androidworld)。本仓库中的开源 CLI 和本地运行器尚未参与该基准测试。
 
-[文档](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [在真实手机上使用 Playwright](https://docs.lusor.ai/playwright) · [Lusor 与同类工具对比](#how-lusor-compares)
+[文档](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Lusor 与同类工具对比](#how-lusor-compares)
 
 欢迎为本仓库点亮 Star，关注最新动态。
 
@@ -55,12 +55,12 @@ Set up Lusor for my iPhone or Android. Read https://lusor.ai/agent-onboarding/SK
 
 ## 基于 Pi 构建
 
-Lusor 运行在 [Pi](https://pi.dev) 编程 Agent 运行时（`@earendil-works/pi-coding-agent`）之上。统一的窄腰层 `InteractEngine` 将编程 Agent、`@lusor/sdk` 与 `npx lusor-ai` 连接到确定性 `page.*` 脚本、分代 `{ ref, seq }` 快照引用以及真实的 Android 和 iPhone 驱动。架构详解请参阅 [lusor.ai/blog/built-on-pi](https://lusor.ai/blog/built-on-pi)。
+Lusor 运行在 [Pi](https://pi.dev) 编程 Agent 运行时（`@earendil-works/pi-coding-agent`）之上。统一的窄腰层 `InteractEngine` 将编程 Agent、`@lusor/sdk` 与 `npx lusor-ai` 连接到确定性 `phone.*` 脚本、分代 `{ ref, seq }` 快照引用以及真实的 Android 和 iPhone 驱动。架构详解请参阅 [lusor.ai/blog/built-on-pi](https://lusor.ai/blog/built-on-pi)。
 
 ```text
 Coding agent / @lusor/sdk / npx lusor-ai
   -> Pi agent loop + InteractEngine narrow waist
-  -> page.* code + generational { ref, seq } snapshot refs
+  -> phone.* code + generational { ref, seq } snapshot refs
   -> Android driver (Wi-Fi, USB, Emulator) | iPhone driver (tunnel WDA, USB, Simulator)
   -> Or Lusor Cloud (hosted Android/iPhone, Vault, SMS/Mail, Lusor Internet)
 ```
@@ -143,7 +143,7 @@ npx skills add lusor-ai/lusor
 本仓库将移动端自动化知识划分为两个采用 MIT 协议的层级：
 
 - **App Skills（[`skills/`](skills)）。**紧凑的单应用导航手册，教导 Agent 在特定应用中控件的位置、有效步骤以及需要避开的陷阱。
-- **Lusor Kits（[`kits/`](kits)）。**可直接运行的面向结果的任务包，结合了确定性 `page.*` 脚本、界面偏离时的 Pi Agent 回退机制、显式声明的权限与暂停闸门、JSON Schema（`output.schema.json`）以及经过真机验证的输出示例（`sample-output.json`）。
+- **Lusor Kits（[`kits/`](kits)）。**可直接运行的面向结果的任务包，结合了确定性 `phone.*` 脚本、界面偏离时的 Pi Agent 回退机制、显式声明的权限与暂停闸门、JSON Schema（`output.schema.json`）以及经过真机验证的输出示例（`sample-output.json`）。
 
 ### 可用的 Kits
 
@@ -158,7 +158,7 @@ npx skills add lusor-ai/lusor
 
 ### 使用 `@lusor/sdk` 2.1.0 实现渐进式执行
 
-先用确定性 `page.*` 代码和分代 `{ ref, seq }` 快照引用高速执行。当界面在步骤中途变化时，`StaleRefError` 会拦截过期点击，让脚本重新读取 `page.snapshot()`。如果布局变化超出了脚本的处理范围，可在同一任务 ID 上将实时会话无缝移交给 Pi Agent。
+先用确定性 `phone.*` 代码和分代 `{ ref, seq }` 快照引用高速执行。当界面在步骤中途变化时，`StaleRefError` 会拦截过期点击，让脚本重新读取 `phone.snapshot()`。如果布局变化超出了脚本的处理范围，可在同一任务 ID 上将实时会话无缝移交给 Pi Agent。
 
 ```ts
 import Lusor from "@lusor/sdk";
@@ -181,23 +181,23 @@ const checkoutSchema = {
 const code = `
   const labelOf = (el) => String(el.text || el.desc || "");
   async function tapRef(pattern) {
-    const snap = await page.snapshot();
+    const snap = await phone.snapshot();
     const target = snap.elements.find((el) => pattern.test(labelOf(el)));
     if (!target?.ref) throw new Error("Missing element: " + pattern);
     try {
-      await page.tap({ ref: target.ref, seq: snap.seq });
+      await phone.tap({ ref: target.ref, seq: snap.seq });
     } catch (err) {
       if (!String(err?.message ?? "").startsWith("StaleRefError:")) throw err;
-      const fresh = await page.snapshot();
+      const fresh = await phone.snapshot();
       const updated = fresh.elements.find((el) => pattern.test(labelOf(el)));
       if (!updated?.ref) throw err;
-      await page.tap({ ref: updated.ref, seq: fresh.seq });
+      await phone.tap({ ref: updated.ref, seq: fresh.seq });
     }
   }
   await tapRef(/add to cart/i);
   await tapRef(/cart/i);
   await tapRef(/checkout/i);
-  const overview = await page.snapshot();
+  const overview = await phone.snapshot();
   const finishVisible = overview.elements.some((el) => /finish/i.test(labelOf(el)));
   return JSON.stringify({ status: finishVisible ? "passed_to_overview" : "failed", finishVisible, finishTapped: false });
 `;
@@ -288,23 +288,23 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 - **AndroidWorld 116/116 满分。**Google Research 涵盖 20 个 Android 应用、共 116 项任务的基准测试，采用 Mobilerun 分支评分器评测。该成绩测自 2026 年 11 月 9 日的 Lusor 生产构建版本；本仓库中的开源 CLI 与本地运行器尚未参与该基准测试。[查看结果](https://lusor.ai/benchmarks/androidworld)
 - **单任务中位耗时 48.2 秒，全部 116 项任务模型总成本仅 $2.95。**统计自 2026 年 11 月 9 日完整生产评测，包含辅助校验开销。
 - **自有手机或云端手机任选。**既可在你自己的 Android 或 iPhone 上运行，也可在云端按需开通托管的 Lusor Phones。
-- **确定性脚本与 Agent 回退兼备。**界面可预测时使用带有分代 `{ ref, seq }` 引用的 `page.*` 代码轮次；应用出现意外变化时平滑升级为 Pi Agent 轮次。
+- **确定性脚本与 Agent 回退兼备。**界面可预测时使用带有分代 `{ ref, seq }` 引用的 `phone.*` 代码轮次；应用出现意外变化时平滑升级为 Pi Agent 轮次。
 - **一次配置，畅连七大 AI 应用。**通过 MCP 连接 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi，或使用 `npx skills add lusor-ai/lusor` 安装 Kits 与 App Skills。
 
 ---
 
 ## Lusor 与同类工具对比
 
-| 框架 | Agent 框架与确定性 SDK | 类 Playwright `page.*` 与引用（Android + iOS） | 应用数据与视频提取 | 核心定位 |
+| 框架 | Agent 框架与确定性 SDK | 扁平 `phone.*` 脚本与引用（Android + iOS） | 应用数据与视频提取 | 核心定位 |
 | --- | --- | --- | --- | --- |
-| **Lusor** | 支持。Pi 运行时（`ExtensionFactory` + `codemode` 工具）与 `@lusor/pi-phone-use`；基于同一套 `InteractEngine` 提供确定性 `--code` / `--direct` 与 `@lusor/sdk`。 | 支持。在 Android 和 iOS 上提供 `page.getByText`、`page.getByLabel`、`page.getByTestId`、`page.snapshot()` 以及带 `StaleRefError` 的分代 `{ ref, seq }`。 | 支持。本地 `scrape`、`crawl` 与 `--formats video`（iPhone 支持带应用音频的 ReplayKit H.264；Android 支持视频片段）。`--cloud`（Lusor Cloud）在已启用的工作区中增加 `map` 与托管视频应用 `search()`。 | 移动应用数据获取与闭环 Agent 自动化 |
-| **Callstack `agent-device`** | 不支持。仅提供设备驱动 CLI、MCP 服务器与 Node 客户端，无 Agent 运行时或 codemode；支持导出 `.ad` 和 Maestro YAML 回放。 | 部分支持。提供 `@e2` 无障碍引用和 `--settle` 差异；采用自定义 Node API（`client.apps.open`、`interactions.press`），而非 Playwright `page.*`。 | 不支持。无 `scrape`、`crawl`、`map` 或音视频提取。 | 编程 Agent QA、React Native 调试与 CI 验证 |
+| **Lusor** | 支持。Pi 运行时（`ExtensionFactory` + `codemode` 工具）与 `@lusor/pi-phone-use`；基于同一套 `InteractEngine` 提供确定性 `--code` / `--direct` 与 `@lusor/sdk`。 | 支持。在 Android 和 iOS 上提供扁平的 `phone.snapshot()`、`phone.tap()`、`phone.type()`、`phone.press()`、`phone.back()` 与 `phone.open()`，支持 `{ text | desc | id }` 选择器以及带 `StaleRefError` 的分代 `{ ref, seq }` 引用。 | 支持。本地 `scrape`、`crawl` 与 `--formats video`（iPhone 支持带应用音频的 ReplayKit H.264；Android 支持视频片段）。`--cloud`（Lusor Cloud）在已启用的工作区中增加 `map` 与托管视频应用 `search()`。 | 移动应用数据获取与闭环 Agent 自动化 |
+| **Callstack `agent-device`** | 不支持。仅提供设备驱动 CLI、MCP 服务器与 Node 客户端，无 Agent 运行时或 codemode；支持导出 `.ad` 和 Maestro YAML 回放。 | 部分支持。提供 `@e2` 无障碍引用和 `--settle` 差异；采用自定义 Node API（`client.apps.open`、`interactions.press`），不具备分代 `seq` 校验。 | 不支持。无 `scrape`、`crawl`、`map` 或音视频提取。 | 编程 Agent QA、React Native 调试与 CI 验证 |
 | **Mobilerun（`droidrun/mobilerun`）** | 部分支持。自定义 Python Agent 扩展（`@function` 工具与 `mobilerun-agents`），支持原始坐标 JSONL 宏回放；无编程 Agent 运行时或实时 codemode REPL。 | 不支持。采用自定义 Python 调用（`phone.tap_text()`、`agent.do()`、`agent.expect()`）；宏仅回放原始坐标。 | 部分支持。支持基于提示词的 Pydantic `output=` 提取；无 `scrape`、`crawl`、`map` 或视频提取。 | 通用移动端 Agent 与云手机集群 |
-| **Mobile Next `mobile-mcp`** | 不支持。聚焦型 MCP 服务器，附带 `/mobile-mirror` 终端面板；无 Agent 运行时或确定性 SDK。 | 不支持。仅提供坐标点击（`mobile_click_on_screen_at_coordinates`）和元素引用，无 Playwright `page.*` API。 | 部分支持。支持保存录屏（`mobile_start_screen_recording` / `mobile_stop_screen_recording`）、设备控制、日志与崩溃报告；无 `scrape`、`crawl`、`map` 或结构化应用数据提取。 | 面向真机与模拟器的轻量级 MCP 桥接层 |
-| **Midscene.js** | 不支持。基于视觉的 YAML 与 JavaScript 端到端测试运行器；设计上跳过无障碍树与选择器。 | 移动端不支持。Web 端封装 Playwright；Android 与 iOS 端基于截图执行 `act`、`tap` 和 `query`。 | 部分支持。`query()` 仅读取单个可见屏幕；无 `scrape`、`crawl`、`map` 或视频提取。 | 视觉驱动的 E2E UI 测试 |
+| **Mobile Next `mobile-mcp`** | 不支持。聚焦型 MCP 服务器，附带 `/mobile-mirror` 终端面板；无 Agent 运行时或确定性 SDK。 | 不支持。仅提供坐标点击（`mobile_click_on_screen_at_coordinates`）和元素引用，无确定性脚本 API，也不具备分代 `seq` 校验。 | 部分支持。支持保存录屏（`mobile_start_screen_recording` / `mobile_stop_screen_recording`）、设备控制、日志与崩溃报告；无 `scrape`、`crawl`、`map` 或结构化应用数据提取。 | 面向真机与模拟器的轻量级 MCP 桥接层 |
+| **Midscene.js** | 不支持。基于视觉的 YAML 与 JavaScript 端到端测试运行器；设计上跳过无障碍树与选择器。 | 移动端不支持。在 Android 与 iOS 上基于截图执行 `act`、`tap` 和 `query`，不使用无障碍树或分代引用。 | 部分支持。`query()` 仅读取单个可见屏幕；无 `scrape`、`crawl`、`map` 或视频提取。 | 视觉驱动的 E2E UI 测试 |
 | **Minitap `mobile-use`** | 不支持。基于 Docker 本地部署的 Python LangGraph Agent 循环；无确定性 SDK。 | 不支持。仅提供自然语言 CLI 提示词接口。 | 部分支持。支持基于提示词的 `--output-description` JSON 输出；无 `scrape`、`crawl`、`map` 或视频提取。 | 自然语言移动端任务 Agent |
 
-如果你主要需要针对自有应用的 QA 和 E2E 测试，可以选择 `agent-device` 或 Midscene.js；如果你只需要极简的 MCP 设备桥接，可以选择 `mobile-mcp`；如果你希望在同一技术栈中同时拥有闭环 Pi Agent、带分代引用的确定性 `page.*` 脚本以及应用数据提取能力，请选择 Lusor。
+如果你主要需要针对自有应用的 QA 和 E2E 测试，可以选择 `agent-device` 或 Midscene.js；如果你只需要极简的 MCP 设备桥接，可以选择 `mobile-mcp`；如果你希望在同一技术栈中同时拥有闭环 Pi Agent、带分代引用的确定性 `phone.*` 脚本以及应用数据提取能力，请选择 Lusor。
 
 ---
 
@@ -381,7 +381,7 @@ curl -sS "https://api.lusor.ai/v1/agent/$TASK_ID" \
 | 你的需求 | 推荐方案 | 从这里开始 |
 | --- | --- | --- |
 | 用自己的模型密钥在自有 Android 或 iPhone 上本地运行，无需 Lusor 账号 | 本仓库中的 `npx lusor-ai` 与 Lusor Local | [在你自己的手机上快速开始](#quickstart-on-your-own-phone-no-signup) |
-| 使用确定性 `page.*` 代码和 Pi Agent 回退机制运行可复用任务 | Lusor Kits 与 `@lusor/sdk` 2.1.0 | [Lusor Kits 与 App Skills](#lusor-kits-and-app-skills) |
+| 使用确定性 `phone.*` 代码和 Pi Agent 回退机制运行可复用任务 | Lusor Kits 与 `@lusor/sdk` 2.1.0 | [Lusor Kits 与 App Skills](#lusor-kits-and-app-skills) |
 | 将任务交给运行在自有 iPhone 上的 Agent | TestFlight 上的 Lusor iPhone 应用（iOS 17+，iOS 27 无需电脑，iOS 17 至 26 通过 Lusor for Mac） | [加入 TestFlight 测试](https://testflight.apple.com/join/uk1zgamU) · [安装 iPhone 应用](https://docs.lusor.ai/help/install-the-iphone-app) · [连接你的 iPhone](https://docs.lusor.ai/help/connect-your-iphone) |
 | 将任务交给运行在自有 Android 手机上的 Agent | 手机端 Lusor Launcher | [连接你的 Android 手机](https://docs.lusor.ai/help/connect-your-android) |
 | 开通带 Vault、SMS/Mail 和 Lusor Internet 的托管云手机 | [app.lusor.ai](https://app.lusor.ai) 上的 Lusor Cloud | [Lusor Cloud 能力](#lusor-cloud-capabilities) |

@@ -24,7 +24,7 @@
 [Русский](https://zdoc.app/ru/lusor-ai/lusor) | 
 [中文](https://zdoc.app/zh/lusor-ai/lusor)
 
-**Claude、ChatGPT、Cursor、Codex、Grok、Hermes、Pi から、または `@lusor/sdk` と `npx lusor-ai` を使ったコードから、実機の iPhone および Android アプリを操作できます。** シミュレーターは自分で開発するアプリをテストするためのものです。Lusor は人々が日常的に使っている実在のアプリを動かします。iOS シミュレーターは App Store からのインストールやログイン済みの一般ユーザー状態なしに自前ビルドのアプリしか実行できませんが、Lusor は手元のスマートフォンやクラウド上の Lusor Phone 上で実際の iOS・Android アプリをスクレイピング、クロール、操作できます。手順が定まっている場合は決定論的な Playwright 風の `page.*` スクリプトを実行し、画面が変化した場合は AI エージェントへフォールバックできます。また、Playwright 自体を CDP 経由で Android 上の Chrome に接続することも可能です。
+**Claude、ChatGPT、Cursor、Codex、Grok、Hermes、Pi から、または `@lusor/sdk` と `npx lusor-ai` を使ったコードから、実機の iPhone および Android アプリを操作できます。** シミュレーターは自分で開発するアプリをテストするためのものです。Lusor は人々が日常的に使っている実在のアプリを動かします。iOS シミュレーターは App Store からのインストールやログイン済みの一般ユーザー状態なしに自前ビルドのアプリしか実行できませんが、Lusor は手元のスマートフォンやクラウド上の Lusor Phone 上で実際の iOS・Android アプリをスクレイピング、クロール、操作できます。手順が定まっている場合は決定論的な `phone.*` スクリプトを実行し、画面が変化した場合は AI エージェントへフォールバックできます。また、Playwright を CDP 経由で Android 上の Chrome に接続することも可能です。
 
 | ここから始める | コマンドまたは URL |
 | --- | --- |
@@ -39,7 +39,7 @@
 - **オプトインのローカル録画。** ローカル CLI 実行では `--record` を指定した場合のみ動画を録画し、`recording.mp4` と `steps.json` を自分のマシンに保存します。
 - **AndroidWorld ベンチマーク。** 2026 年 11 月 9 日の本番 Lusor ビルドは、AndroidWorld で Mobilerun の採点器において 116/116、Google のオリジナル採点器において 114/116 を記録し、タスクあたりの中央値は 48.2 秒、モデル総コストは $2.95 でした。詳細は [AndroidWorld 結果](https://lusor.ai/benchmarks/androidworld) をご覧ください。本リポジトリのオープンソース CLI およびローカルランナーはベンチマーク計測の対象外です。
 
-[Docs](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [実機スマートフォンでの Playwright](https://docs.lusor.ai/playwright) · [Lusor の比較](#how-lusor-compares)
+[Docs](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Lusor の比較](#how-lusor-compares)
 
 最新リリースを追うには、このリポジトリにスターを付けてください。
 
@@ -55,12 +55,12 @@ Set up Lusor for my iPhone or Android. Read https://lusor.ai/agent-onboarding/SK
 
 ## Pi ベースで構築
 
-Lusor は [Pi](https://pi.dev) コーディングエージェントランタイム（`@earendil-works/pi-coding-agent`）上で動作します。共通の `InteractEngine` ナローウエストが、コーディングエージェント、`@lusor/sdk`、`npx lusor-ai` を、決定論的な `page.*` スクリプト、世代管理された `{ ref, seq }` スナップショット参照、そして実際の Android・iPhone ドライバーへと接続します。アーキテクチャ解説は [lusor.ai/blog/built-on-pi](https://lusor.ai/blog/built-on-pi) をご覧ください。
+Lusor は [Pi](https://pi.dev) コーディングエージェントランタイム（`@earendil-works/pi-coding-agent`）上で動作します。共通の `InteractEngine` ナローウエストが、コーディングエージェント、`@lusor/sdk`、`npx lusor-ai` を、決定論的な `phone.*` スクリプト、世代管理された `{ ref, seq }` スナップショット参照、そして実際の Android・iPhone ドライバーへと接続します。アーキテクチャ解説は [lusor.ai/blog/built-on-pi](https://lusor.ai/blog/built-on-pi) をご覧ください。
 
 ```text
 Coding agent / @lusor/sdk / npx lusor-ai
   -> Pi agent loop + InteractEngine narrow waist
-  -> page.* code + generational { ref, seq } snapshot refs
+  -> phone.* code + generational { ref, seq } snapshot refs
   -> Android driver (Wi-Fi, USB, Emulator) | iPhone driver (tunnel WDA, USB, Simulator)
   -> Or Lusor Cloud (hosted Android/iPhone, Vault, SMS/Mail, Lusor Internet)
 ```
@@ -143,7 +143,7 @@ Lusor MCP サーバー（`https://mcp.lusor.ai/mcp`）経由でスマートフ�
 このリポジトリでは、モバイル自動化の知識を MIT ライセンスの 2 つのレイヤーに分離しています：
 
 - **App Skills（[`skills/`](skills)）。** 1 つのアプリ内でコントロールがどこにあるか、どの手順が機能するか、どんな落とし穴を避けるべきかをエージェントに教える、アプリごとのコンパクトなナビゲーションマニュアルです。
-- **Lusor Kits（[`kits/`](kits)）。** 決定論的な `page.*` スクリプト、画面が分岐した際の Pi エージェントフォールバック、宣言された機能と一時停止ゲート、JSON Schema（`output.schema.json`）、実機で検証済みの出力（`sample-output.json`）を組み合わせた、結果重視の実行可能ジョブです。
+- **Lusor Kits（[`kits/`](kits)）。** 決定論的な `phone.*` スクリプト、画面が分岐した際の Pi エージェントフォールバック、宣言された機能と一時停止ゲート、JSON Schema（`output.schema.json`）、実機で検証済みの出力（`sample-output.json`）を組み合わせた、結果重視の実行可能ジョブです。
 
 ### 利用可能な Kits
 
@@ -158,7 +158,7 @@ Lusor MCP サーバー（`https://mcp.lusor.ai/mcp`）経由でスマートフ�
 
 ### `@lusor/sdk` 2.1.0 による段階的実行
 
-まずは決定論的な `page.*` コードと世代管理された `{ ref, seq }` スナップショット参照で高速に開始します。ステップ途中で画面が変わると `StaleRefError` が古いタップを停止し、スクリプトが `page.snapshot()` を再取得できるようにします。スクリプトで処理できる範囲を超えてレイアウトが変化した場合は、同じタスク ID のままライブセッションを Pi エージェントへ直接引き継げます。
+まずは決定論的な `phone.*` コードと世代管理された `{ ref, seq }` スナップショット参照で高速に開始します。ステップ途中で画面が変わると `StaleRefError` が古いタップを停止し、スクリプトが `phone.snapshot()` を再取得できるようにします。スクリプトで処理できる範囲を超えてレイアウトが変化した場合は、同じタスク ID のままライブセッションを Pi エージェントへ直接引き継げます。
 
 ```ts
 import Lusor from "@lusor/sdk";
@@ -181,23 +181,23 @@ const checkoutSchema = {
 const code = `
   const labelOf = (el) => String(el.text || el.desc || "");
   async function tapRef(pattern) {
-    const snap = await page.snapshot();
+    const snap = await phone.snapshot();
     const target = snap.elements.find((el) => pattern.test(labelOf(el)));
     if (!target?.ref) throw new Error("Missing element: " + pattern);
     try {
-      await page.tap({ ref: target.ref, seq: snap.seq });
+      await phone.tap({ ref: target.ref, seq: snap.seq });
     } catch (err) {
       if (!String(err?.message ?? "").startsWith("StaleRefError:")) throw err;
-      const fresh = await page.snapshot();
+      const fresh = await phone.snapshot();
       const updated = fresh.elements.find((el) => pattern.test(labelOf(el)));
       if (!updated?.ref) throw err;
-      await page.tap({ ref: updated.ref, seq: fresh.seq });
+      await phone.tap({ ref: updated.ref, seq: fresh.seq });
     }
   }
   await tapRef(/add to cart/i);
   await tapRef(/cart/i);
   await tapRef(/checkout/i);
-  const overview = await page.snapshot();
+  const overview = await phone.snapshot();
   const finishVisible = overview.elements.some((el) => /finish/i.test(labelOf(el)));
   return JSON.stringify({ status: finishVisible ? "passed_to_overview" : "failed", finishVisible, finishTapped: false });
 `;
@@ -288,23 +288,23 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 - **AndroidWorld で 116/116。** 20 個の Android アプリにわたる 116 タスクからなる Google Research のベンチマークで、Mobilerun の採点器フォークにより採点されました。この結果は 2026 年 11 月 9 日の本番 Lusor ビルドで計測されたもので、本リポジトリのオープンソース CLI およびローカルランナーは未計測です。[結果](https://lusor.ai/benchmarks/androidworld)
 - **タスクあたり中央値 48.2 秒、全 116 タスクのモデル総コスト $2.95。** 2026 年 11 月 9 日の本番フル実行における実測モデルコスト（補助チェックを含む）。
 - **手元の端末でもクラウド端末でも。** 自分の Android や iPhone で実行することも、クラウド上のホスト型 Lusor Phones をプロビジョニングすることもできます。
-- **決定論的スクリプトとエージェントフォールバックの併用。** 画面が予測可能なときは世代管理 `{ ref, seq }` 参照を用いた `page.*` コードターンを使い、アプリが想定外に変化したときは Pi エージェントターンへ昇格できます。
+- **決定論的スクリプトとエージェントフォールバックの併用。** 画面が予測可能なときは世代管理 `{ ref, seq }` 参照を用いた `phone.*` コードターンを使い、アプリが想定外に変化したときは Pi エージェントターンへ昇格できます。
 - **7 つの AI アプリを 1 回のセットアップで。** MCP 経由で Claude、ChatGPT、Cursor、Codex、Grok、Hermes、Pi に接続でき、`npx skills add lusor-ai/lusor` で Kits と App Skills を導入できます。
 
 ---
 
 ## Lusor の比較
 
-| フレームワーク | エージェントハーネス＆決定論的 SDK | Playwright 風 `page.*` と参照（Android + iOS） | アプリデータ＆動画取得 | 主な用途 |
+| フレームワーク | エージェントハーネス＆決定論的 SDK | フラットな `phone.*` スクリプトと参照（Android + iOS） | アプリデータ＆動画取得 | 主な用途 |
 | --- | --- | --- | --- | --- |
-| **Lusor** | あり。Pi ランタイム（`ExtensionFactory` + `codemode` ツール）と `@lusor/pi-phone-use`、同一 `InteractEngine` 上の決定論的 `--code` / `--direct` および `@lusor/sdk`。 | あり。Android・iOS 双方で `page.getByText`、`page.getByLabel`、`page.getByTestId`、`page.snapshot()`、`StaleRefError` 付き世代管理 `{ ref, seq }` に対応。 | あり。ローカルの `scrape`、`crawl`、`--formats video`（iPhone ReplayKit H.264＋アプリ音声、Android 動画クリップ）。`--cloud`（Lusor Cloud）は有効化済みワークスペース向けに `map` とホスト型動画アプリ `search()` を追加。 | モバイルアプリデータ取得とクローズドループのエージェント自動化 |
-| **Callstack `agent-device`** | なし。エージェントランタイムや codemode を持たないデバイスドライバー CLI・MCP サーバー・Node クライアント。`.ad` および Maestro YAML リプレイを出力。 | 一部対応。`@e2` アクセシビリティ参照と `--settle` 差分を提供。Playwright `page.*` ではなく独自 Node API（`client.apps.open`、`interactions.press`）を採用。 | なし。`scrape`、`crawl`、`map` や動画・音声取得は非対応。 | コーディングエージェント QA、React Native デバッグ、CI 検証 |
+| **Lusor** | あり。Pi ランタイム（`ExtensionFactory` + `codemode` ツール）と `@lusor/pi-phone-use`、同一 `InteractEngine` 上の決定論的 `--code` / `--direct` および `@lusor/sdk`。 | あり。Android・iOS 双方で、`{ text | desc | id }` セレクターと世代管理 `{ ref, seq }` 参照（`StaleRefError`）を備えたフラットな `phone.snapshot()`、`phone.tap()`、`phone.type()`、`phone.press()`、`phone.back()`、`phone.open()` に対応。 | あり。ローカルの `scrape`、`crawl`、`--formats video`（iPhone ReplayKit H.264＋アプリ音声、Android 動画クリップ）。`--cloud`（Lusor Cloud）は有効化済みワークスペース向けに `map` とホスト型動画アプリ `search()` を追加。 | モバイルアプリデータ取得とクローズドループのエージェント自動化 |
+| **Callstack `agent-device`** | なし。エージェントランタイムや codemode を持たないデバイスドライバー CLI・MCP サーバー・Node クライアント。`.ad` および Maestro YAML リプレイを出力。 | 一部対応。`@e2` アクセシビリティ参照と `--settle` 差分を提供。世代管理された `seq` チェックを持たない独自 Node API（`client.apps.open`、`interactions.press`）を採用。 | なし。`scrape`、`crawl`、`map` や動画・音声取得は非対応。 | コーディングエージェント QA、React Native デバッグ、CI 検証 |
 | **Mobilerun（`droidrun/mobilerun`）** | 一部対応。カスタム Python エージェント拡張（`@function` ツール、`mobilerun-agents`）と生座標 JSONL マクロ再生。コーディングエージェントランタイムやライブ codemode REPL なし。 | なし。独自 Python 呼び出し（`phone.tap_text()`、`agent.do()`、`agent.expect()`）。マクロは生座標を再生。 | 一部対応。プロンプトベースの Pydantic `output=` 抽出に対応。`scrape`、`crawl`、`map` や動画取得は非対応。 | 汎用モバイルエージェントとクラウド端末フリート |
-| **Mobile Next `mobile-mcp`** | なし。`/mobile-mirror` ターミナルペインを備えた専用 MCP サーバー。エージェントランタイムや決定論的 SDK なし。 | なし。Playwright `page.*` API のない座標クリック（`mobile_click_on_screen_at_coordinates`）と要素参照。 | 一部対応。保存済み画面録画（`mobile_start_screen_recording` / `mobile_stop_screen_recording`）、端末制御、ログ、クラッシュレポートに対応。`scrape`、`crawl`、`map` や構造化アプリデータ抽出は非対応。 | 実機・シミュレーター向けの最小構成 MCP ブリッジ |
-| **Midscene.js** | なし。YAML と JavaScript によるビジョン駆動の E2E テストランナー。設計上アクセシビリティツリーとセレクターを省略。 | モバイルは非対応。Web では Playwright をラップし、Android・iOS ではスクリーンショットベースの `act`、`tap`、`query` を使用。 | 一部対応。`query()` は表示中の 1 画面を読み取り。`scrape`、`crawl`、`map` や動画取得は非対応。 | ビジョン駆動の E2E UI テスト |
+| **Mobile Next `mobile-mcp`** | なし。`/mobile-mirror` ターミナルペインを備えた専用 MCP サーバー。エージェントランタイムや決定論的 SDK なし。 | なし。決定論的スクリプト API や世代管理された `seq` チェックを持たない、座標クリック（`mobile_click_on_screen_at_coordinates`）と要素参照。 | 一部対応。保存済み画面録画（`mobile_start_screen_recording` / `mobile_stop_screen_recording`）、端末制御、ログ、クラッシュレポートに対応。`scrape`、`crawl`、`map` や構造化アプリデータ抽出は非対応。 | 実機・シミュレーター向けの最小構成 MCP ブリッジ |
+| **Midscene.js** | なし。YAML と JavaScript によるビジョン駆動の E2E テストランナー。設計上アクセシビリティツリーとセレクターを省略。 | モバイルは非対応。アクセシビリティツリーや世代管理参照を使わず、Android・iOS ではスクリーンショットベースの `act`、`tap`、`query` を使用。 | 一部対応。`query()` は表示中の 1 画面を読み取り。`scrape`、`crawl`、`map` や動画取得は非対応。 | ビジョン駆動の E2E UI テスト |
 | **Minitap `mobile-use`** | なし。Docker ベースのローカル構成による Python LangGraph エージェントループ。決定論的 SDK なし。 | なし。自然言語 CLI プロンプトインターフェース。 | 一部対応。プロンプトベースの `--output-description` JSON 出力。`scrape`、`crawl`、`map` や動画取得は非対応。 | 自然言語モバイルタスクエージェント |
 
-自社アプリの QA や E2E テストが主目的なら `agent-device` や Midscene.js、最小限の MCP デバイスブリッジが必要なら `mobile-mcp` が適しています。クローズドループの Pi エージェント、世代管理参照を備えた決定論的 `page.*` スクリプト、アプリデータ取得を 1 つのスタックで求めるなら Lusor を使ってください。
+自社アプリの QA や E2E テストが主目的なら `agent-device` や Midscene.js、最小限の MCP デバイスブリッジが必要なら `mobile-mcp` が適しています。クローズドループの Pi エージェント、世代管理参照を備えた決定論的 `phone.*` スクリプト、アプリデータ取得を 1 つのスタックで求めるなら Lusor を使ってください。
 
 ---
 
@@ -381,7 +381,7 @@ curl -sS "https://api.lusor.ai/v1/agent/$TASK_ID" \
 | やりたいこと | 使うもの | ここから開始 |
 | --- | --- | --- |
 | 自分のモデルキーを使い、Lusor アカウントなしで手元の Android や iPhone でローカル実行したい | 本リポジトリの `npx lusor-ai` と Lusor Local | [手元のスマートフォンでクイックスタート](#quickstart-on-your-own-phone-no-signup) |
-| 決定論的 `page.*` コードと Pi エージェントフォールバックで再現性のあるジョブを実行したい | Lusor Kits と `@lusor/sdk` 2.1.0 | [Lusor Kits と App Skills](#lusor-kits-and-app-skills) |
+| 決定論的 `phone.*` コードと Pi エージェントフォールバックで再現性のあるジョブを実行したい | Lusor Kits と `@lusor/sdk` 2.1.0 | [Lusor Kits と App Skills](#lusor-kits-and-app-skills) |
 | 自分の iPhone 上でエージェントにタスクを任せたい | TestFlight の Lusor iPhone アプリ（iOS 17+、iOS 27 は PC 不要、iOS 17〜26 は Lusor for Mac） | [TestFlight ベータに参加](https://testflight.apple.com/join/uk1zgamU) · [iPhone アプリをインストール](https://docs.lusor.ai/help/install-the-iphone-app) · [iPhone を接続](https://docs.lusor.ai/help/connect-your-iphone) |
 | 自分の Android 端末上でエージェントにタスクを任せたい | 端末上の Lusor Launcher | [Android 端末を接続](https://docs.lusor.ai/help/connect-your-android) |
 | Vault、SMS／メール、Lusor Internet 付きのホスト型クラウド端末をプロビジョニングしたい | [app.lusor.ai](https://app.lusor.ai) の Lusor Cloud | [Lusor Cloud の機能](#lusor-cloud-capabilities) |

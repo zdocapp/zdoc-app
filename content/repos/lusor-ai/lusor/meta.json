@@ -3,7 +3,7 @@
   "owner": "lusor-ai",
   "repo": "lusor",
   "default_branch": "main",
-  "stargazers_count": 908,
+  "stargazers_count": 1232,
   "topics": [
     "android",
     "android-automation",
@@ -21,48 +21,48 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-    "committed_at": "2026-12-25T07:59:12Z"
+    "sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+    "committed_at": "2026-12-26T15:35:24Z"
   },
   "descriptions": {
-    "de": "Bringt KI-Agenten auf Smartphones. Scrapt, crawlt, kartiert und interagiert mit jedem Bildschirm – auf dem eigenen Handy oder auf echten iPhones und Androids in der Cloud.",
-    "en": "Bring agents to mobile. Scrape, crawl, map and interact with every screen. Use with your phone or get a real iPhones and Androids in the cloud.",
-    "es": "Lleva agentes al móvil. Extrae, rastrea, mapea e interactúa con cada pantalla. Úsalo con tu teléfono o con iPhones y Androids reales en la nube.",
-    "fr": "Apportez les agents sur mobile. Extrayez, explorez, cartographiez et interagissez avec chaque écran, sur votre téléphone ou sur de vrais iPhone et Android dans le cloud.",
-    "ja": "エージェントをモバイルへ。あらゆる画面をスクレイプ・クロール・マップ・操作。自分のスマホでもクラウド上の実機 iPhone・Android でも利用可能。",
-    "ko": "에이전트를 모바일로 확장합니다. 모든 화면을 스크랩·크롤·맵·상호작용하며, 본인 휴대폰이나 클라우드의 실제 iPhone·Android에서 사용할 수 있습니다.",
-    "pt": "Leve agentes para o celular. Faça scraping, crawling, mapeamento e interaja com cada tela no seu aparelho ou em iPhones e Androids reais na nuvem.",
-    "ru": "Приведите агентов на мобильные устройства. Собирайте данные, обходите, картируйте и взаимодействуйте с любым экраном на своём телефоне или на реальных iPhone и Android в облаке.",
-    "zh": "将 AI Agent 引入移动端，对任意应用屏幕进行抓取、爬取、测绘与交互；支持自有手机或云端真实 iPhone 与 Android 设备。"
+    "de": "Agents aufs Smartphone bringen. Echte iPhones und Android-Geräte in der Cloud im großen Maßstab bereitstellen.",
+    "en": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+    "es": "Lleva los agentes al móvil. Despliega iPhones y dispositivos Android reales en la nube a escala.",
+    "fr": "Amenez les agents sur mobile. Déployez de vrais iPhones et appareils Android dans le cloud à grande échelle.",
+    "ja": "エージェントをモバイルへ。実機のiPhoneとAndroidデバイスをクラウド上で大規模に展開。",
+    "ko": "에이전트를 모바일로. 실제 iPhone과 Android 기기를 클라우드에서 대규모로 배포하세요.",
+    "pt": "Leve os agentes para o mobile. Implante iPhones e dispositivos Android reais na nuvem em escala.",
+    "ru": "Выведите агентов на мобильные устройства. Развёртывайте реальные iPhone и Android-устройства в облаке в масштабе.",
+    "zh": "将智能体带到移动端。在云端大规模部署真实的 iPhone 和 Android 设备。"
   },
   "translations": {
     "de": {
-      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-      "translated_at": "2026-12-25T08:42:47Z"
+      "source_sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+      "translated_at": "2026-12-27T00:03:27Z"
     },
     "es": {
-      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-      "translated_at": "2026-12-25T08:42:47Z"
+      "source_sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+      "translated_at": "2026-12-27T00:03:27Z"
     },
     "fr": {
-      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-      "translated_at": "2026-12-25T08:42:47Z"
+      "source_sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+      "translated_at": "2026-12-27T00:03:27Z"
     },
     "ja": {
-      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-      "translated_at": "2026-12-25T08:42:47Z"
+      "source_sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+      "translated_at": "2026-12-27T00:03:27Z"
     },
     "pt": {
-      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-      "translated_at": "2026-12-25T08:42:47Z"
+      "source_sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+      "translated_at": "2026-12-27T00:03:27Z"
     },
     "ru": {
-      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-      "translated_at": "2026-12-25T08:42:47Z"
+      "source_sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+      "translated_at": "2026-12-27T00:03:27Z"
     },
     "zh": {
-      "source_sha": "eb4bc1102dce98075ac3babdbfe5ef17bc22ca63",
-      "translated_at": "2026-12-25T08:42:47Z"
+      "source_sha": "5c0899c9acf138028c15f6f0cfd7db602dc53acd",
+      "translated_at": "2026-12-27T00:03:27Z"
     }
   }
 }

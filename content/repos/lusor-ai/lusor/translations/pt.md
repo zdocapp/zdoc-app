@@ -24,7 +24,7 @@
 [Русский](https://zdoc.app/ru/lusor-ai/lusor) | 
 [中文](https://zdoc.app/zh/lusor-ai/lusor)
 
-**Controle aplicativos reais de iPhone e Android pelo Claude, ChatGPT, Cursor, Codex, Grok, Hermes ou Pi, ou via código com `@lusor/sdk` e `npx lusor-ai`.** Simuladores testam os aplicativos que você constrói. O Lusor executa os aplicativos reais que as pessoas usam no dia a dia. Simuladores de iOS executam aplicativos compilados por você, sem instalações da App Store nem sessões autenticadas de consumidores; o Lusor faz scraping, crawling e interage com aplicativos reais de iOS e Android no seu próprio celular ou em um Lusor Phone na nuvem. Execute scripts determinísticos no estilo Playwright (`page.*`) quando o fluxo for conhecido, recorra a um agente de IA quando as telas mudarem ou conecte o próprio Playwright ao Chrome no Android via CDP.
+**Controle aplicativos reais de iPhone e Android pelo Claude, ChatGPT, Cursor, Codex, Grok, Hermes ou Pi, ou via código com `@lusor/sdk` e `npx lusor-ai`.** Simuladores testam os aplicativos que você constrói. O Lusor executa os aplicativos reais que as pessoas usam no dia a dia. Simuladores de iOS executam aplicativos compilados por você, sem instalações da App Store nem sessões autenticadas de consumidores; o Lusor faz scraping, crawling e interage com aplicativos reais de iOS e Android no seu próprio celular ou em um Lusor Phone na nuvem. Execute scripts determinísticos `phone.*` quando o fluxo for conhecido, recorra a um agente de IA quando as telas mudarem ou conecte o Playwright ao Chrome no Android via CDP.
 
 | Comece com | Comando ou URL |
 | --- | --- |
@@ -39,7 +39,7 @@
 - **Gravações locais opcionais.** Execuções da CLI local só gravam vídeo quando você passa `--record`, salvando `recording.mp4` e `steps.json` na sua máquina.
 - **Benchmark AndroidWorld.** A build de produção do Lusor de 9 de novembro de 2026 atingiu 116/116 no AndroidWorld no avaliador da Mobilerun e 114/116 no avaliador original do Google, com mediana de 48,2 s por tarefa e custo total de modelo de $2,95. Veja os [resultados do AndroidWorld](https://lusor.ai/benchmarks/androidworld). A CLI open-source e o runner local deste repositório não passaram por benchmark.
 
-[Documentação](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Playwright em celulares reais](https://docs.lusor.ai/playwright) · [Como o Lusor se compara](#how-lusor-compares)
+[Documentação](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Como o Lusor se compara](#how-lusor-compares)
 
 Dê uma estrela neste repositório para acompanhar os novos lançamentos.
 
@@ -55,12 +55,12 @@ Guia completo: [onboarding.md](onboarding.md) · [lusor.ai/agent-onboarding/SKIL
 
 ## Construído sobre o Pi
 
-O Lusor roda sobre o runtime de agente de código [Pi](https://pi.dev) (`@earendil-works/pi-coding-agent`). Uma única camada estreita compartilhada (`InteractEngine`) conecta agentes de código, `@lusor/sdk` e `npx lusor-ai` a scripts determinísticos `page.*`, referências geracionais de snapshot `{ ref, seq }` e drivers reais para Android e iPhone. Leia o artigo de arquitetura em [lusor.ai/blog/built-on-pi](https://lusor.ai/blog/built-on-pi).
+O Lusor roda sobre o runtime de agente de código [Pi](https://pi.dev) (`@earendil-works/pi-coding-agent`). Uma única camada estreita compartilhada (`InteractEngine`) conecta agentes de código, `@lusor/sdk` e `npx lusor-ai` a scripts determinísticos `phone.*`, referências geracionais de snapshot `{ ref, seq }` e drivers reais para Android e iPhone. Leia o artigo de arquitetura em [lusor.ai/blog/built-on-pi](https://lusor.ai/blog/built-on-pi).
 
 ```text
 Coding agent / @lusor/sdk / npx lusor-ai
   -> Pi agent loop + InteractEngine narrow waist
-  -> page.* code + generational { ref, seq } snapshot refs
+  -> phone.* code + generational { ref, seq } snapshot refs
   -> Android driver (Wi-Fi, USB, Emulator) | iPhone driver (tunnel WDA, USB, Simulator)
   -> Or Lusor Cloud (hosted Android/iPhone, Vault, SMS/Mail, Lusor Internet)
 ```
@@ -143,7 +143,7 @@ Para agentes de código que leem a documentação diretamente, aponte-os para [d
 Este repositório separa o conhecimento de automação móvel em duas camadas sob licença MIT:
 
 - **App Skills ([`skills/`](skills)).** Manuais compactos de navegação por aplicativo que ensinam a um agente onde ficam os controles, quais etapas funcionam e quais armadilhas evitar em um determinado app.
-- **Lusor Kits ([`kits/`](kits)).** Tarefas executáveis orientadas a resultado que combinam scripts determinísticos `page.*`, fallback para o agente Pi quando as telas divergem, capacidades e pontos de pausa declarados, um JSON Schema (`output.schema.json`) e saída verificada em celular real (`sample-output.json`).
+- **Lusor Kits ([`kits/`](kits)).** Tarefas executáveis orientadas a resultado que combinam scripts determinísticos `phone.*`, fallback para o agente Pi quando as telas divergem, capacidades e pontos de pausa declarados, um JSON Schema (`output.schema.json`) e saída verificada em celular real (`sample-output.json`).
 
 ### Kits disponíveis
 
@@ -158,7 +158,7 @@ Este repositório separa o conhecimento de automação móvel em duas camadas so
 
 ### Execução graduada com `@lusor/sdk` 2.1.0
 
-Comece rápido com código determinístico `page.*` e referências geracionais de snapshot `{ ref, seq }`. Quando uma tela muda no meio de uma etapa, `StaleRefError` interrompe o toque obsoleto para que seu script releia `page.snapshot()`. Se o layout mudar além do que o script trata, transfira a sessão ativa diretamente para o agente Pi no mesmo ID de tarefa.
+Comece rápido com código determinístico `phone.*` e referências geracionais de snapshot `{ ref, seq }`. Quando uma tela muda no meio de uma etapa, `StaleRefError` interrompe o toque obsoleto para que seu script releia `phone.snapshot()`. Se o layout mudar além do que o script trata, transfira a sessão ativa diretamente para o agente Pi no mesmo ID de tarefa.
 
 ```ts
 import Lusor from "@lusor/sdk";
@@ -181,23 +181,23 @@ const checkoutSchema = {
 const code = `
   const labelOf = (el) => String(el.text || el.desc || "");
   async function tapRef(pattern) {
-    const snap = await page.snapshot();
+    const snap = await phone.snapshot();
     const target = snap.elements.find((el) => pattern.test(labelOf(el)));
     if (!target?.ref) throw new Error("Missing element: " + pattern);
     try {
-      await page.tap({ ref: target.ref, seq: snap.seq });
+      await phone.tap({ ref: target.ref, seq: snap.seq });
     } catch (err) {
       if (!String(err?.message ?? "").startsWith("StaleRefError:")) throw err;
-      const fresh = await page.snapshot();
+      const fresh = await phone.snapshot();
       const updated = fresh.elements.find((el) => pattern.test(labelOf(el)));
       if (!updated?.ref) throw err;
-      await page.tap({ ref: updated.ref, seq: fresh.seq });
+      await phone.tap({ ref: updated.ref, seq: fresh.seq });
     }
   }
   await tapRef(/add to cart/i);
   await tapRef(/cart/i);
   await tapRef(/checkout/i);
-  const overview = await page.snapshot();
+  const overview = await phone.snapshot();
   const finishVisible = overview.elements.some((el) => /finish/i.test(labelOf(el)));
   return JSON.stringify({ status: finishVisible ? "passed_to_overview" : "failed", finishVisible, finishTapped: false });
 `;
@@ -288,23 +288,23 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 - **116/116 no AndroidWorld.** Benchmark do Google Research com 116 tarefas em 20 aplicativos Android, avaliado no fork da Mobilerun do avaliador oficial. Esse resultado foi medido na build de produção do Lusor em 9 de novembro de 2026; a CLI open-source e o runner local deste repositório não passaram por benchmark. [Resultados](https://lusor.ai/benchmarks/androidworld)
 - **Mediana de 48,2 s por tarefa e custo total de modelo de $2,95 para todas as 116 tarefas.** Custo de modelo medido em toda a execução de produção de 9 de novembro de 2026, incluindo verificações auxiliares.
 - **Seu celular ou um celular na nuvem.** Execute no seu próprio Android ou iPhone, ou provisione Lusor Phones hospedados na nuvem.
-- **Scripts determinísticos com fallback de agente.** Use turnos de código `page.*` com referências geracionais `{ ref, seq }` quando as telas forem previsíveis e escale para um turno do agente Pi quando o aplicativo divergir.
+- **Scripts determinísticos com fallback de agente.** Use turnos de código `phone.*` com referências geracionais `{ ref, seq }` quando as telas forem previsíveis e escale para um turno do agente Pi quando o aplicativo divergir.
 - **Sete aplicativos de IA, uma única configuração.** Conecte Claude, ChatGPT, Cursor, Codex, Grok, Hermes ou Pi via MCP, ou instale Kits e App Skills com `npx skills add lusor-ai/lusor`.
 
 ---
 
 ## Como o Lusor se compara
 
-| Framework | Harness de agente e SDK determinístico | `page.*` estilo Playwright e refs (Android + iOS) | Extração de dados de apps e vídeo | Foco principal |
+| Framework | Harness de agente e SDK determinístico | Scripts `phone.*` planos e refs (Android + iOS) | Extração de dados de apps e vídeo | Foco principal |
 | --- | --- | --- | --- | --- |
-| **Lusor** | Sim. Runtime Pi (`ExtensionFactory` + ferramenta `codemode`) e `@lusor/pi-phone-use`; `--code` / `--direct` determinísticos e `@lusor/sdk` sobre o mesmo `InteractEngine`. | Sim. `page.getByText`, `page.getByLabel`, `page.getByTestId`, `page.snapshot()` e `{ ref, seq }` geracional com `StaleRefError` em Android e iOS. | Sim. `scrape`, `crawl` e `--formats video` locais (ReplayKit H.264 no iPhone com áudio do app; clipes de vídeo no Android). `--cloud` (Lusor Cloud) adiciona `map` e `search()` hospedado em apps de vídeo nos workspaces habilitados. | Dados de aplicativos móveis e automação de agentes em ciclo fechado |
-| **Callstack `agent-device`** | Não. CLI de driver de dispositivo, servidor MCP e cliente Node sem runtime de agente ou codemode; exporta replays `.ad` e Maestro YAML. | Parcial. Traz refs de acessibilidade `@e2` e diffs `--settle`; usa uma API Node própria (`client.apps.open`, `interactions.press`) em vez de `page.*` do Playwright. | Não. Sem `scrape`, `crawl`, `map` ou captura de vídeo/áudio. | QA com agentes de código, depuração React Native e verificação em CI |
+| **Lusor** | Sim. Runtime Pi (`ExtensionFactory` + ferramenta `codemode`) e `@lusor/pi-phone-use`; `--code` / `--direct` determinísticos e `@lusor/sdk` sobre o mesmo `InteractEngine`. | Sim. `phone.snapshot()`, `phone.tap()`, `phone.type()`, `phone.press()`, `phone.back()` e `phone.open()` planos, com seletores `{ text | desc | id }` e refs geracionais `{ ref, seq }` (`StaleRefError`) em Android e iOS. | Sim. `scrape`, `crawl` e `--formats video` locais (ReplayKit H.264 no iPhone com áudio do app; clipes de vídeo no Android). `--cloud` (Lusor Cloud) adiciona `map` e `search()` hospedado em apps de vídeo nos workspaces habilitados. | Dados de aplicativos móveis e automação de agentes em ciclo fechado |
+| **Callstack `agent-device`** | Não. CLI de driver de dispositivo, servidor MCP e cliente Node sem runtime de agente ou codemode; exporta replays `.ad` e Maestro YAML. | Parcial. Traz refs de acessibilidade `@e2` e diffs `--settle`; usa uma API Node própria (`client.apps.open`, `interactions.press`) sem verificações geracionais de `seq`. | Não. Sem `scrape`, `crawl`, `map` ou captura de vídeo/áudio. | QA com agentes de código, depuração React Native e verificação em CI |
 | **Mobilerun (`droidrun/mobilerun`)** | Parcial. Extensões personalizadas de agente em Python (ferramentas `@function` e `mobilerun-agents`), com replay de macros JSONL por coordenadas brutas; sem runtime de agente de código ou REPL codemode ao vivo. | Não. Chamadas Python próprias (`phone.tap_text()`, `agent.do()`, `agent.expect()`); macros reproduzem coordenadas brutas. | Parcial. Suporta extração Pydantic `output=` baseada em prompt; sem `scrape`, `crawl`, `map` ou captura de vídeo. | Agente móvel genérico e frota de celulares na nuvem |
-| **Mobile Next `mobile-mcp`** | Não. Servidor MCP enxuto com painel de terminal `/mobile-mirror`; sem runtime de agente nem SDK determinístico. | Não. Cliques por coordenadas (`mobile_click_on_screen_at_coordinates`) e refs de elementos sem API `page.*` do Playwright. | Parcial. Suporta gravações de tela salvas (`mobile_start_screen_recording` / `mobile_stop_screen_recording`), controle de dispositivo, logs e relatórios de falha; sem `scrape`, `crawl`, `map` nem extração estruturada de dados de apps. | Ponte MCP mínima para celulares reais e simulados |
-| **Midscene.js** | Não. Runner de testes E2E orientado por visão em YAML e JavaScript; dispensa árvores de acessibilidade e seletores por design. | Não em dispositivos móveis. Encapsula o Playwright na web; usa `act`, `tap` e `query` baseados em captura de tela no Android e iOS. | Parcial. `query()` lê apenas uma tela visível; sem `scrape`, `crawl`, `map` ou captura de vídeo. | Testes E2E de interface orientados por visão |
+| **Mobile Next `mobile-mcp`** | Não. Servidor MCP enxuto com painel de terminal `/mobile-mirror`; sem runtime de agente nem SDK determinístico. | Não. Cliques por coordenadas (`mobile_click_on_screen_at_coordinates`) e refs de elementos sem API de script determinística nem verificações geracionais de `seq`. | Parcial. Suporta gravações de tela salvas (`mobile_start_screen_recording` / `mobile_stop_screen_recording`), controle de dispositivo, logs e relatórios de falha; sem `scrape`, `crawl`, `map` nem extração estruturada de dados de apps. | Ponte MCP mínima para celulares reais e simulados |
+| **Midscene.js** | Não. Runner de testes E2E orientado por visão em YAML e JavaScript; dispensa árvores de acessibilidade e seletores por design. | Não em dispositivos móveis. Usa `act`, `tap` e `query` baseados em captura de tela no Android e iOS, sem árvores de acessibilidade nem refs geracionais. | Parcial. `query()` lê apenas uma tela visível; sem `scrape`, `crawl`, `map` ou captura de vídeo. | Testes E2E de interface orientados por visão |
 | **Minitap `mobile-use`** | Não. Loop de agente em Python com LangGraph e setup local em Docker; sem SDK determinístico. | Não. Interface CLI por prompt em linguagem natural. | Parcial. Saída JSON baseada em prompt via `--output-description`; sem `scrape`, `crawl`, `map` ou captura de vídeo. | Agente de tarefas móveis em linguagem natural |
 
-Use `agent-device` ou Midscene.js quando seu foco principal for QA e testes E2E de aplicativos próprios, ou `mobile-mcp` quando precisar apenas de uma ponte MCP mínima de dispositivo; use o Lusor quando quiser um agente Pi em ciclo fechado, scripts determinísticos `page.*` com refs geracionais e extração de dados de apps na mesma stack.
+Use `agent-device` ou Midscene.js quando seu foco principal for QA e testes E2E de aplicativos próprios, ou `mobile-mcp` quando precisar apenas de uma ponte MCP mínima de dispositivo; use o Lusor quando quiser um agente Pi em ciclo fechado, scripts determinísticos `phone.*` com refs geracionais e extração de dados de apps na mesma stack.
 
 ---
 
@@ -381,7 +381,7 @@ Consulte [`packages/sdk/README.md`](packages/sdk/README.md) para `scrape()`, `ma
 | Você quer | Use | Comece aqui |
 | --- | --- | --- |
 | Rodar localmente no seu Android ou iPhone com sua própria chave de modelo e sem conta Lusor | `npx lusor-ai` e Lusor Local neste repositório | [Início rápido no seu próprio celular](#quickstart-on-your-own-phone-no-signup) |
-| Rodar tarefas repetíveis com código determinístico `page.*` e fallback para o agente Pi | Lusor Kits e `@lusor/sdk` 2.1.0 | [Lusor Kits e App Skills](#lusor-kits-and-app-skills) |
+| Rodar tarefas repetíveis com código determinístico `phone.*` e fallback para o agente Pi | Lusor Kits e `@lusor/sdk` 2.1.0 | [Lusor Kits e App Skills](#lusor-kits-and-app-skills) |
 | Delegar tarefas a um agente no seu próprio iPhone | App Lusor para iPhone no TestFlight (iOS 17+, sem computador no iOS 27, Lusor for Mac no iOS 17 a 26) | [Entrar no beta do TestFlight](https://testflight.apple.com/join/uk1zgamU) · [Instalar o app de iPhone](https://docs.lusor.ai/help/install-the-iphone-app) · [Conectar seu iPhone](https://docs.lusor.ai/help/connect-your-iphone) |
 | Delegar tarefas a um agente no seu próprio Android | Lusor Launcher no celular | [Conectar seu celular Android](https://docs.lusor.ai/help/connect-your-android) |
 | Provisionar celulares hospedados na nuvem com Vault, SMS/Mail e Lusor Internet | Lusor Cloud em [app.lusor.ai](https://app.lusor.ai) | [Recursos do Lusor Cloud](#lusor-cloud-capabilities) |
