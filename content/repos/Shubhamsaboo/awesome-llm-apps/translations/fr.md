@@ -108,7 +108,6 @@ streamlit run travel_agent.py
 *   [📊 AI Data Analysis Agent](starter_ai_agents/ai_data_analysis_agent/) - Posez des questions en langage naturel sur n'importe quel fichier CSV ou Excel
 *   [🩻 AI Medical Imaging Agent](starter_ai_agents/ai_medical_imaging_agent/) - Analyse diagnostique de radiographies et de scanners avec Gemini
 *   [😂 AI Meme Generator Agent (Browser)](starter_ai_agents/ai_meme_generator_agent_browseruse/) - Crée des mèmes en pilotant un vrai navigateur plutôt qu'une API d'images
-*   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) - Un prompt en entrée, une piste MP3 en sortie
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) - Itinéraires de voyage personnalisés jour par jour
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - Un agent doté d'un portefeuille qui paie à l'appel pour les données dont il a besoin — sans clés API
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - Plusieurs LLM répondent, un agent agrège la meilleure réponse
@@ -144,6 +143,7 @@ streamlit run travel_agent.py
 
 *Plusieurs agents qui collaborent pour accomplir des tâches complexes et interdisciplinaires.*
 
+*   [🟢 Antigravity SDK Agent Fleet](advanced_ai_agents/multi_agent_apps/agent_substrate_fleet/) - Rejouez 100 agents Gemini Helium partageant 20 workers et observez comment chaque agent conserve ses fichiers lorsqu'il change de worker
 *   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) - Analyses concurrentielles structurées à partir des sites web des concurrents
 *   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) - Concepts de jeu complets élaborés par un essaim de spécialistes du design
 *   [👨‍⚖️ AI Legal Agent Team (Cloud & Local)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) - Recherche, analyse contractuelle et stratégie par une équipe juridique complète

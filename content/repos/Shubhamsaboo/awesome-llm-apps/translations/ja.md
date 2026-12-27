@@ -108,7 +108,6 @@ streamlit run travel_agent.py
 *   [📊 AI Data Analysis Agent](starter_ai_agents/ai_data_analysis_agent/) - CSV や Excel ファイルに自然な言葉で質問可能
 *   [🩻 AI Medical Imaging Agent](starter_ai_agents/ai_medical_imaging_agent/) - Gemini による X 線やスキャン画像の診断解析
 *   [😂 AI Meme Generator Agent (Browser)](starter_ai_agents/ai_meme_generator_agent_browseruse/) - 画像 API ではなく実際のブラウザを操作してミームを生成
-*   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) - プロンプトを入力するだけで MP3 トラックを出力
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) - 日ごとのパーソナライズされた旅行プランを作成
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - ウォレットを備え、必要なデータを呼び出しごとに支払うエージェント（API キー不要）
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 複数の LLM が回答し、1 つのエージェントが最良の回答を統合
@@ -144,6 +143,7 @@ streamlit run travel_agent.py
 
 *複数のエージェントが協調し、領域横断の複雑なタスクを遂行します。*
 
+*   [🟢 Antigravity SDK Agent Fleet](advanced_ai_agents/multi_agent_apps/agent_substrate_fleet/) - 20 個のワーカーを共有する 100 個の Gemini Helium エージェントをリプレイし、各エージェントがワーカーを切り替えてもファイルを保持する仕組みを確認
 *   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) - 競合の公式サイトから構造化された競合分析を作成
 *   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) - デザイン専門エージェント群による本格的なゲーム企画
 *   [👨‍⚖️ AI Legal Agent Team (Cloud & Local)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) - 調査、契約分析、戦略立案を担う法務エージェントチーム

@@ -108,7 +108,6 @@ streamlit run travel_agent.py
 *   [📊 AI Data Analysis Agent](starter_ai_agents/ai_data_analysis_agent/) - 用自然语言向任意 CSV 或 Excel 文件提问
 *   [🩻 AI Medical Imaging Agent](starter_ai_agents/ai_medical_imaging_agent/) - 使用 Gemini 对 X 光片和扫描影像进行诊断分析
 *   [😂 AI Meme Generator Agent (Browser)](starter_ai_agents/ai_meme_generator_agent_browseruse/) - 通过操控真实浏览器而非调用生图 API 来制作表情包
-*   [🎵 AI Music Generator Agent](starter_ai_agents/ai_music_generator_agent/) - 输入提示词，直接输出 MP3 音轨
 *   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) - 个性化逐日旅行行程规划
 *   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - 自带钱包、按次付费获取所需数据的 Agent — 无需 API Key
 *   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 多个 LLM 分别作答，由一个 Agent 聚合出最佳回答
@@ -144,6 +143,7 @@ streamlit run travel_agent.py
 
 *多个 Agent 协同合作，完成复杂的跨领域任务。*
 
+*   [🟢 Antigravity SDK Agent Fleet](advanced_ai_agents/multi_agent_apps/agent_substrate_fleet/) - 回放共享 20 个工作节点的 100 个 Gemini Helium Agent，观察每个 Agent 在切换工作节点时如何保留各自文件
 *   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) - 基于竞品官网构建结构化竞品拆解报告
 *   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) - 由设计专家 Agent 集群产出完整游戏概念
 *   [👨‍⚖️ AI Legal Agent Team (Cloud & Local)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) - 覆盖法律研究、合同审查与策略制定的完整法务团队
