@@ -72,6 +72,7 @@
 - [Academic Paper Search](https://github.com/wp-a/nature-academic-search) - 面向 Codex、Claude Code 与 DeepSeek 智能体的多源文献检索技能与 MCP 服务器，查询 CrossRef、PubMed、arXiv、OpenAlex 与 Europe PMC，支持去重、MeSH 支持、引文核验以及可审计的文献导出（371+ stars，MIT License，2026）
 - [SixSentences](https://github.com/SixSentences/sixsentences) - 可自托管的研究工作台，将文献检索、去重、筛选、数据分析与稿件撰写整合在同一项目中，并保留可追溯的来源；布尔查询会被编译为 SQL，针对本地版本化的 Parquet 语料快照离线执行，因此同一次检索总能返回同一批记录（Apache-2.0，2026）
 - [Lacuna Research MCP](https://github.com/tiptreesystems/lacuna-research-mcp) - 面向 Lacuna 的只读 MCP 服务器，Lacuna 是一个免费知识图谱，收录约 230 万篇机器学习与 AI 论文，并关联其作者、研究方向以及 25,000 余条生成的研究假设；托管端点无需账号或 API key（Tiptree Systems，MIT License，2026）
+- [Scholar Feed MCP](https://github.com/YGao2005/scholar-feed-mcp) - 用于检索 60 万+ 篇 CS/AI 论文语料的 MCP 服务器，支持双向引文图谱追踪、章节级全文阅读、语义嵌入与 BibTeX 导出；可通过 npx 本地运行，或连接提供免费匿名层级的托管端点（YGao2005，14+ stars，MIT License，2026）
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - 开源站点，可对 arXiv、bioRxiv 与 medRxiv 论文生成摘要，并提供论文问答、按领域推送的每日提醒与参考文献核查（317+ stars，MIT License，2023）
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 依据以通俗语言表述的研究兴趣，为每篇新出现的 arXiv、bioRxiv/medRxiv 与 PubMed 论文打分，并每日发布带排名的阅读清单，支持 HTML/CSV/JSON 导出与 RSS 订阅；内置 Claude 技能，以及基于 CLEF TAR 2019 中 12 篇 Cochrane 综述评测的系统综述筛选模式（47+ stars，MIT License，2026）
 - [Knovum](https://github.com/madebyzan/knovum) - 本地优先的研究工作区，将笔记、PDF 与录音集中管理，回答会精确引用页码、段落或时间戳，且在源文件被编辑后自动将对应引用标记为过期（MIT 协议，2026）
@@ -355,6 +356,7 @@
 - [LLM-Peer-Review](https://github.com/VijayGKR/LLM-Peer-Review) - 用于大模型辅助稿件评审与批注的 Web 应用
 - [manuscript-skills](https://github.com/dna-seq/manuscript-skills) - 面向 Claude Code 与 Codex 的 21 个开源技能集合，用于投稿前评审科学手稿：核查论断与数字、对照来源验证参考文献、读图、套用报告规范，以及模拟目标期刊审稿人，并配备“辩护者”针对论文逐条检验每项意见；在四篇 eLife 评审预印本上与知识截止日期后的审稿报告盲测对照（提出 74 点中的 44 点完整、16 点部分），并在四篇撤稿论文上对照撤稿通知（DNA Seq，6+ stars，MIT License，2026）
 - [PremiseCheck](https://github.com/OpenLAIR/PremiseCheck) - 面向人工与 AI 同行评审的事实核查框架及 ReviewFact 基准：由 LLM 将每条审稿意见改写为显式前提，再由小型开源权重判定模型对照论文逐项验证，在覆盖 NLP、机器学习与自然科学的 217 篇论文及 9,200+ 条专家标注审稿意见上，以约一半成本达到 GPT-5.5 级别准确率（arXiv 2610.21046，OpenLAIR，MIT，2026）
+- [Research Partner](https://github.com/mhngu23/research-partner-agent) - 自托管的 Discord/Slack 机器人（Microsoft Teams 与 CLI 正在开发中，基于 Claude Agent SDK 构建），可在聊天线程中评审研究组自己的论文草稿，为每条发现给出文件位置，对照 Crossref、DataCite、OpenAlex 与 arXiv 核验每条引用文献，并对照其先前的评审意见重新评审修订后的草稿（mhngu23，21+ stars，MIT License，2026）
 
 ### 领域专用研究智能体
 - [Aletheia](https://arxiv.org/abs/2602.10177) - Google DeepMind 由 Gemini Deep Think 驱动的自主数学研究智能体，在 700 条 Erdős 猜想中自主解决 4 个开放问题，并在无人工干预下生成完整研究论文（2026 年 2 月）
@@ -630,6 +632,7 @@
 - [InterPLM (Nature Methods 2025)](https://github.com/ElanaPearl/InterPLM) - 通过稀疏自编码器在蛋白语言模型中发现可解释特征，为蛋白工程与设计提供对 PLM 表示的机理理解（288+ stars，MIT License）
 - [AiCE (Cell 2025)](https://github.com/ScorpioLea/AiCE) - AI 辅助突变提名方法，把结构与进化约束整合进蛋白逆折叠模型以优化蛋白功能，兼容 ProteinMPNN、LigandMPNN、ESM-IF1 与 SaProt（中国科学院，359+ stars）
 - [EVOLVEpro](https://github.com/mat10d/EvolvePro) - 使用少样本主动学习的计算机定向进化框架，可优化蛋白活性，以最少实验数据实现快速蛋白工程（352+ stars，2023）
+- [MULTI-evolve (Arc Institute, Science 2026)](https://github.com/ArcInstitute/MULTI-evolve) - 面向复杂多突变蛋白工程的实验室在环定向进化框架：蛋白语言模型零样本集成提名单突变体，经实验测得的单/双突变体适应度训练神经网络，外推至协同的 5-7+ 突变组合，再由 MULTI-assembly 生成用于基因合成的基于缺刻的诱变寡核苷酸，将工程周期压缩至单轮、仅需约 200 次测量——已在 APEX 上验证超过 100 倍催化活性提升、dCasRx 上 10 倍提升，以及抗 CD122 抗体的多目标增益（Science，DOI 10.1126/science.aea1820，96+ stars，Apache 2.0）
 - [DPLM (ByteDance, ICML 2024 / ICLR 2025)](https://github.com/bytedance/dplm) - 扩散蛋白语言模型家族，对蛋白序列与结构展现多样化的生成与预测能力，包括多模态协同生成、条件折叠、逆折叠、基序骨架搭建与表示学习，并公开预训练权重与训练脚本（327+ stars，ICML 2024，ICLR 2025，ICML 2025 Spotlight）
 - [Foldseek](https://github.com/steineggerlab/foldseek) - 使用学习得到的 3Di 结构字母表（VQ-VAE）把三级相互作用离散为结构 token，实现快速准确的蛋白结构搜索，可在序列搜索的速度下完成蛋白宇宙规模的结构比对（比 DALI/TM-align 快 4-5 个数量级），并支撑 SaProt、ESMAtlas 搜索与 AFDB 聚类等众多 AI4S 工具（Steinegger Lab，Nature Biotechnology 2023）
 - [ImmunoStruct (Nature Machine Intelligence 2025)](https://github.com/KrishnaswamyLab/ImmunoStruct) - 多模态深度学习框架，整合肽-MHC 蛋白序列、结构与生化性质，结合癌症-野生型对比学习预测传染病表位与癌症新抗原的 I 类免疫原性，支持个性化疫苗设计（Krishnaswamy Lab，耶鲁大学）

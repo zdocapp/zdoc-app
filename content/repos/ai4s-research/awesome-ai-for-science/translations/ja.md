@@ -72,6 +72,7 @@
 - [Academic Paper Search](https://github.com/wp-a/nature-academic-search) - Codex、Claude Code、DeepSeek の各エージェント向けのマルチソース文献検索スキル兼 MCP サーバーです。CrossRef、PubMed、arXiv、OpenAlex、Europe PMC を横断して検索し、重複排除、MeSH 対応、引用検証、監査可能な参考文献のエクスポートを提供します（371+ スター、MIT License、2026）
 - [SixSentences](https://github.com/SixSentences/sixsentences) - 文献検索、重複排除、スクリーニング、データ分析、原稿執筆を 1 つのプロジェクトにまとめ、来歴を検証できるセルフホスト型の研究ワークスペースです。ブールクエリは SQL にコンパイルされ、バージョン管理されたローカルの Parquet スナップショットに対してオフラインで実行されるため、同じ検索を再実行すると常に同じレコード集合が得られます（Apache-2.0、2026）
 - [Lacuna Research MCP](https://github.com/tiptreesystems/lacuna-research-mcp) - Lacuna 向けの読み取り専用 MCP サーバーです。Lacuna は約 230 万件の ML・AI 論文を著者、研究領域、25,000 件以上の生成された研究仮説と結び付けた無料の知識グラフです。ホスト版エンドポイントはアカウントも API キーも不要です（Tiptree Systems、MIT License、2026）
+- [Scholar Feed MCP](https://github.com/YGao2005/scholar-feed-mcp) - 60 万件以上の CS/AI 論文コーパスを、双方向の引用グラフ追跡、セクション単位の全文読解、意味埋め込み、BibTeX エクスポート付きで検索できる MCP サーバーです。npx でローカル実行するか、無料の匿名枠があるホスト版エンドポイントを利用できます（YGao2005、14+ スター、MIT License、2026）
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - arXiv、bioRxiv、medRxiv の論文を要約するオープンソースサイトです。論文への Q&A、分野別の日次アラート、参考文献のチェック機能を備えています（317+ スター、MIT License、2023）
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 新着の arXiv、bioRxiv/medRxiv、PubMed 論文を、平易な言葉で書かれた研究関心に照らして採点し、毎日ランキング形式の読書リストを HTML/CSV/JSON エクスポートと RSS フィード付きで公開します。Claude スキルと、CLEF TAR 2019 の 12 件の Cochrane レビューで評価したシステマティックレビュー用スクリーニングモードも含みます（47+ スター、MIT License、2026）
 - [Knovum](https://github.com/madebyzan/knovum) - ノート、PDF、録音をまとめて管理できるローカルファーストの研究ワークスペース。回答では正確なページ・段落・タイムスタンプを引用し、ソースが編集されると引用が古い（stale）状態としてマークされます（MIT License、2026）
@@ -354,6 +355,7 @@
 - [LLM-Peer-Review](https://github.com/VijayGKR/LLM-Peer-Review) - LLM 支援による原稿査読と注釈のための Web アプリケーション
 - [manuscript-skills](https://github.com/dna-seq/manuscript-skills) - Claude Code と Codex 向けのオープンソース 21 スキル集。投稿前の科学手稿をレビューし: 主張と数値の確認、出典に対する参考文献の検証、図の読解、報告ガイドラインの適用、および目標ジャーナル査読者のシミュレーション（防御役が論文に対し各懸念を検証）。eLife 審査済みプレプリント 4 件で知識カットオフ後の査読報告と盲検ベンチマーク（74 点中 44 点を完全に、16 点を部分的に指摘）、撤稿論文 4 件で撤稿通知と対照（DNA Seq, 6+ stars, MIT License, 2026）
 - [PremiseCheck](https://github.com/OpenLAIR/PremiseCheck) - 人間および AI による査読向けのファクトチェックフレームワークと ReviewFact ベンチマーク：LLM が各査読コメントを明示的な前提へと書き換え、小規模なオープンウェイト判定モデルが論文と照合検証することで、NLP・機械学習・自然科学にわたる 217 論文・9,200 件以上の専門家ラベル付き査読コメントにおいて GPT-5.5 並みの精度を約半分のコストで達成（arXiv 2610.21046、OpenLAIR、MIT、2026年）
+- [Research Partner](https://github.com/mhngu23/research-partner-agent) - セルフホスト型の Discord/Slack ボット（Microsoft Teams と CLI は開発中、Claude Agent SDK 上に構築）で、研究グループ自身の論文ドラフトをチャットスレッド内でレビューし、各指摘にファイル位置を付与します。引用された参考文献を Crossref、DataCite、OpenAlex、arXiv と照合して検証し、改訂版ドラフトを以前のレビューと比較して再レビューします（mhngu23、21+ スター、MIT License、2026）
 
 ### 分野特化型研究エージェント
 - [Aletheia](https://arxiv.org/abs/2602.10177) - Gemini Deep Think を搭載した Google DeepMind の自律型数学研究エージェントで、700 の Erdős 予想から 4 つの未解決問題を自律的に解決し、人間の介入なしに完全な研究論文を生成します（2026 年 2 月）
@@ -629,6 +631,7 @@
 - [InterPLM (Nature Methods 2025)](https://github.com/ElanaPearl/InterPLM) - 疎オートエンコーダを通じてタンパク質言語モデルにおける解釈可能な特徴を発見し、タンパク質エンジニアリングと設計のための PLM 表現の機構的理解を可能にします（288+ stars、MIT License）
 - [AiCE (Cell 2025)](https://github.com/ScorpioLea/AiCE) - 構造的・進化的制約をタンパク質逆フォールディングモデルに統合してタンパク質機能を最適化する AI 支援の変異提名アプローチで、ProteinMPNN、LigandMPNN、ESM-IF1、SaProt と互換です（中国科学院、359+ stars）
 - [EVOLVEpro](https://github.com/mat10d/EvolvePro) - 少数ショットの能動学習を用いてタンパク質活性を最適化する in silico 定向進化フレームワークで、最小限の実験データで迅速なタンパク質エンジニアリングを可能にします（352+ stars、2023）
+- [MULTI-evolve (Arc Institute, Science 2026)](https://github.com/ArcInstitute/MULTI-evolve) - 複雑な多重変異タンパク質をエンジニアリングするためのラボ・イン・ザ・ループ型定向進化フレームワークです。タンパク質言語モデルのゼロショットアンサンブルが単一変異を提名し、実験で測定した単一/二重変異の適応度が、相乗的な 5〜7 以上の変異組み合わせへ外挿するニューラルネットワークを学習させます。さらに MULTI-assembly が遺伝子合成用のニッキングベース変異オリゴを生成し、約 200 回の測定という少ない実験でエンジニアリングキャンペーンを 1 ラウンドに圧縮します。APEX で 100 倍超、dCasRx で 10 倍の触媒活性向上、抗 CD122 抗体での多目的な改善により検証されています（Science、DOI 10.1126/science.aea1820、96+ スター、Apache 2.0）
 - [DPLM (ByteDance, ICML 2024 / ICLR 2025)](https://github.com/bytedance/dplm) - タンパク質配列と構造に対する多様な生成・予測能力を示す拡散タンパク質言語モデルのファミリーで、マルチモーダル共生成、条件付きフォールディング、逆フォールディング、モチーフスキャフォールディング、表現学習を含み、事前学習済み重みと学習スクリプトを公開しています（327+ stars、ICML 2024、ICLR 2025、ICML 2025 Spotlight）
 - [Foldseek](https://github.com/steineggerlab/foldseek) - 学習された 3Di 構造アルファベット（VQ-VAE）を用いた高速で正確なタンパク質構造検索で、三次相互作用を構造トークンに離散化し、配列検索の速度でタンパク質宇宙規模の構造アラインメントを可能にします（DALI/TM-align より 4〜5 桁高速）。SaProt、ESMAtlas 検索、AFDB クラスタリングパイプラインなど多くの AI4S ツールを支えています（Steinegger Lab、Nature Biotechnology 2023）
 - [ImmunoStruct (Nature Machine Intelligence 2025)](https://github.com/KrishnaswamyLab/ImmunoStruct) - ペプチド-MHC タンパク質の配列、構造、生化学的性質を統合し、感染症エピトープやがんネオエピトープのクラス I 免疫原性を、がん-野生型の対照学習で予測するマルチモーダル深層学習フレームワークで、個別化ワクチン設計を可能にします（Krishnaswamy Lab、イェール大学）
