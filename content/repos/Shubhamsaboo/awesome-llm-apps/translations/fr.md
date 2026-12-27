@@ -83,7 +83,6 @@ streamlit run travel_agent.py
 *   [🧾 Notary](agent_skills/notary/) - Fait montrer à votre agent un reçu vérifiable pour chaque chiffre qu'il rapporte, afin qu'aucune donnée obsolète ou inventée n'atteigne votre synthèse
 *   [📨 Shift Brief](agent_skills/shift-brief/) - Transmet une sous-tâche à un collègue de labo sous forme d'un lot que son agent peut exploiter seul, vérifié pour les fichiers manquants et les secrets divulgués avant l'envoi
 *   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - Optimise automatiquement des Agent Skills avec Gemini et ADK
-*   [🔤 Arabic Text Doctor](agent_skills/arabic-text-doctor/) - Détecte dans le texte arabe les problèmes cachés d'encodage, de ponctuation et de chiffres (formes de présentation PDF, lettres persanes similaires, tatweel, contrôles bidi) et n'applique que des corrections mécaniques sûres
 
 ### 🔌 Plugins d'agents de codage
 
