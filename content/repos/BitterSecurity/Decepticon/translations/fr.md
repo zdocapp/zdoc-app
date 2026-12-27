@@ -65,7 +65,7 @@
 
 <h1 align="center">Decepticon — Agent autonome de Red Team</h1>
 
-> **Ce que vous pouvez installer :** La [dernière version OSS finale](https://github.com/BitterSecurity/Decepticon/releases/latest) fournit la CLI terminal et sa pile Docker Compose. L'environnement d'exécution Rust est un aperçu optionnel depuis les sources. L'application de bureau n'est pas publiée, et il n'existe pas d'application mobile. Ni l'une ni l'autre ne fait partie de l'installeur OSS actuel.
+> **Ce que vous pouvez installer :** La [dernière version OSS finale](https://github.com/BitterSecurity/Decepticon/releases/latest) fournit la CLI terminal et sa pile Docker Compose. Le Compose de la version publiée `v2.2.2` utilise `decepticon-langgraph` et `langgraph dev`. Le Compose depuis les sources actuelles démarre `decepticon-quantum-agent` et exécute `decepticon-quantum-server` via `exec`. L'application de bureau n'est pas publiée, et il n'existe pas d'application mobile. Ni l'une ni l'autre ne fait partie de l'installeur OSS actuel.
 
 ## Decepticon Desktop — Accès anticipé
 
@@ -154,11 +154,11 @@ Bientôt disponible sur **macOS, Windows et Linux**. Inscrivez-vous sur la liste
 
 Priorité produit, dans l'ordre. Un élément ultérieur n'est pas livré avant un élément antérieur. Le statut correspond à l'état public des sources, et non à une date de publication.
 
-1. **Porter Decepticon vers Rust.** En cours. La version installable reste la CLI Python et la pile Compose. L'environnement d'exécution Rust est un aperçu optionnel depuis les sources.
-2. **Migrer l'environnement d'exécution des agents vers Quantum Agent.** Le même basculement que le portage Rust, et non une seconde réécriture. Suivi via le [jalon de parité v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). Le Compose par défaut utilise toujours Python LangGraph. Le [tableau de bord public](docs/v3-parity.md) reste ouvert jusqu'à ce que tous les jalons soient atteints.
+1. **Porter Decepticon vers Rust.** En cours. La version installable reste la CLI Python et la pile Compose. Le Compose depuis les sources actuelles démarre l'image Quantum.
+2. **Migrer l'environnement d'exécution des agents vers Quantum Agent.** Le même basculement que le portage Rust, et non une seconde réécriture. Suivi via le [jalon de parité v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). Le Compose depuis les sources actuelles démarre `decepticon-quantum-agent` et exécute `decepticon-quantum-server` via `exec`. La version publiée `v2.2.2` utilise toujours `decepticon-langgraph` et `langgraph dev`. Le [tableau de bord public](docs/v3-parity.md) reste ouvert jusqu'à ce que tous les jalons soient atteints.
 3. **Publier l'application de bureau.** Le shell de travail Tauri dans `clients/desktop` se connecte au `work_server` Rust. Il ne fait pas partie de l'installeur. L'environnement d'exécution OSS actuel ne répond pas encore aux tours d'accueil ni n'autorise une exécution depuis ce shell.
 4. **Publier l'application mobile.** Non commencée dans l'arborescence publique. Il n'existe ni répertoire `clients/mobile` ni dépôt mobile.
-5. **Intégrer Decepticon et AutoBot.** Un système de sécurité non humain et natif IA. Le mécanisme repose sur une interaction offensive et défensive continue, et non sur un rapport ponctuel. [AutoBot](https://github.com/BitterSecurity/AutoBot) est un projet distinct en prépublication. L'aperçu optionnel Rust Quantum n'enregistre le graphe `autobot` que lorsque `DECEPTICON_ENABLE_BLUE=1` et qu'un nom de modèle Blue est défini. Le Compose par défaut installe toujours `bs-autobot==0.1.1` sur le chemin Python. Un tour de modèle Blue mesuré reste à faire ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
+5. **Intégrer Decepticon et AutoBot.** Un système de sécurité non humain et natif IA. Le mécanisme repose sur une interaction offensive et défensive continue, et non sur un rapport ponctuel. [AutoBot](https://github.com/BitterSecurity/AutoBot) est un projet distinct en prépublication. L'image Quantum n'enregistre le graphe `autobot` que lorsque `DECEPTICON_ENABLE_BLUE=1` et qu'un nom de modèle Blue est défini. Le Compose depuis les sources actuelles démarre cette image Quantum et n'installe pas `bs-autobot`. La version publiée `v2.2.2` installe toujours `bs-autobot` côté Python lorsque Blue est activé. Un tour de modèle Blue mesuré reste à faire ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 
 L'aperçu interactif ci-dessous est un aperçu du site. Ce n'est pas l'installeur OSS, et ce n'est pas une version publiée avant l'application de bureau.
 
@@ -318,7 +318,7 @@ Chaque engagement Red démarre avec une cible et des RoE approuvées par l'opér
   <img src="assets/decepticon_infra.svg" alt="Infrastructure Decepticon" width="680">
 </div>
 
-Architecture à deux réseaux. Le plan de gestion **toujours actif** (LiteLLM, PostgreSQL, Skillogy, LangGraph) et le plan sandbox toujours actif restent actifs pendant tout l'engagement ; tout le reste est **lancé dynamiquement** — les charges de travail spécialisées (BloodHound CE, Sliver C2, REA/Ghidra, …) démarrent uniquement lorsque l'orchestrateur appelle `ops_start(...)` (voir [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Réseaux : gestion sur `decepticon-net` ; sandbox + serveur C2 + cibles sur `sandbox-net`. Neo4j dispose de deux interfaces réseau afin que l'agent (sur le plan de gestion) puisse persister les résultats écrits depuis la sandbox.
+Architecture à deux réseaux. Le plan de gestion **toujours actif** (LiteLLM, PostgreSQL, Skillogy, LangGraph) et le plan sandbox toujours actif restent actifs pendant tout l'engagement ; tout le reste est **lancé dynamiquement** — les charges de travail spécialisées (BloodHound CE, Sliver C2, REA/Ghidra, …) démarrent uniquement lorsque l'orchestrateur appelle `ops_start(...)` (voir [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Réseaux : gestion sur `decepticon-net` ; sandbox + serveur C2 + cibles sur `sandbox-net`. Neo4j dispose de deux interfaces réseau afin que l'agent (sur le plan de gestion) puisse persister les résultats écrits depuis la sandbox. Le Compose depuis les sources actuelles démarre `decepticon-quantum-agent` sur le service historique `langgraph`. La version publiée `v2.2.2` utilise toujours Python LangGraph.
 
 → **[Exploration approfondie de l'architecture](docs/architecture.md)** · **[Graphe de connaissances](docs/knowledge-graph.md)**
 

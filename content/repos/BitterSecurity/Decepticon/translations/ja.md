@@ -65,7 +65,7 @@
 
 <h1 align="center">Decepticon — 自律型レッドチームエージェント</h1>
 
-> **インストール可能な内容:** [最新の最終 OSS リリース](https://github.com/BitterSecurity/Decepticon/releases/latest)では、ターミナル CLI とその Docker Compose スタックを提供しています。Rust ランタイムはオプトインのソースプレビューです。デスクトップアプリは未リリースであり、モバイルアプリも存在しません。いずれも現在の OSS インストーラーには含まれていません。
+> **インストール可能な内容:** [最新の最終 OSS リリース](https://github.com/BitterSecurity/Decepticon/releases/latest)では、ターミナル CLI とその Docker Compose スタックを提供しています。公開済みの `v2.2.2` Compose では `decepticon-langgraph` と `langgraph dev` を使用します。最新ソースの Compose では `decepticon-quantum-agent` を起動し、`decepticon-quantum-server` を exec で実行します。デスクトップアプリは未リリースであり、モバイルアプリも存在しません。いずれも現在の OSS インストーラーには含まれていません。
 
 ## Decepticon Desktop — アーリーアクセス
 
@@ -154,11 +154,11 @@
 
 プロダクトの優先順位を順に示します。後順の項目が前順の項目より先にリリースされることはありません。ステータスは公開ソースの状態を示すものであり、リリース日ではありません。
 
-1. **Decepticon を Rust に移植する。** 進行中です。インストール可能なリリースは引き続き Python CLI と Compose スタックです。Rust ランタイムはオプトインのソースプレビューです。
-2. **エージェントランタイムを Quantum Agent に移行する。** Rust 移植と同じ切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。デフォルトの Compose は引き続き Python LangGraph を使用します。[公開スコアボード](docs/v3-parity.md)は、すべてのゲートが満たされるまで公開されたままです。
+1. **Decepticon を Rust に移植する。** 進行中です。インストール可能なリリースは引き続き Python CLI と Compose スタックです。最新ソースの Compose では Quantum イメージを起動します。
+2. **エージェントランタイムを Quantum Agent に移行する。** Rust 移植と同じ切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。最新ソースの Compose では `decepticon-quantum-agent` を起動し、`decepticon-quantum-server` を exec で実行します。公開済みの `v2.2.2` では引き続き `decepticon-langgraph` と `langgraph dev` を使用します。[公開スコアボード](docs/v3-parity.md)は、すべてのゲートが満たされるまで公開されたままです。
 3. **デスクトップアプリをリリースする。** `clients/desktop` の Tauri ワークシェルは Rust の `work_server` に接続します。インストーラーには含まれていません。現在の OSS ランタイムは、まだそのシェルからの受付ターンに応答したり、実行を承認したりしません。
 4. **モバイルアプリをリリースする。** 公開ツリーでは未着手です。`clients/mobile` ディレクトリもモバイルリポジトリも存在しません。
-5. **Decepticon と AutoBot を統合する。** 非人間の AI ネイティブなセキュリティシステムです。その仕組みは、一度きりのレポートではなく、継続的な攻撃と防御の相互作用です。[AutoBot](https://github.com/BitterSecurity/AutoBot) は別のプレリリースプロジェクトです。オプトインの Rust Quantum プレビューは、`DECEPTICON_ENABLE_BLUE=1` が設定され、Blue モデル名が指定されている場合にのみグラフ `autobot` を登録します。デフォルトの Compose は引き続き Python パス上に `bs-autobot==0.1.1` をインストールします。計測された Blue モデルのターンは未解決のままです（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
+5. **Decepticon と AutoBot を統合する。** 非人間の AI ネイティブなセキュリティシステムです。その仕組みは、一度きりのレポートではなく、継続的な攻撃と防御の相互作用です。[AutoBot](https://github.com/BitterSecurity/AutoBot) は別のプレリリースプロジェクトです。Quantum イメージは、`DECEPTICON_ENABLE_BLUE=1` が設定され、Blue モデル名が指定されている場合にのみグラフ `autobot` を登録します。最新ソースの Compose はその Quantum イメージを起動し、`bs-autobot` をインストールしません。公開済みの `v2.2.2` は、Blue が有効な場合に引き続き Python 実行パス上で `bs-autobot` をインストールします。計測された Blue モデルのターンは未解決のままです（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
 
 下記のインタラクティブプレビューはサイトのプレビューです。OSS インストーラーではなく、デスクトップアプリより先にリリースされるものでもありません。
 
@@ -317,7 +317,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
   <img src="assets/decepticon_infra.svg" alt="Decepticon インフラストラクチャ" width="680">
 </div>
 
-2 ネットワーク構成です。**常時稼働**の管理プレーン（LiteLLM、PostgreSQL、Skillogy、LangGraph）と常時稼働のサンドボックスプレーンはエンゲージメント全体を通じて稼働し続け、その他はすべて**動的起動**です。専門ワークロード（BloodHound CE、Sliver C2、REA/Ghidra など）は、オーケストレーターが `ops_start(...)` を呼び出したときにのみ起動します（[ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md) を参照）。ネットワークは、管理側が `decepticon-net`、サンドボックス + C2 サーバー + ターゲットが `sandbox-net` です。Neo4j はデュアルホーム構成になっており、管理プレーン上のエージェントがサンドボックス内から書き込まれた調査結果を永続化できます。
+2 ネットワーク構成です。**常時稼働**の管理プレーン（LiteLLM、PostgreSQL、Skillogy、LangGraph）と常時稼働のサンドボックスプレーンはエンゲージメント全体を通じて稼働し続け、その他はすべて**動的起動**です。専門ワークロード（BloodHound CE、Sliver C2、REA/Ghidra など）は、オーケストレーターが `ops_start(...)` を呼び出したときにのみ起動します（[ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md) を参照）。ネットワークは、管理側が `decepticon-net`、サンドボックス + C2 サーバー + ターゲットが `sandbox-net` です。Neo4j はデュアルホーム構成になっており、管理プレーン上のエージェントがサンドボックス内から書き込まれた調査結果を永続化できます。最新ソースの Compose は、従来の `langgraph` サービス上で `decepticon-quantum-agent` を起動します。公開済みの `v2.2.2` は引き続き Python LangGraph を使用します。
 
 → **[アーキテクチャの詳細](docs/architecture.md)** · **[ナレッジグラフ](docs/knowledge-graph.md)**
 

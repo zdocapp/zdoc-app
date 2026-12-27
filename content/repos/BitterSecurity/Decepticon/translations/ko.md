@@ -65,7 +65,7 @@
 
 <h1 align="center">Decepticon — 자율 레드팀 에이전트</h1>
 
-> **설치할 수 있는 구성:** [최신 최종 OSS 릴리스](https://github.com/BitterSecurity/Decepticon/releases/latest)는 터미널 CLI와 Docker Compose 스택을 제공합니다. Rust 런타임은 선택적으로 사용할 수 있는 소스 미리보기입니다. 데스크톱 앱은 아직 출시되지 않았으며, 모바일 앱은 존재하지 않습니다. 둘 다 현재 OSS 설치 프로그램에 포함되어 있지 않습니다.
+> **설치할 수 있는 구성:** [최신 최종 OSS 릴리스](https://github.com/BitterSecurity/Decepticon/releases/latest)는 터미널 CLI와 Docker Compose 스택을 제공합니다. 배포된 `v2.2.2` Compose는 `decepticon-langgraph`와 `langgraph dev`를 사용합니다. 최신 소스 Compose는 `decepticon-quantum-agent`를 시작하고 `decepticon-quantum-server`를 실행(exec)합니다. 데스크톱 앱은 아직 출시되지 않았으며, 모바일 앱은 존재하지 않습니다. 둘 다 현재 OSS 설치 프로그램에 포함되어 있지 않습니다.
 
 ## Decepticon Desktop — 얼리 액세스
 
@@ -154,11 +154,11 @@
 
 제품 우선순위를 순서대로 정리했습니다. 뒤의 항목이 앞의 항목보다 먼저 출시되지는 않습니다. 상태는 공개 소스의 현재 상태를 나타내며, 출시일을 의미하지 않습니다.
 
-1. **Decepticon을 Rust로 포팅.** 진행 중입니다. 설치 가능한 릴리스는 여전히 Python CLI와 Compose 스택입니다. Rust 런타임은 선택적으로 사용할 수 있는 소스 미리보기입니다.
-2. **에이전트 런타임을 Quantum Agent로 마이그레이션.** Rust 포팅과 동일한 전환 작업이며, 별도의 재작성이 아닙니다. [v3.0.0 패리티 게이트](https://github.com/BitterSecurity/Decepticon/issues/1254)로 추적됩니다. 기본 Compose는 여전히 Python LangGraph를 사용합니다. [공개 스코어보드](docs/v3-parity.md)는 모든 게이트가 충족될 때까지 열려 있습니다.
+1. **Decepticon을 Rust로 포팅.** 진행 중입니다. 설치 가능한 릴리스는 여전히 Python CLI와 Compose 스택입니다. 최신 소스 Compose는 Quantum 이미지를 시작합니다.
+2. **에이전트 런타임을 Quantum Agent로 마이그레이션.** Rust 포팅과 동일한 전환 작업이며, 별도의 재작성이 아닙니다. [v3.0.0 패리티 게이트](https://github.com/BitterSecurity/Decepticon/issues/1254)로 추적됩니다. 최신 소스 Compose는 `decepticon-quantum-agent`를 시작하고 `decepticon-quantum-server`를 실행(exec)합니다. 배포된 `v2.2.2`는 여전히 `decepticon-langgraph`와 `langgraph dev`를 사용합니다. [공개 스코어보드](docs/v3-parity.md)는 모든 게이트가 충족될 때까지 열려 있습니다.
 3. **데스크톱 앱 출시.** `clients/desktop`의 Tauri 워크 셸은 Rust `work_server`에 연결됩니다. 설치 프로그램에는 포함되어 있지 않습니다. 현재 OSS 런타임은 아직 해당 셸에서 인테이크 턴에 응답하거나 실행을 승인하지 못합니다.
 4. **모바일 앱 출시.** 공개 트리에서는 시작되지 않았습니다. `clients/mobile` 디렉터리도, 모바일 저장소도 없습니다.
-5. **Decepticon과 AutoBot 통합.** 비인간, AI 네이티브 보안 시스템입니다. 메커니즘은 일회성 보고서가 아니라 지속적인 공격과 방어의 상호작용입니다. [AutoBot](https://github.com/BitterSecurity/AutoBot)은 별도의 프리릴리스 프로젝트입니다. 선택적으로 사용하는 Rust Quantum 미리보기는 `DECEPTICON_ENABLE_BLUE=1`이고 Blue 모델 이름이 설정된 경우에만 그래프 `autobot`을 등록합니다. 기본 Compose는 여전히 Python 경로에 `bs-autobot==0.1.1`을 설치합니다. 측정된 Blue 모델 턴은 아직 미완성입니다([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
+5. **Decepticon과 AutoBot 통합.** 비인간, AI 네이티브 보안 시스템입니다. 메커니즘은 일회성 보고서가 아니라 지속적인 공격과 방어의 상호작용입니다. [AutoBot](https://github.com/BitterSecurity/AutoBot)은 별도의 프리릴리스 프로젝트입니다. Quantum 이미지는 `DECEPTICON_ENABLE_BLUE=1`이고 Blue 모델 이름이 설정된 경우에만 그래프 `autobot`을 등록합니다. 최신 소스 Compose는 해당 Quantum 이미지를 시작하며 `bs-autobot`을 설치하지 않습니다. 배포된 `v2.2.2`는 Blue가 활성화된 경우 여전히 Python 실행 경로에 `bs-autobot`을 설치합니다. 측정된 Blue 모델 턴은 아직 미완성입니다([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 
 아래의 대화형 미리보기는 사이트 미리보기입니다. OSS 설치 프로그램이 아니며, 데스크톱 앱보다 먼저 출시되는 릴리스도 아닙니다.
 
@@ -318,7 +318,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
   <img src="assets/decepticon_infra.svg" alt="Decepticon 인프라" width="680">
 </div>
 
-2계층 네트워크 설계입니다. **상시 실행**되는 관리 평면(LiteLLM, PostgreSQL, Skillogy, LangGraph)과 상시 실행 샌드박스 평면은 전체 인게이지먼트 동안 유지되며, 나머지는 모두 **동적 생성**됩니다. 전문 워크로드(BloodHound CE, Sliver C2, REA/Ghidra 등)는 오케스트레이터가 `ops_start(...)`를 호출할 때만 실행됩니다([ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md) 참고). 네트워크 구성은 관리 평면이 `decepticon-net`, 샌드박스 + C2 서버 + 대상이 `sandbox-net`입니다. Neo4j는 관리 평면의 에이전트가 샌드박스 내부에서 작성된 결과를 영속화할 수 있도록 듀얼 홈으로 구성됩니다.
+2계층 네트워크 설계입니다. **상시 실행**되는 관리 평면(LiteLLM, PostgreSQL, Skillogy, LangGraph)과 상시 실행 샌드박스 평면은 전체 인게이지먼트 동안 유지되며, 나머지는 모두 **동적 생성**됩니다. 전문 워크로드(BloodHound CE, Sliver C2, REA/Ghidra 등)는 오케스트레이터가 `ops_start(...)`를 호출할 때만 실행됩니다([ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md) 참고). 네트워크 구성은 관리 평면이 `decepticon-net`, 샌드박스 + C2 서버 + 대상이 `sandbox-net`입니다. Neo4j는 관리 평면의 에이전트가 샌드박스 내부에서 작성된 결과를 영속화할 수 있도록 듀얼 홈으로 구성됩니다. 최신 소스 Compose는 기존 `langgraph` 서비스에서 `decepticon-quantum-agent`를 시작합니다. 배포된 `v2.2.2`는 여전히 Python LangGraph를 사용합니다.
 
 → **[아키텍처 심층 분석](docs/architecture.md)** · **[지식 그래프](docs/knowledge-graph.md)**
 

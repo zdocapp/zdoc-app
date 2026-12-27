@@ -65,7 +65,7 @@
 
 <h1 align="center">Decepticon — Agente autônomo de Red Team</h1>
 
-> **O que você pode instalar:** A [última versão final OSS](https://github.com/BitterSecurity/Decepticon/releases/latest) fornece a CLI de terminal e sua pilha Docker Compose. O runtime em Rust é uma prévia opcional a partir do código-fonte. O aplicativo desktop não foi lançado e não há aplicativo mobile. Nenhum dos dois faz parte do instalador OSS atual.
+> **O que você pode instalar:** A [última versão final OSS](https://github.com/BitterSecurity/Decepticon/releases/latest) fornece a CLI de terminal e sua pilha Docker Compose. O Compose da versão publicada `v2.2.2` usa `decepticon-langgraph` e `langgraph dev`. O Compose a partir do código-fonte atual inicia `decepticon-quantum-agent` e executa `decepticon-quantum-server` via `exec`. O aplicativo desktop não foi lançado e não há aplicativo mobile. Nenhum dos dois faz parte do instalador OSS atual.
 
 ## Decepticon Desktop — Acesso antecipado
 
@@ -154,11 +154,11 @@ Em breve para **macOS, Windows e Linux**. Entre na lista de espera para ser um d
 
 Prioridade de produto, em ordem. Um item posterior não é lançado antes de um anterior. O status é o estado público do código-fonte, não uma data de lançamento.
 
-1. **Portar o Decepticon para Rust.** Em andamento. A versão instalável ainda é a CLI Python e a pilha Compose. O runtime em Rust é uma prévia opcional a partir do código-fonte.
-2. **Migrar o runtime de agentes para o Quantum Agent.** A mesma transição da portabilidade para Rust, não uma segunda reescrita. Acompanhado como o [portão de paridade v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). O Compose padrão ainda usa Python LangGraph. O [placar público](docs/v3-parity.md) permanece aberto até que todos os portões sejam atendidos.
+1. **Portar o Decepticon para Rust.** Em andamento. A versão instalável ainda é a CLI Python e a pilha Compose. O Compose a partir do código-fonte atual inicia a imagem Quantum.
+2. **Migrar o runtime de agentes para o Quantum Agent.** A mesma transição da portabilidade para Rust, não uma segunda reescrita. Acompanhado como o [portão de paridade v3.0.0](https://github.com/BitterSecurity/Decepticon/issues/1254). O Compose a partir do código-fonte atual inicia `decepticon-quantum-agent` e executa `decepticon-quantum-server` via `exec`. A versão publicada `v2.2.2` ainda usa `decepticon-langgraph` e `langgraph dev`. O [placar público](docs/v3-parity.md) permanece aberto até que todos os portões sejam atendidos.
 3. **Lançar o aplicativo desktop.** O shell de trabalho Tauri em `clients/desktop` se conecta ao `work_server` em Rust. Ele não está no instalador. O runtime OSS atual ainda não responde a turnos de intake nem autoriza uma execução a partir desse shell.
 4. **Lançar o aplicativo mobile.** Não iniciado na árvore pública. Não há diretório `clients/mobile` nem repositório mobile.
-5. **Integrar Decepticon e AutoBot.** Um sistema de segurança não humano e nativo de IA. O mecanismo é a interação ofensiva e defensiva contínua, não um relatório único. [AutoBot](https://github.com/BitterSecurity/AutoBot) é um projeto separado em pré-lançamento. A prévia opcional do Rust Quantum registra o grafo `autobot` somente quando `DECEPTICON_ENABLE_BLUE=1` e um nome de modelo Blue está definido. O Compose padrão ainda instala `bs-autobot==0.1.1` no caminho Python. Um turno medido de modelo Blue permanece em aberto ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
+5. **Integrar Decepticon e AutoBot.** Um sistema de segurança não humano e nativo de IA. O mecanismo é a interação ofensiva e defensiva contínua, não um relatório único. [AutoBot](https://github.com/BitterSecurity/AutoBot) é um projeto separado em pré-lançamento. A imagem Quantum registra o grafo `autobot` somente quando `DECEPTICON_ENABLE_BLUE=1` e um nome de modelo Blue está definido. O Compose a partir do código-fonte atual inicia essa imagem Quantum e não instala `bs-autobot`. A versão publicada `v2.2.2` ainda instala `bs-autobot` no caminho de execução Python quando o Blue está habilitado. Um turno medido de modelo Blue permanece em aberto ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 
 A prévia interativa abaixo é uma prévia do site. Não é o instalador OSS e não é um lançamento anterior ao aplicativo desktop.
 
@@ -318,7 +318,7 @@ Todo engajamento Red começa com um alvo e um RoE aprovados pelo operador. O mod
   <img src="assets/decepticon_infra.svg" alt="Infraestrutura do Decepticon" width="680">
 </div>
 
-Design de duas redes. O plano de gerenciamento **sempre ativo** (LiteLLM, PostgreSQL, Skillogy, LangGraph) e o plano de sandbox sempre ativo permanecem ligados durante todo o engajamento; todo o resto é **iniciado dinamicamente** — cargas de trabalho especializadas (BloodHound CE, Sliver C2, REA/Ghidra, …) só sobem quando o orquestrador chama `ops_start(...)` (veja [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Redes: gerenciamento em `decepticon-net`; sandbox + servidor C2 + alvos em `sandbox-net`. O Neo4j tem dupla interface de rede para que o agente (no gerenciamento) possa persistir descobertas escritas de dentro do sandbox.
+Design de duas redes. O plano de gerenciamento **sempre ativo** (LiteLLM, PostgreSQL, Skillogy, LangGraph) e o plano de sandbox sempre ativo permanecem ligados durante todo o engajamento; todo o resto é **iniciado dinamicamente** — cargas de trabalho especializadas (BloodHound CE, Sliver C2, REA/Ghidra, …) só sobem quando o orquestrador chama `ops_start(...)` (veja [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Redes: gerenciamento em `decepticon-net`; sandbox + servidor C2 + alvos em `sandbox-net`. O Neo4j tem dupla interface de rede para que o agente (no gerenciamento) possa persistir descobertas escritas de dentro do sandbox. O Compose a partir do código-fonte atual inicia `decepticon-quantum-agent` no serviço histórico `langgraph`. A versão publicada `v2.2.2` ainda usa Python LangGraph.
 
 → **[Mergulho profundo na arquitetura](docs/architecture.md)** · **[Grafo de conhecimento](docs/knowledge-graph.md)**
 

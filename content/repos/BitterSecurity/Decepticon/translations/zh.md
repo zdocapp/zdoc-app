@@ -65,7 +65,7 @@
 
 <h1 align="center">Decepticon — 自主红队 Agent</h1>
 
-> **可安装内容：** [最新最终开源版本](https://github.com/BitterSecurity/Decepticon/releases/latest)提供终端 CLI 及其 Docker Compose 技术栈。Rust 运行时为可选的源码预览版。桌面端应用尚未发布，也没有移动端应用。两者均不包含在当前开源安装包中。
+> **可安装内容：** [最新最终开源版本](https://github.com/BitterSecurity/Decepticon/releases/latest)提供终端 CLI 及其 Docker Compose 技术栈。已发布的 `v2.2.2` Compose 使用 `decepticon-langgraph` 与 `langgraph dev`。当前源码中的 Compose 会启动 `decepticon-quantum-agent` 并通过 exec 运行 `decepticon-quantum-server`。桌面端应用尚未发布，也没有移动端应用。两者均不包含在当前开源安装包中。
 
 ## Decepticon Desktop — 抢先体验
 
@@ -154,11 +154,11 @@
 
 按优先级排列的产品规划。后一项不会先于前一项发布。状态反映的是公开源码的现状，而非发布日期。
 
-1. **将 Decepticon 移植到 Rust。** 进行中。可安装的版本仍是 Python CLI 与 Compose 技术栈。Rust 运行时为可选的源码预览版。
-2. **将 Agent 运行时迁移到 Quantum Agent。** 与 Rust 移植是同一次切换，而非第二次重写。跟踪项为 [v3.0.0 对等性门槛](https://github.com/BitterSecurity/Decepticon/issues/1254)。默认 Compose 仍使用 Python LangGraph。[公开记分板](docs/v3-parity.md)会保持开放，直到所有门槛均达成。
+1. **将 Decepticon 移植到 Rust。** 进行中。可安装的版本仍是 Python CLI 与 Compose 技术栈。当前源码中的 Compose 会启动 Quantum 镜像。
+2. **将 Agent 运行时迁移到 Quantum Agent。** 与 Rust 移植是同一次切换，而非第二次重写。跟踪项为 [v3.0.0 对等性门槛](https://github.com/BitterSecurity/Decepticon/issues/1254)。当前源码中的 Compose 会启动 `decepticon-quantum-agent` 并通过 exec 运行 `decepticon-quantum-server`。已发布的 `v2.2.2` 仍使用 `decepticon-langgraph` 与 `langgraph dev`。[公开记分板](docs/v3-parity.md)会保持开放，直到所有门槛均达成。
 3. **发布桌面端应用。** `clients/desktop` 中的 Tauri 工作外壳连接到 Rust 的 `work_server`。它不在安装包中。当前开源运行时尚未能响应接入轮次，也无法从该外壳授权一次运行。
 4. **发布移动端应用。** 公开代码树中尚未开始。没有 `clients/mobile` 目录，也没有移动端仓库。
-5. **整合 Decepticon 与 AutoBot。** 一个非人类、AI 原生的安全系统。其机制是持续的攻防交互，而非一次性报告。[AutoBot](https://github.com/BitterSecurity/AutoBot) 是一个独立的预发布项目。可选的 Rust Quantum 预览版仅在设置 `DECEPTICON_ENABLE_BLUE=1` 且指定了 Blue 模型名称时才会注册图 `autobot`。默认 Compose 仍会在 Python 路径上安装 `bs-autobot==0.1.1`。一次经过实测的 Blue 模型轮次仍待完成（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
+5. **整合 Decepticon 与 AutoBot。** 一个非人类、AI 原生的安全系统。其机制是持续的攻防交互，而非一次性报告。[AutoBot](https://github.com/BitterSecurity/AutoBot) 是一个独立的预发布项目。Quantum 镜像仅在设置 `DECEPTICON_ENABLE_BLUE=1` 且指定了 Blue 模型名称时才会注册图 `autobot`。当前源码中的 Compose 会启动该 Quantum 镜像，且不会安装 `bs-autobot`。已发布的 `v2.2.2` 在启用 Blue 时仍会在 Python 运行路径中安装 `bs-autobot`。一次经过实测的 Blue 模型轮次仍待完成（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
 
 下方的交互式预览是站点预览。它不是开源安装包，也不是先于桌面端应用发布的版本。
 
@@ -317,7 +317,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
   <img src="assets/decepticon_infra.svg" alt="Decepticon 基础设施架构" width="680">
 </div>
 
-双网络设计。**常驻运行**的管理平面（LiteLLM、PostgreSQL、Skillogy、LangGraph）和常驻沙箱平面在整个演练期间保持在线；其余组件均为**按需动态拉起**——专用工作负载（BloodHound CE、Sliver C2、REA/Ghidra 等）仅在编排器调用 `ops_start(...)` 时启动（详见 [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)）。网络划分：管理平面位于 `decepticon-net`；沙箱 + C2 服务器 + 目标位于 `sandbox-net`。Neo4j 采用双宿主网络接入，使位于管理平面的 Agent 能够持久化沙箱内写入的分析发现。
+双网络设计。**常驻运行**的管理平面（LiteLLM、PostgreSQL、Skillogy、LangGraph）和常驻沙箱平面在整个演练期间保持在线；其余组件均为**按需动态拉起**——专用工作负载（BloodHound CE、Sliver C2、REA/Ghidra 等）仅在编排器调用 `ops_start(...)` 时启动（详见 [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)）。网络划分：管理平面位于 `decepticon-net`；沙箱 + C2 服务器 + 目标位于 `sandbox-net`。Neo4j 采用双宿主网络接入，使位于管理平面的 Agent 能够持久化沙箱内写入的分析发现。当前源码中的 Compose 会在沿用的 `langgraph` 服务上启动 `decepticon-quantum-agent`。已发布的 `v2.2.2` 仍使用 Python LangGraph。
 
 → **[架构深度解析](docs/architecture.md)** · **[知识图谱](docs/knowledge-graph.md)**
 

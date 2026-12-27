@@ -65,7 +65,7 @@
 
 <h1 align="center">Decepticon — Autonomer Red-Team-Agent</h1>
 
-> **Was Sie installieren können:** Das [neueste finale OSS-Release](https://github.com/BitterSecurity/Decepticon/releases/latest) stellt die Terminal-CLI und den zugehörigen Docker-Compose-Stack bereit. Die Rust-Laufzeitumgebung ist eine optionale Quellcode-Vorschau. Die Desktop-App ist nicht veröffentlicht, und es gibt keine Mobile-App. Beide sind nicht Teil des aktuellen OSS-Installers.
+> **Was Sie installieren können:** Das [neueste finale OSS-Release](https://github.com/BitterSecurity/Decepticon/releases/latest) stellt die Terminal-CLI und den zugehörigen Docker-Compose-Stack bereit. Das veröffentlichte `v2.2.2`-Compose verwendet `decepticon-langgraph` und `langgraph dev`. Live-Quellcode-Compose startet `decepticon-quantum-agent` und führt `decepticon-quantum-server` via `exec` aus. Die Desktop-App ist nicht veröffentlicht, und es gibt keine Mobile-App. Beide sind nicht Teil des aktuellen OSS-Installers.
 
 ## Decepticon Desktop — Early Access
 
@@ -154,11 +154,11 @@ Demnächst für **macOS, Windows und Linux**. Tragen Sie sich in die Warteliste 
 
 Produktpriorität, in dieser Reihenfolge. Ein späterer Punkt wird nicht vor einem früheren ausgeliefert. Der Status ist der öffentliche Quellcode-Stand, kein Veröffentlichungsdatum.
 
-1. **Decepticon nach Rust portieren.** In Arbeit. Das installierbare Release ist weiterhin die Python-CLI und der Compose-Stack. Die Rust-Laufzeitumgebung ist eine optionale Quellcode-Vorschau.
-2. **Die Agent-Laufzeitumgebung auf Quantum Agent migrieren.** Derselbe Umstieg wie beim Rust-Port, keine zweite Neuschreibung. Verfolgt als [v3.0.0-Paritäts-Gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Das Standard-Compose verwendet weiterhin Python LangGraph. Die [öffentliche Übersicht](docs/v3-parity.md) bleibt offen, bis jedes Gate erfüllt ist.
+1. **Decepticon nach Rust portieren.** In Arbeit. Das installierbare Release ist weiterhin die Python-CLI und der Compose-Stack. Live-Quellcode-Compose startet das Quantum-Image.
+2. **Die Agent-Laufzeitumgebung auf Quantum Agent migrieren.** Derselbe Umstieg wie beim Rust-Port, keine zweite Neuschreibung. Verfolgt als [v3.0.0-Paritäts-Gate](https://github.com/BitterSecurity/Decepticon/issues/1254). Live-Quellcode-Compose startet `decepticon-quantum-agent` und führt `decepticon-quantum-server` via `exec` aus. Das veröffentlichte `v2.2.2` verwendet weiterhin `decepticon-langgraph` und `langgraph dev`. Die [öffentliche Übersicht](docs/v3-parity.md) bleibt offen, bis jedes Gate erfüllt ist.
 3. **Die Desktop-App veröffentlichen.** Die Tauri-Work-Shell in `clients/desktop` verbindet sich mit dem Rust-`work_server`. Sie ist nicht im Installer enthalten. Die aktuelle OSS-Laufzeitumgebung beantwortet noch keine Intake-Turns und autorisiert noch keinen Lauf aus dieser Shell.
 4. **Die Mobile-App veröffentlichen.** Im öffentlichen Baum nicht begonnen. Es gibt kein Verzeichnis `clients/mobile` und kein Mobile-Repository.
-5. **Decepticon und AutoBot integrieren.** Ein nicht-menschliches, KI-natives Sicherheitssystem. Der Mechanismus ist kontinuierliche offensive und defensive Interaktion, kein einmaliger Bericht. [AutoBot](https://github.com/BitterSecurity/AutoBot) ist ein separates Pre-Release-Projekt. Die optionale Rust-Quantum-Vorschau registriert den Graphen `autobot` nur, wenn `DECEPTICON_ENABLE_BLUE=1` gesetzt und ein Blue-Modellname angegeben ist. Das Standard-Compose installiert weiterhin `bs-autobot==0.1.1` auf dem Python-Pfad. Ein gemessener Blue-Modell-Turn steht noch aus ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
+5. **Decepticon und AutoBot integrieren.** Ein nicht-menschliches, KI-natives Sicherheitssystem. Der Mechanismus ist kontinuierliche offensive und defensive Interaktion, kein einmaliger Bericht. [AutoBot](https://github.com/BitterSecurity/AutoBot) ist ein separates Pre-Release-Projekt. Das Quantum-Image registriert den Graphen `autobot` nur, wenn `DECEPTICON_ENABLE_BLUE=1` gesetzt und ein Blue-Modellname angegeben ist. Live-Quellcode-Compose startet dieses Quantum-Image und installiert `bs-autobot` nicht. Das veröffentlichte `v2.2.2` installiert `bs-autobot` weiterhin im Python-Ausführungspfad, wenn Blue aktiviert ist. Ein gemessener Blue-Modell-Turn steht noch aus ([#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)).
 
 Die interaktive Vorschau unten ist eine Website-Vorschau. Sie ist nicht der OSS-Installer und kein Release vor der Desktop-App.
 
@@ -318,7 +318,7 @@ Jedes Red-Engagement beginnt mit einem vom Operator freigegebenen Ziel und den R
   <img src="assets/decepticon_infra.svg" alt="Decepticon-Infrastruktur" width="680">
 </div>
 
-Zwei-Netzwerk-Design. Die **ständig aktive** Verwaltungsebene (LiteLLM, PostgreSQL, Skillogy, LangGraph) und die ständig aktive Sandbox-Ebene laufen über das gesamte Engagement hinweg; alles andere wird **dynamisch gestartet** — spezialisierte Workloads (BloodHound CE, Sliver C2, REA/Ghidra, …) fahren nur hoch, wenn der Orchestrator `ops_start(...)` aufruft (siehe [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Netzwerke: Verwaltung in `decepticon-net`; Sandbox + C2-Server + Ziele in `sandbox-net`. Neo4j ist dual-homed, damit der Agent (in der Verwaltungsebene) Erkenntnisse speichern kann, die aus der Sandbox heraus geschrieben wurden.
+Zwei-Netzwerk-Design. Die **ständig aktive** Verwaltungsebene (LiteLLM, PostgreSQL, Skillogy, LangGraph) und die ständig aktive Sandbox-Ebene laufen über das gesamte Engagement hinweg; alles andere wird **dynamisch gestartet** — spezialisierte Workloads (BloodHound CE, Sliver C2, REA/Ghidra, …) fahren nur hoch, wenn der Orchestrator `ops_start(...)` aufruft (siehe [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md)). Netzwerke: Verwaltung in `decepticon-net`; Sandbox + C2-Server + Ziele in `sandbox-net`. Neo4j ist dual-homed, damit der Agent (in der Verwaltungsebene) Erkenntnisse speichern kann, die aus der Sandbox heraus geschrieben wurden. Live-Quellcode-Compose startet `decepticon-quantum-agent` im historischen `langgraph`-Dienst. Das veröffentlichte `v2.2.2` verwendet weiterhin Python LangGraph.
 
 → **[Tiefeneinblick in die Architektur](docs/architecture.md)** · **[Wissensgraph](docs/knowledge-graph.md)**
 
