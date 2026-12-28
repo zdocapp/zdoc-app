@@ -76,6 +76,7 @@
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - arXiv、bioRxiv、medRxiv の論文を要約するオープンソースサイトです。論文への Q&A、分野別の日次アラート、参考文献のチェック機能を備えています（317+ スター、MIT License、2023）
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 新着の arXiv、bioRxiv/medRxiv、PubMed 論文を、平易な言葉で書かれた研究関心に照らして採点し、毎日ランキング形式の読書リストを HTML/CSV/JSON エクスポートと RSS フィード付きで公開します。Claude スキルと、CLEF TAR 2019 の 12 件の Cochrane レビューで評価したシステマティックレビュー用スクリーニングモードも含みます（47+ スター、MIT License、2026）
 - [Knovum](https://github.com/madebyzan/knovum) - ノート、PDF、録音をまとめて管理できるローカルファーストの研究ワークスペース。回答では正確なページ・段落・タイムスタンプを引用し、ソースが編集されると引用が古い（stale）状態としてマークされます（MIT License、2026）
+- [paper-research](https://github.com/justluan1/paper-research) - 依存関係ゼロの Python 3.10+ 標準ライブラリ製 CLI と SKILL.md ワークフローで、実際の論文探索（arXiv、OpenAlex、Crossref、OpenReview、Europe PMC）、1〜3 ホップの引用スノーボーリング、撤回検出、検証済みの 7 列ギャップマッピングレポート、BibTeX/RIS/CSV/PRISMA 2020 エクスポートを提供します。決定的なドラフト引用チェックと CI 上の 96 件のオフライン単体テストも備えます（3+ スター、MIT License、2026）
 
 ### データ分析と可視化
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 自然言語による対話型データ分析
@@ -348,6 +349,7 @@
 - [DogmaBench (SEEK-Bio, 2026)](https://github.com/SEEK-Bio/DogmaBench) - Harbor/Terminal-Bench-Science のコンテナ仕様で、専門家が作成したセントラルドグマの生体分子研究タスク 46 件（DNA 10、RNA 11、タンパク質 12、クロスメダル複合体 13）を実行に基づいて評価するベンチマーク。一次実験読み取り値と高分子構造を隔離オフライン検証器と組み合わせ、未公開の摂動で科学的正確性と単体 CLI の再現性の両方を検証する。8 つのモデルファミリーにわたる最先端エージェント構成 15 種で Pass@1 は 15.2%～67.4%、平均 Scientific Completion は 70.1%～89.2%。HuggingFace の公開データセットとエージェント軌跡も公開 (31+ stars, Apache 2.0)
 - [ArchEval-Bench (arXiv 2026)](https://github.com/billwang485/ArchEval-Bench) - 10 分野（分岐予測、LLM アクセラレータマッピング、中性原子量子コンパイルなど）にわたる Harbor 形式タスク 15 件からなるオープンエンドなコンピュータアーキテクチャ設計ベンチマーク。未知のワークロード上で公開ベースラインと未公開の改良ベースラインに対して個別に採点する。既製のコーディングエージェント 6 種では、最大 3 分の 2 の実行で公開ベースラインを上回るが、改良ベースラインを過半数の実行で上回るエージェントは存在しない (arXiv 2612.21142, Apache 2.0, 2026)
 - [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - オフライン・依存関係ゼロの Python 標準ライブラリ製投稿前検証ツールキット（CLI サブコマンド 16、読み取り専用 MCP ツール 16、PyPI パッケージ）。GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 統計的整合性の厳密チェック、区間閉じた検定統計量 ↔ p 値の検証、ClinicalTrials.gov 監査、ベクター PDF ↔ .xlsx 図の突合に対応。906 件の公開実証検証台帳付き（MIT License, 2026）
+- [AstaBench (AllenAI)](https://github.com/allenai/asta-bench) - AI エージェントの科学研究能力を評価するフレームワークです。文献検索、コード実行、データ分析、エンドツーエンドの発見にわたる 11 のベンチマークで 2,400 件以上の例を収録し、標準化されたツール、実行環境、計算効率の指標によってエージェント間の公平な比較を可能にします。InspectAI 上に構築され、公開リーダーボードを備えています（AllenAI、149+ スター、Apache 2.0）
 
 ### 学術査読と評価
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 研究論文を、引用付きの技術成熟度、特許ランドスケープ、市場、リスクスクリーニングのレポートに変換するマルチエージェントパイプラインで、技術移転に用います。CrewAI + FastAPI による再現可能なベンチマークとセルフホスト可能な Web アプリを提供します（shuxiachai、809+ スター、MIT、2026）
@@ -947,6 +949,7 @@
 ### 機械・航空宇宙・産業工学
 - [AgentFEM](https://github.com/haoming-luo/agentfem) - AI エージェント、シミュレーションキャンペーン、科学学習データセットを結ぶオープンソースの有限要素ワークフロー。
 - [Alloy](https://github.com/argonrobotics-ai/alloy) - ロボット学習のためのマルチマテリアルで大規模並列な Python 物理エンジンです。Newton、MuJoCo Warp、Warp 上に構築され、剛体ロボット、布、軟体、砂、液体を数千の並列 GPU ワールドでシミュレートします。AI コーディングエージェントがシミュレーションを構築・実行できる MCP サーバーも備えます（arXiv 2611.16312、57+ stars、Apache 2.0、2026）
+- [CalcBasis](https://github.com/CalcBasis/calcbasis) - ねじ締結、溶接、配管、圧力容器、熱交換器、構造用鋼、荷重をカバーするオープンソースの工学計算エンジン兼 MCP サーバーです。単位検証、適用性チェック、引用付き規格、LLM ベンチマークスイートを備えています（AGPL-3.0、2026）
 - [Noether (Emmi AI)](https://github.com/Emmi-AI/noether) - transformer ビルディングブロック上に構築されたエンジニアリング AI のオープンソフトウェアフレームワークです。チームが各エンジニアリング領域にわたる産業用シミュレーションモデルを構築、学習、運用できるようにし、CFD（DrivAerML 上の AB-UPT）、外部空気力学、伝熱のすぐに使えるレシピを含みます（234+ stars、ENPL 非商用ライセンス、2026）
 
 ### 構造・土木工学

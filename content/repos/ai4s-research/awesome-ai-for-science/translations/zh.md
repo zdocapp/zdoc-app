@@ -76,6 +76,7 @@
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - 开源站点，可对 arXiv、bioRxiv 与 medRxiv 论文生成摘要，并提供论文问答、按领域推送的每日提醒与参考文献核查（317+ stars，MIT License，2023）
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 依据以通俗语言表述的研究兴趣，为每篇新出现的 arXiv、bioRxiv/medRxiv 与 PubMed 论文打分，并每日发布带排名的阅读清单，支持 HTML/CSV/JSON 导出与 RSS 订阅；内置 Claude 技能，以及基于 CLEF TAR 2019 中 12 篇 Cochrane 综述评测的系统综述筛选模式（47+ stars，MIT License，2026）
 - [Knovum](https://github.com/madebyzan/knovum) - 本地优先的研究工作区，将笔记、PDF 与录音集中管理，回答会精确引用页码、段落或时间戳，且在源文件被编辑后自动将对应引用标记为过期（MIT 协议，2026）
+- [paper-research](https://github.com/justluan1/paper-research) - 零依赖的 Python 3.10+ 标准库 CLI 与 SKILL.md 工作流，用于真实的论文发现（arXiv、OpenAlex、Crossref、OpenReview、Europe PMC）、1–3 跳引文滚雪球检索、撤稿检测、经核验的 7 列研究空白映射报告，以及 BibTeX/RIS/CSV/PRISMA 2020 导出，并具备确定性的草稿引用检查与 CI 中的 96 个离线单元测试（3+ stars，MIT License，2026）
 
 ### 数据分析与可视化
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 基于自然语言的对话式数据分析
@@ -349,6 +350,7 @@
 - [DogmaBench (SEEK-Bio, 2026)](https://github.com/SEEK-Bio/DogmaBench) - 基于真实执行的基准测试，包含 46 个由专家编写的中心法则生物分子研究任务（10 个 DNA、11 个 RNA、12 个蛋白质、13 个跨模态复合物），采用 Harbor/Terminal-Bench-Science 容器规范；将原始实验读数与生物大分子结构同隔离的离线校验器配对，在保留的扰动样本上同时检验科学准确性与独立 CLI 可复现性；在来自 8 个模型家族的 15 种前沿 Agent 配置中，Pass@1 介于 15.2%–67.4%，而平均 Scientific Completion 为 70.1%–89.2%；提供公开 HuggingFace 数据集与已发布的 Agent 轨迹（31+ stars，Apache 2.0）
 - [ArchEval-Bench (arXiv 2026)](https://github.com/billwang485/ArchEval-Bench) - 开放式计算机体系结构设计基准，包含 10 个领域（分支预测、LLM 加速器映射、中性原子量子编译等）的 15 个 Harbor 封装任务，在保留工作负载上分别对照已发表基线与未公开的改进基线评分；在 6 个现成编码 Agent 中，Agent 最多在三分之二的运行中击败已发表基线，但没有任何一个能在超过半数的运行中击败改进基线（arXiv 2612.21142，Apache 2.0，2026）
 - [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - 离线、零依赖的 Python 标准库提交前核验工具包（16 个 CLI 子命令、16 个只读 MCP 工具和 PyPI 包），用于 GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 统计一致性精确检查、闭区间检验统计量 ↔ p 值核验、ClinicalTrials.gov 审计、矢量 PDF ↔ .xlsx 图表对账，并附 906 条记录的公开实证核验台账（MIT License，2026）
+- [AstaBench (AllenAI)](https://github.com/allenai/asta-bench) - 面向 AI 智能体科研能力的评估框架：涵盖 11 个基准的 2,400+ 个示例，覆盖文献检索、代码执行、数据分析与端到端发现，提供标准化工具、执行环境与计算效率指标以实现公平的跨智能体比较，基于 InspectAI 构建并配有公开排行榜（AllenAI，149+ stars，Apache 2.0）
 
 ### 学术评审与评估
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 把研究论文转化为带引证的技术成熟度、专利格局、市场与风险筛查报告的多智能体流水线，服务于技术转移；基于 CrewAI + FastAPI，配有可复现基准与可自托管 Web 应用（shuxiachai，809+ stars，MIT，2026）
@@ -948,6 +950,7 @@
 ### 机械、航空航天与工业工程
 - [AgentFEM](https://github.com/haoming-luo/agentfem) - 连接 AI 智能体、仿真活动与科学学习数据集的开源有限元工作流。
 - [Alloy](https://github.com/argonrobotics-ai/alloy) - 面向机器人学习的多材质、大规模并行 Python 物理引擎，基于 Newton、MuJoCo Warp 与 Warp 构建；可在数千个并行 GPU 世界中仿真刚体机器人、布料、软体、沙土与液体，并提供 MCP 服务器，使 AI 编程智能体能够构建并运行仿真（arXiv 2611.16312，57+ stars，Apache 2.0，2026）
+- [CalcBasis](https://github.com/CalcBasis/calcbasis) - 开源工程计算引擎与 MCP 服务器，覆盖螺纹紧固件、焊缝、管道、压力容器、换热器、结构钢与荷载，具备单位校验、适用性检查、引用标准以及 LLM 基准测试套件（AGPL-3.0，2026）
 - [Noether (Emmi AI)](https://github.com/Emmi-AI/noether) - 基于 transformer 构建块的工程 AI 开放软件框架，使团队能够在各工程垂直领域构建、训练与运行工业仿真模型；包含面向 CFD（DrivAerML 上的 AB-UPT）、外流空气动力学与传热的开箱即用配方（234+ stars，ENPL 非商业许可，2026）
 
 ### 结构与土木工程

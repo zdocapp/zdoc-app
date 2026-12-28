@@ -76,6 +76,7 @@
 - [SummarizePaper](https://github.com/summarizepaper/summarizepaper) - arXiv, bioRxiv, medRxiv 논문을 요약하는 오픈 소스 사이트로, 논문 Q&A, 분야별 일일 알림, 참고문헌 점검 기능을 제공합니다 (317+ 스타, MIT License, 2023)
 - [Paper Radar](https://github.com/Eliot5566/JEV-Paper-Radar) - 새로 나온 arXiv, bioRxiv/medRxiv, PubMed 논문을 평이한 언어로 기술된 연구 관심사에 비추어 점수화하고, HTML/CSV/JSON 내보내기와 RSS 피드를 갖춘 일일 순위 읽기 목록을 공개합니다. Claude 스킬과 CLEF TAR 2019의 Cochrane 리뷰 12편으로 평가한 체계적 문헌고찰 스크리닝 모드도 포함합니다 (47+ 스타, MIT License, 2026)
 - [Knovum](https://github.com/madebyzan/knovum) - 노트, PDF, 녹음 파일을 함께 보관하는 로컬 우선 연구 워크스페이스로, 답변이 정확한 페이지·문단 또는 타임스탬프를 인용하며 원본이 수정되면 인용이 오래된(stale) 상태로 표시됩니다(MIT License, 2026)
+- [paper-research](https://github.com/justluan1/paper-research) - 실제 논문 탐색(arXiv, OpenAlex, Crossref, OpenReview, Europe PMC), 1~3홉 인용 스노우볼링, 철회 탐지, 검증된 7열 연구 공백 매핑 보고서, BibTeX/RIS/CSV/PRISMA 2020 내보내기를 제공하는 무의존성 Python 3.10+ 표준 라이브러리 CLI 및 SKILL.md 워크플로로, 결정론적 초안 인용 검사와 CI의 오프라인 단위 테스트 96개를 포함합니다 (3+ 스타, MIT License, 2026)
 
 ### 데이터 분석 및 시각화
 - [PandasAI](https://github.com/Sinaptik-AI/pandas-ai) - 자연어를 활용한 대화형 데이터 분석
@@ -348,6 +349,7 @@
 - [DogmaBench (SEEK-Bio, 2026)](https://github.com/SEEK-Bio/DogmaBench) - Harbor/Terminal-Bench-Science 컨테이너 사양 기반의 실행 검증형 벤치마크로, 전문가가 작성한 중심 원리(central dogma) 생체분자 연구 과제 46개(DNA 10, RNA 11, 단백질 12, 교차 모달 복합체 13)를 평가. 1차 실험 측정값과 거대분자 구조를 격리된 오프라인 검증기와 짝지어 미공개 변형에서 과학적 정확성과 독립 실행형 CLI 재현성을 함께 검증. 8개 모델 계열의 프런티어 에이전트 구성 15종에서 Pass@1은 15.2%~67.4%, 평균 Scientific Completion은 70.1%~89.2%. HuggingFace 공개 데이터셋과 에이전트 궤적 공개(31+ stars, Apache 2.0)
 - [ArchEval-Bench (arXiv 2026)](https://github.com/billwang485/ArchEval-Bench) - 개방형 컴퓨터 아키텍처 설계 벤치마크로, 10개 분야(분기 예측, LLM 가속기 매핑, 중성 원자 양자 컴파일 등)의 Harbor 패키징 과제 15개로 구성되며 미공개 워크로드에서 공개 베이스라인과 미공개 개선 베이스라인에 대해 각각 채점. 기성 코딩 에이전트 6종에서 최대 3분의 2의 실행에서 공개 베이스라인을 능가하지만, 개선 베이스라인을 절반 넘는 실행에서 능가하는 에이전트는 없음(arXiv 2612.21142, Apache 2.0, 2026)
 - [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - 오프라인 무의존성 Python 표준 라이브러리 기반 제출 전 검증 툴킷(CLI 하위 명령 16개, 읽기 전용 MCP 도구 16개, PyPI 패키지). GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 통계 일관성 정확 검사, 폐구간 검정 통계량 ↔ p값 검증, ClinicalTrials.gov 감사, 벡터 PDF ↔ .xlsx 그래프 대조를 제공하며 906건의 공개 실증 검증 원장을 동봉(MIT License, 2026)
+- [AstaBench (AllenAI)](https://github.com/allenai/asta-bench) - AI 에이전트의 과학 연구 능력 평가 프레임워크로, 문헌 검색, 코드 실행, 데이터 분석, 엔드투엔드 발견을 아우르는 11개 벤치마크의 2,400개 이상 예시를 포함합니다. 에이전트 간 공정한 비교를 위한 표준화된 도구, 실행 환경, 계산 효율 지표를 제공하며 InspectAI 기반으로 구축되었고 공개 리더보드를 운영합니다 (AllenAI, 149+ 스타, Apache 2.0)
 
 ### 학술 심사와 평가
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 연구 논문을 인용이 포함된 기술 성숙도, 특허 지형, 시장, 리스크 스크리닝 보고서로 바꿔 기술 이전에 활용하는 멀티 에이전트 파이프라인입니다. CrewAI + FastAPI 기반의 재현 가능한 벤치마크와 자체 호스팅 가능한 웹앱을 제공합니다 (shuxiachai, 809+ 스타, MIT, 2026)
@@ -947,6 +949,7 @@
 ### 기계·항공우주·산업 공학
 - [AgentFEM](https://github.com/haoming-luo/agentfem) - AI 에이전트, 시뮬레이션 캠페인, 과학 학습 데이터셋을 연결하는 오픈소스 유한요소 워크플로.
 - [Alloy](https://github.com/argonrobotics-ai/alloy) - 로봇 학습을 위한 다중 재질 대규모 병렬 Python 물리 엔진으로, Newton, MuJoCo Warp, Warp 기반으로 구축되었습니다. 수천 개의 병렬 GPU 월드에서 강체 로봇, 천, 연체, 모래, 액체를 시뮬레이션하며, AI 코딩 에이전트가 시뮬레이션을 구축·실행할 수 있는 MCP 서버를 제공합니다 (arXiv 2611.16312, 57+ stars, Apache 2.0, 2026)
+- [CalcBasis](https://github.com/CalcBasis/calcbasis) - 나사 체결부, 용접, 배관, 압력 용기, 열교환기, 구조용 강재 및 하중을 다루는 오픈소스 엔지니어링 계산 엔진 및 MCP 서버로, 단위 검증, 적용 가능성 검사, 인용된 표준, LLM 벤치마크 스위트를 제공합니다 (AGPL-3.0, 2026)
 - [Noether (Emmi AI)](https://github.com/Emmi-AI/noether) - transformer 빌딩 블록 기반의 엔지니어링 AI 오픈 소프트웨어 프레임워크로, 팀이 여러 엔지니어링 분야에 걸쳐 산업용 시뮬레이션 모델을 구축·학습·운영할 수 있게 하며, CFD(DrivAerML의 AB-UPT), 외부 공기역학, 열전달용 즉시 사용 가능한 레시피를 포함합니다 (234+ stars, ENPL 비상업 라이선스, 2026)
 
 ### 구조·토목 공학
