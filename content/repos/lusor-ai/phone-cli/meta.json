@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "owner": "lusor-ai",
+  "repo": "phone-cli",
+  "default_branch": "main",
+  "stargazers_count": 49,
+  "topics": [
+    "adb",
+    "ai-agent",
+    "android",
+    "android-automation",
+    "blood",
+    "claude-code",
+    "cli",
+    "codex",
+    "computer-use",
+    "cursor",
+    "ios",
+    "ios-automation",
+    "iphone",
+    "iphone-automation",
+    "mcp",
+    "mcp-server",
+    "mobile-agent",
+    "mobile-automation",
+    "phone-agent",
+    "rust"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+    "committed_at": "2026-12-27T20:13:34Z"
+  },
+  "descriptions": {
+    "de": "Steuere echte iPhones (iOS 27+, ohne Xcode) und Android-Geräte über die Kommandozeile oder MCP.",
+    "en": "Control real iPhones (iOS 27+, zero Xcode) and Androids from the command line or MCP.",
+    "es": "Controla iPhones reales (iOS 27+, sin Xcode) y dispositivos Android desde la línea de comandos o MCP.",
+    "fr": "Contrôlez de vrais iPhones (iOS 27+, sans Xcode) et appareils Android depuis la ligne de commande ou MCP.",
+    "ja": "コマンドラインまたは MCP から実機の iPhone（iOS 27+、Xcode 不要）と Android 端末を操作できます。",
+    "ko": "명령줄이나 MCP를 통해 실제 iPhone(iOS 27+, Xcode 불필요)과 Android 기기를 제어하세요.",
+    "pt": "Controle iPhones reais (iOS 27+, sem Xcode) e dispositivos Android pela linha de comando ou MCP.",
+    "ru": "Управляйте реальными iPhone (iOS 27+, без Xcode) и устройствами Android из командной строки или через MCP.",
+    "zh": "通过命令行或 MCP 控制真实 iPhone（iOS 27+，零 Xcode）和 Android 设备。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+      "translated_at": "2026-12-28T07:29:38Z"
+    },
+    "es": {
+      "source_sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+      "translated_at": "2026-12-28T07:29:38Z"
+    },
+    "fr": {
+      "source_sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+      "translated_at": "2026-12-28T07:29:38Z"
+    },
+    "ja": {
+      "source_sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+      "translated_at": "2026-12-28T07:29:38Z"
+    },
+    "pt": {
+      "source_sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+      "translated_at": "2026-12-28T07:29:38Z"
+    },
+    "ru": {
+      "source_sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+      "translated_at": "2026-12-28T07:29:38Z"
+    },
+    "zh": {
+      "source_sha": "dfdda8eb35857ba543de6f915db69653dcc5475b",
+      "translated_at": "2026-12-28T07:29:38Z"
+    }
+  }
+}
