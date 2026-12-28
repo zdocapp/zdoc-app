@@ -1,15 +1,15 @@
 <a name="top"></a>
 <h1 align="center">
-  <a href="docs/gallery/adaptive/awesome-llm-apps-150k.svg"><img src="docs/gallery/adaptive/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps：AI Agent、Skills 与 RAG 应用。150K GitHub Stars。"></a>
+  <a href="docs/gallery/adaptive/awesome-llm-apps-150k.svg"><img src="docs/gallery/adaptive/awesome-llm-apps-150k.svg" width="100%" alt="Awesome LLM Apps。AI 智能体、技能与 RAG 应用。150K GitHub Stars。"></a>
 </h1>
 
 <div align="center">
 
-基于 Gemini、OpenAI GPT、Claude 及开源模型构建的 AI Agent、Skills 与 RAG 应用。
+基于 Gemini、OpenAI GPT、Claude 以及开源模型构建的 AI Agent、技能与 RAG 应用。
 
-**100% 免费开源。** 克隆、发布、商用均可。
+**100% 免费且开源。** 克隆即可发布，亦可商用。
 
-[🚀 快速开始](#-run-one-now) · [📂 全部项目](#-browse-all-templates) · [📖 教程](https://www.theunwindai.com)
+[🚀 快速开始](#-quick-start) · [📂 所有模板](#-browse-all-templates) · [📖 教程](https://www.theunwindai.com)
 
 </div>
 
@@ -18,211 +18,206 @@
 <table>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="voice_ai_agents/excaliflow_live/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="ExcaliFlow Live 将你的语音转化为可编辑的图表"></a><br>
+      <a href="voice_ai_agents/excaliflow_live/"><img src="docs/gallery/adaptive/excaliflow.svg" alt="ExcaliFlow Live 将你的语音实时转化为可编辑图表"></a><br>
       <a href="voice_ai_agents/excaliflow_live/"><sub><b>ExcaliFlow Live</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="收集理赔信息供理赔审核员评估"></a><br>
+      <a href="voice_ai_agents/insurance_claim_live_agent_team/"><img src="docs/gallery/adaptive/insurance-claim-live-team.svg" alt="收集理赔信息供理算员审核"></a><br>
       <a href="voice_ai_agents/insurance_claim_live_agent_team/"><sub><b>Insurance Claim Live Agent Team</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="plugins/open-capture/"><img src="docs/gallery/adaptive/open-capture.svg" alt="为 Pull Request 录制界面变更过程"></a><br>
+      <a href="plugins/open-capture/"><img src="docs/gallery/adaptive/open-capture.svg" alt="为 Pull Request 录制界面变更"></a><br>
       <a href="plugins/open-capture/"><sub><b>Open Capture</b></sub></a>
     </td>
   </tr>
   <tr>
     <td align="center" width="33%" valign="top">
-      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/adaptive/self-improving-agent-skills.svg" alt="对比 Skill 修改前后的版本差异"></a><br>
+      <a href="agent_skills/self-improving-agent-skills/"><img src="docs/gallery/adaptive/self-improving-agent-skills.svg" alt="对比技能与修订版本"></a><br>
       <a href="agent_skills/self-improving-agent-skills/"><sub><b>Self-Improving Agent Skills</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/adaptive/openbot-pr-review-team.svg" alt="测试 Pull Request 并标记需要审核的 PR"></a><br>
+      <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><img src="docs/gallery/adaptive/openbot-pr-review-team.svg" alt="测试 Pull Request 并标记需要审查的变更"></a><br>
       <a href="advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/"><sub><b>OpenBot Proactive AI Agent</b></sub></a>
     </td>
     <td align="center" width="33%" valign="top">
-      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/adaptive/always-on-hn-briefing.svg" alt="为晨间简报对资讯进行排序"></a><br>
+      <a href="always_on_agents/always_on_hn_briefing_agent/"><img src="docs/gallery/adaptive/always-on-hn-briefing.svg" alt="为每日晨报对热门资讯排序"></a><br>
       <a href="always_on_agents/always_on_hn_briefing_agent/"><sub><b>Always-on HN Briefing Agent</b></sub></a>
     </td>
   </tr>
 </table>
 
-## 🚀 立即运行一个项目
+## 🚀 快速开始
 
-为你的编程 Agent 安装 Project Graveyard：
+在你的编程 Agent 中安装 Project Graveyard 技能：
 
 ```bash
 npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/agent_skills/project-graveyard
 ```
 
-然后问它：*“为什么我总是做不完自己的副业项目？”*
+然后向它提问：*“为什么我总是无法完成自己的业余项目？”*
 
-或者运行 AI Travel Agent。在应用中填入你的 OpenAI 和 SerpAPI 密钥。API 调用可能产生费用。
+或者运行 [ExcaliFlow Live](voice_ai_agents/excaliflow_live/)（需要 Node.js 22+）。打开 `http://127.0.0.1:4188` 即可立即绘图，或在 `.env` 中配置 `GEMINI_API_KEY` 启用语音功能（API 调用可能产生费用）。
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
-cd awesome-llm-apps/starter_ai_agents/ai_travel_agent
-pip install -r requirements.txt
-streamlit run travel_agent.py
+cd awesome-llm-apps/voice_ai_agents/excaliflow_live
+npm install
+npm start
 ```
 
-> 📬 每周发布全新模板。[在 Unwind AI 订阅邮件推送](https://www.theunwindai.com)。
+> 📬 每周上新模板。[通过 Unwind AI 订阅邮件推送](https://www.theunwindai.com)。
 
 ## 📂 浏览全部模板
 
-### 🧩 Agent Skills
+### 🧩 Agent 技能
 
-*为你的编程 Agent 赋予全新能力。一条命令即可安装，用自然语言直接使用。每个 Skill 都包含真实代码，并通过安全与评测 CI 门禁。支持 Claude Code、Codex、Cursor 及其他编程 Agent。[浏览全部 Skills →](agent_skills/)*
+*一条命令安装技能，用自然语言即可调用。[浏览全部技能 →](agent_skills/)*
 
-*   [⚰️ Project Graveyard](agent_skills/project-graveyard/) - 找出你放弃的每一个副业项目，告诉你各自夭折的原因，并帮你把值得捡起的项目做完
-*   [👁️ First Reader](agent_skills/first-reader/) - 在不改写任何一个字的前提下，模拟真实读者阅读你的草稿，报告他们在哪里失去兴趣、在哪里停止阅读以及读完后记住了什么
-*   [🔭 Scope Creep Detector](agent_skills/scope-creep-detector/) - 检查 diff 是否超出了原本声明的改动意图，并建议哪些内容应保留、拆分或补充说明
-*   [🏺 Commit Archaeologist](agent_skills/commit-archaeologist/) - 结合首次引入的 commit、后续编辑、共同变更与意图线索，还原某个文件或代码区域存在的缘由
-*   [🩺 Dependency Doctor](agent_skills/dependency-doctor/) - 检查依赖清单中的标准库锁定、过时 backport、未固定版本项、重复约束及已撤回版本
-*   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - 以 Claude Fable 5.1 为顾问、GPT-6 Astra 为编排器、Gemini 3.8 Flash 为执行器的 Meta Loop
-*   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 将语音碎碎念整理为易于浏览的简报，隔离模型猜测并标记你的观点反转
-*   [🧾 Notary](agent_skills/notary/) - 让 Agent 为它报告的每个数字出示可核验的凭据，避免过时或编造的数据进入你的总结
-*   [📨 Shift Brief](agent_skills/shift-brief/) - 把子任务打包成对方 Agent 可独立上手的任务包交给实验室同伴，发送前会检查缺失文件与泄露的机密信息
-*   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - 使用 Gemini 与 ADK 自动优化 Agent Skills
+*   [⚰️ Project Graveyard](agent_skills/project-graveyard/) - 找出被放弃的业余项目，分析各自搁浅的原因，并判断哪一个值得重启
+*   [👁️ First Reader](agent_skills/first-reader/) - 模拟真实读者通读你的草稿，标出他们失去兴趣停下来的位置
+*   [🔭 Scope Creep Detector](agent_skills/scope-creep-detector/) - 标记 diff 中超出既定意图的变更
+*   [🏺 Commit Archaeologist](agent_skills/commit-archaeologist/) - 根据 git 历史还原某段代码存在的缘由
+*   [🩺 Dependency Doctor](agent_skills/dependency-doctor/) - 检查依赖清单中未锁定版本、过时及冲突的包
+*   [🧠 Advisor Orchestrator Worker](agent_skills/advisor-orchestrator-worker/) - 使用更强模型担任顾问，调度多个并行工作节点
+*   [🎙️ Thinking Out Loud](agent_skills/thinking-out-loud/) - 将语音口述整理成简报，待你确认后再由 Agent 执行
+*   [🧾 Notary](agent_skills/notary/) - 要求 Agent 为报告中的每个数字提供可核查的来源
+*   [📨 Shift Brief](agent_skills/shift-brief/) - 将任务及所需文件打包，方便队友的 Agent 独立接手启动
+*   [♾️ Self-Improving Agent Skills](agent_skills/self-improving-agent-skills/) - 借助 Gemini 与 Google ADK 自动测试并改写你的技能
 
 ### 🔌 编程 Agent 插件
 
-*面向 Antigravity、Claude Code、Codex 和 Cursor 的全功能插件，集成 MCP 服务器、Agent Skills 与 CLI。*
+*适用于 Antigravity、Claude Code、Codex 与 Cursor 的插件，打包集成技能、CLI 与 MCP 服务器。*
 
-*   [🎬 Open Capture](plugins/open-capture/) - 让你的编程 Agent 自动录制 UI 变更，剪辑为清晰的演示视频或带隐私脱敏的 Before/After 对比，并直接准备就绪用于 PR
+*   [🎬 Open Capture](plugins/open-capture/) - 录制界面变更并剪辑成适用于 Pull Request 的演示视频
 
-### 🛠️ 独立应用与工具
+### 🧰 独立应用与工具
 
-*面向日常工作流的独立 Web 应用、创意工具、浏览器扩展与 Agent 操作手册。*
+*开箱即用的 Web 应用、浏览器扩展与 Agent 实用剧本。*
 
-*   [🎨 ExcaliFlow Live](voice_ai_agents/excaliflow_live/) - 口述一个系统，Gemini Live 即可将其绘制出来。可手动编辑，也可通过 MCP 连接 AI Agent。
-*   [🪡 Needle - 全新的查找方式](advanced_llm_apps/needle/) - 由 TypeSafe Jev 驱动的 Chrome 扩展，按语义搜索网页并高亮最具说服力的原文句子
-*   [🌀 Ripple - 改动一处，找出其余需要同步修改之处](advanced_llm_apps/ripple/) - 使用 TypeSafe Jev 与 Gemini，在编辑 Google 文档时发现关联的不一致之处与修改建议
-*   [📺 Take Back Your TV](advanced_llm_apps/take-back-your-tv/) - 只需给编程 Agent 提供一个文件，即可把智能电视满是广告的主屏幕替换成你自己的照片
+*   [🎨 ExcaliFlow Live](voice_ai_agents/excaliflow_live/) - 借助 Gemini Live 在你口述时实时绘制可编辑图表
+*   [🪡 Needle](advanced_llm_apps/needle/) - 基于 TypeSafe Jev 按语义搜索网页并高亮最佳匹配片段
+*   [🌀 Ripple](advanced_llm_apps/ripple/) - 基于 TypeSafe Jev 在编辑 Google Doc 时发现其他需要同步修改的内容
+*   [📺 Take Back Your TV](advanced_llm_apps/take-back-your-tv/) - 将智能电视满屏广告的主屏幕替换为你自己的照片
 
 ### 🌱 入门级 AI Agent
 
-*从一份 CSV 或一篇博客文章开始，再探索能够分析财报电话会或调查公开记录的高级 AI Agent。*
+*从 CSV 表格或旅行计划起步，逐步进阶到财报电话会与公开记录调查。*
 
-*   [🎙️ AI Blog to Podcast Agent](starter_ai_agents/ai_blog_to_podcast_agent/) - 将任意博客 URL 转换为带旁白的播客单集
-*   [❤️‍🩹 AI Breakup Recovery Agent](starter_ai_agents/ai_breakup_recovery_agent/) - 陪伴你走出分手低谷的 Agent 团队
-*   [📊 AI Data Analysis Agent](starter_ai_agents/ai_data_analysis_agent/) - 用自然语言向任意 CSV 或 Excel 文件提问
-*   [🩻 AI Medical Imaging Agent](starter_ai_agents/ai_medical_imaging_agent/) - 使用 Gemini 对 X 光片和扫描影像进行诊断分析
-*   [😂 AI Meme Generator Agent (Browser)](starter_ai_agents/ai_meme_generator_agent_browseruse/) - 通过操控真实浏览器而非调用生图 API 来制作表情包
-*   [🛫 AI Travel Agent (Local & Cloud)](starter_ai_agents/ai_travel_agent/) - 个性化逐日旅行行程规划
-*   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - 自带钱包、按次付费获取所需数据的 Agent — 无需 API Key
-*   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 多个 LLM 分别作答，由一个 Agent 聚合出最佳回答
-*   [📊 xAI Finance Agent](starter_ai_agents/xai_finance_agent/) - 由 Grok 驱动的实时股票分析
-*   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - 基于 OpenAI Agents SDK 的多 Agent 主题研究
-*   [🛡️ AI Agent Governance](advanced_ai_agents/single_agent_apps/ai_agent_governance/) - 设置规则，允许、阻止或要求人工审批 Agent 的操作
-*   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) - 输入空间照片，输出翻新方案与照片级效果图
-*   [🧠 DevPulse AI - 多 Agent 技术信号情报](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - 聚合技术信号并评分，生成每日情报简报
-*   [📊 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team) - 基于 Gemini 3 的多 Agent 创业投资尽调分析
-*   [🤝 AI Consultant Agent](advanced_ai_agents/single_agent_apps/ai_consultant_agent) - 结合实时网页研究的市场分析与战略建议
-*   [🏗️ AI System Architect Agent](advanced_ai_agents/single_agent_apps/ai_system_architect_r1/) - 结合 DeepSeek R1 推理与 Claude 的系统架构评审
-*   [💰 AI Financial Coach Agent](advanced_ai_agents/multi_agent_apps/ai_financial_coach_agent/) - 个性化预算、债务与储蓄分析
-*   [🎬 AI Movie Production Agent](advanced_ai_agents/single_agent_apps/ai_movie_production_agent/) - 根据一句话电影构想生成剧本草稿与选角建议
-*   [📈 AI Investment Agent](advanced_ai_agents/single_agent_apps/ai_investment_agent/) - 基于 Yahoo Finance 数据的股票对比报告
-*   [📡 Earnings Call Analyst Agent](advanced_ai_agents/single_agent_apps/earnings_call_analyst_agent/) - 将 YouTube 财报电话会转化为与播放进度同步的分析师工作台
-*   [🏋️‍♂️ AI Health & Fitness Agent](advanced_ai_agents/single_agent_apps/ai_health_fitness_agent/) - 根据个人目标定制饮食与训练计划
-*   [🚀 AI Product Launch Intelligence Agent](advanced_ai_agents/multi_agent_apps/product_launch_intelligence_agent) - 面向竞品发布的 Go-to-Market 市场情报
-*   [🔍 AI Fraud Investigation Agent](advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent/) - 交叉核对公开记录，标记存在异常的机构
-*   [🗞️ AI Journalist Agent](advanced_ai_agents/single_agent_apps/ai_journalist_agent/) - 针对任意主题进行调研、撰写与编辑文章
-*   [🧠 AI Mental Wellbeing Agent](advanced_ai_agents/multi_agent_apps/ai_mental_wellbeing_agent/) - 协同制定心理健康支持计划的 Agent 团队
-*   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - 会前为你准备背景资料、行业洞察与策略简报
-*   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - 借助 EvoAgentX 自我改写工作流的 Agent
-*   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team) - 实时生成竞品销售作战卡
+*   [📊 AI Data Analysis Agent](starter_ai_agents/ai_data_analysis_agent/) - 用自然语言对任意 CSV 或 Excel 文件提问分析
+*   [🛫 AI Travel Agent](starter_ai_agents/ai_travel_agent/) - 使用 OpenAI 或本地模型规划逐日行程
+*   [💸 AI x402 Paying Agent](starter_ai_agents/ai_x402_paying_agent/) - 通过自有钱包按次付费获取数据，无需订阅
+*   [🔄 Mixture of Agents](starter_ai_agents/mixture_of_agents/) - 向多个大语言模型提出同一问题并融合各方回答
+*   [🔍 OpenAI Research Agent](starter_ai_agents/openai_research_agent/) - 通过多个 Agent 协同调研主题并撰写带引用的报告
+*   [🛡️ AI Agent Governance](advanced_ai_agents/single_agent_apps/ai_agent_governance/) - 对每次 Agent 操作执行放行、拦截或请求人工审批
+*   [🏚️ AI Home Renovation Agent](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent/) - 将房间照片转化为装修方案与 Nano Banana Pro 效果图
+*   [🧠 DevPulse AI](advanced_ai_agents/multi_agent_apps/devpulse_ai/) - 汇集 GitHub、arXiv 与 Hacker News 信号评分并生成统一摘要
+*   [💼 AI VC Due Diligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team/) - 调研初创公司并撰写投资分析报告
+*   [🤝 AI Consultant Agent](advanced_ai_agents/single_agent_apps/ai_consultant_agent/) - 在线调研市场并提出战略建议
+*   [🏗️ AI System Architect Agent](advanced_ai_agents/single_agent_apps/ai_system_architect_r1/) - 使用 DeepSeek R1 与 Claude 评审软件架构
+*   [💰 AI Financial Coach Agent](advanced_ai_agents/multi_agent_apps/ai_financial_coach_agent/) - 分析你的预算、负债与储蓄并制定理财计划
+*   [🎬 AI Movie Production Agent](advanced_ai_agents/single_agent_apps/ai_movie_production_agent/) - 根据你的创意起草剧本大纲并推荐演员阵容
+*   [📈 AI Investment Agent](advanced_ai_agents/single_agent_apps/ai_investment_agent/) - 结合 Yahoo Finance 数据与公司新闻对比股票
+*   [📡 Earnings Call Analyst Agent](advanced_ai_agents/single_agent_apps/earnings_call_analyst_agent/) - 同步播放进度分析 YouTube 财报电话会
+*   [🏋️‍♂️ AI Health & Fitness Agent](advanced_ai_agents/single_agent_apps/ai_health_fitness_agent/) - 围绕你的目标制定饮食与训练计划
+*   [🚀 AI Product Launch Intelligence Agent](advanced_ai_agents/multi_agent_apps/product_launch_intelligence_agent/) - 研究竞争对手的产品发布策略
+*   [🕵️ AI Fraud Investigation Agent](advanced_ai_agents/single_agent_apps/ai_fraud_investigation_agent/) - 标记公开记录存在矛盾的托育机构
+*   [🗞️ AI Journalist Agent](advanced_ai_agents/single_agent_apps/ai_journalist_agent/) - 针对任意主题开展调研、撰写并编辑文章
+*   [💚 AI Mental Wellbeing Agent](advanced_ai_agents/multi_agent_apps/ai_mental_wellbeing_agent/) - 通过 Agent 团队制定心理健康支持计划
+*   [📑 AI Meeting Agent](advanced_ai_agents/single_agent_apps/ai_meeting_agent/) - 为会议准备背景资料、行业洞察与沟通策略
+*   [🧬 AI Self-Evolving Agent](advanced_ai_agents/multi_agent_apps/ai_self_evolving_agent/) - 使用 EvoAgentX 将目标转化为代码并自动检查修复
+*   [👨🏻‍💼 AI Sales Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_sales_intelligence_agent_team/) - 基于实时竞品调研生成销售作战卡
 
-### 🛰️ 常驻型 Agent（Always-on）
+### ⏰ 常驻后台 Agent
 
-*按计划或事件在后台持续运行的 Agent，监测上下文变化、判断值得关注的事项，并主动推送更新、产出物或执行操作。*
+*按计划在后台持续运行，并在需要你关注时主动汇报。*
 
-*   [📰 Always-on Hacker News Briefing Agent](always_on_agents/always_on_hn_briefing_agent/) - 定时巡检并向 Slack 或邮件推送按热度排序的每日简报
-*   [📡 Release Radar Agent](always_on_agents/release_radar_agent/) - 监测依赖项版本发布，及时通报破坏性变更、废弃项、安全修复与主版本升级
+*   [📰 Always-on Hacker News Briefing Agent](always_on_agents/always_on_hn_briefing_agent/) - 每日向 Slack 或邮箱发送排序精选简报
+*   [📡 Release Radar Agent](always_on_agents/release_radar_agent/) - 针对破坏性变更、安全更新与主要依赖发布向你发出预警
 
-### 🤝 多 Agent 团队
+### 🤝 多 Agent 协作团队
 
-*多个 Agent 协同合作，完成复杂的跨领域任务。*
+*由多个各司其职的 Agent 分工协作完成同一项任务。*
 
-*   [🟢 Antigravity SDK Agent Fleet](advanced_ai_agents/multi_agent_apps/agent_substrate_fleet/) - 回放共享 20 个工作节点的 100 个 Gemini Helium Agent，观察每个 Agent 在切换工作节点时如何保留各自文件
-*   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) - 基于竞品官网构建结构化竞品拆解报告
-*   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) - 由设计专家 Agent 集群产出完整游戏概念
-*   [👨‍⚖️ AI Legal Agent Team (Cloud & Local)](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) - 覆盖法律研究、合同审查与策略制定的完整法务团队
-*   [💼 AI Recruitment Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_recruitment_agent_team/) - 从简历筛选到面试安排的端到端招聘流程
-*   [🏠 AI Real Estate Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_real_estate_agent_team) - 房源检索、市场分析与购房推荐
-*   [💻 Multimodal Coding Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_coding_agent_team/) - 拍下编程题照片，获取经过沙箱验证的解答
-*   [🎨 🍌 Multimodal UI/UX Feedback Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team/) - 落地页反馈并自动生成优化版本
-*   [🌏 AI Travel Planner Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/) - 由多 Agent 团队联手打造的完整旅行行程
-*   [⚖️ LLM Panel Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/llm_panel_agent_team/) - 三家模型盲审同一份 diff，随后匿名展开辩论
-*   [🔍 AI PR Review Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/) - 基于 Gemini 的 Google ADK 团队，每周在 OpenBot 中克隆并测试你仓库的新 PR
+*   [🟢 Antigravity SDK Agent Fleet](advanced_ai_agents/multi_agent_apps/agent_substrate_fleet/) - 展示 100 个 Agent 如何共享 20 个工作节点并持久化各自文件
+*   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/) - 将竞品官网转化为详尽分析报告
+*   [🎨 AI Game Design Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team/) - 由游戏设计专家团队协作打磨游戏构想
+*   [👨‍⚖️ AI Legal Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_legal_agent_team/) - 支持云端或本地审查合同并规划法律策略
+*   [💼 AI Recruitment Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_recruitment_agent_team/) - 筛选简历、起草回复并安排面试
+*   [🏠 AI Real Estate Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_real_estate_agent_team/) - 搜寻房源、分析市场并给出推荐选项
+*   [💻 Multimodal Coding Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_coding_agent_team/) - 根据照片解答编程问题并运行代码
+*   [🖌️ Multimodal UI/UX Feedback Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team/) - 评审落地页设计并生成改进版本
+*   [🌏 AI Travel Planner Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/) - 规划行程中的机票、酒店、活动与预算
+*   [⚖️ LLM Panel Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/llm_panel_agent_team/) - 让三个模型分别审查代码 diff 后展开辩论
+*   [🔍 AI PR Review Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_pr_review_agent_team/) - 每周在 OpenBot 中克隆并测试仓库的新 Pull Request
 
-### 🗣️ 语音 AI Agent
+### 🔊 语音 AI Agent
 
-*构建支持实时对话、语音生成和多模态交互的 Voice AI Agents。*
+*能听会说，部分还能通过摄像头实时“看见”画面的 Agent。*
 
-*   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - 根据你的位置、兴趣与节奏定制自助语音导览
-*   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - 基于自有文档提供有据可依的语音客服回复
-*   [🛡️ Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/) - 基于 Gemini 3.8 Live 的语音理赔受理，自动撰写现场记录、通过摄像头查看损伤并绘制事故草图
+*   [🎧 AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/) - 根据你的位置与兴趣生成语音步行导览
+*   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/) - 基于你自己的文档以语音解答客服问题
+*   [🛡️ Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/) - 通过语音受理理赔并借助摄像头检查受损情况
 
-### 🖼️ 生成式 UI 与 Agent 前端
+### 🪟 生成式 UI 与 Agentic 前端
 
-*构建能够生成交互式界面的 AI Agent，涵盖实时仪表盘、知识图谱、可编辑组件以及 MCP 应用。*
+*在工作过程中动态构建界面的 Agent：仪表盘、知识图谱、组件与 MCP 应用。*
 
-*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - 描述一个 MCP 应用，即可获得实时沙箱实例
-*   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - 将文档或代码转化为知识图谱，双击任意节点即可深入探索
-*   [🎮 AI Negotiation Battle Simulator](advanced_ai_agents/multi_agent_apps/ai_negotiation_battle_simulator/) - 实时观看两个 AI Agent 逐轮报价、谈判达成交易
-*   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - 通过对话生成可直接用于生产的 shadcn 组件
-*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - 在对话中描述仪表盘，图表即在实时画布上自动组装
-*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - 在对话中体验模拟机票和酒店预订，或管理看板
-*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - 每一次工具调用都渲染为实时工作区卡片的深度研究工具
-*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 将预算、储蓄与债务规划渲染为交互式卡片
-*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - 由对话驱动、你与 Agent 协同操作的看板应用
+*   [🛠️ AI MCP App Builder](generative_ui_agents/ai-mcp-app-builder/) - 根据描述构建 MCP 应用并在沙箱中运行
+*   [🧠 AI Knowledge Explorer](generative_ui_agents/ai-knowledge-explorer/) - 将文档或代码转化为可交互探索的知识图谱
+*   [🎮 AI Negotiation Battle Simulator](advanced_ai_agents/multi_agent_apps/ai_negotiation_battle_simulator/) - 实时演示两个 Agent 就一辆二手车讨价还价
+*   [🎛️ AI Shadcn Component Generator](generative_ui_agents/ai-shadcn-component-generator/) - 根据自然语言提示词生成 shadcn/ui 组件
+*   [📊 AI Dashboard Canvas Agent](generative_ui_agents/ai-dashboard-canvas-agent/) - 在对话过程中向仪表盘实时添加图表与指标
+*   [✈️ MCP Apps Generative UI Showcase](generative_ui_agents/mcp-apps-generative-ui-showcase/) - 在对话中完成模拟旅行预订并操作看板
+*   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/) - 在工作区中以实时卡片呈现每一步研究进展
+*   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/) - 以交互式卡片展示预算、储蓄与偿债计划
+*   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/) - 提供由你与 Agent 共同编辑的协作看板
 
-### 🎮 自主游戏 Agent
+### 🎮 自主博弈 Agent
 
-*观看 AI Agent 使用不同的大语言模型、策略与实时走法校验，在经典游戏中展开对弈。*
+*两个 Agent 同台对弈，每一步走法均由规则严格校验。*
 
-*   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 白方 Agent 对战黑方 Agent，每步落子均经合法性校验
-*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - 两个不同的 LLM 逐回合展开对决
+*   [♟️ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/) - 让两个 Agent 进行国际象棋对弈，每步落子均经合法性校验
+*   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/) - 让两个不同的大语言模型逐回合进行井字棋对战
 
-### ♾️ MCP AI Agent
+### 🔗 MCP AI Agent
 
-*构建通过 Model Context Protocol（MCP）连接工具、API 与数据源的 AI Agent。*
+*通过 Model Context Protocol（MCP）访问工具、API 与数据的 Agent。*
 
-*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 在升级依赖前发现破坏性变更。
-*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 将任务路由至连接不同 MCP 服务器的专用 Agent。
-*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - 将 OpenAI 函数调用连接到远程 MCP 服务器。
-*   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - 用自然语言操控真实浏览器。
+*   [📦 Dependency Upgrade Advisor](mcp_ai_agents/dependency_upgrade_advisor/) - 在升级依赖包之前提前发现破坏性变更
+*   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/) - 将每个请求路由给配备专属 MCP 工具的专家 Agent
+*   [🔌 OpenAI Remote MCP Tool Bridge](mcp_ai_agents/openai_remote_mcp_bridge/) - 将 OpenAI 函数调用连接到远程 MCP 服务器
+*   [🌐 Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/) - 用自然语言指令操控真实浏览器
 
-### 📀 RAG（检索增强生成）
+### 📚 RAG（检索增强生成）
 
-*构建包含 Agentic 检索、混合搜索、知识图谱、多模态嵌入与可验证引用的 RAG 流水线。*
+*基于你自己的文档回答问题，从基础流水线到能够核验出处的 Agent 一应俱全。*
 
-*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - 跨文本、PDF、图像、音频与视频进行检索。
-*   [🎬 Multimodal Video Moment Finder](advanced_llm_apps/multimodal_video_moment_finder/) - 描述一个场景或上传截图，即可跳转到视频中对应的时刻。
-*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 借助 GraphRAG 追踪跨文档关联关系。
-*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 逐条校验引用来源，证据不足时拒绝作答。
-*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 捕捉财报分析中的幻觉数字。
-*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 评估检索到的文档质量并纠正薄弱结果。
-*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - 针对图表、图像与 PDF 页面直接提问。
-*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 为每个问题自动选择最合适的数据库。
-*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - 在本地结合关键词检索、向量检索与重排序。
-*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma/) - 通过 Ollama 在本地运行嵌入与生成。
-*   [🐋 Qwen 3 Local RAG Reasoning Agent](rag_tutorials/qwen_local_rag/) - 使用 Qwen、Gemma 或 DeepSeek 与文档对话。
-*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - 当文档信息不足时自动改写查询并联网搜索。
-*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 从零构建你的第一条检索流水线。
+*   [🧬 Multimodal Agentic RAG](rag_tutorials/multimodal_agentic_rag/) - 检索文本、PDF、图像、音频与视频并附带引用出处
+*   [🎬 Multimodal Video Moment Finder](advanced_llm_apps/multimodal_video_moment_finder/) - 根据文字描述或截图定位视频中的对应片段
+*   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/) - 跨文档追踪关联并标明引用来源
+*   [📎 Typed Agentic RAG with Pydantic AI](rag_tutorials/agentic_typed_rag_pydanticai/) - 严格校验每一条引用，无法证实则拒绝作答
+*   [🧾 Financial Claim Verifier](rag_tutorials/financial_claim_verifier/) - 捕获 AI 在财报问答中出现的错误数字
+*   [🔄 Corrective RAG (CRAG)](rag_tutorials/corrective_rag/) - 评估检索到的文档质量并修正较弱结果
+*   [🖼️ Vision RAG](rag_tutorials/vision_rag/) - 针对图表、图像与 PDF 页面回答问题
+*   [📠 RAG with Database Routing](rag_tutorials/rag_database_routing/) - 将每个问题路由至最合适的数据库
+*   [🖥️ Local Hybrid Search RAG](rag_tutorials/local_hybrid_search_rag/) - 在本地结合关键词搜索、向量检索与重排序
+*   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma/) - 使用 Ollama 在本地运行向量嵌入与文本生成
+*   [🐋 Qwen 3 Local RAG Reasoning Agent](rag_tutorials/qwen_local_rag/) - 使用 Qwen、Gemma 或 DeepSeek 与本地文档对话
+*   [🤔 Gemini Agentic RAG](rag_tutorials/gemini_agentic_rag/) - 当文档信息不足时自动改写查询并联网搜索
+*   [⛓️ Basic RAG Chain](rag_tutorials/rag_chain/) - 使用 LangChain 流水线解答研究论文相关问题
 
-### 🧑‍🏫 AI Agent 框架速成课程
+### 🎓 AI Agent 框架速成课
 
-*通过动手实践的 Python 教程从零学习构建 AI Agent，从第一个 Agent 一路进阶到多 Agent 系统。*
+*循序渐进的 Python 实战课程，带你从第一个 Agent 迈向多 Agent 系统。*
 
-*   🔵 **[Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/)** · 9 个模块，涵盖工具、MCP、记忆、回调、插件与多 Agent 工作流。
-*   🟢 **[OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/)** · 11 个模块，涵盖函数调用、护栏（Guardrails）、交接（Handoffs）、运行追踪与实时语音 Agent。
+*   [🔵 Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/) - 通过 9 个模块涵盖工具、记忆、回调与 Agent 团队
+*   [🟢 OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/) - 通过 11 个模块涵盖安全护栏、任务移交与语音能力
 
 ---
 
 <div align="center">
 
-⭐ **[给仓库点个 Star](https://github.com/Shubhamsaboo/awesome-llm-apps/stargazers)**，在新模板发布时第一时间收到通知。
+⭐ **[为仓库点个 Star](https://github.com/Shubhamsaboo/awesome-llm-apps/stargazers)**，帮助更多人发现它。
 
 <sub>
 <!-- Keep these links. Translations will automatically update with the README. -->
@@ -236,6 +231,6 @@ streamlit run travel_agent.py
 <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=zh">中文</a>
 </sub>
 
-<sub>Apache-2.0 · 详见 <a href="LICENSE">LICENSE</a> · Fork、发布、商用均可。</sub>
+<sub>基于 <a href="LICENSE">Apache-2.0 许可证</a>发布。</sub>
 
 </div>
