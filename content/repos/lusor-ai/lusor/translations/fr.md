@@ -1,11 +1,15 @@
-[![Démo Lusor : transformez les applications mobiles en données prêtes pour les agents et agissez sur un véritable iPhone](.github/assets/lusor-demo.gif)](https://github.com/user-attachments/assets/de5c5705-5ec2-48ab-b1e8-5ccf006c7cf6) <!-- gif-preview -->
+[![Lusor : amenez les agents sur mobile. De vrais Cloud iPhones et Androids. Open Source.](.github/assets/lusor-readme-header.png)](https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4)
 
 <p align="center">
-  <a href="https://docs.lusor.ai"><img src="https://img.shields.io/badge/docs-docs.lusor.ai-111111" alt="Docs"></a>
-  <a href="https://www.npmjs.com/package/@lusor/sdk"><img src="https://img.shields.io/npm/v/@lusor/sdk?color=111111&label=%40lusor%2Fsdk" alt="@lusor/sdk sur npm"></a>
-  <a href="https://www.npmjs.com/package/lusor-ai"><img src="https://img.shields.io/npm/v/lusor-ai?color=111111&label=lusor-ai" alt="lusor-ai sur npm"></a>
-  <a href="NOTICE"><img src="https://img.shields.io/badge/license-MIT-111111" alt="Licence MIT"></a>
-  <a href="https://github.com/lusor-ai/lusor"><img src="https://img.shields.io/github/stars/lusor-ai/lusor?style=flat&color=111111" alt="Étoiles GitHub"></a>
+  <a href="https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4"><strong>Regarder la vidéo du produit</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://docs.lusor.ai"><img src="https://badgen.net/badge/docs/docs.lusor.ai/111111" alt="Docs"></a>
+  <a href="https://www.npmjs.com/package/@lusor/sdk"><img src="https://badgen.net/npm/v/@lusor/sdk?color=111111&label=%40lusor%2Fsdk" alt="@lusor/sdk sur npm"></a>
+  <a href="https://www.npmjs.com/package/lusor-ai"><img src="https://badgen.net/npm/v/lusor-ai?color=111111&label=lusor-ai" alt="lusor-ai sur npm"></a>
+  <a href="NOTICE"><img src="https://badgen.net/badge/license/MIT/111111" alt="Licence MIT"></a>
+  <a href="https://github.com/lusor-ai/lusor"><img src="https://badgen.net/github/stars/lusor-ai/lusor?color=111111&label=stars" alt="Étoiles GitHub"></a>
 </p>
 
 <p align="center">
