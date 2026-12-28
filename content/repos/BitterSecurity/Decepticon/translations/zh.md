@@ -240,7 +240,7 @@ decepticon
 
 `/new` 会保留已保存的对话和终端滚屏记录，不会创建新的演练或更改目标授权范围。`/plan` 和 `/new` 不接受任何参数。
 
-上述新增快捷键和斜杠命令便利功能对应当前 `main` 分支，包含尚未发布的改动。源码合并不会自动更新已安装的镜像。请参阅[版本历史](CHANGELOG.md)、[完整 CLI 参考](docs/cli-reference.md#slash-commands)与[升级行为说明](docs/cli-experience.md#upgrade-behavior)。
+上述新增快捷键和斜杠命令便利功能对应当前 `main` 分支，包含尚未发布的改动。源码合并不会自动更新已安装的镜像。请参阅[版本历史](CHAGELOG.md)、[完整 CLI 参考](docs/cli-reference.md#slash-commands)与[升级行为说明](docs/cli-experience.md#upgrade-behavior)。
 
 ### 在 Claude Code 或 Codex 中使用
 
@@ -370,7 +370,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 | Neo4j 知识图谱 | [知识图谱](docs/knowledge-graph.md) |
 | 端到端演练工作流 | [演练工作流](docs/engagement-workflow.md) |
 | 攻击性疫苗闭环 | [攻击性疫苗](docs/offensive-vaccine.md) |
-| 发布历史 | [更新日志](CHANGELOG.md) |
+| 发布历史 | [更新日志](CHAGELOG.md) |
 | 为 Decepticon 做出贡献 | [贡献指南](docs/contributing.md) |
 
 ---

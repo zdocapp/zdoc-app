@@ -241,7 +241,7 @@ Entrée envoie ; Maj+Entrée, Alt+Entrée ou Ctrl+J ajoute une ligne. Haut/Bas r
 
 `/new` conserve les conversations enregistrées et l'historique de défilement du terminal ; il ne crée pas d'autre engagement et ne modifie pas l'autorisation cible. `/plan` et `/new` ne prennent aucun argument.
 
-Les nouveaux raccourcis et commandes slash décrits ci-dessus concernent la branche `main` actuelle, y compris des modifications non publiées. Une fusion dans le code source ne met pas à jour les images installées. Consultez l'[historique des versions](CHANGELOG.md), la [référence complète de la CLI](docs/cli-reference.md#slash-commands) et le [comportement de mise à jour](docs/cli-experience.md#upgrade-behavior).
+Les nouveaux raccourcis et commandes slash décrits ci-dessus concernent la branche `main` actuelle, y compris des modifications non publiées. Une fusion dans le code source ne met pas à jour les images installées. Consultez l'[historique des versions](CHAGELOG.md), la [référence complète de la CLI](docs/cli-reference.md#slash-commands) et le [comportement de mise à jour](docs/cli-experience.md#upgrade-behavior).
 
 ### Utilisation depuis Claude Code ou Codex
 
@@ -371,7 +371,7 @@ Configuration via `decepticon onboard`. → **[Référence complète des modèle
 | Graphe de connaissances Neo4j | [Graphe de connaissances](docs/knowledge-graph.md) |
 | Workflow d'engagement de bout en bout | [Workflow d'engagement](docs/engagement-workflow.md) |
 | Boucle Offensive Vaccine | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| Historique des versions | [Journal des modifications](CHANGELOG.md) |
+| Historique des versions | [Journal des modifications](CHAGELOG.md) |
 | Contribuer à Decepticon | [Contribuer](docs/contributing.md) |
 
 ---

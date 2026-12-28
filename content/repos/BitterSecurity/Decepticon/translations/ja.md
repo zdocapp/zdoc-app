@@ -240,7 +240,7 @@ Enter で送信し、Shift+Enter、Alt+Enter、または Ctrl+J で改行しま�
 
 `/new` は保存済みの会話やターミナルのスクロールバックを保持します。新しいエンゲージメントを作成したり、ターゲットの承認を変更したりすることはありません。`/plan` と `/new` は引数を取りません。
 
-上記の新規ショートカットやスラッシュコマンドの利便機能は、未リリースの変更を含む現在の `main` ブランチに基づいています。ソースのマージによってインストール済みのイメージが自動更新されることはありません。[バージョン履歴](CHANGELOG.md)、[完全な CLI リファレンス](docs/cli-reference.md#slash-commands)、および[アップグレード時の動作](docs/cli-experience.md#upgrade-behavior)を参照してください。
+上記の新規ショートカットやスラッシュコマンドの利便機能は、未リリースの変更を含む現在の `main` ブランチに基づいています。ソースのマージによってインストール済みのイメージが自動更新されることはありません。[バージョン履歴](CHAGELOG.md)、[完全な CLI リファレンス](docs/cli-reference.md#slash-commands)、および[アップグレード時の動作](docs/cli-experience.md#upgrade-behavior)を参照してください。
 
 ### Claude Code / Codex から使用する
 
@@ -370,7 +370,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 | Neo4j ナレッジグラフ | [ナレッジグラフ](docs/knowledge-graph.md) |
 | エンドツーエンドのエンゲージメントワークフロー | [エンゲージメントワークフロー](docs/engagement-workflow.md) |
 | Offensive Vaccine ループ | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| リリース履歴 | [変更履歴](CHANGELOG.md) |
+| リリース履歴 | [変更履歴](CHAGELOG.md) |
 | Decepticon へのコントリビュート | [コントリビュート](docs/contributing.md) |
 
 ---

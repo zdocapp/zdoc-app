@@ -241,7 +241,7 @@ Enter sendet; Shift+Enter, Alt+Enter oder Ctrl+J fügt einen Zeilenumbruch hinzu
 
 `/new` behält gespeicherte Unterhaltungen und den Terminal-Scrollback bei; es erstellt kein neues Engagement und ändert keine Zielautorisierung. `/plan` und `/new` nehmen keine Argumente entgegen.
 
-Die oben genannten neuen Tastenkürzel und Slash-Komfortfunktionen beschreiben den aktuellen Stand von `main`, einschließlich unveröffentlichter Änderungen. Ein Merge im Quellcode aktualisiert keine installierten Images. Siehe [Versionshistorie](CHANGELOG.md), die [vollständige CLI-Referenz](docs/cli-reference.md#slash-commands) und das [Upgrade-Verhalten](docs/cli-experience.md#upgrade-behavior).
+Die oben genannten neuen Tastenkürzel und Slash-Komfortfunktionen beschreiben den aktuellen Stand von `main`, einschließlich unveröffentlichter Änderungen. Ein Merge im Quellcode aktualisiert keine installierten Images. Siehe [Versionshistorie](CHAGELOG.md), die [vollständige CLI-Referenz](docs/cli-reference.md#slash-commands) und das [Upgrade-Verhalten](docs/cli-experience.md#upgrade-behavior).
 
 ### Verwendung mit Claude Code oder Codex
 
@@ -371,7 +371,7 @@ Konfiguration über `decepticon onboard`. → **[Vollständige Modellreferenz & 
 | Neo4j-Wissensgraph | [Wissensgraph](docs/knowledge-graph.md) |
 | End-to-End-Engagement-Workflow | [Engagement-Workflow](docs/engagement-workflow.md) |
 | Offensive-Vaccine-Kreislauf | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| Release-Historie | [Changelog](CHANGELOG.md) |
+| Release-Historie | [Changelog](CHAGELOG.md) |
 | Zu Decepticon beitragen | [Mitwirken](docs/contributing.md) |
 
 ---

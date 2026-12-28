@@ -241,7 +241,7 @@ Enter отправляет; Shift+Enter, Alt+Enter или Ctrl+J добавля�
 
 `/new` сохраняет историю диалогов и буфер прокрутки терминала; команда не создаёт новое взаимодействие и не меняет авторизацию цели. `/plan` и `/new` не принимают аргументов.
 
-Описанные выше новые сочетания клавиш и команды с косой чертой относятся к текущей ветке `main`, включая невыпущенные изменения. Слияние в исходном коде не обновляет установленные образы. См. [историю версий](CHANGELOG.md), [полный справочник CLI](docs/cli-reference.md#slash-commands) и [поведение при обновлении](docs/cli-experience.md#upgrade-behavior).
+Описанные выше новые сочетания клавиш и команды с косой чертой относятся к текущей ветке `main`, включая невыпущенные изменения. Слияние в исходном коде не обновляет установленные образы. См. [историю версий](CHAGELOG.md), [полный справочник CLI](docs/cli-reference.md#slash-commands) и [поведение при обновлении](docs/cli-experience.md#upgrade-behavior).
 
 ### Использование из Claude Code или Codex
 
@@ -371,7 +371,7 @@ pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
 | Граф знаний Neo4j | [Граф знаний](docs/knowledge-graph.md) |
 | Сквозной рабочий процесс взаимодействия | [Рабочий процесс взаимодействия](docs/engagement-workflow.md) |
 | Цикл Offensive Vaccine | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| История релизов | [Журнал изменений](CHANGELOG.md) |
+| История релизов | [Журнал изменений](CHAGELOG.md) |
 | Участие в разработке Decepticon | [Участие в проекте](docs/contributing.md) |
 
 ---
