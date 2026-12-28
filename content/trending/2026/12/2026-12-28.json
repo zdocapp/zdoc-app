@@ -1,29 +1,29 @@
 {
   "schema_version": 1,
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T00:01:07.974Z",
+  "updated_at": "2026-12-28T06:58:23.275Z",
   "repos": [
     {
       "rank": 1,
       "owner": "Thysrael",
       "repo": "Horizon",
       "url": "https://github.com/Thysrael/Horizon",
-      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "description": "📡 Your personal AI news radar. Less noise, more signal. | 用 AI 构建你专属的新闻雷达",
       "descriptions": {
-        "de": "📡 Dein eigener KI-gestützter News-Radar. Erstellt tägliche Briefings auf Englisch und Chinesisch. | 用 AI 构建你专属的新闻雷达",
-        "en": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
-        "es": "📡 Tu propio radar de noticias impulsado por IA. Genera informes diarios en inglés y chino. | 用 AI 构建你专属的新闻雷达",
-        "fr": "📡 Votre propre radar d'actualités propulsé par l'IA. Génère des briefings quotidiens en anglais et en chinois. | 用 AI 构建你专属的新闻雷达",
-        "ja": "📡 AI を活用した自分専用のニュースレーダー。英語と中国語で毎日のブリーフィングを生成。 | 用 AI 构建你专属的新闻雷达",
-        "ko": "📡 AI 기반의 나만의 뉴스 레이더. 영어와 중국어로 매일 브리핑을 생성합니다. | 用 AI 构建你专属的新闻雷达",
-        "pt": "📡 Seu próprio radar de notícias com IA. Gera briefings diários em inglês e chinês. | 用 AI 构建你专属的新闻雷达",
-        "ru": "📡 Ваш собственный новостной радар на базе ИИ. Создаёт ежедневные сводки на английском и китайском языках. | 用 AI 构建你专属的新闻雷达",
-        "zh": "📡 用 AI 构建你专属的新闻雷达，每日生成中英文简报。| 用 AI 构建你专属的新闻雷达"
+        "de": "📡 Dein persönliches AI-Nachrichtenradar. Weniger Rauschen, mehr Signal.",
+        "en": "📡 Your personal AI news radar. Less noise, more signal.",
+        "es": "📡 Tu radar personal de noticias con AI. Menos ruido, más señal.",
+        "fr": "📡 Votre radar personnel d'actualités AI. Moins de bruit, plus de signal.",
+        "ja": "📡 あなた専用の AI ニュースレーダー。ノイズを減らし、重要なシグナルを届ける。",
+        "ko": "📡 나만의 AI 뉴스 레이더. 노이즈는 줄이고, 핵심 시그널만 더 많이.",
+        "pt": "📡 Seu radar pessoal de notícias com AI. Menos ruído, mais sinal.",
+        "ru": "📡 Ваш персональный AI-радар новостей. Меньше шума, больше сигнала.",
+        "zh": "📡 用 AI 构建你专属的新闻雷达。更少噪音，更多有效信号。"
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 20997,
-      "forks": 2830,
+      "stars": 21658,
+      "forks": 2887,
       "today_stars": 1579,
       "built_by": [
         {
@@ -67,8 +67,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 8947,
-      "forks": 822,
+      "stars": 9565,
+      "forks": 857,
       "today_stars": 770,
       "built_by": [
         {
@@ -102,8 +102,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 126642,
-      "forks": 11475,
+      "stars": 127456,
+      "forks": 11537,
       "today_stars": 1913,
       "built_by": [
         {
@@ -152,8 +152,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 8032,
-      "forks": 1151,
+      "stars": 8312,
+      "forks": 1165,
       "today_stars": 675,
       "built_by": [
         {
@@ -192,8 +192,8 @@
       },
       "language": "C++",
       "language_color": "#f34b7d",
-      "stars": 15942,
-      "forks": 2747,
+      "stars": 16149,
+      "forks": 2769,
       "today_stars": 649,
       "built_by": [
         {
@@ -242,8 +242,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 87150,
-      "forks": 7104,
+      "stars": 87546,
+      "forks": 7125,
       "today_stars": 963,
       "built_by": [
         {
@@ -287,8 +287,8 @@
       },
       "language": "JavaScript",
       "language_color": "#f1e05a",
-      "stars": 11290,
-      "forks": 695,
+      "stars": 11472,
+      "forks": 707,
       "today_stars": 504,
       "built_by": [
         {
@@ -332,8 +332,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 116275,
-      "forks": 14112,
+      "stars": 116514,
+      "forks": 14130,
       "today_stars": 204,
       "built_by": [
         {
@@ -382,8 +382,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 1140,
-      "forks": 225,
+      "stars": 1404,
+      "forks": 256,
       "today_stars": 227,
       "built_by": [
         {
@@ -432,8 +432,8 @@
       },
       "language": "JavaScript",
       "language_color": "#f1e05a",
-      "stars": 14408,
-      "forks": 1471,
+      "stars": 15241,
+      "forks": 1528,
       "today_stars": 1529,
       "built_by": [
         {
@@ -477,8 +477,8 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 9511,
-      "forks": 1444,
+      "stars": 9643,
+      "forks": 1456,
       "today_stars": 200,
       "built_by": [
         {
@@ -527,8 +527,8 @@
       },
       "language": "TypeScript",
       "language_color": "#3178c6",
-      "stars": 1714,
-      "forks": 246,
+      "stars": 2002,
+      "forks": 259,
       "today_stars": 58,
       "built_by": [
         {
@@ -572,8 +572,8 @@
       },
       "language": "Python",
       "language_color": "#3572A5",
-      "stars": 8066,
-      "forks": 832,
+      "stars": 8231,
+      "forks": 844,
       "today_stars": 230,
       "built_by": [
         {
