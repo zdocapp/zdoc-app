@@ -1,0 +1,276 @@
+# blood-phone
+
+<p align="center">
+  <a href="https://github.com/lusor-ai/blood-phone/actions/workflows/ci.yml"><img src="https://github.com/lusor-ai/blood-phone/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://www.npmjs.com/package/blood-phone"><img src="https://badgen.net/npm/v/blood-phone" alt="npm 版本"></a>
+  <a href="LICENSE"><img src="https://badgen.net/badge/license/MIT/blue" alt="许可证：MIT"></a>
+  <a href="https://blood-lang.org"><img src="https://badgen.net/badge/written%20in/Blood/B91C1C" alt="使用 Blood 编写"></a>
+</p>
+
+<p align="center">
+  <a href="https://x.com/lusor_ai"><img src="https://shieldcn.dev/badge/Follow_on_X-000000.svg?size=sm&logoColor=fff&logo=x" alt="在 X 上关注"></a>
+  <a href="https://discord.gg/9tET4gQPV4"><img src="https://shieldcn.dev/badge/Join_the_Discord-5865F2.svg?size=sm&logoColor=fff&logo=discord" alt="加入 Discord"></a>
+  <a href="https://lusor.ai"><img src="https://shieldcn.dev/badge/Visit_lusor.ai-111111.svg?size=sm&logoColor=fff" alt="访问 lusor.ai"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">快速开始</a> ·
+  <a href="#compared-with-appium-410">Appium 对比</a> ·
+  <a href="#cli-commands">命令</a> ·
+  <a href="#mcp-server">MCP（一键安装）</a> ·
+  <a href="#benchmarks">基准测试</a>
+</p>
+
+<!-- Keep these links. Translations will automatically update with the README. -->
+[Deutsch](https://zdoc.app/de/lusor-ai/blood-phone) | 
+[English](https://zdoc.app/en/lusor-ai/blood-phone) | 
+[Español](https://zdoc.app/es/lusor-ai/blood-phone) | 
+[Français](https://zdoc.app/fr/lusor-ai/blood-phone) | 
+[日本語](https://zdoc.app/ja/lusor-ai/blood-phone) | 
+[한국어](README.ko.md) | 
+[Português](https://zdoc.app/pt/lusor-ai/blood-phone) | 
+[Русский](https://zdoc.app/ru/lusor-ai/blood-phone) | 
+[中文](https://zdoc.app/zh/lusor-ai/blood-phone)
+
+![blood-phone：从终端控制 iPhone 和 Android 手机](.github/assets/blood-phone-hero.jpg)
+
+首个使用 Blood 构建的手机控制工具。仅需一个 1.53 MiB 的纯 Blood 二进制文件，即可通过终端或 MCP 控制 Android 和 iPhone 设备，在 iOS 27+ 上无需安装 Xcode。
+
+`blood-phone` 零第三方 Blood 包、零 `std.Unsafe`、零 C FFI、零 Blood TLS 或加密实现。使用 Blood `0.0.22` 编译为单个原生可执行文件，冷启动中位数为 1.17 ms，支持带代际标识的 `{ ref, seq }` 快照引用、Markdown 屏幕输出以及内置的 stdio JSON-RPC 2.0 MCP 服务器。
+
+- **二进制体积。** 剥离符号后为 1.53 MiB（`1,605,008` 字节，Linux x86_64）
+- **冷启动时间。** 中位数 1.17 ms（`--version`，25 次运行）
+- **依赖项。** 0 个外部 Blood 包、0 处 `std.Unsafe`、0 处 C FFI、0 处 Blood TLS
+- **协议。** 固定参数列表的本地 Android `adb`、无需 Xcode 的 iOS 27+ 配套 `phone` 辅助程序（USB、Wi-Fi、Tailscale）、回环 HTTP iPhone WebDriverAgent（`--wda-url`）以及 stdio JSON-RPC 2.0 MCP（11 个工具）
+
+### 与 Appium 4.1.0 对比
+
+| 指标 | Appium 4.1.0（`xcuitest` + `uiautomator2`） | `blood-phone` 0.2.0 | 差异 |
+| --- | ---: | ---: | ---: |
+| 安装占用空间 | 142 MiB（15,419 个文件） | 1.53 MiB（1 个二进制文件） | 小 93 倍 |
+| `--version` 冷启动（25 次中位数） | 621 ms | 1.17 ms | 快 500 倍以上 |
+| 外部包 | 205 个包 | 0 个包 | 零依赖 |
+
+在 Linux x86_64（AMD EPYC 7F72，Node 22.23.4）上通过 `npm i --omit=dev --ignore-scripts appium appium-xcuitest-driver appium-uiautomator2-driver` 测得。Appium 是一个支持多种驱动程序的完整 WebDriver 服务器；`blood-phone` 在 Android 上使用 `adb`，在无需 Xcode 的 iOS 27+ 上使用配套 `phone` 辅助程序，在 iOS 27 之前的系统或模拟器上使用回环 WebDriverAgent。启动数据衡量的是 `--version` 进程冷启动时间，而非点击延迟。
+
+> Blood `0.0.22` 仍是 pre-alpha 阶段的语言与编译器。如需浏览器 CDP、本地 Live View、录制、应用地图或可选的云手机，请使用 Rust 版 [phone-cli](https://github.com/lusor-ai/phone-cli) 二进制文件或 [lusor.ai](https://lusor.ai)。
+
+## 快速开始
+
+使用 `curl` 安装预构建二进制文件（当 `PATH` 中尚无 `phone` 时，也会获取经 SHA-256 校验的配套 `phone` 辅助程序到 `~/.blood-phone/bin/phone`；设置 `BLOOD_PHONE_NO_IOS_HELPER=1` 可跳过）：
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/lusor-ai/blood-phone/main/install.sh | sh
+```
+
+或者通过 `npx` 运行（首次运行设备命令时会下载并通过 SHA-256 校验平台二进制文件及配套的 iOS 27+ 辅助程序）：
+
+```sh
+npx -y blood-phone devices
+npx -y blood-phone doctor
+npx -y blood-phone read -i
+```
+
+或者安装独立的 Pi 包（[`pi-blood-phone`](https://www.npmjs.com/package/pi-blood-phone)），在 Pi 内获得 11 个 `blood_phone_*` 工具和 `/blood-phone` 命令：
+
+```sh
+pi install npm:pi-blood-phone
+```
+
+验证环境并读取手机屏幕：
+
+```bash
+blood-phone doctor
+blood-phone devices
+blood-phone snapshot -i
+blood-phone read -i
+```
+
+## 从源码构建
+
+需要 Blood `0.0.22` 工具链（`PATH` 中需包含 `blood`）。
+
+```bash
+blood --all-errors check
+blood lint
+blood test
+blood build --release -o ./blood-phone
+```
+
+## CLI 命令
+
+![用于控制 Android 和 iPhone 的 blood-phone 终端输出](.github/assets/blood-phone-demo.png)
+
+所有命令默认输出紧凑文本，`read` 命令默认输出 Markdown。可在参数列表的任意位置传入 `--format compact`、`--format markdown`（别名 `md`）或 `--format json`（或 `--json`）。
+
+```bash
+# Inspect attached phones and local drivers
+blood-phone --version
+blood-phone devices --json
+blood-phone doctor
+
+# Read the screen with generational seq and e0..eN refs
+blood-phone snapshot -i
+blood-phone snapshot --format md
+blood-phone read -i
+
+# Tap by snapshot ref, coordinates, or 0-based live selector
+blood-phone tap e4 --seq 1
+blood-phone tap 540 659
+blood-phone tap --text "Network & internet" --index 0
+
+# Type text into the focused field or a targeted element
+blood-phone type "wifi"
+blood-phone type "wifi" --ref e2 --seq 2 --clear --submit
+
+# Swipe, scroll, press keys, open apps or URLs, and capture PNG screenshots
+blood-phone swipe up --ms 250
+blood-phone swipe 540 1600 540 600 --ms 300
+blood-phone scroll down --amount 0.4
+blood-phone press back
+blood-phone press home
+blood-phone open com.android.settings
+blood-phone open https://example.com
+blood-phone screenshot ./screen.png
+blood-phone screenshot --base64 --json
+
+# Start the built-in pure-Blood stdio MCP server
+blood-phone mcp
+
+# Deterministic offline XML formatting
+blood-phone format --file bench/fixtures/medium_feed.xml --format default
+blood-phone format --file bench/fixtures/medium_feed.xml --format compact
+blood-phone format --file bench/fixtures/medium_feed.xml --format markdown --seq 1
+```
+
+### Markdown 输出
+
+`blood-phone read` 和 `blood-phone snapshot --format markdown` 会输出整洁的 Markdown，并在多轮交互中保留带编号的 `eN` 引用：
+
+```markdown
+# com.android.settings
+
+> seq: 1 | screen: 1080x2400
+
+- [e0] text "Settings"
+- **[e1]** button "Network & internet"
+```
+
+可交互控件使用加粗的引用标签（`**[e1]**`）。非交互节点使用普通引用标签（`[e0]`）。
+
+### 全局参数
+
+| 参数 | 说明 |
+| --- | --- |
+| `-d`, `--device <id-or-name>` | 当连接了多台设备时，指定 Android 序列号、iOS 27+ UDID 或设备名称，或回环 WDA URL。 |
+| `--wda-url <url>` | 指定 iPhone WebDriverAgent 的回环 `http://` URL（`127.0.0.1`、`localhost` 或 `[::1]`）。 |
+| `--session`, `--id <name>` | 用于跨轮次快照持久化的会话标识符（默认按设备自动生成）。 |
+| `--format <fmt>` | 输出格式：`compact`、`markdown`（别名 `md`）或 `json`。 |
+| `--json` | 对所有命令和错误都在 stdout 上输出严格的 JSON。 |
+| `-V`, `--version` | 打印版本号。 |
+| `-h`, `--help` | 打印根命令或子命令的用法说明。 |
+
+### 命令参考
+
+| 命令 | 摘要 |
+| --- | --- |
+| `devices` | 列出本地 Android（`adb`）、无需 Xcode 的 iOS 27+（原生辅助程序）以及回环 iPhone（WDA）设备。 |
+| `doctor` | 检查 Blood 运行时、Android `adb`、无需 Xcode 的 iOS 27+ 辅助程序以及回环 iPhone WDA 的就绪状态。 |
+| `snapshot`（`tree`） | 读取带有单调递增 `seq` 和 `e0..eN` 引用的 UI 树。传入 `-i` 仅显示可交互元素。 |
+| `read` | 将 UI 树读取为带 `seq` 和 `e0..eN` 引用的 Markdown。传入 `-i` 仅显示可交互元素。 |
+| `tap` | 通过快照引用（`e0 --seq 1`）、坐标（`x y`）或从 0 开始的实时选择器（`--text`、`--desc`、`--res`、`--index`）进行点击。 |
+| `type` | 在当前焦点输入框或目标元素（`--ref`、`--seq`、`--clear`、`--submit`）中输入 ASCII 或 Unicode 文本。 |
+| `swipe` | 按基本方向（`up`、`down`、`left`、`right`）或坐标（`x1 y1 x2 y2`）配合 `--ms` 进行滑动。 |
+| `scroll` | 按指定方向滚动内容，`--amount` 取值范围为 `[0.05, 0.95]`。 |
+| `press` | 按下 `home`、`back`、`enter`、`backspace`、`tab`、`escape`、`up`、`down`、`left`、`right`、`recent`、`search`、`volume-up`、`volume-down` 或 `power`。 |
+| `open` | 打开应用别名、Android 包名或 iOS bundle ID，或经过校验的 URL。 |
+| `screenshot` | 将 PNG 截图保存到磁盘，或输出 RFC 4648 base64（`--base64`）。 |
+| `mcp` | 运行按换行符分隔的 stdio JSON-RPC 2.0 MCP 服务器。 |
+| `format` | 离线解析并格式化 Android `uiautomator dump` XML 文件。 |
+
+## MCP 服务器
+
+`blood-phone mcp` 运行一个纯 Blood 实现的 stdio JSON-RPC 2.0 MCP 服务器（`protocolVersion` `2025-03-26`）。它通过 `std.io.StdinLineReader` 读取按换行符分隔的请求，通过 `std.io.StdoutWriter` 为每个请求写入一行响应，并在每条消息后刷新缓冲区，不会向 stdout 输出调试日志。
+
+一条命令即可为 Claude Code 或 Codex 完成安装：
+
+```sh
+claude mcp add blood-phone -- npx -y blood-phone mcp
+codex mcp add blood-phone -- npx -y blood-phone mcp
+```
+
+或者在 [Cursor](https://cursor.com/en/install-mcp?name=blood-phone&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJsb29kLXBob25lIiwibWNwIl19) 或 [VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=blood-phone&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22blood-phone%22%2C%22mcp%22%5D%7D) 中一键安装。在 Claude Code 中，也可以运行 `/plugin install blood-phone --marketplace lusor-ai/blood-phone`。
+
+也可以手动添加到任意 stdio MCP 宿主：
+
+```json
+{
+  "mcpServers": {
+    "blood-phone": {
+      "command": "npx",
+      "args": ["-y", "blood-phone", "mcp"]
+    }
+  }
+}
+```
+
+如果已通过 `install.sh` 安装了原生二进制文件，可将 `"command"` 设为 `"blood-phone"`、`"args"` 设为 `["mcp"]`，以彻底省去 Node 的启动开销。
+
+### 暴露的 MCP 工具
+
+| 工具 | 参数 | 说明 |
+| --- | --- | --- |
+| `phone_devices` | `wdaUrl?` | 列出本地 Android 和回环 iPhone 设备。 |
+| `phone_doctor` | `wdaUrl?` | 检查本地驱动程序的就绪状态。 |
+| `phone_snapshot` | `interactive?`, `format?`（`compact`、`markdown`、`json`）, `device?`, `wdaUrl?`, `session?` | 捕获带代际标识的 UI 快照。 |
+| `phone_read` | `interactive?`, `device?`, `wdaUrl?`, `session?` | 将屏幕内容捕获为整洁的 Markdown。 |
+| `phone_tap` | `ref?`, `seq?`, `x?`, `y?`, `text?`, `desc?`, `res?`, `index?`, `device?`, `wdaUrl?`, `session?` | 通过引用、坐标或从 0 开始的实时选择器进行点击。 |
+| `phone_type` | `text`, `ref?`, `seq?`, `targetText?`, `desc?`, `res?`, `index?`, `clear?`, `submit?`, `device?`, `wdaUrl?`, `session?` | 在当前焦点输入框或目标元素中输入文本。 |
+| `phone_swipe` | `direction?`, `x1?`, `y1?`, `x2?`, `y2?`, `ms?`, `device?`, `wdaUrl?`, `session?` | 按方向或坐标滑动。 |
+| `phone_scroll` | `direction`, `amount?`, `device?`, `wdaUrl?`, `session?` | 滚动当前屏幕。 |
+| `phone_press` | `key`, `device?`, `wdaUrl?`, `session?` | 按下硬件键或键盘按键。 |
+| `phone_open` | `target`, `device?`, `wdaUrl?`, `session?` | 打开应用别名、包名或 bundle ID，或 URL。 |
+| `phone_screenshot` | `device?`, `wdaUrl?`, `session?` | 捕获 PNG 截图并以内联 MCP `image` 块形式返回（不向宿主机写入文件）。 |
+
+遇到 `stale_ref` 时，`tools/call` 会返回 `isError: true`，同时在 `content` 中提供可读的最新屏幕文本、在 `structuredContent` 中提供完整的最新快照对象（`expectedSeq`、`currentSeq`、`screen`），让调用方在一轮内即可选取新引用并重试。
+
+## 架构与安全边界
+
+- **Android（`src/adb.blood`）。** 通过 `std.sys.Process` 以固定 argv 调用 `adb`。支持通过 Wi-Fi（`adb connect` 与无线调试）、USB `adb` 以及 Android 模拟器连接手机。会校验 RFC 3986 URL 协议，并对传给 `adb shell am start` 的 URL 参数进行 POSIX 单引号转义。
+- **iPhone iOS 27+ 零 Xcode 模式（`src/ios_native.blood`）。** 通过 `std.sys.Process` 以固定 argv、30 秒超时且零 Shell 插值的方式调用来自 [phone-cli](https://github.com/lusor-ai/phone-cli) 的配套 `phone` 二进制文件。查找顺序依次为 `BLOOD_PHONE_IOS_HELPER`（若指向不存在或不可执行的路径则明确报错）、`BLOOD_PHONE_HELPER_DIR/phone`、`~/.blood-phone/bin/phone`、`PATH` 中的 `phone` 以及 `PATH` 中的 `phone-cli`。无需 Xcode 和 WebDriverAgent 即可通过 USB、Wi-Fi 和 Tailscale 工作，同时保留 `blood-phone` 自有的 `~/.blood-phone/sessions/` 引用存储、`stale_ref` 处理、Markdown 输出和 11 工具 stdio MCP 服务器。设置 `BLOOD_PHONE_NO_IOS_HELPER=1` 可在 `install.sh` 和 `npx blood-phone` 中禁用辅助程序自动下载。
+- **iPhone iOS 27 之前版本及模拟器（`src/wda.blood`）。** 使用 `std.sys.Net` 和 `std.sys.Poll` 通过回环 TCP（`http://127.0.0.1:8100`、`http://localhost:8100` 或 `http://[::1]:8100`）进行明文 HTTP/1.1 通信。支持经由隔离本地隧道（`--wda-url`）、USB `iproxy` 或 iOS 模拟器连接 WebDriverAgent。拒绝 `https://`、内嵌凭据、查询字符串和非回环主机。
+- **类型化效应（`src/interact.blood`、`src/mcp.blood`）。** 将设备 I/O 建模为 Blood `service DeviceTransport` 效应，将 MCP 分发建模为 `service McpExecutor`，使所有交互、`stale_ref` 连续性和 JSON-RPC 分发测试都能在零宿主机 I/O 的类型化模拟层上运行。
+- **受限会话状态（`src/session.blood`）。** 将跨轮次快照原子化持久化到 `~/.blood-phone/sessions/`（或 `BLOOD_PHONE_SESSION_DIR` / `PHONE_CLI_SESSION_DIR`），具备 `0700` 目录权限校验、`0600` 文件权限、非阻塞独占建议锁、通过 `lstat` 拒绝符号链接以及设备不匹配时的 fail-closed 检查。
+- **Blood 安全不变量。** 零 `std.Unsafe`、零 C FFI、零第三方包，且零 Blood TLS 或加密代码。
+
+## 基准测试
+
+在 Linux x86_64（AMD EPYC 7F72、Blood `0.0.22`、`rustc 1.94.1`、`bun 1.4.4`、`node v22.23.4`）上测得。完整方法论、SHA-256 字节一致性校验与注意事项见 [BENCHMARKS.md](BENCHMARKS.md)。
+
+| 指标 | TypeScript（Bun / Node） | Rust（`phone` / `lusor-format`） | Blood（`blood-phone`） |
+| --- | ---: | ---: | ---: |
+| 剥离符号后的发布版二进制体积 | 102.34 MiB（Bun 运行时） | 6.60 MiB `phone` / 0.53 MiB bench | 1.45 MiB |
+| `--version` 冷启动（25 次中位数 / p95） | 13.24 / 15.02 ms（Bun），45.48 / 53.42 ms（Node 包装器） | 1.76 / 2.68 ms（`phone`），1.32 / 2.09 ms（bench） | 1.17 / 1.68 ms |
+| 单次 CLI 格式化（`medium_feed.xml`，中位数 / p95） | 30.61 / 35.55 ms | 1.48 / 2.20 ms | 1.92 / 2.58 ms |
+| 进程内 `large_catalog.xml` default（中位数 / p95） | 5,957.5 / 8,583.8 us | 763.5 / 947.9 us | 1,547.9 / 2,091.1 us |
+| 进程内 `large_catalog.xml` compact（中位数 / p95） | 3,494.2 / 4,820.5 us | 496.2 / 561.0 us | 990.3 / 1,350.7 us |
+| 3 份 XML 测试样本与 269 个黄金用例的输出字节一致性 | 基线 | 完全一致 | 完全一致 |
+
+## 注意事项
+
+- **Blood `0.0.22` 处于 pre-alpha 阶段。** 编译器和标准库仍较年轻，请将 `blood-phone` 视为高速本地 CLI 和参考实现，而非经过加固的生产级运行时。
+- **预构建二进制文件仅提供 macOS Apple Silicon（`arm64`）和 Linux（`x86_64`）版本。** 其他架构需要使用 Blood `0.0.22` 工具链从源码构建。
+- **Blood 二进制文件内不含 TLS 或云端模式。** Android 通过本地 `adb`（Wi-Fi、USB 或模拟器）运行，iOS 27+ iPhone 通过配套 `phone` 辅助程序（USB、Wi-Fi 或 Tailscale）零 Xcode 运行，iOS 27 之前版本或模拟器使用回环 WebDriverAgent（`--wda-url`）。如需浏览器 CDP、Live View、录制、应用地图或 `--cloud` 云手机，请使用 [phone-cli](https://github.com/lusor-ai/phone-cli)。
+
+## 需要浏览器 CDP、Live View 或托管云手机？
+
+`blood-phone` 覆盖确定性的本地 Android（`adb`）、零 Xcode 的 iOS 27+（通过配套 `phone` 辅助程序）以及回环 iPhone（WebDriverAgent）控制，零 Blood TLS 且零第三方 Blood 包。
+
+- **浏览器 CDP、Live View、录制与应用地图。** 请使用 [phone-cli](https://github.com/lusor-ai/phone-cli)（`npx phone-cli`）。其 Rust 二进制文件增加了 Safari 和 Chrome CDP、本地浏览器 Live View、录制与监听流水线、应用地图以及 `phone wda` Xcode 配置。
+- **无人值守或并行云手机。** 请使用 [Lusor](https://lusor.ai) 获取托管的云端 iPhone 和 Android 设备，支持 Live View、回放、代理以及 `phone-cli` 中的 `--cloud` 模式。
+
+## 许可证
+
+MIT。详见 [LICENSE](LICENSE) 和 [NOTICE](NOTICE)。
+
+**项目初衷。** 我们打造 [Lusor](https://lusor.ai) 是为了让 AI 智能体能够控制真实的 iPhone 和 Android 手机。我们想探索用 Blood 构建一个零依赖的手机 CLI 和 MCP 服务器，究竟能做到多小、多快。

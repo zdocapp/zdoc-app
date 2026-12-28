@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "owner": "lusor-ai",
+  "repo": "blood-phone",
+  "default_branch": "main",
+  "stargazers_count": 39,
+  "topics": [
+    "adb",
+    "ai-agent",
+    "android",
+    "android-automation",
+    "blood",
+    "claude-code",
+    "cli",
+    "codex",
+    "computer-use",
+    "cursor",
+    "developer-tools",
+    "ios",
+    "ios-automation",
+    "iphone",
+    "mcp",
+    "mcp-server",
+    "mobile-agent",
+    "mobile-automation",
+    "phone-agent",
+    "phone-cli"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+    "committed_at": "2026-12-27T23:30:47Z"
+  },
+  "descriptions": {
+    "de": "Reine Blood-CLI für Mobiltelefone und stdio-MCP-Server (1,5 MB einzelne Binärdatei, ~1 ms Kaltstart, null Abhängigkeiten). Für Xcode-freies iOS 27+ siehe lusor-ai/phone-cli.",
+    "en": "Pure-Blood mobile phone CLI and stdio MCP server (1.5 MB single binary, ~1 ms cold start, zero deps). For zero-Xcode iOS 27+ see lusor-ai/phone-cli.",
+    "es": "CLI para teléfonos móviles y servidor MCP stdio en puro Blood (binario único de 1.5 MB, arranque en frío de ~1 ms, cero dependencias). Para iOS 27+ sin Xcode consulta lusor-ai/phone-cli.",
+    "fr": "CLI mobile et serveur MCP stdio en pur Blood (binaire unique de 1,5 Mo, démarrage à froid ~1 ms, zéro dépendance). Pour iOS 27+ sans Xcode, voir lusor-ai/phone-cli.",
+    "ja": "純粋な Blood 製モバイル端末 CLI および stdio MCP サーバー（1.5 MB 単一バイナリ、コールドスタート約 1 ms、依存関係ゼロ）。Xcode 不要の iOS 27+ は lusor-ai/phone-cli を参照。",
+    "ko": "순수 Blood 기반 모바일 폰 CLI 및 stdio MCP 서버(1.5 MB 단일 바이너리, ~1 ms 콜드 스타트, 의존성 제로). Xcode 없는 iOS 27+는 lusor-ai/phone-cli 참고.",
+    "pt": "CLI para celulares e servidor MCP stdio em puro Blood (binário único de 1,5 MB, inicialização a frio de ~1 ms, zero dependências). Para iOS 27+ sem Xcode, veja lusor-ai/phone-cli.",
+    "ru": "Мобильный CLI и stdio MCP-сервер на чистом Blood (единый бинарник 1,5 МБ, холодный старт ~1 мс, ноль зависимостей). Для iOS 27+ без Xcode см. lusor-ai/phone-cli.",
+    "zh": "纯 Blood 编写的手机控制 CLI 与 stdio MCP 服务器（1.5 MB 单二进制文件、约 1 ms 冷启动、零依赖）。零 Xcode 的 iOS 27+ 支持请见 lusor-ai/phone-cli。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+      "translated_at": "2026-12-28T07:15:33Z"
+    },
+    "es": {
+      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+      "translated_at": "2026-12-28T07:15:33Z"
+    },
+    "fr": {
+      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+      "translated_at": "2026-12-28T07:15:33Z"
+    },
+    "ja": {
+      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+      "translated_at": "2026-12-28T07:15:33Z"
+    },
+    "pt": {
+      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+      "translated_at": "2026-12-28T07:15:33Z"
+    },
+    "ru": {
+      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+      "translated_at": "2026-12-28T07:15:33Z"
+    },
+    "zh": {
+      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
+      "translated_at": "2026-12-28T07:15:33Z"
+    }
+  }
+}
