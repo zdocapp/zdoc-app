@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "updated_at": "2026-12-28T00:01:07.974Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "Thysrael",
+      "repo": "Horizon",
+      "url": "https://github.com/Thysrael/Horizon",
+      "description": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+      "descriptions": {
+        "de": "📡 Dein eigener KI-gestützter News-Radar. Erstellt tägliche Briefings auf Englisch und Chinesisch. | 用 AI 构建你专属的新闻雷达",
+        "en": "📡 Your own AI-powered news radar. Generates daily briefings in English & Chinese. | 用 AI 构建你专属的新闻雷达",
+        "es": "📡 Tu propio radar de noticias impulsado por IA. Genera informes diarios en inglés y chino. | 用 AI 构建你专属的新闻雷达",
+        "fr": "📡 Votre propre radar d'actualités propulsé par l'IA. Génère des briefings quotidiens en anglais et en chinois. | 用 AI 构建你专属的新闻雷达",
+        "ja": "📡 AI を活用した自分専用のニュースレーダー。英語と中国語で毎日のブリーフィングを生成。 | 用 AI 构建你专属的新闻雷达",
+        "ko": "📡 AI 기반의 나만의 뉴스 레이더. 영어와 중국어로 매일 브리핑을 생성합니다. | 用 AI 构建你专属的新闻雷达",
+        "pt": "📡 Seu próprio radar de notícias com IA. Gera briefings diários em inglês e chinês. | 用 AI 构建你专属的新闻雷达",
+        "ru": "📡 Ваш собственный новостной радар на базе ИИ. Создаёт ежедневные сводки на английском и китайском языках. | 用 AI 构建你专属的新闻雷达",
+        "zh": "📡 用 AI 构建你专属的新闻雷达，每日生成中英文简报。| 用 AI 构建你专属的新闻雷达"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 20997,
+      "forks": 2830,
+      "today_stars": 1579,
+      "built_by": [
+        {
+          "username": "Thysrael",
+          "profile_url": "https://github.com/Thysrael",
+          "avatar": "https://avatars.githubusercontent.com/u/72613958?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        },
+        {
+          "username": "SanderYaz",
+          "profile_url": "https://github.com/SanderYaz",
+          "avatar": "https://avatars.githubusercontent.com/u/23101420?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "0x0funky",
+      "repo": "agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "descriptions": {
+        "de": "Agent-Skills, die eine Anfrage in 2D-Spielgrafik verwandeln: Charaktere, Bewegungen, Karten und inzwischen ganze Spiele, die du im Browser spielen kannst.",
+        "en": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+        "es": "Skills de agentes que convierten una petición en arte de juego 2D: personajes, movimientos, mapas y ahora juegos completos que puedes jugar en el navegador.",
+        "fr": "Des skills d'agents qui transforment une demande en art de jeu 2D : personnages, mouvements, cartes et désormais des jeux complets jouables dans le navigateur.",
+        "ja": "リクエストを 2D ゲームアートに変える Agent スキル：キャラクター、モーション、マップ、そして今ではブラウザで遊べるゲーム全体まで。",
+        "ko": "요청을 2D 게임 아트로 바꿔 주는 Agent 스킬: 캐릭터, 동작, 맵, 그리고 이제는 브라우저에서 플레이할 수 있는 완성된 게임까지.",
+        "pt": "Skills de agentes que transformam um pedido em arte de jogo 2D: personagens, movimentos, mapas e agora jogos completos que você pode jogar no navegador.",
+        "ru": "Навыки агентов, превращающие запрос в 2D-игровую графику: персонажи, движения, карты и теперь целые игры, в которые можно играть в браузере.",
+        "zh": "将请求转化为 2D 游戏美术的 Agent 技能：角色、动作、地图，如今还能生成可在浏览器中游玩的完整游戏。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 8947,
+      "forks": 822,
+      "today_stars": 770,
+      "built_by": [
+        {
+          "username": "0x0funky",
+          "profile_url": "https://github.com/0x0funky",
+          "avatar": "https://avatars.githubusercontent.com/u/148287731?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "Panniantong",
+      "repo": "Agent-Reach",
+      "url": "https://github.com/Panniantong/Agent-Reach",
+      "description": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+      "descriptions": {
+        "de": "Gib deinem AI-Agenten Augen, um das gesamte Internet zu sehen. Lese und durchsuche Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — ein CLI, null API-Gebühren.",
+        "en": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees.",
+        "es": "Dale a tu agente de AI ojos para ver todo internet. Lee y busca en Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — un CLI, cero tarifas de API.",
+        "fr": "Donnez à votre agent AI des yeux pour voir tout Internet. Lisez et recherchez sur Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — un seul CLI, zéro frais d'API.",
+        "ja": "AI エージェントにインターネット全体を見る目を。Twitter、Reddit、YouTube、GitHub、Bilibili、XiaoHongShu の読み取りと検索を 1 つの CLI で、API 料金ゼロ。",
+        "ko": "AI 에이전트에 인터넷 전체를 볼 수 있는 눈을 부여하세요. Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu를 하나의 CLI로 읽고 검색하며 API 비용은 제로입니다.",
+        "pt": "Dê ao seu agente de AI olhos para ver toda a internet. Leia e pesquise no Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — um CLI, zero taxas de API.",
+        "ru": "Дайте вашему AI-агенту глаза, чтобы видеть весь интернет. Читайте и ищите в Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — один CLI, без платы за API.",
+        "zh": "为你的 AI agent 装上看见整个互联网的眼睛。读取并搜索 Twitter、Reddit、YouTube、GitHub、Bilibili、XiaoHongShu——一个 CLI，零 API 费用。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 126642,
+      "forks": 11475,
+      "today_stars": 1913,
+      "built_by": [
+        {
+          "username": "Panniantong",
+          "profile_url": "https://github.com/Panniantong",
+          "avatar": "https://avatars.githubusercontent.com/u/73925474?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "LohseZSai",
+          "profile_url": "https://github.com/LohseZSai",
+          "avatar": "https://avatars.githubusercontent.com/u/116092574?s=40&v=4"
+        },
+        {
+          "username": "remote-controlled-man",
+          "profile_url": "https://github.com/remote-controlled-man",
+          "avatar": "https://avatars.githubusercontent.com/u/134844631?s=40&v=4"
+        },
+        {
+          "username": "nyxst4ck",
+          "profile_url": "https://github.com/nyxst4ck",
+          "avatar": "https://avatars.githubusercontent.com/u/289980115?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "sergebulaev",
+      "repo": "linkedin-skills",
+      "url": "https://github.com/sergebulaev/linkedin-skills",
+      "description": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+      "descriptions": {
+        "de": "Claude-Skills für LinkedIn. 12 Claude Code- und Codex-Skills, die natürlich klingende LinkedIn-Beiträge schreiben, Kommentare mit Wirkung verfassen, deinen Feed analysieren und eine Veröffentlichungsfrequenz aufbauen – alles direkt aus deinem Terminal. Content Engineering von Creative Content Crafts. MIT.",
+        "en": "Claude skills for LinkedIn. 12 Claude Code and Codex skills that write human-sounding LinkedIn posts, craft comments that get noticed, analyze your feed, and build a publishing cadence, all from your terminal. Content engineering by Creative Content Crafts. MIT.",
+        "es": "Skills de Claude para LinkedIn. 12 skills de Claude Code y Codex que escriben publicaciones de LinkedIn con tono humano, redactan comentarios que llaman la atención, analizan tu feed y establecen una cadencia de publicación, todo desde tu terminal. Ingeniería de contenido por Creative Content Crafts. MIT.",
+        "fr": "Skills Claude pour LinkedIn. 12 skills Claude Code et Codex qui rédigent des publications LinkedIn au ton naturel, créent des commentaires qui attirent l'attention, analysent votre fil et établissent un rythme de publication, le tout depuis votre terminal. Ingénierie de contenu par Creative Content Crafts. MIT.",
+        "ja": "LinkedIn 向け Claude スキル。自然な文体の LinkedIn 投稿を作成し、注目を集めるコメントを書き、フィードを分析して投稿ペースを構築する 12 個の Claude Code / Codex スキルを、すべてターミナルから利用可能。コンテンツエンジニアリングは Creative Content Crafts による。MIT。",
+        "ko": "LinkedIn용 Claude 스킬. 사람이 쓴 듯한 LinkedIn 게시물 작성, 눈에 띄는 댓글 작성, 피드 분석, 게시 주기 구축을 터미널에서 모두 수행하는 12개의 Claude Code 및 Codex 스킬. 콘텐츠 엔지니어링: Creative Content Crafts. MIT.",
+        "pt": "Skills do Claude para LinkedIn. 12 skills de Claude Code e Codex que escrevem posts de LinkedIn com tom humano, elaboram comentários que chamam atenção, analisam seu feed e estabelecem uma cadência de publicação, tudo pelo seu terminal. Engenharia de conteúdo por Creative Content Crafts. MIT.",
+        "ru": "Skills для Claude в LinkedIn. 12 skills для Claude Code и Codex, которые пишут естественно звучащие посты в LinkedIn, создают комментарии, привлекающие внимание, анализируют вашу ленту и выстраивают график публикаций — всё прямо из терминала. Контент-инжиниринг от Creative Content Crafts. MIT.",
+        "zh": "面向 LinkedIn 的 Claude 技能。12 个 Claude Code 和 Codex 技能，可在终端中撰写自然流畅的 LinkedIn 帖子、打造引人注目的评论、分析你的信息流并建立发布节奏。内容工程由 Creative Content Crafts 提供。MIT。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 8032,
+      "forks": 1151,
+      "today_stars": 675,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "sergebulaev",
+          "profile_url": "https://github.com/sergebulaev",
+          "avatar": "https://avatars.githubusercontent.com/u/241980?s=40&v=4"
+        },
+        {
+          "username": "Prasadkurapati",
+          "profile_url": "https://github.com/Prasadkurapati",
+          "avatar": "https://avatars.githubusercontent.com/u/183766227?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "google",
+      "repo": "or-tools",
+      "url": "https://github.com/google/or-tools",
+      "description": "Google's Operations Research tools:",
+      "descriptions": {
+        "de": "Googles Operations-Research-Tools:",
+        "en": "Google's Operations Research tools:",
+        "es": "Herramientas de investigación de operaciones de Google:",
+        "fr": "Outils de recherche opérationnelle de Google :",
+        "ja": "Google のオペレーションズリサーチツール:",
+        "ko": "Google의 운영 연구 도구:",
+        "pt": "Ferramentas de pesquisa operacional do Google:",
+        "ru": "Инструменты исследования операций от Google:",
+        "zh": "Google 的运筹学工具："
+      },
+      "language": "C++",
+      "language_color": "#f34b7d",
+      "stars": 15942,
+      "forks": 2747,
+      "today_stars": 649,
+      "built_by": [
+        {
+          "username": "Mizux",
+          "profile_url": "https://github.com/Mizux",
+          "avatar": "https://avatars.githubusercontent.com/u/4030234?s=40&v=4"
+        },
+        {
+          "username": "lperron",
+          "profile_url": "https://github.com/lperron",
+          "avatar": "https://avatars.githubusercontent.com/u/11073005?s=40&v=4"
+        },
+        {
+          "username": "gchatelet",
+          "profile_url": "https://github.com/gchatelet",
+          "avatar": "https://avatars.githubusercontent.com/u/149665?s=40&v=4"
+        },
+        {
+          "username": "sgatto",
+          "profile_url": "https://github.com/sgatto",
+          "avatar": "https://avatars.githubusercontent.com/u/1061569?s=40&v=4"
+        },
+        {
+          "username": "furnon",
+          "profile_url": "https://github.com/furnon",
+          "avatar": "https://avatars.githubusercontent.com/u/11072082?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "opendatalab",
+      "repo": "MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "descriptions": {
+        "de": "Wandelt komplexe Dokumente wie PDFs und Office-Dokumente in LLM-fähiges Markdown/JSON für deine agentischen Workflows um.",
+        "en": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+        "es": "Transforma documentos complejos como PDFs y documentos de Office en markdown/JSON listo para LLM para tus flujos de trabajo agénticos.",
+        "fr": "Transforme des documents complexes comme les PDF et les documents Office en markdown/JSON prêt pour les LLM pour vos workflows agentiques.",
+        "ja": "PDF や Office ドキュメントなどの複雑な文書を、エージェントワークフロー向けの LLM 対応 markdown/JSON に変換します。",
+        "ko": "PDF 및 Office 문서와 같은 복잡한 문서를 에이전트 워크플로용 LLM 지원 markdown/JSON으로 변환합니다.",
+        "pt": "Transforma documentos complexos como PDFs e documentos do Office em markdown/JSON pronto para LLM para seus fluxos de trabalho agênticos.",
+        "ru": "Преобразует сложные документы, такие как PDF и документы Office, в готовый для LLM markdown/JSON для ваших агентных рабочих процессов.",
+        "zh": "将 PDF 和 Office 文档等复杂文档转换为适用于智能体工作流的 LLM 就绪 markdown/JSON。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 87150,
+      "forks": 7104,
+      "today_stars": 963,
+      "built_by": [
+        {
+          "username": "myhloli",
+          "profile_url": "https://github.com/myhloli",
+          "avatar": "https://avatars.githubusercontent.com/u/11393164?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Sidney233",
+          "profile_url": "https://github.com/Sidney233",
+          "avatar": "https://avatars.githubusercontent.com/u/54933042?s=40&v=4"
+        },
+        {
+          "username": "dt-yy",
+          "profile_url": "https://github.com/dt-yy",
+          "avatar": "https://avatars.githubusercontent.com/u/102640628?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "google-gemini",
+      "repo": "demolab",
+      "url": "https://github.com/google-gemini/demolab",
+      "description": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+      "descriptions": {
+        "de": "Skills, Prompts und Skripte zum Erstellen und Reproduzieren von Gemini-Modell-Demos",
+        "en": "Skills, prompts, and scripts used to build and reproduce Gemini model demos",
+        "es": "Skills, prompts y scripts utilizados para crear y reproducir demos de modelos Gemini",
+        "fr": "Skills, prompts et scripts utilisés pour créer et reproduire des démos de modèles Gemini",
+        "ja": "Gemini モデルのデモを構築・再現するためのスキル、プロンプト、スクリプト",
+        "ko": "Gemini 모델 데모를 구축하고 재현하는 데 사용되는 스킬, 프롬프트 및 스크립트",
+        "pt": "Skills, prompts e scripts usados para criar e reproduzir demos de modelos Gemini",
+        "ru": "Навыки, промпты и скрипты для создания и воспроизведения демо моделей Gemini",
+        "zh": "用于构建和复现 Gemini 模型演示的 Skills、提示词和脚本"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 11290,
+      "forks": 695,
+      "today_stars": 504,
+      "built_by": [
+        {
+          "username": "philschmid",
+          "profile_url": "https://github.com/philschmid",
+          "avatar": "https://avatars.githubusercontent.com/u/32632186?s=40&v=4"
+        },
+        {
+          "username": "genevieve-h",
+          "profile_url": "https://github.com/genevieve-h",
+          "avatar": "https://avatars.githubusercontent.com/u/352363009?s=40&v=4"
+        },
+        {
+          "username": "bebechien",
+          "profile_url": "https://github.com/bebechien",
+          "avatar": "https://avatars.githubusercontent.com/u/19182598?s=40&v=4"
+        },
+        {
+          "username": "ASCCJR",
+          "profile_url": "https://github.com/ASCCJR",
+          "avatar": "https://avatars.githubusercontent.com/u/191003133?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "openai",
+      "repo": "whisper",
+      "url": "https://github.com/openai/whisper",
+      "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "descriptions": {
+        "de": "Robuste Spracherkennung durch großskalige schwache Überwachung",
+        "en": "Robust Speech Recognition via Large-Scale Weak Supervision",
+        "es": "Reconocimiento de voz robusto mediante supervisión débil a gran escala",
+        "fr": "Reconnaissance vocale robuste par supervision faible à grande échelle",
+        "ja": "大規模弱教師あり学習による堅牢な音声認識",
+        "ko": "대규모 약지도 학습을 통한 견고한 음성 인식",
+        "pt": "Reconhecimento de fala robusto via supervisão fraca em larga escala",
+        "ru": "Надёжное распознавание речи на основе крупномасштабного слабого обучения с учителем",
+        "zh": "基于大规模弱监督的稳健语音识别"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 116275,
+      "forks": 14112,
+      "today_stars": 204,
+      "built_by": [
+        {
+          "username": "jongwook",
+          "profile_url": "https://github.com/jongwook",
+          "avatar": "https://avatars.githubusercontent.com/u/266841?s=40&v=4"
+        },
+        {
+          "username": "cclauss",
+          "profile_url": "https://github.com/cclauss",
+          "avatar": "https://avatars.githubusercontent.com/u/3709715?s=40&v=4"
+        },
+        {
+          "username": "ryanheise",
+          "profile_url": "https://github.com/ryanheise",
+          "avatar": "https://avatars.githubusercontent.com/u/19899190?s=40&v=4"
+        },
+        {
+          "username": "petterreinholdtsen",
+          "profile_url": "https://github.com/petterreinholdtsen",
+          "avatar": "https://avatars.githubusercontent.com/u/731031?s=40&v=4"
+        },
+        {
+          "username": "HennerM",
+          "profile_url": "https://github.com/HennerM",
+          "avatar": "https://avatars.githubusercontent.com/u/1714412?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "yushui2022",
+      "repo": "Moltskin-Browser",
+      "url": "https://github.com/yushui2022/Moltskin-Browser",
+      "description": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+      "descriptions": {
+        "de": "Open-Source-Anti-Detect-Fingerprint-Browser auf Basis von gepatchtem Chromium — isolierte Profile, Proxys und lokale Runtime für AI-Agenten (Claude, GPT/Codex, Antigravity & MCP).",
+        "en": "Open-source anti-detect fingerprint browser built on patched Chromium — isolated profiles, proxies & local runtime for AI agents (Claude, GPT/Codex, Antigravity & MCP).",
+        "es": "Navegador de huellas anti-detección de código abierto basado en Chromium parcheado — perfiles aislados, proxies y runtime local para agentes de AI (Claude, GPT/Codex, Antigravity y MCP).",
+        "fr": "Navigateur à empreinte anti-détection open source basé sur Chromium patché — profils isolés, proxys et runtime local pour agents AI (Claude, GPT/Codex, Antigravity et MCP).",
+        "ja": "パッチ適用済み Chromium をベースにしたオープンソースのアンチ検出フィンガープリントブラウザ — 分離プロファイル、プロキシ、AI エージェント向けローカルランタイム（Claude、GPT/Codex、Antigravity、MCP）。",
+        "ko": "패치된 Chromium 기반의 오픈소스 안티 디텍트 핑거프린트 브라우저 — 격리된 프로필, 프록시, AI 에이전트용 로컬 런타임(Claude, GPT/Codex, Antigravity, MCP).",
+        "pt": "Navegador de fingerprint anti-detecção de código aberto baseado em Chromium com patches — perfis isolados, proxies e runtime local para agentes de AI (Claude, GPT/Codex, Antigravity e MCP).",
+        "ru": "Открытый браузер с антидетект-отпечатком на базе пропатченного Chromium — изолированные профили, прокси и локальная среда выполнения для AI-агентов (Claude, GPT/Codex, Antigravity и MCP).",
+        "zh": "基于修补版 Chromium 的开源反检测指纹浏览器——为 AI agent（Claude、GPT/Codex、Antigravity 和 MCP）提供隔离配置文件、代理和本地运行时。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 1140,
+      "forks": 225,
+      "today_stars": 227,
+      "built_by": [
+        {
+          "username": "yushui2022",
+          "profile_url": "https://github.com/yushui2022",
+          "avatar": "https://avatars.githubusercontent.com/u/117440161?s=40&v=4"
+        },
+        {
+          "username": "Yeadon8888",
+          "profile_url": "https://github.com/Yeadon8888",
+          "avatar": "https://avatars.githubusercontent.com/u/169969531?s=40&v=4"
+        },
+        {
+          "username": "ferqis",
+          "profile_url": "https://github.com/ferqis",
+          "avatar": "https://avatars.githubusercontent.com/u/13228820?s=40&v=4"
+        },
+        {
+          "username": "musaaak",
+          "profile_url": "https://github.com/musaaak",
+          "avatar": "https://avatars.githubusercontent.com/u/35663834?s=40&v=4"
+        },
+        {
+          "username": "Raymond8196",
+          "profile_url": "https://github.com/Raymond8196",
+          "avatar": "https://avatars.githubusercontent.com/u/74589615?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "HeyPuter",
+      "repo": "everything",
+      "url": "https://github.com/HeyPuter/everything",
+      "description": "We're rebuilding and open-sourcing the world’s software from scratch.",
+      "descriptions": {
+        "de": "Wir bauen die Software der Welt von Grund auf neu und als Open Source auf.",
+        "en": "We're rebuilding and open-sourcing the world’s software from scratch.",
+        "es": "Estamos reconstruyendo y liberando como código abierto el software del mundo desde cero.",
+        "fr": "Nous reconstruisons et ouvrons le code des logiciels du monde entier à partir de zéro.",
+        "ja": "世界のソフトウェアをゼロから再構築し、オープンソース化しています。",
+        "ko": "세계의 소프트웨어를 처음부터 다시 구축하고 오픈소스로 공개하고 있습니다.",
+        "pt": "Estamos reconstruindo e tornando open source o software do mundo do zero.",
+        "ru": "Мы пересоздаём программное обеспечение мира с нуля и открываем его исходный код.",
+        "zh": "我们正在从零开始重建全球软件并将其开源。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 14408,
+      "forks": 1471,
+      "today_stars": 1529,
+      "built_by": [
+        {
+          "username": "jelveh",
+          "profile_url": "https://github.com/jelveh",
+          "avatar": "https://avatars.githubusercontent.com/u/1715019?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Salazareo",
+          "profile_url": "https://github.com/Salazareo",
+          "avatar": "https://avatars.githubusercontent.com/u/25314977?s=40&v=4"
+        },
+        {
+          "username": "tokg-venv",
+          "profile_url": "https://github.com/tokg-venv",
+          "avatar": "https://avatars.githubusercontent.com/u/233973883?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "agegr",
+      "repo": "pi-web",
+      "url": "https://github.com/agegr/pi-web",
+      "description": "Web UI for the pi coding agent",
+      "descriptions": {
+        "de": "Web-UI für den pi-Coding-Agent",
+        "en": "Web UI for the pi coding agent",
+        "es": "Interfaz web para el agente de programación pi",
+        "fr": "Interface web pour l'agent de codage pi",
+        "ja": "pi コーディングエージェント向けの Web UI",
+        "ko": "pi 코딩 에이전트용 웹 UI",
+        "pt": "Interface web para o agente de programação pi",
+        "ru": "Веб-интерфейс для агента программирования pi",
+        "zh": "pi 编程智能体的 Web UI"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 9511,
+      "forks": 1444,
+      "today_stars": 200,
+      "built_by": [
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "agegr",
+          "profile_url": "https://github.com/agegr",
+          "avatar": "https://avatars.githubusercontent.com/u/12794925?s=40&v=4"
+        },
+        {
+          "username": "shani-singh1",
+          "profile_url": "https://github.com/shani-singh1",
+          "avatar": "https://avatars.githubusercontent.com/u/190373053?s=40&v=4"
+        },
+        {
+          "username": "Zhangs-11",
+          "profile_url": "https://github.com/Zhangs-11",
+          "avatar": "https://avatars.githubusercontent.com/u/143140385?s=40&v=4"
+        },
+        {
+          "username": "cursoragent",
+          "profile_url": "https://github.com/cursoragent",
+          "avatar": "https://avatars.githubusercontent.com/u/199161495?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "lusor-ai",
+      "repo": "lusor",
+      "url": "https://github.com/lusor-ai/lusor",
+      "description": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+      "descriptions": {
+        "de": "Bringe Agenten aufs Mobilgerät. Stelle echte iPhones und Android-Geräte skaliert in der Cloud bereit.",
+        "en": "Bring agents to mobile. Deploy real iPhones and Android devices in the cloud at scale.",
+        "es": "Lleva los agentes al móvil. Despliega iPhones y dispositivos Android reales en la nube a escala.",
+        "fr": "Amenez les agents sur mobile. Déployez de vrais iPhones et appareils Android dans le cloud à grande échelle.",
+        "ja": "エージェントをモバイルへ。実機の iPhone と Android デバイスをクラウド上で大規模にデプロイ。",
+        "ko": "에이전트를 모바일로. 실제 iPhone과 Android 기기를 클라우드에서 대규모로 배포하세요.",
+        "pt": "Leve os agentes para o mobile. Implante iPhones e dispositivos Android reais na nuvem em escala.",
+        "ru": "Выведите агентов на мобильные устройства. Развёртывайте реальные iPhone и Android-устройства в облаке в масштабе.",
+        "zh": "将 agent 带到移动端。在云端大规模部署真实的 iPhone 和 Android 设备。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 1714,
+      "forks": 246,
+      "today_stars": 58,
+      "built_by": [
+        {
+          "username": "jethlo",
+          "profile_url": "https://github.com/jethlo",
+          "avatar": "https://avatars.githubusercontent.com/u/52013198?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "alyssamascarinas023-collab",
+          "profile_url": "https://github.com/alyssamascarinas023-collab",
+          "avatar": "https://avatars.githubusercontent.com/u/351383319?s=40&v=4"
+        },
+        {
+          "username": "GtaV121VatG",
+          "profile_url": "https://github.com/GtaV121VatG",
+          "avatar": "https://avatars.githubusercontent.com/u/218415577?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "NVIDIA",
+      "repo": "warp",
+      "url": "https://github.com/NVIDIA/warp",
+      "description": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+      "descriptions": {
+        "de": "Ein Python-Framework für GPU-beschleunigte Simulation, Robotik und maschinelles Lernen.",
+        "en": "A Python framework for GPU-accelerated simulation, robotics, and machine learning.",
+        "es": "Un framework de Python para simulación acelerada por GPU, robótica y aprendizaje automático.",
+        "fr": "Un framework Python pour la simulation accélérée par GPU, la robotique et l'apprentissage automatique.",
+        "ja": "GPU アクセラレーションによるシミュレーション、ロボティクス、機械学習のための Python フレームワーク。",
+        "ko": "GPU 가속 시뮬레이션, 로보틱스, 머신러닝을 위한 Python 프레임워크.",
+        "pt": "Um framework Python para simulação acelerada por GPU, robótica e aprendizado de máquina.",
+        "ru": "Python-фреймворк для симуляции с ускорением на GPU, робототехники и машинного обучения.",
+        "zh": "一个用于 GPU 加速仿真、机器人和机器学习的 Python 框架。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 8066,
+      "forks": 832,
+      "today_stars": 230,
+      "built_by": [
+        {
+          "username": "shi-eric",
+          "profile_url": "https://github.com/shi-eric",
+          "avatar": "https://avatars.githubusercontent.com/u/97630937?s=40&v=4"
+        },
+        {
+          "username": "mmacklin",
+          "profile_url": "https://github.com/mmacklin",
+          "avatar": "https://avatars.githubusercontent.com/u/1754088?s=40&v=4"
+        },
+        {
+          "username": "christophercrouzet",
+          "profile_url": "https://github.com/christophercrouzet",
+          "avatar": "https://avatars.githubusercontent.com/u/1691255?s=40&v=4"
+        },
+        {
+          "username": "actions-user",
+          "profile_url": "https://github.com/actions-user",
+          "avatar": "https://avatars.githubusercontent.com/u/65916846?s=40&v=4"
+        },
+        {
+          "username": "c0d1f1ed",
+          "profile_url": "https://github.com/c0d1f1ed",
+          "avatar": "https://avatars.githubusercontent.com/u/1659707?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
