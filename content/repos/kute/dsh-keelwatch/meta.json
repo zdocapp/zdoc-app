@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "owner": "kute",
+  "repo": "dsh-keelwatch",
+  "default_branch": "main",
+  "stargazers_count": 1,
+  "topics": [
+    "dsh",
+    "dsh-plugin",
+    "observability",
+    "plugin-health"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "en",
+    "path": "README.md",
+    "sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+    "committed_at": "2026-12-28T01:55:40Z"
+  },
+  "descriptions": {
+    "de": "Betriebsschicht für DSH-Plugins: Abhängigkeits-Drift-Radar, Fehlerbremse sowie Token- und Latenz-Zuordnung.",
+    "en": "Operations layer for DSH plugins: dependency drift radar, failure brake, and token/latency attribution. ｜ DSH 插件运维层：依赖漂移雷达、失败刹车、Token 与耗时归因。",
+    "es": "Capa de operaciones para plugins de DSH: radar de deriva de dependencias, freno de fallos y atribución de tokens y latencia.",
+    "fr": "Couche d'exploitation pour les plugins DSH : radar de dérive des dépendances, frein d'échec et attribution des jetons et de la latence.",
+    "ja": "DSH プラグイン向け運用レイヤー：依存関係ドリフトレーダー、障害ブレーキ、トークン・レイテンシ帰属。",
+    "ko": "DSH 플러그인을 위한 운영 레이어: 의존성 드리프트 레이더, 실패 브레이크 및 토큰/지연 시간 귀속.",
+    "pt": "Camada de operações para plugins DSH: radar de desvio de dependências, freio de falhas e atribuição de tokens e latência.",
+    "ru": "Слой эксплуатации для плагинов DSH: радар дрейфа зависимостей, тормоз сбоев и атрибуция токенов и задержек.",
+    "zh": "DSH 插件运维层：依赖漂移雷达、失败刹车、Token 与耗时归因。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    },
+    "es": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    },
+    "fr": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    },
+    "ja": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    },
+    "ko": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    },
+    "pt": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    },
+    "ru": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    },
+    "zh": {
+      "source_sha": "e9da1be09e0ea5bc3de63e5b96f717bc4a36ea0c",
+      "translated_at": "2026-12-28T07:35:18Z"
+    }
+  }
+}
