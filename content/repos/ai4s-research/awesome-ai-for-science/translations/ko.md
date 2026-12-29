@@ -174,6 +174,7 @@
 - [Nougat (Meta AI)](https://github.com/facebookresearch/nougat) - 학술 문서를 위한 신경 광학 이해 모델로, 수학 수식을 지원하며 과학 PDF를 Markdown으로 변환합니다
 - [olmOCR (AllenAI)](https://github.com/allenai/olmocr) - 학술 PDF를 LLM 친화적 텍스트로 높은 정확도와 구조 충실도로 선형화하는 툴킷으로, 과학 문헌 추출에 최적화되어 있습니다
 - [PaddleOCR 3.0 (2024/2025)](https://github.com/PaddlePaddle/PaddleOCR) - PP-StructureV3 기반 문서 파싱을 갖춘 고급 OCR로 정확도가 13% 향상되었고 80개 이상 언어를 지원합니다
+- [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) - 공식 PaddlePaddle PP-DocLayoutV4 문서 레이아웃 모델(25개 클래스, 사점 박스, 관계 기반 읽기 순서)의 크로스 플랫폼 추론 포트로, ONNX Runtime(CPU/CUDA/DirectML/MIGraphX), OpenVINO 또는 PaddlePaddle을 Python CLI/API로 실행하며 병렬 Rust 크레이트와 JSON/시각화 출력을 제공합니다. 470개 arXiv 및 DocLayNet 페이지에서 손실·추가·재분류된 박스 없이 공식 Paddle Inference 영역을 재현하고, V100/Xeon에서 PaddleX의 PP-DocLayoutV3 기준 대비 1.32x/1.42x 처리량을 달성하며 PyPI와 crates.io에 배포됩니다 (2+ 스타, Apache-2.0, 2026)
 - [Unstructured](https://github.com/Unstructured-IO/unstructured) - 복잡한 문서를 구조화된 포맷으로 변환하는 프로덕션급 ETL로, 오픈소스 API를 제공합니다
 - [Marker](https://github.com/datalab-to/marker) - 표, 수식, 코드 블록에 특화된 고정밀 PDF→Markdown/JSON/HTML 변환으로 벤치마크 스크립트를 포함합니다
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 이미지와 PDF를 레이아웃 충실도가 높은 구조화 HTML/Markdown/JSON으로 변환하는 최신 OCR 모델로, 복잡한 표, 손글씨 메모, 수학 방정식, 양식, 90개 이상 언어에서 강점을 보입니다. 외부 olmOCR 벤치마크에서 선두를 기록하며, pip로 설치 가능한 `chandra-ocr` 패키지로 로컬 HuggingFace 및 vLLM 서버 추론을 제공합니다 (datalab.to, Marker를 만든 팀, 12.5K+ 스타, Apache 2.0 코드 / OpenRAIL-M 모델 라이선스)
@@ -912,6 +913,7 @@
 - [TESSERA (CVPR 2026)](https://github.com/ucam-eo/tessera) - 케임브리지 대학의 시계열 위성 이미지용 기반 모델로, 지구 관측에서 시간 패턴을 효율적으로 추출하여 토지 분류, 수관 높이 예측 및 기타 원격탐사 작업에 활용합니다
 - [TerraMind (IBM & ESA, 2025)](https://github.com/IBM/terramind) - 지구 관측을 위한 최초의 임의 대 임의 생성 기반 모델로, 단일 아키텍처를 통해 다양한 위성 센서와 지리공간 작업 전반의 통합 멀티모달 이해와 생성을 가능하게 합니다 (258+ stars)
 - [GeoAgent (opengeos, 2026)](https://github.com/opengeos/GeoAgent) - 지리공간 Python 패키지(leafmap, geoai, geemap, STAC, NASA Earthdata)와 QGIS를 위한 공유 멀티모달 AI 에이전트 계층으로, 구조화된 메타데이터와 확인 훅을 갖추어 지리공간 도구를 LLM에 노출하며 OpenAI, Anthropic, Google Gemini, Ollama 등을 지원합니다. OpenGeoAgent QGIS 플러그인을 포함합니다 (456+ stars, MIT License)
+- [DIRA (Microsoft, arXiv 2026)](https://github.com/microsoft/DIRA) - Distributed Imagery Reasoning Agents: MCP 기반 능동 학습 피드백 루프로 병렬 비전-언어 에이전트(GitHub Copilot CLI, Claude Code 또는 Codex 경유)를 조정하여 사전 학습 라벨 없이 위성/항공 이미지를 주석 처리하며, 에이전트 라벨과 Encoder 특징으로 학습된 매핑 모델이 후속 Sampler 선택을 안내합니다. 교체 가능한 Dataset/Encoder/Trainer/Sampler 인터페이스(TESSERA 임베딩 및 Sentinel-2 예제 포함), GeoTIFF/GeoParquet 내보내기, 광범위한 CI 테스트 도구를 제공하며, 단일 이미지 프롬프팅의 0.45에서 7개 작물 및 건물 지역 평균 홀드아웃 맵 품질을 0.73으로 끌어올리고(참조 라벨 분류기는 0.81), WorldCereal보다 카운티 재배 면적 보고서에 더 잘 부합하는 케냐 옥수수 맵을 생성합니다 (r = 0.89 vs 0.73) (arXiv 2612.19155, 52+ 스타, MIT License)
 - [Awesome Remote Sensing Foundation Models](https://github.com/Jack-bo1220/Awesome-Remote-Sensing-Foundation-Models) - 원격탐사 기반 모델(RSFM)을 위한 논문, 데이터셋, 벤치마크, 코드, 사전 학습 가중치의 큐레이션 컬렉션으로, 시각, 시각-언어, 생성, 에이전트 기반 지리공간 AI의 빠른 진화를 추적합니다 (1.9K+ stars, 2024-2026)
 ### 🌾 농업 및 생태학
 

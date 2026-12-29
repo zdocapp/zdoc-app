@@ -174,6 +174,7 @@
 - [Nougat (Meta AI)](https://github.com/facebookresearch/nougat) - 学術文書のためのニューラル光学的理解で、数式をサポートしつつ科学 PDF を Markdown に変換します
 - [olmOCR (AllenAI)](https://github.com/allenai/olmocr) - 学術 PDF を LLM に適したテキストへ高精度かつ構造忠実にリニアライズするツールキットで、科学文献の抽出に最適化されています
 - [PaddleOCR 3.0 (2024/2025)](https://github.com/PaddlePaddle/PaddleOCR) - PP-StructureV3 による文書パースを備えた高度な OCR で、精度が 13% 向上し、80 以上の言語に対応します
+- [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) - 公式の PaddlePaddle PP-DocLayoutV4 文書レイアウトモデル（25 クラス、四点ボックス、関係ベースの読み順）をクロスプラットフォーム推論向けに移植したもので、ONNX Runtime（CPU/CUDA/DirectML/MIGraphX）、OpenVINO、または PaddlePaddle 上で Python CLI/API 経由で動作し、並行して Rust クレートと JSON／可視化出力を提供します。470 ページの arXiv および DocLayNet ページにわたり、公式 Paddle Inference の領域を欠落・追加・再分類ゼロで再現し、V100/Xeon 上で PaddleX の PP-DocLayoutV3 ベースラインに対して 1.32x/1.42x のスループットを達成します。PyPI と crates.io で配布されています（2+ スター、Apache-2.0、2026）
 - [Unstructured](https://github.com/Unstructured-IO/unstructured) - 複雑な文書を構造化フォーマットへ変換する本番品質の ETL で、オープンソース API を提供します
 - [Marker](https://github.com/datalab-to/marker) - 表、数式、コードブロックに特化した高精度な PDF→Markdown/JSON/HTML 変換で、ベンチマーク用スクリプトも同梱しています
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 画像や PDF をレイアウト忠実な構造化 HTML/Markdown/JSON に変換する現代的な OCR モデルで、複雑な表、手書きメモ、数式、フォーム、90 以上の言語に強みを持ちます。外部の olmOCR ベンチマークで首位となり、pip でインストールできる `chandra-ocr` パッケージとして、ローカルの HuggingFace 推論と vLLM サーバー推論を提供します（datalab.to、Marker の開発チーム、12.5K+ スター、Apache 2.0 コード／OpenRAIL-M モデルライセンス）
@@ -912,6 +913,7 @@
 - [TESSERA (CVPR 2026)](https://github.com/ucam-eo/tessera) - ケンブリッジ大学の時系列衛星画像向け基盤モデルで、地球観測から時間パターンを効率的に抽出し、土地分類、林冠高予測などのリモートセンシングタスクに活用できます
 - [TerraMind (IBM & ESA, 2025)](https://github.com/IBM/terramind) - 地球観測向け初の任意対任意生成基盤モデルで、単一アーキテクチャにより多様な衛星センサーと地理空間タスクにわたる統一的なマルチモーダル理解と生成を可能にします（258+ stars）
 - [GeoAgent (opengeos, 2026)](https://github.com/opengeos/GeoAgent) - 地理空間 Python パッケージ（leafmap、geoai、geemap、STAC、NASA Earthdata）と QGIS のための共有マルチモーダル AI エージェントレイヤーです。構造化メタデータと確認フックを備えて地理空間ツールを LLM に公開し、OpenAI、Anthropic、Google Gemini、Ollama などをサポートします。OpenGeoAgent QGIS プラグインも含みます（456+ stars、MIT License）
+- [DIRA (Microsoft, arXiv 2026)](https://github.com/microsoft/DIRA) - Distributed Imagery Reasoning Agents：MCP ベースの能動学習フィードバックループにより、並列の視覚言語エージェント（GitHub Copilot CLI、Claude Code、Codex 経由）を協調させ、既存の学習ラベルなしで衛星／航空画像にアノテーションを付与します。エージェントのラベルと Encoder 特徴量で学習したマッピングモデルが後続の Sampler 選択を導きます。差し替え可能な Dataset/Encoder/Trainer/Sampler インターフェース（TESSERA 埋め込みや Sentinel-2 の例を含む）、GeoTIFF/GeoParquet 出力、CI で広くテストされたツール群を提供し、単一画像プロンプティング時の平均ホールドアウト地図品質 0.45 を 7 つの作物・建物地域で 0.73 に引き上げ（参照ラベル分類器は 0.81）、ケニアのトウモロコシ地図では郡の作付面積報告と WorldCereal より良く一致します（r = 0.89 対 0.73）（arXiv 2612.19155、52+ スター、MIT License）
 - [Awesome Remote Sensing Foundation Models](https://github.com/Jack-bo1220/Awesome-Remote-Sensing-Foundation-Models) - リモートセンシング基盤モデル（RSFM）の論文、データセット、ベンチマーク、コード、学習済み重みのキュレーションコレクションで、視覚、視覚言語、生成、エージェント型の地理空間 AI の急速な進化を追跡しています（1.9K+ stars、2024-2026）
 ### 🌾 農業と生態学
 

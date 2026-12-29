@@ -174,6 +174,7 @@
 - [Nougat (Meta AI)](https://github.com/facebookresearch/nougat) - 面向学术文档的神经光学理解模型，可把科学 PDF 转为 Markdown 并支持数学公式
 - [olmOCR (AllenAI)](https://github.com/allenai/olmocr) - 把学术 PDF 线性化为适合 LLM 使用的文本，精度高、结构保真度好，针对科学文献抽取做了优化
 - [PaddleOCR 3.0 (2024/2025)](https://github.com/PaddlePaddle/PaddleOCR) - 先进 OCR，通过 PP-StructureV3 提供文档解析，精度提升 13%，支持 80 多种语言
+- [PP-DocLayoutV4](https://github.com/omnidocai/PP-DocLayoutV4) - 官方 PaddlePaddle PP-DocLayoutV4 文档版面模型的跨平台推理移植版（25 类、四点框与基于关系的阅读顺序），可通过 Python CLI/API 在 ONNX Runtime（CPU/CUDA/DirectML/MIGraphX）、OpenVINO 或 PaddlePaddle 上运行，并提供并行的 Rust crate 与 JSON/可视化输出；在 470 页 arXiv 与 DocLayNet 页面上复现官方 Paddle Inference 区域，零丢失、零新增、零重分类框，在 V100/Xeon 上相对 PaddleX 的 PP-DocLayoutV3 基线达到 1.32x/1.42x 吞吐量，发布于 PyPI 与 crates.io（2+ stars，Apache-2.0，2026）
 - [Unstructured](https://github.com/Unstructured-IO/unstructured) - 生产级 ETL，可将复杂文档转换为结构化格式，提供开源 API
 - [Marker](https://github.com/datalab-to/marker) - 高精度 PDF→Markdown/JSON/HTML 转换，专长于表格、公式与代码块，并附基准测试脚本
 - [Chandra OCR 2 (datalab.to, 2026)](https://github.com/datalab-to/chandra) - 现代 OCR 模型，可将图片与 PDF 转为版面高度保真的结构化 HTML/Markdown/JSON，在复杂表格、手写笔记、数学公式、表单以及 90 多种语言上表现突出；在外部 olmOCR 基准中领先，并提供可通过 pip 安装的 `chandra-ocr` 包，支持本地 HuggingFace 推理与 vLLM 服务端推理（datalab.to，Marker 背后的团队，12.5K+ stars，Apache 2.0 代码／OpenRAIL-M 模型许可）
@@ -913,6 +914,7 @@
 - [TESSERA (CVPR 2026)](https://github.com/ucam-eo/tessera) - 剑桥大学面向时序卫星影像的基础模型，可高效提取地球观测中的时间模式，用于土地分类、冠层高度预测等遥感任务
 - [TerraMind (IBM & ESA, 2025)](https://github.com/IBM/terramind) - 首个面向地球观测的任意到任意生成式基础模型，通过单一架构实现跨多种卫星传感器与地理空间任务的统一多模态理解与生成（258+ stars）
 - [GeoAgent (opengeos, 2026)](https://github.com/opengeos/GeoAgent) - 面向地理空间 Python 包（leafmap、geoai、geemap、STAC、NASA Earthdata）与 QGIS 的共享多模态 AI 智能体层，以结构化元数据与确认钩子把地理空间工具暴露给 LLM，并支持 OpenAI、Anthropic、Google Gemini、Ollama 等；含 OpenGeoAgent QGIS 插件（456+ stars，MIT License）
+- [DIRA (Microsoft, arXiv 2026)](https://github.com/microsoft/DIRA) - 分布式影像推理智能体（Distributed Imagery Reasoning Agents）：基于 MCP 的主动学习反馈循环，协调并行的视觉-语言智能体（通过 GitHub Copilot CLI、Claude Code 或 Codex）在无既有训练标签的情况下标注卫星/航空影像，同时由基于智能体标签与 Encoder 特征训练的制图模型指导后续 Sampler 选择；提供可替换的 Dataset/Encoder/Trainer/Sampler 接口（包括 TESSERA 嵌入与 Sentinel-2 示例）、GeoTIFF/GeoParquet 导出以及经过大量 CI 测试的工具链，将平均留出集制图质量从单图提示下的 0.45 提升至七个作物与建筑区域的 0.73（参考标签分类器为 0.81），并生成的肯尼亚玉米地图在县级种植面积报告上比 WorldCereal 更吻合（r = 0.89 vs 0.73）（arXiv 2612.19155，52+ stars，MIT License）
 - [Awesome Remote Sensing Foundation Models](https://github.com/Jack-bo1220/Awesome-Remote-Sensing-Foundation-Models) - 面向遥感基础模型（RSFM）的论文、数据集、基准、代码与预训练权重精选集合，跟踪视觉、视觉-语言、生成式与智能体式地理空间 AI 的快速演进（1.9K+ stars，2024-2026）
 ### 🌾 农业与生态
 
