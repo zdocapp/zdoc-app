@@ -118,6 +118,7 @@ Der [Schnellstart-Leitfaden](https://curvineio.github.io/docs/Deploy/quick-start
 | **Modellverteilung** | Verteilt Modellgewichte über Regionen hinweg durch den Cache, statt auf jedem Knoten aus dem Objektspeicher zu laden. |
 | **Multimodale Data Lakes** | Stellt Bilder, Videos und Lance-Datensätze über POSIX bereit, ohne sie auf lokale Festplatten zu kopieren. |
 | **OLAP-Beschleunigung** | Cached heiße Daten für Engines mit getrennter Rechen- und Speicherarchitektur wie StarRocks. |
+| **Big-Data-Verarbeitung** | Bietet Remote-Shuffle-Speicher für Spark-Jobs mit Apache Celeborn. |
 | **Multi-Cloud-Caching** | Legt eine einheitliche Cache-Schicht vor Objektspeicher verschiedener Cloud-Anbieter. |
 
 <details>

@@ -3,7 +3,7 @@
   "owner": "CurvineIO",
   "repo": "curvine",
   "default_branch": "main",
-  "stargazers_count": 1128,
+  "stargazers_count": 1140,
   "topics": [
     "agent",
     "ai",
@@ -29,8 +29,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-    "committed_at": "2026-12-16T06:05:53Z"
+    "sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+    "committed_at": "2026-12-28T09:07:22Z"
   },
   "descriptions": {
     "en": "AI-native, cloud-native file system in Rust. Full POSIX on object storage with a multi-tier distributed cache, for AI training, inference, and agents. CNCF Sandbox project.",
@@ -45,36 +45,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     },
     "es": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     },
     "fr": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     },
     "ja": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     },
     "ko": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     },
     "pt": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     },
     "ru": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     },
     "zh": {
-      "source_sha": "a7c0b514655b065abcc3b11cb12d100add8cfb6c",
-      "translated_at": "2026-12-16T13:45:41Z"
+      "source_sha": "e0d9792c3ff699e7d01e7cbf2e27c5ed86a53f9c",
+      "translated_at": "2026-12-29T00:01:42Z"
     }
   }
 }

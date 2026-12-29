@@ -118,6 +118,7 @@ Le [guide de démarrage rapide](https://curvineio.github.io/docs/Deploy/quick-st
 | **Distribution de modèles** | Distribue les poids des modèles entre régions via le cache plutôt que de les télécharger depuis le stockage objet sur chaque nœud. |
 | **Data lakes multimodaux** | Sert des images, vidéos et jeux de données Lance via POSIX sans les copier sur le disque local. |
 | **Accélération OLAP** | Met en cache les données chaudes pour des moteurs à séparation calcul-stockage comme StarRocks. |
+| **Traitement big data** | Fournit un stockage shuffle distant pour les tâches Spark via Apache Celeborn. |
 | **Cache multi-cloud** | Place une couche de cache unique devant le stockage objet de différents fournisseurs cloud. |
 
 <details>

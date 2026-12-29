@@ -118,6 +118,7 @@ O [guia de início rápido](https://curvineio.github.io/docs/Deploy/quick-start/
 | **Distribuição de modelos** | Distribui pesos de modelos entre regiões pelo cache em vez de baixar do armazenamento de objetos em cada nó. |
 | **Data lakes multimodais** | Serve imagens, vídeo e conjuntos de dados Lance via POSIX sem copiá-los para o disco local. |
 | **Aceleração OLAP** | Faz cache de dados quentes para motores com separação entre computação e armazenamento, como o StarRocks. |
+| **Processamento de big data** | Fornece armazenamento de shuffle remoto para jobs do Spark usando o Apache Celeborn. |
 | **Cache multinuvem** | Coloca uma única camada de cache à frente do armazenamento de objetos de diferentes provedores de nuvem. |
 
 <details>
