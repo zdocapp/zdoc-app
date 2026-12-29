@@ -158,7 +158,7 @@ Coolify 模板和 `.env.production.example` 已设置好标记为 ✓ 的变量�
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL 数据库 | ✓ |
 | `CACHE_STORE`      | `database`：容器不会以其他值启动 | ✓ |
 | `QUEUE_CONNECTION` | `database`：容器不会以其他值启动 | ✓ |
-| `MAIL_MAILER`      | `resend`（配合 `RESEND_API_KEY`）、`smtp`（配合 `MAIL_HOST`、`MAIL_PORT`、`MAIL_USERNAME` 和 `MAIL_PASSWORD`）、`ses`，或 `log`（仅将邮件写入容器日志） | ✓ |
+| `MAIL_MAILER`      | `resend`（配合 `RESEND_API_KEY`）、`smtp`（配合 `MAIL_HOST`、`MAIL_PORT`、`MAIL_USERNAME` 和 `MAIL_PASSWORD`）、`ses`（配合 `AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY` 和 `AWS_DEFAULT_REGION`），或 `log`（仅将邮件写入容器日志） | ✓ |
 
 ### 可选环境变量
 

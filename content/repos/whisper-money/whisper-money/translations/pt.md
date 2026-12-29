@@ -158,7 +158,7 @@ O modelo do Coolify e o `.env.production.example` já definem as marcadas com �
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | O banco de dados MySQL | ✓ |
 | `CACHE_STORE`      | `database`: o contêiner não inicia com outro | ✓ |
 | `QUEUE_CONNECTION` | `database`: o contêiner não inicia com outro | ✓ |
-| `MAIL_MAILER`      | `resend` (com `RESEND_API_KEY`), `smtp` (com `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` e `MAIL_PASSWORD`), `ses`, ou `log`, que apenas os grava no log do contêiner | ✓ |
+| `MAIL_MAILER`      | `resend` (com `RESEND_API_KEY`), `smtp` (com `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` e `MAIL_PASSWORD`), `ses` (com `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` e `AWS_DEFAULT_REGION`), ou `log`, que apenas os grava no log do contêiner | ✓ |
 
 ### Variáveis de ambiente opcionais
 

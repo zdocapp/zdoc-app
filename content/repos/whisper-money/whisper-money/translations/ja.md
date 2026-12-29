@@ -158,7 +158,7 @@ Coolify テンプレートと `.env.production.example` では、✓ の付い�
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL データベース | ✓ |
 | `CACHE_STORE`      | `database`：コンテナは他の値では起動しません | ✓ |
 | `QUEUE_CONNECTION` | `database`：コンテナは他の値では起動しません | ✓ |
-| `MAIL_MAILER`      | `resend`（`RESEND_API_KEY` と併用）、`smtp`（`MAIL_HOST`、`MAIL_PORT`、`MAIL_USERNAME`、`MAIL_PASSWORD` と併用）、`ses`、またはコンテナのログに書き出すだけの `log` | ✓ |
+| `MAIL_MAILER`      | `resend`（`RESEND_API_KEY` と併用）、`smtp`（`MAIL_HOST`、`MAIL_PORT`、`MAIL_USERNAME`、`MAIL_PASSWORD` と併用）、`ses`（`AWS_ACCESS_KEY_ID`、`AWS_SECRET_ACCESS_KEY`、`AWS_DEFAULT_REGION` と併用）、またはコンテナのログに書き出すだけの `log` | ✓ |
 
 ### 任意環境変数
 

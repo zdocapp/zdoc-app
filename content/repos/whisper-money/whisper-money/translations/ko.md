@@ -158,7 +158,7 @@ Coolify 템플릿과 `.env.production.example`은 ✓ 표시된 항목을 이미
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | MySQL 데이터베이스 | ✓ |
 | `CACHE_STORE`      | `database`: 다른 값으로는 컨테이너가 시작되지 않습니다 | ✓ |
 | `QUEUE_CONNECTION` | `database`: 다른 값으로는 컨테이너가 시작되지 않습니다 | ✓ |
-| `MAIL_MAILER`      | `resend`(`RESEND_API_KEY`와 함께), `smtp`(`MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`와 함께), `ses`, 또는 메일을 컨테이너 로그에만 기록하는 `log` | ✓ |
+| `MAIL_MAILER`      | `resend`(`RESEND_API_KEY`와 함께), `smtp`(`MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_PASSWORD`와 함께), `ses`(`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_DEFAULT_REGION`과 함께), 또는 메일을 컨테이너 로그에만 기록하는 `log` | ✓ |
 
 ### 선택적 환경 변수
 

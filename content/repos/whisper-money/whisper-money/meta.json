@@ -18,8 +18,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-    "committed_at": "2026-12-27T18:45:20Z"
+    "sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+    "committed_at": "2026-12-28T07:55:51Z"
   },
   "descriptions": {
     "de": "Verstehe deine persönlichen Finanzen. Vergiss Excel, probiere Whisper Money.",
@@ -34,36 +34,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     },
     "es": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     },
     "fr": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     },
     "ja": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     },
     "ko": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     },
     "pt": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     },
     "ru": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     },
     "zh": {
-      "source_sha": "ec0219ec9afe6aabea63c8a49cd669dae39acbe0",
-      "translated_at": "2026-12-28T00:02:38Z"
+      "source_sha": "1b62e63f1d0f189b04bbd3725316688b96b7af8d",
+      "translated_at": "2026-12-29T00:01:46Z"
     }
   }
 }

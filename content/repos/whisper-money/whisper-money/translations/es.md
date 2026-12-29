@@ -158,7 +158,7 @@ La plantilla de Coolify y `.env.production.example` ya establecen las marcadas c
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | La base de datos MySQL | ✓ |
 | `CACHE_STORE`      | `database`: el contenedor no arranca con otro | ✓ |
 | `QUEUE_CONNECTION` | `database`: el contenedor no arranca con otro | ✓ |
-| `MAIL_MAILER`      | `resend` (con `RESEND_API_KEY`), `smtp` (con `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` y `MAIL_PASSWORD`), `ses`, o `log`, que solo los escribe en el registro del contenedor | ✓ |
+| `MAIL_MAILER`      | `resend` (con `RESEND_API_KEY`), `smtp` (con `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` y `MAIL_PASSWORD`), `ses` (con `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` y `AWS_DEFAULT_REGION`), o `log`, que solo los escribe en el registro del contenedor | ✓ |
 
 ### Variables de entorno opcionales
 

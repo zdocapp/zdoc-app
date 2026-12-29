@@ -158,7 +158,7 @@ Whisper Money можно легко развернуть на [Coolify](https://
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | База данных MySQL | ✓ |
 | `CACHE_STORE`      | `database`: с другим значением контейнер не запускается | ✓ |
 | `QUEUE_CONNECTION` | `database`: с другим значением контейнер не запускается | ✓ |
-| `MAIL_MAILER`      | `resend` (с `RESEND_API_KEY`), `smtp` (с `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` и `MAIL_PASSWORD`), `ses` или `log`, который лишь записывает их в лог контейнера | ✓ |
+| `MAIL_MAILER`      | `resend` (с `RESEND_API_KEY`), `smtp` (с `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` и `MAIL_PASSWORD`), `ses` (с `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` и `AWS_DEFAULT_REGION`) или `log`, который лишь записывает их в лог контейнера | ✓ |
 
 ### Необязательные переменные окружения
 

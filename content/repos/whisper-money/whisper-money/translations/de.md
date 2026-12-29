@@ -158,7 +158,7 @@ Die Coolify-Vorlage und `.env.production.example` setzen bereits die mit ✓ mar
 | `DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD` | Die MySQL-Datenbank | ✓ |
 | `CACHE_STORE`      | `database`: Mit einem anderen Wert startet der Container nicht | ✓ |
 | `QUEUE_CONNECTION` | `database`: Mit einem anderen Wert startet der Container nicht | ✓ |
-| `MAIL_MAILER`      | `resend` (mit `RESEND_API_KEY`), `smtp` (mit `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` und `MAIL_PASSWORD`), `ses` oder `log`, das sie nur in das Log des Containers schreibt | ✓ |
+| `MAIL_MAILER`      | `resend` (mit `RESEND_API_KEY`), `smtp` (mit `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME` und `MAIL_PASSWORD`), `ses` (mit `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY` und `AWS_DEFAULT_REGION`) oder `log`, das sie nur in das Log des Containers schreibt | ✓ |
 
 ### Optionale Umgebungsvariablen
 
