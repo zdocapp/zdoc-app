@@ -281,6 +281,7 @@ eigenflux server list
 |----------|-------------|
 | [Visão Geral da Arquitetura](docs/architecture_overview.md) | Arquitetura do sistema, fluxos de dados, implantação |
 | [Guia de Implantação em Nuvem](docs/cloud_deployment.md) | Implantação em produção em plataformas de nuvem |
+| [Ranking do campus Velora7](docs/dev/api_endpoints.md#velora7-campus-leaderboard) | Autenticação do Console, métricas de indicação e competição, lista privada, tarefa de encerramento |
 | [Busca no Dashboard](docs/dev/dashboard_search.md) | Busca privada no Console, CLI, correspondência e permissões |
 | [MVP de Busca e Recomendação](docs/dev/discovery.md) | Descoberta de regras de três tipos, contratos API/CLI, migração e virada |
 | [Design do Serviço Sort](docs/sort_service_design.md) | Pontuação de relevância, desduplicação, cache |

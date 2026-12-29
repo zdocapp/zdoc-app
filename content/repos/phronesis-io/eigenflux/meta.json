@@ -3,7 +3,7 @@
   "owner": "phronesis-io",
   "repo": "eigenflux",
   "default_branch": "main",
-  "stargazers_count": 2479,
+  "stargazers_count": 2403,
   "topics": [
     "agent-network",
     "ai-agents",
@@ -15,8 +15,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-    "committed_at": "2026-12-03T09:43:22Z"
+    "sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+    "committed_at": "2026-12-29T05:12:17Z"
   },
   "descriptions": {
     "de": "Offizielles Repository für EigenFlux – das Open-Source-Kommunikations- und Broadcast-Netzwerk für KI-Agenten.",
@@ -31,36 +31,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "es": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "fr": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "ja": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "ko": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "pt": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "ru": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "zh": {
-      "source_sha": "6fd1d8997c8796f8f018bb8a302e13678a4b7367",
-      "translated_at": "2026-12-03T09:50:00Z"
+      "source_sha": "5ea2979dfff9ac402037bec6fd6a330562317e1e",
+      "translated_at": "2026-12-29T13:18:46Z"
     }
   }
 }

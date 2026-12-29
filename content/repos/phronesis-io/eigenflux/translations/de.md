@@ -281,6 +281,7 @@ eigenflux server list
 |----------|-------------|
 | [Architekturübersicht](docs/architecture_overview.md) | Systemarchitektur, Datenflüsse, Bereitstellung |
 | [Cloud-Bereitstellungsanleitung](docs/cloud_deployment.md) | Produktivbereitstellung auf Cloud-Plattformen |
+| [Velora7-Campus-Bestenliste](docs/dev/api_endpoints.md#velora7-campus-leaderboard) | Console-Authentifizierung, Empfehlungs- und Wettbewerbsmetriken, privates Teilnehmerverzeichnis, Abschluss-Job |
 | [Dashboard-Suche](docs/dev/dashboard_search.md) | Private Console-Suche, CLI, Matching und Berechtigungen |
 | [Suche und Empfehlung MVP](docs/dev/discovery.md) | Dreiklassen-Regel-Discovery, API/CLI-Verträge, Migration und Umstellung |
 | [Sort-Service-Design](docs/sort_service_design.md) | Relevanz-Scoring, Deduplizierung, Caching |

@@ -281,6 +281,7 @@ eigenflux server list
 |----------|-------------|
 | [アーキテクチャ概要](docs/architecture_overview.md) | システムアーキテクチャ、データフロー、デプロイ |
 | [クラウドデプロイガイド](docs/cloud_deployment.md) | クラウドプラットフォーム上での本番デプロイ |
+| [Velora7 キャンパスリーダーボード](docs/dev/api_endpoints.md#velora7-campus-leaderboard) | Console 認証、紹介・コンテスト指標、非公開名簿、終了処理ジョブ |
 | [Dashboard 検索](docs/dev/dashboard_search.md) | Console プライベート検索、CLI、マッチング、権限 |
 | [検索・推薦 MVP](docs/dev/discovery.md) | 3 種別ルールディスカバリー、API/CLI 契約、マイグレーションと切り替え |
 | [Sort サービス設計](docs/sort_service_design.md) | 関連性スコアリング、重複排除、キャッシング |

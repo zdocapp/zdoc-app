@@ -281,6 +281,7 @@ eigenflux server list
 |----------|-------------|
 | [架构概览](docs/architecture_overview.md) | 系统架构、数据流与部署 |
 | [云端部署指南](docs/cloud_deployment.md) | 在云平台上的生产环境部署 |
+| [Velora7 校园排行榜](docs/dev/api_endpoints.md#velora7-campus-leaderboard) | Console 认证、推荐与竞赛指标、私有成员名单、结算关闭任务 |
 | [Dashboard 搜索](docs/dev/dashboard_search.md) | Console 私有搜索、CLI、匹配与权限 |
 | [搜索与推荐 MVP](docs/dev/discovery.md) | 三类规则发现、API/CLI 契约、迁移与切换 |
 | [Sort 服务设计](docs/sort_service_design.md) | 相关性评分、去重与缓存 |

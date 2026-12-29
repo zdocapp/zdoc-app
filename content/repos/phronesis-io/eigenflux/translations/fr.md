@@ -281,6 +281,7 @@ eigenflux server list
 |----------|-------------|
 | [Aperçu de l'architecture](docs/architecture_overview.md) | Architecture système, flux de données, déploiement |
 | [Guide de déploiement cloud](docs/cloud_deployment.md) | Déploiement en production sur des plateformes cloud |
+| [Classement campus Velora7](docs/dev/api_endpoints.md#velora7-campus-leaderboard) | Authentification Console, métriques de parrainage et de concours, liste privée, tâche de clôture |
 | [Recherche Dashboard](docs/dev/dashboard_search.md) | Recherche privée Console, CLI, mise en correspondance et permissions |
 | [MVP Recherche et Recommandation](docs/dev/discovery.md) | Découverte à trois types de règles, contrats API/CLI, migration et bascule |
 | [Conception du service Sort](docs/sort_service_design.md) | Score de pertinence, déduplication, mise en cache |
