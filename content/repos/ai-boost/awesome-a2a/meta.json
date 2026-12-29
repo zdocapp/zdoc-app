@@ -19,8 +19,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-    "committed_at": "2026-12-28T08:54:55Z"
+    "sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+    "committed_at": "2026-12-29T08:53:18Z"
   },
   "descriptions": {
     "en": "Agent2Agent (A2A) – awesome A2A agents, tools, servers & clients, all in one place.",
@@ -35,36 +35,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "es": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "fr": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "ja": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "ko": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "pt": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "ru": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "zh": {
-      "source_sha": "1b6c2528259505c767d5c79dd0b3006a3ad0e9c1",
-      "translated_at": "2026-12-29T00:02:22Z"
+      "source_sha": "944fd17e8099af790dcaf0f84b3f87a43c50aead",
+      "translated_at": "2026-12-29T13:20:20Z"
     }
   }
 }
