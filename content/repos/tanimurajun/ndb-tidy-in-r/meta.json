@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "tanimurajun",
+  "repo": "ndb-tidy-in-r",
+  "default_branch": "main",
+  "stargazers_count": 0,
+  "topics": [],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "ja",
+    "path": "README.md",
+    "sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+    "committed_at": "2026-12-28T23:01:59Z"
+  },
+  "descriptions": {
+    "de": "Aufbereitung japanischer NDB-Abrechnungsdaten für die Analyse mit R und Quarto.",
+    "en": "Preparing Japanese NDB claims data for analysis with R and Quarto.",
+    "es": "Preparación de datos de reclamaciones médicas NDB de Japón para análisis con R y Quarto.",
+    "fr": "Préparation des données de remboursement NDB du Japon pour l'analyse avec R et Quarto.",
+    "ja": "RとQuartoを用いて日本のNDBレセプトデータを分析用に前処理・整形します。",
+    "ko": "R과 Quarto를 사용하여 일본 NDB 진료비 청구 데이터를 분석용으로 전처리하고 정리합니다.",
+    "pt": "Preparação de dados de sinistros NDB do Japão para análise com R e Quarto.",
+    "ru": "Подготовка японских данных медицинских счетов NDB к анализу с помощью R и Quarto.",
+    "zh": "使用 R 和 Quarto 对日本 NDB 诊疗费用明细数据进行分析前的数据清洗与整理。"
+  },
+  "translations": {
+    "de": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    },
+    "en": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    },
+    "es": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    },
+    "fr": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    },
+    "ko": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    },
+    "pt": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    },
+    "ru": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    },
+    "zh": {
+      "source_sha": "0ce49686193cb9b8ff8cc1e4f87f25b64c2c98de",
+      "translated_at": "2026-12-29T13:07:31Z"
+    }
+  }
+}
