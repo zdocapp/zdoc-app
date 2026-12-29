@@ -325,6 +325,7 @@ Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)）提供托管的 Android 和
 | [**消费上限与锁屏密码拒填**](https://docs.lusor.ai/billing/credits-and-minutes) | 在 `agent()` 运行中设置 `maxCredits`，统一封顶 AI、云手机时长及录屏总开销（达到上限时返回 `stopReason: "credit_limit_reached"`）。锁屏密码和 Face ID 提示会被自动拒绝，绝不代填（`passcode_prompt` 与 `haltOnInterruption`）。 |
 | [**应用数据 API 与 Agent**](https://docs.lusor.ai/core/overview) | 单次调用 `agent()`、`scrape()`、`map()`、`crawl()`、`interact()`（支持代码、直接指令或提示词轮次）、结构化 JSON Schema 输出以及持久化命名 Agent。视频应用 `search()` 在已启用的工作区可用；未开通权限的工作区会收到 `unsupported_format`。 |
 | [**Lusor Phones 与个人设备配对**](https://docs.lusor.ai/help/lusor-phones) | 托管 Cloud Android 与 Cloud iPhone 实例，并支持通过 TestFlight 测试版应用配对个人 iPhone（iOS 17+，iOS 27 无需电脑，iOS 17 至 26 通过 Lusor for Mac）以及通过 Lusor Launcher 配对个人 Android。 |
+- [Lusor Earn](https://lusor.ai/earn) 候补名单，支持托管闲置手机、移动设备机架以及即将推出的白标嵌入式组件
 
 ### Cloud SDK 快速开始
 
@@ -591,4 +592,4 @@ bash bench/run.sh
 
 ---
 
-[官网](https://lusor.ai) · [文档](https://docs.lusor.ai) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [隐私政策](https://lusor.ai/privacy) · [服务条款](https://lusor.ai/terms)
+[官网](https://lusor.ai) · [文档](https://docs.lusor.ai) · [Earn](https://lusor.ai/earn) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [隐私政策](https://lusor.ai/privacy) · [服务条款](https://lusor.ai/terms)

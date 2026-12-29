@@ -325,6 +325,7 @@ Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) управляет облач
 | [**Лимиты расходов и отказ от код-пароля**](https://docs.lusor.ai/billing/credits-and-minutes) | Задавайте `maxCredits` в запусках `agent()`, чтобы ограничить суммарные расходы на ИИ, минуты облачного телефона и записи (`stopReason: "credit_limit_reached"`). Запросы код-пароля и Face ID автоматически отклоняются и никогда не вводятся (`passcode_prompt` и `haltOnInterruption`). |
 | [**API данных приложений и Агенты**](https://docs.lusor.ai/core/overview) | Одновызовные `agent()`, `scrape()`, `map()`, `crawl()`, `interact()` (шаги кода, прямые команды или промпты), структурированный вывод по JSON Schema и постоянные именованные агенты. Функция `search()` по видеоприложениям доступна в подключённых рабочих пространствах; пространства без доступа получают `unsupported_format`. |
 | [**Lusor Phones и подключение личных устройств**](https://docs.lusor.ai/help/lusor-phones) | Облачные инстансы Cloud Android и Cloud iPhone, а также подключение личного iPhone через бета-приложение TestFlight (iOS 17+, без компьютера на iOS 27 или через Lusor for Mac на iOS 17–26) и личного Android через Lusor Launcher. |
+- Список ожидания [Lusor Earn](https://lusor.ai/earn) для размещения свободных смартфонов, мобильных стоек и готовящегося к выходу white-label встраивания
 
 ### Быстрый старт с Cloud SDK
 
@@ -591,4 +592,4 @@ bash bench/run.sh
 
 ---
 
-[Сайт](https://lusor.ai) · [Документация](https://docs.lusor.ai) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Конфиденциальность](https://lusor.ai/privacy) · [Условия](https://lusor.ai/terms)
+[Сайт](https://lusor.ai) · [Документация](https://docs.lusor.ai) · [Earn](https://lusor.ai/earn) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Конфиденциальность](https://lusor.ai/privacy) · [Условия](https://lusor.ai/terms)

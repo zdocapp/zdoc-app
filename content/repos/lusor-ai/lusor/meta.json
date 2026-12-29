@@ -3,7 +3,7 @@
   "owner": "lusor-ai",
   "repo": "lusor",
   "default_branch": "main",
-  "stargazers_count": 2582,
+  "stargazers_count": 3000,
   "topics": [
     "android",
     "android-automation",
@@ -21,8 +21,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "27645786be1a59da3e7e38318d37469b9798182c",
-    "committed_at": "2026-12-28T18:16:48Z"
+    "sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+    "committed_at": "2026-12-29T08:45:48Z"
   },
   "descriptions": {
     "de": "Agents aufs Smartphone bringen. Echte iPhones und Android-Geräte in der Cloud im großen Maßstab bereitstellen.",
@@ -37,32 +37,32 @@
   },
   "translations": {
     "de": {
-      "source_sha": "27645786be1a59da3e7e38318d37469b9798182c",
-      "translated_at": "2026-12-29T00:02:51Z"
+      "source_sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "es": {
-      "source_sha": "27645786be1a59da3e7e38318d37469b9798182c",
-      "translated_at": "2026-12-29T00:02:51Z"
+      "source_sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "fr": {
-      "source_sha": "27645786be1a59da3e7e38318d37469b9798182c",
-      "translated_at": "2026-12-29T00:02:51Z"
+      "source_sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "ja": {
-      "source_sha": "27645786be1a59da3e7e38318d37469b9798182c",
-      "translated_at": "2026-12-29T00:02:51Z"
+      "source_sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "pt": {
-      "source_sha": "27645786be1a59da3e7e38318d37469b9798182c",
-      "translated_at": "2026-12-29T00:02:51Z"
+      "source_sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "ru": {
-      "source_sha": "27645786be1a59da3e7e38318d37469b9798182c",
-      "translated_at": "2026-12-29T00:02:51Z"
+      "source_sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+      "translated_at": "2026-12-29T13:18:46Z"
     },
     "zh": {
-      "source_sha": "27645786be1a59da3e7e38318d37469b9798182c",
-      "translated_at": "2026-12-29T00:02:51Z"
+      "source_sha": "3c7d84fb300fb7739f194caf849dade9af2aff48",
+      "translated_at": "2026-12-29T13:18:46Z"
     }
   }
 }

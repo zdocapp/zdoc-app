@@ -325,6 +325,7 @@ Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) ejecuta flotas alojadas de An
 | [**Límites de gasto y rechazo de códigos de acceso**](https://docs.lusor.ai/billing/credits-and-minutes) | Define `maxCredits` en ejecuciones de `agent()` para limitar el gasto total en IA, minutos de teléfono en la nube y grabaciones (`stopReason: "credit_limit_reached"`). Las solicitudes de código de acceso y Face ID se rechazan automáticamente y nunca se introducen (`passcode_prompt` y `haltOnInterruption`). |
 | [**API de datos de apps y Agentes**](https://docs.lusor.ai/core/overview) | Llamadas únicas `agent()`, `scrape()`, `map()`, `crawl()`, `interact()` (turnos de código, directos o por prompt), salida estructurada con JSON Schema y agentes persistentes con nombre. `search()` para apps de video está disponible en espacios de trabajo habilitados; los espacios sin acceso reciben `unsupported_format`. |
 | [**Lusor Phones y emparejamiento personal**](https://docs.lusor.ai/help/lusor-phones) | Instancias alojadas de Cloud Android y Cloud iPhone, además de emparejamiento de iPhone personal mediante la app beta de TestFlight (iOS 17+, sin computadora en iOS 27, o Lusor for Mac en iOS 17 a 26) y emparejamiento de Android personal mediante Lusor Launcher. |
+- Lista de espera de [Lusor Earn](https://lusor.ai/earn) para alojar teléfonos de repuesto, racks móviles y la integración de marca blanca próximamente disponible
 
 ### Inicio rápido del SDK en la nube
 
@@ -591,4 +592,4 @@ La raíz del repositorio, `packages/cli`, `packages/local`, `apps/agent-service`
 
 ---
 
-[Sitio web](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Privacidad](https://lusor.ai/privacy) · [Términos](https://lusor.ai/terms)
+[Sitio web](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Earn](https://lusor.ai/earn) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Privacidad](https://lusor.ai/privacy) · [Términos](https://lusor.ai/terms)

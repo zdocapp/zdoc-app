@@ -325,6 +325,7 @@ O Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) opera frotas hospedadas de 
 | [**Limites de gasto e recusa de senha do aparelho**](https://docs.lusor.ai/billing/credits-and-minutes) | Defina `maxCredits` em execuções `agent()` para limitar o gasto total entre IA, minutos de celular na nuvem e gravações (`stopReason: "credit_limit_reached"`). Solicitações de senha de bloqueio e Face ID são recusadas automaticamente e nunca preenchidas (`passcode_prompt` e `haltOnInterruption`). |
 | [**API de dados de apps e Agentes**](https://docs.lusor.ai/core/overview) | Chamadas únicas `agent()`, `scrape()`, `map()`, `crawl()`, `interact()` (turnos de código, diretos ou por prompt), saída estruturada em JSON Schema e agentes nomeados persistentes. O `search()` em apps de vídeo está disponível em workspaces habilitados; workspaces sem acesso recebem `unsupported_format`. |
 | [**Lusor Phones e pareamento pessoal**](https://docs.lusor.ai/help/lusor-phones) | Instâncias hospedadas Cloud Android e Cloud iPhone, além de pareamento pessoal de iPhone pelo app beta no TestFlight (iOS 17+, sem computador no iOS 27, ou Lusor for Mac no iOS 17 a 26) e pareamento pessoal de Android pelo Lusor Launcher. |
+- Lista de espera do [Lusor Earn](https://lusor.ai/earn) para hospedar celulares reserva, racks móveis e a integração white-label disponível em breve
 
 ### Início rápido do Cloud SDK
 
@@ -591,4 +592,4 @@ A raiz do repositório, `packages/cli`, `packages/local`, `apps/agent-service`, 
 
 ---
 
-[Site](https://lusor.ai) · [Documentação](https://docs.lusor.ai) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Privacidade](https://lusor.ai/privacy) · [Termos](https://lusor.ai/terms)
+[Site](https://lusor.ai) · [Documentação](https://docs.lusor.ai) · [Earn](https://lusor.ai/earn) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Privacidade](https://lusor.ai/privacy) · [Termos](https://lusor.ai/terms)

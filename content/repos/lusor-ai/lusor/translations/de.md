@@ -325,6 +325,7 @@ Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) betreibt gehostete Android- u
 | [**Ausgabenlimits und Passcode-Verweigerung**](https://docs.lusor.ai/billing/credits-and-minutes) | Setze `maxCredits` für `agent()`-Läufe, um die Gesamtausgaben für KI, Cloud-Phone-Minuten und Aufzeichnungen zu deckeln (`stopReason: "credit_limit_reached"`). Passcode- und Face-ID-Abfragen werden automatisch verweigert und niemals ausgefüllt (`passcode_prompt` und `haltOnInterruption`). |
 | [**App-Daten-API und Agenten**](https://docs.lusor.ai/core/overview) | Single-Call-Funktionen `agent()`, `scrape()`, `map()`, `crawl()`, `interact()` (Code-, Direct- oder Prompt-Turns), strukturierte JSON-Schema-Ausgabe und persistente benannte Agenten. Video-App-`search()` ist in freigeschalteten Workspaces verfügbar; Workspaces ohne Zugriff erhalten `unsupported_format`. |
 | [**Lusor Phones und persönliche Kopplung**](https://docs.lusor.ai/help/lusor-phones) | Gehostete Cloud-Android- und Cloud-iPhone-Instanzen sowie persönliche iPhone-Kopplung über die TestFlight-Beta-App (iOS 17+, ohne Computer unter iOS 27 oder über Lusor for Mac unter iOS 17 bis 26) und persönliche Android-Kopplung über den Lusor Launcher. |
+- [Lusor Earn](https://lusor.ai/earn)-Warteliste für das Hosting von Zweitgeräten, mobilen Racks und dem bald verfügbaren White-Label-Embed
 
 ### Cloud-SDK-Schnellstart
 
@@ -591,4 +592,4 @@ Das Repository-Stammverzeichnis sowie `packages/cli`, `packages/local`, `apps/ag
 
 ---
 
-[Website](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Datenschutz](https://lusor.ai/privacy) · [Nutzungsbedingungen](https://lusor.ai/terms)
+[Website](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Earn](https://lusor.ai/earn) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [Datenschutz](https://lusor.ai/privacy) · [Nutzungsbedingungen](https://lusor.ai/terms)

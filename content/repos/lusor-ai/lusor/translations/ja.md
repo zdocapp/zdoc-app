@@ -325,6 +325,7 @@ Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)）は、ホスト型 Android�
 | [**支出上限とパスコード拒否**](https://docs.lusor.ai/billing/credits-and-minutes) | `agent()` 実行に `maxCredits` を設定し、AI・クラウド端末利用時間・録画の合計コストに上限を設けられます（`stopReason: "credit_limit_reached"`）。パスコードや Face ID の要求は自動的に拒否され、入力されることはありません（`passcode_prompt` および `haltOnInterruption`）。 |
 | [**アプリデータ API とエージェント**](https://docs.lusor.ai/core/overview) | 単一コールの `agent()`、`scrape()`、`map()`、`crawl()`、`interact()`（コード・ダイレクト・プロンプトターン）、構造化 JSON Schema 出力、永続的な名前付きエージェント。動画アプリの `search()` は有効化済みワークスペースで利用可能で、未対応ワークスペースには `unsupported_format` が返ります。 |
 | [**Lusor Phones と個人ペアリング**](https://docs.lusor.ai/help/lusor-phones) | ホスト型 Cloud Android・Cloud iPhone インスタンスに加え、TestFlight ベータ版アプリによる個人 iPhone ペアリング（iOS 17+、iOS 27 では PC 不要、iOS 17〜26 では Lusor for Mac を使用）および Lusor Launcher による個人 Android ペアリングに対応します。 |
+- 予備スマートフォンやモバイルラックのホスティング、および近日公開予定のホワイトラベル埋め込み向けの [Lusor Earn](https://lusor.ai/earn) ウェイトリスト
 
 ### Cloud SDK クイックスタート
 
@@ -591,4 +592,4 @@ Lusor は利用権限のあるアカウントとアプリでのみ使用し、�
 
 ---
 
-[Website](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [プライバシー](https://lusor.ai/privacy) · [利用規約](https://lusor.ai/terms)
+[Website](https://lusor.ai) · [Docs](https://docs.lusor.ai) · [Earn](https://lusor.ai/earn) · [Discord](https://discord.gg/9tET4gQPV4) · [X](https://x.com/lusor_ai) · [プライバシー](https://lusor.ai/privacy) · [利用規約](https://lusor.ai/terms)
