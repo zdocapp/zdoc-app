@@ -1,5 +1,9 @@
 # Qualitätskontroll-Pipeline für Spike Sorting
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ Die Erstversion für die GitHub-Veröffentlichung wurde am 4. Februar 2026 erste
 
 ### Versionsverlauf
 
-- v5 ist die erste GitHub-Veröffentlichung.
+- v5.0.0 ist die erste getaggte Veröffentlichung von `qc_OE_v5.m`. Sie ergänzt Zitationsmetadaten und lässt den MATLAB-Code unverändert.
 
 ## Funktionsweise
 
@@ -168,12 +172,18 @@ Die folgenden Parameter sind am Anfang des Codes im Abschnitt „Constitutional 
 ## Autoren
 
 - **Jun Tanimura** – Code-Verfeinerungen und Wartung
-- **Gombkoto Peter** – Code-Verfeinerungen
+- **Peter Gombkoto** – Code-Verfeinerungen
 - **Adriana Galvan** – Datenverarbeitung, Tests
 - **Thomas Wichmann** – Konzeptionelles Design, Algorithmus-Implementierung für die drei wichtigsten QC-Metriken sowie Datenverarbeitungsprozess
 
-Entwickelt im Galvan & Wichmann Lab. Bitte nennen Sie das Labor und die Autoren, wenn Sie diesen Code verwenden oder anpassen.
+Entwickelt im Galvan & Wichmann Lab an der Emory University.
+
+## Zitation
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+Zitationsdetails siehe [CITATION.cff](CITATION.cff). Bitte nennen Sie das Labor und die Autoren, wenn Sie diesen Code verwenden oder anpassen.
 
 ## Lizenz
 
-MIT License. Weitere Details siehe [LICENSE](LICENSE).
+[MIT License](https://opensource.org/license/MIT). Weitere Details siehe [LICENSE](LICENSE).

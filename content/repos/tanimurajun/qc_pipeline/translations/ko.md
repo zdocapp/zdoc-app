@@ -1,5 +1,9 @@
 # 스파이크 소팅(Spike Sorting)용 품질 관리(QC) 파이프라인
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ GitHub 릴리스용 초기 버전은 2026년 2월 4일에 생성되었습니다.
 
 ### 버전 기록
 
-- v5는 초기 GitHub 릴리스입니다.
+- v5.0.0은 `qc_OE_v5.m`의 첫 번째 태그 릴리스입니다. 인용 메타데이터를 추가했으며 MATLAB 코드는 변경되지 않았습니다.
 
 ## 주요 기능
 
@@ -168,12 +172,18 @@ data_dir/
 ## 저자
 
 - **Jun Tanimura** – 코드 개선 및 유지보수
-- **Gombkoto Peter** – 코드 개선
+- **Peter Gombkoto** – 코드 개선
 - **Adriana Galvan** – 데이터 처리, 테스트
 - **Thomas Wichmann** – 개념 설계, 주요 세 가지 QC 지표 알고리즘 구현 및 데이터 처리 프로세스
 
-Galvan & Wichmann Lab에서 개발되었습니다. 이 코드를 사용하거나 수정하는 경우 연구실과 저자를 명시해 주세요.
+Emory University의 Galvan & Wichmann Lab에서 개발되었습니다.
+
+## 인용
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+인용 세부 정보는 [CITATION.cff](CITATION.cff)를 참조하세요. 이 코드를 사용하거나 수정하는 경우 연구실과 저자를 명시해 주세요.
 
 ## 라이선스
 
-MIT License. 자세한 내용은 [LICENSE](LICENSE)를 참조하세요.
+[MIT License](https://opensource.org/license/MIT). 자세한 내용은 [LICENSE](LICENSE)를 참조하세요.

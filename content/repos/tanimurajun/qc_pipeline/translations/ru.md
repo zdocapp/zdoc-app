@@ -1,5 +1,9 @@
 # Конвейер контроля качества (QC) для сортировки спайков
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@
 
 ### История версий
 
-- v5 — начальный релиз на GitHub.
+- v5.0.0 — первый помеченный тегом релиз `qc_OE_v5.m`. Добавляет метаданные для цитирования и не изменяет код MATLAB.
 
 ## Что делает конвейер
 
@@ -168,12 +172,18 @@ data_dir/
 ## Авторы
 
 - **Jun Tanimura** – доработка и сопровождение кода
-- **Gombkoto Peter** – доработка кода
+- **Peter Gombkoto** – доработка кода
 - **Adriana Galvan** – обработка данных, тестирование
 - **Thomas Wichmann** – концептуальная проработка, реализация алгоритмов для трёх основных метрик QC и процесс обработки данных
 
-Разработано в лаборатории Galvan & Wichmann Lab. Пожалуйста, укажите лабораторию и авторов при использовании или адаптации этого кода.
+Разработано в лаборатории Galvan & Wichmann Lab в Университете Эмори.
+
+## Цитирование
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+Подробности цитирования см. в [CITATION.cff](CITATION.cff). Пожалуйста, укажите лабораторию и авторов при использовании или адаптации этого кода.
 
 ## Лицензия
 
-MIT License. Подробности см. в [LICENSE](LICENSE).
+[MIT License](https://opensource.org/license/MIT). Подробности см. в [LICENSE](LICENSE).

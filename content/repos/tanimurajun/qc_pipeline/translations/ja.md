@@ -1,5 +1,9 @@
 # スパイクソーティング向け品質管理（QC）パイプライン
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ GitHub 公開用の初期バージョンは 2026 年 2 月 4 日に作成され�
 
 ### バージョン履歴
 
-- v5 が初期 GitHub リリースです。
+- v5.0.0 は `qc_OE_v5.m` の最初のタグ付きリリースです。引用メタデータを追加し、MATLAB コードは変更していません。
 
 ## 処理内容
 
@@ -168,12 +172,18 @@ data_dir/
 ## 著者
 
 - **Jun Tanimura** – コードの改善およびメンテナンス
-- **Gombkoto Peter** – コードの改善
+- **Peter Gombkoto** – コードの改善
 - **Adriana Galvan** – データ処理、テスト
 - **Thomas Wichmann** – 概念設計、主要 3 つの QC 指標のアルゴリズム実装、およびデータ処理プロセス
 
-Galvan & Wichmann Lab にて開発されました。本コードを使用または改変する場合は、研究室および著者への謝辞を記載してください。
+Emory University の Galvan & Wichmann Lab にて開発されました。
+
+## 引用
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+引用の詳細は [CITATION.cff](CITATION.cff) を参照してください。本コードを使用または改変する場合は、研究室および著者への謝辞を記載してください。
 
 ## ライセンス
 
-MIT License。詳細は [LICENSE](LICENSE) を参照してください。
+[MIT License](https://opensource.org/license/MIT)。詳細は [LICENSE](LICENSE) を参照してください。

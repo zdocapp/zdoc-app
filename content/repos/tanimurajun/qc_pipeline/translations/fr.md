@@ -1,5 +1,9 @@
 # Pipeline de contrôle qualité pour le Spike Sorting
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ La version initiale pour la publication sur GitHub a été générée le 4 févr
 
 ### Historique des versions
 
-- v5 correspond à la publication initiale sur GitHub.
+- v5.0.0 est la première version étiquetée de `qc_OE_v5.m`. Elle ajoute les métadonnées de citation et laisse le code MATLAB inchangé.
 
 ## Fonctionnement
 
@@ -168,12 +172,18 @@ Les paramètres suivants sont répertoriés en haut du code dans la section « C
 ## Auteurs
 
 - **Jun Tanimura** – Améliorations du code et maintenance
-- **Gombkoto Peter** – Améliorations du code
+- **Peter Gombkoto** – Améliorations du code
 - **Adriana Galvan** – Traitement des données, tests
 - **Thomas Wichmann** – Conception conceptuelle, implémentation algorithmique des trois principales métriques QC et processus de traitement des données
 
-Développé au sein du Galvan & Wichmann Lab. Veuillez citer le laboratoire et les auteurs si vous utilisez ou adaptez ce code.
+Développé au sein du Galvan & Wichmann Lab à Emory University.
+
+## Citation
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+Voir [CITATION.cff](CITATION.cff) pour les détails de citation. Veuillez citer le laboratoire et les auteurs si vous utilisez ou adaptez ce code.
 
 ## Licence
 
-MIT License. Voir [LICENSE](LICENSE) pour plus de détails.
+[MIT License](https://opensource.org/license/MIT). Voir [LICENSE](LICENSE) pour plus de détails.

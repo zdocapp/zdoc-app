@@ -1,5 +1,9 @@
 # 尖峰排序（Spike Sorting）质量控制流程
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ GitHub 首次发布版本生成于 2026 年 2 月 4 日。
 
 ### 版本历史
 
-- v5 为首次 GitHub 发布版本。
+- v5.0.0 是 `qc_OE_v5.m` 的首个带标签发布版本。该版本添加了引用元数据，MATLAB 代码保持不变。
 
 ## 功能概述
 
@@ -168,12 +172,18 @@ data_dir/
 ## 作者
 
 - **Jun Tanimura** – 代码优化与维护
-- **Gombkoto Peter** – 代码优化
+- **Peter Gombkoto** – 代码优化
 - **Adriana Galvan** – 数据处理与测试
 - **Thomas Wichmann** – 概念设计、三项核心 QC 指标算法实现及数据处理流程
 
-由 Galvan & Wichmann Lab 开发。如使用或修改本代码，请致谢实验室及作者。
+由 Emory University 的 Galvan & Wichmann Lab 开发。
+
+## 引用
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+引用详情请见 [CITATION.cff](CITATION.cff)。如使用或修改本代码，请致谢实验室及作者。
 
 ## 许可证
 
-MIT License。详情请见 [LICENSE](LICENSE)。
+[MIT License](https://opensource.org/license/MIT)。详情请见 [LICENSE](LICENSE)。

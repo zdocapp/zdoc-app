@@ -1,5 +1,9 @@
 # Pipeline de control de calidad para Spike Sorting
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ La versión inicial para la publicación en GitHub se generó el 4 de febrero de
 
 ### Historial de versiones
 
-- v5 es la versión inicial publicada en GitHub.
+- v5.0.0 es la primera versión etiquetada de `qc_OE_v5.m`. Añade metadatos de citación y deja el código de MATLAB sin cambios.
 
 ## Qué hace
 
@@ -168,12 +172,18 @@ Los siguientes parámetros se enumeran al principio del código en la sección �
 ## Autores
 
 - **Jun Tanimura** – Mejoras de código y mantenimiento
-- **Gombkoto Peter** – Mejoras de código
+- **Peter Gombkoto** – Mejoras de código
 - **Adriana Galvan** – Manejo de datos y pruebas
 - **Thomas Wichmann** – Diseño conceptual, implementación algorítmica de las tres métricas principales de QC y proceso de manejo de datos
 
-Desarrollado en el Galvan & Wichmann Lab. Por favor, reconozca al laboratorio y a los autores si utiliza o adapta este código.
+Desarrollado en el Galvan & Wichmann Lab de la Universidad de Emory.
+
+## Citación
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+Consulte [CITATION.cff](CITATION.cff) para obtener detalles de citación. Por favor, reconozca al laboratorio y a los autores si utiliza o adapta este código.
 
 ## Licencia
 
-MIT License. Consulte [LICENSE](LICENSE) para más detalles.
+[MIT License](https://opensource.org/license/MIT). Consulte [LICENSE](LICENSE) para más detalles.

@@ -1,5 +1,9 @@
 # Pipeline de Controle de Qualidade para Spike Sorting
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ A versão inicial para lançamento no GitHub foi gerada em 4 de fevereiro de 202
 
 ### Histórico de versões
 
-- v5 é o lançamento inicial no GitHub.
+- v5.0.0 é a primeira versão marcada de `qc_OE_v5.m`. Ela adiciona metadados de citação e mantém o código MATLAB inalterado.
 
 ## O que faz
 
@@ -168,12 +172,18 @@ Os parâmetros a seguir estão listados no início do código na seção 'Consti
 ## Autores
 
 - **Jun Tanimura** – Refinamentos de código e manutenção
-- **Gombkoto Peter** – Refinamentos de código
+- **Peter Gombkoto** – Refinamentos de código
 - **Adriana Galvan** – Manipulação de dados, testes
 - **Thomas Wichmann** – Design conceitual, implementação dos algoritmos para as três principais métricas de QC e processo de manipulação de dados
 
-Desenvolvido no Galvan & Wichmann Lab. Por favor, dê os créditos ao laboratório e aos autores se você usar ou adaptar este código.
+Desenvolvido no Galvan & Wichmann Lab na Emory University.
+
+## Citação
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+Consulte [CITATION.cff](CITATION.cff) para detalhes de citação. Por favor, dê os créditos ao laboratório e aos autores se você usar ou adaptar este código.
 
 ## Licença
 
-MIT License. Consulte [LICENSE](LICENSE) para mais detalhes.
+[MIT License](https://opensource.org/license/MIT). Consulte [LICENSE](LICENSE) para mais detalhes.

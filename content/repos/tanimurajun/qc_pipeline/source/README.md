@@ -1,5 +1,9 @@
 # Quality Control Pipeline for Spike Sorting
 
+[![MATLAB R2020b or later](https://img.shields.io/badge/MATLAB-R2020b%2B-orange)](#requirements)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[![DOI](https://zenodo.org/badge/github/1141264637.svg)](https://doi.org/10.5281/zenodo.25731398)
+
 <!-- Keep these links. Translations will automatically update with the README. -->
 [Deutsch](https://zdoc.app/de/tanimurajun/qc_pipeline) | 
 [Español](https://zdoc.app/es/tanimurajun/qc_pipeline) | 
@@ -24,7 +28,7 @@ Initial version for GitHub release was generated on February 4, 2026.
 
 ### Version History
 
-- v5 is the initial GitHub release.
+- v5.0.0 is the first tagged release of `qc_OE_v5.m`. It adds citation metadata and leaves the MATLAB code unchanged.
 
 ## What it does
 
@@ -168,12 +172,18 @@ The following parameters are listed at the top of the code in the 'Constitutiona
 ## Authors
 
 - **Jun Tanimura** – Code refinements and maintenance
-- **Gombkoto Peter** – Code refinements
+- **Peter Gombkoto** – Code refinements
 - **Adriana Galvan** – Data handling, testing
 - **Thomas Wichmann** – Conceptual design, algorithm implementation for main three QC metrics, and data handling process
 
-Developed in the Galvan & Wichmann Lab. Please acknowledge the lab and authors if you use or adapt this code.
+Developed in the Galvan & Wichmann Lab at Emory University.
+
+## Citation
+
+Tanimura, J., Gombkoto, P., Galvan, A., & Wichmann, T. (2026). *Quality Control Pipeline for Spike Sorting* (v5.0.0) [Software]. Zenodo. [https://doi.org/10.5281/zenodo.25731399](https://doi.org/10.5281/zenodo.25731399)
+
+See [CITATION.cff](CITATION.cff) for citation details. Please acknowledge the lab and authors if you use or adapt this code.
 
 ## License
 
-MIT License. See [LICENSE](LICENSE) for details.
+[MIT License](https://opensource.org/license/MIT). See [LICENSE](LICENSE) for details.

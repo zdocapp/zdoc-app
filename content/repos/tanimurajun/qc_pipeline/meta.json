@@ -10,8 +10,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-    "committed_at": "2026-12-08T18:43:23Z"
+    "sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+    "committed_at": "2026-12-28T22:04:36Z"
   },
   "descriptions": {
     "de": "Qualitätskontroll-Pipeline (QC) für Spike Sorting",
@@ -26,36 +26,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     },
     "es": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     },
     "fr": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     },
     "ja": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     },
     "ko": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     },
     "pt": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     },
     "ru": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     },
     "zh": {
-      "source_sha": "d44b26d18828a28cef5bb48a6519d5c2f780ab98",
-      "translated_at": "2026-12-09T01:14:13Z"
+      "source_sha": "fa63695ea2f946b5d30f1d3bac1661565ca1c4aa",
+      "translated_at": "2026-12-29T00:02:38Z"
     }
   }
 }
