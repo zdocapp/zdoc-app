@@ -143,10 +143,10 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
 
 # Using specific version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
 Официальные релизные образы, публикуемые текущим конвейером релизов, подписываются по дайджесту с помощью бесключевой подписи Cosign и сопровождаются аттестациями SLSA provenance и CycloneDX SBOM. Перед развертыванием проверьте точный дайджест образа из примечаний к релизу:
@@ -167,7 +167,7 @@ gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAG
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
 ```
 
 Если вы включаете TLS со смонтированным каталогом сертификатов, подготовьте его аналогичным образом:
@@ -182,6 +182,14 @@ chown -R 10001:10001 certs
 ```bash
 docker compose -f docker-compose-simple.yml up -d
 ```
+
+Примеры Compose публикуют S3 на хосте, а управление привязывают к loopback-интерфейсу хоста. В `docker-compose-simple.yml` переменная `RUSTFS_CONSOLE_PORT` задает порт управления на хосте, тогда как контейнер по-прежнему слушает 9001. Задайте `RUSTFS_MANAGEMENT_HOST_IP` явным частным адресом хоста, если удаленному клиенту управления нужен доступ. Прокси в ограниченной сети контейнеров может обращаться к `rustfs:9001` без проброса порта управления на хост.
+
+Пример decommission публикует S3 API RustFS по адресу `http://localhost:9100`, а управление — по адресу `http://127.0.0.1:9101`. Пример observability публикует их по адресам `http://localhost:9000` и `http://127.0.0.1:9001`. Оба используют порты контейнера 9000 и 9001. [Пример репликации сайтов](.docker/test/site-replication/README.md#ports) сопоставляет эти порты контейнера отдельно для каждого сайта.
+
+Релизные образы и образы для разработки из исходников объявляют для автоматической публикации (`-P`) только порт S3. Публикуйте управление явно с помощью `-p 127.0.0.1:9001:9001`, когда хосту нужен доступ. `RUSTFS_CONSOLE_ENABLE=false` отключает веб-интерфейс, сохраняя слушатель управления. При использовании host networking задайте `RUSTFS_CONSOLE_ADDRESS` как loopback- или частный адрес хоста, поскольку контейнер привязывается напрямую к сети хоста. Ограничьте доступ к порту 9001 в общих сетях контейнеров или Pod.
+
+После изменения опубликованного адреса или порта пересоздайте контейнеры с помощью `compose up -d`. Для отката восстановите предыдущий дайджест образа и конфигурацию Compose, затем пересоздайте контейнеры с существующими монтированиями данных.
 
 Перед запуском Compose с bind-mount каталогами хоста:
 
@@ -279,7 +287,9 @@ nix build
 nix run
 ```
 
-Flake также экспортирует модуль NixOS и клиент RustFS `rc`. Добавьте модуль в систему и передавайте учетные данные через файлы среды выполнения (например, `sops-nix` или `agenix`), чтобы секреты никогда не попадали в Nix store:
+Flake также экспортирует модуль NixOS и клиент RustFS `rc`. Модуль из flake заменяет встроенный модуль NixOS для RustFS, когда доступны оба.
+
+Передавайте учетные данные через файлы среды выполнения, например с помощью `sops-nix` или `agenix`, чтобы секреты не попадали в Nix store.
 
 ```nix
 imports = [ inputs.rustfs.nixosModules.rustfs ];

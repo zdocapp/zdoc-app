@@ -143,10 +143,10 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
 
 # Using specific version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
 Offizielle Release-Images, die über die aktuelle Release-Pipeline veröffentlicht werden, sind per Digest mit schlüsselloser Cosign-Signierung signiert und enthalten SLSA-Provenance- sowie CycloneDX-SBOM-Attestierungen. Prüfe vor dem Deployment den exakten Image-Digest aus den Release Notes:
@@ -167,7 +167,7 @@ Wenn du [podman](https://github.com/containers/podman) anstelle von Docker verwe
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
 ```
 
 Wenn du TLS mit einem per Bind-Mount eingebundenen Zertifikatsverzeichnis aktivierst, bereite diesen Mount genauso vor:
@@ -182,6 +182,14 @@ Du kannst auch Docker Compose mit der Datei `docker-compose-simple.yml` im Stamm
 ```bash
 docker compose -f docker-compose-simple.yml up -d
 ```
+
+Die Compose-Beispiele veröffentlichen S3 auf dem Host und binden die Verwaltung an das Host-Loopback. Bei `docker-compose-simple.yml` legt `RUSTFS_CONSOLE_PORT` den Host-Verwaltungsport fest, während der Container weiterhin auf 9001 lauscht. Setze `RUSTFS_MANAGEMENT_HOST_IP` auf eine explizite private Host-Adresse, wenn ein entfernter Verwaltungsclient Zugriff benötigt. Ein Proxy in einem eingeschränkten Container-Netzwerk kann `rustfs:9001` ohne Host-Verwaltungsport-Mapping erreichen.
+
+Das Decommission-Beispiel veröffentlicht die RustFS-S3-API unter `http://localhost:9100` und die Verwaltung unter `http://127.0.0.1:9101`. Das Observability-Beispiel veröffentlicht sie unter `http://localhost:9000` und `http://127.0.0.1:9001`. Beide verwenden die Container-Ports 9000 und 9001. Das [Site-Replikationsbeispiel](.docker/test/site-replication/README.md#ports) ordnet diese Container-Ports für jede Site separat zu.
+
+Release- und Quellcode-Entwicklungs-Images geben nur den S3-Port für die automatische Veröffentlichung (`-P`) an. Veröffentliche die Verwaltung explizit mit `-p 127.0.0.1:9001:9001`, wenn der Host Zugriff benötigt. `RUSTFS_CONSOLE_ENABLE=false` deaktiviert die Web-UI, behält aber den Verwaltungs-Listener bei. Bei Host-Netzwerk setze `RUSTFS_CONSOLE_ADDRESS` auf eine Loopback- oder private Host-Adresse, da der Container direkt im Host-Netzwerk bindet. Beschränke den Zugriff auf Port 9001 in gemeinsam genutzten Container- oder Pod-Netzwerken.
+
+Erstelle die Container nach dem Ändern einer veröffentlichten Adresse oder eines Ports mit `compose up -d` neu. Zum Zurückrollen stelle den vorherigen Image-Digest und die Compose-Konfiguration wieder her und erstelle die Container dann mit den bestehenden Daten-Mounts neu.
 
 Vor dem Ausführen von Compose mit Host-Bind-Mounts:
 
@@ -279,7 +287,9 @@ nix build
 nix run
 ```
 
-Das Flake exportiert zudem ein NixOS-Modul sowie den RustFS-Client `rc`. Füge das Modul deinem System hinzu und stelle Zugangsdaten über Laufzeitdateien bereit (z. B. `sops-nix` oder `agenix`), damit Geheimnisse niemals im Nix Store landen:
+Das Flake exportiert zudem ein NixOS-Modul sowie den RustFS-Client `rc`. Das Modul des Flakes ersetzt das integrierte NixOS-RustFS-Modul, wenn beide verfügbar sind.
+
+Stelle Zugangsdaten über Laufzeitdateien bereit, beispielsweise mit `sops-nix` oder `agenix`, damit Geheimnisse nicht im Nix Store landen:
 
 ```nix
 imports = [ inputs.rustfs.nixosModules.rustfs ];

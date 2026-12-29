@@ -143,10 +143,10 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
 
 # Using specific version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
 当前发布流水线发布的官方发行镜像均采用 Cosign 无密钥方式按摘要签名，并附带 SLSA 溯源（provenance）与 CycloneDX SBOM 证明（attestation）。部署前请对照发布说明校验精确的镜像摘要：
@@ -167,7 +167,7 @@ gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAG
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
 ```
 
 若使用绑定挂载的证书目录启用 TLS，请以相同方式提前准备权限：
@@ -182,6 +182,14 @@ chown -R 10001:10001 certs
 ```bash
 docker compose -f docker-compose-simple.yml up -d
 ```
+
+Compose 示例将 S3 发布到宿主机，并将管理端口绑定到宿主机回环地址。使用 `docker-compose-simple.yml` 时，`RUSTFS_CONSOLE_PORT` 用于设置宿主机管理端口，而容器内仍监听 9001。当远程管理客户端需要访问时，请将 `RUSTFS_MANAGEMENT_HOST_IP` 设置为明确的私有宿主机地址。位于受限容器网络中的代理可直接访问 `rustfs:9001`，无需映射宿主机管理端口。
+
+下线（decommission）示例将 RustFS S3 API 发布到 `http://localhost:9100`，管理端口发布到 `http://127.0.0.1:9101`。可观测性示例则分别发布到 `http://localhost:9000` 与 `http://127.0.0.1:9001`。两者均使用容器端口 9000 和 9001。[站点复制示例](.docker/test/site-replication/README.md#ports)会为每个站点分别映射这些容器端口。
+
+发布镜像与源码开发镜像仅声明 S3 端口用于自动发布（`-P`）。当宿主机需要访问管理端口时，请使用 `-p 127.0.0.1:9001:9001` 显式发布。`RUSTFS_CONSOLE_ENABLE=false` 会禁用 Web UI，同时保留管理监听器。使用 host 网络时，请将 `RUSTFS_CONSOLE_ADDRESS` 设置为回环或私有宿主机地址，因为容器会直接绑定到宿主机网络。在共享容器或 Pod 网络中，请限制对 9001 端口的访问。
+
+更改已发布的地址或端口后，请使用 `compose up -d` 重建容器。如需回滚，请恢复之前的镜像摘要与 Compose 配置，然后使用现有数据挂载重建容器。
 
 使用宿主机绑定挂载运行 Compose 前请注意：
 
@@ -279,7 +287,9 @@ nix build
 nix run
 ```
 
-该 Flake 同时导出了 NixOS 模块和 RustFS `rc` 客户端。将该模块加入系统配置，并通过运行时密钥文件（如 `sops-nix` 或 `agenix`）提供凭据，避免密钥进入 Nix store：
+该 Flake 同时导出了 NixOS 模块和 RustFS `rc` 客户端。当两者同时可用时，该 Flake 的模块会替换 NixOS 内置的 RustFS 模块。
+
+请通过运行时密钥文件（例如 `sops-nix` 或 `agenix`）提供凭据，以避免密钥进入 Nix store：
 
 ```nix
 imports = [ inputs.rustfs.nixosModules.rustfs ];

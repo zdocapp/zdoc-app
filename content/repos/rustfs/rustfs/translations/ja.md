@@ -143,10 +143,10 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
 
 # Using specific version
-docker run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
 ```
 
 現行のリリースパイプラインで公開される公式リリースイメージは、Cosign キーレス署名によりダイジェスト単位で署名されており、SLSA プロベナンスおよび CycloneDX SBOM アテステーションが付与されています。デプロイ前にリリースノートに記載された正確なイメージダイジェストを検証してください：
@@ -167,7 +167,7 @@ Docker の代わりに [podman](https://github.com/containers/podman) を使用�
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
 ```
 
 バインドマウントした証明書ディレクトリで TLS を有効にする場合も同様に準備します：
@@ -182,6 +182,14 @@ chown -R 10001:10001 certs
 ```bash
 docker compose -f docker-compose-simple.yml up -d
 ```
+
+Compose の例では、S3 をホストに公開し、管理ポートをホストのループバックにバインドします。`docker-compose-simple.yml` では、`RUSTFS_CONSOLE_PORT` がホスト側の管理ポートを設定しますが、コンテナ内では引き続き 9001 で待ち受けます。リモートの管理クライアントからアクセスする必要がある場合は、`RUSTFS_MANAGEMENT_HOST_IP` を明示的なプライベートホストアドレスに設定してください。制限されたコンテナネットワーク上のプロキシは、ホスト側の管理ポートマッピングなしで `rustfs:9001` に到達できます。
+
+デコミッションの例では、RustFS S3 API を `http://localhost:9100` に、管理ポートを `http://127.0.0.1:9101` に公開します。オブザーバビリティの例では、それぞれ `http://localhost:9000` と `http://127.0.0.1:9001` に公開します。いずれもコンテナポート 9000 と 9001 を使用します。[サイトレプリケーションの例](.docker/test/site-replication/README.md#ports)では、サイトごとにこれらのコンテナポートを個別にマッピングします。
+
+リリースイメージおよびソース開発イメージは、自動公開（`-P`）用に S3 ポートのみを公開します。ホストからアクセスする必要がある場合は、`-p 127.0.0.1:9001:9001` で管理ポートを明示的に公開してください。`RUSTFS_CONSOLE_ENABLE=false` は Web UI を無効化しますが、管理リスナーは維持されます。ホストネットワークを使用する場合、コンテナはホストネットワーク上に直接バインドするため、`RUSTFS_CONSOLE_ADDRESS` をループバックまたはプライベートなホストアドレスに設定してください。共有コンテナネットワークや Pod ネットワークでは、ポート 9001 へのアクセスを制限してください。
+
+公開アドレスやポートを変更した後は、`compose up -d` でコンテナを再作成してください。ロールバックするには、以前のイメージダイジェストと Compose 設定を復元し、既存のデータマウントのままコンテナを再作成します。
 
 ホストバインドマウント付きで Compose を実行する前に：
 
@@ -279,7 +287,9 @@ nix build
 nix run
 ```
 
-この Flake は NixOS モジュールと RustFS クライアント `rc` もエクスポートしています。モジュールをシステムに追加し、シークレットが Nix ストアに保存されないよう実行時ファイル（例：`sops-nix` や `agenix`）経由で認証情報を渡してください：
+この Flake は NixOS モジュールと RustFS クライアント `rc` もエクスポートしています。両方が利用可能な場合、この Flake のモジュールは NixOS 組み込みの RustFS モジュールを置き換えます。
+
+シークレットを Nix ストアに保存しないよう、実行時ファイル（例：`sops-nix` や `agenix`）経由で認証情報を渡してください：
 
 ```nix
 imports = [ inputs.rustfs.nixosModules.rustfs ];
