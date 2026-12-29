@@ -180,46 +180,25 @@
 
 ## 安装
 
-以下命令用于安装当前的开源版本。启动器会通过 Docker Compose 在你的机器上启动服务，并打开终端 CLI。
+**前置要求：** 已运行 [Docker](https://docs.docker.com/get-docker/) 并启用 Compose v2。
 
-**前置要求**：[Docker](https://docs.docker.com/get-docker/) 和 Docker Compose v2。支持 macOS（Apple Silicon + Intel）、Linux（amd64 + arm64）以及 Windows（amd64 + arm64）——支持原生 PowerShell 或 WSL2（Ubuntu / Kali）。
-
-**macOS / Linux / WSL2**
-
-下载并阅读安装脚本，然后运行已检查的文件：
+**macOS、Linux、WSL2**
 
 ```bash
-curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
-less /tmp/decepticon-install.sh
-bash /tmp/decepticon-install.sh
-decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
-decepticon           # Start the core stack and drop into the terminal CLI
-```
-
-快捷方式 `curl -fsSL https://decepticon.red/install | bash` 会在没有检查步骤的情况下运行远程脚本。仅在你信任该端点时才使用它。
-
-默认启动会拉起本地核心服务（LiteLLM、PostgreSQL、Neo4j、Skillogy、LangGraph 和沙箱）并启动终端 CLI。专用工作负载（BloodHound CE、Sliver C2、REA/Ghidra）将按需启动。
-
-**Windows（原生 PowerShell）**
-
-运行前请先下载并检查安装脚本：
-
-```powershell
-$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
-Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
-$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
-$installerSource
-```
-
-检查完显示的脚本后，保持同一个 PowerShell 会话打开，运行同一份已检查的脚本文本，然后启动 Decepticon：
-
-```powershell
-& ([scriptblock]::Create($installerSource))
+curl -fsSL https://decepticon.red/install | bash
 decepticon onboard
 decepticon
 ```
 
-→ **[快速开始](docs/getting-started.md)** · **[完整安装配置指南](docs/setup-guide.md)**
+**Windows（PowerShell）**
+
+```powershell
+irm https://decepticon.red/install.ps1 | iex
+decepticon onboard
+decepticon
+```
+
+`onboard` 用于设置你的模型和 API 密钥。手动安装：[安装配置指南](docs/setup-guide.md)。
 
 ### 在交互式 CLI 中操作
 

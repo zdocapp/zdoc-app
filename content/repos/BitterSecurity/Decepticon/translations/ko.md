@@ -180,47 +180,25 @@
 
 ## 설치
 
-아래 명령은 현재 OSS 릴리스를 설치합니다. 런처가 Docker Compose로 로컬 머신에서 서비스를 시작하고 터미널 CLI를 엽니다.
+**필수:** [Docker](https://docs.docker.com/get-docker/) 및 Compose v2가 실행 중이어야 합니다.
 
-**사전 요구 사항**: [Docker](https://docs.docker.com/get-docker/) 및 Docker Compose v2.
-macOS(Apple Silicon + Intel), Linux(amd64 + arm64), Windows(amd64 + arm64 — 네이티브 PowerShell 또는 WSL2 Ubuntu / Kali)를 지원합니다.
-
-**macOS / Linux / WSL2**
-
-설치 프로그램을 다운로드하고 검토한 뒤 검토한 파일을 실행하세요:
+**macOS, Linux, WSL2**
 
 ```bash
-curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
-less /tmp/decepticon-install.sh
-bash /tmp/decepticon-install.sh
-decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
-decepticon           # Start the core stack and drop into the terminal CLI
-```
-
-단축 명령 `curl -fsSL https://decepticon.red/install | bash`는 검토 단계 없이 원격 스크립트를 실행합니다. 해당 엔드포인트를 신뢰하는 경우에만 사용하세요.
-
-기본 시작 시 로컬 핵심 서비스(LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph, 샌드박스)가 실행되며 터미널 CLI가 열립니다. 전문 워크로드(BloodHound CE, Sliver C2, REA/Ghidra)는 필요할 때 온디맨드로 시작됩니다.
-
-**Windows(PowerShell, 네이티브)**
-
-설치 프로그램을 다운로드하고 실행하기 전에 검토하세요:
-
-```powershell
-$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
-Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
-$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
-$installerSource
-```
-
-표시된 스크립트를 검토한 후 동일한 PowerShell 세션을 열어 둔 상태에서 검토한 스크립트 텍스트를 실행한 다음 Decepticon을 시작하세요:
-
-```powershell
-& ([scriptblock]::Create($installerSource))
+curl -fsSL https://decepticon.red/install | bash
 decepticon onboard
 decepticon
 ```
 
-→ **[빠른 시작](docs/getting-started.md)** · **[전체 설치 가이드](docs/setup-guide.md)**
+**Windows(PowerShell)**
+
+```powershell
+irm https://decepticon.red/install.ps1 | iex
+decepticon onboard
+decepticon
+```
+
+`onboard`는 모델과 API 키를 설정합니다. 수동 설치: [설치 가이드](docs/setup-guide.md).
 
 ### 대화형 CLI 사용법
 

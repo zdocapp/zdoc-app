@@ -180,47 +180,25 @@
 
 ## Установка
 
-Эти команды устанавливают текущий OSS-релиз. Лаунчер запускает сервисы на вашей машине с помощью Docker Compose и открывает терминальную CLI.
+**Требуется:** запущенный [Docker](https://docs.docker.com/get-docker/) с Compose v2.
 
-**Требования**: [Docker](https://docs.docker.com/get-docker/) и Docker Compose v2.
-Поддерживаются macOS (Apple Silicon + Intel), Linux (amd64 + arm64) и Windows (amd64 + arm64) — нативно через PowerShell или через WSL2 (Ubuntu / Kali).
-
-**macOS / Linux / WSL2**
-
-Скачайте установщик и прочитайте его, затем запустите проверенный файл:
+**macOS, Linux, WSL2**
 
 ```bash
-curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
-less /tmp/decepticon-install.sh
-bash /tmp/decepticon-install.sh
-decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
-decepticon           # Start the core stack and drop into the terminal CLI
-```
-
-Сокращённая команда `curl -fsSL https://decepticon.red/install | bash` запускает удалённый скрипт без этапа проверки. Используйте её только после того, как убедитесь в доверии к этой конечной точке.
-
-Запуск по умолчанию поднимает локальные основные сервисы (LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph и песочницу) и открывает терминальную CLI. Специализированные рабочие нагрузки (BloodHound CE, Sliver C2, REA/Ghidra) запускаются по требованию.
-
-**Windows (PowerShell, нативно)**
-
-Скачайте установщик и просмотрите его перед запуском:
-
-```powershell
-$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
-Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
-$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
-$installerSource
-```
-
-После проверки отображённого скрипта оставьте ту же сессию PowerShell открытой и запустите тот же проверенный текст скрипта, затем запустите Decepticon:
-
-```powershell
-& ([scriptblock]::Create($installerSource))
+curl -fsSL https://decepticon.red/install | bash
 decepticon onboard
 decepticon
 ```
 
-→ **[Быстрый старт](docs/getting-started.md)** · **[Полное руководство по установке](docs/setup-guide.md)**
+**Windows (PowerShell)**
+
+```powershell
+irm https://decepticon.red/install.ps1 | iex
+decepticon onboard
+decepticon
+```
+
+`onboard` настраивает модель и API-ключ. Ручная установка: [руководство по настройке](docs/setup-guide.md).
 
 ### В интерактивной CLI
 

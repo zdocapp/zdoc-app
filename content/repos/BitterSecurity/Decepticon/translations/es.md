@@ -180,47 +180,25 @@ La vista previa interactiva de abajo es una vista previa del sitio. No es el ins
 
 ## Instalación
 
-Estos comandos instalan la versión OSS actual. El lanzador inicia los servicios en tu máquina con Docker Compose y abre la CLI de terminal.
+**Requisito:** [Docker](https://docs.docker.com/get-docker/) con Compose v2, en ejecución.
 
-**Requisitos previos**: [Docker](https://docs.docker.com/get-docker/) y Docker Compose v2.
-Compatible con macOS (Apple Silicon + Intel), Linux (amd64 + arm64) y Windows (amd64 + arm64), de forma nativa mediante PowerShell o mediante WSL2 (Ubuntu / Kali).
-
-**macOS / Linux / WSL2**
-
-Descarga y lee el instalador, luego ejecuta el archivo revisado:
+**macOS, Linux, WSL2**
 
 ```bash
-curl -fsSL https://decepticon.red/install -o /tmp/decepticon-install.sh
-less /tmp/decepticon-install.sh
-bash /tmp/decepticon-install.sh
-decepticon onboard   # Interactive setup wizard (provider, API key, model profile)
-decepticon           # Start the core stack and drop into the terminal CLI
-```
-
-El atajo `curl -fsSL https://decepticon.red/install | bash` ejecuta el script remoto sin un paso de revisión. Úsalo solo después de confiar en ese punto de conexión.
-
-El inicio predeterminado levanta los servicios principales locales (LiteLLM, PostgreSQL, Neo4j, Skillogy, LangGraph y el entorno de aislamiento) y abre la CLI de terminal. Las cargas de trabajo especializadas (BloodHound CE, Sliver C2, REA/Ghidra) se inician bajo demanda.
-
-**Windows (PowerShell, nativo)**
-
-Descarga e inspecciona el instalador antes de ejecutarlo:
-
-```powershell
-$installer = Join-Path $env:TEMP 'decepticon-install.ps1'
-Invoke-WebRequest https://decepticon.red/install.ps1 -OutFile $installer
-$installerSource = Get-Content -Raw -Encoding UTF8 -LiteralPath $installer
-$installerSource
-```
-
-Después de revisar el script mostrado, mantén abierta la misma sesión de PowerShell y ejecuta ese mismo texto de script revisado, luego inicia Decepticon:
-
-```powershell
-& ([scriptblock]::Create($installerSource))
+curl -fsSL https://decepticon.red/install | bash
 decepticon onboard
 decepticon
 ```
 
-→ **[Inicio rápido](docs/getting-started.md)** · **[Guía completa de configuración](docs/setup-guide.md)**
+**Windows (PowerShell)**
+
+```powershell
+irm https://decepticon.red/install.ps1 | iex
+decepticon onboard
+decepticon
+```
+
+`onboard` configura tu modelo y tu clave de API. Instalación manual: [guía de configuración](docs/setup-guide.md).
 
 ### Dentro de la CLI interactiva
 
