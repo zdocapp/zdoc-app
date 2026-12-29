@@ -143,7 +143,11 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data" -v "$(pwd)/logs:/logs" rustfs/rustfs:latest
 
 # Using specific version
 docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
@@ -167,7 +171,11 @@ Docker 대신 [podman](https://github.com/containers/podman)을 사용하는 경
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data:Z,U" -v "$(pwd)/logs:/logs:Z,U" rustfs/rustfs:latest
 ```
 
 바인드 마운트된 인증서 디렉터리로 TLS를 활성화하는 경우에도 동일하게 준비하세요:
@@ -183,9 +191,13 @@ chown -R 10001:10001 certs
 docker compose -f docker-compose-simple.yml up -d
 ```
 
+로컬 Console은 `http://127.0.0.1:9001/rustfs/console/`에서 엽니다. 브라우저는 S3 및 STS에 `http://127.0.0.1:9000`을 사용합니다. `localhost`는 브라우저에서 서로 다른 출처(origin)로 취급되므로 일관되게 `127.0.0.1`을 사용하세요. `docker-compose.yml`의 `dev` 프로필은 추가 인스턴스에 9011 및 9010 포트를 사용합니다. 선택 사항인 `proxy` 프로필은 S3, STS 및 Console 에셋을 제공합니다. 전체 Console 및 Admin V5에는 제한된 관리 포트를 사용하세요.
+
 Compose 예제는 S3를 호스트에 게시하고 관리를 호스트 루프백에 바인딩합니다. `docker-compose-simple.yml`에서는 `RUSTFS_CONSOLE_PORT`가 호스트 관리 포트를 설정하며 컨테이너는 여전히 9001에서 수신합니다. 원격 관리 클라이언트가 접근해야 하는 경우 `RUSTFS_MANAGEMENT_HOST_IP`를 명시적인 사설 호스트 주소로 설정하세요. 제한된 컨테이너 네트워크의 프록시는 호스트 관리 포트 매핑 없이 `rustfs:9001`에 접근할 수 있습니다.
 
-디커미션 예제는 RustFS S3 API를 `http://localhost:9100`에, 관리를 `http://127.0.0.1:9101`에 게시합니다. 관측성 예제는 각각 `http://localhost:9000`과 `http://127.0.0.1:9001`에 게시합니다. 두 예제 모두 컨테이너 포트 9000과 9001을 사용합니다. [사이트 복제 예제](.docker/test/site-replication/README.md#ports)는 사이트별로 해당 컨테이너 포트를 별도로 매핑합니다.
+TLS 또는 원격 브라우저 환경에서는 `RUSTFS_CONSOLE_S3_ENDPOINT` 및 `RUSTFS_CONSOLE_STS_ENDPOINT`를 [브라우저에서 접근 가능한 URL](crates/config/README.md#browser-endpoints-for-the-embedded-console)로 재정의하고, `RUSTFS_CORS_ALLOWED_ORIGINS`를 비표준 포트를 포함한 정확한 Console 출처(origin)로 설정하세요. 신뢰할 수 있는 동일 출처 프록시가 이미 S3와 STS를 라우팅하고 있다면, 세 가지 Compose 변수를 모두 빈 문자열로 설정해 로컬 기본값을 비활성화하세요.
+
+디커미션 예제는 RustFS S3 API를 `http://127.0.0.1:9100`에, 관리를 `http://127.0.0.1:9101`에 게시합니다. 관측성 예제는 각각 `http://127.0.0.1:9000`과 `http://127.0.0.1:9001`에 게시합니다. 두 예제 모두 컨테이너 포트 9000과 9001을 사용합니다. [사이트 복제 예제](.docker/test/site-replication/README.md#ports)는 사이트별로 해당 컨테이너 포트를 별도로 매핑합니다.
 
 릴리스 및 소스 개발 이미지는 자동 게시(`-P`)를 위해 S3 포트만 광고합니다. 호스트에서 접근해야 하는 경우 `-p 127.0.0.1:9001:9001`로 관리를 명시적으로 게시하세요. `RUSTFS_CONSOLE_ENABLE=false`는 관리 리스너를 유지하면서 웹 UI를 비활성화합니다. 호스트 네트워킹을 사용하는 경우 컨테이너가 호스트 네트워크에 직접 바인딩되므로 `RUSTFS_CONSOLE_ADDRESS`를 루프백 또는 사설 호스트 주소로 설정하세요. 공유 컨테이너 또는 Pod 네트워크에서는 포트 9001에 대한 접근을 제한하세요.
 
@@ -325,7 +337,7 @@ rustfs --help
 
 ### RustFS 접속하기
 
-1. **콘솔 접속**: 웹 브라우저에서 `http://localhost:9001` 로 이동해 RustFS 콘솔을 엽니다.
+1. 위의 로컬 컨테이너 예시에서는 `http://127.0.0.1:9001/rustfs/console/`에서 **Console을 엽니다**. 다른 배포 환경에서는 설정된 관리 URL을 사용하세요.
     - 기본 자격 증명: `rustfsadmin` / `rustfsadmin`
 2. **버킷 생성**: 콘솔에서 오브젝트를 저장할 새 버킷을 생성합니다.
 3. **오브젝트 업로드**: 콘솔에서 직접 파일을 업로드하거나 S3 호환 API/클라이언트를 사용해 RustFS 인스턴스와 상호작용할 수 있습니다.

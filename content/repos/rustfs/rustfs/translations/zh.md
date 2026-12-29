@@ -143,7 +143,11 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data" -v "$(pwd)/logs:/logs" rustfs/rustfs:latest
 
 # Using specific version
 docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
@@ -167,7 +171,11 @@ gh attestation verify "oci://$IMAGE" --repo rustfs/rustfs --cert-identity "$IMAG
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data:Z,U" -v "$(pwd)/logs:/logs:Z,U" rustfs/rustfs:latest
 ```
 
 若使用绑定挂载的证书目录启用 TLS，请以相同方式提前准备权限：
@@ -183,9 +191,13 @@ chown -R 10001:10001 certs
 docker compose -f docker-compose-simple.yml up -d
 ```
 
+在 `http://127.0.0.1:9001/rustfs/console/` 打开本地 Console。浏览器使用 `http://127.0.0.1:9000` 访问 S3 和 STS。由于 `localhost` 在浏览器中属于不同的源（origin），请始终统一使用 `127.0.0.1`。`docker-compose.yml` 中的 `dev` 配置文件为额外实例使用 9011 和 9010 端口。可选的 `proxy` 配置文件提供 S3、STS 和 Console 静态资源。如需使用完整的 Console 和 Admin V5，请使用受限的管理端口。
+
 Compose 示例将 S3 发布到宿主机，并将管理端口绑定到宿主机回环地址。使用 `docker-compose-simple.yml` 时，`RUSTFS_CONSOLE_PORT` 用于设置宿主机管理端口，而容器内仍监听 9001。当远程管理客户端需要访问时，请将 `RUSTFS_MANAGEMENT_HOST_IP` 设置为明确的私有宿主机地址。位于受限容器网络中的代理可直接访问 `rustfs:9001`，无需映射宿主机管理端口。
 
-下线（decommission）示例将 RustFS S3 API 发布到 `http://localhost:9100`，管理端口发布到 `http://127.0.0.1:9101`。可观测性示例则分别发布到 `http://localhost:9000` 与 `http://127.0.0.1:9001`。两者均使用容器端口 9000 和 9001。[站点复制示例](.docker/test/site-replication/README.md#ports)会为每个站点分别映射这些容器端口。
+对于 TLS 或远程浏览器场景，请将 `RUSTFS_CONSOLE_S3_ENDPOINT` 和 `RUSTFS_CONSOLE_STS_ENDPOINT` 覆盖为[浏览器可访问的 URL](crates/config/README.md#browser-endpoints-for-the-embedded-console)，并将 `RUSTFS_CORS_ALLOWED_ORIGINS` 设置为准确的 Console 源（包含非默认端口）。如果受信任的同源代理已经负责路由 S3 和 STS，请将这三个 Compose 变量均设为空字符串以禁用本地默认值。
+
+下线（decommission）示例将 RustFS S3 API 发布到 `http://127.0.0.1:9100`，管理端口发布到 `http://127.0.0.1:9101`。可观测性示例则分别发布到 `http://127.0.0.1:9000` 与 `http://127.0.0.1:9001`。两者均使用容器端口 9000 和 9001。[站点复制示例](.docker/test/site-replication/README.md#ports)会为每个站点分别映射这些容器端口。
 
 发布镜像与源码开发镜像仅声明 S3 端口用于自动发布（`-P`）。当宿主机需要访问管理端口时，请使用 `-p 127.0.0.1:9001:9001` 显式发布。`RUSTFS_CONSOLE_ENABLE=false` 会禁用 Web UI，同时保留管理监听器。使用 host 网络时，请将 `RUSTFS_CONSOLE_ADDRESS` 设置为回环或私有宿主机地址，因为容器会直接绑定到宿主机网络。在共享容器或 Pod 网络中，请限制对 9001 端口的访问。
 
@@ -325,7 +337,7 @@ rustfs --help
 
 ### 访问 RustFS
 
-1. **打开控制台**：在浏览器中访问 `http://localhost:9001` 进入 RustFS 控制台。
+1. 对于上述本地容器示例，在 `http://127.0.0.1:9001/rustfs/console/` **打开 Console**。对于其他部署方式，请使用已配置的管理 URL。
     - 默认凭据：`rustfsadmin` / `rustfsadmin`
 2. **创建存储桶**：在控制台中创建新的存储桶（Bucket）以存放对象。
 3. **上传对象**：可通过控制台直接上传文件，或使用 S3 兼容 API/客户端与 RustFS 实例交互。

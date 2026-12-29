@@ -143,7 +143,11 @@ mkdir -p data logs
 chown -R 10001:10001 data logs
 
 # Using latest version
-docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:latest
+docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data" -v "$(pwd)/logs:/logs" rustfs/rustfs:latest
 
 # Using specific version
 docker run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data -v $(pwd)/logs:/logs rustfs/rustfs:1.0.5
@@ -167,7 +171,11 @@ Si vous utilisez [podman](https://github.com/containers/podman) au lieu de Docke
 mkdir -p data logs
 
 # Run the container (podman will automatically set the folders ownership)
-podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 -v $(pwd)/data:/data:Z,U -v $(pwd)/logs:/logs:Z,U rustfs/rustfs:latest
+podman run -d -p 9000:9000 -p 127.0.0.1:9001:9001 \
+  -e RUSTFS_CONSOLE_S3_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CONSOLE_STS_ENDPOINT=http://127.0.0.1:9000 \
+  -e RUSTFS_CORS_ALLOWED_ORIGINS=http://127.0.0.1:9001 \
+  -v "$(pwd)/data:/data:Z,U" -v "$(pwd)/logs:/logs:Z,U" rustfs/rustfs:latest
 ```
 
 Si vous activez TLS avec un répertoire de certificats monté en bind-mount, préparez-le de la même façon :
@@ -183,9 +191,13 @@ Vous pouvez également utiliser Docker Compose avec le fichier `docker-compose-s
 docker compose -f docker-compose-simple.yml up -d
 ```
 
+Ouvrez la Console locale à l'adresse `http://127.0.0.1:9001/rustfs/console/`. Le navigateur utilise `http://127.0.0.1:9000` pour S3 et STS. Utilisez `127.0.0.1` de manière cohérente, car `localhost` constitue une origine différente pour le navigateur. Le profil `dev` dans `docker-compose.yml` utilise les ports 9011 et 9010 pour son instance supplémentaire. Le profil optionnel `proxy` sert S3, STS et les ressources de la Console. Utilisez le port de gestion restreint pour accéder à la Console complète et à Admin V5.
+
 Les exemples Compose publient S3 sur l'hôte et lient la gestion à la boucle locale de l'hôte. Avec `docker-compose-simple.yml`, `RUSTFS_CONSOLE_PORT` définit le port de gestion de l'hôte tandis que le conteneur écoute toujours sur 9001. Définissez `RUSTFS_MANAGEMENT_HOST_IP` sur une adresse hôte privée explicite lorsqu'un client de gestion distant a besoin d'un accès. Un proxy sur un réseau de conteneurs restreint peut joindre `rustfs:9001` sans mappage de port de gestion sur l'hôte.
 
-L'exemple de décommissionnement publie l'API S3 de RustFS sur `http://localhost:9100` et la gestion sur `http://127.0.0.1:9101`. L'exemple d'observabilité les publie sur `http://localhost:9000` et `http://127.0.0.1:9001`. Tous deux utilisent les ports de conteneur 9000 et 9001. L'[exemple de réplication inter-sites](.docker/test/site-replication/README.md#ports) mappe ces ports de conteneur séparément pour chaque site.
+Pour TLS ou des navigateurs distants, remplacez `RUSTFS_CONSOLE_S3_ENDPOINT` et `RUSTFS_CONSOLE_STS_ENDPOINT` par des [URL accessibles depuis le navigateur](crates/config/README.md#browser-endpoints-for-the-embedded-console) et définissez `RUSTFS_CORS_ALLOWED_ORIGINS` sur l'origine exacte de la Console, y compris tout port non standard. Si un proxy de confiance de même origine achemine déjà S3 et STS, définissez ces trois variables Compose sur des chaînes vides afin de désactiver les valeurs locales par défaut.
+
+L'exemple de décommissionnement publie l'API S3 de RustFS sur `http://127.0.0.1:9100` et la gestion sur `http://127.0.0.1:9101`. L'exemple d'observabilité les publie sur `http://127.0.0.1:9000` et `http://127.0.0.1:9001`. Tous deux utilisent les ports de conteneur 9000 et 9001. L'[exemple de réplication inter-sites](.docker/test/site-replication/README.md#ports) mappe ces ports de conteneur séparément pour chaque site.
 
 Les images de release et de développement depuis les sources n'annoncent que le port S3 pour la publication automatique (`-P`). Publiez la gestion explicitement avec `-p 127.0.0.1:9001:9001` lorsque l'hôte a besoin d'un accès. `RUSTFS_CONSOLE_ENABLE=false` désactive l'interface web tout en conservant l'écouteur de gestion. Avec le réseau de l'hôte, définissez `RUSTFS_CONSOLE_ADDRESS` sur une adresse de boucle locale ou privée de l'hôte, car le conteneur se lie directement au réseau de l'hôte. Limitez l'accès au port 9001 sur les réseaux de conteneurs ou Pod partagés.
 
@@ -325,7 +337,7 @@ Suivez le [guide du chart SwarmCLI](https://docs.rustfs.com/en/installation/clou
 
 ### Accéder à RustFS
 
-1. **Accéder à la console** : Ouvrez votre navigateur web et rendez-vous sur `http://localhost:9001` pour ouvrir la console RustFS.
+1. **Ouvrez la Console** à l'adresse `http://127.0.0.1:9001/rustfs/console/` pour les exemples de conteneurs locaux ci-dessus. Pour les autres déploiements, utilisez l'URL de gestion configurée.
     - Identifiants par défaut : `rustfsadmin` / `rustfsadmin`
 2. **Créer un bucket** : Utilisez la console pour créer un nouveau bucket pour vos objets.
 3. **Envoyer des objets** : Vous pouvez téléverser des fichiers directement depuis la console ou utiliser des API/clients compatibles S3 pour interagir avec votre instance RustFS.
