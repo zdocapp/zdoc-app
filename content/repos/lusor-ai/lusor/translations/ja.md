@@ -393,7 +393,7 @@ curl -sS "https://api.lusor.ai/v1/agent/$TASK_ID" \
 
 ## オープンソースと Lusor Cloud
 
-| 領域 | 本リポジトリで公開（MIT、AGPL-3.0、BSD-3-Clause） | Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)） |
+| 領域 | 本リポジトリで公開（MIT、BSD-3-Clause） | Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)） |
 | --- | --- | --- |
 | CLI・SDK・Kits | `npx lusor-ai` CLI（MIT）、`@lusor/sdk`（MIT）、Python `lusor` SDK（MIT）、`@lusor/pi-phone-use`（MIT）、`kits/`（MIT）、`skills/`（MIT）、`examples/`（MIT） | ホスト型 Lusor API と MCP サーバー |
 | 端末接続 | ローカル Android（Wi-Fi `adb connect`／ワイヤレスデバッグ、USB `adb`、Android エミュレーター）、ローカル iPhone（隔離トンネル WDA `--wda-url`、USB `iproxy`、iOS シミュレーター）、`--cloud` クライアント | ホスト型 Cloud Android・Cloud iPhone フリート、さらに TestFlight iPhone アプリ・Lusor for Mac・Lusor Launcher による Xcode 不要のペアリング |
@@ -436,6 +436,9 @@ npx lusor-ai crawl app://tiktok --formats video --limit 5
 
 # Forward Chrome DevTools Protocol on an Android phone for Playwright
 npx lusor-ai browser
+
+# Keep the forward on a fixed local port instead of an ephemeral port
+npx lusor-ai browser --port 9222
 ```
 
 `devices` は接続中端末の JSON 配列を出力し、未接続の場合は `[]` を出力します。`adb` が見つからず iPhone ランナーも応答しない場合は構造化エラーを出力し終了コード 2 で終了します。`run`、`scrape`、`crawl`、`interact` はそれぞれ 1 つの JSON オブジェクトを出力し、完了時に 0、失敗時に 1、実行前の拒否時に 2 で終了します。端末が 1 台だけ接続されている場合は `--device` を省略できます。すべてのフラグ、動画スクレイピングオプション、ローカルの `interact --code` / `--direct` ターン、macOS 上の `lusor rex` ライブペインについては [`packages/cli/README.md`](packages/cli/README.md) を参照してください。
@@ -584,7 +587,7 @@ Lusor は利用権限のあるアカウントとアプリでのみ使用し、�
 
 ## ライセンス
 
-リポジトリルート、`packages/cli`、`packages/local`、`apps/agent-service`、`packages/sdk`、`packages/sdk-python`、`packages/pi`、`packages/format`、`apps/shared-adb-lib`、`crates/*`、`experimental/lusor-blood`、`integrations/*`、`plugins`、`examples`、`challenges`、`skills`、`kits`、`skills-unverified`、`benchmarks`、`docs` は MIT ライセンスの下で提供されます（[LICENSE](LICENSE) を参照）。`apps/android-engine` と `apps/android-app` は GNU AGPL-3.0-only の下でライセンスされています。`apps/ios-wda` は [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE) の BSD 3-Clause License に基づく WebDriverAgent のフォークです。サードパーティコードを含むリポジトリ内の全ライセンスは [NOTICE](NOTICE) に記載されています。
+リポジトリルート、`packages/cli`、`packages/local`、`apps/agent-service`、`apps/android-engine`、`apps/android-app`、`packages/sdk`、`packages/sdk-python`、`packages/pi`、`packages/format`、`apps/shared-adb-lib`、`crates/*`、`experimental/lusor-blood`、`integrations/*`、`plugins`、`examples`、`challenges`、`skills`、`kits`、`skills-unverified`、`benchmarks`、`docs` は MIT ライセンスの下で提供されます（[LICENSE](LICENSE) を参照）。`apps/ios-wda` は [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE) の BSD 3-Clause License に基づく WebDriverAgent のフォークです。サードパーティコードを含むリポジトリ内の全ライセンスは [NOTICE](NOTICE) に記載されています。
 
 ---
 

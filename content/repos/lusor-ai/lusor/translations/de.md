@@ -393,7 +393,7 @@ Siehe [`packages/sdk/README.md`](packages/sdk/README.md) für `scrape()`, `map()
 
 ## Open Source und Lusor Cloud
 
-| Bereich | Open Source in diesem Repository (MIT, AGPL-3.0, BSD-3-Clause) | Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) |
+| Bereich | Open Source in diesem Repository (MIT, BSD-3-Clause) | Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) |
 | --- | --- | --- |
 | CLI, SDKs und Kits | `npx lusor-ai`-CLI (MIT), `@lusor/sdk` (MIT), Python-SDK `lusor` (MIT), `@lusor/pi-phone-use` (MIT), `kits/` (MIT), `skills/` (MIT), `examples/` (MIT) | Die gehostete Lusor-API und der MCP-Server |
 | Smartphone-Verbindungen | Lokales Android über WLAN (`adb connect` und Wireless Debugging), USB-`adb` und Android-Emulatoren; lokales iPhone über isolierten Tunnel-WDA (`--wda-url`), USB-`iproxy` und iOS-Simulatoren; `--cloud`-Client | Gehostete Cloud-Android- und Cloud-iPhone-Flotten sowie Kopplung ohne Xcode über TestFlight-iPhone-App, Lusor for Mac und Lusor Launcher |
@@ -436,6 +436,9 @@ npx lusor-ai crawl app://tiktok --formats video --limit 5
 
 # Forward Chrome DevTools Protocol on an Android phone for Playwright
 npx lusor-ai browser
+
+# Keep the forward on a fixed local port instead of an ephemeral port
+npx lusor-ai browser --port 9222
 ```
 
 `devices` gibt ein JSON-Array der verbundenen Smartphones aus – oder `[]`, wenn keines verbunden ist. Fehlt `adb` und antwortet kein iPhone-Runner, wird ein strukturierter Fehler ausgegeben und mit Exit-Code 2 beendet. `run`, `scrape`, `crawl` und `interact` geben jeweils ein einzelnes JSON-Objekt aus und enden mit 0 bei Abschluss, 1 bei Fehler und 2 bei Ablehnung vor der Ausführung. Lass `--device` weg, wenn nur ein Smartphone verbunden ist. Siehe [`packages/cli/README.md`](packages/cli/README.md) für alle Flags, Optionen zum Video-Scraping, lokale `interact --code`- und `--direct`-Turns sowie `lusor rex`-Live-Panes unter macOS.
@@ -584,7 +587,7 @@ Nutze Lusor nur mit Konten und Apps, zu deren Nutzung du berechtigt bist, und be
 
 ## Lizenz
 
-Das Repository-Stammverzeichnis sowie `packages/cli`, `packages/local`, `apps/agent-service`, `packages/sdk`, `packages/sdk-python`, `packages/pi`, `packages/format`, `apps/shared-adb-lib`, `crates/*`, `experimental/lusor-blood`, `integrations/*`, `plugins`, `examples`, `challenges`, `skills`, `kits`, `skills-unverified`, `benchmarks` und `docs` stehen unter der MIT-Lizenz (siehe [LICENSE](LICENSE)). `apps/android-engine` und `apps/android-app` stehen unter GNU AGPL-3.0-only. `apps/ios-wda` ist ein Fork von WebDriverAgent unter der BSD 3-Clause License in [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE). [NOTICE](NOTICE) führt jede Lizenz im Repository auf, einschließlich Drittanbieter-Code.
+Das Repository-Stammverzeichnis sowie `packages/cli`, `packages/local`, `apps/agent-service`, `apps/android-engine`, `apps/android-app`, `packages/sdk`, `packages/sdk-python`, `packages/pi`, `packages/format`, `apps/shared-adb-lib`, `crates/*`, `experimental/lusor-blood`, `integrations/*`, `plugins`, `examples`, `challenges`, `skills`, `kits`, `skills-unverified`, `benchmarks` und `docs` stehen unter der MIT-Lizenz (siehe [LICENSE](LICENSE)). `apps/ios-wda` ist ein Fork von WebDriverAgent unter der BSD 3-Clause License in [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE). [NOTICE](NOTICE) führt jede Lizenz im Repository auf, einschließlich Drittanbieter-Code.
 
 ---
 

@@ -393,7 +393,7 @@ curl -sS "https://api.lusor.ai/v1/agent/$TASK_ID" \
 
 ## Открытый исходный код и Lusor Cloud
 
-| Область | Открыто в этом репозитории (MIT, AGPL-3.0, BSD-3-Clause) | Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) |
+| Область | Открыто в этом репозитории (MIT, BSD-3-Clause) | Lusor Cloud ([app.lusor.ai](https://app.lusor.ai)) |
 | --- | --- | --- |
 | CLI, SDK и Kits | CLI `npx lusor-ai` (MIT), `@lusor/sdk` (MIT), Python SDK `lusor` (MIT), `@lusor/pi-phone-use` (MIT), `kits/` (MIT), `skills/` (MIT), `examples/` (MIT) | Облачный API Lusor и MCP-сервер |
 | Подключение телефонов | Локальный Android по Wi-Fi (`adb connect` и беспроводная отладка), USB `adb` и Android Emulators; локальный iPhone через WDA в изолированном туннеле (`--wda-url`), USB `iproxy` и iOS Simulators; клиент `--cloud` | Облачные парки Cloud Android и Cloud iPhone, а также подключение без Xcode через приложение iPhone в TestFlight, Lusor for Mac и Lusor Launcher |
@@ -436,6 +436,9 @@ npx lusor-ai crawl app://tiktok --formats video --limit 5
 
 # Forward Chrome DevTools Protocol on an Android phone for Playwright
 npx lusor-ai browser
+
+# Keep the forward on a fixed local port instead of an ephemeral port
+npx lusor-ai browser --port 9222
 ```
 
 `devices` выводит JSON-массив подключённых телефонов и `[]`, если устройств нет. Если `adb` отсутствует и ни один iPhone-раннер не отвечает, выводится структурированная ошибка и код возврата 2. `run`, `scrape`, `crawl` и `interact` выводят по одному JSON-объекту и завершаются с кодом 0 при успехе, 1 при ошибке и 2 при отказе до запуска. Если подключён один телефон, флаг `--device` можно опустить. См. [`packages/cli/README.md`](packages/cli/README.md) для всех флагов, параметров видеоскрапинга, локальных шагов `interact --code` и `--direct`, а также живых панелей `lusor rex` на macOS.
@@ -584,7 +587,7 @@ bash bench/run.sh
 
 ## Лицензия
 
-Корень репозитория, `packages/cli`, `packages/local`, `apps/agent-service`, `packages/sdk`, `packages/sdk-python`, `packages/pi`, `packages/format`, `apps/shared-adb-lib`, `crates/*`, `experimental/lusor-blood`, `integrations/*`, `plugins`, `examples`, `challenges`, `skills`, `kits`, `skills-unverified`, `benchmarks` и `docs` распространяются под лицензией MIT (см. [LICENSE](LICENSE)). `apps/android-engine` и `apps/android-app` распространяются под лицензией GNU AGPL-3.0-only. `apps/ios-wda` является форком WebDriverAgent под лицензией BSD 3-Clause в [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE). В [NOTICE](NOTICE) перечислены все лицензии репозитория, включая сторонний код.
+Корень репозитория, `packages/cli`, `packages/local`, `apps/agent-service`, `apps/android-engine`, `apps/android-app`, `packages/sdk`, `packages/sdk-python`, `packages/pi`, `packages/format`, `apps/shared-adb-lib`, `crates/*`, `experimental/lusor-blood`, `integrations/*`, `plugins`, `examples`, `challenges`, `skills`, `kits`, `skills-unverified`, `benchmarks` и `docs` распространяются под лицензией MIT (см. [LICENSE](LICENSE)). `apps/ios-wda` является форком WebDriverAgent под лицензией BSD 3-Clause в [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE). В [NOTICE](NOTICE) перечислены все лицензии репозитория, включая сторонний код.
 
 ---
 

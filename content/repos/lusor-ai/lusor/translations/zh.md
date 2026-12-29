@@ -393,7 +393,7 @@ curl -sS "https://api.lusor.ai/v1/agent/$TASK_ID" \
 
 ## 开源版本与 Lusor Cloud 对比
 
-| 领域 | 本仓库开源内容（MIT、AGPL-3.0、BSD-3-Clause） | Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)） |
+| 领域 | 本仓库开源内容（MIT、BSD-3-Clause） | Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)） |
 | --- | --- | --- |
 | CLI、SDK 与 Kits | `npx lusor-ai` CLI（MIT）、`@lusor/sdk`（MIT）、Python `lusor` SDK（MIT）、`@lusor/pi-phone-use`（MIT）、`kits/`（MIT）、`skills/`（MIT）、`examples/`（MIT） | 托管 Lusor API 与 MCP 服务器 |
 | 手机连接 | 本地 Android：Wi-Fi（`adb connect` 和无线调试）、USB `adb` 与 Android 模拟器；本地 iPhone：隔离隧道 WDA（`--wda-url`）、USB `iproxy` 与 iOS 模拟器；`--cloud` 客户端 | 托管 Cloud Android 与 Cloud iPhone 集群，以及通过 TestFlight iPhone 应用、Lusor for Mac 和 Lusor Launcher 实现免 Xcode 配对 |
@@ -436,6 +436,9 @@ npx lusor-ai crawl app://tiktok --formats video --limit 5
 
 # Forward Chrome DevTools Protocol on an Android phone for Playwright
 npx lusor-ai browser
+
+# Keep the forward on a fixed local port instead of an ephemeral port
+npx lusor-ai browser --port 9222
 ```
 
 `devices` 会输出已连接手机的 JSON 数组，无连接设备时输出 `[]`。当缺少 `adb` 且无 iPhone 运行器响应时，会输出结构化错误并以退出码 2 退出。`run`、`scrape`、`crawl` 和 `interact` 均输出单个 JSON 对象，完成返回 0，失败返回 1，运行前拒绝返回 2。仅连接一台手机时可省略 `--device`。完整参数说明、视频抓取选项、本地 `interact --code` 与 `--direct` 轮次以及 macOS 上的 `lusor rex` 实时面板，请参阅 [`packages/cli/README.md`](packages/cli/README.md)。
@@ -584,7 +587,7 @@ bash bench/run.sh
 
 ## 开源协议
 
-仓库根目录、`packages/cli`、`packages/local`、`apps/agent-service`、`packages/sdk`、`packages/sdk-python`、`packages/pi`、`packages/format`、`apps/shared-adb-lib`、`crates/*`、`experimental/lusor-blood`、`integrations/*`、`plugins`、`examples`、`challenges`、`skills`、`kits`、`skills-unverified`、`benchmarks` 与 `docs` 采用 MIT 协议授权（见 [LICENSE](LICENSE)）。`apps/android-engine` 与 `apps/android-app` 采用 GNU AGPL-3.0-only 协议。`apps/ios-wda` 是基于 WebDriverAgent 的分支，采用 [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE) 中的 BSD 3-Clause 协议。[NOTICE](NOTICE) 列出了本仓库中的所有协议，包括第三方代码。
+仓库根目录、`packages/cli`、`packages/local`、`apps/agent-service`、`apps/android-engine`、`apps/android-app`、`packages/sdk`、`packages/sdk-python`、`packages/pi`、`packages/format`、`apps/shared-adb-lib`、`crates/*`、`experimental/lusor-blood`、`integrations/*`、`plugins`、`examples`、`challenges`、`skills`、`kits`、`skills-unverified`、`benchmarks` 与 `docs` 采用 MIT 协议授权（见 [LICENSE](LICENSE)）。`apps/ios-wda` 是基于 WebDriverAgent 的分支，采用 [`apps/ios-wda/LICENSE`](apps/ios-wda/LICENSE) 中的 BSD 3-Clause 协议。[NOTICE](NOTICE) 列出了本仓库中的所有协议，包括第三方代码。
 
 ---
 
