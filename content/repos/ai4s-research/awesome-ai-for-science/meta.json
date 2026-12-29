@@ -3,7 +3,7 @@
   "owner": "ai4s-research",
   "repo": "awesome-ai-for-science",
   "default_branch": "master",
-  "stargazers_count": 2171,
+  "stargazers_count": 2170,
   "topics": [
     "ai-for-science",
     "ai4s",
@@ -18,8 +18,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-    "committed_at": "2026-12-28T08:35:34Z"
+    "sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+    "committed_at": "2026-12-29T08:33:45Z"
   },
   "descriptions": {
     "en": "A curated list of awesome AI tools, libraries, papers, datasets, and frameworks that accelerate scientific discovery — from physics and chemistry to biology, materials, and beyond.",
@@ -34,36 +34,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "es": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "fr": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "ja": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "ko": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "pt": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "ru": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     },
     "zh": {
-      "source_sha": "fdd5681023bab5a8a5e9e4a56329ac0bc34ded4e",
-      "translated_at": "2026-12-29T00:02:32Z"
+      "source_sha": "e15bf9fab9975359579b9f14a544eed875a215fc",
+      "translated_at": "2026-12-29T13:20:20Z"
     }
   }
 }
