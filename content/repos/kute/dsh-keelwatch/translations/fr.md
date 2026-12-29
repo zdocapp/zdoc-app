@@ -246,4 +246,4 @@ Vérification et retour arrière : [VERIFY.md](VERIFY.md), [scripts/rollback.sh]
 
 ## Licence
 
-MIT
+[MITNC-1.1](LICENSE) (MIT + No Capture License) — source-available, not OSI open source.

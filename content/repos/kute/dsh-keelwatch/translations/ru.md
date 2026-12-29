@@ -246,4 +246,4 @@ pnpm measure                    # synthetic tools/result observer timings
 
 ## Лицензия
 
-MIT
+[MITNC-1.1](LICENSE) (MIT + No Capture License) — исходный код доступен, но это не OSI-лицензия с открытым исходным кодом.
