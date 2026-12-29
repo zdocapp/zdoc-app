@@ -55,7 +55,7 @@ pip install mobilerun
 
 Python 3.11–3.13이 필요합니다. uv 프로젝트에서는 `uv add mobilerun`을 사용하세요.
 
-스마트폰에서 로컬 AI 에이전트를 실행하려면 [`mobilerun-agents` 애드온](#agent-tasks)을 설치하세요. 이 애드온은 `mobilerun agent run`(구 `mobilerun run`)을 제공합니다.
+설치된 모든 오퍼레이터와 함께 [`mobilerun agent run`](#agent-tasks)을 사용할 수 있습니다. 기본 오퍼레이터는 `mobilerun-agents` 애드온이 제공합니다.
 
 ## Android 및 iOS용 MCP 서버
 
@@ -139,6 +139,8 @@ AI 에이전트용 클라우드 폰 1대로 시작하고, 별도의 디바이스
 mobilerun account login
 ```
 
+QR 코드를 스캔하거나 링크를 열어 코드를 입력하세요. 2단계에서는 레지덴셜 프록시와 클라우드 폰을 구매하므로 전체 액세스 또는 구매 권한이 포함된 권한을 승인하세요. 저장된 로그인 상태를 확인하려면 `mobilerun account status`를 실행하세요.
+
 **2. 폰 생성**
 
 ```bash
@@ -186,7 +188,7 @@ CLI에서도 동일한 ID를 사용합니다: `mobilerun device input tap 100 20
 
 ## 기능
 
-예제에서는 연결된 클라우드 폰을 사용하며, `DEVICE`는 해당 클라우드 폰 ID입니다. 기능은 기기와 백엔드에 따라 다르며, Android 전용 예제는 아래에 별도로 표시되어 있습니다.
+별도로 명시하지 않는 한 예제에서는 연결된 클라우드 폰을 사용하며, `DEVICE`는 해당 클라우드 폰 ID입니다. 기능은 기기와 백엔드에 따라 다르며, Android 전용 예제는 아래에 별도로 표시되어 있습니다.
 
 | 기능 | 설명 |
 | --- | --- |
@@ -204,18 +206,23 @@ CLI에서도 동일한 ID를 사용합니다: `mobilerun device input tap 100 20
 
 ### 제어(Control)
 
-아래 설정 패키지 이름은 Android 전용입니다.
+이 예제는 Portal이 활성화된 Android 에뮬레이터를 사용합니다. 필요하면 `emulator-5554`를 내 스마트폰의 시리얼 번호로 바꾸세요.
 
 ```python
-phone.start_app("com.android.settings")
-phone.tap_text("Network")
-phone.type("hello")
-phone.scroll("down")
-phone.key("back")
-image = phone.screenshot()
+from mobilerun_core import Mobilerun
+
+with Mobilerun() as run:
+    phone = run.connect("emulator-5554")
+    phone.start_app("com.android.settings")
+    if not phone.wait_for_text("Network"):
+        raise SystemExit("Network did not appear in Android Settings.")
+    phone.tap_text("Network")
+    phone.scroll("down")
+    phone.key("back")
+    image = phone.screenshot()
 ```
 
-모든 동작은 CLI 명령으로도 실행할 수 있습니다.
+CLI에서도 기기 동작을 직접 실행할 수 있습니다.
 
 ```bash
 mobilerun device app start com.android.settings DEVICE
@@ -229,16 +236,28 @@ mobilerun device screen ui DEVICE
 > [!NOTE]
 > 녹화, 매크로, 자격 증명, 마스킹은 비동기 API를 사용합니다. 아래 예제는 최상위 `await`를 사용하므로 노트북이나 `python -m asyncio`에서 실행하세요. `phone`을 사용하는 코드 조각에서는 아래 호스팅 리소스 섹션처럼 `async with`로 비동기 연결을 유지해야 합니다.
 
+### 1.0에서 업그레이드
+
+[2.0 마이그레이션 표](CHANGELOG.md#upgrading-to-20)를 참고하세요. 이 버전은 Core 3가 필요합니다. 업그레이드하기 전에 애드온과 고정된 의존성 버전을 확인하세요.
+`mobilerun_core`에서 `AsyncMobilerun` 또는 `AsyncDevice`를 임포트하는 프로그램은 여전히 Core 2가 필요합니다.
+아래 녹화 예제에서 Core 3로 클라우드 폰을 여는 방법을 확인할 수 있습니다.
+클라우드 및 매크로 결과는 `ExecutionResult.device`에 기기 클래스 이름을 유지합니다.
+Core 3에서는 동일한 기기에 다른 클래스 이름이 사용될 수 있습니다. 실제 식별자는 `phone.id`에서 읽으세요.
+Functions 바인딩은 [선택 사항](#functions)입니다.
+
+클라우드 리소스가 `client=`를 허용하는 경우 전달된 SDK 클라이언트가 계정과 엔드포인트를 결정합니다.
+여기에 `api_key=`나 `base_url=`을 함께 전달하면 빈 문자열이더라도 `DeprecationWarning`이 발생합니다.
+이러한 재정의 인자는 생략하고, 사용이 끝나면 클라이언트를 직접 닫으세요.
+
 ### 녹화(Recordings)
 
 기기 동작을 한 번 녹화해 재사용 가능한 [매크로](#macros)를 만들 수 있습니다. 레코더는 연결된 `phone` 핸들을 통해 수행된 모든 동작을 기록합니다.
 
 ```python
-from mobilerun_core import AsyncMobilerun
+from mobilerun_core import Devices
 from mobilerun.core.runs import ScreenRecording
 
-async with AsyncMobilerun() as run:
-    phone = await run.connect("DEVICE")
+async with Devices() as devices, await devices.get("DEVICE") as phone:
     async with ScreenRecording(phone) as recorded:
         await phone.start_app("com.android.settings")  # Android
         recorded.finish("succeeded")
@@ -267,27 +286,27 @@ mobilerun macro replay open-settings DEVICE
 
 ### 자격 증명(Credentials)
 
-[비공개 `credentials.yaml`](mobilerun/core/credentials/README.md)에 로그인 정보를 저장하고, 비밀번호 입력란에 포커스를 맞춘 뒤 이름으로 입력하세요. core 2.0에서 `type_secret`은 Android Portal 백엔드가 필요하며 모든 폰에서 지원되지는 않습니다.
+Core는 알려진 포그라운드 앱과 포커스된 편집 가능한 입력란이 필요합니다. 패키지 범위가 지정된 로컬 자격 증명의 경우 포그라운드 앱이 해당 패키지와 일치해야 합니다. 검사에 실패하면 Core는 입력을 거부합니다.
 
 ```python
-from mobilerun.core.credentials import FileCredentials
+from mobilerun_core.domains import FileCredentials, type_credential
 
-vault = FileCredentials("credentials.yaml", device=phone)
-await vault.type_secret("login")
+login = await FileCredentials("credentials.yaml").get("com.example.shop/login")
+await type_credential(phone, login, "password")
 ```
 
-앱 로그인에는 로컬 비공개 YAML/JSON 파일용 `FileCredentials`(POSIX에서는 `chmod 600`) 또는 `MOBILERUN_SECRET_` 접두사가 붙은 환경 변수용 `EnvCredentials`를 사용하세요. 호스팅 에이전트 작업에는 [CloudCredentials](#credential-vault)를 사용합니다. 호스팅 에이전트는 로컬 파일이나 환경 변수 값이 아닌 볼트 참조만 전달받습니다. 이러한 앱 자격 증명은 프록시 인증과 별개입니다.
+로컬 YAML 또는 JSON 파일은 비공개로 유지하세요(POSIX에서는 `chmod 600`). 호스팅 에이전트는 [자격 증명 볼트](#credential-vault)를 참고하세요.
 
 ### 마스킹(Masking)
 
-화면 뷰나 녹화에 볼트를 전달하고 `mask=True`를 설정하세요. 저장된 비밀 값과 비밀번호 필드가 화면 텍스트에서 치환되고 스크린샷에서는 검게 가려집니다.
+선택한 Core 자격 증명을 `resources=`로 전달하세요. 마스킹 캡처는 파일 기반 핸들을 거부합니다. Core는 클라우드 값을 비공개로 유지하므로 프레임워크가 일반 텍스트 입력란에서 해당 값을 찾을 수 없습니다. 개별 Core 클라우드 핸들은 비밀번호 필드 감지에만 의존합니다.
 
 ```python
-from mobilerun.core.credentials import FileCredentials
+from mobilerun_core.domains import EnvCredentials
 from mobilerun.core.screen import ScreenProvider
 
-vault = FileCredentials("credentials.yaml", device=phone)
-screen = ScreenProvider(phone, extensions=[vault], mask=True)
+login = await EnvCredentials().get("/login")
+screen = ScreenProvider(phone, resources=[login], mask=True)
 snapshot = await screen.observe(screenshot=True)
 ```
 
@@ -296,18 +315,78 @@ snapshot = await screen.observe(screenshot=True)
 로컬 에이전트 애드온은 Mobilerun Cloud 계정이 필요하지 않지만, 호스팅 작업과 클라우드 리소스에는 계정이 필요합니다. 포함 할당량이 먼저 사용되며, 유료 대여에는 결제가 필요하고 사용량에 따라 허용된 초과 요금이 발생할 수 있습니다. `phone`을 사용하는 Python 코드 조각은 연결된 비동기 폰을 전제로 합니다. 오류가 발생해도 핸들이 정상적으로 닫히도록 비동기 컨텍스트 안에서 실행하세요.
 
 ```python
-from mobilerun_core import AsyncMobilerun
+from mobilerun_core import Devices
 
-async with AsyncMobilerun() as run:
-    phone = await run.connect("DEVICE_ID")
-    # Run async phone examples here.
+async with Devices() as devices, await devices.get("DEVICE_ID") as phone:
+    await phone.observe()
 ```
 
 ### 에이전트 작업
 
 #### 로컬 에이전트
 
-로컬 LLM 에이전트는 `mobilerun-agents` 애드온(`pip install mobilerun-agents`)에 포함되어 있습니다. `mobilerun agent run "goal"`(구 `mobilerun run`)을 제공합니다. Claude 및 GPT 같은 최신 모델이 폰을 직접 오퍼레이터로 사용하는 기능도 곧 지원될 예정입니다.
+Framework는 `mobilerun agent run`(구 `mobilerun run`)을 제공합니다. 스마트폰 없이도 설치된 오퍼레이터 목록과 기본 옵션을 확인할 수 있습니다.
+
+```sh
+mobilerun plugins list
+mobilerun agent run --help
+```
+
+[예제 echo 플러그인](mobilerun/addons/README.md#add-options-to-an-installed-operator)과 `emulator-5554`로 실행 중인 Android 에뮬레이터가 있다면 아래 명령을 시도해 보세요. 이 오퍼레이터는 `mobilerun-agents` 없이도 동작합니다.
+
+```sh
+mobilerun agent run --operator echo --help
+mobilerun agent run "hello" --operator echo --uppercase --android -d emulator-5554
+```
+
+플러그인 옵션보다 먼저 `--operator NAME`을 지정하세요. CLI는 먼저 오퍼레이터를 선택한 뒤 해당 오퍼레이터의 옵션을 파싱합니다. 그렇지 않으면 첫 번째 파싱 단계에서 `-d` 같은 플러그인 값이 기기 옵션으로 오인될 수 있습니다.
+
+`--operator`를 생략하면 `agent`라는 이름의 오퍼레이터가 선택됩니다. 호환되는 `mobilerun-agents` 애드온이 설치·구성되어 있으면 LLM 토큰이 소비될 수 있습니다.
+
+```sh
+mobilerun agent run "Open Settings" --android -d emulator-5554 --steps 10
+```
+
+마스킹은 각 오퍼레이터가 자체적으로 제어합니다. 민감한 데이터를 보내기 전에 선택한 오퍼레이터의 도움말을 확인하세요. 녹화를 끄려면 `--no-record`를 사용하세요. 이 명령은 응답 또는 실패 원인과 함께, 사용 가능한 경우 단계 수와 녹화 경로를 출력합니다. 성공은 stdout(종료 코드 0), 실패는 stderr(종료 코드 1)로 출력되며 Ctrl-C는 코드 130으로 종료됩니다.
+
+아래 Python 예제는 구성된 `mobilerun-agents` 애드온을 사용합니다.
+
+```python
+from mobilerun_agents import MobilerunAgent
+from mobilerun_core import LocalDevices
+
+
+async def lookup_order(email: str) -> str:
+    """Find the newest order for an email address."""
+    return "A-17"
+
+
+async with await LocalDevices().get("emulator-5554") as phone:
+    agent = MobilerunAgent(tools=[lookup_order, phone.tap, phone.type])
+
+    task = await agent.run(device=phone, task="Open the newest order")
+    result = await task.wait()
+    print(result.message)
+```
+
+여러 실행을 나열하거나 조회하려면 `Tasks`를 사용하세요. 동일한 열린 폰과 구성된 에이전트를 사용합니다.
+
+```python
+from mobilerun import Tasks
+
+tasks = Tasks(device=phone, agent=agent)
+task = await tasks.run(task="Open the newest order")
+```
+
+전달한 항목은 모두 폰의 기본 동작에 추가됩니다. `phone.tap`처럼 개별 폰 동작을 지정하면 폰이 해당 동작만 수행하도록 제한할 수 있으며, 폰 객체 전체를 목록에 넣으면 모든 폰 동작을 사용할 수 있습니다. 사용자 함수는 데코레이터 없이 직접 전달하세요. 열려 있는 메일함이 있다면 같은 목록에 함께 넣을 수 있습니다.
+
+```python
+agent = MobilerunAgent(tools=[lookup_order, phone.tap, phone.type, mailbox])
+```
+
+구성된 모델은 LLM 토큰을 소비할 수 있습니다.
+
+오프라인 작업 실행, Android 폰 연결 또는 자체 에이전트 루프 연동 방법은 [로컬 Tasks 가이드](tests/demos/LOCAL_TASKS.md)를 참고하세요. 오프라인 예제는 모델, 계정, 기기 없이 실행할 수 있습니다.
 
 #### 호스팅 에이전트
 
@@ -342,22 +421,27 @@ mobilerun number release NUMBER_ID  # only a number created for this example
 ```
 
 ```python
-from mobilerun.core.phone_number import CloudPhoneNumber
+from mobilerun_core import PhoneNumbers
+from mobilerun.core.phone_number import wait_for_code
 
-async with CloudPhoneNumber(country="US") as number:
-    print(number.phone_number)
-    code = await number.wait_for_code()
-# The owned number is released on exit.
+async with PhoneNumbers() as numbers:
+    number = await numbers.get("NUMBER_ID")
+    code = await wait_for_code(number)
+# The number stays; release it with `mobilerun number release NUMBER_ID`.
 ```
 
-| 옵션 | Python / CLI | 동작 |
+| 옵션 | CLI | 동작 |
 | --- | --- | --- |
-| 포함 할당량 우선 | `billing_preference="included"` / `--plan included` | 포함 할당량을 먼저 사용하고 이후 대여. |
-| 포함 할당량만 사용 | `billing_preference="included_only"` / `--plan included_only` | 포함 할당량만 사용하며 대여하지 않음. |
-| 대여 | `billing_preference="rent"` / `--plan rent` | 항상 대여. |
-| 기존 ID | `CloudPhoneNumber("NUMBER_ID")` / `number status NUMBER_ID` | 기존 번호 재사용(종료 시 해제되지 않음). |
+| 포함 할당량 우선 | `number create --plan included` | 포함 할당량을 먼저 사용하고 이후 대여. |
+| 포함 할당량만 사용 | `number create --plan included_only` | 포함 할당량만 사용하며 대여하지 않음. |
+| 대여 | `number create --plan rent` | 항상 대여. |
+| 기존 ID | `number status NUMBER_ID` | 이미 보유한 번호 확인. |
 
-설정을 생략하면 서버 기본값이 적용됩니다. 전화번호는 텔레포니 기능이 있는 클라우드 폰에만 연결할 수 있습니다.
+플랜을 생략하면 서버 기본값이 적용됩니다.
+
+기존 번호를 읽으려면 `numbers.get("NUMBER_ID")`를 사용하세요.
+Core의 `PhoneNumbers.create()`는 비활성화되어 있습니다.
+새 번호를 프로비저닝하려면 `mobilerun number create`를 사용하세요. 요금이 부과될 수 있습니다.
 
 자세한 내용은 [numbers](mobilerun/core/phone_number/README.md)를 참고하세요.
 
@@ -369,28 +453,34 @@ mobilerun mailbox code MAILBOX_ID
 mobilerun mailbox release MAILBOX_ID  # only a mailbox created for this example
 ```
 
-```python
-from mobilerun.core.mailbox import CloudMailbox
+로컬 오퍼레이터에서는 메일함 전체 또는 코드 조회 메서드만 선택할 수 있습니다. 컬렉션이 열려 있는 동안 오퍼레이터를 사용하세요.
 
-async with CloudMailbox() as mailbox:
-    print(mailbox.address)
-    code = await mailbox.wait_for_code()
-# The owned mailbox is released on exit.
+```python
+from mobilerun_core import Mailboxes
+from mobilerun.core.operator import Operator
+
+async with Mailboxes() as mailboxes:
+    mailbox = await mailboxes.get("MAILBOX_ID")
+    code = (await mailbox.wait_for_otp(sender="Example")).code
+    agent = Operator(tools=[mailbox])  # mailbox_wait_for_otp and mailbox_messages
+    limited = Operator(tools=[mailbox.wait_for_otp])  # mailbox_wait_for_otp only
 ```
 
-| 옵션 | Python / CLI | 동작 |
+| 옵션 | CLI | 동작 |
 | --- | --- | --- |
-| 포함 할당량 우선 | `billing_preference="included"` / `--plan included` | 포함 할당량을 먼저 사용하고 이후 대여. |
-| 포함 할당량만 사용 | `billing_preference="included_only"` / `--plan included_only` | 포함 할당량만 사용하며 대여하지 않음. |
-| 대여 | `billing_preference="rent"` / `--plan rent` | 항상 대여. |
-| 기존 ID | `CloudMailbox("MAILBOX_ID")` / `mailbox status MAILBOX_ID` | 기존 메일함 재사용(종료 시 해제되지 않음). |
+| 포함 할당량 우선 | `mailbox create --plan included` | 포함 할당량을 먼저 사용하고 이후 대여. |
+| 포함 할당량만 사용 | `mailbox create --plan included_only` | 포함 할당량만 사용하며 대여하지 않음. |
+| 대여 | `mailbox create --plan rent` | 항상 대여. |
+| 기존 ID | `mailbox status MAILBOX_ID` | 바인딩 전에 메일함 상태 확인. |
 
-설정을 생략하면 서버 기본값이 적용됩니다.
+플랜을 생략하면 서버 기본값이 적용됩니다.
 
-자세한 내용은 [mailboxes](mobilerun/core/mailbox/README.md)를 참고하세요.
+자세한 내용은 [리소스 어댑터](mobilerun/core/extensions/README.md#resources)를 참고하세요.
 
 > [!NOTE]
-> 포함 할당량을 초과한 전화번호나 메일함은 결제가 필요합니다. `checkout="browser"`를 전달하면 결제 페이지를 열고 완료를 대기합니다. 전달하지 않으면 생성 시 `PaymentRequired`가 발생합니다.
+> 결제가 필요한 경우 `mobilerun number create`가 결제 페이지를 열고 완료를 대기합니다(`--payment-timeout`).
+> Framework 메일함 어댑터는 결제가 필요할 때 기본적으로 `PaymentRequired`를 발생시킵니다.
+> Core의 `Mailboxes.create()`는 비활성화되어 있습니다. 새 메일함을 프로비저닝하려면 `mobilerun mailbox create`를 사용하세요. 요금이 부과될 수 있습니다.
 
 ### 프록시
 
@@ -401,23 +491,21 @@ mobilerun proxy bind PROXY_ID DEVICE_ID
 mobilerun proxy release PROXY_ID
 ```
 
-Python에서 표준 레지덴셜 프록시를 생성합니다. 반환된 Connect ID는 클라우드 폰 생성 시 사용할 수 있습니다.
+CLI로 프록시를 생성한 뒤 Python에서 해당 Connect ID를 사용하세요.
 
 ```python
-from mobilerun.core.proxy import CloudRotatingProxy
+from mobilerun_core import ConnectProxyRef
 
-proxy = await CloudRotatingProxy(country="US")
-print(proxy.id)
-# Use the proxy while it is needed.
+await phone.set_proxy(ConnectProxyRef("PROXY_ID"))
 ```
 
 | 옵션 | 생성 방법 | 실행 대상 |
 | --- | --- | --- |
-| 표준 레지덴셜 | `await CloudRotatingProxy(country="US")` / `proxy create --type residential` | 클라우드 폰, 클라우드 폰 생성 |
-| 전용 레지덴셜 | `await CloudFixedProxy(country="US")` / `proxy create --type dedicated_residential` | 클라우드 폰, 클라우드 폰 생성 |
+| 표준 레지덴셜 | `proxy create --type residential` | 클라우드 폰, 클라우드 폰 생성 |
+| 전용 레지덴셜 | `proxy create --type dedicated_residential` | 클라우드 폰, 클라우드 폰 생성 |
 | 모바일 | `proxy create --type mobile` | 클라우드 폰, 클라우드 폰 생성 |
-| 기존 Connect ID | `CloudRotatingProxy("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | 클라우드 폰, 클라우드 폰 생성 |
-| 사용자 지정 SOCKS5 | `CloudSocks5Proxy.from_url(...)` | 클라우드 폰 |
+| 기존 Connect ID | `ConnectProxyRef("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | 클라우드 폰, 클라우드 폰 생성 |
+| 사용자 지정 SOCKS5 | `mobilerun.core.proxy.socks5_from_url(...)` | 클라우드 폰 |
 | 사용자 지정 HTTP | `await phone.set_proxy(HttpProxy(...))` | 로컬 Android ADB |
 
 자세한 내용은 [proxies](mobilerun/core/proxy/README.md)를 참고하세요.
@@ -470,18 +558,24 @@ await workspace.push_file(file, phone, "/sdcard/Download/photo.jpg")
 mobilerun credentials save com.example.shop login
 ```
 
-```python
-from mobilerun.core.credentials import CloudCredentials
-from mobilerun.core.operator.cloud import CloudAgentOperator
+호스팅 작업은 요금이 부과될 수 있습니다. 클라우드 폰, 자격 증명, 작업에는 동일한 계정을 사용하세요. 이 예제는 소유자 UUID로 로그인 항목 하나를 선택합니다.
 
-vault = CloudCredentials()
-agent = CloudAgentOperator(extensions=[vault])
-await agent.do(phone, "Sign in to the Shop app")
+```python
+from mobilerun_core import Credentials
+from mobilerun.core.operator import CloudAgentOperator
+
+async def sign_in(phone, credential_id):
+    async with Credentials() as credentials:
+        login = await credentials.get(credential_id)
+        agent = CloudAgentOperator(tools=[login])
+        return await agent.do(phone, "Sign in to the Shop app")
 ```
+
+요청은 선택한 이름을 패키지별로 `credentials`에 그룹화합니다. 로컬 자격 증명이나 다른 리소스 종류 및 작업은 제출 전에 실패합니다.
 
 | 소스 | 클래스 / CLI | 사용 가능 환경 | 선택 기준 |
 | --- | --- | --- | --- |
-| 클라우드 볼트 | `CloudCredentials` / `credentials save` | 호스팅 클라우드 작업, Android Portal을 통한 로컬 입력 | 관리형 볼트 참조. |
+| 클라우드 볼트 | `tools=[login]` / `credentials save` | 호스팅 작업 | 볼트 참조. |
 | 비공개 로컬 파일 | `FileCredentials` / `credentials save --local` | Android Portal을 통한 로컬 입력 | 비공개 파일에 저장된 자격 증명. |
 | 환경 변수 | `EnvCredentials` / `MOBILERUN_SECRET_` 변수 | Android Portal을 통한 로컬 입력 | 환경 변수로 제공되는 자격 증명. |
 
@@ -503,13 +597,17 @@ mobilerun task trajectory TASK_ID
 mobilerun workspace apps remove APP_ID  # remove only the app uploaded above
 ```
 
+CLI는 앱을 설치하기 전에 확인을 요청합니다. 무인 설치에는 `--yes`를 사용하세요.
+
 ```python
 from mobilerun import Workspace
-from mobilerun_core import AsyncMobilerun
+from mobilerun_core import Devices
 from mobilerun.core.operator.cloud import CloudAgentOperator
 
-async with AsyncMobilerun(hitl_gate=lambda action, args: action == "device.install_app") as run:
-    phone = await run.connect("DEVICE_ID")
+async with (
+    Devices() as devices,
+    await devices.get("DEVICE_ID") as phone,
+):
     app = await Workspace().upload_app("app.apk")
     await phone.install_app(app.identity)
     agent = CloudAgentOperator()
@@ -535,21 +633,18 @@ mobilerun proxy release PROXY_ID
 
 ```python
 from pydantic import BaseModel
-from mobilerun_core import AsyncMobilerun
+from mobilerun_core import Devices
 from mobilerun.core.operator.cloud import CloudAgentOperator
-from mobilerun.core.proxy import CloudRotatingProxy
 
 class Price(BaseModel):
     product: str
     price: str
     currency: str
 
-proxy = await CloudRotatingProxy(country="DE")
-async with AsyncMobilerun(hitl_gate=lambda action, args: action == "device.create_cloud") as run:
-    phone = await run.create_cloud(country="DE", plan="minute", proxy=proxy.as_device_proxy())
+async with Devices() as devices, await devices.get("DEVICE_ID") as phone:  # from `device cloud create`
     result = await CloudAgentOperator().do(phone, "Find the price of a T-shirt on Amazon Germany", output=Price)
     print(result.output)
-# The owned phone is terminated on exit.
+# The phone keeps running until `mobilerun device cloud terminate DEVICE_ID`.
 ```
 
 폰 사용 시간, 레지덴셜 트래픽, AI 사용량은 포함 할당량을 먼저 소진한 뒤 선불 잔액과 허용된 유료 초과 사용량이 적용됩니다.
@@ -580,17 +675,19 @@ mobilerun number release NUMBER_ID
 from datetime import datetime, timezone
 
 from mobilerun.core.operator.cloud import CloudAgentOperator
-from mobilerun.core.phone_number import CloudPhoneNumber
+from mobilerun.core.phone_number import wait_for_code
+from mobilerun_core import PhoneNumbers
 
-async with CloudPhoneNumber(country="US") as number:
+async with PhoneNumbers() as numbers:
+    number = await numbers.get("NUMBER_ID")
     agent = CloudAgentOperator()
     since = datetime.now(timezone.utc)
     await agent.do(phone, f"Sign up in the Shop app with {number.phone_number} and stop at the code screen")
-    code = await number.wait_for_code(after=since)
+    code = await wait_for_code(number, after=since)
     await agent.do(phone, f"Enter the code {code}")
 ```
 
-전화번호는 포함 용량을 먼저 사용하거나 유료 결제가 필요하며, 작업은 포함 AI 크레딧을 먼저 사용한 뒤 선불 크레딧과 허용된 유료 초과 사용량이 적용됩니다. SMS 코드를 읽기 위해 번호를 기기에 연결할 필요는 없습니다.
+전화번호는 포함 용량을 먼저 사용하거나 유료 결제가 필요하며, 작업은 포함 AI 크레딧을 먼저 사용한 뒤 선불 크레딧과 허용된 유료 초과 사용량이 적용됩니다.
 
 ### 프롬프트만으로 에이전트가 수행하는 작업
 
@@ -608,21 +705,50 @@ async with CloudPhoneNumber(country="US") as number:
 
 [![클라우드 기기에서 Google Maps로 비즈니스 리드를 생성하는 Mobilerun](assets/static-images/google-maps.gif)](https://www.youtube.com/watch?v=CaL71WorysA)
 
+## Functions
+
+Function은 Mobilerun 플랫폼이 루틴 등으로 대신 실행해 주는, 타입이 지정된 단일 진입점을 가진 작은 Python 스크립트입니다. 아래 예제를 실행하려면 선택적 [`mobilerun-functions`](https://pypi.org/project/mobilerun-functions/) 패키지를 기기 바인딩과 함께 설치하세요.
+
+```bash
+pip install 'mobilerun[functions]'
+```
+
+```python
+from pydantic import BaseModel
+
+from mobilerun_functions import script
+
+
+class Input(BaseModel):
+    name: str = "world"
+
+
+class Output(BaseModel):
+    message: str
+
+
+@script
+def main(input: Input) -> Output:
+    return Output(message=f"Hello, {input.name}!")
+```
+
+스크립트는 `mobilerun_functions`에서만 임포트합니다. `@script`(Functions의 실행 진입점)와 `@tool`(이 프레임워크에서 에이전트가 호출할 수 있는 `Extension` 메서드)은 서로 분리되어 있습니다. `@tool`은 Function 진입점을 표시하지 않으며, Mobilerun 자체 코드도 `mobilerun_functions`를 임포트하지 않습니다.
+
 ## Mobilerun 확장
 
 Mobilerun은 교체하거나 확장할 수 있는 작은 구성 요소들로 이루어져 있습니다.
 
 ### 도구 추가
 
-확장(Extension)은 하나의 클래스입니다. `@function` 메서드는 모두 오퍼레이터가 호출하고 매크로로 재생할 수 있는 도구가 됩니다.
+확장(Extension)은 하나의 클래스입니다. `@tool` 메서드는 모두 오퍼레이터가 호출하고 매크로로 재생할 수 있는 도구가 됩니다.
 
 ```python
-from mobilerun.core.extensions import Extension, function
+from mobilerun.core.extensions import Extension, tool
 
 class Orders(Extension):
     default_name = "orders"
 
-    @function
+    @tool
     async def status(self, order_id: str) -> str:
         """Return the shipping status of an order."""
         return "shipped"
@@ -641,7 +767,7 @@ from mobilerun.models.results import ExecutionResult
 class TapOperator(Operator):
     async def _execute(self, device, instruction, *, output=None, max_steps=None, timeout=None):
         await device.tap(10, 20)
-        return ExecutionResult(success=True, answer=instruction, device=device.info().device_id)
+        return ExecutionResult(success=True, answer=instruction, device=type(device).__name__)
 ```
 
 자세한 내용은 [operators](mobilerun/core/operator/README.md#build-your-own-operator)를 참고하세요.

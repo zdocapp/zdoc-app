@@ -3,40 +3,40 @@
   "owner": "droidrun",
   "repo": "mobilerun",
   "default_branch": "main",
-  "stargazers_count": 10267,
+  "stargazers_count": 10556,
   "topics": [
+    "agent-testing",
+    "ai",
     "ai-agent",
-    "ai-agents",
+    "ai-framework",
     "android",
     "android-automation",
-    "benchmarking",
     "benchmarking-framework",
-    "gui-agent",
     "ios",
     "ios-automation",
-    "llm",
     "mcp",
-    "mcp-server",
+    "mobile",
     "mobile-agent",
     "mobile-agent-framework",
     "mobile-automation",
     "mobile-testing",
     "mobile-use",
     "mobile-use-agent",
+    "phone",
     "phone-automation",
-    "python"
+    "phone-testing"
   ],
   "featured": true,
   "has_zdoc_link": true,
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-    "committed_at": "2026-12-12T15:28:22Z"
+    "sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+    "committed_at": "2026-12-29T10:48:40Z"
   },
   "descriptions": {
     "de": "Open-Source-Framework für mobile Automatisierung unter Android und iOS. Nutze Python, CLI oder MCP, um lokale Geräte und Emulatoren zu steuern oder Cloud-Smartphone-Flotten im großen Maßstab zu automatisieren. Automatisiere App-Workflows, teste Apps, führe Benchmarks aus und entwickle LLM-gestützte Mobile-Use-KI-Agenten. 🤖",
-    "en": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate cloud phone fleets at scale. Automate app workflows, test apps, run benchmarks, and build LLM-powered mobile-use AI agents. 🤖",
+    "en": "Open-source mobile automation framework for Android and iOS. Use Python, the CLI, or MCP to control local devices and emulators or automate workflows across cloud phone fleets. Run mobile tests and phone benchmarks, and let AI agents control phones. 🤖",
     "es": "Framework de código abierto de automatización móvil para Android e iOS. Usa Python, la CLI o MCP para controlar dispositivos locales y emuladores o automatizar flotas de teléfonos en la nube a escala. Automatiza flujos de apps, prueba apps, ejecuta benchmarks y crea agentes de IA móviles impulsados por LLM. 🤖",
     "fr": "Framework open source d'automatisation mobile pour Android et iOS. Utilisez Python, la CLI ou MCP pour contrôler des appareils locaux et des émulateurs ou automatiser des flottes de téléphones cloud à grande échelle. Automatisez vos workflows d'applications, testez vos apps, exécutez des benchmarks et créez des agents IA mobiles propulsés par des LLM. 🤖",
     "ja": "Android および iOS 向けのオープンソースモバイル自動化フレームワーク。Python、CLI、または MCP を使用してローカル端末やエミュレータを制御し、クラウドフォンフリートを大規模に自動化できます。アプリワークフローの自動化、アプリテスト、ベンチマーク実行、LLM 駆動のモバイル操作 AI エージェント構築を実現します。🤖",
@@ -47,36 +47,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     },
     "es": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     },
     "fr": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     },
     "ja": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     },
     "ko": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     },
     "pt": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     },
     "ru": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     },
     "zh": {
-      "source_sha": "17c1ee996ecc2f0462da5622e73e3f838fa871d4",
-      "translated_at": "2026-12-13T00:14:29.944Z"
+      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
+      "translated_at": "2026-12-29T13:30:21Z"
     }
   }
 }
