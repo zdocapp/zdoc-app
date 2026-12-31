@@ -8,7 +8,7 @@
   <a href="https://www.bestpractices.dev/projects/17421"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17421/badge" /></a>
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/rustfs/rustfs"/>
   <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/rustfs/rustfs"/>
-  <a href="https://discord.gg/NcKBCEJp6P"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white" /></a>
+  <a href="https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA"><img alt="Slack" src="https://img.shields.io/badge/Slack-Join%20Chat-4A154B?logo=slack&logoColor=white" /></a>
   <a href="https://hellogithub.com/repository/rustfs/rustfs" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=b95bcb72bdc340b68f16fdf6790b7d5b&claim_uid=MsbvjYeLDKAH457&theme=small" alt="Featured｜HelloGitHub" /></a>
 </p>
 
@@ -49,7 +49,7 @@ RustFS — это высокопроизводительная распреде�
 - **Открытый исходный код**: Лицензия Apache 2.0 поощряет свободный вклад сообщества и коммерческое использование.
 - **Удобство использования**: Спроектирована с акцентом на простоту развертывания и администрирования.
 
-Обозначения статусов: ✅ Доступно — реализовано и покрыто проверками CI; 🧪 Превью — доступно за опциональным флагом или с ограниченным объемом заявленной совместимости.
+Обозначения статусов: ✅ Доступно — реализовано и покрыто проверками CI; 🧪 Превью — доступно за опциональным флагом или с ограниченным объемом заявленной совместимости; 🧬 Alpha — ранняя функциональность, которая может измениться.
 
 | Функция                          | Статус      | Функция                            | Статус      |
 | :------------------------------- | :---------- | :--------------------------------- | :---------- |
@@ -62,20 +62,23 @@ RustFS — это высокопроизводительная распреде�
 | **Управление жизненным циклом (ILM)** | ✅ Доступно | **Межсайтовая репликация**    | ✅ Доступно |
 | **ILM Tiering (удаленный S3)**   | ✅ Доступно | **Квоты бакетов**                  | ✅ Доступно |
 | **S3 Select**                    | ✅ Доступно | **Уведомления о событиях**         | ✅ Доступно |
-| **S3 Tables (Iceberg REST)**     | 🧪 Превью   | **Аудит-логирование**              | ✅ Доступно |
+| **S3 Tables (Iceberg REST)**     | ✅ Доступно | **Аудит-логирование**              | ✅ Доступно |
 | **IAM / Политики**               | ✅ Доступно | **Логирование и наблюдаемость**    | ✅ Доступно |
 | **OIDC / SSO**                   | ✅ Доступно | **Веб-консоль**                    | ✅ Доступно |
 | **Аутентификация Keystone**      | ✅ Доступно | **K8s Helm Charts**                | ✅ Доступно |
 | **Swift API**                    | ✅ Доступно | **FTPS / WebDAV**                  | ✅ Доступно |
 | **Мультитенантность**            | ✅ Доступно | **SFTP**                           | ✅ Доступно |
-| **Совместимость на диске с MinIO** | 🧪 Превью |                                    |             |
+| **Миграция с MinIO**             | ✅ Доступно | **Расширение без простоя**         | ✅ Доступно |
+| **S3 Over RDMA**                 | 🧬 Alpha    | **KV Bucket**                      | 🧬 Alpha    |
+| **S3 Vector**                    | 🧬 Alpha    | **Erasure Code**                   | ✅ Доступно |
+| **Native CLI(rc)**               | ✅ Доступно |                                    |             |
 
 Примечания:
 
 - **RustFS KMS**: Для продакшена поддерживаются бэкенды Vault (KV2 / Transit) и AWS KMS. Бэкенды `Local` и `Static` предназначены только для разработки и тестирования. См. [свойства безопасности бэкендов KMS](docs/operations/kms-backend-security.md).
 - **Swift API / SFTP**: опциональные фичи Cargo (`--features swift`, `--features sftp` или `full`). FTPS и WebDAV включены в сборку по умолчанию.
 - **S3 Tables**: поставляется как Iceberg REST Catalog с автоматизированным покрытием PyIceberg и DuckDB; для других движков и профилей вендоров действуют ограниченные гарантии из [матрицы поддержки S3 Tables](docs/architecture/s3-tables-support-matrix.md).
-- **Совместимость на диске с MinIO**: сборки по умолчанию читают незашифрованные файлы MinIO `xl.meta` (meta_ver 1–3) и в одностороннем порядке импортируют метаданные бакетов `.minio.sys`, а также открытые или зашифрованные корневыми учётными данными записи IAM в `.rustfs.sys`, безопасно отказывая (fail-closed) при чтении объектов, зашифрованных MinIO. Сборки из исходников с `--features m-compatible` (отсутствует в `default`, `full` и релизных бинарниках/образах) дополнительно читают объекты со встроенным статическим KMS MinIO (`SSE-S3` / `SSE-KMS` с общим мастер-ключом), объекты `SSE-C` и записи IAM со статическим KMS; объекты, запечатанные через KES / MinKMS, не поддерживаются ни в одной сборке. См. [совместимость форматов файлов MinIO](docs/architecture/minio-file-format-compat.md).
+- **Миграция с MinIO**: сборки по умолчанию читают незашифрованные файлы MinIO `xl.meta` (meta_ver 1–3) и в одностороннем порядке импортируют метаданные бакетов `.minio.sys`, а также открытые или зашифрованные корневыми учётными данными записи IAM в `.rustfs.sys`, безопасно отказывая (fail-closed) при чтении объектов, зашифрованных MinIO. Сборки из исходников с `--features m-compatible` (отсутствует в `default`, `full` и релизных бинарниках/образах) дополнительно читают объекты со встроенным статическим KMS MinIO (`SSE-S3` / `SSE-KMS` с общим мастер-ключом), объекты `SSE-C` и записи IAM со статическим KMS; объекты, запечатанные через KES / MinKMS, не поддерживаются ни в одной сборке. См. [совместимость форматов файлов MinIO](docs/architecture/minio-file-format-compat.md).
 
 ## Производительность: RustFS против MinIO
 
@@ -396,15 +399,14 @@ RUSTFS_IDENTITY_OPENID_ROLES_CLAIM="roles"
 
 - [Документация](https://docs.rustfs.com) — руководство, которое стоит прочитать
 - [Changelog](https://github.com/rustfs/rustfs/releases) — что мы изменили и исправили
-- [GitHub Discussions](https://github.com/rustfs/rustfs/discussions) — площадка сообщества
-- [Discord](https://discord.gg/NcKBCEJp6P) — чат с сообществом RustFS
+- [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA) — чат с сообществом RustFS
 
 ## Контакты
 
 - **Ошибки**: [GitHub Issues](https://github.com/rustfs/rustfs/issues)
 - **Бизнес**: [hello@rustfs.com](mailto:hello@rustfs.com)
 - **Вакансии**: [jobs@rustfs.com](mailto:jobs@rustfs.com)
-- **Общие обсуждения**: [GitHub Discussions](https://github.com/rustfs/rustfs/discussions)
+- **Канал Slack**: [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA)
 - **Участие в разработке**: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Контрибьюторы

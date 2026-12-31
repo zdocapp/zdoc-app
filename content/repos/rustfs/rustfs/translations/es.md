@@ -8,7 +8,7 @@
   <a href="https://www.bestpractices.dev/projects/17421"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17421/badge" /></a>
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/rustfs/rustfs"/>
   <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/rustfs/rustfs"/>
-  <a href="https://discord.gg/NcKBCEJp6P"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white" /></a>
+  <a href="https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA"><img alt="Slack" src="https://img.shields.io/badge/Slack-Join%20Chat-4A154B?logo=slack&logoColor=white" /></a>
   <a href="https://hellogithub.com/repository/rustfs/rustfs" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=b95bcb72bdc340b68f16fdf6790b7d5b&claim_uid=MsbvjYeLDKAH457&theme=small" alt="Featured｜HelloGitHub" /></a>
 </p>
 
@@ -49,7 +49,7 @@ A diferencia de otros sistemas de almacenamiento, RustFS se publica bajo la lice
 - **Código abierto**: Licenciado bajo Apache 2.0, fomentando contribuciones comunitarias y uso comercial sin restricciones.
 - **Fácil de usar**: Diseñado con foco en la simplicidad para facilitar su despliegue y administración.
 
-Leyenda de estado: ✅ Disponible — lanzado y cubierto por controles de CI; 🧪 Vista previa — disponible tras una opción de activación o con un alcance de compatibilidad acotado.
+Leyenda de estado: ✅ Disponible — lanzado y cubierto por controles de CI; 🧪 Vista previa — disponible tras una opción de activación o con un alcance de compatibilidad acotado; 🧬 Alpha — funcionalidad temprana que puede cambiar.
 
 | Característica                    | Estado        | Característica                     | Estado        |
 | :-------------------------------- | :------------ | :--------------------------------- | :------------ |
@@ -62,20 +62,23 @@ Leyenda de estado: ✅ Disponible — lanzado y cubierto por controles de CI; �
 | **Gestión del ciclo de vida (ILM)** | ✅ Disponible | **Replicación entre sitios**     | ✅ Disponible |
 | **ILM Tiering (S3 remoto)**       | ✅ Disponible | **Cuota de bucket**                | ✅ Disponible |
 | **S3 Select**                     | ✅ Disponible | **Notificaciones de eventos**      | ✅ Disponible |
-| **S3 Tables (Iceberg REST)**      | 🧪 Vista previa | **Registro de auditoría**        | ✅ Disponible |
+| **S3 Tables (Iceberg REST)**      | ✅ Disponible | **Registro de auditoría**        | ✅ Disponible |
 | **IAM / Políticas**               | ✅ Disponible | **Logging y observabilidad**       | ✅ Disponible |
 | **OIDC / SSO**                    | ✅ Disponible | **Consola web**                    | ✅ Disponible |
 | **Autenticación Keystone**        | ✅ Disponible | **K8s Helm Charts**                | ✅ Disponible |
 | **Swift API**                     | ✅ Disponible | **FTPS / WebDAV**                  | ✅ Disponible |
 | **Multitenencia**                 | ✅ Disponible | **SFTP**                           | ✅ Disponible |
-| **Compatibilidad en disco MinIO** | 🧪 Vista previa |                                  |               |
+| **Migración de MinIO**            | ✅ Disponible | **Expansión sin tiempo de inactividad** | ✅ Disponible |
+| **S3 sobre RDMA**                 | 🧬 Alpha      | **KV Bucket**                      | 🧬 Alpha     |
+| **S3 Vector**                     | 🧬 Alpha      | **Erasure Code**                   | ✅ Disponible |
+| **CLI nativa (rc)**               | ✅ Disponible |                                    |              |
 
 Notas:
 
 - **RustFS KMS**: Se admiten backends Vault (KV2 / Transit) y AWS KMS para producción. Los backends `Local` y `Static` son solo para desarrollo y pruebas. Consulta [propiedades de seguridad de backends KMS](docs/operations/kms-backend-security.md).
 - **Swift API / SFTP**: características opcionales de Cargo (`--features swift`, `--features sftp` o `full`). FTPS y WebDAV están habilitados en la compilación predeterminada.
 - **S3 Tables**: se distribuye como un Iceberg REST Catalog con cobertura automatizada de PyIceberg y DuckDB; otros motores y perfiles de proveedores tienen garantías acotadas recogidas en la [matriz de soporte de S3 Tables](docs/architecture/s3-tables-support-matrix.md).
-- **Compatibilidad en disco MinIO**: las compilaciones predeterminadas leen archivos `xl.meta` sin cifrar de MinIO (meta_ver 1–3) e importan de forma unidireccional en `.rustfs.sys` los metadatos de buckets de `.minio.sys` y los registros IAM en texto plano o cifrados con credenciales root, fallando de forma segura (fail-closed) ante objetos cifrados por MinIO. Las compilaciones desde código fuente con `--features m-compatible` (ausente en `default`, `full` y binarios/imágenes de lanzamiento) leen además objetos con KMS estático integrado de MinIO (`SSE-S3` / `SSE-KMS` con clave maestra compartida), objetos `SSE-C` y registros IAM con KMS estático; los objetos sellados con KES / MinKMS no son compatibles en ninguna compilación. Consulta [interoperabilidad de formatos de archivo MinIO](docs/architecture/minio-file-format-compat.md).
+- **Migración de MinIO**: las compilaciones predeterminadas leen archivos `xl.meta` sin cifrar de MinIO (meta_ver 1–3) e importan de forma unidireccional en `.rustfs.sys` los metadatos de buckets de `.minio.sys` y los registros IAM en texto plano o cifrados con credenciales root, fallando de forma segura (fail-closed) ante objetos cifrados por MinIO. Las compilaciones desde código fuente con `--features m-compatible` (ausente en `default`, `full` y binarios/imágenes de lanzamiento) leen además objetos con KMS estático integrado de MinIO (`SSE-S3` / `SSE-KMS` con clave maestra compartida), objetos `SSE-C` y registros IAM con KMS estático; los objetos sellados con KES / MinKMS no son compatibles en ninguna compilación. Consulta [interoperabilidad de formatos de archivo MinIO](docs/architecture/minio-file-format-compat.md).
 
 ## Rendimiento: RustFS frente a MinIO
 
@@ -396,15 +399,14 @@ Si tienes preguntas o necesitas asistencia:
 
 - [Documentación](https://docs.rustfs.com) - El manual que deberías leer
 - [Changelog](https://github.com/rustfs/rustfs/releases) - Lo que cambiamos y corregimos
-- [GitHub Discussions](https://github.com/rustfs/rustfs/discussions) - Donde vive la comunidad
-- [Discord](https://discord.gg/NcKBCEJp6P) - Chatea con la comunidad de RustFS
+- [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA) - Chatea con la comunidad de RustFS
 
 ## Contacto
 
 - **Errores**: [GitHub Issues](https://github.com/rustfs/rustfs/issues)
 - **Negocios**: [hello@rustfs.com](mailto:hello@rustfs.com)
 - **Empleo**: [jobs@rustfs.com](mailto:jobs@rustfs.com)
-- **Discusión general**: [GitHub Discussions](https://github.com/rustfs/rustfs/discussions)
+- **Canal de Slack**: [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA)
 - **Contribuir**: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## Colaboradores

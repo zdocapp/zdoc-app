@@ -8,7 +8,7 @@
   <a href="https://www.bestpractices.dev/projects/17421"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17421/badge" /></a>
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/rustfs/rustfs"/>
   <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/rustfs/rustfs"/>
-  <a href="https://discord.gg/NcKBCEJp6P"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white" /></a>
+  <a href="https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA"><img alt="Slack" src="https://img.shields.io/badge/Slack-Join%20Chat-4A154B?logo=slack&logoColor=white" /></a>
   <a href="https://hellogithub.com/repository/rustfs/rustfs" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=b95bcb72bdc340b68f16fdf6790b7d5b&claim_uid=MsbvjYeLDKAH457&theme=small" alt="Featured｜HelloGitHub" /></a>
 </p>
 
@@ -49,7 +49,7 @@ RustFS 是使用全球广受喜爱的编程语言 Rust 打造的高性能分布�
 - **完全开源**：采用 Apache 2.0 协议，鼓励无限制的社区贡献与商业使用。
 - **简洁易用**：以简洁为设计理念，部署与日常运维轻松上手。
 
-状态图例：✅ 可用 — 已发布并通过 CI 门禁验证；🧪 预览 — 需通过显式开关启用或具有明确边界的兼容性声明。
+状态图例：✅ 可用 — 已发布并通过 CI 门禁验证；🧪 预览 — 需通过显式开关启用或具有明确边界的兼容性声明；🧬 Alpha — 早期功能，可能发生变化。
 
 | 特性                             | 状态     | 特性                               | 状态     |
 | :------------------------------- | :------- | :--------------------------------- | :------- |
@@ -62,20 +62,23 @@ RustFS 是使用全球广受喜爱的编程语言 Rust 打造的高性能分布�
 | **生命周期管理（ILM）**          | ✅ 可用  | **跨站点复制**                     | ✅ 可用  |
 | **ILM 分层（远程 S3）**          | ✅ 可用  | **存储桶配额**                     | ✅ 可用  |
 | **S3 Select**                    | ✅ 可用  | **事件通知**                       | ✅ 可用  |
-| **S3 Tables（Iceberg REST）**    | 🧪 预览  | **审计日志**                       | ✅ 可用  |
+| **S3 Tables（Iceberg REST）**    | ✅ 可用  | **审计日志**                       | ✅ 可用  |
 | **IAM / 策略**                   | ✅ 可用  | **日志与可观测性**                 | ✅ 可用  |
 | **OIDC / SSO**                   | ✅ 可用  | **Web 控制台**                     | ✅ 可用  |
 | **Keystone 认证**                | ✅ 可用  | **K8s Helm Charts**                | ✅ 可用  |
 | **Swift API**                    | ✅ 可用  | **FTPS / WebDAV**                  | ✅ 可用  |
 | **多租户**                       | ✅ 可用  | **SFTP**                           | ✅ 可用  |
-| **MinIO 磁盘格式兼容**           | 🧪 预览  |                                    |          |
+| **MinIO 迁移**                   | ✅ 可用  | **零停机扩容**                     | ✅ 可用  |
+| **S3 Over RDMA**                 | 🧬 Alpha | **KV 存储桶**                      | 🧬 Alpha |
+| **S3 Vector**                    | 🧬 Alpha | **纠删码**                         | ✅ 可用  |
+| **原生 CLI(rc)**                 | ✅ 可用  |                                    |          |
 
 说明：
 
 - **RustFS KMS**：生产环境支持 Vault（KV2 / Transit）与 AWS KMS 后端；`Local` 与 `Static` 后端仅用于开发和测试。详见 [KMS 后端安全特性](docs/operations/kms-backend-security.md)。
 - **Swift API / SFTP**：需通过 Cargo 可选特性启用（`--features swift`、`--features sftp` 或 `full`）；FTPS 与 WebDAV 在默认构建中已启用。
 - **S3 Tables**：以 Iceberg REST Catalog 形式提供，具备自动化 PyIceberg 与 DuckDB 测试覆盖；其他引擎与厂商配置的支持边界详见 [S3 Tables 支持矩阵](docs/architecture/s3-tables-support-matrix.md)。
-- **MinIO 磁盘格式兼容**：默认构建支持读取未加密的 MinIO `xl.meta`（meta_ver 1–3），并可将 `.minio.sys` 桶元数据以及明文或使用根凭据加密的 IAM 记录单向导入 `.rustfs.sys`，遇到 MinIO 加密对象时按 fail-closed 策略拒绝读取。使用 `--features m-compatible` 从源码构建的版本（不包含在 `default`、`full` 以及官方发布的二进制/镜像中）还可额外读取 MinIO 内置静态 KMS（使用共享主密钥的 `SSE-S3` / `SSE-KMS`）对象、`SSE-C` 对象及静态 KMS IAM 记录；所有构建均不支持由 KES / MinKMS 封装的对象。详见 [MinIO 文件格式互操作性](docs/architecture/minio-file-format-compat.md)。
+- **MinIO 迁移**：默认构建支持读取未加密的 MinIO `xl.meta`（meta_ver 1–3），并可将 `.minio.sys` 桶元数据以及明文或使用根凭据加密的 IAM 记录单向导入 `.rustfs.sys`，遇到 MinIO 加密对象时按 fail-closed 策略拒绝读取。使用 `--features m-compatible` 从源码构建的版本（不包含在 `default`、`full` 以及官方发布的二进制/镜像中）还可额外读取 MinIO 内置静态 KMS（使用共享主密钥的 `SSE-S3` / `SSE-KMS`）对象、`SSE-C` 对象及静态 KMS IAM 记录；所有构建均不支持由 KES / MinKMS 封装的对象。详见 [MinIO 文件格式互操作性](docs/architecture/minio-file-format-compat.md)。
 
 ## RustFS 与 MinIO 性能对比
 
@@ -396,15 +399,14 @@ RUSTFS_IDENTITY_OPENID_ROLES_CLAIM="roles"
 
 - [官方文档](https://docs.rustfs.com) - 推荐必读的使用手册
 - [更新日志](https://github.com/rustfs/rustfs/releases) - 版本变更与修复记录
-- [GitHub Discussions](https://github.com/rustfs/rustfs/discussions) - 社区交流阵地
-- [Discord](https://discord.gg/NcKBCEJp6P) - 与 RustFS 社区实时交流
+- [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA) - 与 RustFS 社区实时交流
 
 ## 联系我们
 
 - **缺陷反馈**：[GitHub Issues](https://github.com/rustfs/rustfs/issues)
 - **商务合作**：[hello@rustfs.com](mailto:hello@rustfs.com)
 - **加入我们**：[jobs@rustfs.com](mailto:jobs@rustfs.com)
-- **综合讨论**：[GitHub Discussions](https://github.com/rustfs/rustfs/discussions)
+- **Slack 频道**：[Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA)
 - **参与贡献**：[CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 贡献者

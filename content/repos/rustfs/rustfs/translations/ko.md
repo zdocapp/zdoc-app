@@ -8,7 +8,7 @@
   <a href="https://www.bestpractices.dev/projects/17421"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17421/badge" /></a>
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/rustfs/rustfs"/>
   <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/rustfs/rustfs"/>
-  <a href="https://discord.gg/NcKBCEJp6P"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white" /></a>
+  <a href="https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA"><img alt="Slack" src="https://img.shields.io/badge/Slack-Join%20Chat-4A154B?logo=slack&logoColor=white" /></a>
   <a href="https://hellogithub.com/repository/rustfs/rustfs" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=b95bcb72bdc340b68f16fdf6790b7d5b&claim_uid=MsbvjYeLDKAH457&theme=small" alt="Featured｜HelloGitHub" /></a>
 </p>
 
@@ -49,7 +49,7 @@ RustFS는 전 세계에서 가장 사랑받는 프로그래밍 언어 중 하나
 - **오픈소스**: Apache 2.0 라이선스로 자유로운 커뮤니티 기여와 상업적 활용을 장려합니다.
 - **사용자 친화적**: 단순함을 염두에 두고 설계되어 배포와 관리가 간편합니다.
 
-상태 범례: ✅ 사용 가능 — 정식 제공되며 CI 게이트로 검증됨; 🧪 프리뷰 — 옵트인 플래그로 활성화되거나 제한된 호환성 범위로 제공됨.
+상태 범례: ✅ 사용 가능 — 정식 제공되며 CI 게이트로 검증됨; 🧪 프리뷰 — 옵트인 플래그로 활성화되거나 제한된 호환성 범위로 제공됨; 🧬 알파 — 변경될 수 있는 초기 기능.
 
 | 기능                             | 상태        | 기능                               | 상태        |
 | :------------------------------- | :---------- | :--------------------------------- | :---------- |
@@ -62,20 +62,23 @@ RustFS는 전 세계에서 가장 사랑받는 프로그래밍 언어 중 하나
 | **수명 주기 관리 (ILM)**         | ✅ 사용 가능 | **사이트 복제**                    | ✅ 사용 가능 |
 | **ILM 티어링 (원격 S3)**         | ✅ 사용 가능 | **버킷 할당량**                    | ✅ 사용 가능 |
 | **S3 Select**                    | ✅ 사용 가능 | **이벤트 알림**                    | ✅ 사용 가능 |
-| **S3 Tables (Iceberg REST)**     | 🧪 프리뷰   | **감사 로깅**                      | ✅ 사용 가능 |
+| **S3 Tables (Iceberg REST)**     | ✅ 사용 가능 | **감사 로깅**                      | ✅ 사용 가능 |
 | **IAM / 정책**                   | ✅ 사용 가능 | **로깅 및 관측성**                 | ✅ 사용 가능 |
 | **OIDC / SSO**                   | ✅ 사용 가능 | **웹 콘솔**                        | ✅ 사용 가능 |
 | **Keystone 인증**                | ✅ 사용 가능 | **K8s Helm Charts**                | ✅ 사용 가능 |
 | **Swift API**                    | ✅ 사용 가능 | **FTPS / WebDAV**                  | ✅ 사용 가능 |
 | **멀티 테넌시**                  | ✅ 사용 가능 | **SFTP**                           | ✅ 사용 가능 |
-| **MinIO 온디스크 호환성**        | 🧪 프리뷰   |                                    |             |
+| **MinIO 마이그레이션**           | ✅ 사용 가능 | **무중단 확장**                    | ✅ 사용 가능 |
+| **S3 Over RDMA**                 | 🧬 알파     | **KV 버킷**                        | 🧬 알파     |
+| **S3 Vector**                    | 🧬 알파     | **이레이저 코딩**                  | ✅ 사용 가능 |
+| **네이티브 CLI(rc)**             | ✅ 사용 가능 |                                    |             |
 
 참고:
 
 - **RustFS KMS**: 프로덕션 환경에서는 Vault (KV2 / Transit) 및 AWS KMS 백엔드를 지원합니다. `Local` 및 `Static` 백엔드는 개발과 테스트 전용입니다. 자세한 내용은 [KMS 백엔드 보안 특성](docs/operations/kms-backend-security.md)을 참고하세요.
 - **Swift API / SFTP**: 선택적 Cargo 피처(`--features swift`, `--features sftp` 또는 `full`)로 활성화합니다. FTPS와 WebDAV는 기본 빌드에 포함되어 있습니다.
 - **S3 Tables**: PyIceberg와 DuckDB 자동 검증이 포함된 Iceberg REST Catalog로 제공되며, 기타 엔진 및 벤더 프로필의 지원 범위는 [S3 Tables 지원 매트릭스](docs/architecture/s3-tables-support-matrix.md)에 명시되어 있습니다.
-- **MinIO 온디스크 호환성**: 기본 빌드는 암호화되지 않은 MinIO `xl.meta`(meta_ver 1–3)를 읽고 `.minio.sys` 버킷 메타데이터와 평문 또는 루트 자격 증명으로 암호화된 IAM 레코드를 `.rustfs.sys`로 단방향 가져오며, MinIO로 암호화된 오브젝트에 대해서는 fail-closed로 동작합니다. `--features m-compatible`을 활성화한 소스 빌드(`default`, `full` 및 릴리스 바이너리/이미지에는 미포함)는 MinIO 내장 정적 KMS(공유 마스터 키를 사용하는 `SSE-S3` / `SSE-KMS`) 및 `SSE-C` 오브젝트와 정적 KMS IAM 레코드도 추가로 읽을 수 있으며, KES / MinKMS로 봉인된 오브젝트는 모든 빌드에서 지원되지 않습니다. 자세한 내용은 [MinIO 파일 형식 상호운용성](docs/architecture/minio-file-format-compat.md)을 참고하세요.
+- **MinIO 마이그레이션**: 기본 빌드는 암호화되지 않은 MinIO `xl.meta`(meta_ver 1–3)를 읽고 `.minio.sys` 버킷 메타데이터와 평문 또는 루트 자격 증명으로 암호화된 IAM 레코드를 `.rustfs.sys`로 단방향 가져오며, MinIO로 암호화된 오브젝트에 대해서는 fail-closed로 동작합니다. `--features m-compatible`을 활성화한 소스 빌드(`default`, `full` 및 릴리스 바이너리/이미지에는 미포함)는 MinIO 내장 정적 KMS(공유 마스터 키를 사용하는 `SSE-S3` / `SSE-KMS`) 및 `SSE-C` 오브젝트와 정적 KMS IAM 레코드도 추가로 읽을 수 있으며, KES / MinKMS로 봉인된 오브젝트는 모든 빌드에서 지원되지 않습니다. 자세한 내용은 [MinIO 파일 형식 상호운용성](docs/architecture/minio-file-format-compat.md)을 참고하세요.
 
 ## RustFS vs MinIO 성능
 
@@ -396,15 +399,14 @@ RUSTFS_IDENTITY_OPENID_ROLES_CLAIM="roles"
 
 - [Documentation](https://docs.rustfs.com) - 꼭 읽어봐야 할 매뉴얼
 - [Changelog](https://github.com/rustfs/rustfs/releases) - 변경 및 수정 내역
-- [GitHub Discussions](https://github.com/rustfs/rustfs/discussions) - 커뮤니티 활동 공간
-- [Discord](https://discord.gg/NcKBCEJp6P) - RustFS 커뮤니티와 채팅
+- [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA) - RustFS 커뮤니티와 채팅
 
 ## 연락처
 
 - **버그 제보**: [GitHub Issues](https://github.com/rustfs/rustfs/issues)
 - **비즈니스**: [hello@rustfs.com](mailto:hello@rustfs.com)
 - **채용**: [jobs@rustfs.com](mailto:jobs@rustfs.com)
-- **일반 토론**: [GitHub Discussions](https://github.com/rustfs/rustfs/discussions)
+- **Slack 채널**: [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA)
 - **기여하기**: [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## 기여자

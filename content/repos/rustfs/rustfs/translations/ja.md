@@ -8,7 +8,7 @@
   <a href="https://www.bestpractices.dev/projects/17421"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/17421/badge" /></a>
   <img alt="GitHub commit activity" src="https://img.shields.io/github/commit-activity/m/rustfs/rustfs"/>
   <img alt="Github Last Commit" src="https://img.shields.io/github/last-commit/rustfs/rustfs"/>
-  <a href="https://discord.gg/NcKBCEJp6P"><img alt="Discord" src="https://img.shields.io/badge/Discord-Join%20Chat-5865F2?logo=discord&logoColor=white" /></a>
+  <a href="https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA"><img alt="Slack" src="https://img.shields.io/badge/Slack-Join%20Chat-4A154B?logo=slack&logoColor=white" /></a>
   <a href="https://hellogithub.com/repository/rustfs/rustfs" target="_blank"><img src="https://abroad.hellogithub.com/v1/widgets/recommend.svg?rid=b95bcb72bdc340b68f16fdf6790b7d5b&claim_uid=MsbvjYeLDKAH457&theme=small" alt="Featured｜HelloGitHub" /></a>
 </p>
 
@@ -49,7 +49,7 @@ RustFS は、世界中で最も愛されているプログラミング言語の�
 - **オープンソース**：Apache 2.0 ライセンスを採用し、自由なコミュニティ貢献と商用利用を後押しします。
 - **使いやすさ**：シンプルさを重視して設計されており、導入と管理が容易です。
 
-ステータス凡例：✅ 利用可能 — 実装済みで CI ゲートにより検証済み；🧪 プレビュー — オプトインフラグ有効時、または限定的な互換性範囲で提供。
+ステータス凡例：✅ 利用可能 — 実装済みで CI ゲートにより検証済み；🧪 プレビュー — オプトインフラグ有効時、または限定的な互換性範囲で提供；🧬 アルファ — 変更される可能性のある初期機能。
 
 | 機能                             | ステータス   | 機能                               | ステータス   |
 | :------------------------------- | :----------- | :--------------------------------- | :----------- |
@@ -62,20 +62,23 @@ RustFS は、世界中で最も愛されているプログラミング言語の�
 | **ライフサイクル管理（ILM）**    | ✅ 利用可能  | **サイトレプリケーション**         | ✅ 利用可能  |
 | **ILM ティアリング（リモート S3）** | ✅ 利用可能 | **バケットクォータ**               | ✅ 利用可能  |
 | **S3 Select**                    | ✅ 利用可能  | **イベント通知**                   | ✅ 利用可能  |
-| **S3 Tables（Iceberg REST）**    | 🧪 プレビュー | **監査ログ**                       | ✅ 利用可能  |
+| **S3 Tables（Iceberg REST）**    | ✅ 利用可能  | **監査ログ**                       | ✅ 利用可能  |
 | **IAM / ポリシー**               | ✅ 利用可能  | **ログ＆オブザーバビリティ**       | ✅ 利用可能  |
 | **OIDC / SSO**                   | ✅ 利用可能  | **Web コンソール**                 | ✅ 利用可能  |
 | **Keystone 認証**                | ✅ 利用可能  | **K8s Helm Charts**                | ✅ 利用可能  |
 | **Swift API**                    | ✅ 利用可能  | **FTPS / WebDAV**                  | ✅ 利用可能  |
 | **マルチテナンシー**             | ✅ 利用可能  | **SFTP**                           | ✅ 利用可能  |
-| **MinIO ディスク互換性**         | 🧪 プレビュー |                                    |              |
+| **MinIO マイグレーション**       | ✅ 利用可能  | **ゼロダウンタイム拡張**           | ✅ 利用可能  |
+| **S3 Over RDMA**                 | 🧬 アルファ  | **KV バケット**                    | 🧬 アルファ  |
+| **S3 Vector**                    | 🧬 アルファ  | **イレイジャーコーディング**       | ✅ 利用可能  |
+| **ネイティブ CLI(rc)**           | ✅ 利用可能  |                                    |              |
 
 補足：
 
 - **RustFS KMS**：本番環境では Vault（KV2 / Transit）および AWS KMS バックエンドをサポートします。`Local` および `Static` バックエンドは開発・テスト専用です。詳細は [KMS バックエンドのセキュリティ特性](docs/operations/kms-backend-security.md) を参照してください。
 - **Swift API / SFTP**：オプトインの Cargo フィーチャー（`--features swift`、`--features sftp`、または `full`）として提供されます。FTPS と WebDAV はデフォルトビルドで有効です。
 - **S3 Tables**：PyIceberg および DuckDB の自動テストでカバーされた Iceberg REST Catalog として提供されます。その他のエンジンやベンダープロファイルの対応範囲は [S3 Tables サポートマトリクス](docs/architecture/s3-tables-support-matrix.md) に記載しています。
-- **MinIO ディスク互換性**：デフォルトビルドでは、未暗号化の MinIO `xl.meta`（meta_ver 1–3）を読み取り、`.minio.sys` のバケットメタデータおよび平文またはルート認証情報で暗号化された IAM レコードを `.rustfs.sys` へ一方向インポートします（MinIO で暗号化されたオブジェクトはフェイルクローズで拒否します）。`--features m-compatible` を指定したソースビルド（`default`、`full` およびリリースバイナリ／イメージには含まれません）では、さらに MinIO 組み込みの静的 KMS（共通マスターキーを用いた `SSE-S3` / `SSE-KMS`）および `SSE-C` オブジェクト、静的 KMS の IAM レコードも読み取れます。KES / MinKMS で封印されたオブジェクトはすべてのビルドで非対応です。詳細は [MinIO ファイル形式相互運用性](docs/architecture/minio-file-format-compat.md) を参照してください。
+- **MinIO マイグレーション**：デフォルトビルドでは、未暗号化の MinIO `xl.meta`（meta_ver 1–3）を読み取り、`.minio.sys` のバケットメタデータおよび平文またはルート認証情報で暗号化された IAM レコードを `.rustfs.sys` へ一方向インポートします（MinIO で暗号化されたオブジェクトはフェイルクローズで拒否します）。`--features m-compatible` を指定したソースビルド（`default`、`full` およびリリースバイナリ／イメージには含まれません）では、さらに MinIO 組み込みの静的 KMS（共通マスターキーを用いた `SSE-S3` / `SSE-KMS`）および `SSE-C` オブジェクト、静的 KMS の IAM レコードも読み取れます。KES / MinKMS で封印されたオブジェクトはすべてのビルドで非対応です。詳細は [MinIO ファイル形式相互運用性](docs/architecture/minio-file-format-compat.md) を参照してください。
 
 ## RustFS vs MinIO パフォーマンス
 
@@ -396,15 +399,14 @@ RUSTFS_IDENTITY_OPENID_ROLES_CLAIM="roles"
 
 - [Documentation](https://docs.rustfs.com) - 必読マニュアル
 - [Changelog](https://github.com/rustfs/rustfs/releases) - 変更点と修正履歴
-- [GitHub Discussions](https://github.com/rustfs/rustfs/discussions) - コミュニティの拠点
-- [Discord](https://discord.gg/NcKBCEJp6P) - RustFS コミュニティとチャット
+- [Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA) - RustFS コミュニティとチャット
 
 ## お問い合わせ
 
 - **バグ報告**：[GitHub Issues](https://github.com/rustfs/rustfs/issues)
 - **ビジネス**：[hello@rustfs.com](mailto:hello@rustfs.com)
 - **採用**：[jobs@rustfs.com](mailto:jobs@rustfs.com)
-- **一般的な議論**：[GitHub Discussions](https://github.com/rustfs/rustfs/discussions)
+- **Slack チャンネル**：[Slack](https://join.slack.com/t/rustfs-community/shared_invite/zt-4m8x639ra-Kwby7yhTHnKI9XDqVkokdA)
 - **コントリビュート**：[CONTRIBUTING.md](CONTRIBUTING.md)
 
 ## コントリビューター
