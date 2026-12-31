@@ -40,10 +40,11 @@
 - **ローカル iPhone CLI。** iPhone で `npx lusor-ai` をローカル実行するには、隔離トンネル（`--wda-url`）、USB `iproxy`、または iOS シミュレーター経由で Lusor WebDriverAgent ランナーを動かす Xcode 入り Mac が必要です。
 - **iOS 27 での個人 iPhone ペアリング。** TestFlight ベータ版アプリにより、PC なしで Wi-Fi 経由の iPhone ペアリングが可能です（Lusor アカウントが必要）。iOS 17〜26 では Lusor for Mac 経由でペアリングします。
 - **Lusor Cloud Phones。** ホスト型 Cloud Android 端末（1 台あたり月額 $40）はローカルハードウェア不要で、Lusor アカウントとプランが必要です。
+- **Lusor Earn（パイロット版ウェイトリスト）。** パイロットプログラムで予備のスマートフォンやモバイルラックをホストしたい場合は、[lusor.ai/earn](https://lusor.ai/earn) から応募してください。ローカル CLI ツールが端末を登録することはありません。
 - **オプトインのローカル録画。** ローカル CLI 実行では `--record` を指定した場合のみ動画を録画し、`recording.mp4` と `steps.json` を自分のマシンに保存します。
 - **AndroidWorld ベンチマーク。** 2026 年 11 月 9 日の本番 Lusor ビルドは、AndroidWorld で Mobilerun の採点器において 116/116、Google のオリジナル採点器において 114/116 を記録し、タスクあたりの中央値は 48.2 秒、モデル総コストは $2.95 でした。詳細は [AndroidWorld 結果](https://lusor.ai/benchmarks/androidworld) をご覧ください。本リポジトリのオープンソース CLI およびローカルランナーはベンチマーク計測の対象外です。
 
-[Docs](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Lusor の比較](#how-lusor-compares)
+[Docs](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Earn](https://lusor.ai/earn) · [Lusor の比較](#how-lusor-compares)
 
 最新リリースを追うには、このリポジトリにスターを付けてください。
 
@@ -291,6 +292,9 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 
 - **AndroidWorld で 116/116。** 20 個の Android アプリにわたる 116 タスクからなる Google Research のベンチマークで、Mobilerun の採点器フォークにより採点されました。この結果は 2026 年 11 月 9 日の本番 Lusor ビルドで計測されたもので、本リポジトリのオープンソース CLI およびローカルランナーは未計測です。[結果](https://lusor.ai/benchmarks/androidworld)
 - **タスクあたり中央値 48.2 秒、全 116 タスクのモデル総コスト $2.95。** 2026 年 11 月 9 日の本番フル実行における実測モデルコスト（補助チェックを含む）。
+- **プレフィックスフレンドリーなプロンプトキャッシュ。** 固定ブロック単位のコンテキスト省略により、最新の UI 読み取り 2 件と最新のスクリーンショットはそのまま保持し、古いブロック（UI 読み取り 8 件またはスクリーンショット 2 件ずつ）は短いテキストダイジェストへ圧縮するため、長時間の実行でもモデルのプロンプトキャッシュが温かい状態を保ちます。
+- **人間への引き継ぎと Vault シークレットの分離。** エージェントは曖昧な判断には `request_human`、パスワードや 2FA コードには `request_secret` を使って安全に一時停止します。Lusor Cloud セッションでは、保存済みの Lusor Vault および 1Password の `secrets` が `type_secret` により端末の入力欄へ直接入力され、モデルコンテキストには入りません。
+- **ローカルテレメトリはゼロ。** `npx lusor-ai` と `@lusor/local` には、分析 SDK、利用ビーコン、バックグラウンドの外部通信は一切含まれていません。ローカルタスク実行は接続中の端末と自分のモデルプロバイダーとのみ通信し、外部ネットワーク呼び出しはスキルを明示的にインストールするか `--cloud` をオプトインした場合にのみ発生します。
 - **手元の端末でもクラウド端末でも。** 自分の Android や iPhone で実行することも、クラウド上のホスト型 Lusor Phones をプロビジョニングすることもできます。
 - **決定論的スクリプトとエージェントフォールバックの併用。** 画面が予測可能なときは世代管理 `{ ref, seq }` 参照を用いた `phone.*` コードターンを使い、アプリが想定外に変化したときは Pi エージェントターンへ昇格できます。
 - **7 つの AI アプリを 1 回のセットアップで。** MCP 経由で Claude、ChatGPT、Cursor、Codex、Grok、Hermes、Pi に接続でき、`npx skills add lusor-ai/lusor` で Kits と App Skills を導入できます。
@@ -299,16 +303,18 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 
 ## Lusor の比較
 
-| フレームワーク | エージェントハーネス＆決定論的 SDK | フラットな `phone.*` スクリプトと参照（Android + iOS） | アプリデータ＆動画取得 | 主な用途 |
-| --- | --- | --- | --- | --- |
-| **Lusor** | あり。Pi ランタイム（`ExtensionFactory` + `codemode` ツール）と `@lusor/pi-phone-use`、同一 `InteractEngine` 上の決定論的 `--code` / `--direct` および `@lusor/sdk`。 | あり。Android・iOS 双方で、`{ text | desc | id }` セレクターと世代管理 `{ ref, seq }` 参照（`StaleRefError`）を備えたフラットな `phone.snapshot()`、`phone.tap()`、`phone.type()`、`phone.press()`、`phone.back()`、`phone.open()` に対応。 | あり。ローカルの `scrape`、`crawl`、`--formats video`（iPhone ReplayKit H.264＋アプリ音声、Android 動画クリップ）。`--cloud`（Lusor Cloud）は有効化済みワークスペース向けに `map` とホスト型動画アプリ `search()` を追加。 | モバイルアプリデータ取得とクローズドループのエージェント自動化 |
-| **Callstack `agent-device`** | なし。エージェントランタイムや codemode を持たないデバイスドライバー CLI・MCP サーバー・Node クライアント。`.ad` および Maestro YAML リプレイを出力。 | 一部対応。`@e2` アクセシビリティ参照と `--settle` 差分を提供。世代管理された `seq` チェックを持たない独自 Node API（`client.apps.open`、`interactions.press`）を採用。 | なし。`scrape`、`crawl`、`map` や動画・音声取得は非対応。 | コーディングエージェント QA、React Native デバッグ、CI 検証 |
-| **Mobilerun（`droidrun/mobilerun`）** | 一部対応。カスタム Python エージェント拡張（`@function` ツール、`mobilerun-agents`）と生座標 JSONL マクロ再生。コーディングエージェントランタイムやライブ codemode REPL なし。 | なし。独自 Python 呼び出し（`phone.tap_text()`、`agent.do()`、`agent.expect()`）。マクロは生座標を再生。 | 一部対応。プロンプトベースの Pydantic `output=` 抽出に対応。`scrape`、`crawl`、`map` や動画取得は非対応。 | 汎用モバイルエージェントとクラウド端末フリート |
-| **Mobile Next `mobile-mcp`** | なし。`/mobile-mirror` ターミナルペインを備えた専用 MCP サーバー。エージェントランタイムや決定論的 SDK なし。 | なし。決定論的スクリプト API や世代管理された `seq` チェックを持たない、座標クリック（`mobile_click_on_screen_at_coordinates`）と要素参照。 | 一部対応。保存済み画面録画（`mobile_start_screen_recording` / `mobile_stop_screen_recording`）、端末制御、ログ、クラッシュレポートに対応。`scrape`、`crawl`、`map` や構造化アプリデータ抽出は非対応。 | 実機・シミュレーター向けの最小構成 MCP ブリッジ |
-| **Midscene.js** | なし。YAML と JavaScript によるビジョン駆動の E2E テストランナー。設計上アクセシビリティツリーとセレクターを省略。 | モバイルは非対応。アクセシビリティツリーや世代管理参照を使わず、Android・iOS ではスクリーンショットベースの `act`、`tap`、`query` を使用。 | 一部対応。`query()` は表示中の 1 画面を読み取り。`scrape`、`crawl`、`map` や動画取得は非対応。 | ビジョン駆動の E2E UI テスト |
-| **Minitap `mobile-use`** | なし。Docker ベースのローカル構成による Python LangGraph エージェントループ。決定論的 SDK なし。 | なし。自然言語 CLI プロンプトインターフェース。 | 一部対応。プロンプトベースの `--output-description` JSON 出力。`scrape`、`crawl`、`map` や動画取得は非対応。 | 自然言語モバイルタスクエージェント |
+| フレームワーク | Android + iOS ネイティブツリー（ミラーリング依存なし） | Pi エージェント + `phone.*` スクリプト + `{ ref, seq }` | 構造化アプリスクレイピング（`scrape`/`crawl`/`map`）と動画 | プロンプトキャッシュループ、`request_human`、Vault | ローカルテレメトリゼロ | 実機 Cloud 端末 + プロキシ/SMS/Mail |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Lusor** | ✓ Android（`adb` Wi-Fi、USB、エミュレーター）および iOS（WDA トンネル、USB、シミュレーター）のネイティブ UI ツリー、さらに iOS 27 の Wi-Fi ペアリング。 | ✓ Pi ランタイム + `codemode`、フラットな `phone.*` スクリプト、Android・iOS 双方での世代管理 `{ ref, seq }` 参照（`StaleRefError`）。 | ✓ ローカルの `scrape`、`crawl`、`--formats video`（iOS ReplayKit H.264 + アプリ音声、Android クリップ）。Cloud では `map` と動画 `search()` を追加。 | ✓ プロンプトキャッシュ向けの固定ブロック単位コンテキスト省略、`request_human` / `request_secret` による一時停止、Cloud Vault / 1Password の `type_secret` 分離。 | ✓ `npx lusor-ai` および `@lusor/local` に分析 SDK や外部通信ビーコンなし。 | ✓ ホスト型 Android・iPhone フリート、地域指定／ローテーション／固定 IP と BYOP SOCKS5、米国実在 SMS 番号、Agent Mail。 |
+| **`phone-harness`** | 一部対応。Android は `adb` 経由。ローカル iPhone は macOS の iPhone ミラーリング、または OCR／スクリーンショットを用いる実験的な AirPlay/Bluetooth BetterMirroring に依存。 | ✗ 外部エージェントから駆動する Python ヘルパー CLI（`screenshot()`、`tap()`、`find_text()`）。エージェントランタイムや世代管理 `{ ref, seq }` 参照なし。 | ✗ 画面キャプチャと OCR／ビジョン読み取りのみ。`scrape`、`crawl`、`map`、動画・音声抽出は非対応。 | ✗ プロンプトキャッシュ省略ループ、`request_human` / `request_secret` 一時停止プロトコル、分離された認証情報 Vault なし。 | ✗ オプトアウト式の製品分析 CLI テレメトリがデフォルトで有効（`DO_NOT_TRACK=1` で無効化。クラウド呼び出しは `X-Install-Id` を送信）。 | 一部対応。ホスト型クラウド Android エミュレーターと iPhone（eSIM オプション付き）。Agent Mail や端末別プロキシルーティングは組み込みなし。 |
+| **Glasshand** | ✗ HTTPS REST、制御用 WebSocket、JPEG スクリーンショットで操作するクローズドソースのホスト型 iPhone・Mac レンタル API（Android なし、ローカルオープンソースドライバーなし）。 | ✗ 外部エージェント向けの HTTPS REST および WebSocket による端末レンタル API。組み込みエージェントランタイム、決定論的 `phone.*` スクリプト、`{ ref, seq }` 参照なし。 | ✗ ホスト型端末制御と JPEG スクリーンショット API。`scrape`、`crawl`、`map`、動画取得は非対応。 | ✗ エージェントループ、プロンプトキャッシュ省略、`request_human` 一時停止ツール、分離された認証情報 Vault なし。 | ✗ クローズドソースのホスト型サービスのみ。ローカルオープンソース CLI なし。 | 一部対応。専用ホスト型 iPhone と Mac（eSIM/SMS オプション付き）。Cloud Android、Agent Mail、端末別プロキシルーティングなし。 |
+| **Callstack `agent-device`** | ✓ Android・iOS の実機、エミュレーター、シミュレーターにわたるネイティブアクセシビリティツリー。 | 一部対応。`@e2` 参照、`--settle` 差分、`.ad` / Maestro YAML リプレイを CLI・MCP・Node API で提供。エージェントランタイムや世代管理 `seq` チェックなし。 | 一部対応。セッション動画録画（`record` / `--record-video`）に対応。`scrape`、`crawl`、`map`、構造化アプリデータ抽出は非対応。 | ✗ デバイスドライバー層のみ。エージェントループ、プロンプトキャッシュ省略、`request_human`、Vault なし。 | ✓ ローカルオープンソースの CLI・MCP サーバー・Node クライアントで、利用テレメトリは組み込みなし。 | 一部対応。サードパーティプロバイダープラグイン（TestMu AI など）がホスト型実機・仮想端末に対応し、DeviceRouter（早期アクセス）が仮想シミュレーターとエミュレーターをルーティング。プロキシ、SMS、Mail は組み込みなし。 |
+| **Mobilerun（`droidrun/mobilerun`）** | ✓ ネイティブ Android（Portal アクセシビリティサービス）および iOS ドライバー。 | 一部対応。カスタム Python 拡張（`@tool`）、`phone.tap_text()` / `agent.do()`、画面フィンガープリントによる JSONL マクロ再生とエージェントへの引き継ぎ。Pi ランタイム、codemode REPL、`{ ref, seq }` 参照なし。 | 一部対応。プロンプトベースの Pydantic `output_schema=` 抽出。`scrape`、`crawl`、`map`、動画取得は非対応。 | 一部対応。`mobilerun-agents` v0.2.5 は非マーカープロバイダー（Claude を除く）で直近の画面をキャッシュ可能にし、`request_user_action` による CAPTCHA 一時停止と認証情報マスキングを追加。固定ブロック単位の画面省略や `request_secret` による端末上入力はなし。 | ✗ オプトアウト式の利用テレメトリがデフォルトで有効（`DO_NOT_TRACK=1` でオプトアウト）。 | 一部対応。ホスト型 Cloud Android・iOS フリート、マネージド Connect および BYO SOCKS5 プロキシ（`smartIp` 付き）、`Mailboxes`。米国実在 SMS 番号は組み込みなし。 |
+| **Mobile Next `mobile-mcp`** | ✓ ネイティブ Android（`adb`）および iOS（`WDA` / `simctl`）のアクセシビリティツリーとスクリーンショット。 | ✗ 座標クリックと要素参照を備えた専用 MCP サーバー。エージェントランタイム、決定論的スクリプト SDK、世代管理 `seq` チェックなし。 | 一部対応。保存済み画面録画（`mobile_start_screen_recording`）、ログ、クラッシュレポート。`scrape`、`crawl`、`map`、構造化アプリデータ抽出は非対応。 | ✗ ステートレスな MCP デバイスブリッジ。エージェントループ、プロンプトキャッシュ省略、`request_human`、Vault なし。 | ✗ 匿名利用テレメトリをデフォルトで収集（`MOBILEMCP_DISABLE_TELEMETRY=1` または `DO_NOT_TRACK=1` でオプトアウト）。 | 一部対応。オプションの Mobile Next Cloud がホスト型実機 iOS・Android 端末を提供。端末別プロキシ、SMS、Agent Mail は組み込みなし。 |
+| **Midscene.js** | ✗ Android・iOS でのビジョンのみのスクリーンショット制御。設計上アクセシビリティツリーとセレクターを省略。 | ✗ YAML と JavaScript によるビジョン E2E ランナー（`act`、`tap`、`query`）。Pi ランタイム、`phone.*` スクリプト、`{ ref, seq }` 参照なし。 | 一部対応。`query()` は表示中の 1 画面を読み取り。`scrape`、`crawl`、`map`、動画取得は非対応。 | ✗ 固定ブロック単位のプロンプトキャッシュ省略、`request_human`、Vault 分離を備えない E2E テストランナー。 | ✓ 設定したビジョンモデルを呼び出すローカルオープンソースランナー。 | ✗ ローカル端末とエミュレーターのみ。ホスト型クラウド端末フリート、プロキシ、SMS、Mail なし。 |
+| **Minitap `mobile-use`** | 一部対応。ローカル構成は Android 端末・エミュレーター（Android 専用の Docker クイックスタートを含む）と、macOS 上の `fb-idb` 経由の iOS シミュレーターに対応。ローカル実機 iPhone は非対応。 | ✗ Python LangGraph の自然言語エージェントループ。決定論的 `phone.*` SDK や `{ ref, seq }` 参照なし。 | 一部対応。プロンプトベースの `--output-description` JSON 出力。`scrape`、`crawl`、`map`、動画取得は非対応。 | ✗ 固定ブロック単位のプロンプトキャッシュ省略、`request_human` / `request_secret` 一時停止フロー、Vault 分離なし。 | ✗ オプトアウト式の利用テレメトリを搭載（`MOBILE_USE_TELEMETRY_ENABLED=false` で無効化）。 | 一部対応。オプションのホスト型クラウド端末。Agent Mail や端末別プロキシ・SMS スイートは組み込みなし。 |
 
-自社アプリの QA や E2E テストが主目的なら `agent-device` や Midscene.js、最小限の MCP デバイスブリッジが必要なら `mobile-mcp` が適しています。クローズドループの Pi エージェント、世代管理参照を備えた決定論的 `phone.*` スクリプト、アプリデータ取得を 1 つのスタックで求めるなら Lusor を使ってください。
+自社アプリの QA や E2E テストが主目的なら `agent-device` や Midscene.js、最小限の MCP デバイスブリッジが必要なら `mobile-mcp`、HTTP 経由でレンタルした Mac や iPhone だけが必要なら Glasshand が適しています。プロンプトキャッシュ省略付きのクローズドループ Pi エージェント、世代管理参照を備えた決定論的 `phone.*` スクリプト、構造化アプリスクレイピングと動画読み取り、Vault で分離された人間への引き継ぎ、ローカルテレメトリゼロ、そしてオプションの実機 Cloud 端末を 1 つのスタックで求めるなら Lusor を使ってください。
 
 ---
 
@@ -325,7 +331,6 @@ Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)）は、ホスト型 Android�
 | [**支出上限とパスコード拒否**](https://docs.lusor.ai/billing/credits-and-minutes) | `agent()` 実行に `maxCredits` を設定し、AI・クラウド端末利用時間・録画の合計コストに上限を設けられます（`stopReason: "credit_limit_reached"`）。パスコードや Face ID の要求は自動的に拒否され、入力されることはありません（`passcode_prompt` および `haltOnInterruption`）。 |
 | [**アプリデータ API とエージェント**](https://docs.lusor.ai/core/overview) | 単一コールの `agent()`、`scrape()`、`map()`、`crawl()`、`interact()`（コード・ダイレクト・プロンプトターン）、構造化 JSON Schema 出力、永続的な名前付きエージェント。動画アプリの `search()` は有効化済みワークスペースで利用可能で、未対応ワークスペースには `unsupported_format` が返ります。 |
 | [**Lusor Phones と個人ペアリング**](https://docs.lusor.ai/help/lusor-phones) | ホスト型 Cloud Android・Cloud iPhone インスタンスに加え、TestFlight ベータ版アプリによる個人 iPhone ペアリング（iOS 17+、iOS 27 では PC 不要、iOS 17〜26 では Lusor for Mac を使用）および Lusor Launcher による個人 Android ペアリングに対応します。 |
-- 予備スマートフォンやモバイルラックのホスティング、および近日公開予定のホワイトラベル埋め込み向けの [Lusor Earn](https://lusor.ai/earn) ウェイトリスト
 
 ### Cloud SDK クイックスタート
 
@@ -577,6 +582,7 @@ bash bench/run.sh
 - [API リファレンス](https://docs.lusor.ai/api-reference/introduction)
 - [SDK 変更履歴](packages/sdk/CHANGELOG.md)
 - [ヘルプセンター](https://docs.lusor.ai/help)
+- 予備スマートフォンやモバイルラックのホスティング、および近日公開予定のホワイトラベル埋め込み向けの [Lusor Earn](https://lusor.ai/earn) ウェイトリスト
 
 ## コントリビューション
 

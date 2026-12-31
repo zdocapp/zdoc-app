@@ -40,10 +40,11 @@
 - **本地 iPhone CLI。**在本地通过 `npx lusor-ai` 控制 iPhone 需要一台装有 Xcode 的 Mac，用于通过隔离隧道（`--wda-url`）、USB `iproxy` 或 iOS 模拟器运行 Lusor WebDriverAgent 运行器。
 - **iOS 27 个人 iPhone 配对。**TestFlight 测试版应用支持无需电脑直接通过 Wi-Fi 配对 iPhone（需 Lusor 账号）。iOS 17 至 26 请通过 Lusor for Mac 进行配对。
 - **Lusor Cloud Phones。**云端托管的 Android 手机（每台 $40/月）无需本地硬件，需 Lusor 账号及对应套餐。
+- **Lusor Earn（试点候补名单）。**如果你希望在试点计划中托管闲置手机或移动设备机架，请在 [lusor.ai/earn](https://lusor.ai/earn) 申请。本地 CLI 工具绝不会将手机纳入该计划。
 - **按需本地录屏。**仅当你传入 `--record` 时，本地 CLI 才会录制视频，并将 `recording.mp4` 和 `steps.json` 保存在你的本机上。
 - **AndroidWorld 基准测试。**2026 年 11 月 9 日的 Lusor 生产构建版本在 AndroidWorld 上获得 Mobilerun 评分器 116/116、Google 原始评分器 114/116 的成绩，单任务中位耗时 48.2 秒，全部任务模型总成本 $2.95。详见 [AndroidWorld 测试结果](https://lusor.ai/benchmarks/androidworld)。本仓库中的开源 CLI 和本地运行器尚未参与该基准测试。
 
-[文档](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Lusor 与同类工具对比](#how-lusor-compares)
+[文档](https://docs.lusor.ai) · [llms.txt](https://docs.lusor.ai/llms.txt) · [Earn](https://lusor.ai/earn) · [Lusor 与同类工具对比](#how-lusor-compares)
 
 欢迎为本仓库点亮 Star，关注最新动态。
 
@@ -291,6 +292,9 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 
 - **AndroidWorld 116/116 满分。**Google Research 涵盖 20 个 Android 应用、共 116 项任务的基准测试，采用 Mobilerun 分支评分器评测。该成绩测自 2026 年 11 月 9 日的 Lusor 生产构建版本；本仓库中的开源 CLI 与本地运行器尚未参与该基准测试。[查看结果](https://lusor.ai/benchmarks/androidworld)
 - **单任务中位耗时 48.2 秒，全部 116 项任务模型总成本仅 $2.95。**统计自 2026 年 11 月 9 日完整生产评测，包含辅助校验开销。
+- **对前缀友好的提示词缓存。**固定块上下文省略机制会完整保留最新的 2 次 UI 读取和最新截图，同时将更早的块（每次 8 次 UI 读取或 2 张截图）压缩为简短文本摘要，从而让模型提示词缓存在长时间运行中始终保持命中。
+- **人工接管与 Vault 密钥隔离。**Agent 可通过 `request_human` 在遇到歧义决策时干净地暂停，通过 `request_secret` 请求密码或 2FA 验证码。在 Lusor Cloud 会话中，已保存的 Lusor Vault 与 1Password `secrets` 会通过 `type_secret` 直接输入到手机输入框中，绝不会进入模型上下文。
+- **零本地遥测。**`npx lusor-ai` 与 `@lusor/local` 不包含任何分析 SDK、使用情况信标或后台回传调用。本地任务运行只会与你连接的手机和你自己的模型服务商通信；只有在显式安装 skills 或选择启用 `--cloud` 时才会发起外部网络请求。
 - **自有手机或云端手机任选。**既可在你自己的 Android 或 iPhone 上运行，也可在云端按需开通托管的 Lusor Phones。
 - **确定性脚本与 Agent 回退兼备。**界面可预测时使用带有分代 `{ ref, seq }` 引用的 `phone.*` 代码轮次；应用出现意外变化时平滑升级为 Pi Agent 轮次。
 - **一次配置，畅连七大 AI 应用。**通过 MCP 连接 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi，或使用 `npx skills add lusor-ai/lusor` 安装 Kits 与 App Skills。
@@ -299,16 +303,18 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 
 ## Lusor 与同类工具对比
 
-| 框架 | Agent 框架与确定性 SDK | 扁平 `phone.*` 脚本与引用（Android + iOS） | 应用数据与视频提取 | 核心定位 |
-| --- | --- | --- | --- | --- |
-| **Lusor** | 支持。Pi 运行时（`ExtensionFactory` + `codemode` 工具）与 `@lusor/pi-phone-use`；基于同一套 `InteractEngine` 提供确定性 `--code` / `--direct` 与 `@lusor/sdk`。 | 支持。在 Android 和 iOS 上提供扁平的 `phone.snapshot()`、`phone.tap()`、`phone.type()`、`phone.press()`、`phone.back()` 与 `phone.open()`，支持 `{ text | desc | id }` 选择器以及带 `StaleRefError` 的分代 `{ ref, seq }` 引用。 | 支持。本地 `scrape`、`crawl` 与 `--formats video`（iPhone 支持带应用音频的 ReplayKit H.264；Android 支持视频片段）。`--cloud`（Lusor Cloud）在已启用的工作区中增加 `map` 与托管视频应用 `search()`。 | 移动应用数据获取与闭环 Agent 自动化 |
-| **Callstack `agent-device`** | 不支持。仅提供设备驱动 CLI、MCP 服务器与 Node 客户端，无 Agent 运行时或 codemode；支持导出 `.ad` 和 Maestro YAML 回放。 | 部分支持。提供 `@e2` 无障碍引用和 `--settle` 差异；采用自定义 Node API（`client.apps.open`、`interactions.press`），不具备分代 `seq` 校验。 | 不支持。无 `scrape`、`crawl`、`map` 或音视频提取。 | 编程 Agent QA、React Native 调试与 CI 验证 |
-| **Mobilerun（`droidrun/mobilerun`）** | 部分支持。自定义 Python Agent 扩展（`@function` 工具与 `mobilerun-agents`），支持原始坐标 JSONL 宏回放；无编程 Agent 运行时或实时 codemode REPL。 | 不支持。采用自定义 Python 调用（`phone.tap_text()`、`agent.do()`、`agent.expect()`）；宏仅回放原始坐标。 | 部分支持。支持基于提示词的 Pydantic `output=` 提取；无 `scrape`、`crawl`、`map` 或视频提取。 | 通用移动端 Agent 与云手机集群 |
-| **Mobile Next `mobile-mcp`** | 不支持。聚焦型 MCP 服务器，附带 `/mobile-mirror` 终端面板；无 Agent 运行时或确定性 SDK。 | 不支持。仅提供坐标点击（`mobile_click_on_screen_at_coordinates`）和元素引用，无确定性脚本 API，也不具备分代 `seq` 校验。 | 部分支持。支持保存录屏（`mobile_start_screen_recording` / `mobile_stop_screen_recording`）、设备控制、日志与崩溃报告；无 `scrape`、`crawl`、`map` 或结构化应用数据提取。 | 面向真机与模拟器的轻量级 MCP 桥接层 |
-| **Midscene.js** | 不支持。基于视觉的 YAML 与 JavaScript 端到端测试运行器；设计上跳过无障碍树与选择器。 | 移动端不支持。在 Android 与 iOS 上基于截图执行 `act`、`tap` 和 `query`，不使用无障碍树或分代引用。 | 部分支持。`query()` 仅读取单个可见屏幕；无 `scrape`、`crawl`、`map` 或视频提取。 | 视觉驱动的 E2E UI 测试 |
-| **Minitap `mobile-use`** | 不支持。基于 Docker 本地部署的 Python LangGraph Agent 循环；无确定性 SDK。 | 不支持。仅提供自然语言 CLI 提示词接口。 | 部分支持。支持基于提示词的 `--output-description` JSON 输出；无 `scrape`、`crawl`、`map` 或视频提取。 | 自然语言移动端任务 Agent |
+| 框架 | Android + iOS 原生树（无镜像锁定） | Pi Agent + `phone.*` 脚本 + `{ ref, seq }` | 结构化应用抓取（`scrape`/`crawl`/`map`）与视频 | 提示词缓存循环、`request_human` 与 Vault | 零本地遥测 | 真机云手机 + 代理/SMS/Mail |
+| --- | --- | --- | --- | --- | --- | --- |
+| **Lusor** | ✓ Android（`adb` Wi-Fi、USB、模拟器）与 iOS（WDA 隧道、USB、模拟器）原生 UI 树，并支持 iOS 27 Wi-Fi 配对。 | ✓ Pi 运行时 + `codemode`、扁平 `phone.*` 脚本，以及 Android 和 iOS 上的分代 `{ ref, seq }` 引用（`StaleRefError`）。 | ✓ 本地 `scrape`、`crawl` 与 `--formats video`（iOS ReplayKit H.264 + 应用音频；Android 视频片段）。云端额外提供 `map` 与视频 `search()`。 | ✓ 面向提示词缓存的固定块上下文省略、`request_human` / `request_secret` 暂停，以及 Cloud Vault / 1Password `type_secret` 隔离。 | ✓ `npx lusor-ai` 与 `@lusor/local` 中无分析 SDK 或回传信标。 | ✓ 托管 Android 与 iPhone 集群、地理/轮换/静态 IP 与 BYOP SOCKS5、真实美国 SMS 号码以及 Agent Mail。 |
+| **`phone-harness`** | 部分支持。Android 通过 `adb`；本地 iPhone 依赖 macOS iPhone 镜像或实验性的 AirPlay/蓝牙 BetterMirroring，并配合 OCR/截图。 | ✗ 由外部 Agent 驱动的 Python 辅助 CLI（`screenshot()`、`tap()`、`find_text()`）；无 Agent 运行时或分代 `{ ref, seq }` 引用。 | ✗ 仅支持屏幕捕获与 OCR/视觉读取；无 `scrape`、`crawl`、`map` 或音视频提取。 | ✗ 无提示词缓存省略循环、`request_human` / `request_secret` 暂停协议或隔离凭据 Vault。 | ✗ 默认启用可退出的产品分析 CLI 遥测（`DO_NOT_TRACK=1` 可禁用；云端调用会发送 `X-Install-Id`）。 | 部分支持。托管云端 Android 模拟器与 iPhone，可选 eSIM；无 Agent Mail 或内置按手机代理路由。 |
+| **Glasshand** | ✗ 闭源托管的 iPhone 与 Mac 租赁 API，通过 HTTPS REST、控制 WebSocket 和 JPEG 截图控制（无 Android，无本地开源驱动）。 | ✗ 面向外部 Agent 的设备租赁 API，基于 HTTPS REST 与 WebSocket；无内嵌 Agent 运行时、确定性 `phone.*` 脚本或 `{ ref, seq }` 引用。 | ✗ 托管设备控制与 JPEG 截图 API；无 `scrape`、`crawl`、`map` 或视频提取。 | ✗ 无 Agent 循环、提示词缓存省略、`request_human` 暂停工具或隔离凭据 Vault。 | ✗ 仅提供闭源托管服务；无本地开源 CLI。 | 部分支持。托管专用 iPhone 与 Mac，可选 eSIM/SMS；无 Cloud Android、Agent Mail 或按手机代理路由。 |
+| **Callstack `agent-device`** | ✓ 覆盖 Android 与 iOS 设备、模拟器和仿真器的原生无障碍树。 | 部分支持。通过 CLI、MCP 与 Node API 提供 `@e2` 引用、`--settle` 差异以及 `.ad` / Maestro YAML 回放；无 Agent 运行时或分代 `seq` 校验。 | 部分支持。支持会话视频录制（`record` / `--record-video`）；无 `scrape`、`crawl`、`map` 或结构化应用数据提取。 | ✗ 仅为设备驱动层；无 Agent 循环、提示词缓存省略、`request_human` 或 Vault。 | ✓ 本地开源 CLI、MCP 服务器与 Node 客户端，无内置使用遥测。 | 部分支持。直接接入第三方服务商插件（如 TestMu AI）以支持托管真机与虚拟设备，DeviceRouter（抢先体验）可路由虚拟仿真器与模拟器；无内置代理、SMS 或 Mail。 |
+| **Mobilerun（`droidrun/mobilerun`）** | ✓ 原生 Android（Portal 无障碍服务）与 iOS 驱动。 | 部分支持。自定义 Python 扩展（`@tool`）、`phone.tap_text()` / `agent.do()`，以及带 Agent 接管的屏幕指纹 JSONL 宏回放；无 Pi 运行时、codemode REPL 或 `{ ref, seq }` 引用。 | 部分支持。基于提示词的 Pydantic `output_schema=` 提取；无 `scrape`、`crawl`、`map` 或视频提取。 | 部分支持。`mobilerun-agents` v0.2.5 在非标记类服务商上保持近期屏幕可缓存（不含 Claude），并新增 `request_user_action` 验证码暂停与凭据掩码，但无固定块屏幕省略或 `request_secret` 设备端输入。 | ✗ 默认启用可退出的使用遥测（`DO_NOT_TRACK=1` 可退出）。 | 部分支持。托管 Cloud Android 与 iOS 集群、托管 Connect 与自带 SOCKS5 代理（含 `smartIp`）以及 `Mailboxes`；无内置真实美国 SMS 号码。 |
+| **Mobile Next `mobile-mcp`** | ✓ 原生 Android（`adb`）与 iOS（`WDA` / `simctl`）无障碍树与截图。 | ✗ 聚焦型 MCP 服务器，提供坐标点击与元素引用；无 Agent 运行时、确定性脚本 SDK 或分代 `seq` 校验。 | 部分支持。支持保存录屏（`mobile_start_screen_recording`）、日志与崩溃报告；无 `scrape`、`crawl`、`map` 或结构化应用数据提取。 | ✗ 无状态 MCP 设备桥接层；无 Agent 循环、提示词缓存省略、`request_human` 或 Vault。 | ✗ 默认收集匿名使用遥测（可通过 `MOBILEMCP_DISABLE_TELEMETRY=1` 或 `DO_NOT_TRACK=1` 退出）。 | 部分支持。可选的 Mobile Next Cloud 提供托管真实 iOS 与 Android 设备；无内置按手机代理、SMS 或 Agent Mail。 |
+| **Midscene.js** | ✗ Android 与 iOS 上仅基于视觉的截图控制；设计上跳过无障碍树与选择器。 | ✗ YAML 与 JavaScript 视觉 E2E 运行器（`act`、`tap`、`query`）；无 Pi 运行时、`phone.*` 脚本或 `{ ref, seq }` 引用。 | 部分支持。`query()` 仅读取单个可见屏幕；无 `scrape`、`crawl`、`map` 或视频提取。 | ✗ E2E 测试运行器，无固定块提示词缓存省略、`request_human` 或 Vault 隔离。 | ✓ 本地开源运行器，调用你配置的视觉模型。 | ✗ 仅支持本地设备与模拟器；无托管云手机集群、代理、SMS 或 Mail。 |
+| **Minitap `mobile-use`** | 部分支持。本地部署支持 Android 设备与模拟器（包括其仅限 Android 的 Docker 快速开始）以及 macOS 上通过 `fb-idb` 连接的 iOS 模拟器，不支持本地真实 iPhone。 | ✗ Python LangGraph 自然语言 Agent 循环；无确定性 `phone.*` SDK 或 `{ ref, seq }` 引用。 | 部分支持。支持基于提示词的 `--output-description` JSON 输出；无 `scrape`、`crawl`、`map` 或视频提取。 | ✗ 无固定块提示词缓存省略、`request_human` / `request_secret` 暂停流程或 Vault 隔离。 | ✗ 附带可退出的使用遥测（`MOBILE_USE_TELEMETRY_ENABLED=false` 可禁用）。 | 部分支持。可选托管云设备；无内置 Agent Mail 或按手机代理与 SMS 套件。 |
 
-如果你主要需要针对自有应用的 QA 和 E2E 测试，可以选择 `agent-device` 或 Midscene.js；如果你只需要极简的 MCP 设备桥接，可以选择 `mobile-mcp`；如果你希望在同一技术栈中同时拥有闭环 Pi Agent、带分代引用的确定性 `phone.*` 脚本以及应用数据提取能力，请选择 Lusor。
+如果你主要需要针对自有应用的 QA 和 E2E 测试，可以选择 `agent-device` 或 Midscene.js；如果你只需要极简的 MCP 设备桥接，可以选择 `mobile-mcp`；如果你只需要通过 HTTP 租用 Mac 或 iPhone，可以选择 Glasshand。如果你希望在同一技术栈中同时拥有带提示词缓存省略的闭环 Pi Agent、带分代引用的确定性 `phone.*` 脚本、结构化应用抓取与视频读取、Vault 隔离的人工接管、零本地遥测以及可选的云端真机，请选择 Lusor。
 
 ---
 
@@ -325,7 +331,6 @@ Lusor Cloud（[app.lusor.ai](https://app.lusor.ai)）提供托管的 Android 和
 | [**消费上限与锁屏密码拒填**](https://docs.lusor.ai/billing/credits-and-minutes) | 在 `agent()` 运行中设置 `maxCredits`，统一封顶 AI、云手机时长及录屏总开销（达到上限时返回 `stopReason: "credit_limit_reached"`）。锁屏密码和 Face ID 提示会被自动拒绝，绝不代填（`passcode_prompt` 与 `haltOnInterruption`）。 |
 | [**应用数据 API 与 Agent**](https://docs.lusor.ai/core/overview) | 单次调用 `agent()`、`scrape()`、`map()`、`crawl()`、`interact()`（支持代码、直接指令或提示词轮次）、结构化 JSON Schema 输出以及持久化命名 Agent。视频应用 `search()` 在已启用的工作区可用；未开通权限的工作区会收到 `unsupported_format`。 |
 | [**Lusor Phones 与个人设备配对**](https://docs.lusor.ai/help/lusor-phones) | 托管 Cloud Android 与 Cloud iPhone 实例，并支持通过 TestFlight 测试版应用配对个人 iPhone（iOS 17+，iOS 27 无需电脑，iOS 17 至 26 通过 Lusor for Mac）以及通过 Lusor Launcher 配对个人 Android。 |
-- [Lusor Earn](https://lusor.ai/earn) 候补名单，支持托管闲置手机、移动设备机架以及即将推出的白标嵌入式组件
 
 ### Cloud SDK 快速开始
 
@@ -577,6 +582,7 @@ bash bench/run.sh
 - [API 参考](https://docs.lusor.ai/api-reference/introduction)
 - [SDK 更新日志](packages/sdk/CHANGELOG.md)
 - [帮助中心](https://docs.lusor.ai/help)
+- [Lusor Earn](https://lusor.ai/earn) 候补名单，支持托管闲置手机、移动设备机架以及即将推出的白标嵌入式组件
 
 ## 参与贡献
 
