@@ -330,6 +330,7 @@
 - [FOREST](https://github.com/mikamikasuki/forest) - 面向长周期科学研究的端到端科研 Agent，将整个项目保存在可审查、可编辑的研究图谱而非聊天记录中：想法、假设、可执行实验、结果、决策与论文章节相互关联，研究者可随时对任意节点分支、转向或修订，同时保持论断与图表可溯源至实验证据；可在自有算力上编写并运行真实实验代码，支持有界执行轮次间的持久化检查点、显式预算控制与可自托管的 Web 工作台（359+ stars，Apache 2.0，2026）
 - [AION (arXiv 2026)](https://github.com/ztxtech/aion) - 面向 AI Agent 的时间序列研究 harness，将确定性预测审计（匹配样本重评分、覆盖率检查与数据可用性泄漏检查）与 Magpie 项目 hooks、Orca worker/独立审查者编排相结合，实现可复现的时序数据调研；附带 `@ztxtech/aion` npm CLI 与免配置的 forecast-audit skill（[arXiv 2605.25045](https://arxiv.org/abs/2605.25045)，14+ stars，MIT License）
 - [Scientify (ICML 2026)](https://github.com/tsingyuai/scientify) - 端到端自主研究系统，其编排器在多轮文献调研、假设生成、代码实现、评审与实验之间持续保留假设与积累的知识（“持续知识代谢”——知识跨研究轮次持久化并不断精炼，而非一次性批处理）；在 50 个研究课题和 892 个生成假设上的评估显示，假设命中率达基线的 1.9×，每个课题的有效假设数 +26%，token 成本降低 92%，并自主产出了 KV2 长上下文推理算法和 Bardeen-AdS 黑洞相变研究等成果（[arXiv 2604.12243](https://arxiv.org/abs/2604.12243)，2.2K+ stars，MIT License，2026）
+- [Lykeion](https://github.com/lykeion-tech/lykeion) - 开源 AI 合著者工作区，实验室可通过四阶段研究看板（grounding、假设、实验、验证）协调智能体团队，阶段关卡结合机械检查（如引用来源解析与 Lean 内核证明验证）与人工或模型评审；智能体通过 Claude Code、Codex 或 OpenCode（包括经由 OpenRouter 使用开放模型）在研究者自己的机器上运行，同时每条引用来源、附件与运行记录都保留在研究项目中；整套系统可通过 Docker Compose 自托管，另有免费增值的托管选项（10+ stars，AGPL-3.0，2026）
 
 ### 评测与基准
 - [Accelerate Bench (arXiv 2026)](https://github.com/AdAstraAbyssoque/accelerate-bench) - 长周期编码智能体基准：智能体有 8 小时预算，在保持输出一致的前提下加速科学计算应用；32 个 CPU 任务改编自 GROMACS、LAMMPS、Quantum ESPRESSO、OpenFOAM 与 ICON 气候模型，覆盖 8 个领域（分子模拟、大气／海洋建模、生物信息学、量子电路），环境以 Harbor 打包并提供公开测试，另设隐藏验证器对端到端加速比打分，共评测 16 个智能体（Apache-2.0，2026）
@@ -352,6 +353,7 @@
 - [ArchEval-Bench (arXiv 2026)](https://github.com/billwang485/ArchEval-Bench) - 开放式计算机体系结构设计基准，包含 10 个领域（分支预测、LLM 加速器映射、中性原子量子编译等）的 15 个 Harbor 封装任务，在保留工作负载上分别对照已发表基线与未公开的改进基线评分；在 6 个现成编码 Agent 中，Agent 最多在三分之二的运行中击败已发表基线，但没有任何一个能在超过半数的运行中击败改进基线（arXiv 2612.21142，Apache 2.0，2026）
 - [TruthLens OpenAudit](https://github.com/Ziqi/truthlens-openaudit) - 离线、零依赖的 Python 标准库提交前核验工具包（16 个 CLI 子命令、16 个只读 MCP 工具和 PyPI 包），用于 GRIM/GRIMMER/CLOSURE-SPRITE/DEBIT/TIDES 统计一致性精确检查、闭区间检验统计量 ↔ p 值核验、ClinicalTrials.gov 审计、矢量 PDF ↔ .xlsx 图表对账，并附 906 条记录的公开实证核验台账（MIT License，2026）
 - [AstaBench (AllenAI)](https://github.com/allenai/asta-bench) - 面向 AI 智能体科研能力的评估框架：涵盖 11 个基准的 2,400+ 个示例，覆盖文献检索、代码执行、数据分析与端到端发现，提供标准化工具、执行环境与计算效率指标以实现公平的跨智能体比较，基于 InspectAI 构建并配有公开排行榜（AllenAI，149+ stars，Apache 2.0）
+- [LabAtlas (arXiv 2026)](https://github.com/CSU-JPG/LabAtlas) - 面向自主科学实验具身 AI 的物理对齐基准：涵盖八个科学学科与 10 个机器人平台的 45 个可复现仿真实验，每个实验打包在隔离的 Harbor 容器中，智能体在其中阅读实验方案并通过 `RobotClient` 在 NVIDIA Isaac Sim 6.2 中操控实验室设备，由私有验证器依据 353 项物理执行与观测标准评分；附带离线 Docker 构建/预检工具、Hugging Face 场景与专家轨迹以及实时排行榜——在评测的八个前沿编码智能体中，最佳者完成 57.8% 的实验方案（26/45），而 29.6% 通过全部物体操作与设备控制标准的试验仍遗漏了必需的观测数据（[arXiv 2612.35038](https://arxiv.org/abs/2612.35038)，55+ stars，Apache-2.0，2026）
 
 ### 学术评审与评估
 - [Academic Commercialization Agent](https://github.com/shuxiachai/academic-commercialization-agent) - 把研究论文转化为带引证的技术成熟度、专利格局、市场与风险筛查报告的多智能体流水线，服务于技术转移；基于 CrewAI + FastAPI，配有可复现基准与可自托管 Web 应用（shuxiachai，809+ stars，MIT，2026）
@@ -955,6 +957,7 @@
 - [Alloy](https://github.com/argonrobotics-ai/alloy) - 面向机器人学习的多材质、大规模并行 Python 物理引擎，基于 Newton、MuJoCo Warp 与 Warp 构建；可在数千个并行 GPU 世界中仿真刚体机器人、布料、软体、沙土与液体，并提供 MCP 服务器，使 AI 编程智能体能够构建并运行仿真（arXiv 2611.16312，57+ stars，Apache 2.0，2026）
 - [CalcBasis](https://github.com/CalcBasis/calcbasis) - 开源工程计算引擎与 MCP 服务器，覆盖螺纹紧固件、焊缝、管道、压力容器、换热器、结构钢与荷载，具备单位校验、适用性检查、引用标准以及 LLM 基准测试套件（AGPL-3.0，2026）
 - [Noether (Emmi AI)](https://github.com/Emmi-AI/noether) - 基于 transformer 构建块的工程 AI 开放软件框架，使团队能够在各工程垂直领域构建、训练与运行工业仿真模型；包含面向 CFD（DrivAerML 上的 AB-UPT）、外流空气动力学与传热的开箱即用配方（234+ stars，ENPL 非商业许可，2026）
+- [outprinted](https://github.com/outprinted/outprinted) - 免费、本地优先的参数化 CAD 与仿真应用，提供 MCP 服务器以及面向 Claude Code、Codex、Cursor 等编码智能体的插件：智能体编写可编辑的 Python（`build123d`）零件，其尺寸变为实时滑块，经可打印性检查，并通过 MuJoCo 刚体试验与线弹性 FEA 应力/挠度测试，随后经 OrcaSlicer 切片并导出 STEP/STL/3MF（21+ stars，AGPL-3.0，2026）
 
 ### 结构与土木工程
 - [StructureClaw](https://github.com/structureclaw/structureclaw) - 面向 AEC 工作流的 AI 辅助结构工程工作区：从自然语言到结构模型、分析、规范校核与报告（171+ stars，MIT License，2026）
