@@ -61,7 +61,7 @@ Sure — это полностью рабочее приложение для л
 
 В приложениях с большим объёмом данных неизбежно возникают проблемы с производительностью. Мы настроили публичную панель мониторинга, показывающую проблемные запросы на демо-сайте вместе со стектрейсами, чтобы помочь в их отладке.
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 Мы очень приветствуем любой вклад, помогающий повысить производительность.
 

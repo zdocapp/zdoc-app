@@ -61,7 +61,7 @@ AGPLv3 라이선스하에 자유롭게 포크할 수 있지만, 이곳에 남아
 
 데이터가 많은 앱에서는 필연적으로 성능 문제가 발생합니다. 데모 사이트에서 발견된 문제가 있는 요청과 디버깅에 도움이 되는 스택 트레이스를 보여주는 공개 대시보드를 마련해 두었습니다.
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 성능 개선에 도움이 되는 모든 기여를 환영합니다.
 

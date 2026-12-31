@@ -61,7 +61,7 @@ Um konform zu bleiben und Markenrechtsprobleme zu vermeiden:
 
 Bei datenintensiven Apps treten unweigerlich Leistungsprobleme auf. Wir haben ein öffentliches Dashboard eingerichtet, das die problematischen Anfragen auf der Demo-Website samt Stacktraces zeigt, um bei deren Behebung zu helfen.
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 Jeder Beitrag zur Verbesserung der Leistung ist herzlich willkommen.
 

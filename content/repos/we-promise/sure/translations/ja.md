@@ -61,7 +61,7 @@ AGPLv3 ライセンスのもとで自由にフォークできますが、ぜひ�
 
 データを大量に扱うアプリでは、パフォーマンスの問題が避けられません。デモサイトで確認された問題のあるリクエストと、デバッグに役立つスタックトレースを表示する公開ダッシュボードを用意しています。
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 パフォーマンス改善につながるコントリビューションはどれも大歓迎です。
 

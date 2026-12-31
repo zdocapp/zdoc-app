@@ -61,7 +61,7 @@ Pour rester conforme et éviter tout problème de marque déposée :
 
 Avec les applications riches en données, des problèmes de performance surviennent inévitablement. Nous avons mis en place un tableau de bord public affichant les requêtes problématiques observées sur le site de démonstration, ainsi que les traces de pile pour aider à les déboguer.
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 Toute contribution visant à améliorer les performances est la bienvenue.
 

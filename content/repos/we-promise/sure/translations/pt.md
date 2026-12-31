@@ -61,7 +61,7 @@ Para permanecer em conformidade e evitar problemas de marca registrada:
 
 Com aplicativos intensivos em dados, inevitavelmente surgem problemas de desempenho. Configuramos um painel público mostrando as requisições problemáticas observadas no site de demonstração, junto com os stacktraces para ajudar a depurá-las.
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 Qualquer contribuição que ajude a melhorar o desempenho é muito bem-vinda.
 

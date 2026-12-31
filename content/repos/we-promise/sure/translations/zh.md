@@ -60,7 +60,7 @@ Sure 可通过浏览器、macOS 桌面应用、移动应用、API 客户端以�
 
 对于数据密集型应用，性能问题在所难免。我们搭建了一个公开的仪表盘，展示演示站点上出现的异常请求及堆栈跟踪，以便协助排查调试。
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 非常欢迎任何有助于提升性能的贡献。
 

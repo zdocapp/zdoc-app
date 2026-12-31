@@ -61,7 +61,7 @@ Para cumplir con las normas y evitar problemas de marcas registradas:
 
 En aplicaciones con gran volumen de datos, inevitablemente surgen problemas de rendimiento. Hemos configurado un panel público que muestra las solicitudes problemáticas observadas en el sitio de demostración, junto con las trazas de pila para ayudar a depurarlas.
 
-[https://www.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints](https://oss.skylight.io/app/applications/s6PEZSKwcklL/recent/6h/endpoints)
+[https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints](https://oss.skylight.io/app/applications/F83VKBPfaAlS/recent/6h/endpoints)
 
 Cualquier contribución que ayude a mejorar el rendimiento es muy bienvenida.
 
