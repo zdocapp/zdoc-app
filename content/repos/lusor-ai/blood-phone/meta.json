@@ -3,7 +3,7 @@
   "owner": "lusor-ai",
   "repo": "blood-phone",
   "default_branch": "main",
-  "stargazers_count": 39,
+  "stargazers_count": 283,
   "topics": [
     "adb",
     "ai-agent",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-    "committed_at": "2026-12-27T23:30:47Z"
+    "sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+    "committed_at": "2026-12-30T19:03:05Z"
   },
   "descriptions": {
     "de": "Reine Blood-CLI für Mobiltelefone und stdio-MCP-Server (1,5 MB einzelne Binärdatei, ~1 ms Kaltstart, null Abhängigkeiten). Für Xcode-freies iOS 27+ siehe lusor-ai/phone-cli.",
@@ -47,32 +47,32 @@
   },
   "translations": {
     "de": {
-      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-      "translated_at": "2026-12-28T07:15:33Z"
+      "source_sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+      "translated_at": "2026-12-31T00:04:22Z"
     },
     "es": {
-      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-      "translated_at": "2026-12-28T07:15:33Z"
+      "source_sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+      "translated_at": "2026-12-31T00:04:22Z"
     },
     "fr": {
-      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-      "translated_at": "2026-12-28T07:15:33Z"
+      "source_sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+      "translated_at": "2026-12-31T00:04:22Z"
     },
     "ja": {
-      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-      "translated_at": "2026-12-28T07:15:33Z"
+      "source_sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+      "translated_at": "2026-12-31T00:04:22Z"
     },
     "pt": {
-      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-      "translated_at": "2026-12-28T07:15:33Z"
+      "source_sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+      "translated_at": "2026-12-31T00:04:22Z"
     },
     "ru": {
-      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-      "translated_at": "2026-12-28T07:15:33Z"
+      "source_sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+      "translated_at": "2026-12-31T00:04:22Z"
     },
     "zh": {
-      "source_sha": "565bdb4ce99b7c216c3305b10d50e96396328458",
-      "translated_at": "2026-12-28T07:15:33Z"
+      "source_sha": "fee48db23c065129f8b68f86a692375d6c9b42c5",
+      "translated_at": "2026-12-31T00:04:22Z"
     }
   }
 }

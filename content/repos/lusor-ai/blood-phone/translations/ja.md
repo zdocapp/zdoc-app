@@ -38,14 +38,14 @@ Blood で構築された初のスマートフォン制御ツールです。わ�
 
 `blood-phone` はサードパーティ製 Blood パッケージゼロ、`std.Unsafe` ゼロ、C FFI ゼロ、Blood TLS や暗号実装ゼロを実現しています。Blood `0.0.22` で単一のネイティブ実行ファイルにコンパイルされ、中央値 1.17 ms のコールドスタート、世代付き `{ ref, seq }` スナップショット参照、Markdown 形式の画面出力、組み込みの stdio JSON-RPC 2.0 MCP サーバーを備えています。
 
-- **バイナリサイズ。** strip 済み 1.53 MiB（`1,605,008` バイト、Linux x86_64）
-- **コールドスタート。** 中央値 1.17 ms（`--version`、25 回実行）
-- **依存関係。** 外部 Blood パッケージ 0、`std.Unsafe` 0、C FFI 0、Blood TLS 0
-- **プロトコル。** 固定 argv のローカル Android `adb`、Xcode 不要の iOS 27+ 向けコンパニオン `phone` ヘルパー（USB、Wi-Fi、Tailscale）、ループバック HTTP iPhone WebDriverAgent（`--wda-url`）、stdio JSON-RPC 2.0 MCP（11 ツール）
+- **バイナリサイズ：** strip 済み 1.53 MiB（`1,605,008` バイト、Linux x86_64）
+- **コールドスタート：** 中央値 1.17 ms（`--version`、25 回実行）
+- **依存関係：** 外部 Blood パッケージ 0、`std.Unsafe` 0、C FFI 0、Blood TLS 0
+- **プロトコル：** 固定 argv のローカル Android `adb`（スマートフォン、タブレット、Android TV、Fire TV、Wear OS）、Xcode 不要の iOS 27+ 向けコンパニオン `phone` ヘルパー（USB、Wi-Fi、Tailscale）、ネイティブ `vphone` 3.x（`3.6.0`）／`vphone-blood` Unix ドメインソケット（`~/.vphone/machines/*/vphone.sock`、`--vphone-sock`、`VPHONE_SOCK`）、ループバック HTTP iPhone WebDriverAgent（`--wda-url`）、stdio JSON-RPC 2.0 MCP（12 ツール）
 
 ### Appium 4.1.0 との比較
 
-| 指標 | Appium 4.1.0（`xcuitest` + `uiautomator2`） | `blood-phone` 0.2.0 | 差 |
+| 指標 | Appium 4.1.0（`xcuitest` + `uiautomator2`） | `blood-phone` 0.4.0 | 差 |
 | --- | ---: | ---: | ---: |
 | インストールサイズ | 142 MiB（15,419 ファイル） | 1.53 MiB（1 バイナリ） | 93 倍軽量 |
 | `--version` コールドスタート（25 回中央値） | 621 ms | 1.17 ms | 500 倍以上高速 |
@@ -71,7 +71,7 @@ npx -y blood-phone doctor
 npx -y blood-phone read -i
 ```
 
-またはスタンドアロンの Pi パッケージ（[`pi-blood-phone`](https://www.npmjs.com/package/pi-blood-phone)）をインストールすると、Pi 内で 11 個の `blood_phone_*` ツールと `/blood-phone` が利用できます：
+または MIT ライセンスの Pi 拡張機能とスキル（`pi-blood-phone`、11 個の `blood_phone_*` ツールと `/blood-phone`）をインストールします：
 
 ```sh
 pi install npm:pi-blood-phone
@@ -114,10 +114,17 @@ blood-phone snapshot -i
 blood-phone snapshot --format md
 blood-phone read -i
 
-# Tap by snapshot ref, coordinates, or 0-based live selector
+# Tap or long-tap by snapshot ref, coordinates, or 0-based live selector
 blood-phone tap e4 --seq 1
 blood-phone tap 540 659
 blood-phone tap --text "Network & internet" --index 0
+blood-phone long-tap e4 --seq 1 --ms 800
+
+# Target a local vphone 3.x or vphone-blood Unix socket directly
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock devices
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock apps --filter running
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock apps --bundle-id com.apple.Preferences
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock snapshot -i
 
 # Type text into the focused field or a targeted element
 blood-phone type "wifi"
@@ -162,7 +169,8 @@ blood-phone format --file bench/fixtures/medium_feed.xml --format markdown --seq
 
 | フラグ | 説明 |
 | --- | --- |
-| `-d`, `--device <id-or-name>` | 複数デバイス接続時に、Android シリアル番号、iOS 27+ の UDID もしくはデバイス名、またはループバック WDA URL を指定します。 |
+| `-d`, `--device <id-or-name>` | 複数デバイス接続時に、Android シリアル番号、iOS 27+ の UDID もしくはデバイス名、`vphone:<vm>` ID、またはループバック WDA URL を指定します。 |
+| `--vphone-sock <path>` | ローカルの `vphone` 3.x または `vphone-blood` Unix ドメインソケット（`vphone.sock`）を指定します（`VPHONE_SOCK` でも指定可能）。 |
 | `--wda-url <url>` | iPhone WebDriverAgent のループバック `http://` URL（`127.0.0.1`、`localhost`、または `[::1]`）を指定します。 |
 | `--session`, `--id <name>` | ターンをまたいだスナップショット永続化用のセッション識別子です（デバイスごとに自動設定されます）。 |
 | `--format <fmt>` | 出力形式：`compact`、`markdown`（エイリアス `md`）、または `json`。 |
@@ -174,16 +182,18 @@ blood-phone format --file bench/fixtures/medium_feed.xml --format markdown --seq
 
 | コマンド | 概要 |
 | --- | --- |
-| `devices` | ローカル Android（`adb`）、Xcode 不要の iOS 27+（ネイティブヘルパー）、ループバック iPhone（WDA）デバイスを一覧表示します。 |
-| `doctor` | Blood ランタイム、Android `adb`、Xcode 不要の iOS 27+ ヘルパー、およびループバック iPhone WDA の準備状態を確認します。 |
-| `snapshot`（`tree`） | 単調増加する `seq` と `e0..eN` 参照付きで UI ツリーを読み取ります。`-i` を付けるとインタラクティブ要素のみ取得します。 |
+| `devices` | ローカル Android（`adb`）、Xcode 不要の iOS 27+（ネイティブヘルパー）、ローカル `vphone.sock`、ループバック iPhone（WDA）デバイスを `formFactor` および `deviceOs` メタデータ（`ios`、`ipados`、`tvos`、`watchos`、`visionos`、`android`、`android-tv`、`fire-tv`、`wear-os`）付きで一覧表示します。 |
+| `doctor` | Blood ランタイム、Android `adb`、Xcode 不要の iOS 27+ ヘルパー、ローカル `vphone.sock`、およびループバック iPhone WDA の準備状態を確認します。 |
+| `snapshot`（`tree`） | 単調増加する `seq` と `e0..eN` 参照付きで UI ツリーを読み取ります。`-i` を付けるとインタラクティブ要素のみ取得します（境界を変更せず重複参照も出力せずに、Android のラップされた子要素、行、および同一境界の兄弟オーバーレイのラベルを復元します）。 |
 | `read` | `seq` と `e0..eN` 参照付きの Markdown として UI ツリーを読み取ります。`-i` を付けるとインタラクティブ要素のみ取得します。 |
-| `tap` | スナップショット参照（`e0 --seq 1`）、座標（`x y`）、または 0 始まりのライブセレクター（`--text`、`--desc`、`--res`、`--index`）でタップします。 |
-| `type` | フォーカス中の入力欄または指定要素（`--ref`、`--seq`、`--clear`、`--submit`）に ASCII または Unicode テキストを入力します。 |
+| `tap` | スナップショット参照（`e0 --seq 1`）、座標（`x y`）、または 0 始まりのライブセレクター（`--text`、`--desc`、`--res`、`--index`）でタップします。`--long [--ms <50..10000>]` を付けると長押しします。 |
+| `long-tap` | スナップショット参照、座標、または 0 始まりのライブセレクターで長押しします（`--ms 50..10000`、デフォルト `600`）。 |
+| `type` | フォーカス中の入力欄または指定要素（`--ref`、`--seq`、`--clear`、`--submit`）に ASCII または Unicode テキストを入力します。Android では水平タブ（`\t`）を事前に拒否し、12 文字単位のペース調整された `input text` チャンクを使用し、16 文字以上の ASCII 行では SDK を考慮したクリップボード貼り付けを優先し、自動的にチャンク方式へフォールバックします。 |
 | `swipe` | 4 方向（`up`、`down`、`left`、`right`）または座標（`x1 y1 x2 y2`）と `--ms` でスワイプします。 |
 | `scroll` | `[0.05, 0.95]` の範囲の `--amount` を指定してコンテンツを任意方向へスクロールします。 |
-| `press` | `home`、`back`、`enter`、`backspace`、`tab`、`escape`、`up`、`down`、`left`、`right`、`recent`、`search`、`volume-up`、`volume-down`、または `power` を押します。 |
+| `press` | モバイル、TV、または Watch のリモートキー（`home`、`back`、`enter`、`backspace`、`tab`、`space`、`escape`、`up`、`down`、`left`、`right`、`dpad-center`、`menu`、`recent`、`search`、`volume-up`、`volume-down`、`mute`、`power`、`play-pause`、`media-play`、`media-pause`、`media-next`、`media-prev`、`rewind`、`fast-forward`、`channel-up`、`channel-down`、`captions`、`guide`、`info`、`stem-primary`、`stem-1`、`stem-2`、`stem-3`、`sleep`、`wakeup`）を押します。 |
 | `open` | アプリエイリアス、Android パッケージ名、iOS バンドル ID、または検証済み URL を開きます。 |
+| `apps` | `vphone` セッション上のゲストアプリを一覧表示します（`--filter all\|user\|system\|running`、`--bundle-id <id>` は `3.6.0` のサーバー側検索と `3.5.x` フォールバックに対応）。 |
 | `screenshot` | PNG スクリーンショットをディスクに保存するか、RFC 4648 base64（`--base64`）として出力します。 |
 | `mcp` | 改行区切りの stdio JSON-RPC 2.0 MCP サーバーを起動します。 |
 | `format` | Android の `uiautomator dump` XML ファイルをオフラインで解析・整形します。 |
@@ -192,16 +202,7 @@ blood-phone format --file bench/fixtures/medium_feed.xml --format markdown --seq
 
 `blood-phone mcp` は純粋な Blood 実装の stdio JSON-RPC 2.0 MCP サーバー（`protocolVersion` `2025-03-26`）を実行します。`std.io.StdinLineReader` で改行区切りのリクエストを読み取り、`std.io.StdoutWriter` でリクエストごとに 1 行のレスポンスを書き出し、stdout にデバッグログを出力せずメッセージごとにフラッシュします。
 
-Claude Code または Codex に 1 コマンドでインストールできます：
-
-```sh
-claude mcp add blood-phone -- npx -y blood-phone mcp
-codex mcp add blood-phone -- npx -y blood-phone mcp
-```
-
-または [Cursor](https://cursor.com/en/install-mcp?name=blood-phone&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJsb29kLXBob25lIiwibWNwIl19) や [VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=blood-phone&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22blood-phone%22%2C%22mcp%22%5D%7D) でワンクリックインストールできます。Claude Code では `/plugin install blood-phone --marketplace lusor-ai/blood-phone` も実行可能です。
-
-あるいは任意の stdio MCP ホストへ手動で追加できます：
+Claude Code、Cursor、Codex、または任意の stdio MCP ホストに追加します：
 
 ```json
 {
@@ -220,24 +221,37 @@ codex mcp add blood-phone -- npx -y blood-phone mcp
 
 | ツール | パラメーター | 説明 |
 | --- | --- | --- |
-| `phone_devices` | `wdaUrl?` | ローカルの Android デバイスとループバック iPhone デバイスを一覧表示します。 |
-| `phone_doctor` | `wdaUrl?` | ローカルドライバーの準備状態を確認します。 |
-| `phone_snapshot` | `interactive?`, `format?`（`compact`、`markdown`、`json`）, `device?`, `wdaUrl?`, `session?` | 世代付き UI スナップショットを取得します。 |
-| `phone_read` | `interactive?`, `device?`, `wdaUrl?`, `session?` | 画面をクリーンな Markdown として取得します。 |
-| `phone_tap` | `ref?`, `seq?`, `x?`, `y?`, `text?`, `desc?`, `res?`, `index?`, `device?`, `wdaUrl?`, `session?` | 参照、座標、または 0 始まりのライブセレクターでタップします。 |
-| `phone_type` | `text`, `ref?`, `seq?`, `targetText?`, `desc?`, `res?`, `index?`, `clear?`, `submit?`, `device?`, `wdaUrl?`, `session?` | フォーカス中の入力欄または対象要素に入力します。 |
-| `phone_swipe` | `direction?`, `x1?`, `y1?`, `x2?`, `y2?`, `ms?`, `device?`, `wdaUrl?`, `session?` | 方向または座標でスワイプします。 |
-| `phone_scroll` | `direction`, `amount?`, `device?`, `wdaUrl?`, `session?` | 現在の画面をスクロールします。 |
-| `phone_press` | `key`, `device?`, `wdaUrl?`, `session?` | ハードウェアキーまたはキーボードキーを押します。 |
-| `phone_open` | `target`, `device?`, `wdaUrl?`, `session?` | アプリエイリアス、パッケージ名／バンドル ID、または URL を開きます。 |
-| `phone_screenshot` | `device?`, `wdaUrl?`, `session?` | PNG スクリーンショットを取得し、インライン MCP `image` ブロックとして返します（ホストへファイルは書き込みません）。 |
+| `phone_devices` | `vphoneSock?`, `wdaUrl?` | ローカルの Android、Xcode 不要の iOS 27+、`vphone.sock`、ループバック iPhone デバイスを `formFactor` および `deviceOs` 付きで一覧表示します。 |
+| `phone_doctor` | `vphoneSock?`, `wdaUrl?` | ローカルドライバーの準備状態を確認します。 |
+| `phone_snapshot` | `interactive?`, `format?`（`compact`、`markdown`、`json`）, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | 世代付き UI スナップショットを取得します。 |
+| `phone_read` | `interactive?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | 画面をクリーンな Markdown として取得します。 |
+| `phone_tap` | `ref?`, `seq?`, `x?`, `y?`, `text?`, `desc?`, `res?`, `index?`, `long?`, `ms?`, `durationMs?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | 参照、座標、または 0 始まりのライブセレクターでタップします（`long: true` または `ms` 指定時は長押し）。 |
+| `phone_long_tap` | `ref?`, `seq?`, `x?`, `y?`, `text?`, `desc?`, `res?`, `index?`, `ms?`, `durationMs?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | 参照、座標、または 0 始まりのライブセレクターで長押しします（`50..10000` ms、デフォルト `600`）。 |
+| `phone_type` | `text`, `ref?`, `seq?`, `targetText?`, `desc?`, `res?`, `index?`, `clear?`, `submit?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | フォーカス中の入力欄または対象要素に入力します。 |
+| `phone_swipe` | `direction?`, `x1?`, `y1?`, `x2?`, `y2?`, `ms?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | 方向または座標でスワイプします。 |
+| `phone_scroll` | `direction`, `amount?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | 現在の画面をスクロールします。 |
+| `phone_press` | `key`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | モバイル、TV、または Watch のリモートキーを押します。 |
+| `phone_open` | `target`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | アプリエイリアス、パッケージ名／バンドル ID、または URL を開きます。 |
+| `phone_screenshot` | `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | PNG スクリーンショットを取得し、インライン MCP `image` ブロックとして返します（ホストへファイルは書き込みません）。 |
 
 `stale_ref` 発生時、`tools/call` は `isError: true` を返し、`content` に読みやすい最新画面テキスト、`structuredContent` に完全な最新スナップショットオブジェクト（`expectedSeq`、`currentSeq`、`screen`）を含めるため、呼び出し元は新しい参照を選んで 1 ターンで再試行できます。
 
+## Pi パッケージ
+
+MIT ライセンスの Pi 拡張機能と同梱スキル（`pi-blood-phone`）を npm から直接インストールします：
+
+```sh
+pi install npm:pi-blood-phone
+```
+
+`pi-blood-phone` は `blood-phone` バイナリを 11 個のフラットな `blood_phone_*` ツール（`blood_phone_devices`、`blood_phone_doctor`、`blood_phone_snapshot`、`blood_phone_read`、`blood_phone_tap`、`blood_phone_type`、`blood_phone_swipe`、`blood_phone_scroll`、`blood_phone_press`、`blood_phone_open`、およびインライン PNG の `blood_phone_screenshot`）、`/blood-phone [devices|doctor|snapshot|read]` でラップし、`pi-phone-cli` や `@lusor/pi-phone-use` とのツール名衝突はありません。
+
 ## アーキテクチャと安全境界
 
-- **Android（`src/adb.blood`）。** `std.sys.Process` 経由で固定 argv の `adb` 呼び出しを使用します。Wi-Fi 経由の Android 端末（`adb connect` およびワイヤレスデバッグ）、USB `adb`、Android エミュレーターに対応します。RFC 3986 スキームを検証し、`adb shell am start` に渡す URL 引数を POSIX シングルクォートでエスケープします。
-- **iPhone iOS 27+ Xcode 不要モード（`src/ios_native.blood`）。** [phone-cli](https://github.com/lusor-ai/phone-cli) のコンパニオン `phone` バイナリに対し、30 秒タイムアウトかつシェル展開なしの固定 argv `std.sys.Process` 呼び出しを使用します。検出順序は `BLOOD_PHONE_IOS_HELPER`（存在しないパスや実行不可パスが設定されている場合は明示的に失敗）、`BLOOD_PHONE_HELPER_DIR/phone`、`~/.blood-phone/bin/phone`、`PATH` 上の `phone`、`PATH` 上の `phone-cli` です。Xcode や WebDriverAgent なしで USB、Wi-Fi、Tailscale 経由で動作し、`blood-phone` 独自の `~/.blood-phone/sessions/` 参照ストア、`stale_ref` 処理、Markdown 出力、11 ツールの stdio MCP サーバーをそのまま維持します。`install.sh` や `npx blood-phone` でのヘルパー自動ダウンロードを無効にするには `BLOOD_PHONE_NO_IOS_HELPER=1` を設定してください。
+- **Android（`src/adb_socket.blood`、`src/adb.blood`、`src/uiautomator.blood`）。** `std.sys.Net` と `std.sys.Poll` を使い、TCP（`127.0.0.1:5037`、`ADB_SERVER_SOCKET` および `ANDROID_ADB_SERVER_PORT` を尊重）経由でローカル ADB デーモンへネイティブに接続し、`host:devices-l`、`host:transport:<serial>`、`shell:<cmd>`、`exec:<cmd>`（一時ファイルなしのメモリ内生 PNG スクリーンショット）を扱います。デーモンに到達できない場合は、`std.sys.Process` 経由の固定 argv `adb` へ自動的にフォールバックします。Wi-Fi 経由の Android 端末（`adb connect` およびワイヤレスデバッグ）、USB `adb`、Android エミュレーターに対応します。テキスト入力は、水平タブの事前拒否、12 文字単位のペース調整された ASCII チャンク、16 文字以上の SDK を考慮したクリップボード貼り付け（API 33+ では `Ctrl+V`、旧ビルドでは `KEYCODE_PASTE`）とチャンク方式へのフォールバック、クリップボード書き込み失敗時に古い内容を貼り付けないための Binder `Failure calling service` 検出、`uiautomator dump` のアイドル状態に関する実行可能なヒント、`snapshot -i` におけるラップされた子要素・ボタン／行・同一境界の兄弟オーバーレイのラベル復元によって堅牢化されています。RFC 3986 スキームを検証し、`adb shell am start` に渡す URL 引数を POSIX シングルクォートでエスケープします。
+- **純粋な Blood による Apple ワイヤプロトコル基盤（`src/plist.blood`、`src/usbmuxd.blood`、`src/apple_wire.blood`）。** XML plist 1.0 およびバイナリ plist（`bplist00`）コーデック、ネイティブ `usbmuxd` クライアント（macOS と Linux では `std.sys.Unix` 経由の `AF_UNIX` `/var/run/usbmuxd`、Windows では `std.sys.Net` 経由の TCP `127.0.0.1:27015`）、`lockdownd` の 4 バイトビッグエンディアン plist フレーミングと未認証プローブ、`CDTunnel` および IPv6 フレーミング、HTTP/2、RemoteXPC、RSD、DTX/DVT-AX フレーミングを実装しています。ネイティブ `usbmuxd` 検出は `blood-phone devices` と `blood-phone doctor` に組み込まれています。Blood `0.0.22` の mTLS、CoreDevice トンネル、DVT-AX の準備状況マトリクスについては [WIRE_PROTOCOLS.md](WIRE_PROTOCOLS.md) を参照してください。
+- **iPhone iOS 27+ Xcode 不要モード（`src/ios_native.blood`）。** ネイティブ `usbmuxd` 検出と共存し、[phone-cli](https://github.com/lusor-ai/phone-cli) のコンパニオン `phone` バイナリ（デフォルト固定バージョン `0.7.3`）に対し、30 秒タイムアウトかつシェル展開なしの固定 argv `std.sys.Process` 呼び出しで、mTLS/CoreDevice による iOS 27+ のライブ制御を処理します。検出順序は `BLOOD_PHONE_IOS_HELPER`（存在しないパスや実行不可パスが設定されている場合は明示的に失敗）、`~/.blood-phone/bin/phone`、`PATH` 上の `phone`、`PATH` 上の `phone-cli` です。Xcode や WebDriverAgent なしで USB、Wi-Fi、Tailscale 経由で動作し、`blood-phone` 独自の `~/.blood-phone/sessions/` 参照ストア、`stale_ref` 処理、Markdown 出力、12 ツールの stdio MCP サーバーをそのまま維持します。`install.sh` や `npx blood-phone` でのヘルパー自動ダウンロードを無効にするには `BLOOD_PHONE_NO_IOS_HELPER=1` を設定してください。
+- **ローカル `vphone` Unix ドメインソケット（`src/vphone.blood`）。** 外部バイナリゼロ、`std.Unsafe` ゼロ、C FFI ゼロで `~/.vphone/machines/*/vphone.sock`（および明示的な `--vphone-sock <path>` または `VPHONE_SOCK`）を検出します（`lstat` と POSIX ソケットモードチェックによりシンボリックリンクおよびソケット以外のファイルを拒否）。仮想 iOS、iPadOS、tvOS、watchOS、visionOS ゲスト向けに、`vphone` 3.x（`3.6.0` まで検証済み、`3.5.x` フォールバック付きの `apps.list` `bundle_id` 検索を含む）の改行区切り RPC（`{"t":"ping"}`、`{"t":"rpc",...}`）と `vphone-blood`（`3.6.0` ABI）の JSON-RPC 2.0 の両方を、有界な `AF_UNIX` ストリーム（`std.sys.Unix` および `std.sys.Poll`）上で話します。ターンをまたぐセッション継続性はソケットパスに紐付けられます。
 - **iPhone iOS 27 未満およびシミュレーター（`src/wda.blood`）。** `std.sys.Net` と `std.sys.Poll` を使い、ループバック TCP（`http://127.0.0.1:8100`、`http://localhost:8100`、または `http://[::1]:8100`）上でプレーンな HTTP/1.1 通信を行います。隔離されたローカルトンネル（`--wda-url`）、USB `iproxy`、または iOS シミュレーター上の WebDriverAgent と連携します。`https://`、埋め込み認証情報、クエリ文字列、および非ループバックホストは拒否します。
 - **型付きエフェクト（`src/interact.blood`、`src/mcp.blood`）。** デバイス I/O を Blood の `service DeviceTransport` エフェクト、MCP ディスパッチを `service McpExecutor` としてモデル化しているため、すべての操作・`stale_ref` 継続性・JSON-RPC ディスパッチのテストがホスト I/O ゼロの型付きフェイク層上で実行されます。
 - **隔離されたセッション状態（`src/session.blood`）。** ターンをまたぐスナップショットを `~/.blood-phone/sessions/`（または `BLOOD_PHONE_SESSION_DIR` / `PHONE_CLI_SESSION_DIR`）配下へアトミックに永続化し、`0700` ディレクトリ権限チェック、`0600` ファイル権限、ノンブロッキング排他アドバイザリロック、`lstat` によるシンボリックリンク拒否、デバイス不一致時のフェイルクローズ検証を行います。
@@ -256,21 +270,13 @@ Linux x86_64（AMD EPYC 7F72、Blood `0.0.22`、`rustc 1.94.1`、`bun 1.4.4`、`
 | インプロセス `large_catalog.xml` compact（中央値 / p95） | 3,494.2 / 4,820.5 us | 496.2 / 561.0 us | 990.3 / 1,350.7 us |
 | 3 つの XML フィクスチャと 269 件のゴールデンケースの出力バイト一致 | 基準値 | 完全一致 | 完全一致 |
 
-## 知っておくべき事項
-
-- **Blood `0.0.22` はプレアルファ段階です。** コンパイラと標準ライブラリはまだ発展途上であるため、`blood-phone` は本番用に堅牢化されたランタイムではなく、高速なローカル CLI およびリファレンス実装として扱ってください。
-- **ビルド済みバイナリは macOS Apple Silicon（`arm64`）および Linux（`x86_64`）向けに提供されています。** その他のアーキテクチャでは Blood `0.0.22` ツールチェーンを用いてソースからビルドする必要があります。
-- **Blood バイナリ内に TLS やクラウドモードはありません。** Android はローカル `adb`（Wi-Fi、USB、またはエミュレーター）経由、iOS 27+ の iPhone は Xcode 不要のコンパニオン `phone` ヘルパー（USB、Wi-Fi、または Tailscale）経由、iOS 27 未満またはシミュレーターはループバック WebDriverAgent（`--wda-url`）経由で動作します。ブラウザ CDP、Live View、録画、アプリマップ、または `--cloud` 端末には [phone-cli](https://github.com/lusor-ai/phone-cli) を使用してください。
-
 ## ブラウザ CDP、Live View、マネージドクラウド端末が必要ですか？
 
 `blood-phone` は Blood TLS ゼロ、サードパーティ製 Blood パッケージゼロで、決定論的なローカル Android（`adb`）、Xcode 不要の iOS 27+（コンパニオン `phone` ヘルパー経由）、ループバック iPhone（WebDriverAgent）の制御をカバーします。
 
-- **ブラウザ CDP、Live View、録画、アプリマップ。** [phone-cli](https://github.com/lusor-ai/phone-cli)（`npx phone-cli`）をご利用ください。Rust バイナリにより、Safari および Chrome の CDP、ローカルブラウザ Live View、録画・監視パイプライン、アプリマップ、`phone wda` による Xcode セットアップが利用できます。
-- **無人運用や並列クラウド端末。** Live View、リプレイ、プロキシ、`phone-cli` の `--cloud` に対応するマネージド Cloud iPhone および Cloud Android には [Lusor](https://lusor.ai) をご利用ください。
+- **ブラウザ CDP、Live View、録画、アプリマップ：** [phone-cli](https://github.com/lusor-ai/phone-cli)（`npx phone-cli`）をご利用ください。Rust バイナリにより、Safari および Chrome の CDP、ローカルブラウザ Live View、録画・監視パイプライン、アプリマップ、`phone wda` による Xcode セットアップが利用できます。
+- **無人運用や並列クラウド端末：** Live View、リプレイ、プロキシ、`phone-cli` の `--cloud` に対応するマネージド Cloud iPhone および Cloud Android には [Lusor](https://lusor.ai) をご利用ください。
 
 ## ライセンス
 
 MIT です。詳細は [LICENSE](LICENSE) および [NOTICE](NOTICE) をご覧ください。
-
-**開発の背景。** 私たちは AI エージェントが実機の iPhone と Android スマートフォンを操作できるようにするため [Lusor](https://lusor.ai) を開発しています。依存関係ゼロのスマートフォン制御 CLI と MCP サーバーを Blood で構築したら、どれほど小さく高速にできるか確かめたかったのです。

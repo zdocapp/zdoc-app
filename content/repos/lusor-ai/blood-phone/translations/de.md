@@ -38,14 +38,14 @@ Die erste Smartphone-Steuerung in Blood. Eine einzelne, 1,53 MiB große, reine B
 
 `blood-phone` hat null Drittanbieter-Blood-Pakete, null `std.Unsafe`, null C-FFI und null Blood-TLS oder -Kryptografie. Es wird mit Blood `0.0.22` zu einer einzigen nativen ausführbaren Datei mit 1,17 ms Median-Kaltstart, generationenbasierten `{ ref, seq }`-Snapshot-Referenzen, Markdown-Bildschirmausgabe und einem integrierten stdio-JSON-RPC-2.0-MCP-Server kompiliert.
 
-- **Binärgröße.** 1,53 MiB gestrippt (`1,605,008` Bytes, Linux x86_64)
-- **Kaltstart.** 1,17 ms Median (`--version`, 25 Durchläufe)
-- **Abhängigkeiten.** 0 externe Blood-Pakete, 0 `std.Unsafe`, 0 C-FFI, 0 Blood-TLS
-- **Protokolle.** Lokales Android-`adb` mit festem argv, Xcode-freier iOS-27+-Begleit-Helper `phone` (USB, Wi-Fi, Tailscale), Loopback-HTTP-iPhone-WebDriverAgent (`--wda-url`) und stdio-JSON-RPC-2.0-MCP (11 Tools)
+- **Binärgröße:** 1,53 MiB gestrippt (`1,605,008` Bytes, Linux x86_64)
+- **Kaltstart:** 1,17 ms Median (`--version`, 25 Durchläufe)
+- **Abhängigkeiten:** 0 externe Blood-Pakete, 0 `std.Unsafe`, 0 C-FFI, 0 Blood-TLS
+- **Protokolle:** Lokales Android-`adb` mit festem argv (Smartphones, Tablets, Android TV, Fire TV, Wear OS), Xcode-freier iOS-27+-Begleit-Helper `phone` (USB, Wi-Fi, Tailscale), native `vphone`-3.x- (`3.6.0`) / `vphone-blood`-Unix-Domain-Sockets (`~/.vphone/machines/*/vphone.sock`, `--vphone-sock`, `VPHONE_SOCK`), Loopback-HTTP-iPhone-WebDriverAgent (`--wda-url`) und stdio-JSON-RPC-2.0-MCP (12 Tools)
 
 ### Im Vergleich zu Appium 4.1.0
 
-| Metrik | Appium 4.1.0 (`xcuitest` + `uiautomator2`) | `blood-phone` 0.2.0 | Unterschied |
+| Metrik | Appium 4.1.0 (`xcuitest` + `uiautomator2`) | `blood-phone` 0.4.0 | Unterschied |
 | --- | ---: | ---: | ---: |
 | Installationsgröße | 142 MiB (15.419 Dateien) | 1,53 MiB (1 Binärdatei) | 93x kleiner |
 | Kaltstart `--version` (Median aus 25) | 621 ms | 1,17 ms | Über 500x schneller |
@@ -71,7 +71,7 @@ npx -y blood-phone doctor
 npx -y blood-phone read -i
 ```
 
-Oder installiere das eigenständige Pi-Paket ([`pi-blood-phone`](https://www.npmjs.com/package/pi-blood-phone)) für 11 `blood_phone_*`-Tools und `/blood-phone` in Pi:
+Oder installiere die MIT-Pi-Erweiterung samt Skill (`pi-blood-phone`, 11 `blood_phone_*`-Tools mit `/blood-phone`):
 
 ```sh
 pi install npm:pi-blood-phone
@@ -114,10 +114,17 @@ blood-phone snapshot -i
 blood-phone snapshot --format md
 blood-phone read -i
 
-# Tap by snapshot ref, coordinates, or 0-based live selector
+# Tap or long-tap by snapshot ref, coordinates, or 0-based live selector
 blood-phone tap e4 --seq 1
 blood-phone tap 540 659
 blood-phone tap --text "Network & internet" --index 0
+blood-phone long-tap e4 --seq 1 --ms 800
+
+# Target a local vphone 3.x or vphone-blood Unix socket directly
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock devices
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock apps --filter running
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock apps --bundle-id com.apple.Preferences
+blood-phone --vphone-sock ~/.vphone/machines/ios27/vphone.sock snapshot -i
 
 # Type text into the focused field or a targeted element
 blood-phone type "wifi"
@@ -162,7 +169,8 @@ Interaktive Steuerelemente verwenden fettgedruckte Referenz-Labels (`**[e1]**`).
 
 | Flag | Beschreibung |
 | --- | --- |
-| `-d`, `--device <id-or-name>` | Wählt eine Android-Seriennummer, eine iOS-27+-UDID bzw. einen Gerätenamen oder eine Loopback-WDA-URL aus, wenn mehrere Geräte verbunden sind. |
+| `-d`, `--device <id-or-name>` | Wählt eine Android-Seriennummer, eine iOS-27+-UDID bzw. einen Gerätenamen, eine `vphone:<vm>`-ID oder eine Loopback-WDA-URL aus, wenn mehrere Geräte verbunden sind. |
+| `--vphone-sock <path>` | Zielt auf einen lokalen `vphone`-3.x- oder `vphone-blood`-Unix-Domain-Socket (`vphone.sock`; wird auch über `VPHONE_SOCK` berücksichtigt). |
 | `--wda-url <url>` | Zielt auf eine iPhone-WebDriverAgent-Loopback-`http://`-URL (`127.0.0.1`, `localhost` oder `[::1]`). |
 | `--session`, `--id <name>` | Sitzungskennung für zugübergreifende Snapshot-Persistenz (wird pro Gerät automatisch vorbelegt). |
 | `--format <fmt>` | Ausgabeformat: `compact`, `markdown` (Alias `md`) oder `json`. |
@@ -174,16 +182,18 @@ Interaktive Steuerelemente verwenden fettgedruckte Referenz-Labels (`**[e1]**`).
 
 | Befehl | Zusammenfassung |
 | --- | --- |
-| `devices` | Listet lokale Android- (`adb`), Xcode-freie iOS-27+- (nativer Helper) und Loopback-iPhone-Geräte (WDA) auf. |
-| `doctor` | Prüft die Blood-Laufzeitumgebung, Android-`adb`, den Xcode-freien iOS-27+-Helper und die Einsatzbereitschaft des Loopback-iPhone-WDA. |
-| `snapshot` (`tree`) | Liest den UI-Baum mit monotonem `seq` und `e0..eN`-Referenzen aus. Übergib `-i` für ausschließlich interaktive Elemente. |
+| `devices` | Listet lokale Android- (`adb`), Xcode-freie iOS-27+- (nativer Helper), lokale `vphone.sock`- und Loopback-iPhone-Geräte (WDA) mit `formFactor`- und `deviceOs`-Metadaten auf (`ios`, `ipados`, `tvos`, `watchos`, `visionos`, `android`, `android-tv`, `fire-tv`, `wear-os`). |
+| `doctor` | Prüft die Blood-Laufzeitumgebung, Android-`adb`, den Xcode-freien iOS-27+-Helper, lokale `vphone.sock`- und die Einsatzbereitschaft des Loopback-iPhone-WDA. |
+| `snapshot` (`tree`) | Liest den UI-Baum mit monotonem `seq` und `e0..eN`-Referenzen aus. Übergib `-i` für ausschließlich interaktive Elemente (stellt Labels von umschlossenen Android-Kindern, Zeilen und Geschwister-Overlays mit identischen Grenzen wieder her, ohne Grenzen zu verändern oder doppelte Referenzen auszugeben). |
 | `read` | Liest den UI-Baum als Markdown mit `seq` und `e0..eN`-Referenzen aus. Übergib `-i` für ausschließlich interaktive Elemente. |
-| `tap` | Tippt anhand einer Snapshot-Referenz (`e0 --seq 1`), Koordinaten (`x y`) oder eines 0-basierten Live-Selektors (`--text`, `--desc`, `--res`, `--index`). |
-| `type` | Gibt ASCII- oder Unicode-Text in das fokussierte Feld oder ein Zielelement ein (`--ref`, `--seq`, `--clear`, `--submit`). |
+| `tap` | Tippt anhand einer Snapshot-Referenz (`e0 --seq 1`), Koordinaten (`x y`) oder eines 0-basierten Live-Selektors (`--text`, `--desc`, `--res`, `--index`). Übergib `--long [--ms <50..10000>]`, um zu drücken und zu halten. |
+| `long-tap` | Drückt und hält anhand einer Snapshot-Referenz, Koordinaten oder eines 0-basierten Live-Selektors (`--ms 50..10000`, Standard `600`). |
+| `type` | Gibt ASCII- oder Unicode-Text in das fokussierte Feld oder ein Zielelement ein (`--ref`, `--seq`, `--clear`, `--submit`). Lehnt horizontalen Tabulator (`\t`) unter Android von vornherein ab, verwendet getaktete `input text`-Blöcke zu 12 Zeichen und bevorzugt SDK-abhängiges Clipboard-Einfügen für ASCII-Zeilen ab 16 Zeichen mit automatischem blockweisem Fallback. |
 | `swipe` | Wischt in eine Himmelsrichtung (`up`, `down`, `left`, `right`) oder per Koordinaten (`x1 y1 x2 y2`) mit `--ms`. |
 | `scroll` | Scrollt Inhalte in eine Richtung mit `--amount` in `[0.05, 0.95]`. |
-| `press` | Drückt `home`, `back`, `enter`, `backspace`, `tab`, `escape`, `up`, `down`, `left`, `right`, `recent`, `search`, `volume-up`, `volume-down` oder `power`. |
+| `press` | Drückt Mobil-, TV- oder Watch-Fernbedienungstasten (`home`, `back`, `enter`, `backspace`, `tab`, `space`, `escape`, `up`, `down`, `left`, `right`, `dpad-center`, `menu`, `recent`, `search`, `volume-up`, `volume-down`, `mute`, `power`, `play-pause`, `media-play`, `media-pause`, `media-next`, `media-prev`, `rewind`, `fast-forward`, `channel-up`, `channel-down`, `captions`, `guide`, `info`, `stem-primary`, `stem-1`, `stem-2`, `stem-3`, `sleep`, `wakeup`). |
 | `open` | Öffnet einen App-Alias, einen Android-Paketnamen, eine iOS-Bundle-ID oder eine validierte URL. |
+| `apps` | Listet Gast-Apps in einer `vphone`-Sitzung auf (`--filter all\|user\|system\|running`, `--bundle-id <id>` mit serverseitigem Lookup in `3.6.0` und Fallback für `3.5.x`). |
 | `screenshot` | Speichert einen PNG-Screenshot auf der Festplatte oder gibt RFC-4648-Base64 aus (`--base64`). |
 | `mcp` | Startet den zeilengetrennten stdio-JSON-RPC-2.0-MCP-Server. |
 | `format` | Parst und formatiert eine Android-`uiautomator dump`-XML-Datei offline. |
@@ -192,16 +202,7 @@ Interaktive Steuerelemente verwenden fettgedruckte Referenz-Labels (`**[e1]**`).
 
 `blood-phone mcp` betreibt einen reinen Blood-stdio-JSON-RPC-2.0-MCP-Server (`protocolVersion` `2025-03-26`). Er liest zeilengetrennte Anfragen mit `std.io.StdinLineReader`, schreibt eine Antwortzeile pro Anfrage mit `std.io.StdoutWriter` und flusht nach jeder Nachricht, ohne Debug-Logs nach stdout zu schreiben.
 
-Mit einem einzigen Befehl für Claude Code oder Codex installieren:
-
-```sh
-claude mcp add blood-phone -- npx -y blood-phone mcp
-codex mcp add blood-phone -- npx -y blood-phone mcp
-```
-
-Oder mit einem Klick in [Cursor](https://cursor.com/en/install-mcp?name=blood-phone&config=eyJjb21tYW5kIjoibnB4IiwiYXJncyI6WyIteSIsImJsb29kLXBob25lIiwibWNwIl19) oder [VS Code](https://insiders.vscode.dev/redirect/mcp/install?name=blood-phone&config=%7B%22type%22%3A%22stdio%22%2C%22command%22%3A%22npx%22%2C%22args%22%3A%5B%22-y%22%2C%22blood-phone%22%2C%22mcp%22%5D%7D) installieren. In Claude Code kannst du auch `/plugin install blood-phone --marketplace lusor-ai/blood-phone` ausführen.
-
-Oder manuell zu einem beliebigen stdio-MCP-Host hinzufügen:
+Füge ihn zu Claude Code, Cursor, Codex oder einem beliebigen stdio-MCP-Host hinzu:
 
 ```json
 {
@@ -220,24 +221,37 @@ Wenn du die native Binärdatei über `install.sh` installiert hast, setze `"comm
 
 | Tool | Parameter | Beschreibung |
 | --- | --- | --- |
-| `phone_devices` | `wdaUrl?` | Listet lokale Android- und Loopback-iPhone-Geräte auf. |
-| `phone_doctor` | `wdaUrl?` | Prüft die Einsatzbereitschaft der lokalen Treiber. |
-| `phone_snapshot` | `interactive?`, `format?` (`compact`, `markdown`, `json`), `device?`, `wdaUrl?`, `session?` | Erfasst einen generationenbasierten UI-Snapshot. |
-| `phone_read` | `interactive?`, `device?`, `wdaUrl?`, `session?` | Erfasst den Bildschirm als sauberes Markdown. |
-| `phone_tap` | `ref?`, `seq?`, `x?`, `y?`, `text?`, `desc?`, `res?`, `index?`, `device?`, `wdaUrl?`, `session?` | Tippt per Referenz, Koordinaten oder 0-basiertem Live-Selektor. |
-| `phone_type` | `text`, `ref?`, `seq?`, `targetText?`, `desc?`, `res?`, `index?`, `clear?`, `submit?`, `device?`, `wdaUrl?`, `session?` | Gibt Text in das fokussierte Feld oder Zielelement ein. |
-| `phone_swipe` | `direction?`, `x1?`, `y1?`, `x2?`, `y2?`, `ms?`, `device?`, `wdaUrl?`, `session?` | Wischt per Richtung oder Koordinaten. |
-| `phone_scroll` | `direction`, `amount?`, `device?`, `wdaUrl?`, `session?` | Scrollt den aktuellen Bildschirm. |
-| `phone_press` | `key`, `device?`, `wdaUrl?`, `session?` | Drückt eine Hardware- oder Tastaturtaste. |
-| `phone_open` | `target`, `device?`, `wdaUrl?`, `session?` | Öffnet einen App-Alias, Paketnamen, eine Bundle-ID oder URL. |
-| `phone_screenshot` | `device?`, `wdaUrl?`, `session?` | Erfasst einen PNG-Screenshot und gibt ihn als Inline-MCP-`image`-Block zurück (schreibt keine Dateien auf den Host). |
+| `phone_devices` | `vphoneSock?`, `wdaUrl?` | Listet lokale Android-, Xcode-freie iOS-27+-, `vphone.sock`- und Loopback-iPhone-Geräte mit `formFactor` und `deviceOs` auf. |
+| `phone_doctor` | `vphoneSock?`, `wdaUrl?` | Prüft die Einsatzbereitschaft der lokalen Treiber. |
+| `phone_snapshot` | `interactive?`, `format?` (`compact`, `markdown`, `json`), `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Erfasst einen generationenbasierten UI-Snapshot. |
+| `phone_read` | `interactive?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Erfasst den Bildschirm als sauberes Markdown. |
+| `phone_tap` | `ref?`, `seq?`, `x?`, `y?`, `text?`, `desc?`, `res?`, `index?`, `long?`, `ms?`, `durationMs?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Tippt (oder tippt lang, wenn `long: true` oder `ms` gesetzt ist) per Referenz, Koordinaten oder 0-basiertem Live-Selektor. |
+| `phone_long_tap` | `ref?`, `seq?`, `x?`, `y?`, `text?`, `desc?`, `res?`, `index?`, `ms?`, `durationMs?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Drückt und hält per Referenz, Koordinaten oder 0-basiertem Live-Selektor (`50..10000` ms, Standard `600`). |
+| `phone_type` | `text`, `ref?`, `seq?`, `targetText?`, `desc?`, `res?`, `index?`, `clear?`, `submit?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Gibt Text in das fokussierte Feld oder Zielelement ein. |
+| `phone_swipe` | `direction?`, `x1?`, `y1?`, `x2?`, `y2?`, `ms?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Wischt per Richtung oder Koordinaten. |
+| `phone_scroll` | `direction`, `amount?`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Scrollt den aktuellen Bildschirm. |
+| `phone_press` | `key`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Drückt eine Mobil-, TV- oder Watch-Fernbedienungstaste. |
+| `phone_open` | `target`, `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Öffnet einen App-Alias, Paketnamen, eine Bundle-ID oder URL. |
+| `phone_screenshot` | `device?`, `vphoneSock?`, `wdaUrl?`, `session?` | Erfasst einen PNG-Screenshot und gibt ihn als Inline-MCP-`image`-Block zurück (schreibt keine Dateien auf den Host). |
 
 Bei `stale_ref` gibt `tools/call` `isError: true` zusammen mit dem lesbaren aktuellen Bildschirmtext in `content` und dem vollständigen neuen Snapshot-Objekt (`expectedSeq`, `currentSeq`, `screen`) in `structuredContent` zurück, sodass der Aufrufer die neue Referenz auswählen und in einem Schritt erneut versuchen kann.
 
+## Pi-Paket
+
+Installiere die MIT-Pi-Erweiterung samt gebündeltem Skill (`pi-blood-phone`) direkt von npm:
+
+```sh
+pi install npm:pi-blood-phone
+```
+
+`pi-blood-phone` kapselt die Binärdatei `blood-phone` mit 11 flachen `blood_phone_*`-Tools (`blood_phone_devices`, `blood_phone_doctor`, `blood_phone_snapshot`, `blood_phone_read`, `blood_phone_tap`, `blood_phone_type`, `blood_phone_swipe`, `blood_phone_scroll`, `blood_phone_press`, `blood_phone_open` und `blood_phone_screenshot` mit Inline-PNG), `/blood-phone [devices|doctor|snapshot|read]` und ohne Tool-Namenskollisionen mit `pi-phone-cli` oder `@lusor/pi-phone-use`.
+
 ## Architektur und Sicherheitsgrenzen
 
-- **Android (`src/adb.blood`).** Nutzt `adb`-Aufrufe mit festem argv über `std.sys.Process`. Funktioniert mit Android-Smartphones über Wi-Fi (`adb connect` und drahtloses Debugging), USB-`adb` sowie Android-Emulatoren. Validiert RFC-3986-Schemas und umschließt URL-Argumente für `adb shell am start` POSIX-konform mit einfachen Anführungszeichen.
-- **iPhone iOS 27+ ohne Xcode (`src/ios_native.blood`).** Nutzt `std.sys.Process`-Aufrufe mit festem argv, 30 s Timeout und ohne Shell-Interpolation gegen die Begleit-Binärdatei `phone` aus [phone-cli](https://github.com/lusor-ai/phone-cli). Die Erkennung prüft `BLOOD_PHONE_IOS_HELPER` (schlägt ausdrücklich fehl, wenn ein fehlender oder nicht ausführbarer Pfad gesetzt ist), `BLOOD_PHONE_HELPER_DIR/phone`, `~/.blood-phone/bin/phone`, `phone` im `PATH` und `phone-cli` im `PATH`. Funktioniert über USB, Wi-Fi und Tailscale ohne Xcode und ohne WebDriverAgent, während `blood-phone` seinen eigenen `~/.blood-phone/sessions/`-Referenzspeicher, die `stale_ref`-Behandlung, die Markdown-Ausgabe und den stdio-MCP-Server mit 11 Tools beibehält. Setze `BLOOD_PHONE_NO_IOS_HELPER=1`, um den automatischen Helper-Download in `install.sh` und `npx blood-phone` zu deaktivieren.
+- **Android (`src/adb_socket.blood`, `src/adb.blood`, `src/uiautomator.blood`).** Verbindet sich nativ über TCP (`127.0.0.1:5037`, unter Berücksichtigung von `ADB_SERVER_SOCKET` und `ANDROID_ADB_SERVER_PORT`) mit dem lokalen ADB-Daemon via `std.sys.Net` und `std.sys.Poll` für `host:devices-l`, `host:transport:<serial>`, `shell:<cmd>` und `exec:<cmd>` (rohe PNG-Screenshots im Speicher ohne temporäre Dateien). Fällt automatisch auf `adb` mit festem argv über `std.sys.Process` zurück, wenn der Daemon nicht erreichbar ist. Funktioniert mit Android-Smartphones über Wi-Fi (`adb connect` und drahtloses Debugging), USB-`adb` sowie Android-Emulatoren. Härtet die Texteingabe durch vorherige Ablehnung horizontaler Tabulatoren, getaktete ASCII-Blöcke zu 12 Zeichen, SDK-abhängiges Clipboard-Einfügen ab 16 Zeichen (`Ctrl+V` ab API 33, `KEYCODE_PASTE` auf älteren Builds) mit blockweisem Fallback, Erkennung von Binder-`Failure calling service`, damit fehlgeschlagene Clipboard-Schreibvorgänge niemals veraltete Inhalte einfügen, umsetzbare Hinweise zum Leerlaufzustand von `uiautomator dump` sowie die Wiederherstellung von Labels umschlossener Kinder, von Buttons/Zeilen und von Geschwister-Overlays mit identischen Grenzen in `snapshot -i`. Validiert RFC-3986-Schemas und umschließt URL-Argumente für `adb shell am start` POSIX-konform mit einfachen Anführungszeichen.
+- **Reine Blood-Grundlage für Apple-Wire-Protokolle (`src/plist.blood`, `src/usbmuxd.blood`, `src/apple_wire.blood`).** Implementiert Codecs für XML-plist 1.0 und binäres plist (`bplist00`), einen nativen `usbmuxd`-Client (`AF_UNIX` `/var/run/usbmuxd` unter macOS und Linux via `std.sys.Unix`, TCP `127.0.0.1:27015` unter Windows via `std.sys.Net`), `lockdownd`-Framing mit 4-Byte-Big-Endian-plist und unauthentifizierte Probes, `CDTunnel`- und IPv6-Framing, HTTP/2, RemoteXPC, RSD sowie DTX/DVT-AX-Framing. Die native `usbmuxd`-Erkennung ist in `blood-phone devices` und `blood-phone doctor` eingebunden. Siehe [WIRE_PROTOCOLS.md](WIRE_PROTOCOLS.md) für die Bereitschaftsmatrix zu mTLS, CoreDevice-Tunnel und DVT-AX unter Blood `0.0.22`.
+- **iPhone iOS 27+ ohne Xcode (`src/ios_native.blood`).** Koexistiert mit der nativen `usbmuxd`-Erkennung und übernimmt die Live-Steuerung von iOS 27+ über mTLS/CoreDevice mittels `std.sys.Process`-Aufrufen mit festem argv (30 s Timeout, ohne Shell-Interpolation) gegen die Begleit-Binärdatei `phone` aus [phone-cli](https://github.com/lusor-ai/phone-cli) (Standard-Pin `0.7.3`). Die Erkennung prüft `BLOOD_PHONE_IOS_HELPER` (schlägt ausdrücklich fehl, wenn ein fehlender oder nicht ausführbarer Pfad gesetzt ist), `~/.blood-phone/bin/phone`, `phone` im `PATH` und `phone-cli` im `PATH`. Funktioniert über USB, Wi-Fi und Tailscale ohne Xcode und ohne WebDriverAgent, während `blood-phone` seinen eigenen `~/.blood-phone/sessions/`-Referenzspeicher, die `stale_ref`-Behandlung, die Markdown-Ausgabe und den stdio-MCP-Server mit 12 Tools beibehält. Setze `BLOOD_PHONE_NO_IOS_HELPER=1`, um den automatischen Helper-Download in `install.sh` und `npx blood-phone` zu deaktivieren.
+- **Lokale `vphone`-Unix-Domain-Sockets (`src/vphone.blood`).** Erkennt `~/.vphone/machines/*/vphone.sock` (sowie explizites `--vphone-sock <path>` oder `VPHONE_SOCK`, wobei Symlinks und Nicht-Socket-Dateien via `lstat` und POSIX-Socket-Modusprüfungen abgelehnt werden) ohne externe Binärdateien, ohne `std.Unsafe` und ohne C-FFI. Spricht sowohl das zeilengetrennte RPC von `vphone` 3.x (verifiziert bis `3.6.0`, einschließlich gezieltem `apps.list`-Lookup per `bundle_id` mit Fallback für `3.5.x`) (`{"t":"ping"}`, `{"t":"rpc",...}`) als auch JSON-RPC 2.0 von `vphone-blood` (ABI `3.6.0`) über begrenzte `AF_UNIX`-Streams (`std.sys.Unix` und `std.sys.Poll`) für virtuelle iOS-, iPadOS-, tvOS-, watchOS- und visionOS-Gäste, mit zugübergreifender Sitzungskontinuität, die an den Socket-Pfad gebunden ist.
 - **iPhone vor iOS 27 und Simulatoren (`src/wda.blood`).** Kommuniziert über einfaches HTTP/1.1 per Loopback-TCP (`http://127.0.0.1:8100`, `http://localhost:8100` oder `http://[::1]:8100`) mittels `std.sys.Net` und `std.sys.Poll`. Funktioniert mit WebDriverAgent über einen isolierten lokalen Tunnel (`--wda-url`), USB-`iproxy` oder iOS-Simulatoren. Lehnt `https://`, eingebettete Zugangsdaten, Query-Strings und Nicht-Loopback-Hosts ab.
 - **Typisierte Effekte (`src/interact.blood`, `src/mcp.blood`).** Modelliert Geräte-I/O als Blood-Effekt `service DeviceTransport` und MCP-Dispatch als `service McpExecutor`, sodass alle Tests für Interaktion, `stale_ref`-Kontinuität und JSON-RPC-Dispatch gegen typisierte Fake-Layer ohne Host-I/O laufen.
 - **Abgesicherter Sitzungszustand (`src/session.blood`).** Speichert zugübergreifende Snapshots atomar unter `~/.blood-phone/sessions/` (oder `BLOOD_PHONE_SESSION_DIR` / `PHONE_CLI_SESSION_DIR`) mit `0700`-Verzeichnisprüfungen, `0600`-Dateiberechtigungen, nicht-blockierenden exklusiven Advisory-Locks, Symlink-Ablehnung via `lstat` und Fail-Closed-Prüfungen bei Geräteabweichungen.
@@ -256,21 +270,13 @@ Gemessen unter Linux x86_64 (AMD EPYC 7F72, Blood `0.0.22`, `rustc 1.94.1`, `bun
 | In-Process `large_catalog.xml` compact (Median / p95) | 3.494,2 / 4.820,5 us | 496,2 / 561,0 us | 990,3 / 1.350,7 us |
 | Byte-Parität der Ausgabe über 3 XML-Fixtures und 269 Golden-Cases | Baseline | Exakte Übereinstimmung | Exakte Übereinstimmung |
 
-## Gut zu wissen
-
-- **Blood `0.0.22` ist Pre-Alpha.** Compiler und Standardbibliothek sind noch jung; betrachte `blood-phone` daher als schnelles lokales CLI und Referenzimplementierung und nicht als gehärtete Produktions-Runtime.
-- **Vorkompilierte Binärdateien stehen für macOS Apple Silicon (`arm64`) und Linux (`x86_64`) bereit.** Andere Architekturen müssen aus dem Quellcode mit der Blood-`0.0.22`-Toolchain kompiliert werden.
-- **Kein TLS oder Cloud-Modus in der Blood-Binärdatei.** Android läuft über lokales `adb` (Wi-Fi, USB oder Emulator), iPhone ab iOS 27+ läuft ohne Xcode über den Begleit-Helper `phone` (USB, Wi-Fi oder Tailscale), und iOS vor Version 27 sowie Simulatoren nutzen Loopback-WebDriverAgent (`--wda-url`). Für Browser-CDP, Live View, Aufzeichnungen, App-Maps oder `--cloud`-Smartphones verwende [phone-cli](https://github.com/lusor-ai/phone-cli).
-
 ## Du brauchst Browser-CDP, Live View oder verwaltete Cloud-Smartphones?
 
 `blood-phone` deckt deterministische lokale Steuerung für Android (`adb`), Xcode-freies iOS 27+ (über den Begleit-Helper `phone`) und Loopback-iPhone (WebDriverAgent) mit null Blood-TLS und null Drittanbieter-Blood-Paketen ab.
 
-- **Browser-CDP, Live View, Aufzeichnungen und App-Maps.** Verwende [phone-cli](https://github.com/lusor-ai/phone-cli) (`npx phone-cli`). Die Rust-Binärdatei ergänzt Safari- und Chrome-CDP, lokales Browser-Live-View, Aufnahme- und Watch-Pipelines, App-Maps sowie die Xcode-Einrichtung per `phone wda`.
-- **Unbeaufsichtigte oder parallele Cloud-Smartphones.** Verwende [Lusor](https://lusor.ai) für verwaltete Cloud-iPhones und Cloud-Androids mit Live View, Replays, Proxys und `--cloud` in `phone-cli`.
+- **Browser-CDP, Live View, Aufzeichnungen und App-Maps:** Verwende [phone-cli](https://github.com/lusor-ai/phone-cli) (`npx phone-cli`). Die Rust-Binärdatei ergänzt Safari- und Chrome-CDP, lokales Browser-Live-View, Aufnahme- und Watch-Pipelines, App-Maps sowie die Xcode-Einrichtung per `phone wda`.
+- **Unbeaufsichtigte oder parallele Cloud-Smartphones:** Verwende [Lusor](https://lusor.ai) für verwaltete Cloud-iPhones und Cloud-Androids mit Live View, Replays, Proxys und `--cloud` in `phone-cli`.
 
 ## Lizenz
 
 MIT. Siehe [LICENSE](LICENSE) und [NOTICE](NOTICE).
-
-**Warum es existiert.** Wir entwickeln [Lusor](https://lusor.ai), damit KI-Agenten echte iPhones und Android-Smartphones steuern können. Wir wollten herausfinden, wie klein und schnell eine abhängigkeitsfreie Smartphone-CLI samt MCP-Server in Blood sein kann.
