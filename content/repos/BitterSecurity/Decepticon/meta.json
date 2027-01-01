@@ -3,7 +3,7 @@
   "owner": "BitterSecurity",
   "repo": "Decepticon",
   "default_branch": "main",
-  "stargazers_count": 28187,
+  "stargazers_count": 33640,
   "topics": [
     "agent",
     "ai",
@@ -24,8 +24,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-    "committed_at": "2026-12-28T07:33:23Z"
+    "sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+    "committed_at": "2027-01-01T10:19:56Z"
   },
   "descriptions": {
     "de": "Autonomer Hacking-Agent für das Red Team",
@@ -40,36 +40,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     },
     "es": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     },
     "fr": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     },
     "ja": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     },
     "ko": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     },
     "pt": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     },
     "ru": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     },
     "zh": {
-      "source_sha": "ff57e870ea6439f560147bd0d948f1a298caf470",
-      "translated_at": "2026-12-29T00:02:45Z"
+      "source_sha": "30d0bcff60419b17fde600caaa595cacd72e2e63",
+      "translated_at": "2027-01-01T14:38:10Z"
     }
   }
 }

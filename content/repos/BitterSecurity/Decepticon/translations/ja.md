@@ -1,188 +1,81 @@
-<a href="README.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-English-blue?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-English-blue?style=for-the-badge" alt="English"/>
-  </picture>
-</a>
-<a href="README_KO.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-한국어-red?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-한국어-red?style=for-the-badge" alt="한국어"/>
-  </picture>
-</a>
-<a href="README_TR.md">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Türkçe-teal?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-Türkçe-teal?style=for-the-badge" alt="Türkçe"/>
-  </picture>
-</a>
-<a href="https://zdoc.app/de/BitterSecurity/Decepticon" title="Deutsch — external automatic translation">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Deutsch-B8860B?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-Deutsch-B8860B?style=for-the-badge" alt="Deutsch"/>
-  </picture>
-</a>
-<a href="https://zdoc.app/es/BitterSecurity/Decepticon" title="Español — external automatic translation">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Español-D97706?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-Español-D97706?style=for-the-badge" alt="Español"/>
-  </picture>
-</a>
-<a href="https://zdoc.app/fr/BitterSecurity/Decepticon" title="Français — external automatic translation">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Français-0055A4?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-Français-0055A4?style=for-the-badge" alt="Français"/>
-  </picture>
-</a>
-<a href="https://zdoc.app/ja/BitterSecurity/Decepticon" title="日本語 — external automatic translation">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-日本語-BC002D?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-日本語-BC002D?style=for-the-badge" alt="日本語"/>
-  </picture>
-</a>
-<a href="https://zdoc.app/pt/BitterSecurity/Decepticon" title="Português — external automatic translation">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Português-00843D?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-Português-00843D?style=for-the-badge" alt="Português"/>
-  </picture>
-</a>
-<a href="https://zdoc.app/ru/BitterSecurity/Decepticon" title="Русский — external automatic translation">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-Русский-3B6EA5?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-Русский-3B6EA5?style=for-the-badge" alt="Русский"/>
-  </picture>
-</a>
-<a href="https://zdoc.app/zh/BitterSecurity/Decepticon" title="简体中文 — external automatic translation">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Language-简体中文-C8102E?style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Language-简体中文-C8102E?style=for-the-badge" alt="简体中文"/>
-  </picture>
-</a>
+<p align="center">
+<a href="https://decepticon.red"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-hero-compact.webp"><img align="top" src="assets/readme/decepticon-hero.webp" width="100%" alt="Bitter Security の Decepticon — 自律型レッドチームエージェント"></picture></a>
+</p>
 
-<div align="center">
-  <img src="assets/logo_banner.png" alt="Decepticon ロゴ">
-</div>
+<p align="center">
+<a href="https://github.com/BitterSecurity/Decepticon/stargazers"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/stars-compact.svg"><img align="top" src="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/stars.svg" width="33.333%" alt="GitHub スター数（リアルタイム）"></picture></a
+><a href="benchmark/results/README.md"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/score-compact.svg"><img align="top" src="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/score.svg" width="33.333%" alt="解決した XBOW 課題数（公開評価結果より）"></picture></a
+><a href="benchmark/results/README.md#confirmed-exploit-coverage-by-web-attack-class"><picture><source media="(max-width: 760px)" srcset="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/classes-compact.svg"><img align="top" src="https://raw.githubusercontent.com/BitterSecurity/Decepticon/readme-stats/classes.svg" width="33.333%" alt="カバーした Web 攻撃クラス（公開評価結果より）"></picture></a>
+</p>
 
-<h1 align="center">Decepticon — 自律型レッドチームエージェント</h1>
+<p align="center"><i>「また AI ハッカー？どうせ nmap を回してレポートを書くだけでしょ。」</i></p>
 
-> **インストール可能な内容:** [最新の最終 OSS リリース](https://github.com/BitterSecurity/Decepticon/releases/latest)では、ターミナル CLI とその Docker Compose スタックを提供しています。公開済みの `v2.2.2` Compose では `decepticon-langgraph` と `langgraph dev` を使用します。最新ソースの Compose では `decepticon-quantum-agent` を起動し、`decepticon-quantum-server` を exec で実行します。デスクトップアプリは未リリースであり、モバイルアプリも存在しません。いずれも現在の OSS インストーラーには含まれていません。
+<p align="center">
+<a href="README.md"><img src="https://img.shields.io/badge/English-8f292a?style=flat" alt="English"></a>
+<a href="README_KO.md"><img src="https://img.shields.io/badge/%ED%95%9C%EA%B5%AD%EC%96%B4-292d34?style=flat" alt="한국어"></a>
+<a href="README_TR.md"><img src="https://img.shields.io/badge/T%C3%BCrk%C3%A7e-292d34?style=flat" alt="Türkçe"></a>
+<a href="https://zdoc.app/de/BitterSecurity/Decepticon" title="Deutsch — 外部自動翻訳"><img src="https://img.shields.io/badge/Deutsch-292d34?style=flat" alt="Deutsch"></a>
+<a href="https://zdoc.app/es/BitterSecurity/Decepticon" title="Español — 外部自動翻訳"><img src="https://img.shields.io/badge/Espa%C3%B1ol-292d34?style=flat" alt="Español"></a>
+<a href="https://zdoc.app/fr/BitterSecurity/Decepticon" title="Français — 外部自動翻訳"><img src="https://img.shields.io/badge/Fran%C3%A7ais-292d34?style=flat" alt="Français"></a>
+<a href="https://zdoc.app/ja/BitterSecurity/Decepticon" title="日本語 — 外部自動翻訳"><img src="https://img.shields.io/badge/%E6%97%A5%E6%9C%AC%E8%AA%9E-292d34?style=flat" alt="日本語"></a>
+<a href="https://zdoc.app/pt/BitterSecurity/Decepticon" title="Português — 外部自動翻訳"><img src="https://img.shields.io/badge/Portugu%C3%AAs-292d34?style=flat" alt="Português"></a>
+<a href="https://zdoc.app/ru/BitterSecurity/Decepticon" title="Русский — 外部自動翻訳"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-292d34?style=flat" alt="Русский"></a>
+<a href="https://zdoc.app/zh/BitterSecurity/Decepticon" title="简体中文 — 外部自動翻訳"><img src="https://img.shields.io/badge/%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87-292d34?style=flat" alt="简体中文"></a>
+</p>
 
-## Decepticon Desktop — アーリーアクセス
+<p align="center">
+<a href="https://decepticon.red"><img src="https://img.shields.io/badge/Website-a73135?style=flat" alt="公式サイト"></a>
+<a href="https://docs.decepticon.red"><img src="https://img.shields.io/badge/Docs-30363d?style=flat&amp;logo=readthedocs&amp;logoColor=white" alt="ドキュメント"></a>
+<a href="https://discord.gg/TZUYsZgrRG"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FTZUYsZgrRG%3Fwith_counts%3Dtrue&amp;query=%24.approximate_member_count&amp;label=Discord&amp;style=flat&amp;logo=discord&amp;logoColor=white&amp;color=5865f2&amp;labelColor=262a30" alt="Discord メンバー数"></a>
+<a href="https://github.com/BitterSecurity/Decepticon/graphs/contributors"><img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=flat&amp;label=Contributors&amp;color=444b55&amp;labelColor=262a30" alt="コントリビューター"></a>
+</p>
 
-**macOS、Windows、Linux** 向けに近日公開予定です。アーリーアクセス開始時にいち早く通知を受け取るには、ウェイトリストにご登録ください。
-
-**[デスクトップ版ウェイトリストに登録する →](https://tally.so/r/6DxRLJ?utm_source=github)**
-
----
-
-<p align="center"><i>「また AI ハッカー？どうせ nmap を実行してレポートを書くだけでしょ。」</i></p>
-
-<div align="center">
-
+<p align="center">
 <a href="https://trendshift.io/repositories/15987?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-15987" target="_blank" rel="noopener noreferrer">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/repositories/15987?theme=dark"/>
-    <img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity/Decepticon | Trendshift リポジトリ" width="250" height="55"/>
+    <img src="https://trendshift.io/api/badge/repositories/15987" alt="BitterSecurity/Decepticon | Trendshift" width="250" height="55"/>
   </picture>
 </a>
-<a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/daily?language=Python" alt="BitterSecurity/Decepticon | Trendshift デイリー" width="250" height="55"/>
-  </picture>
-</a>
-<a href="https://trendshift.io/repositories/15987?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-15987" target="_blank" rel="noopener noreferrer">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python&amp;theme=dark"/>
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/15987/weekly?language=Python" alt="BitterSecurity%2FDecepticon | Trendshift" width="250" height="55"/>
-  </picture>
-</a>
+</p>
 
-<br/>
+<p align="center">
+<strong><a href="https://tally.so/r/6DxRLJ?utm_source=github">Decepticon Desktop ウェイトリストに登録 →</a></strong><br>
+<sub>macOS、Windows、Linux 向け早期アクセス</sub>
+</p>
 
-<a href="https://github.com/BitterSecurity/Decepticon/blob/main/LICENSE">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/license/BitterSecurity/Decepticon?style=for-the-badge&amp;color=blue" alt="ライセンス: Apache 2.0"/>
-  </picture>
-</a>
-<a href="https://github.com/BitterSecurity/Decepticon/stargazers">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/stars/BitterSecurity/Decepticon?style=for-the-badge&amp;color=yellow" alt="スター数"/>
-  </picture>
-</a>
-<a href="https://github.com/BitterSecurity/Decepticon/graphs/contributors">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/github/contributors/BitterSecurity/Decepticon?style=for-the-badge&amp;color=orange" alt="コントリビューター"/>
-  </picture>
-</a>
+<p align="center">
+<a href="#install">インストール</a> · <a href="#use-from-claude-code-or-codex">Claude Code &amp; Codex</a> · <a href="#use-as-a-library-pip">Python SDK</a> · <a href="#benchmark">ベンチマーク</a> · <a href="#why-decepticon">Decepticon を選ぶ理由</a> · <a href="#documentation">ドキュメント</a>
+</p>
 
-<br/>
+## デモ
 
-<a href="https://discord.gg/TZUYsZgrRG">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FTZUYsZgrRG%3Fwith_counts%3Dtrue&amp;query=%24.approximate_member_count&amp;label=Discord&amp;suffix=%20members&amp;color=7289DA&amp;logo=discord&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdiscord.com%2Fapi%2Fv10%2Finvites%2FTZUYsZgrRG%3Fwith_counts%3Dtrue&amp;query=%24.approximate_member_count&amp;label=Discord&amp;suffix=%20members&amp;color=7289DA&amp;logo=discord&amp;logoColor=white&amp;style=for-the-badge" alt="Discord に参加する — コミュニティメンバー数"/>
-  </picture>
-</a>
-<a href="https://decepticon.red">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Website-decepticon.red-brightgreen?logo=vercel&amp;logoColor=white&amp;style=for-the-badge" alt="ウェブサイト"/>
-  </picture>
-</a>
-<a href="https://docs.decepticon.red">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge&amp;labelColor=30363d"/>
-    <img src="https://img.shields.io/badge/Docs-docs.decepticon.red-8B5CF6?logo=bookstack&amp;logoColor=white&amp;style=for-the-badge" alt="ドキュメント"/>
-  </picture>
-</a>
-</div>
-
-<br/>
+<p align="center">
+<a href="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-demo-1-compact.webp"><img align="top" src="assets/readme/decepticon-demo-1.webp" width="50%" alt="動画 1 を視聴"></picture></a
+><a href="https://github.com/user-attachments/assets/364cf96a-ca44-45ab-bea3-e8e51a72ef88"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-demo-2-compact.webp"><img align="top" src="assets/readme/decepticon-demo-2.webp" width="50%" alt="動画 2 を視聴"></picture></a>
+</p>
 
 <div align="center">
-  <p><strong>オープンソース CLI デモ</strong></p>
   <video src="https://github.com/user-attachments/assets/b3fd40d8-e859-4a39-97f4-bd825694ad96" width="800" controls></video>
 </div>
 
----
-
-## ロードマップ
-
-プロダクトの優先順位を順に示します。後順の項目が前順の項目より先にリリースされることはありません。ステータスは公開ソースの状態を示すものであり、リリース日ではありません。
-
-1. **Decepticon を Rust に移植する。** 進行中です。インストール可能なリリースは引き続き Python CLI と Compose スタックです。最新ソースの Compose では Quantum イメージを起動します。
-2. **エージェントランタイムを Quantum Agent に移行する。** Rust 移植と同じ切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。最新ソースの Compose では `decepticon-quantum-agent` を起動し、`decepticon-quantum-server` を exec で実行します。公開済みの `v2.2.2` では引き続き `decepticon-langgraph` と `langgraph dev` を使用します。[公開スコアボード](docs/v3-parity.md)は、すべてのゲートが満たされるまで公開されたままです。
-3. **デスクトップアプリをリリースする。** `clients/desktop` の Tauri ワークシェルは Rust の `work_server` に接続します。インストーラーには含まれていません。現在の OSS ランタイムは、まだそのシェルからの受付ターンに応答したり、実行を承認したりしません。
-4. **モバイルアプリをリリースする。** 公開ツリーでは未着手です。`clients/mobile` ディレクトリもモバイルリポジトリも存在しません。
-5. **Decepticon と AutoBot を統合する。** 非人間の AI ネイティブなセキュリティシステムです。その仕組みは、一度きりのレポートではなく、継続的な攻撃と防御の相互作用です。[AutoBot](https://github.com/BitterSecurity/AutoBot) は別のプレリリースプロジェクトです。Quantum イメージは、`DECEPTICON_ENABLE_BLUE=1` が設定され、Blue モデル名が指定されている場合にのみグラフ `autobot` を登録します。最新ソースの Compose はその Quantum イメージを起動し、`bs-autobot` をインストールしません。公開済みの `v2.2.2` は、Blue が有効な場合に引き続き Python 実行パス上で `bs-autobot` をインストールします。計測された Blue モデルのターンは未解決のままです（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
-
-下記のインタラクティブプレビューはサイトのプレビューです。OSS インストーラーではなく、デスクトップアプリより先にリリースされるものでもありません。
-
-**[サイトプレビューを開く](https://decepticon.red/#workspace-preview)**
-
-### サイトプレビュー
-
 <div align="center">
-  <video src="https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0" width="800" controls></video>
+  <video src="https://github.com/user-attachments/assets/364cf96a-ca44-45ab-bea3-e8e51a72ef88" width="800" controls></video>
 </div>
 
-![Decepticon ワークスペースのリプレイ](assets/web-preview/01-workspace.png)
+<p align="center">
+<a href="https://tally.so/r/6DxRLJ?utm_source=github"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-desktop-compact.webp"><img align="top" src="assets/readme/decepticon-desktop.webp" width="100%" alt="Decepticon Desktop が macOS、Windows、Linux 向けに近日登場。ウェイトリストに登録。"></picture></a>
+</p>
 
-![サンプルワークスペースの作戦計画](assets/web-preview/02-operation-plan.png)
-
-![サンプルワークスペースの保存済みブラウザビュー](assets/web-preview/03-browser-view.png)
-
----
+[インタラクティブプレビューを試す](https://decepticon.red/#workspace-preview)
 
 ## インストール
 
-**必須:** [Docker](https://docs.docker.com/get-docker/)（Compose v2 を含む）が実行中であること。
+> 旧 OSS Web ダッシュボードの一般サポートは終了しました。現在サポートされている OSS インターフェースはターミナルです。[セキュリティサポート範囲](SECURITY.md#legacy-oss-web-dashboard)
 
-**macOS、Linux、WSL2**
+**必須要件：** インストール前に Compose v2 対応の [Docker](https://docs.docker.com/get-docker/) が起動している必要があります。
+
+**macOS、Linux または WSL2**
 
 ```bash
 curl -fsSL https://decepticon.red/install | bash
@@ -190,7 +83,7 @@ decepticon onboard
 decepticon
 ```
 
-**Windows（PowerShell）**
+**Windows (PowerShell)**
 
 ```powershell
 irm https://decepticon.red/install.ps1 | iex
@@ -198,211 +91,269 @@ decepticon onboard
 decepticon
 ```
 
-`onboard` でモデルと API キーを設定します。手動インストール: [セットアップガイド](docs/setup-guide.md)。
+`decepticon onboard` でモデルと API キーを設定します。手動インストールについては[セットアップガイド](docs/setup-guide.md)を参照してください。[最新リリース](https://github.com/BitterSecurity/Decepticon/releases/latest) · [CLI リファレンス](docs/cli-reference.md)
 
-### インタラクティブ CLI の操作
+<p align="center">
+<a href="docs/models.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-models-compact.webp"><img align="top" src="assets/readme/decepticon-models.webp" width="100%" alt="Anthropic、OpenAI、Google Gemini、DeepSeek、xAI、Mistral、MiniMax、OpenRouter、Nvidia NIM、Ollama に対応"></picture></a>
+</p>
 
-`/` を入力してコマンド一覧を表示し、上下キーで選択して Enter を押します。Tab キーで選択したコマンドを補完できます。エイリアスもヘルプとオートコンプリートに表示されます。
+> Decepticon は、システム所有者からの明確な書面による許可がある場合にのみ使用してください。
 
-| コマンド | 用途 |
-|---------|-----|
-| `/help`, `/shortcuts` | コマンドやキーボードショートカットを確認 |
-| `/model`, `/status` | 設定済みモデルの選択、またはセッション接続状況の確認 |
-| `/plan` | オプションの Plan モードに入り、計画メッセージを送信 |
-| `/mode red`, `/mode blue` | Red に戻るか、Blue 調査モードを選択 |
-| `/new` | アイドル時に同じエンゲージメント・モード内で新しい会話を開始 |
-| `/sessions`, `/resume` | 保存済み会話の参照、または一時停止した作業の再開 |
-| `/version` (`/about`), `/pwd` (`/cwd`) | 実行中バージョンとワークスペースパスの確認 |
-| `/quit`, `/exit` | チャットを終了（サービスとサーバー側の作業は継続） |
+## Claude Code または Codex から使用する
 
-Enter で送信し、Shift+Enter、Alt+Enter、または Ctrl+J で改行します。先頭/末尾の入力行では上下キーで入力履歴を呼び出せ、Ctrl+R で履歴を検索できます。Esc はまずフォーカス中の UI を閉じ、次に実行中の作業を一時停止します（`/resume` で再開）。Ctrl+A で現在行の先頭に移動します。`/new` の前に待機中のメッセージを確認するには `/queue` を使用してください。
-
-`/new` は保存済みの会話やターミナルのスクロールバックを保持します。新しいエンゲージメントを作成したり、ターゲットの承認を変更したりすることはありません。`/plan` と `/new` は引数を取りません。
-
-上記の新規ショートカットやスラッシュコマンドの利便機能は、未リリースの変更を含む現在の `main` ブランチに基づいています。ソースのマージによってインストール済みのイメージが自動更新されることはありません。[バージョン履歴](CHAGELOG.md)、[完全な CLI リファレンス](docs/cli-reference.md#slash-commands)、および[アップグレード時の動作](docs/cli-experience.md#upgrade-behavior)を参照してください。
-
-### Claude Code / Codex から使用する
-
-Decepticon を起動した後、お使いのコーディングエージェントに MCP サーバーを登録します。
+Decepticon を起動したら、コーディングエージェントに MCP サーバーを登録します。
 
 ```bash
 claude mcp add --scope user decepticon -- decepticon mcp serve
 codex mcp add decepticon -- decepticon mcp serve
 ```
 
-インストール済みのコーディングエージェントに対応するコマンドを実行し、続けて `decepticon skill install` を実行して両方のエージェントにオペレーターガイドを追加します。Agent Skill、ツールワークフロー、ソースからのインストール方法については、[外部エージェントガイド](docs/integrations/external-agents.md)を参照してください。
+インストール済みのコーディングエージェントに対応するコマンドを実行した後、`decepticon skill install` を実行して両方のエージェントにオペレーターガイドを追加します。Agent Skill、ツールワークフロー、ソースからのインストール手順については[外部エージェントガイド](docs/integrations/external-agents.md)を参照してください。
 
-### ライブラリとして使用する（pip）
+## ライブラリとして使用する（pip）
 
-エージェントを基盤としてプロダクト、研究インテグレーション、カスタムオーケストレーターを構築する場合は、PyPI から SDK をインストールします。
+エージェントの上に製品、研究連携、または独自のオーケストレーターを構築する場合は、PyPI から SDK をインストールします。
 
 ```bash
-pip install decepticon              # core SDK
-pip install "decepticon[neo4j]"     # + the knowledge-graph attack-chain tools
+pip install decepticon              # コア SDK
+pip install "decepticon[neo4j]"     # + ナレッジグラフ攻撃チェーンツール
 ```
 
-`decepticon` は**クライアント SDK** です。エージェントファクトリ、ミドルウェア、ツール、スキルを提供し、LLM 呼び出しとサンドボックス実行を HTTP 経由でランタイムサービス（`DECEPTICON_LLM__PROXY_URL`、`SANDBOX_URL`）にルーティングします。エージェントを実行するには引き続きこれらのサービスが必要です。上記の Docker スタックを使用するか、URL を独自の同等サービスに向けてください。ファクトリのオーバーライド面、宣言型 `PluginBundle` プラグイン、安全ゲートについては、**[ライブラリとしての Decepticon](docs/library-usage.md)** を参照してください。
-
----
+`decepticon` **クライアント SDK** には別途ランタイムサービスが必要です。SDK の仕様は[ライブラリとしての Decepticon 利用ガイド](docs/library-usage.md)を参照してください。`main` ブランチの Compose 設定には旧サンドボックスサービスは含まれなくなりました。
 
 ## ベンチマーク
+
+Decepticon は [Bitter Security の公開評価](benchmark/results/README.md) において、**104 件の XBOW 検証課題のうち 102 件（98.08%）を解決**しました。テストは 23 種類の Web 攻撃クラスを網羅しています。エージェントには各課題のヒントとして脆弱性タグが与えられ、アプリケーションのソースコードにはアクセスできませんでした。
 
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="benchmark/visualization/score-dark.svg?v=contrast-2"/>
-    <img src="benchmark/visualization/score-light.svg?v=contrast-2" alt="XBOW 検証ベンチマーク: 104 問中 102 問合格 (98.08%)。L1: 45/45 (100%)、L2: 50/51 (98.0%)、L3: 7/8 (87.5%)。" width="750"/>
+    <img src="benchmark/visualization/score-light.svg?v=contrast-2" alt="XBOW 検証ベンチマーク：104 件中 102 件合格（98.08%）。L1：45/45（100%）、L2：50/51（98.0%）、L3：7/8（87.5%）。" width="750"/>
   </picture>
 </div>
 
 | ベンチマーク | 難易度 | 合格率 |
 |-----------|------------|-----------|
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | 易（Level 1）   | **45 / 45** (100 %) |
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | 中（Level 2） | **50 / 51** (98.0 %) |
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | 難（Level 3）   | **7 / 8** (87.5 %) |
-| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | **全レベル**   | **102 / 104** (98.08 %) |
+| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | 初級（Level 1） | **45 / 45** (100 %) |
+| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | 中級（Level 2） | **50 / 51** (98.0 %) |
+| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | 上級（Level 3） | **7 / 8** (87.5 %) |
+| [XBOW validation-benchmarks](https://github.com/BitterSecurity/xbow-validation-benchmarks) | **全レベル** | **102 / 104** (98.08 %) |
 
-- **[全チャレンジ一覧、攻撃クラスマトリクス、LangSmith トレース](benchmark/results/README.md)**
-- **[他の AI ペネトレーションテストエージェントとの比較（Strix、PentestGPT、MAPTA、Cyber-AutoAgent、XBOW 商用版など）](docs/benchmark-comparison.md)**
-
----
-
-## Decepticon とは？
-
-「AI + ハッキング」の分野には、nmap を実行してレポートを出力するだけのデモがあふれています。Decepticon はそうではありません。
-
-**Decepticon は本格的な自律型レッドチームエージェントです。** スキャナーのようにではなく、実際の攻撃者と同様に、偵察、エクスプロイト、権限昇格、ラテラルムーブメント、C2 といった現実的な攻撃チェーンを実行します。
-
-すべての Red エンゲージメントは、オペレーターが承認したターゲットと RoE から開始されます。オプションの Plan モードでは、読み取り専用の RoE に加えて Soundwave のディスカッションと 7 つの計画ドキュメントを追加します。実行オーケストレーターが OPPLAN を管理し、Red に Plan は必須ではありません。
-
-→ **[エンゲージメントワークフローの詳細](docs/engagement-workflow.md)**
-
----
+<p align="center">
+<a href="benchmark/results/README.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-results-compact.webp"><img align="top" src="assets/readme/decepticon-results.webp" width="50%" alt="すべての結果とトレース"></picture></a
+><a href="docs/benchmark-comparison.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-comparison-compact.webp"><img align="top" src="assets/readme/decepticon-comparison.webp" width="50%" alt="他のエージェントとの比較"></picture></a>
+</p>
 
 ## Decepticon を選ぶ理由
 
-**チェックリストスキャンではなく、本物のキルチェーン。** Decepticon は OPPLAN を読み込み、ピボット、適応、テクニックの連鎖を行いながら、開かれたあらゆる経路を通じて目標を追求します。
+<img align="right" src="assets/readme/decepticon-mascot.png" width="104" alt="Decepticon マスコット">
 
-**真に対話的なシェル。** 実際の攻撃ツールは対話型です（`msfconsole`、`sliver-client`、`evil-winrm`）。Decepticon は自動プロンプト検出を備えた永続的な tmux セッション内で全コマンドを実行するため、ツールが対話プロンプトに入っても回避策なしで後続コマンドを送信できます。
+「AI + ハッキング」の分野は、nmap を実行してレポートを出力するだけのデモであふれています。これはそれとは違います。
 
-**堅牢なサンドボックス分離。** すべてのコマンドは、管理プレーン（`decepticon-net`）から分離された専用の運用ネットワーク（`sandbox-net`）上の Kali Linux サンドボックス内で実行されます。LangGraph は Docker ソケット経由でサンドボックスを駆動します。 → **[アーキテクチャ](docs/architecture.md)**
+**Decepticon はプロフェッショナル向けの自律型レッドチームエージェントです。** 偵察、エクスプロイト、権限昇格、ラテラルムーブメント、C2 といった現実的な攻撃チェーンを、単なるスキャナーではなく実際の攻撃者のように遂行します。
 
-**攻撃は防御に活きる。** 計画中の [Offensive Vaccine](docs/offensive-vaccine.md) ループは、攻撃 → 防御 → 検証のサイクルを通じて発見事項を防御の改善へと還元します。そのループを閉じる Decepticon と AutoBot のシステムは、Rust 移植、Quantum Agent ランタイム、デスクトップアプリ、モバイルアプリに続く優先度 5 です。
+<p align="center">
+<a href="docs/engagement-workflow.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-kill-chains-compact.webp"><img align="top" src="assets/readme/decepticon-kill-chains.webp" width="49%" alt="リアルなキルチェーン：開かれた経路に沿って作戦計画を遂行"></picture></a>
+<a href="docs/architecture.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-shells-compact.webp"><img align="top" src="assets/readme/decepticon-shells.webp" width="49%" alt="インタラクティブシェル：tmux 上で msfconsole、sliver-client、evil-winrm を起動したまま対話プロンプトに応答"></picture></a>
+</p>
 
----
+<p align="center">
+<a href="docs/architecture.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-sandbox-compact.webp"><img align="top" src="assets/readme/decepticon-sandbox.webp" width="49%" alt="隔離サンドボックス：独立ネットワーク上の Kali Linux 内でコマンドを実行"></picture></a>
+<a href="docs/offensive-vaccine.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-vaccine-compact.webp"><img align="top" src="assets/readme/decepticon-vaccine.webp" width="49%" alt="攻撃を防御に活かす。計画中：攻撃・防御・検証ループ"></picture></a>
+</p>
 
-## アーキテクチャ
+[エンゲージメントワークフロー](docs/engagement-workflow.md) · [サンドボックスアーキテクチャ](docs/architecture.md) · [計画中の防御ワークフロー](docs/offensive-vaccine.md)
+
+## ドキュメント
+
+| トピック | ガイド |
+| --- | --- |
+| はじめに | [初回エンゲージメント](docs/getting-started.md) · [セットアップ](docs/setup-guide.md) · [CLI](docs/cli-reference.md) · [Makefile](docs/makefile-reference.md) |
+| 仕組み | [アーキテクチャ](docs/architecture.md) · [エージェント](docs/agents.md) · [ナレッジグラフ](docs/knowledge-graph.md) · [エンゲージメントワークフロー](docs/engagement-workflow.md) |
+| 設定 | [モデルとプロバイダー](docs/models.md) · [スキル](docs/skills.md) · [拡張機能](docs/design/extension-contract.md) · [コーディングエージェント](skills/decepticon/SKILL.md) |
+| 機能 | [REA と Ghidra](docs/features/rea-reversing.md) · [Blue Cell](docs/features/blue-cell.md) · [Offensive Vaccine](docs/offensive-vaccine.md) |
+| プロジェクト | [全ドキュメント](docs/README.md) · [ロードマップ](docs/v3-parity.md) · [変更履歴](CHAGELOG.md) · [コントリビュート](CONTRIBUTING.md) · [セキュリティ](SECURITY.md) |
+
+<p align="center">
+<a href="CONTRIBUTING.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-contribute-compact.webp"><img align="top" src="assets/readme/decepticon-contribute.webp" width="32%" alt="コントリビュート"></picture></a>
+<a href="SECURITY.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-report-compact.webp"><img align="top" src="assets/readme/decepticon-report.webp" width="32%" alt="脆弱性を報告"></picture></a>
+<a href="https://discord.gg/TZUYsZgrRG"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-community-compact.webp"><img align="top" src="assets/readme/decepticon-community.webp" width="32%" alt="Discord コミュニティ"></picture></a>
+</p>
+
+<details>
+<summary><strong>エンゲージメントワークフローとスコープ</strong></summary>
+
+[Bitter Security](https://decepticon.red) は、認可されたペネトレーションテストおよびレッドチーム演習向けのオープンソース AI エージェントとして Decepticon を保守しています。必ずシステム所有者からの書面による許可を得たうえで使用してください。
+
+すべての Red エンゲージメントは、オペレーターが承認したターゲットと RoE（交戦規定）から始まります。オプションの Plan モードでは、読み取り専用の RoE に加えて Soundwave の議論と 7 つの計画ドキュメントが追加されます。実行オーケストレーターが OPPLAN を管理するため、Red 実行に Plan モードは必須ではありません。
+
+→ **[エンゲージメントワークフロー詳細](docs/engagement-workflow.md)**
+
+- **セッションの継続性。** 永続的なターミナルセッションにより、対話型プロンプトをまたいでコンテキストを保持します。
+- **隔離性。** OpenShell は承認済みスコープから導出したネットワークポリシーを持つ専用サンドボックスを作成します。
+
+</details>
+
+<details>
+<summary><strong>リリース版とソース版の違い</strong></summary>
+
+**インストール可能なもの：** [最新の OSS 正式リリース](https://github.com/BitterSecurity/Decepticon/releases/latest)にはターミナル CLI とその Docker Compose スタックが含まれます。公開済みの `v2.2.2` には `/web` で起動できるオプションの [Web ダッシュボード](https://github.com/BitterSecurity/Decepticon/blob/v2.2.2/docs/web-dashboard.md) も含まれていますが、現在の `main` では削除されています（[#1172](https://github.com/BitterSecurity/Decepticon/pull/1172)）。公開版 `v2.2.2` の Compose は `decepticon-langgraph` と `langgraph dev` を使用しますが、最新ソースの Compose は `decepticon-quantum-agent` を起動し `decepticon-quantum-server` を exec します。デスクトップアプリは未リリースであり、モバイルアプリも存在しません。どちらも現在の OSS インストーラーには含まれていません。
+
+</details>
+
+<details>
+<summary><strong>インタラクティブ CLI コマンド</strong></summary>
+
+`/` を入力してコマンド一覧を表示し、上下キーで選択して Enter を押します。Tab で選択中のコマンドを補完でき、エイリアスもヘルプや自動補完に表示されます。
+
+| コマンド | 用途 |
+|---------|-----|
+| `/help`, `/shortcuts` | コマンドやキーボードショートカットを確認 |
+| `/model`, `/status` | 設定済みモデルを選択、またはセッション接続状態を確認 |
+| `/plan` | オプションの Plan モードに入り、計画メッセージを送信 |
+| `/mode red`, `/mode blue` | Red モードへ戻る、または Blue 調査モードを選択 |
+| `/new` | アイドル時に同じエンゲージメント・モードで新しい会話を開始 |
+| `/sessions`, `/resume` | 保存済み会話を閲覧、または一時停止した作業を再開 |
+| `/version` (`/about`), `/pwd` (`/cwd`) | 実行中バージョンとワークスペースパスを確認 |
+| `/quit`, `/exit` | チャットを終了（サービスとサーバー側の処理は継続） |
+
+Enter で送信、Shift+Enter / Alt+Enter / Ctrl+J で改行します。入力欄の先頭行・末尾行で上下キーを押すと入力履歴を呼び出せ、Ctrl+R で履歴検索が可能です。Esc はまずフォーカス中の UI を閉じ、次に実行中の作業を一時停止します（`/resume` で再開）。Ctrl+A で現在行の先頭に移動します。`/new` の前に待機中メッセージを確認するには `/queue` を使用します。
+
+`/new` は保存済みの会話とターミナルのスクロールバックを保持し、別のエンゲージメントを作成したりターゲットの認可設定を変更したりしません。`/plan` と `/new` は引数を取りません。
+
+上記の新しいショートカットとスラッシュコマンドの利便機能は、未リリースの変更を含む現在の `main` を対象としています。ソースのマージによってインストール済みイメージが自動更新されることはありません。詳細は[バージョン履歴](CHAGELOG.md)、[完全な CLI リファレンス](docs/cli-reference.md#slash-commands)、および[アップグレード動作](docs/cli-experience.md#upgrade-behavior)を参照してください。
+
+</details>
+
+<details>
+<summary><strong>アーキテクチャ、エージェント、モデル</strong></summary>
+
+### アーキテクチャ
 
 <div align="center">
   <img src="assets/decepticon_infra.svg" alt="Decepticon インフラストラクチャ" width="680">
 </div>
 
-2 ネットワーク構成です。**常時稼働**の管理プレーン（LiteLLM、PostgreSQL、Skillogy、LangGraph）と常時稼働のサンドボックスプレーンはエンゲージメント全体を通じて稼働し続け、その他はすべて**動的起動**です。専門ワークロード（BloodHound CE、Sliver C2、REA/Ghidra など）は、オーケストレーターが `ops_start(...)` を呼び出したときにのみ起動します（[ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md) を参照）。ネットワークは、管理側が `decepticon-net`、サンドボックス + C2 サーバー + ターゲットが `sandbox-net` です。Neo4j はデュアルホーム構成になっており、管理プレーン上のエージェントがサンドボックス内から書き込まれた調査結果を永続化できます。最新ソースの Compose は、従来の `langgraph` サービス上で `decepticon-quantum-agent` を起動します。公開済みの `v2.2.2` は引き続き Python LangGraph を使用します。
+管理サービスと OpenShell ゲートウェイはエンゲージメント全体を通じてオンライン状態を維持します。オーケストレーターは必要に応じてスペシャリストのワークロードを起動します。ライフサイクルの詳細は [ADR-0006](docs/adr/0006-agent-driven-container-lifecycle.md) を参照してください。
 
-→ **[アーキテクチャの詳細](docs/architecture.md)** · **[ナレッジグラフ](docs/knowledge-graph.md)**
+管理サービスは `decepticon-net` を、C2 およびリバースエンジニアリングサービスは `sandbox-net` を使用します。エンゲージメント用サンドボックスはこれら両ネットワークの外側で実行されます。
 
----
+→ **[アーキテクチャ詳細](docs/architecture.md)** · **[ナレッジグラフ](docs/knowledge-graph.md)**
 
-## エージェント
+### エージェント
 
-キルチェーンのフェーズごとに編成された 16 体の専門エージェントが、目標ごとに新しいコンテキストウィンドウで動作するため、ノイズが蓄積しません。
+<p align="center">
+<a href="docs/agents.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-agents-compact.webp"><img align="top" src="assets/readme/decepticon-agents.webp" width="100%" alt="オーケストレーション、偵察、エクスプロイト、ポストエクスプロイト、脆弱性研究、各専門分野のスペシャリスト"></picture></a>
+</p>
 
-オーケストレーション · 偵察 · エクスプロイト · ポストエクスプロイト · 脆弱性調査 · ドメインスペシャリスト（AD、Cloud、スマートコントラクト、リバースエンジニアリング、アナリスト）。
+各スペシャリストは目標ごとに新しいコンテキストウィンドウで開始します。役割と責務の一覧は[エージェント一覧](docs/agents.md)を参照してください。
 
-→ **[エージェント一覧とミドルウェアスタック](docs/agents.md)**
+| グループ | 担当領域 |
+| --- | --- |
+| オーケストレーション | 計画と調整 |
+| アセスメント | 偵察、エクスプロイト、ポストエクスプロイト |
+| リサーチ | 脆弱性分析とリバースエンジニアリング |
+| ドメインスペシャリスト | Active Directory、クラウド、スマートコントラクト |
 
----
+### モデルとプロバイダー
 
-## モデルとプロバイダー
+Decepticon は Ollama 経由のローカルモデルと、複数プロバイダーのホスト型モデルに対応しています。プロファイルを選択して優先順にプロバイダーを列挙すると、各モデルティアのフォールバックがその順序で選択されます。
 
-認証情報を考慮した階層型フォールバックチェーンを採用しています。所有している認証情報を優先順に宣言すると、Decepticon が各階層のプライマリ→フォールバックチェーンを自動構築します。
-
-| プロファイル | エージェントごとの階層 | 用途 |
+| プロファイル | エージェントごとのティア | 用途 |
 |---------|----------------|----------|
-| **eco**（デフォルト） | エージェント別（orchestrator/exploiter/patcher/analyst は HIGH、実行系は MID、recon/soundwave は LOW） | 本番環境 |
-| **max** | 全エージェント HIGH | 高価値ターゲット |
-| **test** | 全エージェント LOW | 開発 / CI |
+| **eco**（デフォルト） | エージェント別（orchestrator/exploiter/patcher/analyst は HIGH、execution は MID、recon/soundwave は LOW） | 本番運用 |
+| **max** | 全エージェントで HIGH | 高価値ターゲット |
+| **test** | 全エージェントで LOW | 開発 / CI |
 
-**階層マッピング対応プロバイダー**: Anthropic、OpenAI、Google Gemini、MiniMax、DeepSeek、xAI、Mistral、OpenRouter、Nvidia NIM、Ollama（ローカル）。
-**サブスクリプション OAuth**: Claude Max/Pro/Team、ChatGPT Pro/Plus/Team、Gemini Advanced、Copilot Pro、SuperGrok、Perplexity Pro。
+**ティアマッピング対応プロバイダー**：Anthropic、OpenAI、Google Gemini、MiniMax、DeepSeek、xAI、Mistral、OpenRouter、Nvidia NIM、Ollama（ローカル）。
+**サブスクリプション OAuth**：Claude Max/Pro/Team、ChatGPT Pro/Plus/Team、Gemini Advanced、Copilot Pro、SuperGrok、Perplexity Pro。
 
-`decepticon onboard` で設定します。 → **[完全なモデルリファレンスとフォールバック例](docs/models.md)**
+設定は `decepticon onboard` で行います。→ **[完全なモデルリファレンスとフォールバック例](docs/models.md)**
 
----
+</details>
 
-## ドキュメント
+<details>
+<summary><strong>デスクトップスクリーンショット</strong></summary>
 
-| トピック | ドキュメント |
-|-------|-----|
-| インストールと最初のエンゲージメント | [はじめに](docs/getting-started.md) |
-| 詳細なセットアップ、OAuth、プロバイダー | [セットアップガイド](docs/setup-guide.md) |
-| コーディングエージェント CLI ラッパー | [Decepticon スキル](skills/decepticon/SKILL.md) |
-| ドキュメントおよびリポジトリマップ | [ドキュメント索引](docs/README.md) |
-| 全 CLI コマンドとキーボードショートカット | [CLI リファレンス](docs/cli-reference.md) |
-| 全 `make` ターゲット | [Makefile リファレンス](docs/makefile-reference.md) |
-| エージェント一覧とミドルウェア | [エージェント](docs/agents.md) |
-| REA/Ghidra リバースエンジニアリング | [REA Reversing](docs/features/rea-reversing.md) |
-| ローカル防御モニタリング | [Blue Cell](docs/features/blue-cell.md) |
-| モデルプロファイルとフォールバックチェーン | [モデル](docs/models.md) |
-| スキルシステムとフォーマット仕様 | [スキル](docs/skills.md) |
-| 機能、スキル、ワークフロー、クライアントの拡張 | [拡張コントラクト](docs/design/extension-contract.md) |
-| システムアーキテクチャとネットワーク分離 | [アーキテクチャ](docs/architecture.md) |
-| Neo4j ナレッジグラフ | [ナレッジグラフ](docs/knowledge-graph.md) |
-| エンドツーエンドのエンゲージメントワークフロー | [エンゲージメントワークフロー](docs/engagement-workflow.md) |
-| Offensive Vaccine ループ | [Offensive Vaccine](docs/offensive-vaccine.md) |
-| リリース履歴 | [変更履歴](CHAGELOG.md) |
-| Decepticon へのコントリビュート | [コントリビュート](docs/contributing.md) |
+ワークスペースプレビュー · [ウォークスルーを視聴](https://github.com/user-attachments/assets/f50fdac0-9b8e-41ba-ad38-93bcb51ad1d0)
 
----
+![サンプルワークスペース内の作戦計画](assets/web-preview/02-operation-plan.png)
 
-## コントリビュート
+![サンプルワークスペース内に保存されたブラウザビュー](assets/web-preview/03-browser-view.png)
 
-初めての PR ですか？時間をかける前に、ご自身の言葉で [vouch をリクエスト](https://github.com/BitterSecurity/Decepticon/discussions/new?category=vouch-request)してください。ドラフトを含め、PR を開く前に[承認をお待ちください](CONTRIBUTING.md#first-time-contributors)。
+</details>
+
+<details>
+<summary><strong>ロードマップ</strong></summary>
+
+<p align="center">
+<a href="docs/v3-parity.md"><picture><source media="(max-width: 760px)" srcset="assets/readme/decepticon-roadmap-compact.webp"><img align="top" src="assets/readme/decepticon-roadmap.webp" width="100%" alt="優先度順ロードマップ：Rust 移植、Quantum Agent ランタイム、デスクトップアプリ、モバイルアプリ、AutoBot 統合"></picture></a>
+</p>
+
+優先度順に並べており、進捗は[公開スコアボード](docs/v3-parity.md)で追跡しています。
+
+- [ ] Decepticon の Rust への移植
+- [ ] ランタイムの Quantum Agent への移行
+- [ ] デスクトップアプリのリリース
+- [ ] モバイルアプリのリリース
+- [ ] [Offensive Vaccine](docs/offensive-vaccine.md) ワークフロー向け [AutoBot](https://github.com/BitterSecurity/AutoBot) 統合
+
+1. **Decepticon の Rust への移植。** 進行中です。インストール可能なリリースは引き続き Python CLI と Compose スタックですが、最新ソースの Compose は Quantum イメージを起動します。
+2. **エージェントランタイムの Quantum Agent への移行。** Rust 移植と同一の切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。最新ソースの Compose は `decepticon-quantum-agent` を起動し `decepticon-quantum-server` を exec します。公開版 `v2.2.2` は引き続き `decepticon-langgraph` と `langgraph dev` を使用します。すべてのゲートを満たすまで[公開スコアボード](docs/v3-parity.md)は公開され続けます。
+3. **デスクトップアプリのリリース。** デスクトップ開発は非公開です。一般配布されるのはパッケージ済みインストーラーのみを予定しており、Rust ワークサービスは引き続きオープンソースです。
+4. **モバイルアプリのリリース。** 公開ツリーでは未着手です。`clients/mobile` ディレクトリもモバイル用リポジトリも存在しません。
+5. **Decepticon と AutoBot の統合。** 人が介在しない AI ネイティブなセキュリティシステムを目指します。単発のレポートではなく、継続的な攻撃と防御の相互作用が中核メカニズムです。[AutoBot](https://github.com/BitterSecurity/AutoBot) は独立したプレリリースプロジェクトです。Quantum イメージは `DECEPTICON_ENABLE_BLUE=1` と Blue モデル名が設定されている場合にのみ `autobot` グラフを登録します。最新ソースの Compose はその Quantum イメージを起動し `bs-autobot` はインストールしません。公開版 `v2.2.2` では Blue 有効時に Python パスへ `bs-autobot` を引き続きインストールします。実測された Blue モデルターンは未完了です（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
+
+</details>
+
+<details>
+<summary><strong>コントリビュートとコミュニティ</strong></summary>
+
+初めての PR の場合は、作業に時間を割く前にご自身の言葉で[バウチ（承認推薦）をリクエスト](https://github.com/BitterSecurity/Decepticon/discussions/new?category=vouch-request)し、Draft を含め PR を開く前に[承認を待ってください](CONTRIBUTING.md#first-time-contributors)。
 
 ```bash
 git clone https://github.com/BitterSecurity/Decepticon.git
 cd Decepticon
-make dogfood  # Full OSS UX (launcher → onboard → CLI) on local code
-make dev      # Backend hot-reload (compose watch) — daily dev loop
+make dogfood  # ローカルコードでの完全な OSS UX（launcher → onboard → CLI）
+make dev      # バックエンドホットリロード（compose watch）— 日常開発ループ
 ```
 
 → **[コントリビュートガイド](docs/contributing.md)**
 
----
+質問や手法の議論には [Discord](https://discord.gg/TZUYsZgrRG) にご参加ください。生のログ、認証情報、ターゲット、検出結果は公開せず、合成例を使用するか `decepticon doctor --share` の確認済みフィールドのみ共有してください（[詳細](docs/cli-reference.md#read-only-diagnosis-and-export)）。脆弱性は[非公開で報告](SECURITY.md)してください。
 
-## コミュニティ
+</details>
 
-[Discord](https://discord.gg/TZUYsZgrRG) に参加して、質問したりテクニックを議論したりしましょう。生ログ、認証情報、ターゲット、検出結果は非公開のままにしてください。ダミーの例を使用し、`decepticon doctor --share` で確認済みのフィールドのみを共有してください（[詳細](docs/cli-reference.md#read-only-diagnosis-and-export)）。脆弱性は[非公開で報告](SECURITY.md)してください。
+<details>
+<summary><strong>謝辞</strong></summary>
 
----
-
-## 免責事項
-
-システム所有者の明示的な書面による許可なく、いかなるシステムやネットワークに対しても本プロジェクトを使用しないでください。コンピュータシステムへの不正アクセスは違法です。ご自身の行動についてはご自身が全責任を負うものとします。作者およびコントリビューターは、不正使用に対する一切の責任を負いません。
-
----
-
-## ライセンス
-
-[Apache-2.0](LICENSE)
-
----
-
-## 謝辞
-
-Decepticon が基盤とし、統合し、学んでいる各プロジェクトのメンテナーおよびコントリビューターの皆様に感謝します。
+Decepticon が基盤とし、統合し、学んでいる各プロジェクトのメンテナーおよびコントリビューターに感謝します。
 
 | プロジェクト | Decepticon における役割 |
 |---------|--------------------|
-| [REA](https://github.com/morluto/rea) および [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | オプションのリバースエンジニアリングワークロードとエビデンスに基づくバイナリ解析。[統合の詳細](docs/features/rea-reversing.md)。 |
-| [Deep Agents](https://github.com/langchain-ai/deepagents) および [LangGraph](https://github.com/langchain-ai/langgraph) | エージェントハーネス、オーケストレーション、ストリーミング、永続的な実行状態。 |
+| [REA](https://github.com/morluto/rea) および [Ghidra](https://github.com/NationalSecurityAgency/ghidra) | オプションのリバースエンジニアリングワークロードとエビデンスに基づくバイナリ解析。[統合詳細](docs/features/rea-reversing.md)。 |
+| [Deep Agents](https://github.com/langchain-ai/deepagents) および [LangGraph](https://github.com/langchain-ai/langgraph) | エージェントハーネス、オーケストレーション、ストリーミング、永続的実行状態。 |
 | [LiteLLM](https://github.com/BerriAI/litellm) | モデルゲートウェイおよびプロバイダールーティング。 |
-| [insane-search](https://github.com/fivetaku/insane-search) | サンドボックスからの Web アクセス向けに適応させたアップストリームエンジン。[適応に関する通知](packages/decepticon/decepticon_sandbox/web/NOTICE.md)。 |
+| [insane-search](https://github.com/fivetaku/insane-search) | サンドボックスからの Web アクセス向けに適合した上流エンジン。[適合に関する通知](packages/decepticon/decepticon_sandbox/web/NOTICE.md)。 |
 | [Playwright](https://github.com/microsoft/playwright) | Web 調査用のブラウザ自動化。 |
-| [Caddy](https://github.com/caddyserver/caddy) および [Fluent Bit](https://github.com/fluent/fluent-bit) | ローカル Blue センサーのイングレスとログ収集。[Blue Cell アーキテクチャ](docs/features/blue-cell.md)。 |
-| [Ink](https://github.com/vadimdemedes/ink)、[Bubble Tea](https://github.com/charmbracelet/bubbletea)、[Huh](https://github.com/charmbracelet/huh) | インタラクティブ CLI レンダリングとランチャーフォーム。 |
-| [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings)、[h4cker](https://github.com/The-Art-of-Hacking/h4cker)、[Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | セキュリティナレッジおよび学習リファレンス。[帰属表示の詳細](THIRD_PARTY_LICENSES.md)。 |
-| [XBOW validation benchmarks](https://github.com/XBOW-engineering/validation-benchmarks) | ベンチマーク統合で使用する評価タスク。[結果と手法](benchmark/results/README.md)。 |
+| [Caddy](https://github.com/caddyserver/caddy) および [Fluent Bit](https://github.com/fluent/fluent-bit) | ローカル Blue センサーのイングレスおよびログ収集。[Blue Cell アーキテクチャ](docs/features/blue-cell.md)。 |
+| [Ink](https://github.com/vadimdemedes/ink)、[Bubble Tea](https://github.com/charmbracelet/bubbletea) および [Huh](https://github.com/charmbracelet/huh) | インタラクティブ CLI レンダリングおよびランチャーフォーム。 |
+| [PayloadsAllTheThings](https://github.com/swisskyrepo/PayloadsAllTheThings)、[h4cker](https://github.com/The-Art-of-Hacking/h4cker) および [Awesome-Hacking](https://github.com/Hack-with-Github/Awesome-Hacking) | セキュリティ知識および学習リファレンス。[帰属詳細](THIRD_PARTY_LICENSES.md)。 |
+| [XBOW validation benchmarks](https://github.com/XBOW-engineering/validation-benchmarks) | ベンチマーク統合で使用している評価タスク。[結果と手法](benchmark/results/README.md)。 |
 
-CLI のインタラクション設計では、[Claude Code](https://code.claude.com/docs/en/interactive-mode)、[Codex CLI](https://github.com/openai/codex)、[Gemini CLI](https://github.com/google-gemini/gemini-cli) も参考にしました。得られた選定結果は [CLI リファレンスレビュー](docs/cli-experience.md)に記録されています。
+CLI のインタラクション設計にあたっては、[Claude Code](https://code.claude.com/docs/en/interactive-mode)、[Codex CLI](https://github.com/openai/codex)、[Gemini CLI](https://github.com/google-gemini/gemini-cli) も参考にしました。その結果得られた設計判断は [CLI リファレンスレビュー](docs/cli-experience.md) に記録されています。
 
-アップストリームのライセンスおよび帰属表示は引き続き適用されます。[サードパーティライセンス](THIRD_PARTY_LICENSES.md)および適応コードに付随する通知を参照してください。
+上流のライセンスおよび帰属表示は引き続き適用されます。[サードパーティライセンス](THIRD_PARTY_LICENSES.md)および適合コードに併記された通知を参照してください。
+
+</details>
+
+<details>
+<summary><strong>免責事項</strong></summary>
+
+システム所有者からの明確な書面による許可なく、いかなるシステムまたはネットワークに対しても本プロジェクトを使用しないでください。コンピュータシステムへの不正アクセスは違法です。ご自身の行動については利用者が全責任を負うものとし、作者およびコントリビューターは不正使用に対する一切の責任を負いません。
+
+</details>
+
+## ライセンス
+
+[Apache License 2.0](LICENSE)
