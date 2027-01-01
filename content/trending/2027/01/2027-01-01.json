@@ -1,10 +1,710 @@
 {
   "schema_version": 1,
   "date": "2027-01-01",
-  "updated_at": "2027-01-01T00:01:00.748Z",
+  "updated_at": "2027-01-01T13:54:02.183Z",
   "repos": [
     {
       "rank": 1,
+      "owner": "physicsdolphin",
+      "repo": "nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "descriptions": {
+        "de": "UEFI-Pre-Driver-NVIDIA-GPU-Unlocker (SS+rebar+GPC/TPC usw.) für Windows, Linux, Hackintosh und alle EFI-bootfähigen Systeme (Rust): SEC2-Scrubber -> FWSEC/WPR2 -> signierter Booter -> universelle falcgen-Payload für beliebige PLM-Angriffe. Verifiziert auf den meisten RTX 20/30/40- und GTX 16-Serien.",
+        "en": "UEFI pre-driver NVIDIA GPU unlocker (SS+rebar+GPC/TPC etc.) for Windows, Linux, Hackintosh and all EFI-bootable systems (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+        "es": "Desbloqueador de GPU NVIDIA en pre-driver UEFI (SS+rebar+GPC/TPC, etc.) para Windows, Linux, Hackintosh y todos los sistemas con arranque EFI (Rust): SEC2 scrubber -> FWSEC/WPR2 -> Booter firmado -> falcgen-payload de propósito general para ataques PLM arbitrarios. Verificado en la mayoría de las series RTX 20, 30, 40 y GTX 16.",
+        "fr": "Déverrouilleur de GPU NVIDIA en pré-driver UEFI (SS+rebar+GPC/TPC, etc.) pour Windows, Linux, Hackintosh et tous les systèmes amorçables en EFI (Rust) : SEC2 scrubber -> FWSEC/WPR2 -> Booter signé -> falcgen-payload polyvalent pour attaques PLM arbitraires. Vérifié sur la plupart des séries RTX 20, 30, 40 et GTX 16.",
+        "ja": "Windows、Linux、Hackintosh およびすべての EFI ブート可能システム向けの UEFI プリドライバー NVIDIA GPU アンロッカー（SS+rebar+GPC/TPC など、Rust 製）：SEC2 scrubber -> FWSEC/WPR2 -> 署名付き Booter -> 汎用の任意 PLM 攻撃用 falcgen-payload。ほとんどの RTX 20/30/40 および GTX 16 シリーズで検証済み。",
+        "ko": "Windows, Linux, Hackintosh 및 모든 EFI 부팅 가능 시스템을 위한 UEFI 프리드라이버 NVIDIA GPU 언로커(SS+rebar+GPC/TPC 등, Rust): SEC2 scrubber -> FWSEC/WPR2 -> 서명된 Booter -> 범용 임의 PLM 공격용 falcgen-payload. 대부분의 RTX 20/30/40 및 GTX 16 시리즈에서 검증됨.",
+        "pt": "Desbloqueador de GPU NVIDIA em pré-driver UEFI (SS+rebar+GPC/TPC etc.) para Windows, Linux, Hackintosh e todos os sistemas com boot EFI (Rust): SEC2 scrubber -> FWSEC/WPR2 -> Booter assinado -> falcgen-payload de propósito geral para ataques PLM arbitrários. Verificado na maioria das séries RTX 20, 30, 40 e GTX 16.",
+        "ru": "UEFI-разблокировщик NVIDIA GPU на уровне pre-driver (SS+rebar+GPC/TPC и т. д.) для Windows, Linux, Hackintosh и всех систем с EFI-загрузкой (Rust): SEC2 scrubber -> FWSEC/WPR2 -> подписанный Booter -> универсальный falcgen-payload для произвольных PLM-атак. Проверено на большинстве серий RTX 20, 30, 40 и GTX 16.",
+        "zh": "适用于 Windows、Linux、Hackintosh 及所有支持 EFI 启动系统的 UEFI 预驱动 NVIDIA GPU 解锁工具（SS+rebar+GPC/TPC 等，Rust 编写）：SEC2 scrubber -> FWSEC/WPR2 -> 已签名 Booter -> 通用任意 PLM 攻击 falcgen-payload。已在大多数 RTX 20/30/40 及 GTX 16 系列上验证。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 8633,
+      "forks": 599,
+      "today_stars": 1568,
+      "built_by": [
+        {
+          "username": "physicsdolphin",
+          "profile_url": "https://github.com/physicsdolphin",
+          "avatar": "https://avatars.githubusercontent.com/u/93106514?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Catnip202X",
+          "profile_url": "https://github.com/Catnip202X",
+          "avatar": "https://avatars.githubusercontent.com/u/35616917?s=40&v=4"
+        },
+        {
+          "username": "steppergg",
+          "profile_url": "https://github.com/steppergg",
+          "avatar": "https://avatars.githubusercontent.com/u/182636351?s=40&v=4"
+        },
+        {
+          "username": "Unbistrackted",
+          "profile_url": "https://github.com/Unbistrackted",
+          "avatar": "https://avatars.githubusercontent.com/u/112902220?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "mattpocock",
+      "repo": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptions": {
+        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+        "en": "Skills for Real Engineers. Straight from my .agents directory.",
+        "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
+        "fr": "Des skills pour de vrais ingénieurs. Tout droit sortis de mon répertoire .agents.",
+        "ja": "現場のエンジニアのためのスキル集。私の .agents ディレクトリからそのまま公開。",
+        "ko": "실전 엔지니어를 위한 스킬 모음. 내 .agents 디렉토리에서 그대로 가져왔습니다.",
+        "pt": "Skills para engenheiros de verdade. Direto do meu diretório .agents.",
+        "ru": "Навыки для настоящих инженеров. Прямо из моего каталога .agents.",
+        "zh": "面向实战工程师的 Skills 集合，直接出自我的 .agents 目录。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 364198,
+      "forks": 30810,
+      "today_stars": 1052,
+      "built_by": [
+        {
+          "username": "mattpocock",
+          "profile_url": "https://github.com/mattpocock",
+          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "joelhooks",
+          "profile_url": "https://github.com/joelhooks",
+          "avatar": "https://avatars.githubusercontent.com/u/86834?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "firecrawl",
+      "repo": "firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "descriptions": {
+        "de": "Firecrawl ist die Wissensinfrastruktur, die Ihre Agents intelligenter macht. Es verbindet Ihre Agents mit dem Web und mit Alexandria, unserer Bibliothek für alles andere.",
+        "en": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+        "es": "Firecrawl es la infraestructura de conocimiento para hacer más inteligentes a tus agentes. Conecta tus agentes con la web y con Alexandria, nuestra biblioteca de todo lo demás.",
+        "fr": "Firecrawl est l'infrastructure de connaissances qui rend vos agents plus intelligents. Elle connecte vos agents au web et à Alexandria, notre bibliothèque de tout le reste.",
+        "ja": "Firecrawl はエージェントをより賢くするための知識インフラです。エージェントを Web と、その他すべてを収めたライブラリ Alexandria に接続します。",
+        "ko": "Firecrawl은 에이전트를 더 똑똑하게 만드는 지식 인프라입니다. 에이전트를 웹과, 그 외 모든 것을 담은 라이브러리 Alexandria에 연결합니다.",
+        "pt": "Firecrawl é a infraestrutura de conhecimento para tornar seus agentes mais inteligentes. Conecta seus agentes à web e ao Alexandria, nossa biblioteca de todo o resto.",
+        "ru": "Firecrawl — это инфраструктура знаний, делающая ваших агентов умнее. Она подключает агентов к вебу и к Alexandria, нашей библиотеке всего остального.",
+        "zh": "Firecrawl 是让智能体更聪明的知识基础设施。它将智能体连接到 Web，以及我们的综合资料库 Alexandria。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 227858,
+      "forks": 11895,
+      "today_stars": 912,
+      "built_by": [
+        {
+          "username": "mogery",
+          "profile_url": "https://github.com/mogery",
+          "avatar": "https://avatars.githubusercontent.com/u/66118807?s=40&v=4"
+        },
+        {
+          "username": "nickscamara",
+          "profile_url": "https://github.com/nickscamara",
+          "avatar": "https://avatars.githubusercontent.com/u/20311743?s=40&v=4"
+        },
+        {
+          "username": "rafaelsideguide",
+          "profile_url": "https://github.com/rafaelsideguide",
+          "avatar": "https://avatars.githubusercontent.com/u/150964962?s=40&v=4"
+        },
+        {
+          "username": "abimaelmartell",
+          "profile_url": "https://github.com/abimaelmartell",
+          "avatar": "https://avatars.githubusercontent.com/u/1450169?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "t8y2",
+      "repo": "motty",
+      "url": "https://github.com/t8y2/motty",
+      "description": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+      "descriptions": {
+        "de": "SSH, SFTP, Portweiterleitung, VNC/RDP, AI-Assistent und MCP in einem nativen Fenster — Go-Desktop-App auf Viva, ohne Webview. Läuft per Docker auch im Browser.",
+        "en": "SSH, SFTP, port forwarding, VNC/RDP, AI assistant and MCP in one native window — Go desktop app on Viva, no webview. Also runs in a browser via Docker.",
+        "es": "SSH, SFTP, reenvío de puertos, VNC/RDP, asistente de AI y MCP en una sola ventana nativa: app de escritorio en Go sobre Viva, sin webview. También funciona en el navegador mediante Docker.",
+        "fr": "SSH, SFTP, redirection de ports, VNC/RDP, assistant AI et MCP dans une seule fenêtre native — application de bureau Go sur Viva, sans webview. Fonctionne aussi dans un navigateur via Docker.",
+        "ja": "SSH、SFTP、ポートフォワーディング、VNC/RDP、AI アシスタント、MCP を 1 つのネイティブウィンドウに集約——webview なしの Viva 製 Go デスクトップアプリ。Docker 経由でブラウザでも動作。",
+        "ko": "SSH, SFTP, 포트 포워딩, VNC/RDP, AI 어시스턴트, MCP를 하나의 네이티브 창에 통합 — webview 없이 Viva 기반으로 만든 Go 데스크톱 앱. Docker를 통해 브라우저에서도 실행 가능.",
+        "pt": "SSH, SFTP, encaminhamento de portas, VNC/RDP, assistente de AI e MCP em uma única janela nativa — app desktop em Go sobre Viva, sem webview. Também roda no navegador via Docker.",
+        "ru": "SSH, SFTP, проброс портов, VNC/RDP, AI-ассистент и MCP в одном нативном окне — десктопное приложение на Go поверх Viva без webview. Также работает в браузере через Docker.",
+        "zh": "将 SSH、SFTP、端口转发、VNC/RDP、AI 助手和 MCP 集成于单一原生窗口——基于 Viva 的 Go 桌面应用，无需 webview，也可通过 Docker 在浏览器中运行。"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 6620,
+      "forks": 608,
+      "today_stars": 160,
+      "built_by": [
+        {
+          "username": "t8y2",
+          "profile_url": "https://github.com/t8y2",
+          "avatar": "https://avatars.githubusercontent.com/u/77960507?s=40&v=4"
+        },
+        {
+          "username": "DeanCen",
+          "profile_url": "https://github.com/DeanCen",
+          "avatar": "https://avatars.githubusercontent.com/u/241120292?s=40&v=4"
+        },
+        {
+          "username": "Ezreal-byte",
+          "profile_url": "https://github.com/Ezreal-byte",
+          "avatar": "https://avatars.githubusercontent.com/u/71426102?s=40&v=4"
+        },
+        {
+          "username": "docooler",
+          "profile_url": "https://github.com/docooler",
+          "avatar": "https://avatars.githubusercontent.com/u/3860625?s=40&v=4"
+        },
+        {
+          "username": "ken0912",
+          "profile_url": "https://github.com/ken0912",
+          "avatar": "https://avatars.githubusercontent.com/u/37362567?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "AlexsJones",
+      "repo": "llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "description": "Hundreds of models & providers. One command to find what runs on your hardware.",
+      "descriptions": {
+        "de": "Hunderte Modelle und Anbieter. Ein Befehl, um herauszufinden, was auf deiner Hardware läuft.",
+        "en": "Hundreds of models & providers. One command to find what runs on your hardware.",
+        "es": "Cientos de modelos y proveedores. Un solo comando para descubrir qué funciona en tu hardware.",
+        "fr": "Des centaines de modèles et de fournisseurs. Une seule commande pour savoir ce qui tourne sur votre matériel.",
+        "ja": "数百のモデルとプロバイダーに対応。自分のハードウェアで何が動くかを 1 コマンドで確認。",
+        "ko": "수백 개의 모델과 프로바이더 지원. 내 하드웨어에서 무엇이 실행되는지 한 번의 명령어로 확인하세요.",
+        "pt": "Centenas de modelos e provedores. Um único comando para descobrir o que roda no seu hardware.",
+        "ru": "Сотни моделей и провайдеров. Одна команда, чтобы узнать, что запустится на вашем железе.",
+        "zh": "涵盖数百个模型与提供商，一条命令即可查明你的硬件能运行哪些模型。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 42299,
+      "forks": 2805,
+      "today_stars": 37,
+      "built_by": [
+        {
+          "username": "AlexsJones",
+          "profile_url": "https://github.com/AlexsJones",
+          "avatar": "https://avatars.githubusercontent.com/u/1235925?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "three-foxes-in-a-trenchcoat",
+          "profile_url": "https://github.com/three-foxes-in-a-trenchcoat",
+          "avatar": "https://avatars.githubusercontent.com/u/261414774?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "OpenBMB",
+      "repo": "MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "description": "See, listen, and speak while thinking and acting.",
+      "descriptions": {
+        "de": "Sehen, hören und sprechen, während es denkt und handelt.",
+        "en": "See, listen, and speak while thinking and acting.",
+        "es": "Ver, escuchar y hablar mientras piensa y actúa.",
+        "fr": "Voir, écouter et parler tout en réfléchissant et en agissant.",
+        "ja": "考え、行動しながら、見て、聞いて、話す。",
+        "ko": "생각하고 행동하면서 보고, 듣고, 말합니다.",
+        "pt": "Ver, ouvir e falar enquanto pensa e age.",
+        "ru": "Видит, слушает и говорит, одновременно размышляя и действуя.",
+        "zh": "边思考边行动，同时看、听、说。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 28225,
+      "forks": 2221,
+      "today_stars": 365,
+      "built_by": [
+        {
+          "username": "yiranyyu",
+          "profile_url": "https://github.com/yiranyyu",
+          "avatar": "https://avatars.githubusercontent.com/u/28106858?s=40&v=4"
+        },
+        {
+          "username": "tc-mb",
+          "profile_url": "https://github.com/tc-mb",
+          "avatar": "https://avatars.githubusercontent.com/u/157115220?s=40&v=4"
+        },
+        {
+          "username": "iceflame89",
+          "profile_url": "https://github.com/iceflame89",
+          "avatar": "https://avatars.githubusercontent.com/u/5380770?s=40&v=4"
+        },
+        {
+          "username": "yaoyuanTHU",
+          "profile_url": "https://github.com/yaoyuanTHU",
+          "avatar": "https://avatars.githubusercontent.com/u/19372848?s=40&v=4"
+        },
+        {
+          "username": "YuzaChongyi",
+          "profile_url": "https://github.com/YuzaChongyi",
+          "avatar": "https://avatars.githubusercontent.com/u/18023954?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "KeygraphHQ",
+      "repo": "shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "descriptions": {
+        "de": "Shannon ist ein AI-Pentester für Webanwendungen und APIs. Es analysiert Ihren Quellcode, identifiziert Angriffsvektoren und führt echte Exploits aus, um Schwachstellen nachzuweisen, bevor sie in die Produktion gelangen.",
+        "en": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+        "es": "Shannon es un pentester de AI para aplicaciones web y APIs. Analiza tu código fuente, identifica vectores de ataque y ejecuta exploits reales para demostrar vulnerabilidades antes de que lleguen a producción.",
+        "fr": "Shannon est un pentester AI pour les applications web et les API. Il analyse votre code source, identifie les vecteurs d'attaque et exécute de véritables exploits pour prouver les vulnérabilités avant qu'elles n'atteignent la production.",
+        "ja": "Shannon は Web アプリケーションと API 向けの AI ペンテスターです。ソースコードを分析し、攻撃ベクトルを特定し、実際のエクスプロイトを実行して、本番環境に到達する前に脆弱性を証明します。",
+        "ko": "Shannon은 웹 애플리케이션과 API를 위한 AI 펜테스터입니다. 소스 코드를 분석하고 공격 벡터를 식별하며, 실제 익스플로이트를 실행해 프로덕션에 도달하기 전에 취약점을 입증합니다.",
+        "pt": "Shannon é um pentester de AI para aplicações web e APIs. Ele analisa seu código-fonte, identifica vetores de ataque e executa exploits reais para comprovar vulnerabilidades antes que cheguem à produção.",
+        "ru": "Shannon — это AI-пентестер для веб-приложений и API. Он анализирует исходный код, выявляет векторы атак и выполняет реальные эксплойты, чтобы доказать наличие уязвимостей до выхода в продакшен.",
+        "zh": "Shannon 是一款面向 Web 应用和 API 的 AI 渗透测试工具。它会分析你的源代码、识别攻击向量，并执行真实漏洞利用，在生产环境上线前证明漏洞的存在。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 56229,
+      "forks": 6631,
+      "today_stars": 450,
+      "built_by": [
+        {
+          "username": "ajmallesh",
+          "profile_url": "https://github.com/ajmallesh",
+          "avatar": "https://avatars.githubusercontent.com/u/178829317?s=40&v=4"
+        },
+        {
+          "username": "ezl-keygraph",
+          "profile_url": "https://github.com/ezl-keygraph",
+          "avatar": "https://avatars.githubusercontent.com/u/252853768?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "keygraphVarun",
+          "profile_url": "https://github.com/keygraphVarun",
+          "avatar": "https://avatars.githubusercontent.com/u/182007681?s=40&v=4"
+        },
+        {
+          "username": "george-keygraph",
+          "profile_url": "https://github.com/george-keygraph",
+          "avatar": "https://avatars.githubusercontent.com/u/244620289?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "soxoj",
+      "repo": "maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+      "descriptions": {
+        "de": "🕵️‍♂️ Erstellt ein Dossier über eine Person anhand des Benutzernamens aus 30K Websites",
+        "en": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+        "es": "🕵️‍♂️ Recopila un expediente sobre una persona a partir del nombre de usuario en 30K sitios web",
+        "fr": "🕵️‍♂️ Rassemble un dossier sur une personne à partir du nom d'utilisateur sur 30K sites web",
+        "ja": "🕵️‍♂️ 30K の Web サイトからユーザー名で人物の調査資料を収集",
+        "ko": "🕵️‍♂️ 30K개의 웹사이트에서 사용자 이름으로 인물에 대한 자료를 수집",
+        "pt": "🕵️‍♂️ Reúne um dossiê sobre uma pessoa a partir do nome de usuário em 30K sites",
+        "ru": "🕵️‍♂️ Собирает досье на человека по имени пользователя из 30K веб-сайтов",
+        "zh": "🕵️‍♂️ 通过用户名从 30K 个网站收集个人档案"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 43369,
+      "forks": 3606,
+      "today_stars": 683,
+      "built_by": [
+        {
+          "username": "soxoj",
+          "profile_url": "https://github.com/soxoj",
+          "avatar": "https://avatars.githubusercontent.com/u/31013580?s=40&v=4"
+        },
+        {
+          "username": "kustermariocoding",
+          "profile_url": "https://github.com/kustermariocoding",
+          "avatar": "https://avatars.githubusercontent.com/u/99247491?s=40&v=4"
+        },
+        {
+          "username": "GeneralTony007",
+          "profile_url": "https://github.com/GeneralTony007",
+          "avatar": "https://avatars.githubusercontent.com/u/144252170?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "google",
+      "repo": "osv-scanner",
+      "url": "https://github.com/google/osv-scanner",
+      "description": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+      "descriptions": {
+        "de": "In Go geschriebener Schwachstellenscanner, der die von https://osv.dev bereitgestellten Daten nutzt.",
+        "en": "Vulnerability scanner written in Go which uses the data provided by https://osv.dev",
+        "es": "Escáner de vulnerabilidades escrito en Go que utiliza los datos proporcionados por https://osv.dev",
+        "fr": "Scanner de vulnérabilités écrit en Go utilisant les données fournies par https://osv.dev",
+        "ja": "https://osv.dev が提供するデータを使用する Go 製の脆弱性スキャナー",
+        "ko": "https://osv.dev 에서 제공하는 데이터를 사용하는 Go 기반 취약점 스캐너",
+        "pt": "Scanner de vulnerabilidades escrito em Go que utiliza os dados fornecidos por https://osv.dev",
+        "ru": "Сканер уязвимостей на Go, использующий данные с https://osv.dev",
+        "zh": "使用 Go 编写的漏洞扫描器，基于 https://osv.dev 提供的数据"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 12423,
+      "forks": 969,
+      "today_stars": 160,
+      "built_by": [
+        {
+          "username": "G-Rath",
+          "profile_url": "https://github.com/G-Rath",
+          "avatar": "https://avatars.githubusercontent.com/u/3151613?s=40&v=4"
+        },
+        {
+          "username": "another-rex",
+          "profile_url": "https://github.com/another-rex",
+          "avatar": "https://avatars.githubusercontent.com/u/106129829?s=40&v=4"
+        },
+        {
+          "username": "renovate-bot",
+          "profile_url": "https://github.com/renovate-bot",
+          "avatar": "https://avatars.githubusercontent.com/u/25180681?s=40&v=4"
+        },
+        {
+          "username": "osv-robot",
+          "profile_url": "https://github.com/osv-robot",
+          "avatar": "https://avatars.githubusercontent.com/u/80022306?s=40&v=4"
+        },
+        {
+          "username": "cuixq",
+          "profile_url": "https://github.com/cuixq",
+          "avatar": "https://avatars.githubusercontent.com/u/72771658?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "LadybirdBrowser",
+      "repo": "ladybird",
+      "url": "https://github.com/LadybirdBrowser/ladybird",
+      "description": "Truly independent web browser",
+      "descriptions": {
+        "de": "Ein wirklich unabhängiger Webbrowser",
+        "en": "Truly independent web browser",
+        "es": "Un navegador web verdaderamente independiente",
+        "fr": "Un navigateur web véritablement indépendant",
+        "ja": "真に独立した Web ブラウザ",
+        "ko": "진정으로 독립적인 웹 브라우저",
+        "pt": "Um navegador web verdadeiramente independente",
+        "ru": "По-настоящему независимый веб-браузер",
+        "zh": "真正独立的 Web 浏览器"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 73432,
+      "forks": 3554,
+      "today_stars": 168,
+      "built_by": [
+        {
+          "username": "awesomekling",
+          "profile_url": "https://github.com/awesomekling",
+          "avatar": "https://avatars.githubusercontent.com/u/5954907?s=40&v=4"
+        },
+        {
+          "username": "trflynn89",
+          "profile_url": "https://github.com/trflynn89",
+          "avatar": "https://avatars.githubusercontent.com/u/5600524?s=40&v=4"
+        },
+        {
+          "username": "kalenikaliaksandr",
+          "profile_url": "https://github.com/kalenikaliaksandr",
+          "avatar": "https://avatars.githubusercontent.com/u/45686940?s=40&v=4"
+        },
+        {
+          "username": "shannonbooth",
+          "profile_url": "https://github.com/shannonbooth",
+          "avatar": "https://avatars.githubusercontent.com/u/35911232?s=40&v=4"
+        },
+        {
+          "username": "AtkinsSJ",
+          "profile_url": "https://github.com/AtkinsSJ",
+          "avatar": "https://avatars.githubusercontent.com/u/222642?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "unslothai",
+      "repo": "unsloth",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "descriptions": {
+        "de": "LLMs und Diffusionsmodelle lokal ausführen und trainieren. Unterstützt GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX und mehr.",
+        "en": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+        "es": "Ejecuta y entrena LLMs y modelos de difusión localmente. Compatible con GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX y más.",
+        "fr": "Exécutez et entraînez des LLM et des modèles de diffusion en local. Prend en charge GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX et plus encore.",
+        "ja": "LLM や拡散モデルをローカルで実行・学習。GGUF、MLX、Qwen4、DeepSeek-V4.1、Gemma 4、FLUX などに対応。",
+        "ko": "LLM과 확산 모델을 로컬에서 실행하고 학습합니다. GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX 등을 지원합니다.",
+        "pt": "Execute e treine LLMs e modelos de difusão localmente. Suporta GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX e muito mais.",
+        "ru": "Локальный запуск и обучение LLM и диффузионных моделей. Поддерживает GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX и многое другое.",
+        "zh": "在本地运行和训练 LLM 与扩散模型，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、Gemma 4、FLUX 等。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 86384,
+      "forks": 8114,
+      "today_stars": 336,
+      "built_by": [
+        {
+          "username": "danielhanchen",
+          "profile_url": "https://github.com/danielhanchen",
+          "avatar": "https://avatars.githubusercontent.com/u/23090290?s=40&v=4"
+        },
+        {
+          "username": "shimmyshimmer",
+          "profile_url": "https://github.com/shimmyshimmer",
+          "avatar": "https://avatars.githubusercontent.com/u/107991372?s=40&v=4"
+        },
+        {
+          "username": "NilayYadav",
+          "profile_url": "https://github.com/NilayYadav",
+          "avatar": "https://avatars.githubusercontent.com/u/118994073?s=40&v=4"
+        },
+        {
+          "username": "oobabooga",
+          "profile_url": "https://github.com/oobabooga",
+          "avatar": "https://avatars.githubusercontent.com/u/112222186?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 12,
+      "owner": "huggingface",
+      "repo": "speech-to-speech",
+      "url": "https://github.com/huggingface/speech-to-speech",
+      "description": "Build voice agents with open-source models",
+      "descriptions": {
+        "de": "Sprachagenten mit Open-Source-Modellen entwickeln",
+        "en": "Build voice agents with open-source models",
+        "es": "Crea agentes de voz con modelos de código abierto",
+        "fr": "Créez des agents vocaux avec des modèles open source",
+        "ja": "オープンソースモデルで音声エージェントを構築",
+        "ko": "오픈소스 모델로 음성 에이전트 구축하기",
+        "pt": "Crie agentes de voz com modelos de código aberto",
+        "ru": "Создание голосовых агентов на базе моделей с открытым исходным кодом",
+        "zh": "使用开源模型构建语音智能体"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 14488,
+      "forks": 1795,
+      "today_stars": 258,
+      "built_by": [
+        {
+          "username": "andimarafioti",
+          "profile_url": "https://github.com/andimarafioti",
+          "avatar": "https://avatars.githubusercontent.com/u/9143109?s=40&v=4"
+        },
+        {
+          "username": "jackboyla",
+          "profile_url": "https://github.com/jackboyla",
+          "avatar": "https://avatars.githubusercontent.com/u/70636379?s=40&v=4"
+        },
+        {
+          "username": "eustlb",
+          "profile_url": "https://github.com/eustlb",
+          "avatar": "https://avatars.githubusercontent.com/u/94853470?s=40&v=4"
+        },
+        {
+          "username": "A-Mahla",
+          "profile_url": "https://github.com/A-Mahla",
+          "avatar": "https://avatars.githubusercontent.com/u/89754740?s=40&v=4"
+        },
+        {
+          "username": "salignatmoandal",
+          "profile_url": "https://github.com/salignatmoandal",
+          "avatar": "https://avatars.githubusercontent.com/u/127528818?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 13,
+      "owner": "hatchet-dev",
+      "repo": "hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "descriptions": {
+        "de": "🪓 Eine Orchestrierungs-Engine für Hintergrundaufgaben, AI-Agenten und dauerhafte Workflows",
+        "en": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+        "es": "🪓 Un motor de orquestación para tareas en segundo plano, agentes de AI y workflows duraderos",
+        "fr": "🪓 Un moteur d'orchestration pour les tâches en arrière-plan, les agents AI et les workflows durables",
+        "ja": "🪓 バックグラウンドタスク、AI エージェント、耐久性のあるワークフロー向けのオーケストレーションエンジン",
+        "ko": "🪓 백그라운드 작업, AI 에이전트, 내구성 있는 워크플로를 위한 오케스트레이션 엔진",
+        "pt": "🪓 Um mecanismo de orquestração para tarefas em segundo plano, agentes de AI e workflows duráveis",
+        "ru": "🪓 Механизм оркестрации для фоновых задач, AI-агентов и долговечных workflow",
+        "zh": "🪓 面向后台任务、AI 智能体和持久化工作流的编排引擎"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 8940,
+      "forks": 609,
+      "today_stars": 313,
+      "built_by": [
+        {
+          "username": "abelanger5",
+          "profile_url": "https://github.com/abelanger5",
+          "avatar": "https://avatars.githubusercontent.com/u/25448214?s=40&v=4"
+        },
+        {
+          "username": "mrkaye97",
+          "profile_url": "https://github.com/mrkaye97",
+          "avatar": "https://avatars.githubusercontent.com/u/44219491?s=40&v=4"
+        },
+        {
+          "username": "grutt",
+          "profile_url": "https://github.com/grutt",
+          "avatar": "https://avatars.githubusercontent.com/u/17765478?s=40&v=4"
+        },
+        {
+          "username": "mnafees",
+          "profile_url": "https://github.com/mnafees",
+          "avatar": "https://avatars.githubusercontent.com/u/1763885?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 14,
+      "owner": "NVIDIA",
+      "repo": "SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "description": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+      "descriptions": {
+        "de": "Mehrstufiges Framework zur Bewertung von AI-Agent-Skills und -Plugins mit Quality Gates, Sicherheits-Scanning, Harness-Kompatibilitätsprüfungen, semantischer Überlappungserkennung, synthetischer Datensatzgenerierung und Live-Agent-Evaluation zur Messung der Auswirkungen auf das Agentenverhalten. Enthält wiederverwendbare CI-Vorlagen für jedes Repository.",
+        "en": "Multi-tier framework for evaluating AI agent skills and plugins with quality gates, security scanning, harness compatibility checks, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect agent behavior. Ships reusable CI templates that bring every check to any repository.",
+        "es": "Framework multinivel para evaluar skills y plugins de agentes de AI con quality gates, escaneo de seguridad, comprobaciones de compatibilidad de harness, detección de solapamiento semántico, generación de conjuntos de datos sintéticos y evaluación en vivo que mide cómo los skills afectan el comportamiento del agente. Incluye plantillas de CI reutilizables para cualquier repositorio.",
+        "fr": "Framework multi-niveaux pour évaluer les skills et plugins d'agents AI avec quality gates, analyse de sécurité, vérifications de compatibilité de harness, détection de chevauchement sémantique, génération de jeux de données synthétiques et évaluation en direct mesurant l'impact sur le comportement des agents. Livré avec des modèles CI réutilisables pour tout dépôt.",
+        "ja": "品質ゲート、セキュリティスキャン、ハーネス互換性チェック、意味的重複検出、合成評価データセット生成、およびスキルがエージェントの挙動に与える影響を測定するライブ評価を備えた、AI エージェントのスキル・プラグイン向け多層評価フレームワーク。任意のリポジトリに全チェックを導入できる再利用可能な CI テンプレートを同梱。",
+        "ko": "품질 게이트, 보안 스캐닝, 하네스 호환성 검사, 의미 중복 탐지, 합성 평가 데이터셋 생성, 스킬이 에이전트 동작에 미치는 영향을 측정하는 라이브 에이전트 평가를 갖춘 AI 에이전트 스킬 및 플러그인 다계층 평가 프레임워크입니다. 모든 리포지토리에 검사를 적용할 수 있는 재사용 가능한 CI 템플릿을 제공합니다.",
+        "pt": "Framework multicamadas para avaliar skills e plugins de agentes de AI com quality gates, varredura de segurança, verificações de compatibilidade de harness, detecção de sobreposição semântica, geração de conjuntos de dados sintéticos e avaliação ao vivo que mede como os skills afetam o comportamento do agente. Inclui templates de CI reutilizáveis para qualquer repositório.",
+        "ru": "Многоуровневый фреймворк для оценки навыков и плагинов AI-агентов с quality gates, сканированием безопасности, проверками совместимости с harness, выявлением семантических пересечений, генерацией синтетических датасетов и живой оценкой влияния навыков на поведение агента. Поставляется с переиспользуемыми CI-шаблонами для любого репозитория.",
+        "zh": "面向 AI 智能体技能与插件的多层评估框架，支持质量门禁、安全扫描、Harness 兼容性检查、语义重叠检测、合成评估数据集生成，以及衡量技能对智能体行为影响的实时评估；内置可复用的 CI 模板，可将全部检查引入任意仓库。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 5483,
+      "forks": 491,
+      "today_stars": 153,
+      "built_by": [
+        {
+          "username": "rng1995",
+          "profile_url": "https://github.com/rng1995",
+          "avatar": "https://avatars.githubusercontent.com/u/32655573?s=40&v=4"
+        },
+        {
+          "username": "chrisknvidia",
+          "profile_url": "https://github.com/chrisknvidia",
+          "avatar": "https://avatars.githubusercontent.com/u/256191862?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "YMuskrat",
+          "profile_url": "https://github.com/YMuskrat",
+          "avatar": "https://avatars.githubusercontent.com/u/101849520?s=40&v=4"
+        },
+        {
+          "username": "Afloat16",
+          "profile_url": "https://github.com/Afloat16",
+          "avatar": "https://avatars.githubusercontent.com/u/132809511?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 15,
+      "owner": "DavidHDev",
+      "repo": "react-bits",
+      "url": "https://github.com/DavidHDev/react-bits",
+      "description": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+      "descriptions": {
+        "de": "Die größte Open-Source-Bibliothek animierter, interaktiver und anpassbarer React- & Next.js-Komponenten für herausragende Webprodukte und -erlebnisse. Gemacht für Menschen und AI-Agenten.",
+        "en": "The largest open-source library of animated, interactive, and customizable React & Next.js components for building standout web products and experiences. Built for humans and AI agents.",
+        "es": "La mayor biblioteca de código abierto de componentes animados, interactivos y personalizables de React y Next.js para crear productos y experiencias web sobresalientes. Diseñada para humanos y agentes de AI.",
+        "fr": "La plus grande bibliothèque open source de composants React et Next.js animés, interactifs et personnalisables pour créer des produits et expériences web remarquables. Conçue pour les humains et les agents AI.",
+        "ja": "際立つ Web プロダクトと体験を構築するための、アニメーション付きでインタラクティブかつカスタマイズ可能な最大級のオープンソース React & Next.js コンポーネントライブラリ。人間にも AI エージェントにも最適。",
+        "ko": "돋보이는 웹 제품과 경험을 구축하기 위한 애니메이션·인터랙티브·커스터마이징 가능한 최대 규모의 오픈소스 React & Next.js 컴포넌트 라이브러리. 사람과 AI 에이전트 모두를 위해 설계되었습니다.",
+        "pt": "A maior biblioteca open source de componentes React e Next.js animados, interativos e personalizáveis para criar produtos e experiências web marcantes. Feita para humanos e agentes de AI.",
+        "ru": "Крупнейшая библиотека с открытым исходным кодом анимированных, интерактивных и настраиваемых компонентов React и Next.js для создания выдающихся веб-продуктов и интерфейсов. Создана для людей и AI-агентов.",
+        "zh": "最大规模的开源动画、交互式、可定制 React 与 Next.js 组件库，助力打造出众的 Web 产品与体验，面向人类开发者与 AI 智能体构建。"
+      },
+      "language": "JavaScript",
+      "language_color": "#f1e05a",
+      "stars": 56216,
+      "forks": 2935,
+      "today_stars": 374,
+      "built_by": [
+        {
+          "username": "DavidHDev",
+          "profile_url": "https://github.com/DavidHDev",
+          "avatar": "https://avatars.githubusercontent.com/u/48634587?s=40&v=4"
+        },
+        {
+          "username": "EnderRomantice",
+          "profile_url": "https://github.com/EnderRomantice",
+          "avatar": "https://avatars.githubusercontent.com/u/176131572?s=40&v=4"
+        },
+        {
+          "username": "PedroMarianoAlmeida",
+          "profile_url": "https://github.com/PedroMarianoAlmeida",
+          "avatar": "https://avatars.githubusercontent.com/u/59484474?s=40&v=4"
+        },
+        {
+          "username": "joyalgeorgekj",
+          "profile_url": "https://github.com/joyalgeorgekj",
+          "avatar": "https://avatars.githubusercontent.com/u/144530321?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 16,
       "owner": "0x0funky",
       "repo": "agent-sprite-forge",
       "url": "https://github.com/0x0funky/agent-sprite-forge",
@@ -54,97 +754,7 @@
       ]
     },
     {
-      "rank": 2,
-      "owner": "mattpocock",
-      "repo": "skills",
-      "url": "https://github.com/mattpocock/skills",
-      "description": "Skills for Real Engineers. Straight from my .agents directory.",
-      "descriptions": {
-        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
-        "en": "Skills for Real Engineers. Straight from my .agents directory.",
-        "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
-        "fr": "Des skills pour de vrais ingénieurs. Tout droit sortis de mon répertoire .agents.",
-        "ja": "現場のエンジニアのためのスキル集。私の .agents ディレクトリからそのまま公開。",
-        "ko": "실전 엔지니어를 위한 스킬 모음. 내 .agents 디렉토리에서 그대로 가져왔습니다.",
-        "pt": "Skills para engenheiros de verdade. Direto do meu diretório .agents.",
-        "ru": "Навыки для настоящих инженеров. Прямо из моего каталога .agents.",
-        "zh": "面向实战工程师的 Skills 集合，直接出自我的 .agents 目录。"
-      },
-      "language": "Shell",
-      "language_color": "#89e051",
-      "stars": 363584,
-      "forks": 30739,
-      "today_stars": 1489,
-      "built_by": [
-        {
-          "username": "mattpocock",
-          "profile_url": "https://github.com/mattpocock",
-          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
-        },
-        {
-          "username": "claude",
-          "profile_url": "https://github.com/claude",
-          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
-        },
-        {
-          "username": "joelhooks",
-          "profile_url": "https://github.com/joelhooks",
-          "avatar": "https://avatars.githubusercontent.com/u/86834?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 3,
-      "owner": "KeygraphHQ",
-      "repo": "shannon",
-      "url": "https://github.com/KeygraphHQ/shannon",
-      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
-      "descriptions": {
-        "de": "Shannon ist ein AI-Pentester für Webanwendungen und APIs. Es analysiert Ihren Quellcode, identifiziert Angriffsvektoren und führt echte Exploits aus, um Schwachstellen nachzuweisen, bevor sie in die Produktion gelangen.",
-        "en": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
-        "es": "Shannon es un pentester de AI para aplicaciones web y APIs. Analiza tu código fuente, identifica vectores de ataque y ejecuta exploits reales para demostrar vulnerabilidades antes de que lleguen a producción.",
-        "fr": "Shannon est un pentester AI pour les applications web et les API. Il analyse votre code source, identifie les vecteurs d'attaque et exécute de véritables exploits pour prouver les vulnérabilités avant qu'elles n'atteignent la production.",
-        "ja": "Shannon は Web アプリケーションと API 向けの AI ペンテスターです。ソースコードを分析し、攻撃ベクトルを特定し、実際のエクスプロイトを実行して、本番環境に到達する前に脆弱性を証明します。",
-        "ko": "Shannon은 웹 애플리케이션과 API를 위한 AI 펜테스터입니다. 소스 코드를 분석하고 공격 벡터를 식별하며, 실제 익스플로이트를 실행해 프로덕션에 도달하기 전에 취약점을 입증합니다.",
-        "pt": "Shannon é um pentester de AI para aplicações web e APIs. Ele analisa seu código-fonte, identifica vetores de ataque e executa exploits reais para comprovar vulnerabilidades antes que cheguem à produção.",
-        "ru": "Shannon — это AI-пентестер для веб-приложений и API. Он анализирует исходный код, выявляет векторы атак и выполняет реальные эксплойты, чтобы доказать наличие уязвимостей до выхода в продакшен.",
-        "zh": "Shannon 是一款面向 Web 应用和 API 的 AI 渗透测试工具。它会分析你的源代码、识别攻击向量，并执行真实漏洞利用，在生产环境上线前证明漏洞的存在。"
-      },
-      "language": "TypeScript",
-      "language_color": "#3178c6",
-      "stars": 55990,
-      "forks": 6609,
-      "today_stars": 207,
-      "built_by": [
-        {
-          "username": "ajmallesh",
-          "profile_url": "https://github.com/ajmallesh",
-          "avatar": "https://avatars.githubusercontent.com/u/178829317?s=40&v=4"
-        },
-        {
-          "username": "ezl-keygraph",
-          "profile_url": "https://github.com/ezl-keygraph",
-          "avatar": "https://avatars.githubusercontent.com/u/252853768?s=40&v=4"
-        },
-        {
-          "username": "claude",
-          "profile_url": "https://github.com/claude",
-          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
-        },
-        {
-          "username": "keygraphVarun",
-          "profile_url": "https://github.com/keygraphVarun",
-          "avatar": "https://avatars.githubusercontent.com/u/182007681?s=40&v=4"
-        },
-        {
-          "username": "george-keygraph",
-          "profile_url": "https://github.com/george-keygraph",
-          "avatar": "https://avatars.githubusercontent.com/u/244620289?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 4,
+      "rank": 17,
       "owner": "opendatalab",
       "repo": "MinerU",
       "url": "https://github.com/opendatalab/MinerU",
@@ -189,92 +799,7 @@
       ]
     },
     {
-      "rank": 5,
-      "owner": "soxoj",
-      "repo": "maigret",
-      "url": "https://github.com/soxoj/maigret",
-      "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
-      "descriptions": {
-        "de": "🕵️‍♂️ Erstellt ein Dossier über eine Person anhand des Benutzernamens aus 30K Websites",
-        "en": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
-        "es": "🕵️‍♂️ Recopila un expediente sobre una persona a partir del nombre de usuario en 30K sitios web",
-        "fr": "🕵️‍♂️ Rassemble un dossier sur une personne à partir du nom d'utilisateur sur 30K sites web",
-        "ja": "🕵️‍♂️ 30K の Web サイトからユーザー名で人物の調査資料を収集",
-        "ko": "🕵️‍♂️ 30K개의 웹사이트에서 사용자 이름으로 인물에 대한 자료를 수집",
-        "pt": "🕵️‍♂️ Reúne um dossiê sobre uma pessoa a partir do nome de usuário em 30K sites",
-        "ru": "🕵️‍♂️ Собирает досье на человека по имени пользователя из 30K веб-сайтов",
-        "zh": "🕵️‍♂️ 通过用户名从 30K 个网站收集个人档案"
-      },
-      "language": "Python",
-      "language_color": "#3572A5",
-      "stars": 42921,
-      "forks": 3573,
-      "today_stars": 152,
-      "built_by": [
-        {
-          "username": "soxoj",
-          "profile_url": "https://github.com/soxoj",
-          "avatar": "https://avatars.githubusercontent.com/u/31013580?s=40&v=4"
-        },
-        {
-          "username": "kustermariocoding",
-          "profile_url": "https://github.com/kustermariocoding",
-          "avatar": "https://avatars.githubusercontent.com/u/99247491?s=40&v=4"
-        },
-        {
-          "username": "GeneralTony007",
-          "profile_url": "https://github.com/GeneralTony007",
-          "avatar": "https://avatars.githubusercontent.com/u/144252170?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 6,
-      "owner": "firecrawl",
-      "repo": "firecrawl",
-      "url": "https://github.com/firecrawl/firecrawl",
-      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-      "descriptions": {
-        "de": "Firecrawl ist die Wissensinfrastruktur, die Ihre Agents intelligenter macht. Es verbindet Ihre Agents mit dem Web und mit Alexandria, unserer Bibliothek für alles andere.",
-        "en": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
-        "es": "Firecrawl es la infraestructura de conocimiento para hacer más inteligentes a tus agentes. Conecta tus agentes con la web y con Alexandria, nuestra biblioteca de todo lo demás.",
-        "fr": "Firecrawl est l'infrastructure de connaissances qui rend vos agents plus intelligents. Elle connecte vos agents au web et à Alexandria, notre bibliothèque de tout le reste.",
-        "ja": "Firecrawl はエージェントをより賢くするための知識インフラです。エージェントを Web と、その他すべてを収めたライブラリ Alexandria に接続します。",
-        "ko": "Firecrawl은 에이전트를 더 똑똑하게 만드는 지식 인프라입니다. 에이전트를 웹과, 그 외 모든 것을 담은 라이브러리 Alexandria에 연결합니다.",
-        "pt": "Firecrawl é a infraestrutura de conhecimento para tornar seus agentes mais inteligentes. Conecta seus agentes à web e ao Alexandria, nossa biblioteca de todo o resto.",
-        "ru": "Firecrawl — это инфраструктура знаний, делающая ваших агентов умнее. Она подключает агентов к вебу и к Alexandria, нашей библиотеке всего остального.",
-        "zh": "Firecrawl 是让智能体更聪明的知识基础设施。它将智能体连接到 Web，以及我们的综合资料库 Alexandria。"
-      },
-      "language": "TypeScript",
-      "language_color": "#3178c6",
-      "stars": 227340,
-      "forks": 11852,
-      "today_stars": 1189,
-      "built_by": [
-        {
-          "username": "mogery",
-          "profile_url": "https://github.com/mogery",
-          "avatar": "https://avatars.githubusercontent.com/u/66118807?s=40&v=4"
-        },
-        {
-          "username": "nickscamara",
-          "profile_url": "https://github.com/nickscamara",
-          "avatar": "https://avatars.githubusercontent.com/u/20311743?s=40&v=4"
-        },
-        {
-          "username": "rafaelsideguide",
-          "profile_url": "https://github.com/rafaelsideguide",
-          "avatar": "https://avatars.githubusercontent.com/u/150964962?s=40&v=4"
-        },
-        {
-          "username": "abimaelmartell",
-          "profile_url": "https://github.com/abimaelmartell",
-          "avatar": "https://avatars.githubusercontent.com/u/1450169?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 7,
+      "rank": 18,
       "owner": "shinyobjectz",
       "repo": "raea",
       "url": "https://github.com/shinyobjectz/raea",
@@ -324,52 +849,7 @@
       ]
     },
     {
-      "rank": 8,
-      "owner": "hatchet-dev",
-      "repo": "hatchet",
-      "url": "https://github.com/hatchet-dev/hatchet",
-      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
-      "descriptions": {
-        "de": "🪓 Eine Orchestrierungs-Engine für Hintergrundaufgaben, AI-Agenten und dauerhafte Workflows",
-        "en": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
-        "es": "🪓 Un motor de orquestación para tareas en segundo plano, agentes de AI y workflows duraderos",
-        "fr": "🪓 Un moteur d'orchestration pour les tâches en arrière-plan, les agents AI et les workflows durables",
-        "ja": "🪓 バックグラウンドタスク、AI エージェント、耐久性のあるワークフロー向けのオーケストレーションエンジン",
-        "ko": "🪓 백그라운드 작업, AI 에이전트, 내구성 있는 워크플로를 위한 오케스트레이션 엔진",
-        "pt": "🪓 Um mecanismo de orquestração para tarefas em segundo plano, agentes de AI e workflows duráveis",
-        "ru": "🪓 Механизм оркестрации для фоновых задач, AI-агентов и долговечных workflow",
-        "zh": "🪓 面向后台任务、AI 智能体和持久化工作流的编排引擎"
-      },
-      "language": "Go",
-      "language_color": "#00ADD8",
-      "stars": 8747,
-      "forks": 597,
-      "today_stars": 35,
-      "built_by": [
-        {
-          "username": "abelanger5",
-          "profile_url": "https://github.com/abelanger5",
-          "avatar": "https://avatars.githubusercontent.com/u/25448214?s=40&v=4"
-        },
-        {
-          "username": "mrkaye97",
-          "profile_url": "https://github.com/mrkaye97",
-          "avatar": "https://avatars.githubusercontent.com/u/44219491?s=40&v=4"
-        },
-        {
-          "username": "grutt",
-          "profile_url": "https://github.com/grutt",
-          "avatar": "https://avatars.githubusercontent.com/u/17765478?s=40&v=4"
-        },
-        {
-          "username": "mnafees",
-          "profile_url": "https://github.com/mnafees",
-          "avatar": "https://avatars.githubusercontent.com/u/1763885?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 9,
+      "rank": 19,
       "owner": "bytedance",
       "repo": "deer-flow",
       "url": "https://github.com/bytedance/deer-flow",
@@ -415,106 +895,6 @@
           "username": "henry-byted",
           "profile_url": "https://github.com/henry-byted",
           "avatar": "https://avatars.githubusercontent.com/u/209858577?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 10,
-      "owner": "physicsdolphin",
-      "repo": "nv-uefi-unlocker",
-      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
-      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
-      "descriptions": {
-        "de": "UEFI-Pre-Driver-NVIDIA-GPU-Unlocker (SS+rebar+GPC/TPC usw.) für Windows, Linux, Hackintosh und alle EFI-bootfähigen Systeme (Rust): SEC2-Scrubber -> FWSEC/WPR2 -> signierter Booter -> universelle falcgen-Payload für beliebige PLM-Angriffe. Verifiziert auf den meisten RTX 20/30/40- und GTX 16-Serien.",
-        "en": "UEFI pre-driver NVIDIA GPU unlocker (SS+rebar+GPC/TPC etc.) for Windows, Linux, Hackintosh and all EFI-bootable systems (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
-        "es": "Desbloqueador de GPU NVIDIA en pre-driver UEFI (SS+rebar+GPC/TPC, etc.) para Windows, Linux, Hackintosh y todos los sistemas con arranque EFI (Rust): SEC2 scrubber -> FWSEC/WPR2 -> Booter firmado -> falcgen-payload de propósito general para ataques PLM arbitrarios. Verificado en la mayoría de las series RTX 20, 30, 40 y GTX 16.",
-        "fr": "Déverrouilleur de GPU NVIDIA en pré-driver UEFI (SS+rebar+GPC/TPC, etc.) pour Windows, Linux, Hackintosh et tous les systèmes amorçables en EFI (Rust) : SEC2 scrubber -> FWSEC/WPR2 -> Booter signé -> falcgen-payload polyvalent pour attaques PLM arbitraires. Vérifié sur la plupart des séries RTX 20, 30, 40 et GTX 16.",
-        "ja": "Windows、Linux、Hackintosh およびすべての EFI ブート可能システム向けの UEFI プリドライバー NVIDIA GPU アンロッカー（SS+rebar+GPC/TPC など、Rust 製）：SEC2 scrubber -> FWSEC/WPR2 -> 署名付き Booter -> 汎用の任意 PLM 攻撃用 falcgen-payload。ほとんどの RTX 20/30/40 および GTX 16 シリーズで検証済み。",
-        "ko": "Windows, Linux, Hackintosh 및 모든 EFI 부팅 가능 시스템을 위한 UEFI 프리드라이버 NVIDIA GPU 언로커(SS+rebar+GPC/TPC 등, Rust): SEC2 scrubber -> FWSEC/WPR2 -> 서명된 Booter -> 범용 임의 PLM 공격용 falcgen-payload. 대부분의 RTX 20/30/40 및 GTX 16 시리즈에서 검증됨.",
-        "pt": "Desbloqueador de GPU NVIDIA em pré-driver UEFI (SS+rebar+GPC/TPC etc.) para Windows, Linux, Hackintosh e todos os sistemas com boot EFI (Rust): SEC2 scrubber -> FWSEC/WPR2 -> Booter assinado -> falcgen-payload de propósito geral para ataques PLM arbitrários. Verificado na maioria das séries RTX 20, 30, 40 e GTX 16.",
-        "ru": "UEFI-разблокировщик NVIDIA GPU на уровне pre-driver (SS+rebar+GPC/TPC и т. д.) для Windows, Linux, Hackintosh и всех систем с EFI-загрузкой (Rust): SEC2 scrubber -> FWSEC/WPR2 -> подписанный Booter -> универсальный falcgen-payload для произвольных PLM-атак. Проверено на большинстве серий RTX 20, 30, 40 и GTX 16.",
-        "zh": "适用于 Windows、Linux、Hackintosh 及所有支持 EFI 启动系统的 UEFI 预驱动 NVIDIA GPU 解锁工具（SS+rebar+GPC/TPC 等，Rust 编写）：SEC2 scrubber -> FWSEC/WPR2 -> 已签名 Booter -> 通用任意 PLM 攻击 falcgen-payload。已在大多数 RTX 20/30/40 及 GTX 16 系列上验证。"
-      },
-      "language": "Rust",
-      "language_color": "#dea584",
-      "stars": 7746,
-      "forks": 553,
-      "today_stars": 1774,
-      "built_by": [
-        {
-          "username": "physicsdolphin",
-          "profile_url": "https://github.com/physicsdolphin",
-          "avatar": "https://avatars.githubusercontent.com/u/93106514?s=40&v=4"
-        },
-        {
-          "username": "claude",
-          "profile_url": "https://github.com/claude",
-          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
-        },
-        {
-          "username": "Catnip202X",
-          "profile_url": "https://github.com/Catnip202X",
-          "avatar": "https://avatars.githubusercontent.com/u/35616917?s=40&v=4"
-        },
-        {
-          "username": "steppergg",
-          "profile_url": "https://github.com/steppergg",
-          "avatar": "https://avatars.githubusercontent.com/u/182636351?s=40&v=4"
-        },
-        {
-          "username": "Unbistrackted",
-          "profile_url": "https://github.com/Unbistrackted",
-          "avatar": "https://avatars.githubusercontent.com/u/112902220?s=40&v=4"
-        }
-      ]
-    },
-    {
-      "rank": 11,
-      "owner": "OpenBMB",
-      "repo": "MiniCPM-o",
-      "url": "https://github.com/OpenBMB/MiniCPM-o",
-      "description": "See, listen, and speak while thinking and acting.",
-      "descriptions": {
-        "de": "Sehen, hören und sprechen, während es denkt und handelt.",
-        "en": "See, listen, and speak while thinking and acting.",
-        "es": "Ver, escuchar y hablar mientras piensa y actúa.",
-        "fr": "Voir, écouter et parler tout en réfléchissant et en agissant.",
-        "ja": "考え、行動しながら、見て、聞いて、話す。",
-        "ko": "생각하고 행동하면서 보고, 듣고, 말합니다.",
-        "pt": "Ver, ouvir e falar enquanto pensa e age.",
-        "ru": "Видит, слушает и говорит, одновременно размышляя и действуя.",
-        "zh": "边思考边行动，同时看、听、说。"
-      },
-      "language": "Python",
-      "language_color": "#3572A5",
-      "stars": 28031,
-      "forks": 2207,
-      "today_stars": 213,
-      "built_by": [
-        {
-          "username": "yiranyyu",
-          "profile_url": "https://github.com/yiranyyu",
-          "avatar": "https://avatars.githubusercontent.com/u/28106858?s=40&v=4"
-        },
-        {
-          "username": "tc-mb",
-          "profile_url": "https://github.com/tc-mb",
-          "avatar": "https://avatars.githubusercontent.com/u/157115220?s=40&v=4"
-        },
-        {
-          "username": "iceflame89",
-          "profile_url": "https://github.com/iceflame89",
-          "avatar": "https://avatars.githubusercontent.com/u/5380770?s=40&v=4"
-        },
-        {
-          "username": "yaoyuanTHU",
-          "profile_url": "https://github.com/yaoyuanTHU",
-          "avatar": "https://avatars.githubusercontent.com/u/19372848?s=40&v=4"
-        },
-        {
-          "username": "YuzaChongyi",
-          "profile_url": "https://github.com/YuzaChongyi",
-          "avatar": "https://avatars.githubusercontent.com/u/18023954?s=40&v=4"
         }
       ]
     }
