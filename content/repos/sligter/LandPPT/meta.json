@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "owner": "sligter",
+  "repo": "LandPPT",
+  "default_branch": "master",
+  "stargazers_count": 3677,
+  "topics": [
+    "ai",
+    "llm",
+    "ppt"
+  ],
+  "featured": false,
+  "has_zdoc_link": true,
+  "source": {
+    "lang": "zh",
+    "path": "README.md",
+    "sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+    "committed_at": "2026-12-30T06:19:58Z"
+  },
+  "descriptions": {
+    "zh": "一个基于LLM的演示文稿生成平台，能够自动将文档内容转换为专业的PPT演示文稿。平台支持多种AI模型，提供丰富的模板和样式选择，让用户能够创建高质量的演示文稿。",
+    "en": "An LLM-powered presentation generation platform that automatically converts document content into professional PPT presentations. It supports multiple AI models and offers rich templates and styles to help users create high-quality decks.",
+    "de": "Eine LLM-basierte Plattform zur Präsentationserstellung, die Dokumentinhalte automatisch in professionelle PPT-Präsentationen umwandelt. Sie unterstützt mehrere KI-Modelle und bietet vielfältige Vorlagen und Stile für hochwertige Präsentationen.",
+    "es": "Una plataforma de generación de presentaciones impulsada por LLM que convierte automáticamente el contenido de documentos en presentaciones PPT profesionales. Admite múltiples modelos de IA y ofrece una amplia variedad de plantillas y estilos para crear presentaciones de alta calidad.",
+    "fr": "Une plateforme de génération de présentations basée sur les LLM qui convertit automatiquement le contenu de vos documents en présentations PPT professionnelles. Elle prend en charge plusieurs modèles d'IA et propose de nombreux modèles et styles pour créer des présentations de haute qualité.",
+    "ja": "ドキュメントの内容をプロフェッショナルな PPT プレゼンテーションへ自動変換する LLM ベースのスライド生成プラットフォーム。複数の AI モデルと豊富なテンプレート・スタイルに対応し、高品質なプレゼン資料を作成できます。",
+    "ko": "문서 내용을 전문적인 PPT 프레젠테이션으로 자동 변환하는 LLM 기반 프레젠테이션 생성 플랫폼입니다. 다양한 AI 모델과 풍부한 템플릿 및 스타일을 지원하여 고품질 프레젠테이션을 손쉽게 제작할 수 있습니다.",
+    "pt": "Uma plataforma de geração de apresentações baseada em LLM que converte automaticamente o conteúdo de documentos em apresentações PPT profissionais. Ela suporta vários modelos de IA e oferece uma ampla variedade de modelos e estilos para criar apresentações de alta qualidade.",
+    "ru": "Платформа генерации презентаций на базе LLM, автоматически преобразующая содержимое документов в профессиональные PPT-презентации. Поддерживает множество моделей ИИ и предлагает богатый выбор шаблонов и стилей для создания качественных презентаций."
+  },
+  "translations": {
+    "de": {
+      "source_sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+      "translated_at": "2027-01-01T14:30:28Z"
+    },
+    "es": {
+      "source_sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+      "translated_at": "2027-01-01T14:30:28Z"
+    },
+    "fr": {
+      "source_sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+      "translated_at": "2027-01-01T14:30:28Z"
+    },
+    "ja": {
+      "source_sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+      "translated_at": "2027-01-01T14:30:28Z"
+    },
+    "ko": {
+      "source_sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+      "translated_at": "2027-01-01T14:30:28Z"
+    },
+    "pt": {
+      "source_sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+      "translated_at": "2027-01-01T14:30:28Z"
+    },
+    "ru": {
+      "source_sha": "e48d33fb4891886b6fb6ae8555e8f9d764b356fe",
+      "translated_at": "2027-01-01T14:30:28Z"
+    }
+  }
+}

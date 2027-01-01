@@ -233,6 +233,7 @@
     { "owner": "lusor-ai", "repo": "blood-phone", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es","fr","ja","pt","ru","zh"] },
     { "owner": "lusor-ai", "repo": "phone-cli", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es","fr","ja","pt","ru","zh"] },
     { "owner": "kute", "repo": "dsh-keelwatch", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
-    { "owner": "tanimurajun", "repo": "ndb-tidy-in-r", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] }
+    { "owner": "tanimurajun", "repo": "ndb-tidy-in-r", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [] },
+    { "owner": "sligter", "repo": "LandPPT", "enabled": true, "featured": false, "has_zdoc_link": true, "preserve_terms": [], "target_langs": ["de","es","fr","ja","ko","pt","ru"] }
   ]
 }
