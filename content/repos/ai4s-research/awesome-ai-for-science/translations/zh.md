@@ -1032,6 +1032,7 @@
 ### 物理学
 - [The Well](https://github.com/PolymathicAI/the_well) - 15TB 的集合，含 16 个大规模数值仿真数据集，覆盖流体力学、磁流体力学、天体物理、生物系统与声散射，并提供统一的 PyTorch 数据加载器与基准，用于在物理科学上训练基础模型（Polymathic AI，NeurIPS 2024）
 - [RealPDEBench (ICLR 2026 Oral)](https://github.com/AI4Science-WestlakeU/RealPDEBench) - 首个配备真实世界测量与匹配数值仿真的复杂物理系统科学机器学习基准，含 5 个场景、700 多条轨迹、10 个基线模型与 9 项评估指标，并提供 HuggingFace 数据集与模型检查点（Westlake University，CC BY-NC 4.0）
+- [PoreNetwork-Transport-DB](https://doi.org/10.5281/zenodo.25661381) - 开放基准，包含 636 个随机 OpenPNM 孔隙网络及 36 个对照网络，配有 3,638 次 Stokes 流与 Fickian 扩散仿真（保留 394 个零通量案例）、26,712 条冻结的代理模型预测，以及用于渗透率与扩散率代理建模的预注册拓扑、渗流与尺寸偏移评估划分；为计算得到的理想化网络标签，附有溯源清单与数据字典，并非实测岩心数据（Junbo Tong，CC BY 4.0，2026）
 - [LIGO Open Science Center](https://gwosc.org/) - 引力波数据
 - [Particle Data Group](https://pdg.lbl.gov/) - 粒子物理数据
 - [OpenQuantumMaterials](https://www.quantum-materials.org/) - 量子材料数据
@@ -1078,6 +1079,7 @@
 - [TorchSim](https://github.com/TorchSim/torch-sim) - 面向机器学习原子间势（MLIP）时代的 PyTorch 原生原子级模拟引擎，支持批量分子动力学与结构弛豫并自带 GPU 显存自动管理；支持 MACE、Fairchem、SevenNet、ORB、MatterSim 等主流 MLIP，相较 ASE 提速最高达 100 倍（Radical AI, AI for Science 2026, 468+ stars, MIT License）
 - [GPUMD](https://github.com/brucefan1983/GPUMD) - 高性能 GPU 原生分子动力学软件包，支持经验势与神经演化势（NEP），内置 `nep` 训练可执行程序，以远低于同类 MLIP 的训练成本达到 DFT 级精度；广泛用于热输运（NEP/HNEP）、晶格动力学、力学性质、冲击压缩与路径积分 MD，支持 CUDA 与 ROCm 并提供大量教程（849+ stars, GPL-3.0, Comput. Phys. Commun. 2017 / Phys. Rev. B 2021，持续维护）
 - [mlcolvar (J. Chem. Phys. 2023)](https://github.com/luigibonati/mlcolvar) - 面向增强采样分子动力学中机器学习集合变量的统一框架，实现自编码器、变分、SINDy 与图神经网络类 CV，并提供 PyTorch 训练 API，用于从模拟数据中学习慢模态与自由能垒；可将学到的 CV 部署到 PLUMED 与 OpenMM，用于伞形采样、元动力学与伞形积分，研究构象转变、配体结合与化学反应等稀有事件（Bonati, Trizio, Rizzi & Parrinello, 147+ stars, MIT License，持续维护）
+- [ACEMD Engine (Acellera, 2026)](https://github.com/Acellera/acemd-engine) - 开源 CUDA 分子动力学引擎（ACEMD 5 的引擎），由编码智能体集群在智能体无法访问的物理验证器监督下编写并迭代加速：在恒容条件下运行溶剂化蛋白比 OpenMM 快 3.8–4.4 倍（比启用 NVIDIA cuPotential 的 OpenMM 快 1.22–1.32 倍），力误差在 OpenMM 默认 PME 范围内，并在 4 fs 与 2 fs 时间步长下保持稳定的 NVT/NVE 动力学。附带以 OpenMM 为参考的验证器（`tools/check.py`）、开放的 `AGENTS.md` 优化挑战（在 TYK2/DHFR/BACE/ApoA1 上以相对固定参考标签的几何平均加速比计分，并设有隐藏的维护者测试系统以防奖励黑客），以及一篇记录更严格的物理检查如何发现更快但错误的智能体方案的论文（Gianni De Fabritiis & Stefan Doerr，[paper](https://github.com/Acellera/acemd-engine/blob/main/paper/paper.pdf)，45+ stars，MIT License）
 - [Newton](https://github.com/newton-physics/newton) - 基于 NVIDIA Warp 构建的 GPU 加速可微物理仿真引擎，支持刚体/软体、布料与基于梯度的优化，面向科学机器学习，由 Disney Research、DeepMind 与 NVIDIA 发起（Linux Foundation, Apache 2.0, 2025）
 - [Genesis World (Genesis-Embodied-AI, Dec 2024+)](https://github.com/Genesis-Embodied-AI/Genesis) - 通用生成式物理仿真平台，在单一可微场景中集成刚体、FEM、MPM、粒子（PBD/SPH）与布料求解器并支持显式多求解器耦合，具备 GPU 图加速的大规模并行仿真、照片级渲染器（Nyx）与跨平台编译器（CUDA/ROCm/Metal/Vulkan/CPU）；可从笔记本扩展到数据中心 GPU，用于物理仿真、合成数据生成与物理 AI/机器人研究（30K+ stars, Apache 2.0，持续维护，现由 Genesis AI 官方支持）
 - [NVIDIA Warp](https://github.com/NVIDIA/warp) - 用于编写高性能 GPU 仿真与图形内核的 Python 框架，原生支持自动微分，可实现可微物理、分子动力学、软体与布料仿真、机器人以及编译到 CUDA 的 CFD 伴随；作为 Newton 等可微仿真项目的底层引擎，并与 PyTorch、JAX 和 OpenUSD 集成（NVIDIA, 7.1K+ stars, Apache 2.0）
