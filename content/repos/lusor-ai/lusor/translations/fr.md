@@ -1,7 +1,11 @@
-[![Lusor : amenez les agents sur mobile. De vrais Cloud iPhones et Androids. Open Source.](.github/assets/lusor-readme-header.png)](https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4)
+[![Lusor : amenez les agents sur mobile. De vrais Cloud iPhones et Androids. Open Source.](.github/assets/lusor-readme-header.png)](https://youtu.be/lK5igqFrYGY)
 
 <p align="center">
-  <a href="https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4"><strong>Regarder la vidéo du produit</strong></a>
+  <a href="https://trendshift.io/repositories/401314?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-401314" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/401314" alt="lusor-ai/lusor | Trendshift" width="250" height="55"/></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/lK5igqFrYGY"><strong>Regarder la vidéo du produit</strong></a>
 </p>
 
 <p align="center">
@@ -26,7 +30,7 @@
 [한국어](README.ko.md) | 
 [Português](https://zdoc.app/pt/lusor-ai/lusor) | 
 [Русский](https://zdoc.app/ru/lusor-ai/lusor) | 
-[中文](https://zdoc.app/zh/lusor-ai/lusor)
+[简体中文](README.zh-CN.md)
 
 **Pilotez de vraies applications iPhone et Android depuis Claude, ChatGPT, Cursor, Codex, Grok, Hermes ou Pi, ou depuis votre code avec `@lusor/sdk` et `npx lusor-ai`.** Les simulateurs testent les applications que vous développez. Lusor exécute les vraies applications que les gens utilisent au quotidien. Les simulateurs iOS exécutent des applications que vous compilez vous-même sans installation depuis l'App Store ni session utilisateur connectée ; Lusor extrait, explore et interagit avec de vraies applications iOS et Android sur votre propre téléphone ou sur un Lusor Phone dans le cloud. Exécutez des scripts déterministes `phone.*` lorsqu'un flux est connu, basculez vers un agent IA lorsque les écrans changent, ou connectez Playwright à Chrome sur Android via CDP.
 
@@ -294,7 +298,7 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 - **Médiane de 48,2 s par tâche et $2,95 de coût modèle total pour les 116 tâches.** Coût modèle mesuré sur l'ensemble de l'exécution de production du 9 novembre 2026, vérifications auxiliaires incluses.
 - **Mise en cache de prompts compatible avec les préfixes.** L'élision de contexte par blocs fixes conserve intégralement les 2 lectures d'interface et la capture d'écran les plus récentes tout en compactant les blocs plus anciens (8 lectures d'interface ou 2 captures d'écran à la fois) en courts résumés textuels, afin que les caches de prompts des modèles restent chauds tout au long des longues exécutions.
 - **Passation à un humain et isolation des secrets Vault.** Les agents s'arrêtent proprement via `request_human` pour les décisions ambiguës et `request_secret` pour les mots de passe ou codes 2FA. Dans les sessions Lusor Cloud, les `secrets` enregistrés dans Lusor Vault et 1Password sont saisis directement dans les champs du téléphone via `type_secret` sans entrer dans le contexte du modèle.
-- **Zéro télémétrie locale.** `npx lusor-ai` et `@lusor/local` sont livrés sans SDK d'analyse, balise d'utilisation ni appel de retour en arrière-plan. Les exécutions locales de tâches ne communiquent qu'avec votre téléphone connecté et votre propre fournisseur de modèles ; les appels réseau externes n'ont lieu que lorsque vous installez explicitement des skills ou activez `--cloud`.
+- **Zéro télémétrie locale.** `npx lusor-ai` et `@lusor/local` sont livrés sans SDK d'analyse, balise d'utilisation ni appel de retour en arrière-plan. Les exécutions locales de tâches ne communiquent qu'avec votre téléphone connecté et votre propre fournisseur de modèles ; les autres appels réseau externes n'ont lieu que lorsque vous installez explicitement des skills ou activez `--cloud`.
 - **Votre téléphone ou un téléphone dans le cloud.** Exécutez sur votre propre Android ou iPhone, ou provisionnez des Lusor Phones hébergés dans le cloud.
 - **Scripts déterministes et repli vers un agent.** Utilisez des tours de code `phone.*` avec références générationnelles `{ ref, seq }` lorsque les écrans sont prévisibles, et passez à un tour d'agent Pi lorsqu'une application diverge.
 - **Sept applications d'IA, une seule configuration.** Connectez Claude, ChatGPT, Cursor, Codex, Grok, Hermes ou Pi via MCP, ou installez les Kits et App Skills avec `npx skills add lusor-ai/lusor`.

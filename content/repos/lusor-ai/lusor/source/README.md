@@ -1,7 +1,11 @@
-[![Lusor: Bring agents to mobile. Real Cloud iPhones and Androids. Open Source.](.github/assets/lusor-readme-header.png)](https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4)
+[![Lusor: Bring agents to mobile. Real Cloud iPhones and Androids. Open Source.](.github/assets/lusor-readme-header.png)](https://youtu.be/lK5igqFrYGY)
 
 <p align="center">
-  <a href="https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4"><strong>Watch the product video</strong></a>
+  <a href="https://trendshift.io/repositories/401314?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-401314" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/401314" alt="lusor-ai/lusor | Trendshift" width="250" height="55"/></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/lK5igqFrYGY"><strong>Watch the product video</strong></a>
 </p>
 
 <p align="center">
@@ -26,7 +30,7 @@
 [한국어](README.ko.md) | 
 [Português](https://zdoc.app/pt/lusor-ai/lusor) | 
 [Русский](https://zdoc.app/ru/lusor-ai/lusor) | 
-[中文](https://zdoc.app/zh/lusor-ai/lusor)
+[简体中文](README.zh-CN.md)
 
 **Drive real iPhone and Android apps from Claude, ChatGPT, Cursor, Codex, Grok, Hermes, or Pi, or from code with `@lusor/sdk` and `npx lusor-ai`.** Simulators test the apps you build. Lusor runs the real apps people actually live in. iOS Simulators run apps you compile yourself without App Store installs or signed-in consumer state; Lusor scrapes, crawls, and interacts with real iOS and Android apps on your own phone or on a Lusor Phone in the cloud. Run deterministic `phone.*` scripts when a flow is known, fall back to an AI agent when screens change, or connect Playwright to Chrome on Android over CDP.
 
@@ -294,7 +298,7 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 - **48.2 s median per task, $2.95 total model cost for all 116 tasks.** Measured model cost across the full 9 November 2026 production run, helper checks included.
 - **Prefix-friendly prompt caching.** Fixed-block context elision keeps the newest 2 UI reads and newest screenshot in full while compacting older blocks (8 UI reads or 2 screenshots at a time) into short text digests, so model prompt caches stay warm across long runs.
 - **Human handoff and Vault secret isolation.** Agents pause cleanly through `request_human` for ambiguous decisions and `request_secret` for passwords or 2FA codes. In Lusor Cloud sessions, saved Lusor Vault and 1Password `secrets` are typed directly into phone fields via `type_secret` without entering the model context.
-- **Zero local telemetry.** `npx lusor-ai` and `@lusor/local` ship with no analytics SDK, usage beacons, or background phone-home calls. Local task runs talk only to your connected phone and your own model provider; external network calls happen only when you explicitly install skills or opt into `--cloud`.
+- **Zero local telemetry.** `npx lusor-ai` and `@lusor/local` ship with no analytics SDK, usage beacons, or background phone-home calls. Local task runs talk only to your connected phone and your own model provider; other external network calls happen only when you explicitly install skills or opt into `--cloud`.
 - **Your phone or a cloud phone.** Run on your own Android or iPhone, or provision hosted Lusor Phones in the cloud.
 - **Deterministic scripts plus agent fallback.** Use `phone.*` code turns with generational `{ ref, seq }` refs when screens are predictable, and escalate to a Pi agent turn when an app diverges.
 - **Seven AI apps, one setup.** Connect Claude, ChatGPT, Cursor, Codex, Grok, Hermes, or Pi over MCP, or install Kits and App Skills with `npx skills add lusor-ai/lusor`.

@@ -1,7 +1,11 @@
-[![Lusor：エージェントをモバイルへ。実機の Cloud iPhone と Android。オープンソース。](.github/assets/lusor-readme-header.png)](https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4)
+[![Lusor：エージェントをモバイルへ。実機の Cloud iPhone と Android。オープンソース。](.github/assets/lusor-readme-header.png)](https://youtu.be/lK5igqFrYGY)
 
 <p align="center">
-  <a href="https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4"><strong>製品動画を見る</strong></a>
+  <a href="https://trendshift.io/repositories/401314?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-401314" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/401314" alt="lusor-ai/lusor | Trendshift" width="250" height="55"/></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/lK5igqFrYGY"><strong>製品動画を見る</strong></a>
 </p>
 
 <p align="center">
@@ -26,7 +30,7 @@
 [한국어](README.ko.md) | 
 [Português](https://zdoc.app/pt/lusor-ai/lusor) | 
 [Русский](https://zdoc.app/ru/lusor-ai/lusor) | 
-[中文](https://zdoc.app/zh/lusor-ai/lusor)
+[简体中文](README.zh-CN.md)
 
 **Claude、ChatGPT、Cursor、Codex、Grok、Hermes、Pi から、または `@lusor/sdk` と `npx lusor-ai` を使ったコードから、実機の iPhone および Android アプリを操作できます。** シミュレーターは自分で開発するアプリをテストするためのものです。Lusor は人々が日常的に使っている実在のアプリを動かします。iOS シミュレーターは App Store からのインストールやログイン済みの一般ユーザー状態なしに自前ビルドのアプリしか実行できませんが、Lusor は手元のスマートフォンやクラウド上の Lusor Phone 上で実際の iOS・Android アプリをスクレイピング、クロール、操作できます。手順が定まっている場合は決定論的な `phone.*` スクリプトを実行し、画面が変化した場合は AI エージェントへフォールバックできます。また、Playwright を CDP 経由で Android 上の Chrome に接続することも可能です。
 
@@ -294,7 +298,7 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 - **タスクあたり中央値 48.2 秒、全 116 タスクのモデル総コスト $2.95。** 2026 年 11 月 9 日の本番フル実行における実測モデルコスト（補助チェックを含む）。
 - **プレフィックスフレンドリーなプロンプトキャッシュ。** 固定ブロック単位のコンテキスト省略により、最新の UI 読み取り 2 件と最新のスクリーンショットはそのまま保持し、古いブロック（UI 読み取り 8 件またはスクリーンショット 2 件ずつ）は短いテキストダイジェストへ圧縮するため、長時間の実行でもモデルのプロンプトキャッシュが温かい状態を保ちます。
 - **人間への引き継ぎと Vault シークレットの分離。** エージェントは曖昧な判断には `request_human`、パスワードや 2FA コードには `request_secret` を使って安全に一時停止します。Lusor Cloud セッションでは、保存済みの Lusor Vault および 1Password の `secrets` が `type_secret` により端末の入力欄へ直接入力され、モデルコンテキストには入りません。
-- **ローカルテレメトリはゼロ。** `npx lusor-ai` と `@lusor/local` には、分析 SDK、利用ビーコン、バックグラウンドの外部通信は一切含まれていません。ローカルタスク実行は接続中の端末と自分のモデルプロバイダーとのみ通信し、外部ネットワーク呼び出しはスキルを明示的にインストールするか `--cloud` をオプトインした場合にのみ発生します。
+- **ローカルテレメトリはゼロ。** `npx lusor-ai` と `@lusor/local` には、分析 SDK、利用ビーコン、バックグラウンドの外部通信は一切含まれていません。ローカルタスク実行は接続中の端末と自分のモデルプロバイダーとのみ通信し、その他の外部ネットワーク呼び出しはスキルを明示的にインストールするか `--cloud` をオプトインした場合にのみ発生します。
 - **手元の端末でもクラウド端末でも。** 自分の Android や iPhone で実行することも、クラウド上のホスト型 Lusor Phones をプロビジョニングすることもできます。
 - **決定論的スクリプトとエージェントフォールバックの併用。** 画面が予測可能なときは世代管理 `{ ref, seq }` 参照を用いた `phone.*` コードターンを使い、アプリが想定外に変化したときは Pi エージェントターンへ昇格できます。
 - **7 つの AI アプリを 1 回のセットアップで。** MCP 経由で Claude、ChatGPT、Cursor、Codex、Grok、Hermes、Pi に接続でき、`npx skills add lusor-ai/lusor` で Kits と App Skills を導入できます。

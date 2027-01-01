@@ -1,7 +1,11 @@
-[![Lusor：将 Agent 带入移动端。真实云端 iPhone 与 Android。开源。](.github/assets/lusor-readme-header.png)](https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4)
+[![Lusor：将 Agent 带入移动端。真实云端 iPhone 与 Android。开源。](.github/assets/lusor-readme-header.png)](https://youtu.be/lK5igqFrYGY)
 
 <p align="center">
-  <a href="https://data.lusor.ai/demos/lusor-snapmotion-1080p60.mp4"><strong>观看产品视频</strong></a>
+  <a href="https://trendshift.io/repositories/401314?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-401314" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/401314" alt="lusor-ai/lusor | Trendshift" width="250" height="55"/></a>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/lK5igqFrYGY"><strong>观看产品视频</strong></a>
 </p>
 
 <p align="center">
@@ -26,7 +30,7 @@
 [한국어](README.ko.md) | 
 [Português](https://zdoc.app/pt/lusor-ai/lusor) | 
 [Русский](https://zdoc.app/ru/lusor-ai/lusor) | 
-[中文](https://zdoc.app/zh/lusor-ai/lusor)
+[简体中文](README.zh-CN.md)
 
 **通过 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi，或使用 `@lusor/sdk` 与 `npx lusor-ai` 编写代码，直接驱动真实的 iPhone 和 Android 应用。**模拟器用于测试你自己构建的应用，而 Lusor 运行人们日常生活中真正使用的真实应用。iOS 模拟器只能运行你自行编译的应用，无法从 App Store 安装应用，也不具备已登录的消费者状态；Lusor 则能在你自己的手机或云端 Lusor Phone 上对真实 iOS 和 Android 应用进行抓取（scrape）、爬取（crawl）和交互。当流程已知时，可以运行确定性的 `phone.*` 脚本；当界面发生变化时，可自动回退给 AI Agent 处理；你还可以通过 CDP 将 Playwright 连接到 Android 上的 Chrome。
 
@@ -294,7 +298,7 @@ https://github.com/user-attachments/assets/d912aba7-9e8c-4021-989f-c1b9d491700b
 - **单任务中位耗时 48.2 秒，全部 116 项任务模型总成本仅 $2.95。**统计自 2026 年 11 月 9 日完整生产评测，包含辅助校验开销。
 - **对前缀友好的提示词缓存。**固定块上下文省略机制会完整保留最新的 2 次 UI 读取和最新截图，同时将更早的块（每次 8 次 UI 读取或 2 张截图）压缩为简短文本摘要，从而让模型提示词缓存在长时间运行中始终保持命中。
 - **人工接管与 Vault 密钥隔离。**Agent 可通过 `request_human` 在遇到歧义决策时干净地暂停，通过 `request_secret` 请求密码或 2FA 验证码。在 Lusor Cloud 会话中，已保存的 Lusor Vault 与 1Password `secrets` 会通过 `type_secret` 直接输入到手机输入框中，绝不会进入模型上下文。
-- **零本地遥测。**`npx lusor-ai` 与 `@lusor/local` 不包含任何分析 SDK、使用情况信标或后台回传调用。本地任务运行只会与你连接的手机和你自己的模型服务商通信；只有在显式安装 skills 或选择启用 `--cloud` 时才会发起外部网络请求。
+- **零本地遥测。**`npx lusor-ai` 与 `@lusor/local` 不包含任何分析 SDK、使用情况信标或后台回传调用。本地任务运行只会与你连接的手机和你自己的模型服务商通信；其他外部网络请求只有在显式安装 skills 或选择启用 `--cloud` 时才会发起。
 - **自有手机或云端手机任选。**既可在你自己的 Android 或 iPhone 上运行，也可在云端按需开通托管的 Lusor Phones。
 - **确定性脚本与 Agent 回退兼备。**界面可预测时使用带有分代 `{ ref, seq }` 引用的 `phone.*` 代码轮次；应用出现意外变化时平滑升级为 Pi Agent 轮次。
 - **一次配置，畅连七大 AI 应用。**通过 MCP 连接 Claude、ChatGPT、Cursor、Codex、Grok、Hermes 或 Pi，或使用 `npx skills add lusor-ai/lusor` 安装 Kits 与 App Skills。
