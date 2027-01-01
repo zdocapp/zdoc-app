@@ -16,7 +16,7 @@
 
 [![GitHub stars](https://img.shields.io/github/stars/droidrun/mobilerun?style=social)](https://github.com/droidrun/mobilerun/stargazers)
 [![mobilerun.ai](https://img.shields.io/badge/mobilerun.ai-white)](https://mobilerun.ai)
-[![Twitter Follow](https://img.shields.io/twitter/follow/mobilerun_ai?style=social)](https://x.com/mobilerun_ai)
+[![Twitter Follow](https://img.shields.io/twitter/follow/usematix?style=social)](https://x.com/usematix)
 [![Discord](https://img.shields.io/discord/1360219330318696488?color=white&label=Discord&logo=discord&logoColor=white)](https://discord.gg/ZZbKEZZkwK)
 [![Telegram Support](https://img.shields.io/badge/Telegram-Support-26A5E4?logo=telegram&logoColor=white)](https://t.me/+_r43WkbbyiA1OGUy)
 [![Benchmark](https://img.shields.io/badge/Benchmark-91.4﹪-white)](https://mobilerun.ai/benchmark)
@@ -31,11 +31,20 @@
 [Русский](https://zdoc.app/ru/droidrun/mobilerun) | 
 [中文](https://zdoc.app/zh/droidrun/mobilerun)
 
-[MCP](#mcp-server-for-android-and-ios) · [Conectar un teléfono](#connect-a-phone) · [Características](#features) · [Ejemplos](#examples) · [Extender Mobilerun](#extend-mobilerun) · [Documentación](https://docs.mobilerun.ai)
+[Novedades](#news) · [MCP](#mcp-server-for-android-and-ios) · [Conectar un teléfono](#connect-a-phone) · [Características](#features) · [Ejemplos](#examples) · [Extender Mobilerun](#extend-mobilerun) · [Documentación](https://docs.mobilerun.ai)
 
 <img src="./assets/static-images/mobilerun-demo.gif" alt="Un agente móvil de IA siguiendo una instrucción en lenguaje natural en la pantalla de un teléfono" width="320">
 
 </div>
+
+## Novedades
+
+- **30 dic 2026** · [Agents 0.2.4](https://github.com/droidrun/mobilerun-agents/releases/tag/v0.2.4) llama a las herramientas de forma más fiable. [Agents 0.2.3](https://github.com/droidrun/mobilerun-agents/releases/tag/v0.2.3) te permite resolver un CAPTCHA mientras el agente espera y luego continúa la misma ejecución.
+- **29 dic 2026** · [Framework 2.0](https://github.com/droidrun/mobilerun/releases/tag/v2.0.0) te permite ejecutar cualquier operador instalado desde Python o la terminal.
+- **11 dic 2026** · [Framework 1.0](https://github.com/droidrun/mobilerun/releases/tag/v1.0.0) introdujo una única API de dispositivos tipada para teléfonos locales y en la nube.
+- **3 nov 2026** · [Mobile Harness](https://github.com/droidrun/mobile-harness), nuestras skills para agentes de programación, obtiene [100 % en AndroidWorld y una puntuación media de 98,34 % en iOSWorld](https://mobilerun.ai/benchmark/).
+
+[Versiones anteriores](https://github.com/droidrun/mobilerun/releases)
 
 ## ¿Qué hace un agente de uso de teléfonos?
 
@@ -96,10 +105,11 @@ Para automatización local en Android, conecta un teléfono o inicia un emulador
 Inicia un emulador de Android. En la primera ejecución, `mobilerun device setup emulator-5554` instala Portal para que el agente pueda leer las etiquetas de la pantalla. Con el icono Settings visible:
 
 ```python
-from mobilerun_core import Mobilerun
+from mobilerun_core import BlockingDevice, LocalDevices
 
-phone = Mobilerun().connect("emulator-5554")   # -> Device wrapping AsyncAdbAndroidDevice
+phone = BlockingDevice.get(LocalDevices(), "emulator-5554")
 phone.tap_text("Settings")
+phone.close()
 ```
 
 ### Conectar tu propio teléfono
@@ -107,7 +117,7 @@ phone.tap_text("Settings")
 **Android por USB.** Activa la depuración USB, conecta el teléfono y acepta el aviso de depuración. Ejecuta `mobilerun device list` para obtener su número de serie. Reemplaza `SERIAL` por ese valor; para leer etiquetas de pantalla, ejecuta `mobilerun device setup SERIAL` una vez.
 
 ```python
-phone = Mobilerun().connect("SERIAL")
+phone = BlockingDevice.get(LocalDevices(), "SERIAL")
 ```
 
 **Android por Wi-Fi (ADB).** Activa la depuración inalámbrica en el teléfono. Para el primer emparejamiento, elige **Emparejar dispositivo con código de emparejamiento** e introduce el código cuando ADB lo solicite. Después conéctate usando la dirección de la pantalla principal de depuración inalámbrica; su puerto es distinto del puerto de emparejamiento.
@@ -120,13 +130,15 @@ mobilerun device set-default HOST:PORT
 **Android por Portal HTTP.** Activa el servidor HTTP en la app Android Portal. En una red de confianza, usa la dirección del teléfono y el token obligatorio que aparece en la pantalla principal de Portal:
 
 ```python
-phone = Mobilerun().connect(url="http://PHONE_IP:8080", platform="android", token=portal_token)
+phone = BlockingDevice.get(
+    LocalDevices(), "http://PHONE_IP:8080", platform="android", token=portal_token
+)
 ```
 
 **iPhone por iOS Portal.** Conecta el iPhone por USB e inicia [mobilerun-ios](https://github.com/droidrun/mobilerun-ios-releases) con `mobilerun-ios --local UDID`. Conéctate al endpoint local siguiente. Para un iOS Simulator que ejecute Portal, usa en su lugar el puerto `6643`.
 
 ```python
-phone = Mobilerun().connect(url="http://localhost:8080", platform="ios")
+phone = BlockingDevice.get(LocalDevices(), "http://localhost:8080", platform="ios")
 ```
 
 ### Teléfono en la nube para agentes de IA
@@ -156,22 +168,23 @@ El tiempo de teléfono y el tráfico residencial consumen primero las cuotas inc
 
 **3. Conectarse a él**
 
-Configura [`MOBILERUN_API_KEY`](https://docs.mobilerun.ai/api-keys) y conéctate por ID. Las acciones disponibles dependen del teléfono y del backend:
+Configura [`MOBILERUN_API_KEY`](https://docs.mobilerun.ai/api-keys) y conéctate por ID. Python lee esta clave, no el inicio de sesión guardado en el paso 1. Las acciones disponibles dependen del teléfono y del backend:
 
 ```python
-from mobilerun_core import Mobilerun
+from mobilerun_core import BlockingDevice, Devices
 
-with Mobilerun() as run:
-    phone = run.connect("DEVICE_ID")
-    phone.tap_text("Settings")
+phone = BlockingDevice.get(Devices(), "DEVICE_ID")
+phone.tap_text("Settings")
+phone.close()
 ```
 
 Para controlar varios teléfonos, conéctate a cada ID:
 
 ```python
-with Mobilerun() as run:
-    for device_id in ["DEVICE_1", "DEVICE_2", "DEVICE_3"]:
-        run.connect(device_id).tap_text("Settings")
+for device_id in ["DEVICE_1", "DEVICE_2", "DEVICE_3"]:
+    phone = BlockingDevice.get(Devices(), device_id)
+    phone.tap_text("Settings")
+    phone.close()
 ```
 
 La CLI acepta el mismo ID: `mobilerun device input tap 100 200 DEVICE_ID`.
@@ -209,17 +222,16 @@ Los ejemplos utilizan un teléfono en la nube conectado salvo que se indique lo 
 Este ejemplo usa un emulador de Android con Portal habilitado. Reemplaza `emulator-5554` por el número de serie de tu teléfono si es necesario.
 
 ```python
-from mobilerun_core import Mobilerun
+from mobilerun_core import BlockingDevice, LocalDevices
 
-with Mobilerun() as run:
-    phone = run.connect("emulator-5554")
-    phone.start_app("com.android.settings")
-    if not phone.wait_for_text("Network"):
-        raise SystemExit("Network did not appear in Android Settings.")
+phone = BlockingDevice.get(LocalDevices(), "emulator-5554")
+phone.start_app("com.android.settings")
+if phone.wait_for_text("Network"):
     phone.tap_text("Network")
     phone.scroll("down")
     phone.key("back")
-    image = phone.screenshot()
+image = phone.screenshot()
+phone.close()
 ```
 
 La CLI también admite acciones directas sobre el dispositivo.
@@ -238,16 +250,7 @@ mobilerun device screen ui DEVICE
 
 ### Actualización desde 1.0
 
-Consulta la [tabla de migración a 2.0](CHANGELOG.md#upgrading-to-20). Esta versión requiere Core 3. Revisa tus complementos y versiones fijadas de dependencias antes de actualizar.
-Los programas que importan `AsyncMobilerun` o `AsyncDevice` desde `mobilerun_core` siguen necesitando Core 2.
-El ejemplo de grabación de abajo muestra cómo abrir un teléfono en la nube con Core 3.
-Los resultados en la nube y de macros conservan el nombre de la clase del dispositivo en `ExecutionResult.device`.
-Core 3 puede usar nombres de clase distintos para el mismo dispositivo. Lee `phone.id` para obtener el identificador real.
-Los enlaces de Functions son [opcionales](#functions).
-
-Cuando un recurso en la nube acepta `client=`, el cliente SDK proporcionado selecciona la cuenta y el endpoint.
-Pasar `api_key=` o `base_url=` junto con él emite un `DeprecationWarning`, incluso si son cadenas vacías.
-Omite esas anulaciones y cierra el cliente tú mismo al terminar.
+Esta versión requiere Core 3. Revisa tus complementos y versiones fijadas de dependencias antes de actualizar. Consulta la [tabla de migración a 2.0](CHANGELOG.md#upgrading-to-20) y las [notas de actualización](mobilerun/core/PHONES.md#upgrading-from-10).
 
 ### Grabaciones
 
@@ -299,7 +302,7 @@ Mantén privados los archivos locales YAML o JSON (`chmod 600` en POSIX). Para a
 
 ### Enmascaramiento
 
-Pasa las credenciales de Core seleccionadas en `resources=`. La captura enmascarada rechaza los manejadores respaldados por archivos. Core mantiene privados los valores en la nube, por lo que el framework no puede encontrarlos en campos de texto normales. Los manejadores individuales en la nube de Core dependen únicamente de la detección de campos de contraseña.
+Pasa las credenciales de Core seleccionadas en `resources=`. El enmascaramiento necesita sus valores en memoria, por lo que la captura enmascarada rechaza credenciales de archivo y de la nube.
 
 ```python
 from mobilerun_core.domains import EnvCredentials
@@ -332,22 +335,15 @@ mobilerun plugins list
 mobilerun agent run --help
 ```
 
-Con el [plugin de ejemplo echo](mobilerun/addons/README.md#add-options-to-an-installed-operator) y un emulador de Android ejecutándose como `emulator-5554`, prueba lo siguiente. Este operador funciona sin `mobilerun-agents`.
-
-```sh
-mobilerun agent run --operator echo --help
-mobilerun agent run "hello" --operator echo --uppercase --android -d emulator-5554
-```
-
-Coloca `--operator NAME` antes de las opciones del plugin. La CLI primero selecciona el operador y luego analiza sus opciones. De lo contrario, un valor del plugin como `-d` podría confundirse con una opción de dispositivo durante la primera pasada.
-
-Omite `--operator` para seleccionar el operador llamado `agent`. Con un complemento `mobilerun-agents` compatible instalado y configurado, esto puede consumir tokens de LLM.
+El operador predeterminado se llama `agent`. Instala el complemento `mobilerun-agents` y [elige un modelo](https://github.com/droidrun/mobilerun-agents#cli-setup), luego ejecuta un objetivo. Esto puede consumir tokens de LLM.
 
 ```sh
 mobilerun agent run "Open Settings" --android -d emulator-5554 --steps 10
 ```
 
-Cada operador controla su propio enmascaramiento. Revisa la ayuda del operador seleccionado antes de enviar datos sensibles. Usa `--no-record` para desactivar la grabación. El comando imprime la respuesta o el motivo del fallo, además del número de pasos y la ruta de grabación cuando están disponibles. El éxito se escribe en stdout (código 0) y el fallo en stderr (código 1). Ctrl-C sale con el código 130.
+Para ejecutar otro operador, añade `--operator NAME` antes de sus opciones. El [plugin de ejemplo echo](mobilerun/addons/README.md#add-options-to-an-installed-operator) funciona sin `mobilerun-agents`.
+
+Cada operador controla su propio enmascaramiento. Revisa la ayuda del operador seleccionado antes de enviar datos sensibles. Usa `--no-record` para desactivar la grabación. El comando imprime la respuesta o el motivo del fallo, además del número de pasos y la ruta de grabación cuando están disponibles. Pulsa Ctrl-C para detenerlo.
 
 El siguiente ejemplo de Python utiliza el complemento `mobilerun-agents` configurado.
 
@@ -361,22 +357,17 @@ async def lookup_order(email: str) -> str:
     return "A-17"
 
 
-async with await LocalDevices().get("emulator-5554") as phone:
-    agent = MobilerunAgent(tools=[lookup_order, phone.tap, phone.type])
+phone = await LocalDevices().get("emulator-5554")
+agent = MobilerunAgent(tools=[lookup_order, phone.tap, phone.type])
 
-    task = await agent.run(device=phone, task="Open the newest order")
-    result = await task.wait()
-    print(result.message)
+task = await agent.run(device=phone, task="Open the newest order")
+result = await task.wait()
+print(result.message)
+
+await phone.aclose()
 ```
 
-Usa `Tasks` cuando quieras listar o consultar varias ejecuciones. Con el mismo teléfono abierto y el agente configurado:
-
-```python
-from mobilerun import Tasks
-
-tasks = Tasks(device=phone, agent=agent)
-task = await tasks.run(task="Open the newest order")
-```
+Usa [`Tasks`](mobilerun/core/operator/README.md#start-a-local-task) cuando quieras listar o consultar varias ejecuciones.
 
 Todo lo que pases se suma a las acciones estándar del teléfono. Indica acciones concretas del teléfono, como `phone.tap`, para limitarlo a esas acciones. Incluye el teléfono completo en la lista para darle todas sus acciones. Pasa tus funciones directamente sin decorador. Si tienes un buzón abierto, puedes incluirlo en la misma lista:
 
@@ -384,7 +375,7 @@ Todo lo que pases se suma a las acciones estándar del teléfono. Indica accione
 agent = MobilerunAgent(tools=[lookup_order, phone.tap, phone.type, mailbox])
 ```
 
-Un modelo configurado puede consumir tokens de LLM.
+Para limitar los pasos o detener una ejecución, consulta [controles del agente](mobilerun/core/operator/README.md#limit-and-stop-a-local-agent).
 
 Prueba la [guía local de Tasks](tests/demos/LOCAL_TASKS.md) para ejecutar una tarea sin conexión, conectar un teléfono Android o integrar tu propio bucle de agente. El ejemplo sin conexión no necesita modelo, cuenta ni dispositivo.
 
@@ -430,20 +421,9 @@ async with PhoneNumbers() as numbers:
 # The number stays; release it with `mobilerun number release NUMBER_ID`.
 ```
 
-| Opción | CLI | Qué hace |
-| --- | --- | --- |
-| Incluido primero | `number create --plan included` | Usa la cuota incluida y luego alquila. |
-| Solo incluido | `number create --plan included_only` | Usa solo la cuota incluida; nunca alquila. |
-| Alquilar | `number create --plan rent` | Siempre alquila. |
-| ID existente | `number status NUMBER_ID` | Comprueba un número que ya tienes. |
-
-Si se omite el plan, se usa el valor predeterminado del servidor.
-
-Usa `numbers.get("NUMBER_ID")` para leer un número existente.
-`PhoneNumbers.create()` de Core está deshabilitado.
 Usa `mobilerun number create` para aprovisionar un número nuevo. Pueden aplicarse cargos.
 
-Consulta [numbers](mobilerun/core/phone_number/README.md).
+Consulta [numbers](mobilerun/core/phone_number/README.md#provision-a-number) para conocer los planes y el proceso de pago.
 
 ### Buzones
 
@@ -466,21 +446,9 @@ async with Mailboxes() as mailboxes:
     limited = Operator(tools=[mailbox.wait_for_otp])  # mailbox_wait_for_otp only
 ```
 
-| Opción | CLI | Qué hace |
-| --- | --- | --- |
-| Incluido primero | `mailbox create --plan included` | Usa la cuota incluida y luego alquila. |
-| Solo incluido | `mailbox create --plan included_only` | Usa solo la cuota incluida; nunca alquila. |
-| Alquilar | `mailbox create --plan rent` | Siempre alquila. |
-| ID existente | `mailbox status MAILBOX_ID` | Inspecciona un buzón antes de vincularlo. |
+Usa `mobilerun mailbox create` para aprovisionar un buzón nuevo. Pueden aplicarse cargos.
 
-Si se omite el plan, se usa el valor predeterminado del servidor.
-
-Consulta el [adaptador de recursos](mobilerun/core/extensions/README.md#resources).
-
-> [!NOTE]
-> Cuando se requiere pago, `mobilerun number create` abre la página de pago y espera (`--payment-timeout`).
-> El adaptador de buzones del Framework lanza `PaymentRequired` de forma predeterminada cuando es necesario pagar.
-> `Mailboxes.create()` de Core está deshabilitado. Usa `mobilerun mailbox create` para aprovisionar un buzón nuevo. Pueden aplicarse cargos.
+Consulta [mailboxes](mobilerun/core/extensions/README.md#mailboxes) para conocer los planes y el proceso de pago.
 
 ### Proxies
 
@@ -499,16 +467,7 @@ from mobilerun_core import ConnectProxyRef
 await phone.set_proxy(ConnectProxyRef("PROXY_ID"))
 ```
 
-| Opción | Crear con | Se ejecuta en |
-| --- | --- | --- |
-| Residencial estándar | `proxy create --type residential` | Teléfono en la nube; creación de teléfonos en la nube |
-| Residencial dedicado | `proxy create --type dedicated_residential` | Teléfono en la nube; creación de teléfonos en la nube |
-| Móvil | `proxy create --type mobile` | Teléfono en la nube; creación de teléfonos en la nube |
-| ID de Connect existente | `ConnectProxyRef("PROXY_ID")` / `proxy bind PROXY_ID DEVICE_ID` | Teléfono en la nube; creación de teléfonos en la nube |
-| SOCKS5 personalizado | `mobilerun.core.proxy.socks5_from_url(...)` | Teléfono en la nube |
-| HTTP personalizado | `await phone.set_proxy(HttpProxy(...))` | Android ADB local |
-
-Consulta [proxies](mobilerun/core/proxy/README.md).
+Consulta [proxies](mobilerun/core/proxy/README.md#choose-a-proxy) para proxies residenciales, móviles y personalizados.
 
 ### Webhooks
 
@@ -571,19 +530,9 @@ async def sign_in(phone, credential_id):
         return await agent.do(phone, "Sign in to the Shop app")
 ```
 
-La solicitud agrupa los nombres seleccionados por paquete en `credentials`. Las credenciales locales, otros tipos de recursos y operaciones fallan antes del envío.
-
-| Origen | Clase / CLI | Funciona con | Cuándo elegirlo |
-| --- | --- | --- | --- |
-| Bóveda en la nube | `tools=[login]` / `credentials save` | Tareas alojadas | Referencias de bóveda. |
-| Archivo local privado | `FileCredentials` / `credentials save --local` | Escritura local vía Android Portal | Credenciales almacenadas en un archivo privado. |
-| Variables de entorno | `EnvCredentials` / variables `MOBILERUN_SECRET_` | Escritura local vía Android Portal | Credenciales suministradas por el entorno. |
-
-Consulta [credentials](mobilerun/core/credentials/README.md).
+Consulta [credentials](mobilerun/core/credentials/README.md#credential-sources) para archivos locales y variables de entorno.
 
 ## Ejemplos
-
-Los fragmentos de Python usan `await` de nivel superior; salvo que se indique lo contrario, `phone` es una conexión asíncrona en la nube existente, cerrada como en [recursos alojados](#agent-tasks).
 
 ### QA móvil con un agente en la nube
 
@@ -594,27 +543,12 @@ mobilerun workspace apps upload app.apk  # prints the workspace App ID
 mobilerun device app install --app-id APP_ID --device DEVICE_ID
 mobilerun task run "Open Shop, sign in, add a T-shirt to the cart" --device DEVICE_ID
 mobilerun task trajectory TASK_ID
-mobilerun workspace apps remove APP_ID  # remove only the app uploaded above
+mobilerun workspace apps remove APP_ID  # only if this upload created it
 ```
 
 La CLI solicita confirmación antes de instalar la app. Usa `--yes` para instalaciones desatendidas.
 
-```python
-from mobilerun import Workspace
-from mobilerun_core import Devices
-from mobilerun.core.operator.cloud import CloudAgentOperator
-
-async with (
-    Devices() as devices,
-    await devices.get("DEVICE_ID") as phone,
-):
-    app = await Workspace().upload_app("app.apk")
-    await phone.install_app(app.identity)
-    agent = CloudAgentOperator()
-    result = await agent.do(phone, "Open Shop, sign in, add a T-shirt to the cart")
-    print(result.success)
-    await agent.expect(phone, "The cart shows 1 item")
-```
+Consulta la [versión en Python](mobilerun/core/EXAMPLES.md#mobile-qa-with-a-cloud-agent), que además comprueba el carrito.
 
 Las tareas y el almacenamiento utilizan primero las cuotas incluidas; después pueden aplicarse créditos prepago de IA y excedentes de pago permitidos; elimina la app subida cuando ya no sea necesaria.
 
@@ -631,21 +565,7 @@ mobilerun device cloud terminate DEVICE_ID
 mobilerun proxy release PROXY_ID
 ```
 
-```python
-from pydantic import BaseModel
-from mobilerun_core import Devices
-from mobilerun.core.operator.cloud import CloudAgentOperator
-
-class Price(BaseModel):
-    product: str
-    price: str
-    currency: str
-
-async with Devices() as devices, await devices.get("DEVICE_ID") as phone:  # from `device cloud create`
-    result = await CloudAgentOperator().do(phone, "Find the price of a T-shirt on Amazon Germany", output=Price)
-    print(result.output)
-# The phone keeps running until `mobilerun device cloud terminate DEVICE_ID`.
-```
+Consulta la [versión en Python](mobilerun/core/EXAMPLES.md#mobile-scraping-check-prices-by-country), que devuelve el precio como campos tipados.
 
 El tiempo de teléfono, el tráfico residencial y el uso de IA consumen primero las cuotas incluidas y después los saldos prepago y el excedente de pago permitido.
 
@@ -671,21 +591,7 @@ mobilerun task run "Enter the code CODE" --device DEVICE_ID
 mobilerun number release NUMBER_ID
 ```
 
-```python
-from datetime import datetime, timezone
-
-from mobilerun.core.operator.cloud import CloudAgentOperator
-from mobilerun.core.phone_number import wait_for_code
-from mobilerun_core import PhoneNumbers
-
-async with PhoneNumbers() as numbers:
-    number = await numbers.get("NUMBER_ID")
-    agent = CloudAgentOperator()
-    since = datetime.now(timezone.utc)
-    await agent.do(phone, f"Sign up in the Shop app with {number.phone_number} and stop at the code screen")
-    code = await wait_for_code(number, after=since)
-    await agent.do(phone, f"Enter the code {code}")
-```
+Consulta la [versión en Python](mobilerun/core/EXAMPLES.md#sign-up-with-a-fresh-phone-number), que espera al código.
 
 Los números utilizan primero la capacidad incluida o requieren pago; las tareas consumen créditos de IA incluidos, después créditos prepago y excedentes de pago permitidos.
 
@@ -707,32 +613,13 @@ Selecciona un vídeo para ver el recorrido completo.
 
 ## Functions
 
-Una Function es un pequeño script de Python con un punto de entrada tipado que la plataforma Mobilerun ejecuta por ti, por ejemplo como rutina. Instala el paquete opcional [`mobilerun-functions`](https://pypi.org/project/mobilerun-functions/) con sus enlaces de dispositivo para ejecutar el siguiente ejemplo.
+Una Function es un pequeño script de Python con un punto de entrada tipado que la plataforma Mobilerun ejecuta por ti, por ejemplo como rutina. Instala el paquete opcional [`mobilerun-functions`](https://pypi.org/project/mobilerun-functions/) con sus enlaces de dispositivo para ejecutarla.
 
 ```bash
 pip install 'mobilerun[functions]'
 ```
 
-```python
-from pydantic import BaseModel
-
-from mobilerun_functions import script
-
-
-class Input(BaseModel):
-    name: str = "world"
-
-
-class Output(BaseModel):
-    message: str
-
-
-@script
-def main(input: Input) -> Output:
-    return Output(message=f"Hello, {input.name}!")
-```
-
-Un script importa únicamente desde `mobilerun_functions`. `@script` (Functions, el punto de entrada que se ejecuta en cada ejecución) y `@tool` (este framework, un método de `Extension` invocable por agentes) son independientes: `@tool` nunca marca un punto de entrada de Function, y el código propio de Mobilerun nunca importa `mobilerun_functions`.
+Consulta [Functions](mobilerun/addons/README.md#functions) para ver un script completo.
 
 ## Extender Mobilerun
 
@@ -774,25 +661,7 @@ Consulta [operators](mobilerun/core/operator/README.md#build-your-own-operator).
 
 ### Publicar un comando de CLI
 
-Registra un comando de [Click](https://click.palletsprojects.com) como punto de entrada en el `pyproject.toml` del complemento:
-
-```toml
-[project.entry-points."mobilerun.cli"]
-hello = "example_plugin.cli:hello"
-```
-
-```python
-# example_plugin/cli.py
-import click
-
-PLUGIN_API_VERSION = 1
-
-@click.command()
-def hello():
-    click.echo("Hello from a plugin")
-```
-
-Ahora `mobilerun hello` muestra el saludo. Consulta [plugins](mobilerun/addons/README.md#write-a-plugin).
+Registra un comando de [Click](https://click.palletsprojects.com) como punto de entrada en el `pyproject.toml` del complemento y aparecerá como un comando de `mobilerun`. Consulta [plugins](mobilerun/addons/README.md#write-a-plugin).
 
 ## Configuración
 
@@ -800,8 +669,8 @@ Los ajustes son variables de entorno. Defínelas en la shell o en CI:
 
 | Variable | Efecto | Valor predeterminado |
 | --- | --- | --- |
-| `MOBILERUN_API_KEY` | Clave de API en la nube para Python y CI. | Inicio de sesión guardado |
-| `MOBILERUN_LOG_LEVEL` | `quiet`, `normal`, `verbose` o `debug`. | `normal` |
+| `MOBILERUN_API_KEY` | Clave de API en la nube para Python y CI. | Inicio de sesión guardado para la CLI |
+| `MOBILERUN_LOG_LEVEL` | `debug` muestra la salida de depuración de las ejecuciones del agente. | Sin definir |
 | `MOBILERUN_USER_CONFIG_DIR` | Carpeta para configuración, credenciales, grabaciones y macros. | Carpeta de configuración de usuario |
 | `MOBILERUN_CONFIG` | Ruta a otro archivo `config.yaml`. | `config.yaml` en la carpeta de configuración |
 | `MOBILERUN_RUNS_DIR` | Dónde se guardan las grabaciones. | `runs` en la carpeta de configuración |
@@ -816,7 +685,7 @@ Para omitir el argumento `DEVICE`, guarda un dispositivo predeterminado:
 mobilerun device set-default DEVICE
 ```
 
-El framework en sí no envía eventos de telemetría. Consulta [configuración](mobilerun/config/README.md), [ajustes de macros](mobilerun/macro/README.md) y [telemetría](mobilerun/telemetry/README.md).
+Después de que un comando de dispositivo se complete correctamente, la CLI informa de la plataforma y el backend como máximo una vez por día UTC y por instalación. Define `DO_NOT_TRACK=1` para desactivarlo. Consulta [configuración](mobilerun/config/README.md), [ajustes de macros](mobilerun/macro/README.md) y [telemetría](mobilerun/telemetry/README.md).
 
 ## Preguntas frecuentes
 
@@ -836,7 +705,7 @@ El framework en sí no envía eventos de telemetría. Consulta [configuración](
 
 ## Comentarios y comunidad
 
-Tus comentarios son muy bienvenidos: qué flujos móviles funcionaron y qué obstáculos encontraste. Informa de errores o sugiere funciones en [GitHub Issues](https://github.com/droidrun/mobilerun/issues), o únete a la conversación en [Discord](https://discord.gg/ZZbKEZZkwK), [Telegram](https://t.me/+_r43WkbbyiA1OGUy) o [X](https://x.com/mobilerun_ai).
+Tus comentarios son muy bienvenidos: qué flujos móviles funcionaron y qué obstáculos encontraste. Informa de errores o sugiere funciones en [GitHub Issues](https://github.com/droidrun/mobilerun/issues), o únete a la conversación en [Discord](https://discord.gg/ZZbKEZZkwK), [Telegram](https://t.me/+_r43WkbbyiA1OGUy) o [X](https://x.com/usematix).
 
 ## Contribuir
 

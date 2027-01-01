@@ -3,7 +3,7 @@
   "owner": "droidrun",
   "repo": "mobilerun",
   "default_branch": "main",
-  "stargazers_count": 10556,
+  "stargazers_count": 10608,
   "topics": [
     "agent-testing",
     "ai",
@@ -31,8 +31,8 @@
   "source": {
     "lang": "en",
     "path": "README.md",
-    "sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-    "committed_at": "2026-12-29T10:48:40Z"
+    "sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+    "committed_at": "2026-12-31T10:25:43Z"
   },
   "descriptions": {
     "de": "Open-Source-Framework für mobile Automatisierung unter Android und iOS. Nutze Python, CLI oder MCP, um lokale Geräte und Emulatoren zu steuern oder Cloud-Smartphone-Flotten im großen Maßstab zu automatisieren. Automatisiere App-Workflows, teste Apps, führe Benchmarks aus und entwickle LLM-gestützte Mobile-Use-KI-Agenten. 🤖",
@@ -47,36 +47,36 @@
   },
   "translations": {
     "de": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     },
     "es": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     },
     "fr": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     },
     "ja": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     },
     "ko": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     },
     "pt": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     },
     "ru": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     },
     "zh": {
-      "source_sha": "0ca281cf2d7fcf0b580475afd0c777d34644a2cd",
-      "translated_at": "2026-12-29T13:30:21Z"
+      "source_sha": "fbe4670e21cd89b98fdfcfba79b41800cf7320cd",
+      "translated_at": "2027-01-01T00:02:36Z"
     }
   }
 }
