@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "updated_at": "2027-01-01T00:01:00.748Z",
+  "repos": [
+    {
+      "rank": 1,
+      "owner": "0x0funky",
+      "repo": "agent-sprite-forge",
+      "url": "https://github.com/0x0funky/agent-sprite-forge",
+      "description": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+      "descriptions": {
+        "de": "Agent-Skills, die eine Anfrage in 2D-Spielgrafik verwandeln: Charaktere, Bewegungen, Karten und inzwischen ganze Spiele, die du im Browser spielen kannst.",
+        "en": "Agent skills that turn a request into 2D game art: characters, moves, maps, and now whole games you can play in the browser.",
+        "es": "Skills de agentes que convierten una petición en arte de juego 2D: personajes, movimientos, mapas y ahora juegos completos que puedes jugar en el navegador.",
+        "fr": "Des skills d'agents qui transforment une demande en art de jeu 2D : personnages, mouvements, cartes et désormais des jeux complets jouables dans le navigateur.",
+        "ja": "リクエストを 2D ゲームアートに変える Agent スキル：キャラクター、モーション、マップ、そして今ではブラウザで遊べるゲーム全体まで。",
+        "ko": "요청을 2D 게임 아트로 바꿔 주는 Agent 스킬: 캐릭터, 동작, 맵, 그리고 이제는 브라우저에서 플레이할 수 있는 완성된 게임까지.",
+        "pt": "Skills de agentes que transformam um pedido em arte de jogo 2D: personagens, movimentos, mapas e agora jogos completos que você pode jogar no navegador.",
+        "ru": "Навыки агентов, превращающие запрос в 2D-игровую графику: персонажи, движения, карты и теперь целые игры, в которые можно играть в браузере.",
+        "zh": "将请求转化为 2D 游戏美术的 Agent 技能：角色、动作、地图，如今还能生成可在浏览器中游玩的完整游戏。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 15923,
+      "forks": 1288,
+      "today_stars": 1260,
+      "built_by": [
+        {
+          "username": "0x0funky",
+          "profile_url": "https://github.com/0x0funky",
+          "avatar": "https://avatars.githubusercontent.com/u/148287731?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "hwl668",
+          "profile_url": "https://github.com/hwl668",
+          "avatar": "https://avatars.githubusercontent.com/u/219405606?s=40&v=4"
+        },
+        {
+          "username": "freespace8",
+          "profile_url": "https://github.com/freespace8",
+          "avatar": "https://avatars.githubusercontent.com/u/4084411?s=40&v=4"
+        },
+        {
+          "username": "rudycelekli",
+          "profile_url": "https://github.com/rudycelekli",
+          "avatar": "https://avatars.githubusercontent.com/u/47457359?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "owner": "mattpocock",
+      "repo": "skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "Skills for Real Engineers. Straight from my .agents directory.",
+      "descriptions": {
+        "de": "Skills für echte Entwickler. Direkt aus meinem .agents-Verzeichnis.",
+        "en": "Skills for Real Engineers. Straight from my .agents directory.",
+        "es": "Skills para ingenieros de verdad. Directamente desde mi directorio .agents.",
+        "fr": "Des skills pour de vrais ingénieurs. Tout droit sortis de mon répertoire .agents.",
+        "ja": "現場のエンジニアのためのスキル集。私の .agents ディレクトリからそのまま公開。",
+        "ko": "실전 엔지니어를 위한 스킬 모음. 내 .agents 디렉토리에서 그대로 가져왔습니다.",
+        "pt": "Skills para engenheiros de verdade. Direto do meu diretório .agents.",
+        "ru": "Навыки для настоящих инженеров. Прямо из моего каталога .agents.",
+        "zh": "面向实战工程师的 Skills 集合，直接出自我的 .agents 目录。"
+      },
+      "language": "Shell",
+      "language_color": "#89e051",
+      "stars": 363584,
+      "forks": 30739,
+      "today_stars": 1489,
+      "built_by": [
+        {
+          "username": "mattpocock",
+          "profile_url": "https://github.com/mattpocock",
+          "avatar": "https://avatars.githubusercontent.com/u/28293365?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "joelhooks",
+          "profile_url": "https://github.com/joelhooks",
+          "avatar": "https://avatars.githubusercontent.com/u/86834?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "owner": "KeygraphHQ",
+      "repo": "shannon",
+      "url": "https://github.com/KeygraphHQ/shannon",
+      "description": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+      "descriptions": {
+        "de": "Shannon ist ein AI-Pentester für Webanwendungen und APIs. Es analysiert Ihren Quellcode, identifiziert Angriffsvektoren und führt echte Exploits aus, um Schwachstellen nachzuweisen, bevor sie in die Produktion gelangen.",
+        "en": "Shannon is an AI pentester for web applications and APIs. It analyzes your source code, identifies attack vectors, and executes real exploits to prove vulnerabilities before they reach production.",
+        "es": "Shannon es un pentester de AI para aplicaciones web y APIs. Analiza tu código fuente, identifica vectores de ataque y ejecuta exploits reales para demostrar vulnerabilidades antes de que lleguen a producción.",
+        "fr": "Shannon est un pentester AI pour les applications web et les API. Il analyse votre code source, identifie les vecteurs d'attaque et exécute de véritables exploits pour prouver les vulnérabilités avant qu'elles n'atteignent la production.",
+        "ja": "Shannon は Web アプリケーションと API 向けの AI ペンテスターです。ソースコードを分析し、攻撃ベクトルを特定し、実際のエクスプロイトを実行して、本番環境に到達する前に脆弱性を証明します。",
+        "ko": "Shannon은 웹 애플리케이션과 API를 위한 AI 펜테스터입니다. 소스 코드를 분석하고 공격 벡터를 식별하며, 실제 익스플로이트를 실행해 프로덕션에 도달하기 전에 취약점을 입증합니다.",
+        "pt": "Shannon é um pentester de AI para aplicações web e APIs. Ele analisa seu código-fonte, identifica vetores de ataque e executa exploits reais para comprovar vulnerabilidades antes que cheguem à produção.",
+        "ru": "Shannon — это AI-пентестер для веб-приложений и API. Он анализирует исходный код, выявляет векторы атак и выполняет реальные эксплойты, чтобы доказать наличие уязвимостей до выхода в продакшен.",
+        "zh": "Shannon 是一款面向 Web 应用和 API 的 AI 渗透测试工具。它会分析你的源代码、识别攻击向量，并执行真实漏洞利用，在生产环境上线前证明漏洞的存在。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 55990,
+      "forks": 6609,
+      "today_stars": 207,
+      "built_by": [
+        {
+          "username": "ajmallesh",
+          "profile_url": "https://github.com/ajmallesh",
+          "avatar": "https://avatars.githubusercontent.com/u/178829317?s=40&v=4"
+        },
+        {
+          "username": "ezl-keygraph",
+          "profile_url": "https://github.com/ezl-keygraph",
+          "avatar": "https://avatars.githubusercontent.com/u/252853768?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "keygraphVarun",
+          "profile_url": "https://github.com/keygraphVarun",
+          "avatar": "https://avatars.githubusercontent.com/u/182007681?s=40&v=4"
+        },
+        {
+          "username": "george-keygraph",
+          "profile_url": "https://github.com/george-keygraph",
+          "avatar": "https://avatars.githubusercontent.com/u/244620289?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 4,
+      "owner": "opendatalab",
+      "repo": "MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+      "descriptions": {
+        "de": "Wandelt komplexe Dokumente wie PDFs und Office-Dokumente in LLM-fähiges Markdown/JSON für deine agentischen Workflows um.",
+        "en": "Transforms complex documents like PDFs and Office docs into LLM-ready markdown/JSON for your Agentic workflows.",
+        "es": "Transforma documentos complejos como PDFs y documentos de Office en markdown/JSON listo para LLM para tus flujos de trabajo agénticos.",
+        "fr": "Transforme des documents complexes comme les PDF et les documents Office en markdown/JSON prêt pour les LLM pour vos workflows agentiques.",
+        "ja": "PDF や Office ドキュメントなどの複雑な文書を、エージェントワークフロー向けの LLM 対応 markdown/JSON に変換します。",
+        "ko": "PDF 및 Office 문서와 같은 복잡한 문서를 에이전트 워크플로용 LLM 지원 markdown/JSON으로 변환합니다.",
+        "pt": "Transforma documentos complexos como PDFs e documentos do Office em markdown/JSON pronto para LLM para seus fluxos de trabalho agênticos.",
+        "ru": "Преобразует сложные документы, такие как PDF и документы Office, в готовый для LLM markdown/JSON для ваших агентных рабочих процессов.",
+        "zh": "将 PDF 和 Office 文档等复杂文档转换为适用于智能体工作流的 LLM 就绪 markdown/JSON。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 90562,
+      "forks": 7270,
+      "today_stars": 968,
+      "built_by": [
+        {
+          "username": "myhloli",
+          "profile_url": "https://github.com/myhloli",
+          "avatar": "https://avatars.githubusercontent.com/u/11393164?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Sidney233",
+          "profile_url": "https://github.com/Sidney233",
+          "avatar": "https://avatars.githubusercontent.com/u/54933042?s=40&v=4"
+        },
+        {
+          "username": "dt-yy",
+          "profile_url": "https://github.com/dt-yy",
+          "avatar": "https://avatars.githubusercontent.com/u/102640628?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 5,
+      "owner": "soxoj",
+      "repo": "maigret",
+      "url": "https://github.com/soxoj/maigret",
+      "description": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+      "descriptions": {
+        "de": "🕵️‍♂️ Erstellt ein Dossier über eine Person anhand des Benutzernamens aus 30K Websites",
+        "en": "🕵️‍♂️ Collect a dossier on a person by username from 30K websites",
+        "es": "🕵️‍♂️ Recopila un expediente sobre una persona a partir del nombre de usuario en 30K sitios web",
+        "fr": "🕵️‍♂️ Rassemble un dossier sur une personne à partir du nom d'utilisateur sur 30K sites web",
+        "ja": "🕵️‍♂️ 30K の Web サイトからユーザー名で人物の調査資料を収集",
+        "ko": "🕵️‍♂️ 30K개의 웹사이트에서 사용자 이름으로 인물에 대한 자료를 수집",
+        "pt": "🕵️‍♂️ Reúne um dossiê sobre uma pessoa a partir do nome de usuário em 30K sites",
+        "ru": "🕵️‍♂️ Собирает досье на человека по имени пользователя из 30K веб-сайтов",
+        "zh": "🕵️‍♂️ 通过用户名从 30K 个网站收集个人档案"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 42921,
+      "forks": 3573,
+      "today_stars": 152,
+      "built_by": [
+        {
+          "username": "soxoj",
+          "profile_url": "https://github.com/soxoj",
+          "avatar": "https://avatars.githubusercontent.com/u/31013580?s=40&v=4"
+        },
+        {
+          "username": "kustermariocoding",
+          "profile_url": "https://github.com/kustermariocoding",
+          "avatar": "https://avatars.githubusercontent.com/u/99247491?s=40&v=4"
+        },
+        {
+          "username": "GeneralTony007",
+          "profile_url": "https://github.com/GeneralTony007",
+          "avatar": "https://avatars.githubusercontent.com/u/144252170?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 6,
+      "owner": "firecrawl",
+      "repo": "firecrawl",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "descriptions": {
+        "de": "Firecrawl ist die Wissensinfrastruktur, die Ihre Agents intelligenter macht. Es verbindet Ihre Agents mit dem Web und mit Alexandria, unserer Bibliothek für alles andere.",
+        "en": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+        "es": "Firecrawl es la infraestructura de conocimiento para hacer más inteligentes a tus agentes. Conecta tus agentes con la web y con Alexandria, nuestra biblioteca de todo lo demás.",
+        "fr": "Firecrawl est l'infrastructure de connaissances qui rend vos agents plus intelligents. Elle connecte vos agents au web et à Alexandria, notre bibliothèque de tout le reste.",
+        "ja": "Firecrawl はエージェントをより賢くするための知識インフラです。エージェントを Web と、その他すべてを収めたライブラリ Alexandria に接続します。",
+        "ko": "Firecrawl은 에이전트를 더 똑똑하게 만드는 지식 인프라입니다. 에이전트를 웹과, 그 외 모든 것을 담은 라이브러리 Alexandria에 연결합니다.",
+        "pt": "Firecrawl é a infraestrutura de conhecimento para tornar seus agentes mais inteligentes. Conecta seus agentes à web e ao Alexandria, nossa biblioteca de todo o resto.",
+        "ru": "Firecrawl — это инфраструктура знаний, делающая ваших агентов умнее. Она подключает агентов к вебу и к Alexandria, нашей библиотеке всего остального.",
+        "zh": "Firecrawl 是让智能体更聪明的知识基础设施。它将智能体连接到 Web，以及我们的综合资料库 Alexandria。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 227340,
+      "forks": 11852,
+      "today_stars": 1189,
+      "built_by": [
+        {
+          "username": "mogery",
+          "profile_url": "https://github.com/mogery",
+          "avatar": "https://avatars.githubusercontent.com/u/66118807?s=40&v=4"
+        },
+        {
+          "username": "nickscamara",
+          "profile_url": "https://github.com/nickscamara",
+          "avatar": "https://avatars.githubusercontent.com/u/20311743?s=40&v=4"
+        },
+        {
+          "username": "rafaelsideguide",
+          "profile_url": "https://github.com/rafaelsideguide",
+          "avatar": "https://avatars.githubusercontent.com/u/150964962?s=40&v=4"
+        },
+        {
+          "username": "abimaelmartell",
+          "profile_url": "https://github.com/abimaelmartell",
+          "avatar": "https://avatars.githubusercontent.com/u/1450169?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 7,
+      "owner": "shinyobjectz",
+      "repo": "raea",
+      "url": "https://github.com/shinyobjectz/raea",
+      "description": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
+      "descriptions": {
+        "de": "Render Anything Engine: Sag deiner AI, was sie erstellen soll. Videos, Motion Graphics, 3D und Spiele in TypeScript, mit Solid und Three.js, gerendert auf deiner eigenen GPU. macOS, Linux und Windows.",
+        "en": "Render Anything Engine: tell your AI what to make. Videos, motion graphics, 3D and games in TypeScript, with Solid and Three.js, rendered on your own GPU. macOS, Linux and Windows.",
+        "es": "Render Anything Engine: dile a tu AI qué crear. Videos, motion graphics, 3D y juegos en TypeScript, con Solid y Three.js, renderizados en tu propia GPU. macOS, Linux y Windows.",
+        "fr": "Render Anything Engine : dites à votre AI quoi créer. Vidéos, motion graphics, 3D et jeux en TypeScript, avec Solid et Three.js, rendus sur votre propre GPU. macOS, Linux et Windows.",
+        "ja": "Render Anything Engine：AI に作りたいものを伝えるだけ。TypeScript で動画、モーショングラフィックス、3D、ゲームを Solid と Three.js で制作し、自分の GPU でレンダリング。macOS、Linux、Windows に対応。",
+        "ko": "Render Anything Engine: AI에게 만들 것을 말하세요. TypeScript로 비디오, 모션 그래픽, 3D, 게임을 Solid와 Three.js로 제작하고 자체 GPU에서 렌더링합니다. macOS, Linux, Windows 지원.",
+        "pt": "Render Anything Engine: diga à sua AI o que criar. Vídeos, motion graphics, 3D e jogos em TypeScript, com Solid e Three.js, renderizados na sua própria GPU. macOS, Linux e Windows.",
+        "ru": "Render Anything Engine: скажите своему AI, что создать. Видео, моушн-графика, 3D и игры на TypeScript, с Solid и Three.js, рендеринг на вашем собственном GPU. macOS, Linux и Windows.",
+        "zh": "Render Anything Engine：告诉你的 AI 要制作什么。使用 TypeScript、Solid 和 Three.js 制作视频、动态图形、3D 和游戏，并在你自己的 GPU 上渲染。支持 macOS、Linux 和 Windows。"
+      },
+      "language": "TypeScript",
+      "language_color": "#3178c6",
+      "stars": 9539,
+      "forks": 684,
+      "today_stars": 318,
+      "built_by": [
+        {
+          "username": "shinyobjectz",
+          "profile_url": "https://github.com/shinyobjectz",
+          "avatar": "https://avatars.githubusercontent.com/u/198368214?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Sarverott",
+          "profile_url": "https://github.com/Sarverott",
+          "avatar": "https://avatars.githubusercontent.com/u/29676193?s=40&v=4"
+        },
+        {
+          "username": "JimGHTB12",
+          "profile_url": "https://github.com/JimGHTB12",
+          "avatar": "https://avatars.githubusercontent.com/u/292991971?s=40&v=4"
+        },
+        {
+          "username": "SirSicard",
+          "profile_url": "https://github.com/SirSicard",
+          "avatar": "https://avatars.githubusercontent.com/u/69670970?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 8,
+      "owner": "hatchet-dev",
+      "repo": "hatchet",
+      "url": "https://github.com/hatchet-dev/hatchet",
+      "description": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+      "descriptions": {
+        "de": "🪓 Eine Orchestrierungs-Engine für Hintergrundaufgaben, AI-Agenten und dauerhafte Workflows",
+        "en": "🪓 An orchestration engine for background tasks, AI agents, and durable workflows",
+        "es": "🪓 Un motor de orquestación para tareas en segundo plano, agentes de AI y workflows duraderos",
+        "fr": "🪓 Un moteur d'orchestration pour les tâches en arrière-plan, les agents AI et les workflows durables",
+        "ja": "🪓 バックグラウンドタスク、AI エージェント、耐久性のあるワークフロー向けのオーケストレーションエンジン",
+        "ko": "🪓 백그라운드 작업, AI 에이전트, 내구성 있는 워크플로를 위한 오케스트레이션 엔진",
+        "pt": "🪓 Um mecanismo de orquestração para tarefas em segundo plano, agentes de AI e workflows duráveis",
+        "ru": "🪓 Механизм оркестрации для фоновых задач, AI-агентов и долговечных workflow",
+        "zh": "🪓 面向后台任务、AI 智能体和持久化工作流的编排引擎"
+      },
+      "language": "Go",
+      "language_color": "#00ADD8",
+      "stars": 8747,
+      "forks": 597,
+      "today_stars": 35,
+      "built_by": [
+        {
+          "username": "abelanger5",
+          "profile_url": "https://github.com/abelanger5",
+          "avatar": "https://avatars.githubusercontent.com/u/25448214?s=40&v=4"
+        },
+        {
+          "username": "mrkaye97",
+          "profile_url": "https://github.com/mrkaye97",
+          "avatar": "https://avatars.githubusercontent.com/u/44219491?s=40&v=4"
+        },
+        {
+          "username": "grutt",
+          "profile_url": "https://github.com/grutt",
+          "avatar": "https://avatars.githubusercontent.com/u/17765478?s=40&v=4"
+        },
+        {
+          "username": "mnafees",
+          "profile_url": "https://github.com/mnafees",
+          "avatar": "https://avatars.githubusercontent.com/u/1763885?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 9,
+      "owner": "bytedance",
+      "repo": "deer-flow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "description": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+      "descriptions": {
+        "de": "Ein Open-Source-SuperAgent-Harness für langfristige Aufgaben, der recherchiert, programmiert und erstellt. Mit Sandboxes, Memories, Tools, Skills, Subagents und Message Gateway bewältigt er Aufgaben unterschiedlicher Komplexität, die von Minuten bis Stunden dauern können.",
+        "en": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message gateway, it handles different levels of tasks that could take minutes to hours.",
+        "es": "Un harness SuperAgent de código abierto para horizontes largos que investiga, programa y crea. Con la ayuda de sandboxes, memorias, herramientas, skills, subagentes y message gateway, maneja tareas de distintos niveles que pueden durar de minutos a horas.",
+        "fr": "Un harness SuperAgent open source à long horizon qui recherche, code et crée. Grâce aux sandboxes, mémoires, outils, skills, subagents et message gateway, il gère des tâches de différents niveaux pouvant durer de quelques minutes à plusieurs heures.",
+        "ja": "調査、コーディング、制作を行うオープンソースの長期タスク向け SuperAgent ハーネス。サンドボックス、メモリ、ツール、スキル、サブエージェント、メッセージゲートウェイを活用し、数分から数時間かかるさまざまなレベルのタスクを処理します。",
+        "ko": "조사, 코딩, 제작을 수행하는 오픈소스 장기 작업용 SuperAgent 하네스입니다. 샌드박스, 메모리, 도구, 스킬, 서브에이전트, 메시지 게이트웨이를 활용해 몇 분에서 몇 시간까지 걸릴 수 있는 다양한 수준의 작업을 처리합니다.",
+        "pt": "Um harness SuperAgent de código aberto para longos horizontes que pesquisa, programa e cria. Com o auxílio de sandboxes, memórias, ferramentas, skills, subagentes e message gateway, ele lida com tarefas de diferentes níveis que podem levar de minutos a horas.",
+        "ru": "Открытый harness SuperAgent для долгосрочных задач, который исследует, программирует и создаёт. С помощью sandbox-сред, памяти, инструментов, навыков, субагентов и message gateway он справляется с задачами разного уровня, занимающими от минут до часов.",
+        "zh": "一个开源的长程 SuperAgent harness，可进行研究、编码和创作。借助沙箱、记忆、工具、技能、子智能体和消息网关，它能处理从数分钟到数小时不等的不同层级任务。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 88262,
+      "forks": 12642,
+      "today_stars": 376,
+      "built_by": [
+        {
+          "username": "WillemJiang",
+          "profile_url": "https://github.com/WillemJiang",
+          "avatar": "https://avatars.githubusercontent.com/u/219644?s=40&v=4"
+        },
+        {
+          "username": "MagicCube",
+          "profile_url": "https://github.com/MagicCube",
+          "avatar": "https://avatars.githubusercontent.com/u/1003147?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "hetaoBackend",
+          "profile_url": "https://github.com/hetaoBackend",
+          "avatar": "https://avatars.githubusercontent.com/u/45447813?s=40&v=4"
+        },
+        {
+          "username": "henry-byted",
+          "profile_url": "https://github.com/henry-byted",
+          "avatar": "https://avatars.githubusercontent.com/u/209858577?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 10,
+      "owner": "physicsdolphin",
+      "repo": "nv-uefi-unlocker",
+      "url": "https://github.com/physicsdolphin/nv-uefi-unlocker",
+      "description": "UEFI pre-driver NVIDIA GPU unlocker ( SS+rebar+GPC/TPC etc.) for Windows Linux Hackintosh and all EFI-bootable system (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+      "descriptions": {
+        "de": "UEFI-Pre-Driver-NVIDIA-GPU-Unlocker (SS+rebar+GPC/TPC usw.) für Windows, Linux, Hackintosh und alle EFI-bootfähigen Systeme (Rust): SEC2-Scrubber -> FWSEC/WPR2 -> signierter Booter -> universelle falcgen-Payload für beliebige PLM-Angriffe. Verifiziert auf den meisten RTX 20/30/40- und GTX 16-Serien.",
+        "en": "UEFI pre-driver NVIDIA GPU unlocker (SS+rebar+GPC/TPC etc.) for Windows, Linux, Hackintosh and all EFI-bootable systems (Rust): SEC2 scrubber -> FWSEC/WPR2 -> signed Booter -> general-purpose arbitrary-PLM-attack falcgen-payload. Verified on most RTX 20 30 40 & GTX 16 Series.",
+        "es": "Desbloqueador de GPU NVIDIA en pre-driver UEFI (SS+rebar+GPC/TPC, etc.) para Windows, Linux, Hackintosh y todos los sistemas con arranque EFI (Rust): SEC2 scrubber -> FWSEC/WPR2 -> Booter firmado -> falcgen-payload de propósito general para ataques PLM arbitrarios. Verificado en la mayoría de las series RTX 20, 30, 40 y GTX 16.",
+        "fr": "Déverrouilleur de GPU NVIDIA en pré-driver UEFI (SS+rebar+GPC/TPC, etc.) pour Windows, Linux, Hackintosh et tous les systèmes amorçables en EFI (Rust) : SEC2 scrubber -> FWSEC/WPR2 -> Booter signé -> falcgen-payload polyvalent pour attaques PLM arbitraires. Vérifié sur la plupart des séries RTX 20, 30, 40 et GTX 16.",
+        "ja": "Windows、Linux、Hackintosh およびすべての EFI ブート可能システム向けの UEFI プリドライバー NVIDIA GPU アンロッカー（SS+rebar+GPC/TPC など、Rust 製）：SEC2 scrubber -> FWSEC/WPR2 -> 署名付き Booter -> 汎用の任意 PLM 攻撃用 falcgen-payload。ほとんどの RTX 20/30/40 および GTX 16 シリーズで検証済み。",
+        "ko": "Windows, Linux, Hackintosh 및 모든 EFI 부팅 가능 시스템을 위한 UEFI 프리드라이버 NVIDIA GPU 언로커(SS+rebar+GPC/TPC 등, Rust): SEC2 scrubber -> FWSEC/WPR2 -> 서명된 Booter -> 범용 임의 PLM 공격용 falcgen-payload. 대부분의 RTX 20/30/40 및 GTX 16 시리즈에서 검증됨.",
+        "pt": "Desbloqueador de GPU NVIDIA em pré-driver UEFI (SS+rebar+GPC/TPC etc.) para Windows, Linux, Hackintosh e todos os sistemas com boot EFI (Rust): SEC2 scrubber -> FWSEC/WPR2 -> Booter assinado -> falcgen-payload de propósito geral para ataques PLM arbitrários. Verificado na maioria das séries RTX 20, 30, 40 e GTX 16.",
+        "ru": "UEFI-разблокировщик NVIDIA GPU на уровне pre-driver (SS+rebar+GPC/TPC и т. д.) для Windows, Linux, Hackintosh и всех систем с EFI-загрузкой (Rust): SEC2 scrubber -> FWSEC/WPR2 -> подписанный Booter -> универсальный falcgen-payload для произвольных PLM-атак. Проверено на большинстве серий RTX 20, 30, 40 и GTX 16.",
+        "zh": "适用于 Windows、Linux、Hackintosh 及所有支持 EFI 启动系统的 UEFI 预驱动 NVIDIA GPU 解锁工具（SS+rebar+GPC/TPC 等，Rust 编写）：SEC2 scrubber -> FWSEC/WPR2 -> 已签名 Booter -> 通用任意 PLM 攻击 falcgen-payload。已在大多数 RTX 20/30/40 及 GTX 16 系列上验证。"
+      },
+      "language": "Rust",
+      "language_color": "#dea584",
+      "stars": 7746,
+      "forks": 553,
+      "today_stars": 1774,
+      "built_by": [
+        {
+          "username": "physicsdolphin",
+          "profile_url": "https://github.com/physicsdolphin",
+          "avatar": "https://avatars.githubusercontent.com/u/93106514?s=40&v=4"
+        },
+        {
+          "username": "claude",
+          "profile_url": "https://github.com/claude",
+          "avatar": "https://avatars.githubusercontent.com/u/81847?s=40&v=4"
+        },
+        {
+          "username": "Catnip202X",
+          "profile_url": "https://github.com/Catnip202X",
+          "avatar": "https://avatars.githubusercontent.com/u/35616917?s=40&v=4"
+        },
+        {
+          "username": "steppergg",
+          "profile_url": "https://github.com/steppergg",
+          "avatar": "https://avatars.githubusercontent.com/u/182636351?s=40&v=4"
+        },
+        {
+          "username": "Unbistrackted",
+          "profile_url": "https://github.com/Unbistrackted",
+          "avatar": "https://avatars.githubusercontent.com/u/112902220?s=40&v=4"
+        }
+      ]
+    },
+    {
+      "rank": 11,
+      "owner": "OpenBMB",
+      "repo": "MiniCPM-o",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "description": "See, listen, and speak while thinking and acting.",
+      "descriptions": {
+        "de": "Sehen, hören und sprechen, während es denkt und handelt.",
+        "en": "See, listen, and speak while thinking and acting.",
+        "es": "Ver, escuchar y hablar mientras piensa y actúa.",
+        "fr": "Voir, écouter et parler tout en réfléchissant et en agissant.",
+        "ja": "考え、行動しながら、見て、聞いて、話す。",
+        "ko": "생각하고 행동하면서 보고, 듣고, 말합니다.",
+        "pt": "Ver, ouvir e falar enquanto pensa e age.",
+        "ru": "Видит, слушает и говорит, одновременно размышляя и действуя.",
+        "zh": "边思考边行动，同时看、听、说。"
+      },
+      "language": "Python",
+      "language_color": "#3572A5",
+      "stars": 28031,
+      "forks": 2207,
+      "today_stars": 213,
+      "built_by": [
+        {
+          "username": "yiranyyu",
+          "profile_url": "https://github.com/yiranyyu",
+          "avatar": "https://avatars.githubusercontent.com/u/28106858?s=40&v=4"
+        },
+        {
+          "username": "tc-mb",
+          "profile_url": "https://github.com/tc-mb",
+          "avatar": "https://avatars.githubusercontent.com/u/157115220?s=40&v=4"
+        },
+        {
+          "username": "iceflame89",
+          "profile_url": "https://github.com/iceflame89",
+          "avatar": "https://avatars.githubusercontent.com/u/5380770?s=40&v=4"
+        },
+        {
+          "username": "yaoyuanTHU",
+          "profile_url": "https://github.com/yaoyuanTHU",
+          "avatar": "https://avatars.githubusercontent.com/u/19372848?s=40&v=4"
+        },
+        {
+          "username": "YuzaChongyi",
+          "profile_url": "https://github.com/YuzaChongyi",
+          "avatar": "https://avatars.githubusercontent.com/u/18023954?s=40&v=4"
+        }
+      ]
+    }
+  ]
+}
