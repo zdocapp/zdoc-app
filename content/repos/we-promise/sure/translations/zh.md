@@ -74,7 +74,7 @@ Sure 可通过浏览器、macOS 桌面应用、移动应用、API 客户端以�
 ### 环境要求
 
 - 所需 Ruby 版本请查看 `.ruby-version` 文件
-- PostgreSQL > 9.3（推荐最新稳定版）
+- PostgreSQL 12 或更高版本（推荐最新稳定版）
 - Redis > 5.4（推荐最新稳定版）
 
 ### 快速开始

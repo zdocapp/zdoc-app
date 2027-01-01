@@ -75,7 +75,7 @@ As instruções abaixo são para desenvolvedores começarem a contribuir com o a
 ### Requisitos
 
 - Veja o arquivo `.ruby-version` para a versão do Ruby necessária
-- PostgreSQL > 9.3 (última versão estável recomendada)
+- PostgreSQL 12 ou posterior (última versão estável recomendada)
 - Redis > 5.4 (última versão estável recomendada)
 
 ### Primeiros passos
