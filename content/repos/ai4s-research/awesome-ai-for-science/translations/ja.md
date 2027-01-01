@@ -125,6 +125,7 @@
 
 ### 図・イラスト生成
 - [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) - AI 科学者向けの学術イラスト自動生成ツールです。VLM と拡散モデルを用いた反復的な改善により、研究論文を出版可能な図へと変換します（PKU & Google Research、6.2K+ スター、2026）
+- [Iris](https://github.com/JLSteenwyk/iris) - Claude Code、Codex、Cursor、および70以上の互換クライアント向けの17のオープンソース科学可視化エージェントスキル集（28のローカルPythonスクリプトと14のテストスイートで裏付け）。数値チェック付きのデータ駆動型プロット、グラフィカルアブストラクト、模式図、およびCell/Nature/Scienceパネルのグラフィカルな再設計をカバーし、ジャーナル用プリセット、色覚バリアフリー監査、明示的なレビューと忘却を備えたラボごとの永続的な図表スタイルメモリを搭載 (313+ stars, MIT License, 2026)
 
 ### チャート・可視化生成  
 *注：チャート理解とコード生成の総合的なツールについては、[📊 グラフの理解と生成](#-chart-understanding--generation) のセクションを参照してください*

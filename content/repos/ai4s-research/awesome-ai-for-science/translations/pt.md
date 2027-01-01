@@ -125,6 +125,7 @@
 
 ### Geração de figuras e ilustrações
 - [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) - Geração automatizada de ilustrações acadêmicas para AI scientists: converte artigos de pesquisa em figuras prontas para publicação usando VLMs e modelos de difusão com refinamento iterativo (PKU & Google Research, 6,2K+ estrelas, 2026)
+- [Iris](https://github.com/JLSteenwyk/iris) - Coleção de 17 habilidades de agente de código aberto para visualização científica (apoiadas por 28 scripts locais em Python e 14 suítes de testes) para Claude Code, Codex, Cursor e mais de 70 clientes compatíveis, cobrindo gráficos orientados a dados, resumos gráficos, esquemas e redesigns gráficos de painéis de Cell/Nature/Science com verificações numéricas; inclui predefinições de periódicos, auditorias de acessibilidade para daltonismo e memória persistente do estilo de figuras por laboratório com revisão e esquecimento explícitos (313+ estrelas, MIT License, 2026)
 
 ### Geração de gráficos e visualizações  
 *Observação: para ferramentas abrangentes de compreensão de gráficos e geração de código, consulte a seção [📊 Compreensão e geração de gráficos](#-chart-understanding--generation)*

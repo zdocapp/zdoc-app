@@ -125,6 +125,7 @@
 
 ### 그림 및 일러스트 생성
 - [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) - AI 과학자를 위한 자동 학술 일러스트 생성 도구로, VLM과 확산 모델을 활용한 반복적 개선을 통해 연구 논문을 출판 가능한 수준의 그림으로 변환합니다 (PKU & Google Research, 6.2K+ 스타, 2026)
+- [Iris](https://github.com/JLSteenwyk/iris) - Claude Code, Codex, Cursor 및 70개 이상의 호환 클라이언트를 위한 17개 오픈소스 과학 시각화 에이전트 스킬 모음(28개의 로컬 Python 스크립트와 14개의 테스트 스위트 지원). 수치 검증이 포함된 데이터 기반 플로팅, 그래픽 초록, 모식도, Cell/Nature/Science 패널의 그래픽 재설계를 다루며, 저널 프리셋, 색각 접근성 감사, 명시적 검토 및 망각 기능을 갖춘 연구실별 영구 그림 스타일 메모리를 포함 (313+ stars, MIT License, 2026)
 
 ### 차트 및 시각화 생성  
 *참고: 차트 이해와 코드 생성 전반을 다루는 도구는 [📊 차트 이해와 생성](#-chart-understanding--generation) 섹션을 참고하십시오*

@@ -125,6 +125,7 @@
 
 ### 图示与插画生成
 - [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) - 面向 AI 科学家的自动学术插画生成工具：借助视觉语言模型与扩散模型迭代打磨，将研究论文转换为可直接发表的图示（PKU & Google Research，6.2K+ stars，2026）
+- [Iris](https://github.com/JLSteenwyk/iris) - 面向 Claude Code、Codex、Cursor 及 70 多个兼容客户端的 17 个开源科学可视化智能体技能集合（由 28 个本地 Python 脚本和 14 个测试套件提供支持），涵盖数据驱动绘图、图文摘要、示意图以及带数值校验的 Cell/Nature/Science 图表重设计；内置期刊预设、色盲无障碍审计，以及支持显式审查与遗忘的实验室级持久化图表风格记忆 (313+ stars, MIT License, 2026)
 
 ### 图表与可视化生成  
 *注：关于图表理解与代码生成的综合性工具，请参见 [📊 图表理解与生成](#-chart-understanding--generation) 一节*

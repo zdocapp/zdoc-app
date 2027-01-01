@@ -125,6 +125,7 @@
 
 ### Abbildungs- & Illustrationsgenerierung
 - [PaperBanana](https://github.com/dwzhu-pku/PaperBanana) - Automatisierte Erzeugung akademischer Illustrationen für AI Scientists: wandelt Forschungsarbeiten mit VLMs und Diffusionsmodellen durch iterative Verfeinerung in publikationsreife Abbildungen um (PKU & Google Research, 6,2K+ Stars, 2026)
+- [Iris](https://github.com/JLSteenwyk/iris) - Sammlung von 17 Open-Source-Agent-Skills für wissenschaftliche Visualisierung (gestützt auf 28 lokale Python-Skripte und 14 Testsuiten) für Claude Code, Codex, Cursor und über 70 kompatible Clients, die datengetriebenes Plotten, grafische Abstracts, Schemata und grafische Neugestaltungen von Cell/Nature/Science-Panels mit numerischen Prüfungen abdecken; umfasst Journal-Voreinstellungen, Prüfungen auf Farbenblindheits-Barrierefreiheit sowie einen persistenten laborspezifischen Abbildungsstil-Speicher mit expliziter Überprüfung und Vergessen (313+ Sterne, MIT License, 2026)
 
 ### Diagramm- & Visualisierungsgenerierung  
 *Hinweis: Umfassende Werkzeuge zum Verstehen von Diagrammen und zur Codegenerierung finden Sie im Abschnitt [📊 Diagrammverständnis & -erzeugung](#-chart-understanding--generation)*
