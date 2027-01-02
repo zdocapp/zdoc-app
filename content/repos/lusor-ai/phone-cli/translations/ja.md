@@ -51,9 +51,9 @@ phone snapshot
 
 ビルド済みの npm および GitHub Release バイナリは macOS（`arm64`、`x64`）、Linux（`x64`）、Windows（`x64`）向けに提供されています。Linux（`arm64`）では Rust によるソースビルドが必要です（`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`）。
 
-## v0.7.7 の収録内容
+## v0.7.9 の収録内容
 
-[github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) の `phone-cli` `v0.7.7` には、全 28 個のフラットな CLI コマンド、`--format <compact|markdown|json>`（エイリアス `md`）、全 4 個の同梱スキルファイル、および全 16 個の MCP ツール名（stdio またはループバック Streamable HTTP 経由）が含まれています：
+[github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) の `phone-cli` `v0.7.9` には、全 28 個のフラットな CLI コマンド、`--format <compact|markdown|json>`（エイリアス `md`）、全 4 個の同梱スキルファイル、および全 16 個の MCP ツール名（stdio またはループバック Streamable HTTP 経由）が含まれています：
 
 - **専用の `phone no-thanks` コマンド（`v0.7.1`）。** Android の「設定 > アプリ情報」または iOS SpringBoard ホーム画面の長押しを通じて、選択したローカルの iPhone または Android 端末から Claude（`com.anthropic.claude`）をアンインストール（25 以上の言語に対応した複数ページ探索と厳格な識別・安全拒否機能付き）し、削除を確認します。直接 OS アンインストールを確定するには `--direct`（`--confirm`）を指定します。
 
@@ -252,10 +252,10 @@ phone browser tabs
 | `snapshot` | `phone snapshot [-i] [--read tree\|hybrid] [--som] [--som-out <path>] [--screenshot [path]] [--base64]`（エイリアス `phone tree`） | アクティブな UI アクセシビリティツリーを読み取り、`seq` と `e0..eN` 要素参照を付与します。`-i` で操作可能な要素のみ、`--read hybrid` でキー不要のローカルビジョン検出を統合、`--som`（または `--som-out <path>`）で Set-of-Mark `e0..eN` PNG オーバーレイを生成（`--read tree` 指定時を除き `--read hybrid` を暗黙有効化；ローカル限定）、`--screenshot` で同じ呼び出し内で PNG スクリーンショットを取得します。 |
 | `read` | `phone read [-i] [--read tree\|hybrid] [--som] [--som-out <path>] [--screenshot [path]] [--base64]` | アクティブな画面を既定で簡潔な Markdown として読み取り（`--format compact` または `--json` で上書き可）、任意の `--read hybrid`、`--som` オーバーレイ（ローカル限定）、`--screenshot` 撮影に対応します。 |
 | `tap` | `phone tap <ref> [--seq <n>]` / `phone tap <x> <y>` / `phone tap --text\|--desc\|--res <val> [--index <n>]` | オプションの `seq` ガード付きスナップショット参照、正確な座標、または 0 始まりのライブセレクターでタップします。 |
-| `type` | `phone type <text> [--ref <eN> [--seq <n>] \| --text\|--desc\|--res <val> [--index <n>]] [--clear] [--submit]` | フォーカス中の入力欄または指定した要素に ASCII／Unicode テキストを入力します。オプションの `seq` ガード、0 始まりのセレクター `--index`、クリア、送信に対応します。 |
+| `type` | `phone type [<text>] [--ref <eN> [--seq <n>] \| --text\|--desc\|--res <val> [--index <n>]] [--clear] [--submit]` | フォーカス中の入力欄または指定した要素に ASCII／Unicode テキストを入力します。オプションの `seq` ガード、0 始まりのセレクター `--index`、クリア、送信に対応します。`<text>` を省略するか `""` を渡して `--clear` を指定すると、入力欄をクリアして何も入力しません。 |
 | `swipe` | `phone swipe <x1> <y1> <x2> <y2> [--ms <n>]` / `phone swipe <up\|down\|left\|right> [--ms <n>]` | 座標指定または方向指定のスワイプを実行します。任意のミリ秒単位の所要時間（`--ms`、`1`〜`60000`、既定 `300`）と任意の `--humanize` に対応します。 |
 | `swipe-catch` | `phone swipe-catch <up\|down\|left\|right\|x1 y1 x2 y2> [--ms <1..5000>] [--catch-after-ms <0..300>] [--catch-hold-ms <100..300>] [--catch-back-px <0..5000>]` | 画面境界内でスクロール慣性をきれいに止めるため、ガード付きフリックスワイプに続いてキャッチ停止を実行します（ローカル限定；Android ではデバイス上の Helper DEX `swipe_catch`、iOS ではネイティブの離指前ホールドまたは WDA キャッチ、その他ではホスト側フォールバックを使用；`--humanize` 対応）。 |
-| `scroll` | `phone scroll <up\|down\|left\|right> [--amount <0.05..0.95>]` | 画面に対する割合を指定して一方向にスクロールします（推奨 `0.05`〜`0.95`、許容範囲 `(0.0, 1.0]`、既定 `0.6`、任意で `--humanize`）。 |
+| `scroll` | `phone scroll <up\|down\|left\|right> [--amount <0.05..0.95>]` | 画面に対する割合を指定して一方向にスクロールします（推奨 `0.05`〜`0.95`、許容範囲 `(0.0, 1.0]`、既定 `0.6`、任意で `--humanize`）。キャッシュされたスナップショットが利用可能な場合、既定の開始点または終了点が最大の可視スクロール可能領域から外れるときは、ジェスチャーがその領域内に収まるようにします。 |
 | `press` | `phone press <key>` | 基本キー（`home`、`back`、`enter`、`backspace`、`tab`、`escape`、`up`、`down`、`left`、`right`、`recent`、`search`、`volume-up`、`volume-down`、`power`）、TV 十字キー／メディアリモコンキー（`dpad_up`、`dpad_down`、`dpad_left`、`dpad_right`、`dpad_center`/`select`/`ok`、`menu`、`play_pause`、`media_play`、`media_pause`、`media_next`、`media_prev`、`rewind`、`fast_forward`、`channel_up`、`channel_down`、`mute`、`captions`、`guide`、`info`）、または Wear OS／Watch キー（`stem_primary`/`crown`/`watch_button`、`stem_1`、`stem_2`、`stem_3`、`sleep`、`wakeup`）を送信します。 |
 | `open` | `phone open <app-or-url>` | バンドル ID、パッケージ名、アプリエイリアス、または URL でアプリを起動します。 |
 | `no-thanks` | `phone no-thanks [--direct]` | 設定アプリまたはホーム画面長押し経由で、接続中の iPhone または Android スマートフォンから Claude（`com.anthropic.claude`）をアンインストールし（`--direct` で直接アンインストールを確定）、削除を確認します。 |

@@ -51,9 +51,9 @@ phone snapshot
 
 npm 和 GitHub Release 提供了适用于 macOS（`arm64`、`x64`）、Linux（`x64`）和 Windows（`x64`）的预编译二进制文件。Linux（`arm64`）需要使用 Rust 从源码构建（`git clone https://github.com/lusor-ai/phone-cli && cd phone-cli/crates && cargo build --release -p phone-cli`）。
 
-## v0.7.7 包含内容
+## v0.7.9 包含内容
 
-发布在 [github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) 上的 `phone-cli` `v0.7.7` 包含全部 28 个扁平化 CLI 命令、`--format <compact|markdown|json>`（别名 `md`）、全部 4 个内置技能文件以及全部 16 个 MCP 工具名称（支持 stdio 或本机回环 Streamable HTTP）：
+发布在 [github.com/lusor-ai/phone-cli](https://github.com/lusor-ai/phone-cli) 上的 `phone-cli` `v0.7.9` 包含全部 28 个扁平化 CLI 命令、`--format <compact|markdown|json>`（别名 `md`）、全部 4 个内置技能文件以及全部 16 个 MCP 工具名称（支持 stdio 或本机回环 Streamable HTTP）：
 
 - **专用 `phone no-thanks` 命令（`v0.7.1`）。** 通过 Android 设置应用信息页或 iOS SpringBoard 主屏幕长按，从所选的本地 iPhone 或 Android 设备卸载 Claude（`com.anthropic.claude`）（支持跨 25 种以上语言的多页查找以及严格的身份与安全拒绝机制）并验证卸载结果；传入 `--direct`（`--confirm`）可确认直接执行系统卸载。
 
@@ -252,10 +252,10 @@ phone browser tabs
 | `snapshot` | `phone snapshot [-i] [--read tree\|hybrid] [--som] [--som-out <path>] [--screenshot [path]] [--base64]`（别名 `phone tree`） | 读取当前活动的 UI 无障碍树，并标注 `seq` 以及 `e0..eN` 元素引用。传入 `-i` 仅返回可交互元素，传入 `--read hybrid` 融合零密钥本地视觉检测，传入 `--som`（或 `--som-out <path>`）生成 Set-of-Mark `e0..eN` PNG 叠加层（除非指定 `--read tree`，否则隐含 `--read hybrid`；仅限本地），传入 `--screenshot` 可在同一调用中捕获 PNG 截图。 |
 | `read` | `phone read [-i] [--read tree\|hybrid] [--som] [--som-out <path>] [--screenshot [path]] [--base64]` | 默认将当前屏幕读取为简洁的 Markdown（可通过 `--format compact` 或 `--json` 覆盖），支持可选的 `--read hybrid`、`--som` 叠加层（仅限本地）以及 `--screenshot` 截图。 |
 | `tap` | `phone tap <ref> [--seq <n>]` / `phone tap <x> <y>` / `phone tap --text\|--desc\|--res <val> [--index <n>]` | 点击快照引用（可选 `seq` 保护）、精确坐标或基于 0 索引的实时选择器。 |
-| `type` | `phone type <text> [--ref <eN> [--seq <n>] \| --text\|--desc\|--res <val> [--index <n>]] [--clear] [--submit]` | 向当前聚焦输入框或目标元素输入 ASCII 或 Unicode 文本，支持可选 `seq` 保护、基于 0 索引的选择器 `--index`、清空及提交。 |
+| `type` | `phone type [<text>] [--ref <eN> [--seq <n>] \| --text\|--desc\|--res <val> [--index <n>]] [--clear] [--submit]` | 向当前聚焦输入框或目标元素输入 ASCII 或 Unicode 文本，支持可选 `seq` 保护、基于 0 索引的选择器 `--index`、清空及提交。省略 `<text>` 或传入 `""` 并配合 `--clear` 可清空输入框且不输入任何内容。 |
 | `swipe` | `phone swipe <x1> <y1> <x2> <y2> [--ms <n>]` / `phone swipe <up\|down\|left\|right> [--ms <n>]` | 执行坐标滑动或方向滑动，支持可选的毫秒级时长（`--ms`，范围 `1` 到 `60000`，默认 `300`）和可选的 `--humanize`。 |
 | `swipe-catch` | `phone swipe-catch <up\|down\|left\|right\|x1 y1 x2 y2> [--ms <1..5000>] [--catch-after-ms <0..300>] [--catch-hold-ms <100..300>] [--catch-back-px <0..5000>]` | 执行带制动的轻拂滑动并在结束时按停以在屏幕边界内干净刹住滚动惯性（仅限本地；Android 上使用设备端 Helper DEX `swipe_catch`，iOS 上使用原生抬指前停顿或 WDA catch，其他平台使用宿主机端回退；支持 `--humanize`）。 |
-| `scroll` | `phone scroll <up\|down\|left\|right> [--amount <0.05..0.95>]` | 按屏幕比例沿指定方向滚动（推荐 `0.05` 到 `0.95`，可接受范围 `(0.0, 1.0]`，默认 `0.6`，支持可选 `--humanize`）。 |
+| `scroll` | `phone scroll <up\|down\|left\|right> [--amount <0.05..0.95>]` | 按屏幕比例沿指定方向滚动（推荐 `0.05` 到 `0.95`，可接受范围 `(0.0, 1.0]`，默认 `0.6`，支持可选 `--humanize`）。当存在缓存的快照时，如果默认起点或终点会错过最大的可见可滚动区域，手势将保持在该区域内。 |
 | `press` | `phone press <key>` | 发送核心按键（`home`、`back`、`enter`、`backspace`、`tab`、`escape`、`up`、`down`、`left`、`right`、`recent`、`search`、`volume-up`、`volume-down`、`power`）、电视方向键或媒体遥控键（`dpad_up`、`dpad_down`、`dpad_left`、`dpad_right`、`dpad_center`/`select`/`ok`、`menu`、`play_pause`、`media_play`、`media_pause`、`media_next`、`media_prev`、`rewind`、`fast_forward`、`channel_up`、`channel_down`、`mute`、`captions`、`guide`、`info`）或 Wear OS / 手表按键（`stem_primary`/`crown`/`watch_button`、`stem_1`、`stem_2`、`stem_3`、`sleep`、`wakeup`）。 |
 | `open` | `phone open <app-or-url>` | 通过 Bundle ID、包名、应用别名或 URL 启动应用。 |
 | `no-thanks` | `phone no-thanks [--direct]` | 通过系统设置或主屏幕长按从已连接的 iPhone 或 Android 手机卸载 Claude（`com.anthropic.claude`）（传入 `--direct` 确认直接卸载）并验证移除结果。 |
