@@ -299,7 +299,7 @@ Decepticon 支持通过 Ollama 运行本地模型，也支持多家云端托管�
 - [ ] 集成 [AutoBot](https://github.com/BitterSecurity/AutoBot) 以支持 [Offensive Vaccine](docs/offensive-vaccine.md) 工作流
 
 1. **将 Decepticon 移植至 Rust。** 进行中。目前可安装的发行版仍为 Python CLI 与 Compose 栈；实时源码 Compose 已启动 Quantum 镜像。
-2. **将智能体运行时迁移至 Quantum Agent。** 与 Rust 移植属于同一次切换，而非二次重写，追踪项为 [v3.0.0 对等门控](https://github.com/BitterSecurity/Decepticon/issues/1254)。实时源码 Compose 启动 `decepticon-quantum-agent` 并通过 exec 运行 `decepticon-quantum-server`；已发布的 `v2.2.2` 仍使用 `decepticon-langgraph` 与 `langgraph dev`。在所有门控项达标前，[公开进度板](docs/v3-parity.md)将持续保持开放。
+2. **将智能体运行时迁移至 Quantum Agent。** 与 Rust 移植属于同一次切换，而非二次重写。实时源码 Compose 启动 `decepticon-quantum-agent` 并通过 exec 运行 `decepticon-quantum-server`；已发布的 `v2.2.2` 仍使用 `decepticon-langgraph` 与 `langgraph dev`。[公开对等进度板](docs/v3-parity.md)将剩余的 v2 行为与数据迁移，同全新安装的 v3.0.0 发布分开追踪。现有 v2 数据尚不属于受支持的 v3 升级路径；详见[安装边界](docs/migration/v2-to-v3.md)。
 3. **发布桌面端应用。** 桌面端为闭源开发，仅面向公众分发打包安装器；Rust 工作服务保持开源。
 4. **发布移动端应用。** 公开代码库中尚未启动，当前不存在 `clients/mobile` 目录，也没有移动端仓库。
 5. **集成 Decepticon 与 AutoBot。** 构建非人工介入、AI 原生的安全系统，核心机制是持续攻防对抗交互，而非一次性报告。[AutoBot](https://github.com/BitterSecurity/AutoBot) 是独立的预发布项目。仅当设置 `DECEPTICON_ENABLE_BLUE=1` 且指定 Blue 模型名称时，Quantum 镜像才会注册 `autobot` 图。实时源码 Compose 启动该 Quantum 镜像且不安装 `bs-autobot`；已发布的 `v2.2.2` 在启用 Blue 时仍会在 Python 路径下安装 `bs-autobot`。一次经实测验证的 Blue 模型回合仍待完成（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。

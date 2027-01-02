@@ -299,7 +299,7 @@ Decepticon は Ollama 経由のローカルモデルと、複数プロバイダ�
 - [ ] [Offensive Vaccine](docs/offensive-vaccine.md) ワークフロー向け [AutoBot](https://github.com/BitterSecurity/AutoBot) 統合
 
 1. **Decepticon の Rust への移植。** 進行中です。インストール可能なリリースは引き続き Python CLI と Compose スタックですが、最新ソースの Compose は Quantum イメージを起動します。
-2. **エージェントランタイムの Quantum Agent への移行。** Rust 移植と同一の切り替えであり、二度目の書き直しではありません。[v3.0.0 パリティゲート](https://github.com/BitterSecurity/Decepticon/issues/1254)として追跡されています。最新ソースの Compose は `decepticon-quantum-agent` を起動し `decepticon-quantum-server` を exec します。公開版 `v2.2.2` は引き続き `decepticon-langgraph` と `langgraph dev` を使用します。すべてのゲートを満たすまで[公開スコアボード](docs/v3-parity.md)は公開され続けます。
+2. **エージェントランタイムの Quantum Agent への移行。** Rust 移植と同一の切り替えであり、二度目の書き直しではありません。最新ソースの Compose は `decepticon-quantum-agent` を起動し `decepticon-quantum-server` を exec します。公開版 `v2.2.2` は引き続き `decepticon-langgraph` と `langgraph dev` を使用します。[公開パリティスコアボード](docs/v3-parity.md)では、残存する v2 の挙動とデータ移行を、新規インストール向けの v3.0.0 リリースとは別に追跡しています。既存の v2 データはまだ v3 へのアップグレードとしてサポートされていません。[インストール境界](docs/migration/v2-to-v3.md)を参照してください。
 3. **デスクトップアプリのリリース。** デスクトップ開発は非公開です。一般配布されるのはパッケージ済みインストーラーのみを予定しており、Rust ワークサービスは引き続きオープンソースです。
 4. **モバイルアプリのリリース。** 公開ツリーでは未着手です。`clients/mobile` ディレクトリもモバイル用リポジトリも存在しません。
 5. **Decepticon と AutoBot の統合。** 人が介在しない AI ネイティブなセキュリティシステムを目指します。単発のレポートではなく、継続的な攻撃と防御の相互作用が中核メカニズムです。[AutoBot](https://github.com/BitterSecurity/AutoBot) は独立したプレリリースプロジェクトです。Quantum イメージは `DECEPTICON_ENABLE_BLUE=1` と Blue モデル名が設定されている場合にのみ `autobot` グラフを登録します。最新ソースの Compose はその Quantum イメージを起動し `bs-autobot` はインストールしません。公開版 `v2.2.2` では Blue 有効時に Python パスへ `bs-autobot` を引き続きインストールします。実測された Blue モデルターンは未完了です（[#1301](https://github.com/BitterSecurity/Decepticon/issues/1301)）。
